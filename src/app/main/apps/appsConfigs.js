@@ -1,0 +1,39 @@
+import AcademyAppConfig from "./academy/AcademyAppConfig";
+import CalendarAppConfig from "./calendar/CalendarAppConfig";
+import ChatAppConfig from "./chat/ChatAppConfig";
+import ContactsAppConfig from "./contacts/ContactsAppConfig";
+import ECommerceAppConfig from "./e-commerce/ECommerceAppConfig";
+import FileManagerAppConfig from "./file-manager/FileManagerAppConfig";
+import MailboxAppConfig from "./mailbox/MailboxAppConfig";
+import NotesAppConfig from "./notes/NotesAppConfig";
+import ScrumboardAppConfig from "./scrumboard/ScrumboardAppConfig";
+import TasksAppConfig from "./tasks/TasksAppConfig";
+import HelpCenterAppConfig from "./help-center/HelpCenterAppConfig";
+import ProfileAppConfig from "./profile/profileAppConfig";
+import UserAppConfig from "./user/UserAppConfig";
+import RoleConfig from "../role/roleConfigs";
+import AdminUsersConfig from "../admin-users/adminUsersConfig";
+import VendorConfig from "../vendors/vendorConfigs";
+import CustomerConfig from "../customers/customerConfig";
+
+const appsConfigs = [
+  CustomerConfig,
+  VendorConfig,
+  AdminUsersConfig,
+  RoleConfig,
+  MailboxAppConfig,
+  FileManagerAppConfig,
+  ContactsAppConfig,
+  CalendarAppConfig,
+  ChatAppConfig,
+  ECommerceAppConfig,
+  ScrumboardAppConfig,
+  AcademyAppConfig,
+  NotesAppConfig,
+  TasksAppConfig,
+  HelpCenterAppConfig,
+  ProfileAppConfig,
+  UserAppConfig,
+];
+
+export default appsConfigs;

@@ -1,0 +1,828 @@
+import FuseUtils from "@fuse/utils/FuseUtils";
+import store from "app/store";
+import { showMessage } from "app/store/fuse/messageSlice";
+import axios from "axios";
+import { withRouter } from "react-router";
+import http from "../../../utils/http";
+import AppConfig from "../../../utils/appConfig";
+import firebaseHttp from "src/utils/firebaseHttp";
+/* eslint-disable camelcase */
+
+class ApiService extends FuseUtils.EventEmitter {
+  init() {
+    this.setInterceptors();
+    this.handleAuthentication();
+  }
+
+  handleAuthentication = () => {
+    const access_token = this.getAccessToken();
+    console.log(access_token, "isthere?");
+    if (!access_token) {
+      this.emit("onNoAccessToken");
+
+      return;
+    }
+
+    if (this.isAuthTokenValid(access_token)) {
+      this.setSession(access_token);
+      this.emit("onAutoLogin", true);
+    } else {
+      this.setSession(null);
+      this.emit("onAutoLogout", "access_token expired");
+    }
+  };
+
+  setInterseptorRequest = () => {
+    axios.interceptors.request.use((req) => {
+      let accessToken = this.getAccessToken();
+      //req.headers.authorization = 'my secret token';
+      req.baseURL = AppConfig.apiUrl;
+      req.headers.accept = "application/json";
+      req.headers["Content-Type"] = "application/json";
+      req.headers.authorization = accessToken
+        ? "Bearer " + accessToken
+        : "Bearer ";
+      req.headers.Authorization = accessToken
+        ? "Bearer " + accessToken
+        : "Bearer ";
+      return req;
+    });
+  };
+
+  setInterceptors = () => {
+    axios.interceptors.response.use(
+      (response) => {
+        return response;
+      },
+      (err) => {
+        return new Promise((resolve, reject) => {
+          if (
+            (err.response.code === 200) === 401 &&
+            err.config &&
+            !err.config.__isRetryRequest
+          ) {
+            // if you ever get an unauthorized response, logout the user
+            this.emit("onAutoLogout", "Invalid access_token");
+            this.setSession(null);
+            // JwtService.removeUserData();
+          }
+          throw err;
+        });
+      }
+    );
+  };
+
+  getDashboard = () => {
+    return new Promise((resolve, reject) => {
+      http.get("home").then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          // store.dispatch(showMessage({ message: 'Successfully Retrived', variant: 'success' }));
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getProjects = (resource, query, resourceId) => {
+    return new Promise((resolve, reject) => {
+      http
+        .get(resourceId ? resource + "/" + resourceId : resource, query)
+        .then((response) => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            reject(response);
+          }
+        });
+    });
+  };
+
+  getEnachDetails = (id) => {
+    return new Promise((resolve, reject) => {
+      http.post("enach-registration-status/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addBannerData = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("banner-layout-create", data).then((response) => {
+        if (response) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateBanner = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("update-banner", data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  addCompany = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("company", data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          console.log(data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  paymentGateway = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("payment-gateway", data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          console.log(response, "payment");
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getCompany = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("company/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  getCompanyList = () => {
+    return new Promise((resolve, reject) => {
+      http.get("company").then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  updateCompany = (id, data) => {
+    return new Promise((resolve, reject) => {
+      http.post("company/" + id, data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addPaymentGateway = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("payment-gateway", data).then((response) => {
+        if (response) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  updatePaymentGateway = (id, data) => {
+    return new Promise((resolve, reject) => {
+      http.post("payment-gateway/" + id, data).then((response) => {
+        if (response) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  getPaymentGateway = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("payment-gateway/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getState = (query) => {
+    return new Promise((resolve, reject) => {
+      http.get(`state`, query).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getActivities = () => {
+    return new Promise((resolve, reject) => {
+      http.get("activities").then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  getCity = (query) => {
+    return new Promise((resolve, reject) => {
+      http.get("city").then((response) => {
+        if (response.data) {
+          resolve(response.data.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAllUser = () => {
+    return new Promise((resolve, reject) => {
+      http.get("admin-user").then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addAdminUser = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("admin-user", form).then((response) => {
+        resolve(response);
+        if (response.code == 201) {
+          store.dispatch(
+            showMessage({
+              message: "User Created Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code == 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAdminUserByID = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("admin-user/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateAdminUser = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("admin-user/" + id, form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: "User Updated Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAdminProfile = () => {
+    return new Promise((resolve, reject) => {
+      http.get("profile").then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAllRoles = () => {
+    return new Promise((resolve, reject) => {
+      http.get("role?is_admin=" + 1).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getRolesForAdmin = () => {
+    return new Promise((resolve, reject) => {
+      http.get("role?is_admin=" + 1).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addRoles = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("role", form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 201) {
+            store.dispatch(
+              showMessage({
+                message: "Role Created Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            // store.dispatch(
+            //   showMessage({ message: response.message, variant: "error" })
+            // );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getRoleByID = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("role/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateRoles = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("role/" + id, form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: "Role Updated Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getVendorByID = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("vendor/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addVendor = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("vendor", form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.status == 201) {
+            store.dispatch(
+              showMessage({
+                message: "Vendor Created Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            // store.dispatch(
+            //   showMessage({ message: response.message, variant: "error" })
+            // );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateVendor = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("vendor/" + id, form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: "User Updated Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addCustomer = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("customer", form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.status == 201) {
+            store.dispatch(
+              showMessage({
+                message: "Vendor Created Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            // store.dispatch(
+            //   showMessage({ message: response.message, variant: "error" })
+            // );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getCustomerByID = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("customer/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateCustomer = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("customer/" + id, form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: "User Updated Successfully",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  deleteRowData = (url, id) => {
+    return new Promise((resolve, reject) => {
+      http.delete(`${url}/` + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAllPermission = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("permission").then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getUser = (userId) => {
+    return new Promise((resolve, reject) => {
+      http.get("getuser/" + userId).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  clearLoginAttempts = (userId) => {
+    return new Promise((resolve, reject) => {
+      http.get("clearLoginAttempts/" + userId).then((response) => {
+        if (response) {
+          resolve(response);
+
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: response.data.message,
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getNotifications = (query) => {
+    return new Promise((resolve, reject) => {
+      http.get("getNotification", query).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  sendFirebasePushNotification = (form) => {
+    return new Promise((resolve, reject) => {
+      firebaseHttp.post("send", { data: form }).then((response) => {
+        if (response) {
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  unsubscribeFirebaseUser = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("unsubscribe", form).then((response) => {});
+    });
+  };
+
+  /**
+   *
+   * @param {*} type
+   * @returns
+   */
+
+  updateTheme = (themeData) => {
+    return new Promise((resolve, reject) => {
+      http.post("auth/theme-update", themeData).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: "Theme Successfully Updated!",
+                variant: "success",
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "success" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAccessToken = () => {
+    return window.localStorage.getItem(AppConfig.localAppKey);
+  };
+}
+
+const instance = new ApiService();
+
+export default withRouter(instance);
