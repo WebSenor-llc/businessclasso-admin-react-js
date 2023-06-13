@@ -1,5 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Create } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
+import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -66,6 +68,10 @@ function VendorList(props) {
     navigate("/apps/update-vendor/" + rowData?.id);
   }
 
+  function pageViewProps(rowData) {
+    navigate('/apps/vendor-view/'+rowData?.id)
+  }
+
   const checkPermission = (childData) => {
     setPermission(childData);
   };
@@ -96,9 +102,18 @@ function VendorList(props) {
             editRoleAction={
               <Create
                 id="edit"
-                className="cursor-pointer"
+                className="cursor-pointer text-gray-800"
                 onGetProps={pageEditProps}
               />
+            }
+            viewRowData={
+              <Tooltip title="Vendor Overview">
+                <RemoveRedEyeOutlinedIcon
+                  id="view"
+                  className="cursor-pointer text-gray-800"
+                  onGetProps={pageViewProps}
+                />
+              </Tooltip>
             }
             actionLength={2}
           />

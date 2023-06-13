@@ -241,7 +241,7 @@ export default function AdminUserForm(props) {
             >
               <Tab className="h-64" label="Basic Information" />
               <Tab className="h-64" label="Address Information" />
-              <Tab className="h-64" label="Picture" />
+              <Tab className="h-64" label="Avatar" />
             </Tabs>
             <div className="p-16 sm:p-24 max-w-3xl">
               <Formsy

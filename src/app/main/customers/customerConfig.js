@@ -1,6 +1,7 @@
 import React from "react";
 import CustomerList from "./list/CustomerList";
 import CustomerForm from "./form/CustomerForm";
+import CustomerView from "./customer-view/CustomerView";
 
 const CustomerConfig = {
   settings: {
@@ -20,6 +21,10 @@ const CustomerConfig = {
     {
       path: "/apps/update-customer/:customer_id",
       element: <CustomerForm />,
+    },
+    {
+      path: "/apps/customer-view/:customer_id",
+      element: <CustomerView />,
     },
   ],
 };

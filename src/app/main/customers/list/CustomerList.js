@@ -1,5 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Create } from "@mui/icons-material";
+import { Tooltip } from "@mui/material";
+import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -66,6 +68,10 @@ function CustomerList(props) {
     navigate("/apps/update-customer/" + rowData?.id);
   }
 
+  function pageViewProps(rowData) {
+    navigate("/apps/customer-view/" + rowData?.id);
+  }
+
   const checkPermission = (childData) => {
     setPermission(childData);
   };
@@ -84,7 +90,10 @@ function CustomerList(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title={"Customer"} action={"/apps/customer/form"} />
+            <CommonListHeader
+              title={"Customer"}
+              action={"/apps/customer/form"}
+            />
           </React.Fragment>
         }
         content={
@@ -96,9 +105,18 @@ function CustomerList(props) {
             editRoleAction={
               <Create
                 id="edit"
-                className="cursor-pointer"
+                className="cursor-pointer text-gray-800"
                 onGetProps={pageEditProps}
               />
+            }
+            viewRowData={
+              <Tooltip title="Customer Overview">
+                <RemoveRedEyeOutlinedIcon
+                  id="view"
+                  className="cursor-pointer text-gray-800"
+                  onGetProps={pageViewProps}
+                />
+              </Tooltip>
             }
             actionLength={2}
           />

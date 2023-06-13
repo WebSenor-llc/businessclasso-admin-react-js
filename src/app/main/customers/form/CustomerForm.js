@@ -252,7 +252,15 @@ function CustomerForm(props) {
             >
               <Tab className="h-64" label="Basic Information" />
               <Tab className="h-64" label="Address Information" />
-              <Tab className="h-64" label="Picture" />
+              <Tab className="h-64" label="Avatar" />
+              <Tab
+                className={customer_id ? "h-64" : "hidden"}
+                label="KYC Information"
+              />
+              <Tab
+                className={customer_id ? "h-64" : "hidden"}
+                label="Bank Information"
+              />
             </Tabs>
             <div className="p-16 sm:p-24 max-w-3xl">
               <Formsy
@@ -413,6 +421,87 @@ function CustomerForm(props) {
                       onFileChange={changeImage}
                       required
                       serverError={errors?.link}
+                    />
+                  </div>
+                </div>
+
+                <div className={tabValue !== 3 ? "hidden" : ""}>
+                  <div className="grid gap-10 lg:grid-cols-2">
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="bank_name"
+                      label="Bank Name"
+                      // value={form?.address}
+                      // serverError={errors?.address}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="bank_account"
+                      label="Bank Account"
+                      // value={form?.address}
+                      // serverError={errors?.address}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+                  </div>
+                  <div className="grid gap-10 lg:grid-cols-2">
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="account_holder"
+                      label="Account Holder Name"
+                      // value={form?.address}
+                      // serverError={errors?.address}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="ifsc_code"
+                      label="Bank IFSC Code"
+                      // value={form?.address}
+                      // serverError={errors?.address}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+                  </div>
+                </div>
+
+                <div className={tabValue !== 4 ? "hidden" : ""}>
+                  <div className="grid gap-10 lg:grid-cols-2">
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="aadhar_no"
+                      label="Aadhar Number"
+                      // value={form?.address}
+                      // serverError={errors?.address}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="pan_no"
+                      label="PAN Number"
+                      // value={form?.address}
+                      // serverError={errors?.address}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
                     />
                   </div>
                 </div>

@@ -94,7 +94,7 @@ function AdminUsersList(props) {
             editRoleAction={
               <Create
                 id="edit"
-                className="cursor-pointer"
+                className="cursor-pointer text-gray-800"
                 onGetProps={pageEditProps}
               />
             }
