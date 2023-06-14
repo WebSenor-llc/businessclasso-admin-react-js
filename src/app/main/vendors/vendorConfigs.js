@@ -1,8 +1,9 @@
 import React from "react";
 import VendorList from "./list/VendorList";
 import VendorForm from "./form/VendorForm";
-import VendorView from "./vendor-view/VendorView"
+import VendorView from "./vendor-view/VendorView";
 import VendorStoreView from "./vendor-view/vendor-store/VendorStoreView";
+import VendorStoreForm from "./vendor-view/vendor-store/VendorStoreForm";
 
 const VendorConfig = {
   settings: {
@@ -25,16 +26,20 @@ const VendorConfig = {
     },
     {
       path: "/apps/vendor-view/:vendor_id",
-      element: <VendorView />
+      element: <VendorView />,
     },
     {
-      path: '/apps/vendor-store/:store_id',
-      element: <VendorStoreView />
+      path: "/apps/vendor-store/:store_id",
+      element: <VendorStoreView />,
     },
     {
-      name: "/apps/vendor-store-update/:store_id",
-      // element: <VendorStoreViewForm />
-    }
+      path: "/apps/vendor-store-form",
+      element: <VendorStoreForm />,
+    },
+    {
+      path: "/apps/vendor-store-update/:store_id",
+      element: <VendorStoreForm />,
+    },
   ],
 };
 

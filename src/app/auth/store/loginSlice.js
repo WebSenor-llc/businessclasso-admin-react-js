@@ -44,9 +44,9 @@ export const submitSetState = (query) => async (dispatch) => {
 
 export const submitSetCity = (query) => async (dispatch) => {
   return ApiService.getCity(query)
-    .then((cities) => {
+    .then((data) => {
       let cityArray = [];
-      cities.forEach((element) => {
+      data.forEach((element) => {
         cityArray.push({ name: element.name, id: element.id });
       });
       return dispatch(setCitiesData(cityArray));

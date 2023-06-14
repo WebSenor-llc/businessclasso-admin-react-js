@@ -112,12 +112,7 @@ function VendorForm(props) {
   async function onPropsReceiveChange(name, data) {
     if (name === "state") {
       setCities("");
-      let query = queryBuilder.createQuery(
-        "state_id",
-        "=",
-        data ? data.id : "",
-        100
-      );
+      let query = data?.id;
       dispatch(submitSetCity(query));
       let cities = await store.getState().auth.cities;
       setCities(cities);

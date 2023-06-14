@@ -209,8 +209,7 @@ function ListTable(props) {
           setLoadingMain(false);
         }
       });
-    } 
-    else {
+    } else {
       await ApiService.getProjects(
         props.resource,
         query,
@@ -271,21 +270,7 @@ function ListTable(props) {
     setQuery(_query);
     setPdfQuery(_query);
 
-    if (props.resource.includes('vendor-store')){
-      let param ={data:[]};
-      await ApiService.getProjects(
-        props.resource,
-        query,
-        props.resourceId ? props.resourceId : ""
-      ).then((res) => {
-        if (res) {
-          param['data']=  res?.data[0]?.store;
-          setData(param);
-          setLoading(false);
-          setLoadingMain(false);
-        }
-      });
-    } else if (props.resource === "admin-user") {
+    if (props.resource === "admin-user") {
       await ApiService.getProjects(
         props.resource,
         props.resourceId ? props.resourceId : ""
@@ -300,7 +285,7 @@ function ListTable(props) {
               }
             }
           }
-          
+
           if (props.hideAgreementButton) {
             if (props.resource.search("getcustomerplot") === 0) {
               if (res.data.Agreementsrc) {
@@ -726,7 +711,7 @@ function ListTable(props) {
     } else if (type === "view-row-data") {
       props.viewRowData.props.children.props.onGetProps(rowData);
     } else if (type === "delete-row-data") {
-      props.deleteRowData.props.children.props.onGetProps(rowData);
+      props.deleteRowDataAction.props.children.props.onGetProps(rowData);
     } else if (type === "edit-role") {
       props.editRoleAction.props.onGetProps(rowData);
     } else if (type === "edit-plot-cancel") {
@@ -1533,28 +1518,28 @@ function ListTable(props) {
   const viewRowData = (data) => {
     return (
       <React.Fragment>
-          {props.viewRowData && (
-            <React.Fragment>
-              <slot onClick={() => onProps(data, "view-row-data")}>
-                {props.viewRowData}
-              </slot>
-            </React.Fragment>
-          )}
-        </React.Fragment>
-    )
-  }
-
-  const deleteRowData = (data) => {
-    <React.Fragment>
-    {props.deleteRowData && (
-      <React.Fragment>
-        <slot onClick={() => onProps(data, "delete-row-data")}>
-          {props.deleteRowData}
-        </slot>
+        {props.viewRowData && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "view-row-data")}>
+              {props.viewRowData}
+            </slot>
+          </React.Fragment>
+        )}
       </React.Fragment>
-    )}
-  </React.Fragment>
-  }
+    );
+  };
+
+  const deleteRowDataAction = (data) => {
+    return(<React.Fragment>
+      {props.deleteRowDataAction && (
+        <React.Fragment>
+          <slot onClick={() => onProps(data, "delete-row-data")}>
+            {props.deleteRowDataAction}
+          </slot>
+        </React.Fragment>
+      )}
+    </React.Fragment>);
+  };
 
   const viewDoc = (e) => {
     commonUtils.fileDownload(e);
@@ -2131,6 +2116,7 @@ function ListTable(props) {
                                           }
                                         }
                                       }
+                                     
 
                                       if (name) {
                                         if (name.indexOf(".") < 0) {
@@ -2404,6 +2390,26 @@ function ListTable(props) {
                                           value = "false";
                                         }
                                       }
+                                      if(col.vendorStore) {
+                                        if (name.indexOf("[0]") < 0) {
+                                          value = n[name];
+                                         } else {
+                                           let fields = name.split("[0]");
+                                           
+                                           if (fields.length === 2) {
+                                             value = n[fields[0]]
+                                             ? n[fields[0]][0][fields[1]]
+                                             : "";
+                                         } else if (fields.length === 3) {
+                                           if (n[fields[0]]) {
+                                             value = n[fields[0]][fields[1]]
+                                               ? n[fields[0]][fields[1]][
+                                                   fields[2]
+                                                 ]
+                                               : "";
+                                           }
+                                         }
+                                       }}
                                       return (
                                         <React.Fragment key={key}>
                                           {col.showInTable && (
@@ -3624,11 +3630,11 @@ function ListTable(props) {
                                                     {editRole(n)}
 
                                                     <span className="ml-3">
-                                                    {viewRowData(n)}
+                                                      {viewRowData(n)}
                                                     </span>
 
                                                     <span className="ml-3">
-                                                    {deleteRowData(n)}
+                                                      {deleteRowDataAction(n)}
                                                     </span>
 
                                                     {value?.enach_reg && (

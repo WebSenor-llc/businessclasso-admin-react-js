@@ -9,33 +9,28 @@ import { useState } from "react";
 
 const cols = [
   {
-    id: "business_name",
+    id: "store[0]business_name",
     align: "left",
     disablePadding: false,
+    vendorStore: true,
     label: "Business Name",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "business_mobile",
+    id: "store[0]business_mobile",
     align: "left",
     disablePadding: false,
     label: "Mobile",
+    vendorStore: true,
     sort: false,
     showInFilter: true,
   },
   {
-    id: "address.city",
+    id: "store[0]created_at",
     align: "left",
     disablePadding: false,
-    label: "Address",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "created_at",
-    align: "left",
-    disablePadding: false,
+    vendorStore: true,
     label: "Date",
     sort: false,
     showInFilter: true,
@@ -61,11 +56,12 @@ function VendorStoreList() {
   };
 
   function pageEditProps(rowData) {
-    console.log(rowData);
+    localStorage.setItem("current_vendor_id", vendor_id);
+    navigate("/apps/vendor-store-update/" + rowData.store[0].id);
   }
 
   function pageViewProps(rowData) {
-    navigate("/apps/vendor-store/" + rowData?.id);
+    navigate("/apps/vendor-store/" + rowData.store[0].id);
   }
 
   function pageDeleteProps(rowData) {}
@@ -74,9 +70,21 @@ function VendorStoreList() {
     <div className="mt-16">
       <Card>
         <CardContent>
-          <Typography sx={{ mb: 1.5 }} variant="h5" component="div">
-            Vendor Store
-          </Typography>
+          <div className="flex justify-between items-center">
+            <Typography variant="h5" component="div">
+              Vendor Store
+            </Typography>
+
+            <div
+              role="button"
+              onClick={() => {
+                navigate("/apps/vendor-store-form");
+                localStorage.setItem("current_vendor_id", vendor_id);
+              }}
+            >
+              <Create id="edit" className="cursor-pointer text-gray-800" />
+            </div>
+          </div>
 
           <div>
             <ListTable
@@ -100,11 +108,11 @@ function VendorStoreList() {
                   />
                 </Tooltip>
               }
-              deleteRowData={
+              deleteRowDataAction={
                 <Tooltip title="Delete">
                   <DeleteOutlineOutlinedIcon
                     id="delete"
-                    className="cursor-pointer text-red-700"
+                    className="cursor-pointer text-gray-800"
                     onGetProps={pageDeleteProps}
                   />
                 </Tooltip>

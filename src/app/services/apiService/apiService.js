@@ -312,13 +312,15 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   getCity = (query) => {
     return new Promise((resolve, reject) => {
-      http.get("city").then((response) => {
-        if (response.data) {
-          resolve(response.data.data);
-        } else {
-          reject(response);
-        }
-      });
+      axios
+        .get("http://business-class.servepratham.com/api/city/" + query)
+        .then((response) => {
+          if (response.data) {
+            resolve(response.data.data);
+          } else {
+            reject(response);
+          }
+        });
     });
   };
 
@@ -663,6 +665,46 @@ class ApiService extends FuseUtils.EventEmitter {
           }
         } else {
           reject(response);
+        }
+      });
+    });
+  };
+
+  getVendorStorebByID = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("vendor-store-by/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addVendorStore = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("vendor-store-create/" + id, form).then((response) => {
+        if (response.code === 200) {
+          store.dispatch(
+            showMessage({
+              message: "Store Created Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response)
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
         }
       });
     });

@@ -113,7 +113,7 @@ class JwtService extends FuseUtils.EventEmitter {
             response?.data?.user?.id
           );
           response.data["user"] = user;
-          // window.location.reload();
+          window.location.reload();
           resolve(response.data.user);
         } else if (
           response.data.status === 404 ||
