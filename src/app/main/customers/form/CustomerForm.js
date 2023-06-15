@@ -48,11 +48,17 @@ function CustomerForm(props) {
     address: "",
     password: "",
     password_confirmation: "",
+    account_holder_name: "",
+    account_number: "",
+    ifsc_code: "",
+    bank_name: "",
     status: "",
     pincode: "",
     profile_image: "",
-    state: { value: "", label: "" },
-    city: { value: "", label: "" },
+    state: { id: "", name: "" },
+    city: { id: "", name: "" },
+    aadhar_no: "",
+    pancard_no: "",
   });
 
   const getCustomerDetails = (id) => {
@@ -62,14 +68,14 @@ function CustomerForm(props) {
       .getCustomerByID(id)
       .then((res) => {
         setForm({
-          address: res?.address?.address,
+          address: res?.address?.address || "",
           state: {
-            value: res?.address?.states?.id || "",
-            label: res?.address?.states?.name || "",
+            id: res?.address?.states?.id || "",
+            name: res?.address?.states?.name || "",
           },
           city: {
-            value: res?.address?.cities?.id || "",
-            label: res?.address?.cities?.name || "",
+            id: res?.address?.cities?.id || "",
+            name: res?.address?.cities?.name || "",
           },
           pincode: res?.address?.pincode,
           name: res?.name,
@@ -77,6 +83,12 @@ function CustomerForm(props) {
           mobile: res?.mobile,
           profile_image: res?.profile_src,
           status: res?.status,
+          account_holder_name: res?.bank_detail?.account_holder_name,
+          account_number: res?.bank_detail?.account_number,
+          bank_name: res?.bank_detail?.bank_name,
+          ifsc_code: res?.bank_detail?.ifsc_code,
+          pancard_no: res?.pancard_no,
+          aadhar_no: res?.aadhar_no,
         });
         setlink(res.Imagesrc);
       })
@@ -112,12 +124,7 @@ function CustomerForm(props) {
   async function onPropsReceiveChange(name, data) {
     if (name === "state") {
       setCities("");
-      let query = queryBuilder.createQuery(
-        "state_id",
-        "=",
-        data ? data.id : "",
-        100
-      );
+      let query = data?.id;
       dispatch(submitSetCity(query));
       let cities = await store.getState().auth.cities;
       setCities(cities);
@@ -430,10 +437,10 @@ function CustomerForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="bank_name"
-                      label="Bank Name"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      name="aadhar_no"
+                      label="Aadhar Number"
+                      value={form?.aadhar_no}
+                      serverError={errors?.aadhar_no}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -442,35 +449,10 @@ function CustomerForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="bank_account"
-                      label="Bank Account"
-                      // value={form?.address}
-                      // serverError={errors?.address}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="account_holder"
-                      label="Account Holder Name"
-                      // value={form?.address}
-                      // serverError={errors?.address}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
-                    />
-
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="ifsc_code"
-                      label="Bank IFSC Code"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      name="pancard_no"
+                      label="PAN Number"
+                      value={form?.pancard_no}
+                      serverError={errors?.pancard_no}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -483,10 +465,10 @@ function CustomerForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="aadhar_no"
-                      label="Aadhar Number"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      name="bank_name"
+                      label="Bank Name"
+                      value={form?.bank_name}
+                      serverError={errors?.bank_name}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -495,10 +477,35 @@ function CustomerForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="pan_no"
-                      label="PAN Number"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      name="account_number"
+                      label="Bank Account"
+                      value={form?.account_number}
+                      serverError={errors?.account_number}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+                  </div>
+                  <div className="grid gap-10 lg:grid-cols-2">
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="account_holder_name"
+                      label="Account Holder Name"
+                      value={form?.account_holder_name}
+                      serverError={errors?.account_holder_name}
+                      variant="outlined"
+                      onChange={handleChange}
+                      rows={4}
+                    />
+
+                    <TextFieldFormsy
+                      className="mx-4 mt-8 mb-16"
+                      type="text"
+                      name="ifsc_code"
+                      label="Bank IFSC Code"
+                      value={form?.ifsc_code}
+                      serverError={errors?.ifsc_code}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}

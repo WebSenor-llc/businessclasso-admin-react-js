@@ -27,7 +27,6 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { submitSetCity } from "src/app/auth/store/loginSlice";
 import apiService from "src/app/services/apiService/apiService";
 import commonUtils from "src/utils/commonUtils";
-import queryBuilder from "src/utils/queryBuilder";
 
 function VendorForm(props) {
   const theme = useTheme();
@@ -46,6 +45,10 @@ function VendorForm(props) {
     email: "",
     mobile: "",
     address: "",
+    account_holder_name: "",
+    account_number: "",
+    ifsc_code: "",
+    bank_name: "",
     password: "",
     password_confirmation: "",
     status: "Active",
@@ -53,6 +56,8 @@ function VendorForm(props) {
     profile_image: "",
     state: { id: "", name: "" },
     city: { id: "", name: "" },
+    aadhar_no: "",
+    pancard_no: "",
   });
 
   const getVendorDetails = (id) => {
@@ -62,7 +67,7 @@ function VendorForm(props) {
       .getVendorByID(id)
       .then((res) => {
         setForm({
-          address: res?.address?.address,
+          address: res?.address?.address || "",
           state: {
             id: res?.address?.states?.id || "",
             name: res?.address?.states?.name || "",
@@ -77,6 +82,12 @@ function VendorForm(props) {
           mobile: res?.mobile,
           profile_image: res?.profile_src,
           status: res?.status,
+          account_holder_name: res?.bank_detail?.account_holder_name,
+          account_number: res?.bank_detail?.account_number,
+          bank_name: res?.bank_detail?.bank_name,
+          ifsc_code: res?.bank_detail?.ifsc_code,
+          pancard_no: res?.pancard_no,
+          aadhar_no: res?.aadhar_no,
         });
         setlink(res.Imagesrc);
       })
@@ -429,8 +440,8 @@ function VendorForm(props) {
                       type="text"
                       name="bank_name"
                       label="Bank Name"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      value={form?.bank_name}
+                      serverError={errors?.bank_name}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -439,10 +450,10 @@ function VendorForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="bank_account"
+                      name="account_number"
                       label="Bank Account"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      value={form?.account_number}
+                      serverError={errors?.account_number}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -452,10 +463,10 @@ function VendorForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="account_holder"
+                      name="account_holder_name"
                       label="Account Holder Name"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      value={form?.account_holder_name}
+                      serverError={errors?.account_holder_name}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -466,8 +477,8 @@ function VendorForm(props) {
                       type="text"
                       name="ifsc_code"
                       label="Bank IFSC Code"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      value={form?.ifsc_code}
+                      serverError={errors?.ifsc_code}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -482,8 +493,8 @@ function VendorForm(props) {
                       type="text"
                       name="aadhar_no"
                       label="Aadhar Number"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      value={form?.aadhar_no}
+                      serverError={errors?.aadhar_no}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}
@@ -492,23 +503,10 @@ function VendorForm(props) {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
-                      name="pan_no"
+                      name="pancard_no"
                       label="PAN Number"
-                      // value={form?.address}
-                      // serverError={errors?.address}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="gst_no"
-                      label="GST Number"
-                      // value={form?.address}
-                      // serverError={errors?.address}
+                      value={form?.pancard_no}
+                      serverError={errors?.pancard_no}
                       variant="outlined"
                       onChange={handleChange}
                       rows={4}

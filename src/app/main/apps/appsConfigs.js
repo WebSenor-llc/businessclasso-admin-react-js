@@ -15,8 +15,12 @@ import RoleConfig from "../role/roleConfigs";
 import AdminUsersConfig from "../admin-users/adminUsersConfig";
 import VendorConfig from "../vendors/vendorConfigs";
 import CustomerConfig from "../customers/customerConfig";
+import ManageCommissionConfig from "../manage-commission/manageCommissionConfig";
+import AdvertisementConfig from "../advertisement/advertisementConfig";
 
 const appsConfigs = [
+  AdvertisementConfig,
+  ManageCommissionConfig,
   CustomerConfig,
   VendorConfig,
   AdminUsersConfig,

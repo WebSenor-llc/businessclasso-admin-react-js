@@ -28,7 +28,7 @@ const VendorConfig = {
       path: "/apps/vendor-view/:vendor_id",
       element: <VendorView />,
     },
-    {
+    { 
       path: "/apps/vendor-store/:store_id",
       element: <VendorStoreView />,
     },

@@ -4,7 +4,7 @@ import AdminUserForm from "./form/AdminUserForm";
 
 const AdminUsersConfig = {
   settings: {
-    laylout: {
+    layout: {
       config: {},
     },
   },

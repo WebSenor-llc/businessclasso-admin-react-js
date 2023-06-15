@@ -9,12 +9,14 @@ import {
   CardHeader,
   Icon,
   IconButton,
+  Paper,
   Typography,
   useTheme,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
+import VendorStoreStatistics from "./VendorStoreStatistics";
 
 function VendorStoreView() {
   const theme = useTheme();
@@ -30,7 +32,7 @@ function VendorStoreView() {
   const getStoreDetails = () => {
     setLoading(true);
     apiService
-      .getVendorStorebByID(store_id)
+      .getVendorStoreByID(store_id)
       .then((res) => {
         if (res.code === 200) {
           setStoreData(res?.data);
@@ -46,8 +48,6 @@ function VendorStoreView() {
   useEffect(() => {
     getStoreDetails();
   }, []);
-
-  console.log(storeData);
 
   return (
     <FusePageCarded
@@ -93,44 +93,45 @@ function VendorStoreView() {
           <FuseLoading />
         ) : (
           <>
-            <div>
+            <div className="bg-[#f1f5f9]">
+              <VendorStoreStatistics />
+
               <Card>
                 <CardContent>
-                  <Typography sx={{ mb: 1.5 }} variant="h5" component="div">
-                    Vendor Store Information
-                  </Typography>
-
-                  <div className="grid gap-10 lg:grid-cols-3">
-                    <div className="grid grid-cols-1 border">
-                      {storeData?.business_logo_src ? (
-                        <img
-                          src={storeData?.business_logo_src}
-                          alt=""
-                          className="w-full h-full"
-                        />
-                      ) : (
-                        <Avatar
-                          variant="rounded"
-                          className={"mx-auto h-full w-full"}
-                        />
-                      )}
-                    </div>
-                    <div className="lg:col-span-2">
-                      <Card>
-                        <CardHeader
-                          title="Basic Information"
-                          className="bg-[#f1f5f9] text-gray-800 font-medium"
-                          action={
-                            <IconButton onClick={() => handleNavigate(2)}>
-                              <Create
-                                id="edit"
-                                className="cursor-pointer text-gray-800"
+                  <div className="grid gap-10 lg:grid-cols-1">
+                    <Card>
+                      <CardHeader
+                        title="Basic Information"
+                        className="bg-[#f1f5f9] text-gray-800 font-medium"
+                        action={
+                          <IconButton
+                            onClick={() => handleNavigate(storeData?.id)}
+                          >
+                            <Create
+                              id="edit"
+                              className="cursor-pointer text-gray-800"
+                            />
+                          </IconButton>
+                        }
+                      />
+                      <CardContent>
+                        <div className="grid md:grid-cols-3 gap-10">
+                          <div className="grid grid-cols-1">
+                            {storeData?.business_logo_src ? (
+                              <img
+                                src={storeData?.business_logo_src}
+                                alt=""
+                                className="w-full h-full"
                               />
-                            </IconButton>
-                          }
-                        />
-                        <CardContent>
-                          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
+                            ) : (
+                              <Avatar
+                                variant="rounded"
+                                className={"mx-auto h-full w-full"}
+                              />
+                            )}
+                          </div>
+
+                          <div className="col-span-2 grid lg:grid-cols-2 md:grid-cols-2 px-10">
                             <div className="mb-16">
                               <Typography className="font-medium">
                                 Store ID
@@ -205,11 +206,7 @@ function VendorStoreView() {
                               </Typography>
                               <Typography>{storeData?.working_days}</Typography>
                             </div>
-                          </div>
 
-                          <Typography variant="h6">Bank Details</Typography>
-
-                          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2 mt-6">
                             <div className="mb-16">
                               <Typography className="font-medium">
                                 Account Holder Name
@@ -246,9 +243,9 @@ function VendorStoreView() {
                               </Typography>
                             </div>
                           </div>
-                        </CardContent>
-                      </Card>
-                    </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 </CardContent>
               </Card>

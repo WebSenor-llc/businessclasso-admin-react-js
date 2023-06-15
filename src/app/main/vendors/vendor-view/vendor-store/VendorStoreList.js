@@ -1,4 +1,7 @@
-import { Card, CardContent, Typography } from "@mui/material";
+import { Card, CardContent, Typography,Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,Button,AppBar,Toolbar } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -6,6 +9,9 @@ import { Create } from "@mui/icons-material";
 import { useNavigate, useParams } from "react-router-dom";
 import { Tooltip } from "@mui/material";
 import { useState } from "react";
+import apiService from "src/app/services/apiService/apiService";
+import store from "app/store";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 const cols = [
   {
@@ -49,7 +55,10 @@ const cols = [
 function VendorStoreList() {
   const { vendor_id } = useParams();
   const navigate = useNavigate();
+  const [rowData, setRowData] = useState(null)
+  const [loading, setLoading] = useState(false)
   const [tableData, setTableData] = useState(null);
+  const [openDeleteModal, setOpenDeleteModal] = useState(false)
 
   const onGetTableData = (childData) => {
     setTableData(childData);
@@ -64,10 +73,72 @@ function VendorStoreList() {
     navigate("/apps/vendor-store/" + rowData.store[0].id);
   }
 
-  function pageDeleteProps(rowData) {}
+  function pageDeleteProps(data) {
+    setRowData(data)
+    setOpenDeleteModal(true)
+  }
+
+  function handleDelete(){
+    setLoading(true)
+
+    apiService.deleteRowData('vendor-store-delete',rowData?.store[0]?.id).then(res => {
+      if(res.data.code === 200){
+        setLoading(false)
+        store.dispatch(
+          showMessage({ message: res.data.message, variant: "success" })
+        );
+      }else if (res.code === 422) {
+        setLoading(false)
+        setOpenDeleteModal(false);
+        store.dispatch(
+          showMessage({ message: res.message, variant: "error" })
+        );
+      }
+    })
+  }
 
   return (
     <div className="mt-16">
+      <Dialog
+        open={openDeleteModal}
+        onClose={() => setOpenDeleteModal(false)}
+        fullWidth
+        maxWidth="sm"
+      >
+        <AppBar position="static" elevation={1}>
+          <Toolbar className="flex w-full">
+            <Typography variant="subtitle1" color="inherit">
+              Delete Confirmation
+            </Typography>
+          </Toolbar>
+        </AppBar>
+
+        <DialogContent classes={{ root: "p-20" }}>
+          <DialogContentText id="alert-dialog-slide-description">
+            Are you sure you want to delete?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            className="normal-case whitespace-no-wrap"
+            variant="contained"
+            onClick={() => setOpenDeleteModal(false)}
+            color="primary"
+          >
+            Close
+          </Button>
+          <Button
+            onClick={handleDelete}
+            className="normal-case whitespace-no-wrap"
+            variant="contained"
+            color="secondary"
+            disabled={loading}  
+          >
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
+
       <Card>
         <CardContent>
           <div className="flex justify-between items-center">

@@ -1533,7 +1533,9 @@ function ListTable(props) {
     return(<React.Fragment>
       {props.deleteRowDataAction && (
         <React.Fragment>
-          <slot onClick={() => onProps(data, "delete-row-data")}>
+          <slot onClick={() => 
+            onProps(data, "delete-row-data")
+          }>
             {props.deleteRowDataAction}
           </slot>
         </React.Fragment>
@@ -1772,7 +1774,7 @@ function ListTable(props) {
                 <React.Fragment>
                   {propsFilter && (
                     <React.Fragment>
-                      {!isShowFilter && (
+                      {/* {!isShowFilter && (
                         <React.Fragment>
                           <Button
                             className="float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
@@ -1784,7 +1786,7 @@ function ListTable(props) {
                             Show Filters
                           </Button>
                         </React.Fragment>
-                      )}
+                      )} */}
                       {isShowFilter && (
                         <React.Fragment>
                           <Button
@@ -2390,17 +2392,17 @@ function ListTable(props) {
                                           value = "false";
                                         }
                                       }
-                                      if(col.vendorStore) {
+                                      if(col?.vendorStore) {
                                         if (name.indexOf("[0]") < 0) {
                                           value = n[name];
                                          } else {
                                            let fields = name.split("[0]");
                                            
-                                           if (fields.length === 2) {
+                                           if (fields?.length === 2) {
                                              value = n[fields[0]]
                                              ? n[fields[0]][0][fields[1]]
                                              : "";
-                                         } else if (fields.length === 3) {
+                                         } else if (fields?.length === 3) {
                                            if (n[fields[0]]) {
                                              value = n[fields[0]][fields[1]]
                                                ? n[fields[0]][fields[1]][

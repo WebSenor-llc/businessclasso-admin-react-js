@@ -642,6 +642,38 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getStoreStatistics = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("store-statistics/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getVendorStatistics = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("vendor-dashboard-statistics/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   updateCustomer = (id, form) => {
     return new Promise((resolve, reject) => {
       http.post("customer/" + id, form).then((response) => {
@@ -670,7 +702,7 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getVendorStorebByID = (id) => {
+  getVendorStoreByID = (id) => {
     return new Promise((resolve, reject) => {
       http.get("vendor-store-by/" + id).then((response) => {
         if (response.code === 200) {
@@ -690,6 +722,7 @@ class ApiService extends FuseUtils.EventEmitter {
     return new Promise((resolve, reject) => {
       http.post("vendor-store-create/" + id, form).then((response) => {
         if (response.code === 200) {
+          resolve(response);
           store.dispatch(
             showMessage({
               message: "Store Created Successfully",
@@ -701,7 +734,7 @@ class ApiService extends FuseUtils.EventEmitter {
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
-          reject(response)
+          reject(response);
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
           );
@@ -709,6 +742,97 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   };
+
+  updateVendorStore = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("vendor-store-update", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Store Update Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  };
+
+  addMasterCommission(form) {
+    return new Promise((resolve, reject) => {
+      http.post("master-commission", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Commission Created Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  }
+
+  getMasterCommission = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("master-commission/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updateMasterCommission = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("master-commission/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Commission Update Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  }
 
   deleteRowData = (url, id) => {
     return new Promise((resolve, reject) => {

@@ -88,6 +88,34 @@ const navigationConfig = [
     type: "divider",
   },
   {
+    id: "advertisement",
+    title: "Manage Advertisement",
+    subtitle: "Manage Advertisement",
+    type: "group",
+    icon: "heroicons-outline:home",
+    translate: "MANAGE ADVERTISEMENT",
+    children: [
+      {
+        id: "advertisement.commission",
+        title: "Manage Commission",
+        type: "item",
+        icon: "heroicons-outline:currency-rupee",
+        url: "/apps/manage-commission/list",
+      },
+      {
+        id: "advertisement.adv",
+        title: "Advertisement",
+        type: "item",
+        icon: "heroicons-outline:advertisement",
+        url: "/apps/advertisement/list",
+      },
+    ],
+  },
+  {
+    id: "divider-4",
+    type: "divider",
+  },
+  {
     id: "auth",
     title: "Auth",
     type: "group",

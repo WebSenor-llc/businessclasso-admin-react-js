@@ -99,6 +99,49 @@ function VendorStoreForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const getVendorStoreDetails = () => {
+    setLoading(true);
+
+    apiService
+      .getVendorStoreByID(store_id)
+      .then((res) => {
+        if (res.code === 200) {
+          setForm({
+            address: res?.data?.address?.address,
+            city: {
+              id: res?.data?.address?.cities?.id || "",
+              name: res?.data?.address?.cities?.name || "",
+            },
+            state: {
+              id: res?.data?.address?.states?.id || "",
+              name: res?.data?.address?.states?.name || "",
+            },
+            pincode: res?.data?.address?.pincode,
+            business_mobile: res?.data?.business_mobile,
+            business_name: res?.data?.business_name,
+            business_type: res?.data?.business_type,
+            gst_no: res?.data?.gst_no,
+            monthly_turnover: res?.data?.monthly_turnover,
+            working_days: res?.data?.working_days,
+            working_time: res?.data?.working_time,
+            account_number: res?.data?.bank?.account_number,
+            account_holder_name: res?.data?.bank?.account_holder_name,
+            bank_name: res?.data?.bank?.bank_name,
+            ifsc_code: res?.data?.bank?.ifsc_code,
+            email: res?.data?.email,
+          });
+          setlink(res?.data?.business_logo_src);
+        }
+      })
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    if (store_id) {
+      getVendorStoreDetails();
+    }
+  }, []);
+
   const handleSubmit = async () => {
     setLoading(true);
     const _form = new FormData();
@@ -114,7 +157,7 @@ function VendorStoreForm() {
         _form.append("whatsapp_number", form[value]);
       } else if (value === "business_logo_src") {
         if (isUpload) {
-          _form.append("business_logo_src", form.profile_image);
+          _form.append("business_logo", form.business_logo_src);
         } else {
         }
       } else {
@@ -123,19 +166,39 @@ function VendorStoreForm() {
     }
 
     if (store_id) {
-      console.log("update - store");
+      _form.append("id", store_id);
+
+      await apiService
+        .updateVendorStore(_form)
+        .then((res) => {
+          if (res.code === 200) {
+            navigate(-1);
+            dispatch(
+              showMessage({
+                message: "Store Updated Successfully",
+                variant: "success",
+              })
+            );
+          }
+        })
+        .catch((error) => {
+          if (error.code === 422) {
+            setErrors(error.errors);
+          }
+        })
+        .finally(() => setLoading(false));
     } else {
       await apiService
         .addVendorStore(current_vendor_id, _form)
         .then((res) => {
           if (res.code === 200) {
+            navigate(-1);
             dispatch(
               showMessage({
                 message: "Store Created Successfully",
                 variant: "success",
               })
             );
-            handleNavigateBack();
           }
         })
         .catch((error) => {
@@ -400,9 +463,10 @@ function VendorStoreForm() {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       label="GST Number"
-                      name="gst_number"
+                      name="gst_no"
                       type="text"
                       value={form?.gst_no}
+                      serverError={errors?.address}
                       onChange={handleChange}
                       variant="outlined"
                       required
@@ -459,7 +523,7 @@ function VendorStoreForm() {
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       label="Pincode"
-                      type="number"
+                      type="text"
                       name="pincode"
                       serverError={errors?.pincode}
                       required
