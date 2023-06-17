@@ -1,20 +1,54 @@
 import React, { useState } from "react";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ListTable from "app/shared-components/table/ListTable";
 
-const cols = [];
+const cols = [
+  {
+    id: "campaign_name",
+    align: "left",
+    disablePadding: false,
+    label: "Capaign Name",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "remaining_budget",
+    align: "left",
+    disablePadding: false,
+    label: "Remaining Budget",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "postpaid_budget",
+    align: "left",
+    disablePadding: false,
+    label: "Postpaid Budget",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "postpaid_remaining_budget",
+    align: "left",
+    disablePadding: false,
+    label: "Postpaid Remaining Budget",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "ad_type",
+    align: "left",
+    disablePadding: false,
+    label: "Ad Type",
+    sort: false,
+    showInFilter: true,
+  },
+];
 
 function AdvertisementList() {
-  const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
-
-  function pageEditProps(rowData) {
-    navigate("/apps/update-advertisement/" + rowData?.id);
-  }
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -34,27 +68,20 @@ function AdvertisementList() {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader
-              title={"Advertisements"}
-              action={"/apps/advertisement/form"}
-            />
+            <CommonListHeader title={"Advertisements"} />
           </React.Fragment>
         }
         content={
-          <ListTable
-            propsFilter={true}
-            cols={cols}
-            onGetTableData={onGetTableData}
-            resource={"master-commission"}
-            editRoleAction={
-              <Create
-                id="edit"
-                className="cursor-pointer text-gray-800"
-                onGetProps={pageEditProps}
-              />
-            }
-            actionLength={2}
-          />
+          <div className="px-6">
+            <ListTable
+              propsFilter={true}
+              isCheckbox={false}
+              cols={cols}
+              onGetTableData={onGetTableData}
+              resource={"advertisement?status=Publish"}
+              actionLength={2}
+            />
+          </div>
         }
       />
     </React.Fragment>

@@ -28,6 +28,7 @@ import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
 import { submitSetCity } from "src/app/auth/store/loginSlice";
 import clsx from "clsx";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 
 function VendorStoreForm() {
   const theme = useTheme();
@@ -218,48 +219,12 @@ function VendorStoreForm() {
         header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
       }}
       header={
-        <div
-          className="flex items-center justify-between flex-1 w-full space-y-8 sm:space-y-0 
-            py-32 px-24 md:px-32"
-        >
-          <div className="flex flex-col items-start max-w-full">
-            <FuseAnimate animation="transition.slideRightIn" delay={300}>
-              <div
-                className="flex items-center normal-case sm:mb-12"
-                role="button"
-                color="inherit"
-                onClick={handleNavigateBack}
-              >
-                <Icon className="text-20">
-                  {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
-                </Icon>
-                <span className="mx-4">Back To Vendor Overview</span>
-              </div>
-            </FuseAnimate>
-
-            <div className="flex items-center max-w-full">
-              <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
-                <FuseAnimate animation="transition.slideLeftIn" delay={300}>
-                  <Typography className="truncate font-medium text-16 sm:text-20">
-                    {store_id ? "Update " : "Create "}Store
-                  </Typography>
-                </FuseAnimate>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <Button
-              className="whitespace-nowrap mx-4"
-              variant="contained"
-              color="secondary"
-              onClick={handleSubmit}
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
-        </div>
+        <CommonFormHeader
+          handleSubmit={handleSubmit}
+          title={"Store"}
+          id={store_id}
+          navigateBack={handleNavigateBack}
+        />
       }
       content={
         loading ? (

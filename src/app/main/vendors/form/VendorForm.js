@@ -1,4 +1,3 @@
-import FuseAnimate from "@fuse/core/FuseAnimate/FuseAnimate";
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
@@ -10,11 +9,8 @@ import {
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
 import { useForm } from "@fuse/hooks";
 import {
-  Button,
-  Icon,
   Tab,
   Tabs,
-  Typography,
   useTheme,
   MenuItem,
 } from "@mui/material";
@@ -23,13 +19,13 @@ import store from "app/store/index";
 import Formsy from "formsy-react";
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import {  useNavigate, useParams } from "react-router-dom";
 import { submitSetCity } from "src/app/auth/store/loginSlice";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import apiService from "src/app/services/apiService/apiService";
 import commonUtils from "src/utils/commonUtils";
 
-function VendorForm(props) {
-  const theme = useTheme();
+function VendorForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { vendor_id } = useParams();
@@ -198,49 +194,12 @@ function VendorForm(props) {
         header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
       }}
       header={
-        <div
-          className="flex items-center justify-between flex-1 w-full space-y-8 sm:space-y-0 
-            py-32 px-24 md:px-32"
-        >
-          <div className="flex flex-col items-start max-w-full">
-            <FuseAnimate animation="transition.slideRightIn" delay={300}>
-              <Typography
-                className="flex items-center normal-case sm:mb-12"
-                role="button"
-                color="inherit"
-                component={Link}
-                to={"/apps/vendor/list"}
-              >
-                <Icon className="text-20">
-                  {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
-                </Icon>
-                <span className="mx-4">Back To List</span>
-              </Typography>
-            </FuseAnimate>
-
-            <div className="flex items-center max-w-full">
-              <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
-                <FuseAnimate animation="transition.slideLeftIn" delay={300}>
-                  <Typography className="truncate font-medium text-16 sm:text-20">
-                    {vendor_id ? "Update " : "Add "}Vendor
-                  </Typography>
-                </FuseAnimate>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <Button
-              className="whitespace-nowrap mx-4"
-              variant="contained"
-              color="secondary"
-              onClick={handleSubmit}
-              type="submit"
-            >
-              Save
-            </Button>
-          </div>
-        </div>
+        <CommonFormHeader
+          handleSubmit={handleSubmit}
+          redirectUrl={"/apps/vendor/list"}
+          title={"Vendor"}
+          id={vendor_id}
+        />
       }
       content={
         loading ? (

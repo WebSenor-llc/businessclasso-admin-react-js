@@ -105,9 +105,46 @@ const navigationConfig = [
       {
         id: "advertisement.adv",
         title: "Advertisement",
-        type: "item",
+        type: "collapse",
         icon: "heroicons-outline:advertisement",
-        url: "/apps/advertisement/list",
+        children: [
+          {
+            id: "advertisement.adv",
+            title: "Create Ads",
+            type: "item",
+            url: "/apps/create-ad/form",
+          },
+          {
+            id: "advertisement.adv",
+            title: "Ongoing Ads",
+            type: "item",
+            url: "/apps/advertisement/list",
+          },
+          {
+            id: "advertisement.rprt",
+            title: "Reported Ads",
+            type: "item",
+            url: "/apps/reported-ad/list",
+          },
+          {
+            id: "advertisement.stp",
+            title: "Stop/Pause Ads",
+            type: "item",
+            url: "/apps/stop-pause-ad/list",
+          },
+          {
+            id: "advertisement.hide",
+            title: "Hide Review",
+            type: "item",
+            url: "/apps/hide-review/list",
+          },
+          {
+            id: "advertisement.history",
+            title: "Ad History",
+            type: "item",
+            url: "/apps/ad-history/list",
+          },
+        ],
       },
     ],
   },

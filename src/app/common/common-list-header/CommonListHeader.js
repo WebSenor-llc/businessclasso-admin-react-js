@@ -48,21 +48,23 @@ function CommonListHeader(props) {
             // onChange={(ev) => dispatch(setProductsSearchText(ev))}
           />
         </Paper>
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
-        >
-          <Button
-            className=""
-            component={Link}
-            to={props?.action}
-            variant="contained"
-            color="secondary"
-            startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+        {props?.action && (
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
           >
-            Add
-          </Button>
-        </motion.div>
+            <Button
+              className=""
+              component={Link}
+              to={props?.action}
+              variant="contained"
+              color="secondary"
+              startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+            >
+              Add
+            </Button>
+          </motion.div>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 const AppConfig = {
-	apiUrl: 'http://business-class.servepratham.com/api/admin',
+	apiUrl: 'https://business-class.servepratham.com/api/admin',
 	firebaseUrl: 'https://fcm.googleapis.com/fcm/',
 	localAppKey: 'access_token',
 	localRoleKey: 'role',

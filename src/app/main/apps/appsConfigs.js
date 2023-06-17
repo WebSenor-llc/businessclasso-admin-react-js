@@ -17,8 +17,18 @@ import VendorConfig from "../vendors/vendorConfigs";
 import CustomerConfig from "../customers/customerConfig";
 import ManageCommissionConfig from "../manage-commission/manageCommissionConfig";
 import AdvertisementConfig from "../advertisement/advertisementConfig";
+import ReportedAdConfig from "../reported-ad/reportedAdConfig";
+import CreateAdConfig from "../create-ad/createAdConfig";
+import StopPauseAdConfig from "../stop-pause-ad/stopPauseAdConfig";
+import HideReviewConfig from "../hide-review/hideReviewConfig";
+import AdHistoryConfig from "../ad-history/adHistoryConfig";
 
 const appsConfigs = [
+  AdHistoryConfig,
+  HideReviewConfig,
+  StopPauseAdConfig,
+  CreateAdConfig,
+  ReportedAdConfig,
   AdvertisementConfig,
   ManageCommissionConfig,
   CustomerConfig,

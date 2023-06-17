@@ -4383,8 +4383,8 @@ function ListTable(props) {
               "aria-label": "Next Page",
             }}
             rowsPerPageOptions={[5, 10, 15, 25, 50, 100]}
-            onChangePage={handleChangePage}
-            onChangeRowsPerPage={handleChangeRowsPerPage}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </React.Fragment>
       )}
