@@ -852,12 +852,44 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getMetaCategory = (type) => {
+    return new Promise((resolve, reject) => {
+      http.get(`get-meta-category?type=${type}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getCommissionRate = (type) => {
+    return new Promise((resolve, reject) => {
+      http.get(`commission-rate?type=${type}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+
   updateReview = (form) => {
     return new Promise((resolve, reject) => {
       http.post("hide-review-request-update", form).then((response) => {
         if (response) {
           if (response.code === 200) {
-            resolve(response);
+            resolve(response.data);
           } else if (response.code === 504) {
             store.dispatch(
               showMessage({ message: response.message, variant: "error" })

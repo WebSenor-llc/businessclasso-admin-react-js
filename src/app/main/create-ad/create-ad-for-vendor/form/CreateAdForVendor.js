@@ -1,29 +1,107 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import { Button, Step, StepLabel, Stepper } from "@mui/material";
 import BasicInformation from "../steps/BasicInformation";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
-import { Preview } from "@mui/icons-material";
+import Preview from "../steps/Preview";
 import { useForm } from "@fuse/hooks";
+import Formsy from "formsy-react";
+import apiService from "src/app/services/apiService/apiService";
 
 const steps = ["Basic Information", "Advertisement Filters", "Preview"];
 
 function CreateAdForVendorForm() {
   const [loading, setLoading] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+  const [occupationData, setOccupationData] = useState([]);
+  const [incomeGroupData, setIncomeGroupData] = useState([]);
+  const [religionData, setReligionData] = useState([]);
+  const [interestsData, setInterestsData] = useState([]);
   const [errors, setErrors] = useState(null);
+  const [media, setMedia] = useState([]);
   const { form, setForm } = useForm({
     ad_type: "",
-    total_budget: "",
+    total_budget: "0",
     campaign_name: "",
     campaign_description: "",
+    category: "",
     caption: "",
+    gender: "",
+    viewers: "0",
   });
 
+  const getOccupationData = () => {
+    setLoading(true);
+    apiService
+      .getMetaCategory("occupation")
+      .then((res) => {
+        if (res?.data?.status === 200) {
+          setOccupationData(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
+  };
+
+  const getIncomeGroupData = () => {
+    setLoading(true);
+    apiService
+      .getMetaCategory("income group")
+      .then((res) => {
+        if (res?.data?.status === 200) {
+          setIncomeGroupData(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
+  };
+
+  const getReligionData = () => {
+    setLoading(true);
+    apiService
+      .getMetaCategory("religion")
+      .then((res) => {
+        if (res?.data?.status === 200) {
+          setReligionData(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
+  };
+
+  const getInterestData = () => {
+    setLoading(true);
+    apiService
+      .getMetaCategory("Interests")
+      .then((res) => {
+        if (res?.data?.status === 200) {
+          setInterestsData(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    getOccupationData();
+    getIncomeGroupData();
+    getReligionData();
+    getInterestData();
+  }, []);
+
   const handleNext = () => {
-    // setActiveStep((prev) => prev + 1);
+    setActiveStep((prev) => prev + 1);
+    console.log(form);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prev) => prev - 1);
+  };
+
+  const handleUploadAd = () => {
+    console.log(form);
   };
 
   return (
@@ -33,13 +111,18 @@ function CreateAdForVendorForm() {
         contentCard: "overflow-hidden",
         header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
       }}
-      header={<CommonFormHeader title={"Create Ad For Vendor"} />}
+      header={
+        <CommonFormHeader
+          hideSaveButton={true}
+          title={"Create Ad For Vendor"}
+        />
+      }
       content={
         loading ? (
           <FuseLoading />
         ) : (
           <React.Fragment>
-            <div className="p-24">
+            <div className="p-24 h-full overflow-y-auto">
               <Stepper activeStep={activeStep}>
                 {steps.map((item, index) => {
                   return (
@@ -87,20 +170,51 @@ function CreateAdForVendorForm() {
               </Stepper>
 
               <div className="p-10">
-                {activeStep == 0 ? (
-                  <BasicInformation form={form} setForm={setForm} />
-                ) : null}
-                {activeStep == 1 ? <AdvertisementFilters /> : null}
-                {activeStep == 1 ? <Preview /> : null}
+                <Formsy
+                  // onValidSubmit={handleSubmit}
+                  className="flex flex-col justify-center w-full"
+                >
+                  {activeStep == 0 ? (
+                    <BasicInformation
+                      form={form}
+                      setForm={setForm}
+                      media={media}
+                      setMedia={setMedia}
+                    />
+                  ) : null}
+
+                  {activeStep == 1 ? (
+                    <AdvertisementFilters
+                      form={form}
+                      setForm={setForm}
+                      incomeGroupData={incomeGroupData}
+                      interestsData={interestsData}
+                      religionData={religionData}
+                      occupationData={occupationData}
+                    />
+                  ) : null}
+
+                  {activeStep == 2 ? <Preview /> : null}
+                </Formsy>
               </div>
 
-              <div className="mt-5 flex justify-end">
+              <div className="mt-5 flex gap-10 justify-end">
+                {activeStep !== 0 ? (
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    onClick={handleBack}
+                  >
+                    Back
+                  </Button>
+                ) : null}
+
                 <Button
                   variant="contained"
                   color="secondary"
-                  onClick={handleNext}
+                  onClick={activeStep === 2 ? handleUploadAd : handleNext}
                 >
-                  {activeStep === 3 ? "Finish" : "Next"}
+                  {activeStep === 2 ? "Finish" : "Next"}
                 </Button>
               </div>
             </div>

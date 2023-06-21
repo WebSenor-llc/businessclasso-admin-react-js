@@ -11,7 +11,7 @@ function CommonFormHeader(props) {
           py-32 px-24 md:px-32"
     >
       <div className="flex flex-col items-start max-w-full">
-        {(props?.redirectUrl || props?.navigateBack) ? (
+        {props?.redirectUrl || props?.navigateBack ? (
           <FuseAnimate animation="transition.slideRightIn" delay={300}>
             <Typography
               className="flex items-center normal-case sm:mb-12"
@@ -41,17 +41,19 @@ function CommonFormHeader(props) {
         </div>
       </div>
 
-      <div>
-        <Button
-          className="whitespace-nowrap mx-4"
-          variant="contained"
-          color="secondary"
-          onClick={props?.handleSubmit}
-          type="submit"
-        >
-          Save
-        </Button>
-      </div>
+      {!props?.hideSaveButton && (
+        <div>
+          <Button
+            className="whitespace-nowrap mx-4"
+            variant="contained"
+            color="secondary"
+            onClick={props?.handleSubmit}
+            type="submit"
+          >
+            Save
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
