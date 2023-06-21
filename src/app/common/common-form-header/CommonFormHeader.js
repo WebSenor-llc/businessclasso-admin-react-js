@@ -11,21 +11,23 @@ function CommonFormHeader(props) {
           py-32 px-24 md:px-32"
     >
       <div className="flex flex-col items-start max-w-full">
-        <FuseAnimate animation="transition.slideRightIn" delay={300}>
-          <Typography
-            className="flex items-center normal-case sm:mb-12"
-            role="button"
-            color="inherit"
-            component={Link}
-            to={props?.redirectUrl}
-            onClick={props?.navigateBack}
-          >
-            <Icon className="text-20">
-              {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
-            </Icon>
-            <span className="mx-4">Back To List</span>
-          </Typography>
-        </FuseAnimate>
+        {(props?.redirectUrl || props?.navigateBack) ? (
+          <FuseAnimate animation="transition.slideRightIn" delay={300}>
+            <Typography
+              className="flex items-center normal-case sm:mb-12"
+              role="button"
+              color="inherit"
+              component={Link}
+              to={props?.redirectUrl}
+              onClick={props?.navigateBack}
+            >
+              <Icon className="text-20">
+                {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
+              </Icon>
+              <span className="mx-4">Back To List</span>
+            </Typography>
+          </FuseAnimate>
+        ) : null}
 
         <div className="flex items-center max-w-full">
           <div className="flex flex-col min-w-0 mx-8 sm:mc-16">

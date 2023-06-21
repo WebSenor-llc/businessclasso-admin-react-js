@@ -1,9 +1,9 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { useState } from "react";
+import React, { useState } from "react";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 
-function CreateAdForm() {
+function CreateAdForAdminForm() {
   const [loading, setLoading] = useState(false);
 
   return (
@@ -16,13 +16,12 @@ function CreateAdForm() {
       header={
         <CommonFormHeader
           // handleSubmit={handleSubmit}
-          redirectUrl={"/apps/advertisement/list"}
-          title={"Advertisement"}
+          title={"Create Ad For Admin"}
         />
       }
-      content={loading ? <FuseLoading /> : <>Create Advertisement</>}
+      content={loading ? <FuseLoading /> : <>Create Ad for Admin</>}
     />
   );
 }
 
-export default CreateAdForm;
+export default CreateAdForAdminForm;

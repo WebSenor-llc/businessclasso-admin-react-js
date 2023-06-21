@@ -1,4 +1,6 @@
-const { default: CreateAdForm } = require("./form/CreateAdForm");
+import CreateAdForAdminForm from "./create-ad-for-admin/form/CreateAdForAdminForm";
+import CreateAdForVendorForm from "./create-ad-for-vendor/form/CreateAdForVendor";
+import FlashAd from "./flash-ad/FlashAd";
 
 const CreateAdConfig = {
   settings: {
@@ -8,8 +10,16 @@ const CreateAdConfig = {
   },
   routes: [
     {
-      path: "/apps/create-ad/form",
-      element: <CreateAdForm />,
+      path: "/apps/create-ad-for-admin/form",
+      element: <CreateAdForAdminForm />,
+    },
+    {
+      path: "/apps/create-ad-for-vendor/form",
+      element: <CreateAdForVendorForm />,
+    },
+    {
+      path: "/apps/flash-ad",
+      element: <FlashAd />,
     },
   ],
 };

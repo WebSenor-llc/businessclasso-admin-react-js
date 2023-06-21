@@ -807,7 +807,7 @@ class ApiService extends FuseUtils.EventEmitter {
         }
       });
     });
-  }
+  };
 
   updateMasterCommission = (id, form) => {
     return new Promise((resolve, reject) => {
@@ -832,7 +832,43 @@ class ApiService extends FuseUtils.EventEmitter {
         }
       });
     });
-  }
+  };
+
+  updateReportedAd = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("reported-ads-update", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updateReview = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("hide-review-request-update", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            reject(response);
+          }
+        }
+      });
+    });
+  };
 
   deleteRowData = (url, id) => {
     return new Promise((resolve, reject) => {

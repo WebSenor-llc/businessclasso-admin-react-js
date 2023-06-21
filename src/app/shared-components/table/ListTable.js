@@ -2098,16 +2098,16 @@ function ListTable(props) {
                                       ) {
                                       } else {
                                         name = col.id;
-                                        if (name.indexOf(".") < 0) {
+                                        if (name?.indexOf(".") < 0) {
                                           value = n[name];
                                         } else {
-                                          let fields = name.split(".");
+                                          let fields = name?.split(".");
 
-                                          if (fields.length === 2) {
+                                          if (fields?.length === 2) {
                                             value = n[fields[0]]
                                               ? n[fields[0]][fields[1]]
                                               : "";
-                                          } else if (fields.length === 3) {
+                                          } else if (fields?.length === 3) {
                                             if (n[fields[0]]) {
                                               value = n[fields[0]][fields[1]]
                                                 ? n[fields[0]][fields[1]][

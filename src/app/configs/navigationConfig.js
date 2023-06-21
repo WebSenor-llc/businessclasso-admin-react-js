@@ -89,8 +89,8 @@ const navigationConfig = [
   },
   {
     id: "advertisement",
-    title: "Manage Advertisement",
-    subtitle: "Manage Advertisement",
+    title: "Manage Advertisements",
+    subtitle: "Manage Advertisements",
     type: "group",
     icon: "heroicons-outline:home",
     translate: "MANAGE ADVERTISEMENT",
@@ -109,10 +109,29 @@ const navigationConfig = [
         icon: "heroicons-outline:advertisement",
         children: [
           {
-            id: "advertisement.adv",
+            id: "advertisement.create",
             title: "Create Ads",
-            type: "item",
-            url: "/apps/create-ad/form",
+            type: "collapse",
+            children: [
+              {
+                id: "create-ad.admin",
+                title: "Create Ad For Admin",
+                type: "item",
+                url: "/apps/create-ad-for-admin/form",
+              },
+              {
+                id: "create-ad.vendor",
+                title: "Create Ad For Vendor",
+                type: "item",
+                url: "/apps/create-ad-for-vendor/form",
+              },
+              {
+                id: "create-ad.flash",
+                title: "Flash Ads",
+                type: "item",
+                url: "/apps/flash-ad",
+              },
+            ],
           },
           {
             id: "advertisement.adv",
@@ -127,10 +146,16 @@ const navigationConfig = [
             url: "/apps/reported-ad/list",
           },
           {
-            id: "advertisement.stp",
-            title: "Stop/Pause Ads",
+            id: "advertisement.stop",
+            title: "Stopped Ads",
             type: "item",
-            url: "/apps/stop-pause-ad/list",
+            url: "/apps/stopped-ad/list",
+          },
+          {
+            id: "advertisement.pause",
+            title: "Paused Ads",
+            type: "item",
+            url: "/apps/paused-ad/list",
           },
           {
             id: "advertisement.hide",
@@ -150,6 +175,19 @@ const navigationConfig = [
   },
   {
     id: "divider-4",
+    type: "divider",
+  },
+  {
+    id: "app-settings",
+    title: "App Settings",
+    subtitle: "Manage App Settings",
+    type: "group",
+    icon: "heroicons-outline:settings",
+    translate: "APP SETTINGS",
+    children: [{}],
+  },
+  {
+    id: "divider-5",
     type: "divider",
   },
   {
