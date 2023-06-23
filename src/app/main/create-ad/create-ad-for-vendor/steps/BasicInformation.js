@@ -2,7 +2,7 @@ import FuseSvgIcon from "@fuse/core/FuseSvgIcon/FuseSvgIcon";
 import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
 import { Box } from "@mui/material";
 import { lighten } from "@mui/material/styles";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import CancelIcon from "@mui/icons-material/Cancel";
 import apiService from "src/app/services/apiService/apiService";
 
@@ -18,12 +18,20 @@ const category_options = [
   { id: "Both", name: "Both" },
 ];
 
-function BasicInformation({ form, setForm, media, setMedia }) {
+function BasicInformation({
+  form,
+  setForm,
+  media,
+  setMedia,
+  errors,
+  setErrors,
+}) {
   const [isBannerUpload, setIsBannerUpload] = useState(false);
+  const [adType, setAdType] = useState("");
 
-  const getAdRate = async (type) => {
+  const getAdRate = async () => {
     await apiService
-      .getCommissionRate(type)
+      .getCommissionRate(adType)
       .then((res) => {
         if (res?.code === 200) {
           const view = res?.data?.data?.find(
@@ -36,9 +44,15 @@ function BasicInformation({ form, setForm, media, setMedia }) {
       .catch((error) => console.log(error));
   };
 
+  useEffect(() => {
+    if (adType !== "") {
+      getAdRate(adType);
+    }
+  }, [adType]);
+
   const handleDropdownChange = (name, data) => {
     if (name === "ad_type") {
-      getAdRate(data?.id);
+      setAdType(data?.id);
 
       if (data.id === "Banner" || data?.id === "Banners") {
         setIsBannerUpload(true);
@@ -88,6 +102,7 @@ function BasicInformation({ form, setForm, media, setMedia }) {
           options={ad_options}
           value={form?.ad_type?.id}
           onSelectValueChange={handleDropdownChange}
+          serverError={errors?.ad_type}
           variant="outlined"
         />
 
@@ -108,6 +123,7 @@ function BasicInformation({ form, setForm, media, setMedia }) {
           name="campaign_name"
           label="Campaign Name"
           value={form?.campaign_name}
+          serverError={errors?.campaign_name}
           onChange={handleChange}
           variant="outlined"
         />
@@ -118,6 +134,7 @@ function BasicInformation({ form, setForm, media, setMedia }) {
           name="campaign_description"
           label="Campaign Description"
           value={form?.campaign_description}
+          serverError={errors?.campaign_description}
           onChange={handleChange}
           variant="outlined"
         />
@@ -129,6 +146,7 @@ function BasicInformation({ form, setForm, media, setMedia }) {
           options={category_options}
           value={form?.category?.id}
           onSelectValueChange={handleDropdownChange}
+          serverError={errors?.category}
           variant="outlined"
         />
       </div>

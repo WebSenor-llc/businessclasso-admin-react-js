@@ -5,6 +5,7 @@ import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader
 import { Button, Step, StepLabel, Stepper } from "@mui/material";
 import BasicInformation from "../steps/BasicInformation";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
+import AddOns from "../steps/AddOns";
 import Preview from "../steps/Preview";
 import { useForm } from "@fuse/hooks";
 import Formsy from "formsy-react";
@@ -19,8 +20,14 @@ function CreateAdForVendorForm() {
   const [incomeGroupData, setIncomeGroupData] = useState([]);
   const [religionData, setReligionData] = useState([]);
   const [interestsData, setInterestsData] = useState([]);
+  const [genderData, setGenderData] = useState([]);
   const [errors, setErrors] = useState(null);
   const [media, setMedia] = useState([]);
+  const [gender, setGender] = useState([]);
+  const [selectedOccupations, setSelectedOccupation] = useState([]);
+  const [selectedReligions, setSelectedReligions] = useState([]);
+  const [selectedIncomeGroup, setSelectedIncomeGroup] = useState([]);
+  const [selectedInterests, setSelectedInterests] = useState([]);
   const { form, setForm } = useForm({
     ad_type: "",
     total_budget: "0",
@@ -28,9 +35,32 @@ function CreateAdForVendorForm() {
     campaign_description: "",
     category: "",
     caption: "",
-    gender: "",
     viewers: "0",
+    start_age: "",
+    end_age: "",
+    occupation: "",
+    religion: "",
+    income_group: "",
+    interests: "",
   });
+
+  const getGenderData = () => {
+    setLoading(true);
+    apiService
+      .getMetaCategory("gender")
+      .then((res) => {
+        if (res?.data?.status === 200) {
+          const temp = [{ id: "all", name: "All" }];
+          res?.data?.data[0]?.childrens?.map((item) =>
+            temp.push({ id: item?.id, name: item?.name })
+          );
+
+          setGenderData(temp);
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
+  };
 
   const getOccupationData = () => {
     setLoading(true);
@@ -89,6 +119,7 @@ function CreateAdForVendorForm() {
     getIncomeGroupData();
     getReligionData();
     getInterestData();
+    getGenderData();
   }, []);
 
   const handleNext = () => {
@@ -103,6 +134,8 @@ function CreateAdForVendorForm() {
   const handleUploadAd = () => {
     console.log(form);
   };
+
+  console.log(form);
 
   return (
     <FusePageCarded
@@ -180,6 +213,8 @@ function CreateAdForVendorForm() {
                       setForm={setForm}
                       media={media}
                       setMedia={setMedia}
+                      errors={errors}
+                      setErrors={setErrors}
                     />
                   ) : null}
 
@@ -191,10 +226,21 @@ function CreateAdForVendorForm() {
                       interestsData={interestsData}
                       religionData={religionData}
                       occupationData={occupationData}
+                      genderData={genderData}
+                      gender={gender}
+                      setGender={setGender}
+                      selectedOccupations={selectedOccupations}
+                      setSelectedOccupation={setSelectedOccupation}
+                      selectedReligions={selectedReligions}
+                      setSelectedReligions={setSelectedReligions}
+                      selectedIncomeGroup={selectedIncomeGroup}
+                      setSelectedIncomeGroup={setSelectedIncomeGroup}
+                      selectedInterests={selectedInterests}
+                      setSelectedInterests={setSelectedInterests}
                     />
                   ) : null}
 
-                  {activeStep == 2 ? <Preview /> : null}
+                  {activeStep == 3 ? <Preview /> : null}
                 </Formsy>
               </div>
 
@@ -212,9 +258,9 @@ function CreateAdForVendorForm() {
                 <Button
                   variant="contained"
                   color="secondary"
-                  onClick={activeStep === 2 ? handleUploadAd : handleNext}
+                  onClick={handleNext}
                 >
-                  {activeStep === 2 ? "Finish" : "Next"}
+                  {activeStep == 2 ? "Upload Ad" : "Next"}
                 </Button>
               </div>
             </div>

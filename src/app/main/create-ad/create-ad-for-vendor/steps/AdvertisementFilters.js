@@ -1,16 +1,11 @@
 import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
 import { Slider, Typography } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { TreeItem, TreeView } from "@mui/lab";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import FuseCheckBox from "@fuse/core/formsy/FuseCheckBox";
-
-const gender_options = [
-  { id: "All", name: "All" },
-  { id: "Male", name: "Male" },
-  { id: "Female", name: "Female" },
-];
+import SearchLocation from "./SearchLocation";
+import apiService from "src/app/services/apiService/apiService";
 
 function AdvertisementFilters({
   form,
@@ -19,9 +14,190 @@ function AdvertisementFilters({
   religionData,
   incomeGroupData,
   interestsData,
+  genderData,
+  gender,
+  setGender,
+  selectedOccupations,
+  setSelectedOccupation,
+  selectedReligions,
+  setSelectedReligions,
+  selectedIncomeGroup,
+  setSelectedIncomeGroup,
+  selectedInterests,
+  setSelectedInterests,
 }) {
+  const [selectedLocations, setSelectedLocations] = useState([]);
+  const [locationFilterQueries, setLocationFilterQueries] = useState([]);
+  const [ageFilterQueries, setAgeFilterQueries] = useState({
+    minAge: "",
+    maxAge: "",
+  });
+
   const handleDropdownChange = (name, data) => {
-    console.log(name, data);
+    const allGender = genderData?.filter((item) => item?.id !== "all");
+
+    if (name === "gender" && data?.id == "all") {
+      setGender(allGender);
+    } else {
+      setGender([data]);
+    }
+  };
+
+  const getViewerCounts = () => {
+    const cities = [];
+    const areas = [];
+    const states = [];
+    for (let i = 0; i < locationFilterQueries.length; i++) {
+      if (locationFilterQueries[i]?.area) {
+        cities.push(`area[${i}]=${locationFilterQueries[i].area}&`);
+      }
+      if (locationFilterQueries[i]?.city) {
+        areas.push(`city[${i}]=${locationFilterQueries[i].city}&`);
+      }
+      if (locationFilterQueries[i]?.state) {
+        states.push(`state[${i}]=${locationFilterQueries[i].state}&`);
+      }
+    }
+    const combineArr = [...cities, ...areas, ...states];
+
+    const genderQry = [];
+    for (let i = 0; i < gender?.length; i++) {
+      genderQry.push(`gender[${i}]=${gender[i].id}&`);
+    }
+
+    const occupationQry = [];
+    for (let i = 0; i < selectedOccupations?.length; i++) {
+      occupationQry.push(`occupation[${i}]=${selectedOccupations[i]}&`);
+    }
+
+    const religionQry = [];
+    for (let i = 0; i < selectedReligions?.length; i++) {
+      religionQry.push(`religion[${i}]=${selectedReligions[i]}&`);
+    }
+
+    const incomeQry = [];
+    for (let i = 0; i < selectedIncomeGroup?.length; i++) {
+      incomeQry.push(`income_group[${i}]=${selectedIncomeGroup[i]}&`);
+    }
+
+    const interestQry = [];
+    for (let i = 0; i < selectedInterests?.length; i++) {
+      interestQry.push(`interests[${i}]=${selectedInterests[i]}&`);
+    }
+
+    const finalQry =
+      ageFilterQueries?.minAge +
+      ageFilterQueries?.maxAge +
+      combineArr?.join("") +
+      genderQry?.join("") +
+      occupationQry?.join("") +
+      religionQry?.join("") +
+      incomeQry?.join("") +
+      interestQry?.join("");
+
+    apiService
+      .audienceFilter(finalQry)
+      .then((res) => {
+        if (res?.data?.status == 200) {
+          setForm({ ...form, ["viewers"]: res?.data?.data });
+        }
+      })
+      .catch((error) => console.log(error));
+  };
+
+  useEffect(() => {
+    if (
+      locationFilterQueries?.length ||
+      ageFilterQueries?.minAge ||
+      ageFilterQueries?.maxAge ||
+      gender?.length ||
+      selectedOccupations?.length ||
+      selectedReligions?.length ||
+      selectedIncomeGroup?.length ||
+      selectedInterests?.length
+    ) {
+      getViewerCounts();
+    }
+  }, [
+    locationFilterQueries,
+    ageFilterQueries,
+    gender,
+    selectedOccupations,
+    selectedReligions,
+    selectedIncomeGroup,
+    selectedInterests,
+  ]);
+
+  const handleAgeChange = (e) => {
+    if (e.target.name == "start_age") {
+      setAgeFilterQueries({
+        ...ageFilterQueries,
+        minAge: `start_age[0]=${e.target.value}&`,
+      });
+    } else {
+      setAgeFilterQueries({
+        ...ageFilterQueries,
+        maxAge: `end_age[0]=${e.target.value}&`,
+      });
+    }
+
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleCheckboxSelect = (e) => {
+    if (e.target.name === "occupation") {
+      if (e.target.checked) {
+        const tempOcc = [...selectedOccupations];
+        tempOcc.push(e.target.value);
+        setSelectedOccupation(tempOcc);
+        setForm({ ...form, [e.target.name]: tempOcc });
+      } else {
+        const temp = selectedOccupations?.filter(
+          (item) => item != e.target.value
+        );
+        setSelectedOccupation(temp);
+        setForm({ ...form, [e.target.name]: temp });
+      }
+    } else if (e.target.name === "religion") {
+      if (e.target.checked) {
+        const tempRel = [...selectedReligions];
+        tempRel.push(e.target.value);
+        setSelectedReligions(tempRel);
+        setForm({ ...form, [e.target.name]: tempRel });
+      } else {
+        const temp = selectedReligions?.filter(
+          (item) => item != e.target.value
+        );
+        setSelectedReligions(temp);
+        setForm({ ...form, [e.target.name]: temp });
+      }
+    } else if (e.target.name === "interests") {
+      if (e.target.checked) {
+        const tempInt = [...selectedInterests];
+        tempInt.push(e.target.value);
+        setSelectedInterests(tempInt);
+        setForm({ ...form, [e.target.name]: tempInt });
+      } else {
+        const temp = selectedInterests?.filter(
+          (item) => item != e.target.value
+        );
+        setSelectedInterests(temp);
+        setForm({ ...form, [e.target.name]: temp });
+      }
+    } else {
+      if (e.target.checked) {
+        const tempInco = [...selectedIncomeGroup];
+        tempInco.push(e.target.value);
+        setSelectedIncomeGroup(tempInco);
+        setForm({ ...form, [e.target.name]: tempInco });
+      } else {
+        const temp = selectedIncomeGroup?.filter(
+          (item) => item != e.target.value
+        );
+        setSelectedIncomeGroup(temp);
+        setForm({ ...form, [e.target.name]: temp });
+      }
+    }
   };
 
   return (
@@ -46,6 +222,12 @@ function AdvertisementFilters({
           </Typography>
         </div>
 
+        <SearchLocation
+          setSelectedLocations={setSelectedLocations}
+          selectedLocations={selectedLocations}
+          setLocationFilterQueries={setLocationFilterQueries}
+        />
+
         <Typography className="font-medium mt-5" variant="h6">
           Select Filters
         </Typography>
@@ -53,22 +235,24 @@ function AdvertisementFilters({
           <div className="mx-4 mt-8 mb-16">
             <Typography>Min Age</Typography>
             <Slider
+              name="start_age"
               defaultValue={0}
               aria-label="Default"
               valueLabelDisplay="auto"
               max={65}
-              onChange={(e) => console.log(e.target.value)}
+              onChange={handleAgeChange}
             />
           </div>
 
           <div className="mx-4 mt-5 mb-16">
             <Typography>Max Age</Typography>
             <Slider
+              name="end_age"
               defaultValue={0}
               aria-label="Default"
               valueLabelDisplay="auto"
               max={65}
-              onChange={(e) => console.log(e.target.value)}
+              onChange={handleAgeChange}
             />
           </div>
         </div>
@@ -81,7 +265,7 @@ function AdvertisementFilters({
             label="Gender"
             className="mx-4 mt-8 mb-16"
             name="gender"
-            options={gender_options}
+            options={genderData}
             value={form?.gender}
             onSelectValueChange={handleDropdownChange}
             variant="outlined"
@@ -117,7 +301,12 @@ function AdvertisementFilters({
                         {elem?.childrens?.map((node) => {
                           return (
                             <label className="mt-3 flex gap-6 cursor-pointer">
-                              <input type="checkbox" name={"occupation"} />
+                              <input
+                                type="checkbox"
+                                name={"occupation"}
+                                value={node?.id}
+                                onChange={handleCheckboxSelect}
+                              />
                               <Typography>{node?.name}</Typography>
                             </label>
                           );
@@ -138,7 +327,12 @@ function AdvertisementFilters({
           {incomeGroupData[0]?.childrens?.map((item, index) => {
             return (
               <label className="mt-6 flex gap-6 cursor-pointer" key={index}>
-                <input type="checkbox" name={"income_group"} />
+                <input
+                  type="checkbox"
+                  name={"income_group"}
+                  value={item?.id}
+                  onChange={handleCheckboxSelect}
+                />
                 <Typography>{item?.name}</Typography>
               </label>
             );
@@ -152,7 +346,12 @@ function AdvertisementFilters({
           {religionData[0]?.childrens?.map((item, index) => {
             return (
               <label className="mt-6 flex gap-6 cursor-pointer" key={index}>
-                <input type="checkbox" name={"religion"} />
+                <input
+                  type="checkbox"
+                  name={"religion"}
+                  value={item?.id}
+                  onChange={handleCheckboxSelect}
+                />
                 <Typography>{item?.name}</Typography>
               </label>
             );
@@ -180,7 +379,12 @@ function AdvertisementFilters({
                   {item?.childrens?.map((elem) => {
                     return (
                       <label className="mt-3 flex gap-6 cursor-pointer">
-                        <input type="checkbox" name={"interest"} />
+                        <input
+                          type="checkbox"
+                          name={"interests"}
+                          value={elem?.id}
+                          onChange={handleCheckboxSelect}
+                        />
                         <Typography>{elem?.name}</Typography>
                       </label>
                     );

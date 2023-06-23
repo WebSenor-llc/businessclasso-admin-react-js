@@ -868,6 +868,38 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  audienceFilter = (query) => {
+    return new Promise((resolve, reject) => {
+      http.get(`audience-filter?${query}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response?.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getLocations = (search) => {
+    return new Promise((resolve, reject) => {
+      http.get(`location-search?search=${search}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response?.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   getCommissionRate = (type) => {
     return new Promise((resolve, reject) => {
       http.get(`commission-rate?type=${type}`).then((response) => {
@@ -882,7 +914,7 @@ class ApiService extends FuseUtils.EventEmitter {
         }
       });
     });
-  }
+  };
 
   updateReview = (form) => {
     return new Promise((resolve, reject) => {
