@@ -111,6 +111,7 @@ function AutoCompleteFormsy(props) {
 					value={props.value}
 					disabled={props.disabled}
 					clearOnBlur={true}
+					disableClearable
 					name={props.name}
 					onChange={(event, value) => {
 						optionchangeValue(event, value);

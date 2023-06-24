@@ -14,7 +14,7 @@ function AdvertisementFilters({
   religionData,
   incomeGroupData,
   interestsData,
-  genderData,
+  genderOptions,
   gender,
   setGender,
   selectedOccupations,
@@ -25,8 +25,11 @@ function AdvertisementFilters({
   setSelectedIncomeGroup,
   selectedInterests,
   setSelectedInterests,
+  setPrepaidData,
+  prepaidData,
+  selectedLocations,
+  setSelectedLocations,
 }) {
-  const [selectedLocations, setSelectedLocations] = useState([]);
   const [locationFilterQueries, setLocationFilterQueries] = useState([]);
   const [ageFilterQueries, setAgeFilterQueries] = useState({
     minAge: "",
@@ -34,7 +37,9 @@ function AdvertisementFilters({
   });
 
   const handleDropdownChange = (name, data) => {
-    const allGender = genderData?.filter((item) => item?.id !== "all");
+    setForm({ ...form, ["gender"]: { id: data?.id, name: data?.name } });
+
+    const allGender = genderOptions?.filter((item) => item?.id !== "all");
 
     if (name === "gender" && data?.id == "all") {
       setGender(allGender);
@@ -99,7 +104,15 @@ function AdvertisementFilters({
       .audienceFilter(finalQry)
       .then((res) => {
         if (res?.data?.status == 200) {
-          setForm({ ...form, ["viewers"]: res?.data?.data });
+          let tempObj = { ...form };
+          tempObj.viewers = res?.data?.data;
+          tempObj.total_budget = res?.data?.data * form?.commission;
+          setForm(tempObj);
+
+          setPrepaidData({
+            ...prepaidData,
+            ["amount"]: form?.commission * res?.data?.data,
+          });
         }
       })
       .catch((error) => console.log(error));
@@ -108,8 +121,7 @@ function AdvertisementFilters({
   useEffect(() => {
     if (
       locationFilterQueries?.length ||
-      ageFilterQueries?.minAge ||
-      ageFilterQueries?.maxAge ||
+      (ageFilterQueries?.minAge && ageFilterQueries?.maxAge) ||
       gender?.length ||
       selectedOccupations?.length ||
       selectedReligions?.length ||
@@ -212,9 +224,9 @@ function AdvertisementFilters({
             type="number"
             name="campaign_name"
             label="Budget"
-            // value={form?.campaign_name}
-            // onChange={handleChange}
+            value={form?.total_budget}
             variant="outlined"
+            disabled
           />
 
           <Typography className="font-medium mt-8">
@@ -240,6 +252,7 @@ function AdvertisementFilters({
               aria-label="Default"
               valueLabelDisplay="auto"
               max={65}
+              value={form?.start_age}
               onChange={handleAgeChange}
             />
           </div>
@@ -251,7 +264,9 @@ function AdvertisementFilters({
               defaultValue={0}
               aria-label="Default"
               valueLabelDisplay="auto"
+              min={form?.start_age + 1}
               max={65}
+              value={form?.end_age}
               onChange={handleAgeChange}
             />
           </div>
@@ -265,7 +280,7 @@ function AdvertisementFilters({
             label="Gender"
             className="mx-4 mt-8 mb-16"
             name="gender"
-            options={genderData}
+            options={genderOptions}
             value={form?.gender}
             onSelectValueChange={handleDropdownChange}
             variant="outlined"
@@ -305,6 +320,13 @@ function AdvertisementFilters({
                                 type="checkbox"
                                 name={"occupation"}
                                 value={node?.id}
+                                checked={
+                                  form?.occupation?.includes(
+                                    node?.id?.toString()
+                                  )
+                                    ? true
+                                    : false
+                                }
                                 onChange={handleCheckboxSelect}
                               />
                               <Typography>{node?.name}</Typography>
@@ -331,6 +353,11 @@ function AdvertisementFilters({
                   type="checkbox"
                   name={"income_group"}
                   value={item?.id}
+                  checked={
+                    form?.income_group?.includes(item?.id?.toString())
+                      ? true
+                      : false
+                  }
                   onChange={handleCheckboxSelect}
                 />
                 <Typography>{item?.name}</Typography>
@@ -350,6 +377,11 @@ function AdvertisementFilters({
                   type="checkbox"
                   name={"religion"}
                   value={item?.id}
+                  checked={
+                    form?.religion?.includes(item?.id?.toString())
+                      ? true
+                      : false
+                  }
                   onChange={handleCheckboxSelect}
                 />
                 <Typography>{item?.name}</Typography>
@@ -383,6 +415,11 @@ function AdvertisementFilters({
                           type="checkbox"
                           name={"interests"}
                           value={elem?.id}
+                          checked={
+                            form?.interests?.includes(elem?.id?.toString())
+                              ? true
+                              : false
+                          }
                           onChange={handleCheckboxSelect}
                         />
                         <Typography>{elem?.name}</Typography>

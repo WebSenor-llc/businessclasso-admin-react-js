@@ -53,6 +53,13 @@ function SearchLocation({
     return () => clearTimeout(getData);
   }, [query]);
 
+  const handleRemoveLocation = (clicked) => {
+    const updated = selectedLocations?.filter(
+      (item, index) => index !== clicked && item
+    );
+    setSelectedLocations(updated);
+  };
+
   return (
     <>
       <Typography className="font-medium mt-5" variant="h6">
@@ -130,6 +137,13 @@ function SearchLocation({
                   {item?.country && (
                     <Typography className="ml-1"> {item?.country} </Typography>
                   )}
+
+                  <button
+                    className="ml-3"
+                    onClick={() => handleRemoveLocation(index)}
+                  >
+                    x
+                  </button>
                 </div>
               </div>
             );

@@ -5,35 +5,40 @@ import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader
 import { Button, Step, StepLabel, Stepper } from "@mui/material";
 import BasicInformation from "../steps/BasicInformation";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
-import AddOns from "../steps/AddOns";
 import Preview from "../steps/Preview";
 import { useForm } from "@fuse/hooks";
 import Formsy from "formsy-react";
 import apiService from "src/app/services/apiService/apiService";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
+import { useNavigate } from "react-router-dom";
 
 const steps = ["Basic Information", "Advertisement Filters", "Preview"];
 
 function CreateAdForVendorForm() {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [occupationData, setOccupationData] = useState([]);
   const [incomeGroupData, setIncomeGroupData] = useState([]);
   const [religionData, setReligionData] = useState([]);
   const [interestsData, setInterestsData] = useState([]);
-  const [genderData, setGenderData] = useState([]);
-  const [errors, setErrors] = useState(null);
+  const [genderOptions, setGenderOptions] = useState([]);
   const [media, setMedia] = useState([]);
   const [gender, setGender] = useState([]);
   const [selectedOccupations, setSelectedOccupation] = useState([]);
   const [selectedReligions, setSelectedReligions] = useState([]);
   const [selectedIncomeGroup, setSelectedIncomeGroup] = useState([]);
   const [selectedInterests, setSelectedInterests] = useState([]);
+  const [selectedLocations, setSelectedLocations] = useState([]);
+  const [prepaidData, setPrepaidData] = useState();
   const { form, setForm } = useForm({
-    ad_type: "",
-    total_budget: "0",
+    ad_type: { id: "", name: "" },
+    commission: "0",
     campaign_name: "",
     campaign_description: "",
-    category: "",
+    category: { id: "", name: "" },
+    gender: { id: "", name: "" },
     caption: "",
     viewers: "0",
     start_age: "",
@@ -42,6 +47,7 @@ function CreateAdForVendorForm() {
     religion: "",
     income_group: "",
     interests: "",
+    total_budget: "0",
   });
 
   const getGenderData = () => {
@@ -55,7 +61,7 @@ function CreateAdForVendorForm() {
             temp.push({ id: item?.id, name: item?.name })
           );
 
-          setGenderData(temp);
+          setGenderOptions(temp);
         }
       })
       .catch((error) => console.log(error))
@@ -123,8 +129,66 @@ function CreateAdForVendorForm() {
   }, []);
 
   const handleNext = () => {
-    setActiveStep((prev) => prev + 1);
-    console.log(form);
+    if (activeStep == 0) {
+      if (!form?.ad_type?.id) {
+        store.dispatch(
+          showMessage({
+            message: "Please select Ad Type",
+            variant: "error",
+          })
+        );
+      } else if (!form?.campaign_name) {
+        store.dispatch(
+          showMessage({
+            message: "Please enter Campaign Name",
+            variant: "error",
+          })
+        );
+      } else if (!media?.length) {
+        store.dispatch(
+          showMessage({
+            message: "Please upload Banner/Video",
+            variant: "error",
+          })
+        );
+      } else if (media?.length > 2) {
+        store.dispatch(
+          showMessage({
+            message: "You can not upload banner more than two",
+            variant: "error",
+          })
+        );
+      } else {
+        setActiveStep((prev) => prev + 1);
+      }
+    } else if (activeStep == 1) {
+      if (!selectedLocations.length) {
+        store.dispatch(
+          showMessage({
+            message: "Please select Location",
+            variant: "error",
+          })
+        );
+      } 
+      else if (form?.total_budget < 50) {
+        store.dispatch(
+          showMessage({
+            message: "Budget Amount should be greater than 50.",
+            variant: "error",
+          })
+        );
+      }
+       else if (form?.viewers == 0) {
+        store.dispatch(
+          showMessage({
+            message: "You can not procceed when Viewers count is zero",
+            variant: "error",
+          })
+        );
+      } else {
+        setActiveStep((prev) => prev + 1);
+      }
+    }
   };
 
   const handleBack = () => {
@@ -132,10 +196,121 @@ function CreateAdForVendorForm() {
   };
 
   const handleUploadAd = () => {
-    console.log(form);
-  };
+    setLoading(true);
 
-  console.log(form);
+    const formData = new FormData();
+    formData.append("store_id", 1);
+
+    for (let i = 0; i < selectedLocations.length; i++) {
+      if (selectedLocations[i]?.area) {
+        formData.append(
+          `advertising_locations[${i}][area]`,
+          selectedLocations[i]?.area
+        );
+      }
+      if (selectedLocations[i]?.pincode) {
+        formData.append(
+          `advertising_locations[${i}][pincode]`,
+          selectedLocations[i]?.pincode
+        );
+      }
+      if (selectedLocations[i]?.street_name) {
+        formData.append(
+          `advertising_locations[${i}][street_name]`,
+          selectedLocations[i]?.street_name
+        );
+      }
+      if (selectedLocations[i]?.shop_no) {
+        formData.append(
+          `advertising_locations[${i}][shop_no]`,
+          selectedLocations[i]?.shop_no
+        );
+      }
+      if (selectedLocations[i]?.tehsil) {
+        formData.append(
+          `advertising_locations[${i}][tehsil]`,
+          selectedLocations[i]?.tehsil
+        );
+      }
+      if (selectedLocations[i]?.city) {
+        formData.append(
+          `advertising_locations[${i}][city]`,
+          selectedLocations[i]?.city
+        );
+      }
+      if (selectedLocations[i]?.state) {
+        formData.append(
+          `advertising_locations[${i}][state]`,
+          selectedLocations[i]?.state
+        );
+      }
+      if (selectedLocations[i]?.country) {
+        formData.append(
+          `advertising_locations[${i}][country]`,
+          selectedLocations[i]?.country
+        );
+      }
+    }
+
+    formData.append("ad_type", form?.ad_type?.id);
+    formData.append("ad_rate", form?.commission);
+    if (form?.caption) {
+      formData.append("caption", form?.caption);
+    }
+    formData.append("campaign_name", form?.campaign_name);
+    if (form?.campaign_description) {
+      formData.append("campaign_description", form?.campaign_description);
+    }
+    if (form?.category?.id) {
+      formData.append("category", form?.category?.id);
+    }
+    formData.append("total_budget", form?.total_budget);
+    formData.append("viewers", form?.viewers);
+    if (form?.start_age) {
+      formData.append("start_age", form?.start_age);
+    }
+    if (form?.end_age) {
+      formData.append("end_age", form?.end_age);
+    }
+
+    selectedOccupations?.map((item, index) => {
+      formData.append(`occupation[${index}]`, item);
+    });
+
+    selectedReligions?.map((item, index) => {
+      formData.append(`religion[${index}]`, item);
+    });
+
+    selectedIncomeGroup?.map((item, index) => {
+      formData.append(`income_group[${index}]`, item);
+    });
+
+    selectedInterests?.map((item, index) => {
+      formData.append(`interests[${index}]`, item);
+    });
+
+    gender?.map((item, index) => {
+      formData.append(`gender[${index}]`, item?.id);
+    });
+
+    media?.map((item, index) => {
+      formData.append(`ad_file[${index}]`, item);
+    });
+
+    apiService
+      .createAdvertisement(formData)
+      .then((res) => {
+        console.log(res);
+        if (res?.status == 200) {
+          store.dispatch(
+            showMessage({ message: res?.message, variant: "success" })
+          );
+          navigate("/apps/paused-ad/list");
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
+  };
 
   return (
     <FusePageCarded
@@ -213,8 +388,8 @@ function CreateAdForVendorForm() {
                       setForm={setForm}
                       media={media}
                       setMedia={setMedia}
-                      errors={errors}
-                      setErrors={setErrors}
+                      setPrepaidData={setPrepaidData}
+                      prepaidData={prepaidData}
                     />
                   ) : null}
 
@@ -226,7 +401,7 @@ function CreateAdForVendorForm() {
                       interestsData={interestsData}
                       religionData={religionData}
                       occupationData={occupationData}
-                      genderData={genderData}
+                      genderOptions={genderOptions}
                       gender={gender}
                       setGender={setGender}
                       selectedOccupations={selectedOccupations}
@@ -237,10 +412,16 @@ function CreateAdForVendorForm() {
                       setSelectedIncomeGroup={setSelectedIncomeGroup}
                       selectedInterests={selectedInterests}
                       setSelectedInterests={setSelectedInterests}
+                      selectedLocations={selectedLocations}
+                      setSelectedLocations={setSelectedLocations}
+                      prepaidData={prepaidData}
+                      setPrepaidData={setPrepaidData}
                     />
                   ) : null}
 
-                  {activeStep == 3 ? <Preview /> : null}
+                  {activeStep == 2 ? (
+                    <Preview media={media} form={form} />
+                  ) : null}
                 </Formsy>
               </div>
 
@@ -258,7 +439,7 @@ function CreateAdForVendorForm() {
                 <Button
                   variant="contained"
                   color="secondary"
-                  onClick={handleNext}
+                  onClick={activeStep == 2 ? handleUploadAd : handleNext}
                 >
                   {activeStep == 2 ? "Upload Ad" : "Next"}
                 </Button>

@@ -23,8 +23,8 @@ function BasicInformation({
   setForm,
   media,
   setMedia,
-  errors,
-  setErrors,
+  setPrepaidData,
+  prepaidData,
 }) {
   const [isBannerUpload, setIsBannerUpload] = useState(false);
   const [adType, setAdType] = useState("");
@@ -38,7 +38,11 @@ function BasicInformation({
             (item) => item?.action_type === "view"
           );
 
-          setForm({ ...form, ["total_budget"]: view?.amount?.toString() });
+          setForm({ ...form, ["commission"]: view?.amount?.toString() });
+          setPrepaidData({
+            ...prepaidData,
+            commission: view?.amount?.toString(),
+          });
         }
       })
       .catch((error) => console.log(error));
@@ -54,16 +58,25 @@ function BasicInformation({
     if (name === "ad_type") {
       setAdType(data?.id);
 
+      setPrepaidData({
+        platform_name: data?.id,
+        action: "view",
+        link: "",
+        quantity: form?.viewers,
+        commission: form?.commission,
+        amount: form?.commission * form?.viewers,
+      });
+
       if (data.id === "Banner" || data?.id === "Banners") {
         setIsBannerUpload(true);
       } else {
         setIsBannerUpload(false);
       }
 
-      setForm({ ...form, ["ad_type"]: data?.id });
       setMedia([]);
+      setForm({ ...form, ["ad_type"]: { id: data?.id, name: data?.name } });
     } else {
-      setForm({ ...form, ["category"]: data?.id });
+      setForm({ ...form, ["category"]: { id: data?.id, name: data?.name } });
     }
   };
 
@@ -100,18 +113,17 @@ function BasicInformation({
           className="mx-4 mt-8 mb-16"
           name="ad_type"
           options={ad_options}
-          value={form?.ad_type?.id}
+          value={form?.ad_type}
           onSelectValueChange={handleDropdownChange}
-          serverError={errors?.ad_type}
           variant="outlined"
         />
 
         <TextFieldFormsy
           className="mx-4 mt-8 mb-16"
           type="number"
-          name="total_budget"
+          name="commission"
           label="Ad Rate"
-          value={form?.total_budget}
+          value={form?.commission}
           onChange={handleChange}
           variant="outlined"
           disabled
@@ -123,7 +135,6 @@ function BasicInformation({
           name="campaign_name"
           label="Campaign Name"
           value={form?.campaign_name}
-          serverError={errors?.campaign_name}
           onChange={handleChange}
           variant="outlined"
         />
@@ -134,7 +145,6 @@ function BasicInformation({
           name="campaign_description"
           label="Campaign Description"
           value={form?.campaign_description}
-          serverError={errors?.campaign_description}
           onChange={handleChange}
           variant="outlined"
         />
@@ -144,15 +154,14 @@ function BasicInformation({
           className="mx-4 mt-8 mb-16"
           name="category"
           options={category_options}
-          value={form?.category?.id}
+          value={form?.category}
           onSelectValueChange={handleDropdownChange}
-          serverError={errors?.category}
           variant="outlined"
         />
       </div>
 
       <div className="mt-5 grid max-w-3xl">
-        {form?.ad_type ? (
+        {form?.ad_type?.id ? (
           <div className="w-full">
             <div className="flex gap-10">
               <Box
@@ -165,8 +174,8 @@ function BasicInformation({
                 component="label"
                 htmlFor="button-file"
                 className="productImageUpload flex items-center justify-center relative 
-                w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer shadow 
-                hover:shadow-lg"
+                min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
+                shadow hover:shadow-lg"
               >
                 <input
                   accept={
@@ -187,11 +196,11 @@ function BasicInformation({
                   media?.map((item, index) => {
                     return (
                       <div key={index} className="relative">
-                        {form?.ad_type == "Video" ? (
+                        {form?.ad_type?.id == "Video" ? (
                           <video
                             src={URL.createObjectURL(item)}
                             controls
-                            className="h-[250px] rounded-md"
+                            className="h-auto max-h-[250px] rounded-md"
                           ></video>
                         ) : (
                           <img
