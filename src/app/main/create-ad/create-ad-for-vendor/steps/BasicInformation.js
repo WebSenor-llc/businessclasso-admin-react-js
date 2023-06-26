@@ -25,6 +25,7 @@ function BasicInformation({
   setMedia,
   setPrepaidData,
   prepaidData,
+  videoRef,
 }) {
   const [isBannerUpload, setIsBannerUpload] = useState(false);
   const [adType, setAdType] = useState("");
@@ -198,6 +199,7 @@ function BasicInformation({
                       <div key={index} className="relative">
                         {form?.ad_type?.id == "Video" ? (
                           <video
+                            ref={videoRef}
                             src={URL.createObjectURL(item)}
                             controls
                             className="h-auto max-h-[250px] rounded-md"

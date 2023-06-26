@@ -30,6 +30,7 @@ function AdvertisementFilters({
   selectedLocations,
   setSelectedLocations,
 }) {
+  const [sliderValue, setSliderValue] = useState([0, 12]);
   const [locationFilterQueries, setLocationFilterQueries] = useState([]);
   const [ageFilterQueries, setAgeFilterQueries] = useState({
     minAge: "",
@@ -140,20 +141,19 @@ function AdvertisementFilters({
     selectedInterests,
   ]);
 
-  const handleAgeChange = (e) => {
-    if (e.target.name == "start_age") {
-      setAgeFilterQueries({
-        ...ageFilterQueries,
-        minAge: `start_age[0]=${e.target.value}&`,
-      });
-    } else {
-      setAgeFilterQueries({
-        ...ageFilterQueries,
-        maxAge: `end_age[0]=${e.target.value}&`,
-      });
-    }
+  const handleAgeChange = (e, newValue) => {
+    setSliderValue(newValue);
 
-    setForm({ ...form, [e.target.name]: e.target.value });
+    let tempObj = { ...form };
+    tempObj.start_age = newValue[0];
+    tempObj.end_age = newValue[1];
+    setForm(tempObj);
+
+    setAgeFilterQueries({
+      ...ageFilterQueries,
+      minAge: `start_age[0]=${newValue[0]}&`,
+      maxAge: `end_age[0]=${newValue[1]}&`,
+    });
   };
 
   const handleCheckboxSelect = (e) => {
@@ -222,7 +222,7 @@ function AdvertisementFilters({
           <TextFieldFormsy
             className="mx-4 mt-8 mb-16"
             type="number"
-            name="campaign_name"
+            name="total_budget"
             label="Budget"
             value={form?.total_budget}
             variant="outlined"
@@ -245,29 +245,13 @@ function AdvertisementFilters({
         </Typography>
         <div className="grid gap-10 grid-cols-2">
           <div className="mx-4 mt-8 mb-16">
-            <Typography>Min Age</Typography>
             <Slider
-              name="start_age"
-              defaultValue={0}
-              aria-label="Default"
+              getAriaLabel={() => "Minimum distance"}
+              value={sliderValue}
+              onChange={handleAgeChange}
               valueLabelDisplay="auto"
               max={65}
-              value={form?.start_age}
-              onChange={handleAgeChange}
-            />
-          </div>
-
-          <div className="mx-4 mt-5 mb-16">
-            <Typography>Max Age</Typography>
-            <Slider
-              name="end_age"
-              defaultValue={0}
-              aria-label="Default"
-              valueLabelDisplay="auto"
-              min={form?.start_age + 1}
-              max={65}
-              value={form?.end_age}
-              onChange={handleAgeChange}
+              disableSwap
             />
           </div>
         </div>

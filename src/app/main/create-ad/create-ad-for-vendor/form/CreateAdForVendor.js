@@ -1,6 +1,6 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import { Button, Step, StepLabel, Stepper } from "@mui/material";
 import BasicInformation from "../steps/BasicInformation";
@@ -12,8 +12,14 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate } from "react-router-dom";
+import AddOns from "../steps/AddOns";
 
-const steps = ["Basic Information", "Advertisement Filters", "Preview"];
+const steps = [
+  "Basic Information",
+  "Advertisement Filters",
+  "Select Add Ons (Optional)",
+  "Preview",
+];
 
 function CreateAdForVendorForm() {
   const navigate = useNavigate();
@@ -25,13 +31,30 @@ function CreateAdForVendorForm() {
   const [interestsData, setInterestsData] = useState([]);
   const [genderOptions, setGenderOptions] = useState([]);
   const [media, setMedia] = useState([]);
+  const videoRef = useRef(null);
   const [gender, setGender] = useState([]);
   const [selectedOccupations, setSelectedOccupation] = useState([]);
   const [selectedReligions, setSelectedReligions] = useState([]);
   const [selectedIncomeGroup, setSelectedIncomeGroup] = useState([]);
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [selectedLocations, setSelectedLocations] = useState([]);
-  const [prepaidData, setPrepaidData] = useState();
+  const [prepaidData, setPrepaidData] = useState({ amount: "0" });
+  const [postpaidData, setPostpaidData] = useState({
+    veiwer_budget: "",
+    viewers: "",
+    quantity_one: "",
+    amount_one: "",
+    link_one: "",
+    action_one: "share",
+    quantity_two: "",
+    amount_two: 0,
+    link_two: "",
+    action_two: "",
+    quantity_third: "",
+    amount_third: 0,
+    link_third: "",
+    action_third: "",
+  });
   const { form, setForm } = useForm({
     ad_type: { id: "", name: "" },
     commission: "0",
@@ -48,6 +71,8 @@ function CreateAdForVendorForm() {
     income_group: "",
     interests: "",
     total_budget: "0",
+    postpaid_budget: "0",
+    wallet: "0",
   });
 
   const getGenderData = () => {
@@ -129,6 +154,8 @@ function CreateAdForVendorForm() {
   }, []);
 
   const handleNext = () => {
+    const duration = videoRef?.current?.duration;
+
     if (activeStep == 0) {
       if (!form?.ad_type?.id) {
         store.dispatch(
@@ -158,6 +185,13 @@ function CreateAdForVendorForm() {
             variant: "error",
           })
         );
+      } else if (form?.ad_type?.id === "Video" && duration < 10) {
+        store.dispatch(
+          showMessage({
+            message: "Video minimum duration should be 10 seconds.",
+            variant: "error",
+          })
+        );
       } else {
         setActiveStep((prev) => prev + 1);
       }
@@ -169,16 +203,14 @@ function CreateAdForVendorForm() {
             variant: "error",
           })
         );
-      } 
-      else if (form?.total_budget < 50) {
+      } else if (form?.total_budget < 50) {
         store.dispatch(
           showMessage({
             message: "Budget Amount should be greater than 50.",
             variant: "error",
           })
         );
-      }
-       else if (form?.viewers == 0) {
+      } else if (form?.viewers == 0) {
         store.dispatch(
           showMessage({
             message: "You can not procceed when Viewers count is zero",
@@ -188,6 +220,8 @@ function CreateAdForVendorForm() {
       } else {
         setActiveStep((prev) => prev + 1);
       }
+    } else {
+      setActiveStep((prev) => prev + 1);
     }
   };
 
@@ -197,10 +231,8 @@ function CreateAdForVendorForm() {
 
   const handleUploadAd = () => {
     setLoading(true);
-
     const formData = new FormData();
     formData.append("store_id", 1);
-
     for (let i = 0; i < selectedLocations.length; i++) {
       if (selectedLocations[i]?.area) {
         formData.append(
@@ -251,7 +283,6 @@ function CreateAdForVendorForm() {
         );
       }
     }
-
     formData.append("ad_type", form?.ad_type?.id);
     formData.append("ad_rate", form?.commission);
     if (form?.caption) {
@@ -272,35 +303,27 @@ function CreateAdForVendorForm() {
     if (form?.end_age) {
       formData.append("end_age", form?.end_age);
     }
-
     selectedOccupations?.map((item, index) => {
       formData.append(`occupation[${index}]`, item);
     });
-
     selectedReligions?.map((item, index) => {
       formData.append(`religion[${index}]`, item);
     });
-
     selectedIncomeGroup?.map((item, index) => {
       formData.append(`income_group[${index}]`, item);
     });
-
     selectedInterests?.map((item, index) => {
       formData.append(`interests[${index}]`, item);
     });
-
     gender?.map((item, index) => {
       formData.append(`gender[${index}]`, item?.id);
     });
-
     media?.map((item, index) => {
       formData.append(`ad_file[${index}]`, item);
     });
-
     apiService
       .createAdvertisement(formData)
       .then((res) => {
-        console.log(res);
         if (res?.status == 200) {
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
@@ -378,16 +401,14 @@ function CreateAdForVendorForm() {
               </Stepper>
 
               <div className="p-10">
-                <Formsy
-                  // onValidSubmit={handleSubmit}
-                  className="flex flex-col justify-center w-full"
-                >
+                <Formsy className="flex flex-col justify-center w-full">
                   {activeStep == 0 ? (
                     <BasicInformation
                       form={form}
                       setForm={setForm}
                       media={media}
                       setMedia={setMedia}
+                      videoRef={videoRef}
                       setPrepaidData={setPrepaidData}
                       prepaidData={prepaidData}
                     />
@@ -420,6 +441,15 @@ function CreateAdForVendorForm() {
                   ) : null}
 
                   {activeStep == 2 ? (
+                    <AddOns
+                      form={form}
+                      setForm={setForm}
+                      postpaidData={postpaidData}
+                      setPostpaidData={setPostpaidData}
+                    />
+                  ) : null}
+
+                  {activeStep == 3 ? (
                     <Preview media={media} form={form} />
                   ) : null}
                 </Formsy>
@@ -439,9 +469,9 @@ function CreateAdForVendorForm() {
                 <Button
                   variant="contained"
                   color="secondary"
-                  onClick={activeStep == 2 ? handleUploadAd : handleNext}
+                  onClick={activeStep == 3 ? handleUploadAd : handleNext}
                 >
-                  {activeStep == 2 ? "Upload Ad" : "Next"}
+                  {activeStep == 3 ? "Upload Ad" : "Next"}
                 </Button>
               </div>
             </div>
