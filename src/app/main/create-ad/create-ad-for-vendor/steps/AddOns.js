@@ -1,6 +1,6 @@
 import { TextFieldFormsy } from "@fuse/core/formsy";
 import { Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   PhoneIcon,
   YoutubeIcon,
@@ -11,11 +11,12 @@ import {
   FacebookIcon,
   InstagramIcon,
 } from "./AddOnIcons";
+import apiService from "src/app/services/apiService/apiService";
 
 const action_one_options = [
   {
     label: "Install App",
-    action: "install",
+    action: "install app",
     icon: <PhoneIcon />,
   },
   {
@@ -35,37 +36,183 @@ const action_one_options = [
   },
 ];
 
-function AddOns({ postpaidData, setPostpaidData, form }) {
+const action_two_option = [
+  {
+    label: "Follow on",
+    action: "follow_twitter",
+    icon: <TwitterIcon />,
+  },
+  {
+    label: "Follow on",
+    action: "follow_linkedin",
+    icon: <LinkedInIcon />,
+  },
+];
+
+const action_three_option = [
+  {
+    label: "Follow on",
+    action: "follow_fb",
+    icon: <FacebookIcon />,
+  },
+  {
+    label: "Follow on",
+    action: "follow_insta",
+    icon: <InstagramIcon />,
+  },
+];
+
+function AddOns({
+  dataOne,
+  setDataOne,
+  dataTwo,
+  setDataTwo,
+  dataThree,
+  setDataThree,
+  dataFour,
+  setDataFour,
+  dataFive,
+  setDataFive,
+  form,
+  setForm,
+}) {
   const [isPostpaidView, setIsPostpaidView] = useState(false);
+  const [shareRate, setShareRate] = useState(0);
+  const [actionOneRate, setActionOneRate] = useState(0);
+  const [actionTwoRate, setActionTwoRate] = useState(0);
+  const [actionThreeRate, setActionThreeRate] = useState(0);
+
+  const getShareRate = async () => {
+    await apiService
+      .getCommissionRate("Banner")
+      .then((res) => {
+        if (res?.data.status === 200) {
+          const share = res?.data?.data?.find(
+            (item) => item?.action_type === "share"
+          );
+
+          setShareRate(share?.amount);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
+
+  useEffect(() => {
+    getShareRate();
+  }, []);
+
+  const getActionOneRate = async (type) => {
+    await apiService
+      .getCommissionRate("Other_platforms")
+      .then((res) => {
+        if (res?.data.status === 200) {
+          const data = res?.data?.data?.find(
+            (item) => item?.action_type === type
+          );
+          setActionOneRate(data?.amount || 0);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
+
+  const getActionTwoRate = async (type) => {
+    await apiService
+      .getCommissionRate("Other_platforms")
+      .then((res) => {
+        if (res?.data.status === 200) {
+          const data = res?.data?.data?.find(
+            (item) => item?.action_type === type
+          );
+          setActionTwoRate(data?.amount || 0);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
+
+  const getActionThreeRate = async (type) => {
+    await apiService
+      .getCommissionRate("Other_platforms")
+      .then((res) => {
+        if (res?.data.status === 200) {
+          const data = res?.data?.data?.find(
+            (item) => item?.action_type === type
+          );
+          setActionThreeRate(data?.amount || 0);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
 
   const handleQtyChangeOne = (e) => {
-    let tempObj = { ...postpaidData };
-    tempObj.quantity_one = e.target.value;
-    tempObj.amount_one = e.target.value * 100;
-    tempObj.platform_name_one = "share";
-    setPostpaidData(tempObj);
+    setDataOne({
+      ...dataOne,
+      [e.target.name]: e.target.value,
+      ["amount"]: e.target.value * parseInt(shareRate),
+      ["platform_name"]: form?.ad_type?.id,
+      ["action"]: "share",
+      ["commission"]: shareRate,
+    });
   };
 
   const handleQtyChangeTwo = (e) => {
-    let tempObj = { ...postpaidData };
-    tempObj.quantity_two = e.target.value;
-    tempObj.amount_two = e.target.value * 20;
-    setPostpaidData(tempObj);
+    setDataTwo({
+      ...dataTwo,
+      [e.target.name]: e.target.value,
+      ["amount"]: e.target.value * parseInt(actionOneRate),
+      ["commission"]: actionOneRate,
+    });
   };
 
-  const handleQtyChangeThird = (e) => {
-    let tempObj = { ...postpaidData };
-    tempObj.quantity_third = e.target.value;
-    tempObj.amount_third = e.target.value * 20;
-    setPostpaidData(tempObj);
+  const handleQtyChangeThree = (e) => {
+    setDataThree({
+      ...dataThree,
+      [e.target.name]: e.target.value,
+      ["amount"]: e.target.value * parseInt(actionTwoRate),
+      ["commission"]: actionTwoRate,
+    });
   };
 
   const handleQtyChangeFour = (e) => {
-    let tempObj = { ...postpaidData };
-    tempObj.viewer_budget = e.target.value;
-    tempObj.viewers = parseInt(e.target.value) / parseInt(form?.commission);
-    setPostpaidData(tempObj);
+    setDataFour({
+      ...dataFour,
+      [e.target.name]: e.target.value,
+      ["amount"]: e.target.value * parseInt(actionThreeRate),
+      ["commission"]: actionThreeRate,
+    });
   };
+
+  const handleQtyChangeFive = (e) => {
+    setDataFive({
+      ...dataFive,
+      [e.target.name]: e.target.value,
+      ["amount"]: e.target.value * parseInt(form?.commission),
+      ["platform_name"]: form?.ad_type?.id,
+      ["action"]: "view",
+      ["commission"]: form?.commission,
+    });
+  };
+
+  useEffect(() => {
+    if (
+      dataOne.amount ||
+      dataTwo.amount ||
+      dataThree.amount ||
+      dataFour.amount ||
+      dataFive.amount
+    ) {
+      const total =
+        dataOne.amount +
+        dataTwo.amount +
+        dataThree.amount +
+        dataFour.amount +
+        dataFive.amount;
+
+      setForm({
+        ...form,
+        ["postpaid_budget"]: total,
+      });
+    }
+  }, [dataOne, dataTwo, dataThree, dataFour, dataFive]);
 
   return (
     <React.Fragment>
@@ -74,18 +221,14 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
           <TextFieldFormsy
             className="mx-4 mt-8 mb-16"
             type="number"
-            name="budget"
+            name="postpaid_budget"
             label="Budget Postpaid"
-            value={
-              postpaidData?.amount_one +
-              postpaidData?.amount_two +
-              postpaidData?.amount_third
-            }
+            value={form?.postpaid_budget}
             variant="outlined"
             disabled
           />
 
-          <Typography className="font-medium mt-8">Wallet: ₹0</Typography>
+          {/* <Typography className="font-medium mt-8">Wallet: ₹0</Typography> */}
         </div>
 
         <Typography className="font-medium mt-5" variant="h6">
@@ -96,7 +239,6 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
             <input
               type="checkbox"
               value="true"
-              checked={postpaidData?.viewer_budget ? true : false}
               onChange={(e) => {
                 if (e.target.checked) {
                   setIsPostpaidView(true);
@@ -104,55 +246,65 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
                   setIsPostpaidView(false);
                 }
               }}
+              checked={isPostpaidView ? true : false}
               className="cursor-pointer h-[14px] w-[14px] mr-3"
             />
             <Typography>Enable Postpaid Views</Typography>
           </label>
         </div>
 
-        {(isPostpaidView || postpaidData?.viewer_budget) && (
-          <div className="grid gap-10 grid-cols-2">
+        {isPostpaidView && (
+          <div className="grid gap-10 md:grid-cols-2">
             <TextFieldFormsy
               className="mx-4 mt-8 mb-16"
               type="number"
-              name="budget"
-              label="Budget"
-              value={postpaidData?.viewer_budget}
-              onChange={handleQtyChangeFour}
+              name="quantity"
+              label="Quantity"
+              onChange={handleQtyChangeFive}
               variant="outlined"
             />
 
-            <Typography className="font-medium mt-8">
-              Viewers: {postpaidData?.viewer_budget ? postpaidData?.viewers : 0}
-            </Typography>
+            <TextFieldFormsy
+              className="mx-4 mt-8 mb-16"
+              type="number"
+              name="amount"
+              label="Amount"
+              variant="outlined"
+              value={dataFive?.amount || 0}
+              disabled
+            />
           </div>
         )}
 
         <Typography className="font-medium mt-5" variant="h6">
           Share Ad
         </Typography>
-        <Typography className="mt-2">Share Rate : ₹100 rate/share</Typography>
-        <div className="grid gap-10 md:grid-cols-2 mt-5">
-          <TextFieldFormsy
-            className="mx-4 mt-8 mb-16"
-            type="number"
-            name="quantity_one"
-            label="Quantity"
-            variant="outlined"
-            value={postpaidData?.quantity_one}
-            onChange={handleQtyChangeOne}
-          />
+        <Typography className="mt-2">
+          Share Rate : ₹{shareRate} rate/share
+        </Typography>
+        {shareRate > 0 && (
+          <div className="grid gap-10 md:grid-cols-2 mt-5">
+            <TextFieldFormsy
+              className="mx-4 mt-8 mb-16"
+              type="number"
+              name="quantity"
+              label="Quantity"
+              variant="outlined"
+              value={dataOne?.quantity}
+              onChange={handleQtyChangeOne}
+            />
 
-          <TextFieldFormsy
-            className="mx-4 mt-8 mb-16"
-            type="number"
-            name="amount_one"
-            label="Amount"
-            variant="outlined"
-            value={postpaidData?.amount_one}
-            disabled
-          />
-        </div>
+            <TextFieldFormsy
+              className="mx-4 mt-8 mb-16"
+              type="number"
+              name="amount"
+              label="Amount"
+              variant="outlined"
+              value={dataOne.amount || 0}
+              disabled
+            />
+          </div>
+        )}
 
         <Typography className="font-medium mt-5" variant="h6">
           Choose any of the 1 action
@@ -166,17 +318,17 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
               >
                 <input
                   type="radio"
-                  name="action_two"
+                  name="action"
                   value={item?.action}
                   onChange={(e) =>
-                    setPostpaidData({
-                      ...postpaidData,
-                      ["action_two"]: e.target.value,
+                    setDataTwo({
+                      ...dataTwo,
+                      ["action"]: e.target.value,
+                      ["platform_name"]: e.target.value,
                     })
                   }
-                  checked={
-                    item?.action == postpaidData?.action_two ? true : false
-                  }
+                  onClick={() => getActionOneRate(item?.action)}
+                  checked={item?.action == dataTwo?.action ? true : false}
                   className="cursor-pointer h-[14px] w-[14px] mr-3"
                 />
                 {item.label}
@@ -186,18 +338,18 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
           })}
         </div>
 
-        {postpaidData?.action_two && (
+        {dataTwo?.action && actionOneRate > 0 && (
           <div style={{ marginTop: 20 }}>
             <Typography className="mt-2">
-              Share Rate : ₹100 rate/view
+              Share Rate : ₹{actionOneRate} rate/view
             </Typography>
             <div className="mt-3 grid gap-10 md:grid-cols-2">
               <TextFieldFormsy
                 className="mx-4 mt-8 mb-16"
                 type="number"
-                name="quantity_two"
+                name="quantity"
                 label="Quantity"
-                value={postpaidData?.quantity_two}
+                value={dataTwo?.quantity}
                 onChange={handleQtyChangeTwo}
                 variant="outlined"
               />
@@ -205,9 +357,9 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
               <TextFieldFormsy
                 className="mx-4 mt-8 mb-16"
                 type="number"
-                name="amount_two"
+                name="amount"
                 label="Amount"
-                value={postpaidData?.amount_two}
+                value={dataTwo?.amount || 0}
                 variant="outlined"
                 disabled
               />
@@ -217,11 +369,113 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
                 type="text"
                 name="link_two"
                 label="Add Link"
-                value={postpaidData?.link_two}
+                value={dataTwo?.link}
                 onChange={(e) =>
-                  setPostpaidData({
-                    ...postpaidData,
-                    ["link_two"]: e.target.value,
+                  setDataTwo({ ...dataTwo, ["link"]: e.target.value })
+                }
+                variant="outlined"
+              />
+            </div>
+          </div>
+        )}
+
+        <Typography className="font-medium mt-5" variant="h6">
+          Choose any of the 2 actions
+        </Typography>
+        <div className="grid grid-cols-2 gap-10 mt-4 mb-4">
+          {action_two_option?.map((item, index) => {
+            return (
+              <label
+                key={index}
+                className="cursor-pointer flex items-center gap-4"
+              >
+                <input
+                  type="radio"
+                  name="action_three"
+                  value={item?.action}
+                  onChange={(e) =>
+                    setDataThree({
+                      ...dataThree,
+                      ["action"]: e.target.value,
+                      ["platform_name"]: e.target.value,
+                    })
+                  }
+                  checked={item?.action == dataThree?.action ? true : false}
+                  onClick={() => getActionTwoRate(item?.action)}
+                  className="cursor-pointer h-[14px] w-[14px] mr-3"
+                />
+                {item.label}
+                {item.icon}
+              </label>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-2 gap-10 mt-6 mb-4">
+          {action_three_option?.map((item, index) => {
+            return (
+              <label
+                key={index}
+                className="cursor-pointer flex items-center gap-4"
+              >
+                <input
+                  type="radio"
+                  name="action"
+                  value={item?.action}
+                  onChange={(e) =>
+                    setDataFour({
+                      ...dataFour,
+                      ["action"]: e.target.value,
+                      ["platform_name"]: e.target.value,
+                    })
+                  }
+                  checked={item?.action == dataFour?.action ? true : false}
+                  onClick={() => getActionThreeRate(item?.action)}
+                  className="cursor-pointer h-[14px] w-[14px] mr-3"
+                />
+                {item.label}
+                {item.icon}
+              </label>
+            );
+          })}
+        </div>
+
+        {dataThree?.action && (
+          <div style={{ marginTop: 20 }}>
+            <Typography className="mt-2">
+              Share Rate : ₹{actionTwoRate} rate/view
+            </Typography>
+            <div className="mt-3 grid gap-10 md:grid-cols-2">
+              <TextFieldFormsy
+                className="mx-4 mt-8 mb-16"
+                type="number"
+                name="quantity"
+                label="Quantity"
+                value={dataThree?.quantity}
+                onChange={handleQtyChangeThree}
+                variant="outlined"
+              />
+
+              <TextFieldFormsy
+                className="mx-4 mt-8 mb-16"
+                type="number"
+                name="amount"
+                label="Amount"
+                value={dataThree?.amount || 0}
+                variant="outlined"
+                disabled
+              />
+
+              <TextFieldFormsy
+                className="mx-4 mt-8 mb-16"
+                type="text"
+                name="link"
+                label="Add Link"
+                value={dataThree?.link}
+                onChange={(e) =>
+                  setDataThree({
+                    ...dataThree,
+                    ["link"]: e.target.value,
                   })
                 }
                 variant="outlined"
@@ -230,105 +484,28 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
           </div>
         )}
 
-        <Typography className="font-medium mt-10" variant="h6">
-          Choose any of the 2 action
-        </Typography>
-        <div className="grid gap-10 grid-cols-2 mt-3">
-          <label className="cursor-pointer flex items-center gap-4">
-            <input
-              type="radio"
-              name="action_third"
-              value={"twitter"}
-              onChange={(e) =>
-                setPostpaidData({
-                  ...postpaidData,
-                  ["action_third"]: e.target.value,
-                  ["platform_name_two"]: e.target.value,
-                })
-              }
-              className="cursor-pointer h-[14px] w-[14px] mr-3"
-            />
-            <Typography>Follow On</Typography>
-            <TwitterIcon />
-          </label>
-
-          <label className="cursor-pointer flex items-center gap-4">
-            <input
-              type="radio"
-              name="action_third"
-              value={"linkedin"}
-              onChange={(e) =>
-                setPostpaidData({
-                  ...postpaidData,
-                  ["action_third"]: e.target.value,
-                  ["platform_name_two"]: e.target.value,
-                })
-              }
-              className="cursor-pointer h-[14px] w-[14px] mr-3"
-            />
-            <Typography>Follow On</Typography>
-            <LinkedInIcon />
-          </label>
-        </div>
-
-        <div className="grid gap-10 grid-cols-2 pt-5">
-          <label className="cursor-pointer flex items-center gap-4">
-            <input
-              type="radio"
-              name="action_four"
-              value={"facebook"}
-              onChange={(e) =>
-                setPostpaidData({
-                  ...postpaidData,
-                  ["action_four"]: e.target.value,
-                  ["platform_name_third"]: e.target.value,
-                })
-              }
-              className="cursor-pointer h-[14px] w-[14px] mr-3"
-            />
-            <Typography>Follow On</Typography>
-            <FacebookIcon />
-          </label>
-
-          <label className="cursor-pointer flex items-center gap-4">
-            <input
-              type="radio"
-              name="action_four"
-              value={"instagram"}
-              onChange={(e) =>
-                setPostpaidData({
-                  ...postpaidData,
-                  ["action_third"]: e.target.value,
-                  ["platform_name_third"]: e.target.value,
-                })
-              }
-              className="cursor-pointer h-[14px] w-[14px] mr-3"
-            />
-            <Typography>Follow On</Typography>
-            <InstagramIcon />
-          </label>
-        </div>
-
-        {postpaidData?.action_third && (
+        {dataFour?.action && (
           <div style={{ marginTop: 20 }}>
-            <Typography className="mt-2">Share Rate : ₹20 rate</Typography>
+            <Typography className="mt-2">
+              Share Rate : ₹{actionThreeRate} rate/view
+            </Typography>
             <div className="mt-3 grid gap-10 md:grid-cols-2">
               <TextFieldFormsy
                 className="mx-4 mt-8 mb-16"
                 type="number"
-                name="quantity_third"
-                value={postpaidData?.quantity_third}
-                onChange={handleQtyChangeThird}
+                name="quantity"
                 label="Quantity"
+                value={dataFour?.quantity}
+                onChange={handleQtyChangeFour}
                 variant="outlined"
               />
 
               <TextFieldFormsy
                 className="mx-4 mt-8 mb-16"
                 type="number"
-                name="amount_third"
-                value={postpaidData?.amount_third}
+                name="amount"
                 label="Amount"
+                value={dataFour?.amount || 0}
                 variant="outlined"
                 disabled
               />
@@ -336,15 +513,16 @@ function AddOns({ postpaidData, setPostpaidData, form }) {
               <TextFieldFormsy
                 className="mx-4 mt-8 mb-16"
                 type="text"
-                name="link_third"
-                value={postpaidData?.link_third}
+                name="link"
+                label="Add Link"
+                value={dataFour?.link}
                 onChange={(e) =>
-                  setPostpaidData({
-                    ...postpaidData,
-                    ["link_third"]: e.target.value,
+                  setDataFour({
+                    ...dataFour,
+                    ["link"]: e.target.value,
+                    ["platform_name"]: e.target.value,
                   })
                 }
-                label="Add Link"
                 variant="outlined"
               />
             </div>

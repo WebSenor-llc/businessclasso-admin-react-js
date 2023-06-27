@@ -39,25 +39,49 @@ function CreateAdForVendorForm() {
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [prepaidData, setPrepaidData] = useState({ amount: "0" });
-  const [postpaidData, setPostpaidData] = useState({
-    veiwer_budget: "",
-    viewers: "",
-    quantity_one: "",
-    amount_one: "",
-    link_one: "",
-    action_one: "share",
-    quantity_two: "",
-    amount_two: 0,
-    link_two: "",
-    action_two: "",
-    quantity_third: "",
-    amount_third: 0,
-    link_third: "",
-    action_third: "",
+  const [dataOne, setDataOne] = useState({
+    quantity: "",
+    amount: 0,
+    commission: "",
+    link: "",
+    action: "",
+    platform_name: "",
+  });
+  const [dataTwo, setDataTwo] = useState({
+    quantity: "",
+    amount: 0,
+    commission: "",
+    link: "",
+    action: "",
+    platform_name: "",
+  });
+  const [dataThree, setDataThree] = useState({
+    quantity: "",
+    amount: 0,
+    commission: "",
+    link: "",
+    action: "",
+    platform_name: "",
+  });
+  const [dataFour, setDataFour] = useState({
+    quantity: "",
+    amount: 0,
+    commission: "",
+    link: "",
+    action: "",
+    platform_name: "",
+  });
+  const [dataFive, setDataFive] = useState({
+    quantity: "",
+    amount: 0,
+    commission: "",
+    link: "",
+    action: "",
+    platform_name: "",
   });
   const { form, setForm } = useForm({
     ad_type: { id: "", name: "" },
-    commission: "0",
+    commission: "",
     campaign_name: "",
     campaign_description: "",
     category: { id: "", name: "" },
@@ -71,7 +95,7 @@ function CreateAdForVendorForm() {
     income_group: "",
     interests: "",
     total_budget: "0",
-    postpaid_budget: "0",
+    postpaid_budget: "",
     wallet: "0",
   });
 
@@ -220,6 +244,21 @@ function CreateAdForVendorForm() {
       } else {
         setActiveStep((prev) => prev + 1);
       }
+    } else if (activeStep == 2) {
+      const postpaidData = [dataTwo, dataThree, dataFour];
+      let validate = true;
+      
+      postpaidData?.every((item) =>
+        item?.quantity && !item?.link ? (validate = false) : (validate = true)
+      );
+
+      if (validate) {
+        setActiveStep((prev) => prev + 1);
+      } else {
+        store.dispatch(
+          showMessage({ message: "Please enter link", variant: "error" })
+        );
+      }
     } else {
       setActiveStep((prev) => prev + 1);
     }
@@ -230,6 +269,8 @@ function CreateAdForVendorForm() {
   };
 
   const handleUploadAd = () => {
+    const postpaidData = [dataOne, dataTwo, dataThree, dataFour, dataFive];
+
     setLoading(true);
     const formData = new FormData();
     formData.append("store_id", 1);
@@ -321,6 +362,42 @@ function CreateAdForVendorForm() {
     media?.map((item, index) => {
       formData.append(`ad_file[${index}]`, item);
     });
+    postpaidData?.map((item, index) => {
+      if (item?.platform_name) {
+        formData.append(
+          `advertising_platforms[${index}][platform_name]`,
+          item?.platform_name
+        );
+      }
+      if (item?.action) {
+        formData.append(
+          `advertising_platforms[${index}][action]`,
+          item?.action
+        );
+      }
+      if (item?.link) {
+        formData.append(`advertising_platforms[${index}][link]`, item?.link);
+      }
+      if (item?.commission) {
+        formData.append(
+          `advertising_platforms[${index}][commission]`,
+          item?.commission
+        );
+      }
+      if (item?.quantity) {
+        formData.append(
+          `advertising_platforms[${index}][quantity]`,
+          item?.quantity
+        );
+      }
+      if (item?.amount) {
+        formData.append(
+          `advertising_platforms[${index}][amount]`,
+          item?.amount
+        );
+      }
+    });
+
     apiService
       .createAdvertisement(formData)
       .then((res) => {
@@ -444,8 +521,16 @@ function CreateAdForVendorForm() {
                     <AddOns
                       form={form}
                       setForm={setForm}
-                      postpaidData={postpaidData}
-                      setPostpaidData={setPostpaidData}
+                      dataOne={dataOne}
+                      setDataOne={setDataOne}
+                      dataTwo={dataTwo}
+                      setDataTwo={setDataTwo}
+                      dataThree={dataThree}
+                      setDataThree={setDataThree}
+                      dataFour={dataFour}
+                      setDataFour={setDataFour}
+                      dataFive={dataFive}
+                      setDataFive={setDataFive}
                     />
                   ) : null}
 

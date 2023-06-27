@@ -870,7 +870,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   audienceFilter = (query) => {
     return new Promise((resolve, reject) => {
-      http.get(`audience-filter?${query}`).then((response) => {
+      http.post(`audience-filter?${query}`).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {

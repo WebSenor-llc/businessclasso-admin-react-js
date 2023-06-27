@@ -107,7 +107,9 @@ function AdvertisementFilters({
         if (res?.data?.status == 200) {
           let tempObj = { ...form };
           tempObj.viewers = res?.data?.data;
-          tempObj.total_budget = res?.data?.data * form?.commission;
+          tempObj.total_budget =
+            parseInt(res?.data?.data) * parseInt(form?.commission);
+
           setForm(tempObj);
 
           setPrepaidData({
@@ -121,7 +123,7 @@ function AdvertisementFilters({
 
   useEffect(() => {
     if (
-      locationFilterQueries?.length ||
+      locationFilterQueries ||
       (ageFilterQueries?.minAge && ageFilterQueries?.maxAge) ||
       gender?.length ||
       selectedOccupations?.length ||
@@ -237,6 +239,7 @@ function AdvertisementFilters({
         <SearchLocation
           setSelectedLocations={setSelectedLocations}
           selectedLocations={selectedLocations}
+          locationFilterQueries={locationFilterQueries}
           setLocationFilterQueries={setLocationFilterQueries}
         />
 

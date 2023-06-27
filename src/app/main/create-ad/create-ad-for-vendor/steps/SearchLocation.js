@@ -7,6 +7,7 @@ function SearchLocation({
   selectedLocations,
   setSelectedLocations,
   setLocationFilterQueries,
+  locationFilterQueries,
 }) {
   const [query, setQuery] = useState("");
   const [locationData, setLocationData] = useState([]);
@@ -58,6 +59,11 @@ function SearchLocation({
       (item, index) => index !== clicked && item
     );
     setSelectedLocations(updated);
+
+    const updatedQry = locationFilterQueries?.filter(
+      (item, index) => index !== clicked && item
+    );
+    setLocationFilterQueries(updatedQry);
   };
 
   return (

@@ -12,12 +12,6 @@ const ad_options = [
   { id: "Video", name: "Video" },
 ];
 
-const category_options = [
-  { id: "Customer", name: "Customer" },
-  { id: "Vendor", name: "Vendor" },
-  { id: "Both", name: "Both" },
-];
-
 function BasicInformation({
   form,
   setForm,
@@ -39,10 +33,10 @@ function BasicInformation({
             (item) => item?.action_type === "view"
           );
 
-          setForm({ ...form, ["commission"]: view?.amount?.toString() });
+          setForm({ ...form, ["commission"]: view?.amount });
           setPrepaidData({
             ...prepaidData,
-            commission: view?.amount?.toString(),
+            commission: view?.amount,
           });
         }
       })
@@ -147,16 +141,6 @@ function BasicInformation({
           label="Campaign Description"
           value={form?.campaign_description}
           onChange={handleChange}
-          variant="outlined"
-        />
-
-        <FuseAutoCompleteFormsy
-          label="Select Viewer Category"
-          className="mx-4 mt-8 mb-16"
-          name="category"
-          options={category_options}
-          value={form?.category}
-          onSelectValueChange={handleDropdownChange}
           variant="outlined"
         />
       </div>
