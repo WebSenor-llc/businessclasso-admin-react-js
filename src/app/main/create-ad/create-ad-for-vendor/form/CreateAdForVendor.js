@@ -39,6 +39,10 @@ function CreateAdForVendorForm() {
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [prepaidData, setPrepaidData] = useState({ amount: "0" });
+  const [shareRate, setShareRate] = useState(0);
+  const [actionOneRate, setActionOneRate] = useState(0);
+  const [actionTwoRate, setActionTwoRate] = useState(0);
+  const [actionThreeRate, setActionThreeRate] = useState(0);
   const [dataOne, setDataOne] = useState({
     quantity: "",
     amount: 0,
@@ -81,7 +85,7 @@ function CreateAdForVendorForm() {
   });
   const { form, setForm } = useForm({
     ad_type: { id: "", name: "" },
-    commission: "",
+    commission: "0",
     campaign_name: "",
     campaign_description: "",
     category: { id: "", name: "" },
@@ -246,18 +250,35 @@ function CreateAdForVendorForm() {
       }
     } else if (activeStep == 2) {
       const postpaidData = [dataTwo, dataThree, dataFour];
-      let validate = true;
-      
-      postpaidData?.every((item) =>
-        item?.quantity && !item?.link ? (validate = false) : (validate = true)
-      );
+      const regex = /^(ftp|http|https):\/\/[^ "]+$/;
+      let isFilled = true;
+      let isValid = true;
 
-      if (validate) {
-        setActiveStep((prev) => prev + 1);
-      } else {
+      for (let i = 0; i < postpaidData?.length; i++) {
+        if (postpaidData[i]?.quantity && !postpaidData[i]?.link) {
+          isFilled = false;
+        } else if (
+          postpaidData[i]?.quantity &&
+          postpaidData[i]?.link &&
+          !regex.test(postpaidData[i].link)
+        ) {
+          isValid = false;
+        }
+      }
+
+      if (!isFilled) {
         store.dispatch(
           showMessage({ message: "Please enter link", variant: "error" })
         );
+      } else if (!isValid) {
+        store.dispatch(
+          showMessage({
+            message: "Please enter valid link",
+            variant: "error",
+          })
+        );
+      } else {
+        setActiveStep((prev) => prev + 1);
       }
     } else {
       setActiveStep((prev) => prev + 1);
@@ -270,7 +291,6 @@ function CreateAdForVendorForm() {
 
   const handleUploadAd = () => {
     const postpaidData = [dataOne, dataTwo, dataThree, dataFour, dataFive];
-
     setLoading(true);
     const formData = new FormData();
     formData.append("store_id", 1);
@@ -531,11 +551,27 @@ function CreateAdForVendorForm() {
                       setDataFour={setDataFour}
                       dataFive={dataFive}
                       setDataFive={setDataFive}
+                      shareRate={shareRate}
+                      setShareRate={setShareRate}
+                      actionOneRate={actionOneRate}
+                      setActionOneRate={setActionOneRate}
+                      actionTwoRate={actionTwoRate}
+                      setActionTwoRate={setActionTwoRate}
+                      actionThreeRate={actionThreeRate}
+                      setActionThreeRate={setActionThreeRate}
                     />
                   ) : null}
 
                   {activeStep == 3 ? (
-                    <Preview media={media} form={form} />
+                    <Preview
+                      media={media}
+                      form={form}
+                      dataOne={dataOne}
+                      dataTwo={dataTwo}
+                      dataThree={dataThree}
+                      dataFour={dataFour}
+                      dataFive={dataFive}
+                    />
                   ) : null}
                 </Formsy>
               </div>

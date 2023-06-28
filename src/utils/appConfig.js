@@ -1,4 +1,5 @@
 const AppConfig = {
+	// serverpratham url
 	apiUrl: 'https://business-class.servepratham.com/api/admin',
 	firebaseUrl: 'https://fcm.googleapis.com/fcm/',
 	localAppKey: 'access_token',

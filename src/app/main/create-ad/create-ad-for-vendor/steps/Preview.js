@@ -1,7 +1,26 @@
-import { Typography } from "@mui/material";
+import {
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Typography,
+  Table,
+} from "@mui/material";
 import React from "react";
 
-function Preview({ media, form }) {
+const cols = ["Action", "Budget", "Rate", "Viewers"];
+
+function Preview({
+  media,
+  form,
+  dataOne,
+  dataTwo,
+  dataThree,
+  dataFour,
+  dataFive,
+}) {
+  const postpaidData = [dataOne, dataTwo, dataThree, dataFour, dataFive];
+
   return (
     <React.Fragment>
       <div className="my-7">
@@ -38,34 +57,92 @@ function Preview({ media, form }) {
             })}
         </div>
 
-        <div className="grid gap-10 mt-20">
+        <div className="mt-20">
           <div className="flex gap-5">
-            <Typography className="font-semibold min-w-[80px]">
-              Ad Type :
-            </Typography>
-            <Typography>{form?.ad_type?.name}</Typography>
+            <Typography className="font-medium">Campaign Name :</Typography>
+            <Typography>{form?.campaign_name}</Typography>
           </div>
 
-          <div className="flex gap-5">
-            <Typography className="font-semibold min-w-[80px]">
-              Ad Rate :
-            </Typography>
-            <Typography>{form?.commission}</Typography>
-          </div>
+          {form?.caption && (
+            <div className="flex gap-5 mt-5">
+              <Typography className="font-medium">Caption :</Typography>
+              <Typography>{form?.caption}</Typography>
+            </div>
+          )}
+        </div>
 
-          <div className="flex gap-5">
-            <Typography className="font-semibold min-w-[80px]">
-              Budget :
-            </Typography>
-            <Typography>{form?.total_budget}</Typography>
-          </div>
+        <div className="mt-20 max-w-3xl">
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHead>
+              <TableRow>
+                {cols.map((item) => (
+                  <TableCell key={item} sx={{ borderBottom: 1 }}>
+                    {item}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow
+                hover
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
+                <TableCell component="th" scope="row">
+                  View (Prepaid)
+                </TableCell>
+                <TableCell align="left">{form?.total_budget}</TableCell>
+                <TableCell align="left">{form?.commission}</TableCell>
+                <TableCell align="left">{form?.viewers}</TableCell>
+              </TableRow>
 
-          <div className="flex gap-5">
-            <Typography className="font-semibold min-w-[80px]">
-              Viewers :
-            </Typography>
-            <Typography>{form?.viewers}</Typography>
-          </div>
+              {postpaidData?.length > 0 &&
+                postpaidData?.map((item, index) => {
+                  return (
+                    item?.action && (
+                      <TableRow
+                        hover
+                        sx={{
+                          "&:last-child td, &:last-child th": { border: 0 },
+                        }}
+                        key={index}
+                      >
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="capitalize"
+                        >
+                          {item?.action}
+                        </TableCell>
+                        <TableCell align="left" className="capitalize">
+                          {item?.amount}
+                        </TableCell>
+                        <TableCell align="left" className="capitalize">
+                          {item?.commission}
+                        </TableCell>
+                        <TableCell align="left" className="capitalize">
+                          {item?.quantity}
+                        </TableCell>
+                      </TableRow>
+                    )
+                  );
+                })}
+
+              <TableRow
+                hover
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
+                <TableCell component="th" scope="row" className="font-semibold">
+                  Total
+                </TableCell>
+                <TableCell align="left"></TableCell>
+                <TableCell align="left"></TableCell>
+                <TableCell align="left"></TableCell>
+                <TableCell align="left" className="font-semibold">
+                  {form?.total_budget + (form?.postpaid_budget || 0)}
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </div>
     </React.Fragment>

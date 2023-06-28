@@ -1,5 +1,5 @@
 import { TextFieldFormsy } from "@fuse/core/formsy";
-import { Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import {
   PhoneIcon,
@@ -75,12 +75,16 @@ function AddOns({
   setDataFive,
   form,
   setForm,
+  shareRate,
+  setShareRate,
+  actionOneRate,
+  setActionOneRate,
+  actionTwoRate,
+  setActionTwoRate,
+  actionThreeRate,
+  setActionThreeRate,
 }) {
   const [isPostpaidView, setIsPostpaidView] = useState(false);
-  const [shareRate, setShareRate] = useState(0);
-  const [actionOneRate, setActionOneRate] = useState(0);
-  const [actionTwoRate, setActionTwoRate] = useState(0);
-  const [actionThreeRate, setActionThreeRate] = useState(0);
 
   const getShareRate = async () => {
     await apiService
@@ -246,20 +250,21 @@ function AddOns({
                   setIsPostpaidView(false);
                 }
               }}
-              checked={isPostpaidView ? true : false}
+              checked={isPostpaidView || dataFive.quantity ? true : false}
               className="cursor-pointer h-[14px] w-[14px] mr-3"
             />
             <Typography>Enable Postpaid Views</Typography>
           </label>
         </div>
 
-        {isPostpaidView && (
+        {(isPostpaidView || dataFive.quantity) && (
           <div className="grid gap-10 md:grid-cols-2">
             <TextFieldFormsy
               className="mx-4 mt-8 mb-16"
               type="number"
               name="quantity"
               label="Quantity"
+              value={dataFive.quantity}
               onChange={handleQtyChangeFive}
               variant="outlined"
             />
@@ -309,36 +314,59 @@ function AddOns({
         <Typography className="font-medium mt-5" variant="h6">
           Choose any of the 1 action
         </Typography>
-        <div className="grid gap-10 mt-4 mb-4">
-          {action_one_options?.map((item, index) => {
-            return (
-              <label
-                key={index}
-                className="cursor-pointer flex items-center gap-4"
+        <div className="grid grid-cols-2 gap-10 mt-4 mb-4">
+          <div>
+            {action_one_options?.map((item, index) => {
+              return (
+                <label
+                  key={index}
+                  className="cursor-pointer flex items-center gap-4 mt-4 min-w-[200px]"
+                >
+                  <input
+                    type="radio"
+                    name="action"
+                    value={item?.action}
+                    onChange={(e) =>
+                      setDataTwo({
+                        ...dataTwo,
+                        ["action"]: e.target.value,
+                        ["platform_name"]: e.target.value,
+                      })
+                    }
+                    onClick={() => getActionOneRate(item?.action)}
+                    checked={item?.action == dataTwo?.action ? true : false}
+                    className="cursor-pointer h-[14px] w-[14px] mr-3"
+                  />
+                  {item.label}
+                  {item.icon}
+                </label>
+              );
+            })}
+          </div>
+
+          {dataTwo.action && (
+            <div>
+              <Button
+                variant="contained"
+                color="secondary"
+                size="small"
+                onClick={() => {
+                  setDataTwo({
+                    action: "",
+                    platform_name: "",
+                    quantity: "",
+                    amount: 0,
+                  });
+                  setActionOneRate('');
+                }}
               >
-                <input
-                  type="radio"
-                  name="action"
-                  value={item?.action}
-                  onChange={(e) =>
-                    setDataTwo({
-                      ...dataTwo,
-                      ["action"]: e.target.value,
-                      ["platform_name"]: e.target.value,
-                    })
-                  }
-                  onClick={() => getActionOneRate(item?.action)}
-                  checked={item?.action == dataTwo?.action ? true : false}
-                  className="cursor-pointer h-[14px] w-[14px] mr-3"
-                />
-                {item.label}
-                {item.icon}
-              </label>
-            );
-          })}
+                Clear
+              </Button>
+            </div>
+          )}
         </div>
 
-        {dataTwo?.action && actionOneRate > 0 && (
+        {actionOneRate > 0 && (
           <div style={{ marginTop: 20 }}>
             <Typography className="mt-2">
               Share Rate : ₹{actionOneRate} rate/view
@@ -382,68 +410,114 @@ function AddOns({
         <Typography className="font-medium mt-5" variant="h6">
           Choose any of the 2 actions
         </Typography>
-        <div className="grid grid-cols-2 gap-10 mt-4 mb-4">
-          {action_two_option?.map((item, index) => {
-            return (
-              <label
-                key={index}
-                className="cursor-pointer flex items-center gap-4"
+        <div className="grid gap-10 grid-cols-2">
+          <div className="grid md:grid-cols-2 gap-10 mt-4 mb-4">
+            {action_two_option?.map((item, index) => {
+              return (
+                <label
+                  key={index}
+                  className="cursor-pointer flex items-center gap-4 mt-4 min-w-[200px]"
+                >
+                  <input
+                    type="radio"
+                    name="action_three"
+                    value={item?.action}
+                    onChange={(e) =>
+                      setDataThree({
+                        ...dataThree,
+                        ["action"]: e.target.value,
+                        ["platform_name"]: e.target.value,
+                      })
+                    }
+                    checked={item?.action == dataThree?.action ? true : false}
+                    onClick={() => getActionTwoRate(item?.action)}
+                    className="cursor-pointer h-[14px] w-[14px] mr-3"
+                  />
+                  {item.label}
+                  {item.icon}
+                </label>
+              );
+            })}
+          </div>
+
+          {dataThree.action && (
+            <div>
+              <Button
+                variant="contained"
+                color="secondary"
+                size="small"
+                onClick={() => {
+                  setDataThree({
+                    action: "",
+                    platform_name: "",
+                    quantity: "",
+                    amount: 0,
+                  });
+                  setActionTwoRate('0');
+                }}
               >
-                <input
-                  type="radio"
-                  name="action_three"
-                  value={item?.action}
-                  onChange={(e) =>
-                    setDataThree({
-                      ...dataThree,
-                      ["action"]: e.target.value,
-                      ["platform_name"]: e.target.value,
-                    })
-                  }
-                  checked={item?.action == dataThree?.action ? true : false}
-                  onClick={() => getActionTwoRate(item?.action)}
-                  className="cursor-pointer h-[14px] w-[14px] mr-3"
-                />
-                {item.label}
-                {item.icon}
-              </label>
-            );
-          })}
+                Clear
+              </Button>
+            </div>
+          )}
         </div>
 
-        <div className="grid grid-cols-2 gap-10 mt-6 mb-4">
-          {action_three_option?.map((item, index) => {
-            return (
-              <label
-                key={index}
-                className="cursor-pointer flex items-center gap-4"
+        <div className="grid gap-10 grid-cols-2">
+          <div className="grid md:grid-cols-2 gap-10 mt-6 mb-4">
+            {action_three_option?.map((item, index) => {
+              return (
+                <label
+                  key={index}
+                  className="cursor-pointer flex items-center gap-4 min-w-[200px]"
+                >
+                  <input
+                    type="radio"
+                    name="action"
+                    value={item?.action}
+                    onChange={(e) =>
+                      setDataFour({
+                        ...dataFour,
+                        ["action"]: e.target.value,
+                        ["platform_name"]: e.target.value,
+                      })
+                    }
+                    checked={item?.action == dataFour?.action ? true : false}
+                    onClick={() => getActionThreeRate(item?.action)}
+                    className="cursor-pointer h-[14px] w-[14px] mr-3"
+                  />
+                  {item.label}
+                  {item.icon}
+                </label>
+              );
+            })}
+          </div>
+
+          {dataFour.action && (
+            <div>
+              <Button
+                variant="contained"
+                color="secondary"
+                size="small"
+                onClick={() => {
+                  setDataFour({
+                    action: "",
+                    platform_name: "",
+                    quantity: "",
+                    amount: 0,
+                  });
+                  setActionThreeRate('');
+                }}
               >
-                <input
-                  type="radio"
-                  name="action"
-                  value={item?.action}
-                  onChange={(e) =>
-                    setDataFour({
-                      ...dataFour,
-                      ["action"]: e.target.value,
-                      ["platform_name"]: e.target.value,
-                    })
-                  }
-                  checked={item?.action == dataFour?.action ? true : false}
-                  onClick={() => getActionThreeRate(item?.action)}
-                  className="cursor-pointer h-[14px] w-[14px] mr-3"
-                />
-                {item.label}
-                {item.icon}
-              </label>
-            );
-          })}
+                Clear
+              </Button>
+            </div>
+          )}
         </div>
 
-        {dataThree?.action && (
+        {actionTwoRate > 0 && (
           <div style={{ marginTop: 20 }}>
             <Typography className="mt-2">
-              Share Rate : ₹{actionTwoRate} rate/view
+              Rate : ₹{actionTwoRate} view
             </Typography>
             <div className="mt-3 grid gap-10 md:grid-cols-2">
               <TextFieldFormsy
@@ -484,10 +558,10 @@ function AddOns({
           </div>
         )}
 
-        {dataFour?.action && (
+        {actionThreeRate > 0 && (
           <div style={{ marginTop: 20 }}>
             <Typography className="mt-2">
-              Share Rate : ₹{actionThreeRate} rate/view
+              Rate : ₹{actionThreeRate} view
             </Typography>
             <div className="mt-3 grid gap-10 md:grid-cols-2">
               <TextFieldFormsy

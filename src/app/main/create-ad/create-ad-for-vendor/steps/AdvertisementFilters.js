@@ -32,6 +32,8 @@ function AdvertisementFilters({
 }) {
   const [sliderValue, setSliderValue] = useState([0, 12]);
   const [locationFilterQueries, setLocationFilterQueries] = useState([]);
+  const [isAllIntSelected, setIsAllIntSelected] = useState(false);
+  const [isAllOccSelected, setIsAllOccSelected] = useState(false);
   const [ageFilterQueries, setAgeFilterQueries] = useState({
     minAge: "",
     maxAge: "",
@@ -171,6 +173,7 @@ function AdvertisementFilters({
         );
         setSelectedOccupation(temp);
         setForm({ ...form, [e.target.name]: temp });
+        setIsAllOccSelected(false);
       }
     } else if (e.target.name === "religion") {
       if (e.target.checked) {
@@ -197,6 +200,7 @@ function AdvertisementFilters({
         );
         setSelectedInterests(temp);
         setForm({ ...form, [e.target.name]: temp });
+        setIsAllIntSelected(false);
       }
     } else {
       if (e.target.checked) {
@@ -211,6 +215,74 @@ function AdvertisementFilters({
         setSelectedIncomeGroup(temp);
         setForm({ ...form, [e.target.name]: temp });
       }
+    }
+  };
+
+  const handleSelectAll = (e) => {
+    if (e.target.name === "select_all_income") {
+      if (e.target.checked) {
+        const tempIncome = [];
+        incomeGroupData[0]?.childrens?.forEach((item) => {
+          tempIncome.push(item?.id?.toString());
+        });
+        setSelectedIncomeGroup(tempIncome);
+        setForm({ ...form, ["income_group"]: tempIncome });
+      } else {
+        setSelectedIncomeGroup([]);
+        setForm({ ...form, ["income_group"]: [] });
+      }
+    } else if (e.target.name === "select_all_religion") {
+      if (e.target.checked) {
+        const tempReligion = [];
+        religionData[0]?.childrens?.forEach((item) => {
+          tempReligion.push(item?.id?.toString());
+        });
+        setSelectedReligions(tempReligion);
+        setForm({ ...form, ["religion"]: tempReligion });
+      } else {
+        setSelectedReligions([]);
+        setForm({ ...form, ["religion"]: [] });
+      }
+    }
+  };
+
+  const handleSelectAllInterest = (e) => {
+    if (e.target.checked) {
+      let tempData = [];
+      interestsData?.forEach((item) => {
+        item?.childrens?.forEach((elem) => {
+          tempData.push(elem?.id?.toString());
+        });
+      });
+
+      setSelectedInterests(tempData);
+      setForm({ ...form, ["interests"]: tempData });
+      setIsAllIntSelected(true);
+    } else {
+      setIsAllIntSelected(false);
+      setSelectedInterests([]);
+      setForm({ ...form, ["interests"]: [] });
+    }
+  };
+
+  const handleSelectAllOccupation = (e) => {
+    if (e.target.checked) {
+      let tempData = [];
+      occupationData?.forEach((item) => {
+        item?.childrens?.forEach((elem) => {
+          elem?.childrens?.forEach((node) => {
+            tempData.push(node?.id?.toString());
+          });
+        });
+      });
+
+      setSelectedOccupation(tempData);
+      setForm({ ...form, ["occupation"]: tempData });
+      setIsAllOccSelected(true);
+    } else {
+      setIsAllOccSelected(false);
+      setSelectedOccupation([]);
+      setForm({ ...form, ["occupation"]: [] });
     }
   };
 
@@ -277,6 +349,19 @@ function AdvertisementFilters({
         <Typography className="font-medium mt-5" variant="h6">
           Occupation
         </Typography>
+        {occupationData?.length > 0 && (
+          <div className="mt-4">
+            <label className="mt-6 flex gap-6 cursor-pointer">
+              <input
+                type="checkbox"
+                name={"select_all_occupation"}
+                checked={isAllOccSelected}
+                onChange={handleSelectAllOccupation}
+              />
+              <Typography>Select All</Typography>
+            </label>
+          </div>
+        )}
         <div className="grid grid-cols-1">
           <TreeView
             aria-label="file system navigator"
@@ -332,6 +417,24 @@ function AdvertisementFilters({
         <Typography className="font-medium mt-10" variant="h6">
           Income Group
         </Typography>
+        {incomeGroupData[0]?.childrens?.length > 0 && (
+          <div className="mt-4">
+            <label className="mt-6 flex gap-6 cursor-pointer">
+              <input
+                type="checkbox"
+                name={"select_all_income"}
+                checked={
+                  incomeGroupData[0]?.childrens?.length ==
+                  selectedIncomeGroup?.length
+                    ? true
+                    : false
+                }
+                onChange={handleSelectAll}
+              />
+              <Typography>Select All</Typography>
+            </label>
+          </div>
+        )}
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
           {incomeGroupData[0]?.childrens?.map((item, index) => {
             return (
@@ -356,6 +459,24 @@ function AdvertisementFilters({
         <Typography className="font-medium mt-10" variant="h6">
           Religion
         </Typography>
+        {religionData[0]?.childrens?.length > 0 && (
+          <div className="mt-4">
+            <label className="mt-6 flex gap-6 cursor-pointer">
+              <input
+                type="checkbox"
+                name={"select_all_religion"}
+                checked={
+                  religionData[0]?.childrens?.length ==
+                  selectedReligions?.length
+                    ? true
+                    : false
+                }
+                onChange={handleSelectAll}
+              />
+              <Typography>Select All</Typography>
+            </label>
+          </div>
+        )}
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
           {religionData[0]?.childrens?.map((item, index) => {
             return (
@@ -380,6 +501,19 @@ function AdvertisementFilters({
         <Typography className="font-medium mt-10" variant="h6">
           Interest
         </Typography>
+        {interestsData?.length > 0 && (
+          <div className="mt-4">
+            <label className="mt-6 flex gap-6 cursor-pointer">
+              <input
+                type="checkbox"
+                name={"select_all_interest"}
+                checked={isAllIntSelected}
+                onChange={handleSelectAllInterest}
+              />
+              <Typography>Select All</Typography>
+            </label>
+          </div>
+        )}
         <div className="grid gap-10 grid-cols-2">
           <TreeView
             aria-label="file system navigator"
