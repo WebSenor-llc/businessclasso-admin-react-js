@@ -101,6 +101,8 @@ function CreateAdForVendorForm() {
     total_budget: "0",
     postpaid_budget: "",
     wallet: "0",
+    vendor:'',
+    store_id:'',
   });
 
   const getGenderData = () => {
@@ -293,7 +295,7 @@ function CreateAdForVendorForm() {
     const postpaidData = [dataOne, dataTwo, dataThree, dataFour, dataFive];
     setLoading(true);
     const formData = new FormData();
-    formData.append("store_id", 1);
+    formData.append("store_id", form?.store_id?.id);
     for (let i = 0; i < selectedLocations.length; i++) {
       if (selectedLocations[i]?.area) {
         formData.append(
@@ -344,6 +346,7 @@ function CreateAdForVendorForm() {
         );
       }
     }
+  
     formData.append("ad_type", form?.ad_type?.id);
     formData.append("ad_rate", form?.commission);
     if (form?.caption) {
@@ -417,7 +420,7 @@ function CreateAdForVendorForm() {
         );
       }
     });
-
+    
     apiService
       .createAdvertisement(formData)
       .then((res) => {

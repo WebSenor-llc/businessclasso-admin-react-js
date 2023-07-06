@@ -171,6 +171,13 @@ const navigationConfig = [
           },
         ],
       },
+      {
+        id: "advertisement.printing",
+        title: "Manage Printing",
+        type: "item",
+        icon: "heroicons-outline:currency-rupee",
+        url: "/apps/manage-printing/list",
+      },
     ],
   },
   {

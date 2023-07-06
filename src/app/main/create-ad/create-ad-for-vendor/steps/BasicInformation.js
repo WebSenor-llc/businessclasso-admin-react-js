@@ -23,6 +23,8 @@ function BasicInformation({
 }) {
   const [isBannerUpload, setIsBannerUpload] = useState(false);
   const [adType, setAdType] = useState("");
+  const [vendorListData, setVendorListData] = useState([]);
+  const [vandorStoreList, setVandorStoreList] = useState([]);
 
   const getAdRate = async () => {
     await apiService
@@ -70,6 +72,19 @@ function BasicInformation({
 
       setMedia([]);
       setForm({ ...form, ["ad_type"]: { id: data?.id, name: data?.name } });
+    } else if (name === "vendor") {
+      setForm({ ...form, ["vendor"]: { id: data?.id, name: data?.name } });
+      apiService.getVendorStore(data?.id).then((res) => {
+        if (res.code === 200) {
+          const temp = [];
+          res?.data?.data?.forEach((item) => {
+            temp.push({ id: item?.store[0]?.id, name: item?.store[0]?.business_name });
+          })
+          setVandorStoreList(temp);
+        }
+      });
+    } else if(name === "store_id"){
+      setForm({ ...form, ["store_id"] : {id: data?.id, name: data?.name}});
     } else {
       setForm({ ...form, ["category"]: { id: data?.id, name: data?.name } });
     }
@@ -100,9 +115,50 @@ function BasicInformation({
     setMedia(updated);
   };
 
+  const vendorList = async () => {
+    await apiService
+      .getVendorList()
+      .then((res) => {
+        if (res.code === 200) {
+          const temp = [];
+          res?.data?.data?.forEach((item) => {
+            temp.push({ id: item?.id, name: item?.name });
+          });
+          setVendorListData(temp);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
+
+  useEffect(() => {
+    vendorList();
+  }, []);
+
+  console.log('vandorStoreList -> ', vandorStoreList);
+
   return (
     <React.Fragment>
       <div className="my-7 grid md:grid-cols-2 max-w-3xl">
+        <FuseAutoCompleteFormsy
+          label="Select Vendor"
+          className="mx-4 mt-8 mb-16"
+          name="vendor"
+          options={vendorListData}
+          value={form?.vendor}
+          onSelectValueChange={handleDropdownChange}
+          variant="outlined"
+        />
+
+        <FuseAutoCompleteFormsy
+          label="Select Store"
+          className="mx-4 mt-8 mb-16"
+          name="store_id"
+          options={vandorStoreList}
+          value={""}
+          onSelectValueChange={handleDropdownChange}
+          variant="outlined"
+        />
+
         <FuseAutoCompleteFormsy
           label="Ad Type"
           className="mx-4 mt-8 mb-16"
