@@ -852,6 +852,38 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getAllMetaCategoryData = () => {
+    return new Promise((resolve, reject) => {
+      http.get(`all-meta-category`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getMetaCategoryData = (type) => {
+    return new Promise((resolve, reject) => {
+      http.get(`meta-category?metatype=${type}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   getMetaCategory = (type) => {
     return new Promise((resolve, reject) => {
       http.get(`get-meta-category?type=${type}`).then((response) => {
@@ -935,6 +967,72 @@ class ApiService extends FuseUtils.EventEmitter {
   getVendorStore = (id) => {
     return new Promise((resolve, reject) => {
       http.get(`get-vendor-store/${id}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addMasterPrinting(form) {
+    return new Promise((resolve, reject) => {
+      http.post("master-printing", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Printing Created Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  }
+
+  updateMasterPrinting = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("master-printing/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Master printing Update Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  };
+
+  getMasterPrinting = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`master-printing/${id}`).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {

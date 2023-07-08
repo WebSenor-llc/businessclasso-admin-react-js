@@ -54,7 +54,7 @@ function ManagePrintingList() {
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     function pageEditProps(rowData) {
-        navigate("/apps/update-manage-commission/" + rowData?.id);
+        navigate("/apps/update-manage-printing/" + rowData?.id);
       }
     
       const checkPermission = (childData) => {

@@ -382,6 +382,10 @@ function ListTable(props) {
 
     // }
   };
+  useEffect(()=>{
+    if(props?.isCategories){
+    getTableData(1);}
+  },[props.resource])
 
   const [role, setRole] = useState();
   const [permissions, setPermissions] = useState([]);
@@ -447,7 +451,8 @@ function ListTable(props) {
     if (props.autoShowDate === true) {
       showFilter(true);
     }
-    getTableData(1);
+    if(!props?.isCategories){
+    getTableData(1);}
   }, []);
 
   useEffect(() => {
@@ -466,7 +471,7 @@ function ListTable(props) {
   }, [data]);
 
   useEffect(() => {
-    if (props.isRefresh) {
+    if (props.isRefresh&&!props?.isCategories) {
       getTableData(1);
       props.resetRefresh(false);
     }

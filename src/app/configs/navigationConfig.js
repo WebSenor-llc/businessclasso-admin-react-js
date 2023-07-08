@@ -191,7 +191,69 @@ const navigationConfig = [
     type: "group",
     icon: "heroicons-outline:settings",
     translate: "APP SETTINGS",
-    children: [{}],
+    children: [
+      {
+        id: "meta-category.admin",
+        title: "Meta Category",
+        type: "collapse",
+        children: [
+          {
+            id: "interests.admin",
+            title: "Interests",
+            type: "item",
+            url: "/apps/meta-category/interests-list?type=Interests",
+          },
+          {
+            id: "occupation.admin",
+            title: "Occupation",
+            type: "item",
+            url: "/apps/meta-category/occupation-list?type=Occupation",
+          },
+          {
+            id: "gender.admin",
+            title: "Gender",
+            type: "item",
+            url: "/apps/meta-category/gender-list?type=Gender",
+          },
+          {
+            id: "income_group.admin",
+            title: "Income group",
+            type: "item",
+            url: "/apps/meta-category/income-list?type=Income group",
+          },
+          {
+            id: "religion.admin",
+            title: "Religion",
+            type: "item",
+            url: "/apps/meta-category/religion-list?type=religion",
+          },
+          {
+            id: "qualification.admin",
+            title: "Qualification",
+            type: "item",
+            url: "/apps/meta-category/qualification-list?type=qualification",
+          },
+          {
+            id: "business_nature.admin",
+            title: "Business Nature",
+            type: "item",
+            url: "/apps/meta-category/business-nature-list?type=business_nature",
+          },
+          {
+            id: "type_of_ownership.admin",
+            title: "Type Of Ownership",
+            type: "item",
+            url: "/apps/meta-category/ownership-list?type=type_of_ownership",
+          },
+          {
+            id: "business_category.admin",
+            title: "Business Category",
+            type: "item",
+            url: "/apps/meta-category/business-list?type=business_category",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "divider-5",

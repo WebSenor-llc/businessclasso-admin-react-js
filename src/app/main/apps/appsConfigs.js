@@ -24,8 +24,10 @@ import AdHistoryConfig from "../ad-history/adHistoryConfig";
 import PausedAdConfig from "../paused-ad/pausedAdConfig";
 import CreateAdConfig from "../create-ad/createAdConfig";
 import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
+import MetaCategoryConfig from "../meta-category/metaCategoryConfig";
 
 const appsConfigs = [
+  MetaCategoryConfig,
   ManagePrintingConfig,
   CreateAdConfig,
   PausedAdConfig,
