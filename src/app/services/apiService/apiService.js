@@ -900,6 +900,113 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getMetaCategoryById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("meta-category/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  addMetaCategory(form) {
+    return new Promise((resolve, reject) => {
+      http.post("meta-category", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Meta Category Created Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  };
+
+  updateMetaCategory = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("meta-category/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Meta Category Update Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  };
+
+  getMasterCashbackById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("cashback/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateMasterCashback = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("cashback/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Master Cashback Update Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  };
+
   audienceFilter = (query) => {
     return new Promise((resolve, reject) => {
       http.post(`audience-filter?${query}`).then((response) => {

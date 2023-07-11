@@ -171,17 +171,38 @@ const navigationConfig = [
           },
         ],
       },
-      {
-        id: "advertisement.printing",
-        title: "Manage Printing",
-        type: "item",
-        icon: "heroicons-outline:currency-rupee",
-        url: "/apps/manage-printing/list",
-      },
     ],
   },
   {
     id: "divider-4",
+    type: "divider",
+  },
+  {
+    id: "other_services",
+    title: "Other Services",
+    subtitle: "Other Services",
+    type: "group",
+    icon: "",
+    translate: "SERVICES",
+    children: [
+      {
+        id: "other_services.manage_printing",
+        title: "Manage Printing",
+        type: "item",
+        icon: "heroicons-outline:users",
+        url: "/apps/manage-printing/list",
+      },
+      {
+        id: "other_services.printing_request",
+        title: "Printing Request",
+        type: "item",
+        icon: "heroicons-outline:user-group",
+        url: "/apps/printing-request/list",
+      },
+    ],
+  },
+  {
+    id: "divider-3",
     type: "divider",
   },
   {
@@ -195,6 +216,7 @@ const navigationConfig = [
       {
         id: "meta-category.admin",
         title: "Meta Category",
+        icon: "heroicons-outline:currency-rupee",
         type: "collapse",
         children: [
           {
@@ -252,6 +274,13 @@ const navigationConfig = [
             url: "/apps/meta-category/business-list?type=business_category",
           },
         ],
+      },
+      {
+        id: "app-settings.cashback",
+        title: "Manage Cashback",
+        type: "item",
+        icon: "heroicons-outline:currency-rupee",
+        url: "/apps/manage-cashback/list",
       },
     ],
   },

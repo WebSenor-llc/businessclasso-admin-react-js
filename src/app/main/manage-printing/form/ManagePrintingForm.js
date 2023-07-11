@@ -27,7 +27,7 @@ function ManagePrintingForm() {
         description: "",
         status: "",
     });
-    console.log(printing_id);
+    
     const getMasterPrintingDetails = () => {
         setLoading(true);
         apiService

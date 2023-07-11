@@ -6,12 +6,46 @@ import React, { useEffect, useState } from "react";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import { category_type } from "./fields_options";
 import { MenuItem } from "@mui/material";
+import { useForm } from "@fuse/hooks";
 import apiService from "src/app/services/apiService/apiService";
+import { useNavigate, useParams } from "react-router-dom";
 
 function MetaCategoryForm() {
+    const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState(null);
     const [metaCategory, setMetaCategory] = useState(null);
+    const { category_id } = useParams();
+    const { form, setForm } = useForm({
+        name: "",
+        parent_id: "0",
+        type: "",
+        status: ""
+    });
+
+    const getMetaCategory = () => {
+        setLoading(true);
+        apiService
+            .getMetaCategoryById(category_id)
+            .then((res) => {
+                if (res.code === 200) {
+
+                    setForm({
+                        name: res?.data?.name || "",
+                        type: { name: res?.data?.type, id: res?.data?.type } || "",
+                        parent_id: { name: res?.data?.parent_data?.name, id: res?.data?.parent_data?.id } || "",
+                        status: res?.data?.status,
+                    });
+                }
+            })
+            .finally(() => setLoading(false));
+    };
+
+    useEffect(() => {
+        if (category_id) {
+            getMetaCategory();
+        }
+    }, []);
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -19,23 +53,83 @@ function MetaCategoryForm() {
 
     const MetaCategory = async () => {
         await apiService
-          .getAllMetaCategoryData()
-          .then((res) => {
-            if (res.code === 200) {
-              const temp = [];
-              res?.data?.data?.forEach((item) => {
-                temp.push({ id: item?.id, name: item?.name });
-              });
-              setMetaCategory(temp);
-            }
-          })
-          .catch((error) => console.log(error));
-      };
-    
-      useEffect(() => {
-        console.log('hi');
+            .getAllMetaCategoryData()
+            .then((res) => {
+                if (res.code === 200) {
+                    const temp = [];
+                    res?.data?.data?.forEach((item) => {
+                        temp.push({ id: item?.id, name: item?.name });
+                    });
+                    setMetaCategory(temp);
+                }
+            })
+            .catch((error) => console.log(error));
+    };
+
+    useEffect(() => {
         MetaCategory();
-      }, []);
+    }, []);
+
+    const handleDropdownChange = (name, data) => {
+        if (name === "type") {
+            return setForm({ ...form, ["type"]: data?.id });
+        }
+        setForm({ ...form, ["parent_id"]: data?.id });
+    }
+    
+    const handleSubmit = async () => {
+        const _form = new FormData();
+        for (const value in form) {
+            _form.append(value, form[value]);
+        }
+        if (category_id) {
+            _form.append("_method", "PUT");
+
+            await apiService
+                .updateMetaCategory(category_id, _form)
+                .then((res) => {
+                    if (res.code === 200) {
+                        // navigate("/apps/manage-printing/list");
+                        dispatch(
+                            showMessage({
+                                message: "Master printing updated successfully",
+                                variant: "success",
+                            })
+                        );
+                    }
+                })
+                .catch((error) => {
+                    if (code.error === 422) {
+                        setErrors(error.errors);
+                    }
+                })
+                .finally(() => setLoading(false));
+        } else {
+            await apiService
+                .addMetaCategory(_form)
+                .then((res) => {
+                    if (res.code === 200) {
+                        // navigate("/apps/manage-printing/list");
+                        dispatch(
+                            showMessage({
+                                message: "Master printing created successfully",
+                                variant: "success",
+                            })
+                        );
+                    }
+                })
+                .catch((error) => {
+                    if (error.code === 422) {
+                        setErrors(error.errors);
+                    }
+                })
+                .finally(() => setLoading(false));
+        }
+    };
+
+    const handleNavigateBack = () => {
+        navigate(-1)
+    }
 
     return (
         <FusePageCarded
@@ -46,10 +140,11 @@ function MetaCategoryForm() {
             }}
             header={
                 <CommonFormHeader
-                    redirectUrl={"/apps/meta-category/list"}
+                    // redirectUrl={"/apps/meta-category/list"}
+                    navigateBack={handleNavigateBack}
                     title={"Meta Category"}
-                //id={printing_id}
-                //handleSubmit={handleSubmit}
+                    id={category_id}
+                    handleSubmit={handleSubmit}
                 />
             }
             content={
@@ -58,7 +153,7 @@ function MetaCategoryForm() {
                 ) : (
                     <div className="p-16 sm:p-24 max-w-3xl">
                         <Formsy
-                            //onValidSubmit={handleSubmit}
+                            onValidSubmit={handleSubmit}
                             className="flex flex-col justify-center w-full"
                         >
                             <div className="grid gap-10 lg:grid-cols-2">
@@ -69,17 +164,17 @@ function MetaCategoryForm() {
                                     name="type"
                                     options={category_type}
                                     variant="outlined"
-                                    // value={form?.type}
-                                    // serverError={errors?.type}
+                                    value={form?.type}
+                                    serverError={errors?.type}
                                     required
-                                //onSelectValueChange={onPropsReceiveChange}
+                                    onSelectValueChange={handleDropdownChange}
                                 />
 
                                 <TextFieldFormsy
                                     label="Title"
                                     className="mx-4 mt-8 mb-16"
                                     name="name"
-                                    //value={form?.title}
+                                    value={form?.name}
                                     onChange={handleChange}
                                     variant="outlined"
                                     required
@@ -91,11 +186,11 @@ function MetaCategoryForm() {
                                     label="Status"
                                     variant="outlined"
                                     required
-                                // onChange={(e) =>
-                                //     setForm({ ...form, ["status"]: e.target.value })
-                                // }
-                                // value={form?.status}
-                                // serverError={errors?.status}
+                                    onChange={(e) =>
+                                        setForm({ ...form, ["status"]: e.target.value })
+                                    }
+                                    value={form?.status}
+                                    serverError={errors?.status}
                                 >
                                     <MenuItem value="Active">Active</MenuItem>
                                     <MenuItem value="Inactive">Inactive</MenuItem>
@@ -107,10 +202,10 @@ function MetaCategoryForm() {
                                     name="parent_id"
                                     options={metaCategory}
                                     variant="outlined"
-                                    // value={form?.type}
-                                    // serverError={errors?.type}
+                                    value={form?.parent_id}
+                                    serverError={errors?.parent_id}
                                     required
-                                //onSelectValueChange={onPropsReceiveChange}
+                                    onSelectValueChange={handleDropdownChange}
                                 />
                             </div>
                         </Formsy>
