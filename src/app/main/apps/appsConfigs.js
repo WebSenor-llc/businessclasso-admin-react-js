@@ -27,8 +27,10 @@ import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import MetaCategoryConfig from "../meta-category/metaCategoryConfig";
 import ManageCashbackConfig from "../manage-cashback/manageCashbackConfig";
 import PrintingRequestConfig from "../printing-request/printingRequestConfig";
+import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig";
 
 const appsConfigs = [
+  AdsDesignRequestConfig,
   PrintingRequestConfig,
   ManageCashbackConfig,
   MetaCategoryConfig,

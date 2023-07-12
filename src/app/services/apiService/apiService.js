@@ -1007,6 +1007,47 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  updatePrintingRequest = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("printing-request-update/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          store.dispatch(
+            showMessage({
+              message: "Printing Request Update Successfully",
+              variant: "success",
+            })
+          );
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        }
+      });
+    });
+  };
+
+  getPrintingRequestById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("printing-request-by/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   audienceFilter = (query) => {
     return new Promise((resolve, reject) => {
       http.post(`audience-filter?${query}`).then((response) => {

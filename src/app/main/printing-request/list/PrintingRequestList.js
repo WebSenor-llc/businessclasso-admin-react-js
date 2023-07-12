@@ -63,7 +63,7 @@ const PrintingRequestList = () => {
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     function pageEditProps(rowData) {
-        navigate("/apps/update-manage-printing/" + rowData?.id);
+        navigate("/apps/printing-request/view/" + rowData?.id);
     }
 
     const checkPermission = (childData) => {
