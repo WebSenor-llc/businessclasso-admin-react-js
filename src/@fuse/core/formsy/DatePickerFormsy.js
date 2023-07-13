@@ -1,6 +1,7 @@
 import _ from '@lodash';
 import { FormControl } from '@mui/material';
-// import { KeyboardDatePicker } from '@material-ui/pickers';
+import { DatePicker } from '@mui/x-date-pickers';
+//import { KeyboardDatePicker } from '@material-ui/pickers';
 import clsx from 'clsx';
 import { withFormsy } from 'formsy-react';
 import React from 'react';
@@ -58,6 +59,14 @@ function DatePickerFormsy(props) {
 				}}
 				inputVariant="outlined"
 			/> */}
+			<DatePicker 
+			label={props.label}
+			
+			name={props.name}
+			className="mx-4 mt-8 mb-16"
+			//value={props.value}
+			// onChange={handleChange}
+			/>
 		</FormControl>
 	);
 }

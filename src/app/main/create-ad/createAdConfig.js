@@ -1,6 +1,7 @@
 import CreateAdForAdminForm from "./create-ad-for-admin/form/CreateAdForAdminForm";
 import CreateAdForVendorForm from "./create-ad-for-vendor/form/CreateAdForVendor";
 import FlashAd from "./flash-ad/FlashAd";
+import CreateFlashAdForm from "./flash-ad/form/CreateFlashAd";
 
 const CreateAdConfig = {
   settings: {
@@ -18,8 +19,8 @@ const CreateAdConfig = {
       element: <CreateAdForVendorForm />,
     },
     {
-      path: "/apps/flash-ad",
-      element: <FlashAd />,
+      path: "/apps/create-flash-ad/form",
+      element: <CreateFlashAdForm />,
     },
   ],
 };

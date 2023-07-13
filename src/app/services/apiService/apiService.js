@@ -324,6 +324,22 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getDashboardStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get(`dashboard`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   getAllUser = () => {
     return new Promise((resolve, reject) => {
       http.get("admin-user").then((response) => {
