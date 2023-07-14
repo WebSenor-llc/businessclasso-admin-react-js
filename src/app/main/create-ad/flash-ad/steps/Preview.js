@@ -19,8 +19,8 @@ function Preview({
   // dataFour,
   // dataFive,
 }) {
- // const postpaidData = [dataOne, dataTwo, dataThree, dataFour, dataFive];
-
+  // const postpaidData = [dataOne, dataTwo, dataThree, dataFour, dataFive];
+  console.log('manja');
   return (
     <React.Fragment>
       <div className="my-7">

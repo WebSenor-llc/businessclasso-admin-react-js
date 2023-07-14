@@ -6,6 +6,8 @@ import React, { useEffect, useState } from "react";
 import CancelIcon from "@mui/icons-material/Cancel";
 import apiService from "src/app/services/apiService/apiService";
 import DatePickerFormsy from "@fuse/core/formsy/DatePickerFormsy";
+import { parseISO } from 'date-fns';
+import { DatePicker } from "@mui/x-date-pickers";
 
 const ad_options = [
   { id: "Banner", name: "Banner" },
@@ -26,6 +28,7 @@ function BasicInformation({
   const [vandorStoreList, setVandorStoreList] = useState([]);
   const [isVoteView, setIsVoteView] = useState(false);
   const [isIncreaseView, setIsIncreaseView] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
 
   const getAdRate = async () => {
     await apiService
@@ -75,6 +78,11 @@ function BasicInformation({
       setForm({ ...form, ["ad_type"]: { id: data?.id, name: data?.name } });
     } else if (name === "store_id") {
       setForm({ ...form, ["store_id"]: { id: data?.id, name: data?.name } });
+    } else if (name === "start_date") {
+
+      setForm({ ...form, ["start_date"]: data?.name });
+    } else if (name === "end_date") {
+      setForm({ ...form, ["end_date"]: data?.name });
     } else {
       setForm({ ...form, ["category"]: { id: data?.id, name: data?.name } });
     }
@@ -82,6 +90,12 @@ function BasicInformation({
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    console.log('hi');
+  };
+
+  const handleDateChange = (date) => {
+    setSelectedDate(date);
+    console.log('hi');
   };
 
   const handleFileChange = (e) => {
@@ -105,8 +119,6 @@ function BasicInformation({
     setMedia(updated);
   };
 
-
-  console.log('vandorStoreList -> ', vandorStoreList);
 
   return (
     <React.Fragment>
@@ -155,21 +167,21 @@ function BasicInformation({
 
         <DatePickerFormsy
           className="mx-4 mt-8 mb-16 w-full"
-          type="text"
+          type="date"
           name="start_date"
           label="Start date"
-          //value={form?.caption}
+          // value={form?.start_date}
           // onChange={handleChange}
           variant="outlined"
         />
 
         <DatePickerFormsy
           className="mx-4 mt-8 mb-16 w-full"
-          type="text"
+          type="date"
           name="end_date"
           label="End date"
-          value={form?.caption}
-          onChange={handleChange}
+          // value={form?.end_date}
+          // onChange={handleChange}
           variant="outlined"
         />
 
@@ -178,9 +190,11 @@ function BasicInformation({
             <input
               type="checkbox"
               value="true"
+              name="vote"
               onChange={(e) => {
                 if (e.target.checked) {
                   setIsVoteView(true);
+                  setForm({ ...form, ["vote"]: e.target.value })
                 } else {
                   setIsVoteView(false);
                 }
@@ -196,10 +210,10 @@ function BasicInformation({
           <TextFieldFormsy
             className="mx-4 mt-8 mb-16"
             type="number"
-            name="vote"
+            name="vote_amount"
             label="Commission"
-            //value={dataFive.quantity}
-            //onChange={handleQtyChangeFive}
+            value={form?.vote}
+            onChange={handleChange}
             variant="outlined"
           />
         )}
@@ -209,9 +223,11 @@ function BasicInformation({
             <input
               type="checkbox"
               value="true"
+              name="increase_view"
               onChange={(e) => {
                 if (e.target.checked) {
                   setIsIncreaseView(true);
+                  setForm({ ...form, ["increase_view"]: e.target.value })
                 } else {
                   setIsIncreaseView(false);
                 }
@@ -229,8 +245,8 @@ function BasicInformation({
             type="number"
             name="quantity"
             label="Views/Time"
-            //value={dataFive.quantity}
-            //onChange={handleQtyChangeFive}
+            value={form.quantity}
+            onChange={handleChange}
             variant="outlined"
           />
         )}
