@@ -41,7 +41,7 @@ const defaultValues = {
   commission: 0,
   admin_fee: 0,
   agent_fee: 0,
-  other_fee: 0,
+  customer_commission: 0,
   total_budget: 0,
   view_ad_amount: 0,
   share_ad_amount: 0,

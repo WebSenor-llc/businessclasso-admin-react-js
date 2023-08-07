@@ -146,7 +146,6 @@ function BasicInformation({
             <Button
               disabled={loading ? true : false}
               onClick={handleDeleteFilters}
-              autoFocus
             >
               Yes
             </Button>
@@ -238,16 +237,68 @@ function BasicInformation({
           name="commission"
           defaultValue=""
           control={control}
-          render={({ field }) => (
+          render={({ field: { onChange } }) => (
             <TextField
-              {...field}
               className="mx-4 mt-8 mb-16"
-              label="Ad Rate"
-              autoFocus
+              label="Ad Rate (Cost per view)"
               type="number"
               variant="outlined"
+              onChange={(e) => {
+                onChange(e.target.value);
+                setValue("customer_commission", 0);
+                setValue("agent_fee", 0);
+                setValue("admin_fee", 0);
+              }}
               error={errors?.commission || ""}
               helperText={errors?.commission?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="customer_commission"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <TextField
+              className="mx-4 mt-8 mb-16"
+              label="Customer Commission"
+              type="number"
+              variant="outlined"
+              onChange={(e) => {
+                onChange(e.target.value);
+                setValue("agent_fee", 0);
+                setValue("admin_fee", 0);
+              }}
+              value={value}
+              error={errors?.customer_commission || ""}
+              helperText={errors?.customer_commission?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="agent_fee"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <TextField
+              className="mx-4 mt-8 mb-16"
+              label="Agent Fee"
+              type="number"
+              variant="outlined"
+              onChange={(e) => {
+                onChange(e.target.value);
+                const admin_fee =
+                  Number(watch("commission")) -
+                  Number(watch("customer_commission")) -
+                  Number(e.target.value);
+
+                setValue("admin_fee", admin_fee);
+              }}
+              value={value}
+              error={errors?.agent_fee || ""}
+              helperText={errors?.agent_fee?.message || ""}
             />
           )}
         />
@@ -261,47 +312,11 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Admin Fee"
-              autoFocus
               type="number"
+              disabled
               variant="outlined"
               error={errors?.admin_fee || ""}
               helperText={errors?.admin_fee?.message || ""}
-            />
-          )}
-        />
-
-        <Controller
-          name="agent_fee"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Agent Fee"
-              autoFocus
-              type="number"
-              variant="outlined"
-              error={errors?.agent_fee || ""}
-              helperText={errors?.agent_fee?.message || ""}
-            />
-          )}
-        />
-
-        <Controller
-          name="other_fee"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Other Fee"
-              autoFocus
-              type="number"
-              variant="outlined"
-              error={errors?.other_fee || ""}
-              helperText={errors?.other_fee?.message || ""}
             />
           )}
         />
@@ -315,7 +330,6 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Campaign Name"
-              autoFocus
               type="text"
               variant="outlined"
               error={errors?.campaign_name || ""}
@@ -333,7 +347,6 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Campaign Description"
-              autoFocus
               type="text"
               variant="outlined"
               error={errors?.campaign_description || ""}
@@ -351,7 +364,6 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Ad Caption"
-              autoFocus
               type="text"
               variant="outlined"
               error={errors?.captions || ""}
@@ -371,12 +383,13 @@ function BasicInformation({
               <FormControlLabel
                 control={
                   <Checkbox
+                    checked={watch("isEndDate") ? true : false}
                     onChange={(e) =>
                       setValue("isEndDate", e.target.checked ? true : false)
                     }
                   />
                 }
-                label={"Enable End Date"}
+                label={"Want to schedule the end date of campaign?"}
               />
             </FormGroup>
           )}
