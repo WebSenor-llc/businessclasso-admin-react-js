@@ -955,7 +955,7 @@ class ApiService extends FuseUtils.EventEmitter {
         }
       });
     });
-  };
+  }
 
   updateMetaCategory = (id, form) => {
     return new Promise((resolve, reject) => {
@@ -1106,6 +1106,9 @@ class ApiService extends FuseUtils.EventEmitter {
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
@@ -1122,6 +1125,9 @@ class ApiService extends FuseUtils.EventEmitter {
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
@@ -1132,12 +1138,15 @@ class ApiService extends FuseUtils.EventEmitter {
     return new Promise((resolve, reject) => {
       http.get(`get-vendor-store/${id}`).then((response) => {
         if (response.code === 200) {
-          resolve(response);
+          resolve(response.data);
         } else if (response.code === 504) {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
@@ -1168,6 +1177,136 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   }
+
+  createOrder = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("create-order", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  createPaymentOrder = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("create-payment-order", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  orderComplete = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("order-complete", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updateAdvertisement = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("advertisement/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  deleteAdvertisementData = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("delete-advertisement-data", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
+  getAdvertisementById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("advertisement/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  };
 
   updateMasterPrinting = (id, form) => {
     return new Promise((resolve, reject) => {
@@ -1211,8 +1350,8 @@ class ApiService extends FuseUtils.EventEmitter {
   };
 
   createAdvertisement = (form) => {
-    return new Promise((resolve, reject)=> {
-      http.post('advertisement', form).then((response) => {
+    return new Promise((resolve, reject) => {
+      http.post("advertisement", form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
@@ -1224,9 +1363,9 @@ class ApiService extends FuseUtils.EventEmitter {
             reject(response);
           }
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   updateReview = (form) => {
     return new Promise((resolve, reject) => {

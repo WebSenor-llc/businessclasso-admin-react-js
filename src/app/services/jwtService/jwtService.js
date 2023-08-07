@@ -102,6 +102,7 @@ class JwtService extends FuseUtils.EventEmitter {
               id: response?.data?.user?.id,
               mobile: response?.data?.user?.mobile ?? "",
               shortcuts: [],
+              wallet_balance: response?.data.user?.wallet_balance,
             },
           };
           localStorage.setItem(
@@ -114,12 +115,12 @@ class JwtService extends FuseUtils.EventEmitter {
           );
           response.data["user"] = user;
           window.location.reload();
-          resolve(response.data.user);
+          resolve(response?.data?.user);
         } else if (
-          response.data.status === 404 ||
-          response.data.status === 401
+          response?.data?.status === 404 ||
+          response?.data?.status === 401
         ) {
-          reject(response.data);
+          reject(response?.data);
         } else {
           // store.dispatch(
           //   showMessage({ message: response.message, variant: "error" })
@@ -151,6 +152,7 @@ class JwtService extends FuseUtils.EventEmitter {
                 mobile: response.data?.user?.mobile ?? "",
               },
               theme_setting: response.data?.user?.theme_setting,
+              wallet_balance: response?.data.user?.wallet_balance,
             };
             localStorage.setItem(
               AppConfig.localRoleKey,

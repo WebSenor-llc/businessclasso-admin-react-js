@@ -1,0 +1,71 @@
+import * as yup from "yup";
+
+export const CreateAdForVendorSchema = yup.object().shape({
+  active_step: 0,
+  ad_type: yup.object().shape({
+    id: yup.string().required("Ad Type is required."),
+    label: yup.string().required("Ad Type is required."),
+  }),
+  campaign_name: yup.string().required("Capmaign name is required."),
+  banners: yup
+    .array()
+    .min(1, "Banner is required.")
+    .max(3, "Banners should not greater than 3."),
+  total_budget: yup
+    .number()
+    .test("budget", "Budget should be greater than 40.", function (value) {
+      const activeStep = this.resolve(yup.ref("active_step"));
+      if (activeStep === 1) {
+        return yup.number().min(40).isValidSync(value);
+      }
+      return true;
+    }),
+  selected_locations: yup
+    .array()
+    .test("location", "Location is required.", function (value) {
+      const activeStep = this.resolve(yup.ref("active_step"));
+      if (activeStep === 1) {
+        return yup.array().min(1).isValidSync(value);
+      }
+      return true;
+    }),
+  action_one: yup.object().when("active_step", {
+    is: 2,
+    then: () =>
+      yup.object().shape({
+        link: yup
+          .string()
+          .nullable()
+          .when("_", {
+            is: (_, value) => value !== null && value !== "",
+            then: () => yup.string().url("Please enter valid link."),
+          }),
+      }),
+  }),
+  action_two: yup.object().when("active_step", {
+    is: 2,
+    then: () =>
+      yup.object().shape({
+        link: yup
+          .string()
+          .nullable()
+          .when("_", {
+            is: (_, value) => value !== null && value !== "",
+            then: () => yup.string().url("Please enter valid link."),
+          }),
+      }),
+  }),
+  action_three: yup.object().when("active_step", {
+    is: 2,
+    then: () =>
+      yup.object().shape({
+        link: yup
+          .string()
+          .nullable()
+          .when("_", {
+            is: (_, value) => value !== null && value !== "",
+            then: () => yup.string().url("Please enter valid link."),
+          }),
+      }),
+  }),
+});

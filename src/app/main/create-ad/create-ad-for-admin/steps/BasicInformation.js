@@ -1,280 +1,355 @@
-import FuseSvgIcon from "@fuse/core/FuseSvgIcon/FuseSvgIcon";
-import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
-import { Box } from "@mui/material";
-import { lighten } from "@mui/material/styles";
-import React, { useEffect, useState } from "react";
-import CancelIcon from "@mui/icons-material/Cancel";
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  TextField,
+  Typography,
+  lighten,
+} from "@mui/material";
+import { Controller } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
+import CancelIcon from "@mui/icons-material/Cancel";
+import React, { useEffect, useState } from "react";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 
-const ad_options = [
-  { id: "Banner", name: "Banner" },
-  { id: "Banners", name: "Banners" },
-  { id: "Video", name: "Video" },
+const add_type_options = [
+  { id: "Banner", label: "Banner" },
+  { id: "Banners", label: "Banners" },
+  { id: "Video", label: "Video" },
+];
+
+const ad_for_options = [
+  { id: "Customer", label: "Customer" },
+  { id: "Vendor", label: "Vendor" },
+  { id: "Both", label: "Both" },
 ];
 
 function BasicInformation({
-  form,
-  setForm,
-  media,
-  setMedia,
-  setPrepaidData,
-  prepaidData,
-  videoRef,
+  control,
+  errors,
+  setValue,
+  watch,
+  banners,
+  setBanners,
 }) {
-  const [isBannerUpload, setIsBannerUpload] = useState(false);
-  const [adType, setAdType] = useState("");
-  const [vendorListData, setVendorListData] = useState([]);
-  const [vandorStoreList, setVandorStoreList] = useState([]);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [modalData, setModalData] = useState({ data: "", type: "" });
+  const [loading, setLoading] = useState(false);
 
-  const getAdRate = async () => {
+  const getAdRate = async (adType) => {
     await apiService
       .getCommissionRate(adType)
       .then((res) => {
-        if (res?.code === 200) {
-          const view = res?.data?.data?.find(
-            (item) => item?.action_type === "view"
+        if (res?.data?.status == 200) {
+          const view_ad_rate = res?.data?.data?.find(
+            (item) => item?.action_type == "view"
           );
+          setValue("commission", view_ad_rate?.amount);
 
-          setForm({ ...form, ["commission"]: view?.amount });
-          setPrepaidData({
-            ...prepaidData,
-            commission: view?.amount,
-          });
+          const share_ad_rate = res?.data?.data?.find(
+            (item) => item?.action_type == "share"
+          );
+          setValue("share_ad.rate", share_ad_rate?.amount);
+          setValue("share_ad.type", adType);
+          setValue("view_ad.type", adType);
         }
       })
       .catch((error) => console.log(error));
   };
 
   useEffect(() => {
-    if (adType !== "") {
-      getAdRate(adType);
+    if (watch("ad_type")?.id) {
+      getAdRate(watch("ad_type")?.id);
     }
-  }, [adType]);
-
-  const handleDropdownChange = (name, data) => {
-    if (name === "ad_type") {
-      setAdType(data?.id);
-
-      setPrepaidData({
-        platform_name: data?.id,
-        action: "view",
-        link: "",
-        quantity: form?.viewers,
-        commission: form?.commission,
-        amount: form?.commission * form?.viewers,
-      });
-
-      if (data.id === "Banner" || data?.id === "Banners") {
-        setIsBannerUpload(true);
-      } else {
-        setIsBannerUpload(false);
-      }
-
-      setMedia([]);
-      setForm({ ...form, ["ad_type"]: { id: data?.id, name: data?.name } });
-    } else if (name === "vendor") {
-      setForm({ ...form, ["vendor"]: { id: data?.id, name: data?.name } });
-      apiService.getVendorStore(data?.id).then((res) => {
-        if (res.code === 200) {
-          const temp = [];
-          res?.data?.data?.forEach((item) => {
-            temp.push({ id: item?.store[0]?.id, name: item?.store[0]?.business_name });
-          })
-          setVandorStoreList(temp);
-        }
-      });
-    } else if(name === "store_id"){
-      setForm({ ...form, ["store_id"] : {id: data?.id, name: data?.name}});
-    } else {
-      setForm({ ...form, ["category"]: { id: data?.id, name: data?.name } });
-    }
-  };
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  }, [watch("ad_type")]);
 
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
-      if (form?.ad_type?.id === "Banners") {
-        let temp = [...media];
+      if (watch("ad_type")?.id == "Banners") {
+        const temp = [...banners];
         temp.push(e.target.files[0]);
-        setMedia(temp);
-        setForm({ ...form, ["ad_file"]: temp });
+        setBanners(temp);
+        setValue("banners", temp);
       } else {
-        setMedia([e.target.files[0]]);
-        setForm({ ...form, ["ad_file"]: [e.target.files[0]] });
+        setValue("banners", [e.target.files[0]]);
+        setBanners([e.target.files[0]]);
       }
-    } else {
-      setMedia([...media]);
     }
   };
 
-  const handleRemoveMedia = (key) => {
-    const updated = media?.filter((item, index) => index !== key && item);
-    setMedia(updated);
+  const handleRemoveMedia = (item, key) => {
+    if (item?.primary_key) {
+      setShowDeleteModal(true);
+      setModalData({ data: item, type: "media" });
+    } else {
+      const updated = banners?.filter((item, index) => index !== key && item);
+      setBanners(updated);
+      setValue("banners", updated);
+    }
   };
 
-  const vendorList = async () => {
-    await apiService
-      .getVendorList()
+  const handleDeleteFilters = () => {
+    setLoading(true);
+    const _form = new FormData();
+    _form.append("type", modalData?.type);
+    _form.append("id", modalData?.data?.banner_id);
+
+    apiService
+      .deleteAdvertisementData(_form)
       .then((res) => {
-        if (res.code === 200) {
-          const temp = [];
-          res?.data?.data?.forEach((item) => {
-            temp.push({ id: item?.id, name: item?.name });
-          });
-          setVendorListData(temp);
+        if (res?.code == 200) {
+          const updated = banners?.filter(
+            (item) => item?.banner_id != modalData?.data?.banner_id
+          );
+          setBanners(updated);
+          setShowDeleteModal(false);
+          store.dispatch(
+            showMessage({ message: res?.message, variant: "success" })
+          );
         }
       })
-      .catch((error) => console.log(error));
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
   };
-
-  useEffect(() => {
-    vendorList();
-  }, []);
-
-  console.log('vandorStoreList -> ', vandorStoreList);
 
   return (
     <React.Fragment>
-      <div className="my-7 grid md:grid-cols-2 max-w-3xl">
-        <FuseAutoCompleteFormsy
-          label="Select Vendor"
-          className="mx-4 mt-8 mb-16"
-          name="vendor"
-          options={vendorListData}
-          value={form?.vendor}
-          onSelectValueChange={handleDropdownChange}
-          variant="outlined"
+      <CommonActionModal
+        open={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        title={"Delete Confirmation"}
+        content={"Are you sure you want to delete this?"}
+        actions={
+          <>
+            <Button autoFocus onClick={() => setShowDeleteModal(false)}>
+              No
+            </Button>
+            <Button
+              disabled={loading ? true : false}
+              onClick={handleDeleteFilters}
+              autoFocus
+            >
+              Yes
+            </Button>
+          </>
+        }
+      />
+
+      <div className="grid gap-10 lg:grid-cols-2">
+        <Controller
+          name="ad_for"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <Autocomplete
+              className="mx-4 mt-8 mb-16"
+              onChange={(event, item) => {
+                onChange(item);
+                setValue("ad_for", item);
+              }}
+              value={value}
+              options={ad_for_options}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Ad For"
+                  error={errors?.ad_for || ""}
+                  helperText={errors?.ad_for?.id?.message || ""}
+                />
+              )}
+            />
+          )}
         />
 
-        <FuseAutoCompleteFormsy
-          label="Select Store"
-          className="mx-4 mt-8 mb-16"
-          name="store_id"
-          options={vandorStoreList}
-          value={""}
-          onSelectValueChange={handleDropdownChange}
-          variant="outlined"
-        />
-
-        <FuseAutoCompleteFormsy
-          label="Ad Type"
-          className="mx-4 mt-8 mb-16"
+        <Controller
           name="ad_type"
-          options={ad_options}
-          value={form?.ad_type}
-          onSelectValueChange={handleDropdownChange}
-          variant="outlined"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <Autocomplete
+              className="mx-4 mt-8 mb-16"
+              onChange={(event, item) => {
+                onChange(item);
+                setValue("ad_type", item);
+                setValue("banners", []);
+                setBanners([]);
+                getAdRate(item?.id);
+              }}
+              value={value}
+              options={add_type_options}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Ad Type"
+                  error={errors?.ad_type || ""}
+                  helperText={errors?.ad_type?.id?.message || ""}
+                />
+              )}
+            />
+          )}
         />
 
-        <TextFieldFormsy
-          className="mx-4 mt-8 mb-16"
-          type="number"
+        <Controller
           name="commission"
-          label="Ad Rate"
-          value={form?.commission}
-          onChange={handleChange}
-          variant="outlined"
-          disabled
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Ad Rate"
+              autoFocus
+              type="number"
+              variant="outlined"
+              disabled
+              error={errors?.commission || ""}
+              helperText={errors?.commission?.message || ""}
+            />
+          )}
         />
 
-        <TextFieldFormsy
-          className="mx-4 mt-8 mb-16"
-          type="text"
+        <Controller
           name="campaign_name"
-          label="Campaign Name"
-          value={form?.campaign_name}
-          onChange={handleChange}
-          variant="outlined"
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Campaign Name"
+              autoFocus
+              type="text"
+              variant="outlined"
+              error={errors?.campaign_name || ""}
+              helperText={errors?.campaign_name?.message || ""}
+            />
+          )}
         />
 
-        <TextFieldFormsy
-          className="mx-4 mt-8 mb-16"
-          type="text"
+        <Controller
           name="campaign_description"
-          label="Campaign Description"
-          value={form?.campaign_description}
-          onChange={handleChange}
-          variant="outlined"
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Campaign Description"
+              autoFocus
+              type="text"
+              variant="outlined"
+              error={errors?.campaign_description || ""}
+              helperText={errors?.campaign_description?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="captions"
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Ad Caption"
+              autoFocus
+              type="text"
+              variant="outlined"
+              error={errors?.captions || ""}
+              helperText={errors?.captions?.message || ""}
+            />
+          )}
         />
       </div>
 
-      <div className="mt-5 grid max-w-3xl">
-        {form?.ad_type?.id ? (
-          <div className="w-full">
-            <div className="flex gap-10">
-              <Box
-                sx={{
-                  backgroundColor: (theme) =>
-                    theme.palette.mode === "light"
-                      ? lighten(theme.palette.background.default, 0.4)
-                      : lighten(theme.palette.background.default, 0.02),
-                }}
-                component="label"
-                htmlFor="button-file"
-                className="productImageUpload flex items-center justify-center relative 
+      <div className="mt-10">
+        {watch("ad_type")?.id && (
+          <div className="mt-5 grid max-w-3xl">
+            <Box
+              sx={{
+                backgroundColor: (theme) =>
+                  theme.palette.mode === "light"
+                    ? lighten(theme.palette.background.default, 0.4)
+                    : lighten(theme.palette.background.default, 0.02),
+              }}
+              component="label"
+              htmlFor="button-file"
+              className="productImageUpload flex items-center justify-center relative 
                 min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
                 shadow hover:shadow-lg"
-              >
-                <input
-                  accept={
-                    isBannerUpload ? "image/*" : "video/mp4,video/x-m4v,video/*"
-                  }
-                  className="hidden"
-                  id="button-file"
-                  type="file"
-                  onChange={handleFileChange}
-                />
-                <FuseSvgIcon size={32} color="action">
-                  heroicons-outline:upload
-                </FuseSvgIcon>
-              </Box>
+            >
+              <input
+                accept={
+                  watch("ad_type")?.id !== "Video"
+                    ? "image/*"
+                    : "video/mp4,video/x-m4v,video/*"
+                }
+                className="hidden"
+                id="button-file"
+                type="file"
+                onChange={handleFileChange}
+              />
+              <FuseSvgIcon size={32} color="action">
+                heroicons-outline:upload
+              </FuseSvgIcon>
+            </Box>
 
-              <div className="grid grid-cols-2 gap-10">
-                {media?.length > 0 &&
-                  media?.map((item, index) => {
-                    return (
-                      <div key={index} className="relative">
-                        {form?.ad_type?.id == "Video" ? (
-                          <video
-                            ref={videoRef}
-                            src={URL.createObjectURL(item)}
-                            controls
-                            className="h-auto max-h-[250px] rounded-md"
-                          ></video>
-                        ) : (
-                          <img
-                            src={URL.createObjectURL(item)}
-                            className="h-[120px] w-[120px] rounded-md"
-                          />
-                        )}
+            <div className="grid lg:grid-cols-3">
+              {banners?.length > 0 &&
+                banners?.map((item, index) => {
+                  return (
+                    <div key={index} className="relative">
+                      {watch("ad_type")?.id == "Video" ? (
+                        <video
+                          src={
+                            item?.banner_id
+                              ? item?.url
+                              : URL.createObjectURL(item)
+                          }
+                          controls
+                          className="h-[120px] w-[120px] rounded-md ml-4"
+                        ></video>
+                      ) : (
+                        <img
+                          src={
+                            item?.banner_id
+                              ? item?.url
+                              : URL.createObjectURL(item)
+                          }
+                          className="h-[120px] w-[120px] rounded-md ml-4"
+                        />
+                      )}
 
-                        <button
-                          className="absolute -top-[6px] -right-[8px] bg-red-500 text-white 
-                          text-sm font-medium rounded-full p-2"
-                          onClick={() => handleRemoveMedia(index)}
-                        >
-                          <CancelIcon />
-                        </button>
+                      <div
+                        className="absolute bg-red-500 text-white 
+                        text-sm font-medium rounded-full p-2 cursor-pointer"
+                        style={{
+                          top:
+                            watch("ad_type")?.id == "Video" ? "16px" : "-8px",
+                          left:
+                            watch("ad_type")?.id == "Video" ? "100px" : "110px",
+                        }}
+                        onClick={() => handleRemoveMedia(item, index)}
+                      >
+                        <CancelIcon />
                       </div>
-                    );
-                  })}
-              </div>
+                    </div>
+                  );
+                })}
             </div>
 
-            <TextFieldFormsy
-              className="mx-4 mt-8 mb-16 w-full"
-              type="text"
-              name="caption"
-              label="Ad Caption"
-              value={form?.caption}
-              onChange={handleChange}
-              variant="outlined"
-            />
+            {errors?.banners &&
+              (banners?.length == 0 || banners?.length > 3) && (
+                <Typography className="mt-2 text-sm text-red-600">
+                  {errors?.banners?.message}
+                </Typography>
+              )}
           </div>
-        ) : null}
+        )}
       </div>
     </React.Fragment>
   );

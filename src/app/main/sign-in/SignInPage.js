@@ -9,12 +9,9 @@ import Typography from "@mui/material/Typography";
 import { Link } from "react-router-dom";
 import * as yup from "yup";
 import _ from "@lodash";
-import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
-import AvatarGroup from "@mui/material/AvatarGroup";
-import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { CircularProgress } from "@mui/material";
 import JwtService from "src/app/services/jwtService";
@@ -52,14 +49,6 @@ function SignInPage() {
 
   const { isValid, dirtyFields, errors } = formState;
 
-  useEffect(() => {
-    setValue("email", "admin@fusetheme.com", {
-      shouldDirty: true,
-      shouldValidate: true,
-    });
-    setValue("password", "admin", { shouldDirty: true, shouldValidate: true });
-  }, [setValue]);
-
   function onSubmit({ email, password }) {
     setLoading(true);
 
@@ -70,6 +59,7 @@ function SignInPage() {
       })
       .catch((error) => {
         setError(error?.message);
+        setLoading(false)
         // return dispatch(loginError(error));
       })
       .finally(() => setLoading(false));

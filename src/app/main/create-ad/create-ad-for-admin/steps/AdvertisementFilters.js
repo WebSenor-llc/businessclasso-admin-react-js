@@ -1,556 +1,564 @@
-import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
-import { Slider, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { TreeItem, TreeView } from "@mui/lab";
+import {
+  Autocomplete,
+  TextField,
+  Typography,
+  CircularProgress,
+  FormControlLabel,
+  Checkbox,
+  FormGroup,
+  Slider,
+  Button,
+} from "@mui/material";
+import store from "app/store/index";
+import React, { useEffect, useState } from "react";
+import { Controller } from "react-hook-form";
+import apiService from "src/app/services/apiService/apiService";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import SearchLocation from "./SearchLocation";
-import apiService from "src/app/services/apiService/apiService";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 function AdvertisementFilters({
-  form,
-  setForm,
-  occupationData,
-  religionData,
-  incomeGroupData,
-  interestsData,
-  genderOptions,
-  gender,
-  setGender,
-  selectedOccupations,
-  setSelectedOccupation,
-  selectedReligions,
-  setSelectedReligions,
-  selectedIncomeGroup,
-  setSelectedIncomeGroup,
-  selectedInterests,
-  setSelectedInterests,
-  setPrepaidData,
-  prepaidData,
-  selectedLocations,
-  setSelectedLocations,
+  control,
+  errors,
+  setValue,
+  watch,
+  selectedGender,
+  setSelectedGender,
 }) {
-  const [sliderValue, setSliderValue] = useState([0, 12]);
-  const [locationFilterQueries, setLocationFilterQueries] = useState([]);
-  const [isAllIntSelected, setIsAllIntSelected] = useState(false);
-  const [isAllOccSelected, setIsAllOccSelected] = useState(false);
-  const [ageFilterQueries, setAgeFilterQueries] = useState({
-    minAge: "",
-    maxAge: "",
-  });
+  const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
+  const [locationOptions, setLocationOptions] = useState([]);
+  const [locationLoading, setLocationLoading] = useState(false);
+  const [debounceTimeout, setDebounceTimeout] = useState(null);
+  const [selectedLocation, setSelectedLocations] = useState(
+    watch("selected_locations")
+  );
+  const [rangeValue, setRangeValue] = useState([20, 37]);
+  const [genderOptions, setGenderOptions] = useState([])
+  const [occupationOptions, setOccupationOptions] = useState([]);
+  const [incomeGroupOptions, setIncomeGroupOptions] = useState([]);
+  const [religionOptions, setReligionOptions] = useState([]);
+  const [interestOptions, setInterestOptions] = useState([]);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [modalData, setModalData] = useState({ id: "", type: "" });
+  const [loading, setLoading] = useState(false);
+  const [uncheckId, setUncheckId] = useState("");
 
-  const handleDropdownChange = (name, data) => {
-    setForm({ ...form, ["gender"]: { id: data?.id, name: data?.name } });
-
-    const allGender = genderOptions?.filter((item) => item?.id !== "all");
-
-    if (name === "gender" && data?.id == "all") {
-      setGender(allGender);
-    } else {
-      setGender([data]);
-    }
-  };
-
-  const getViewerCounts = () => {
-    const cities = [];
-    const areas = [];
-    const states = [];
-    for (let i = 0; i < locationFilterQueries.length; i++) {
-      if (locationFilterQueries[i]?.area) {
-        cities.push(`area[${i}]=${locationFilterQueries[i].area}&`);
-      }
-      if (locationFilterQueries[i]?.city) {
-        areas.push(`city[${i}]=${locationFilterQueries[i].city}&`);
-      }
-      if (locationFilterQueries[i]?.state) {
-        states.push(`state[${i}]=${locationFilterQueries[i].state}&`);
-      }
-    }
-    const combineArr = [...cities, ...areas, ...states];
-
-    const genderQry = [];
-    for (let i = 0; i < gender?.length; i++) {
-      genderQry.push(`gender[${i}]=${gender[i].id}&`);
-    }
-
-    const occupationQry = [];
-    for (let i = 0; i < selectedOccupations?.length; i++) {
-      occupationQry.push(`occupation[${i}]=${selectedOccupations[i]}&`);
-    }
-
-    const religionQry = [];
-    for (let i = 0; i < selectedReligions?.length; i++) {
-      religionQry.push(`religion[${i}]=${selectedReligions[i]}&`);
-    }
-
-    const incomeQry = [];
-    for (let i = 0; i < selectedIncomeGroup?.length; i++) {
-      incomeQry.push(`income_group[${i}]=${selectedIncomeGroup[i]}&`);
-    }
-
-    const interestQry = [];
-    for (let i = 0; i < selectedInterests?.length; i++) {
-      interestQry.push(`interests[${i}]=${selectedInterests[i]}&`);
-    }
-
-    const finalQry =
-      ageFilterQueries?.minAge +
-      ageFilterQueries?.maxAge +
-      combineArr?.join("") +
-      genderQry?.join("") +
-      occupationQry?.join("") +
-      religionQry?.join("") +
-      incomeQry?.join("") +
-      interestQry?.join("");
+  const getMetacategories = () => {
+    apiService
+      .getMetaCategory("gender")
+      .then((res) => {
+        if (res?.code == 200) {
+          setGenderOptions(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error));
 
     apiService
-      .audienceFilter(finalQry)
+      .getMetaCategory("occupation")
       .then((res) => {
-        if (res?.data?.status == 200) {
-          let tempObj = { ...form };
-          tempObj.viewers = res?.data?.data;
-          tempObj.total_budget =
-            parseInt(res?.data?.data) * parseInt(form?.commission);
+        if (res?.code == 200) {
+          setOccupationOptions(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error));
 
-          setForm(tempObj);
+    apiService
+      .getMetaCategory("income group")
+      .then((res) => {
+        if (res?.code == 200) {
+          setIncomeGroupOptions(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error));
 
-          setPrepaidData({
-            ...prepaidData,
-            ["amount"]: form?.commission * res?.data?.data,
-          });
+    apiService
+      .getMetaCategory("religion")
+      .then((res) => {
+        if (res?.code == 200) {
+          setReligionOptions(res?.data?.data);
+        }
+      })
+      .catch((error) => console.log(error));
+
+    apiService
+      .getMetaCategory("Interests")
+      .then((res) => {
+        if (res?.code == 200) {
+          setInterestOptions(res?.data?.data);
         }
       })
       .catch((error) => console.log(error));
   };
 
   useEffect(() => {
-    if (
-      locationFilterQueries ||
-      (ageFilterQueries?.minAge && ageFilterQueries?.maxAge) ||
-      gender?.length ||
-      selectedOccupations?.length ||
-      selectedReligions?.length ||
-      selectedIncomeGroup?.length ||
-      selectedInterests?.length
-    ) {
-      getViewerCounts();
-    }
-  }, [
-    locationFilterQueries,
-    ageFilterQueries,
-    gender,
-    selectedOccupations,
-    selectedReligions,
-    selectedIncomeGroup,
-    selectedInterests,
-  ]);
+    getMetacategories();
+  }, []);
 
-  const handleAgeChange = (e, newValue) => {
-    setSliderValue(newValue);
-
-    let tempObj = { ...form };
-    tempObj.start_age = newValue[0];
-    tempObj.end_age = newValue[1];
-    setForm(tempObj);
-
-    setAgeFilterQueries({
-      ...ageFilterQueries,
-      minAge: `start_age[0]=${newValue[0]}&`,
-      maxAge: `end_age[0]=${newValue[1]}&`,
-    });
+  const handleRangeChange = (event, newValue) => {
+    setRangeValue(newValue);
+    setValue("min_age", newValue[0]);
+    setValue("max_age", newValue[1]);
   };
 
-  const handleCheckboxSelect = (e) => {
-    if (e.target.name === "occupation") {
-      if (e.target.checked) {
-        const tempOcc = [...selectedOccupations];
-        tempOcc.push(e.target.value);
-        setSelectedOccupation(tempOcc);
-        setForm({ ...form, [e.target.name]: tempOcc });
-      } else {
-        const temp = selectedOccupations?.filter(
-          (item) => item != e.target.value
-        );
-        setSelectedOccupation(temp);
-        setForm({ ...form, [e.target.name]: temp });
-        setIsAllOccSelected(false);
-      }
-    } else if (e.target.name === "religion") {
-      if (e.target.checked) {
-        const tempRel = [...selectedReligions];
-        tempRel.push(e.target.value);
-        setSelectedReligions(tempRel);
-        setForm({ ...form, [e.target.name]: tempRel });
-      } else {
-        const temp = selectedReligions?.filter(
-          (item) => item != e.target.value
-        );
-        setSelectedReligions(temp);
-        setForm({ ...form, [e.target.name]: temp });
-      }
-    } else if (e.target.name === "interests") {
-      if (e.target.checked) {
-        const tempInt = [...selectedInterests];
-        tempInt.push(e.target.value);
-        setSelectedInterests(tempInt);
-        setForm({ ...form, [e.target.name]: tempInt });
-      } else {
-        const temp = selectedInterests?.filter(
-          (item) => item != e.target.value
-        );
-        setSelectedInterests(temp);
-        setForm({ ...form, [e.target.name]: temp });
-        setIsAllIntSelected(false);
-      }
-    } else {
-      if (e.target.checked) {
-        const tempInco = [...selectedIncomeGroup];
-        tempInco.push(e.target.value);
-        setSelectedIncomeGroup(tempInco);
-        setForm({ ...form, [e.target.name]: tempInco });
-      } else {
-        const temp = selectedIncomeGroup?.filter(
-          (item) => item != e.target.value
-        );
-        setSelectedIncomeGroup(temp);
-        setForm({ ...form, [e.target.name]: temp });
-      }
-    }
-  };
-
-  const handleSelectAll = (e) => {
-    if (e.target.name === "select_all_income") {
-      if (e.target.checked) {
-        const tempIncome = [];
-        incomeGroupData[0]?.childrens?.forEach((item) => {
-          tempIncome.push(item?.id?.toString());
-        });
-        setSelectedIncomeGroup(tempIncome);
-        setForm({ ...form, ["income_group"]: tempIncome });
-      } else {
-        setSelectedIncomeGroup([]);
-        setForm({ ...form, ["income_group"]: [] });
-      }
-    } else if (e.target.name === "select_all_religion") {
-      if (e.target.checked) {
-        const tempReligion = [];
-        religionData[0]?.childrens?.forEach((item) => {
-          tempReligion.push(item?.id?.toString());
-        });
-        setSelectedReligions(tempReligion);
-        setForm({ ...form, ["religion"]: tempReligion });
-      } else {
-        setSelectedReligions([]);
-        setForm({ ...form, ["religion"]: [] });
-      }
-    }
-  };
-
-  const handleSelectAllInterest = (e) => {
-    if (e.target.checked) {
-      let tempData = [];
-      interestsData?.forEach((item) => {
-        item?.childrens?.forEach((elem) => {
-          tempData.push(elem?.id?.toString());
-        });
-      });
-
-      setSelectedInterests(tempData);
-      setForm({ ...form, ["interests"]: tempData });
-      setIsAllIntSelected(true);
-    } else {
-      setIsAllIntSelected(false);
-      setSelectedInterests([]);
-      setForm({ ...form, ["interests"]: [] });
-    }
-  };
-
-  const handleSelectAllOccupation = (e) => {
-    if (e.target.checked) {
-      let tempData = [];
-      occupationData?.forEach((item) => {
-        item?.childrens?.forEach((elem) => {
-          elem?.childrens?.forEach((node) => {
-            tempData.push(node?.id?.toString());
+  const fetchLocations = (query) => {
+    setLocationLoading(true);
+    apiService
+      .getLocations(query)
+      .then((res) => {
+        if (res?.data?.code === 200) {
+          const temp = [];
+          res?.data?.data?.map((item) => {
+            let concatenatedString = "";
+            for (const key in item) {
+              if (key !== "id" && item[key] !== null) {
+                concatenatedString += item[key] + " ";
+              }
+            }
+            temp.push({
+              id: item?.id,
+              label: concatenatedString?.trim(),
+              values: item,
+            });
           });
-        });
-      });
+          setLocationOptions(temp);
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLocationLoading(false));
+  };
 
-      setSelectedOccupation(tempData);
-      setForm({ ...form, ["occupation"]: tempData });
-      setIsAllOccSelected(true);
-    } else {
-      setIsAllOccSelected(false);
-      setSelectedOccupation([]);
-      setForm({ ...form, ["occupation"]: [] });
+  const handleSearchLocation = (searchValue) => {
+    if (searchValue) {
+      if (debounceTimeout) {
+        clearTimeout(debounceTimeout);
+      }
+      setDebounceTimeout(
+        setTimeout(() => {
+          fetchLocations(searchValue);
+        }, 1000)
+      );
     }
+  };
+
+  const handleSelectLocation = (value) => {
+    if (value) {
+      const temp = [...selectedLocation];
+      temp.push(value);
+      setSelectedLocations(temp);
+      setValue("selected_locations", temp);
+    }
+  };
+
+  const handleUncheckLocation = (e, values) => {
+    if (values?.advertisement_id) {
+      const _form = new FormData();
+      _form.append("type", "location");
+      _form.append("id", values?.id);
+
+      apiService
+        .deleteAdvertisementData(_form)
+        .then((res) => {
+          if (res?.code == 200) {
+            const updated = selectedLocation?.filter(
+              (item) => item?.label !== e.target.value
+            );
+            setSelectedLocations(updated);
+            setValue("selected_locations", updated);
+          }
+        })
+        .catch((error) => console.log(error));
+    } else {
+      const updated = selectedLocation?.filter(
+        (item) => item?.label !== e.target.value
+      );
+      setSelectedLocations(updated);
+      setValue("selected_locations", updated);
+    }
+  };
+
+  const handleSelectCheckbox = (type, e) => {
+    const value = e.target.value;
+    const checked = e.target.checked;
+    setUncheckId(value);
+
+    if (checked) {
+      const temp = [...watch(type)];
+      temp.push({ id: value?.toString(), isSelected: false });
+      setValue(type, temp);
+    } else {
+      const isSelected = watch(type)?.find((item) => item?.id == value);
+      if (isSelected?.primary_key) {
+        setModalData({
+          id: isSelected?.primary_key,
+          type: type == "income_group" ? "income-group" : type,
+        });
+        setShowDeleteModal(true);
+      } else {
+        const updated = watch(type)?.filter(
+          (item) => item?.id != e.target.value
+        );
+        setValue(type, updated);
+      }
+    }
+  };
+
+  const handleGenderSelect = (e) => {
+    const value = e.target.value;
+    const checked = e.target.checked;
+    setUncheckId(value);
+
+    if (checked) {
+      const temp = [...selectedGender];
+      temp.push({ id: value?.toString(), isSelected: false });
+      setSelectedGender(temp);
+    } else {
+      const isSelected = selectedGender?.find((item) => item?.id == value);
+      if (isSelected?.primary_key) {
+        setModalData({ id: isSelected?.primary_key, type: "gender" });
+        setShowDeleteModal(true);
+      } else {
+        const updated = selectedGender?.filter((item) => item?.id != value);
+        setSelectedGender(updated);
+      }
+    }
+  };
+
+  const handleDeleteFilters = () => {
+    setLoading(true);
+    const _form = new FormData();
+    _form.append("type", modalData?.type);
+    _form.append("id", modalData?.id);
+
+    apiService
+      .deleteAdvertisementData(_form)
+      .then((res) => {
+        if (res?.code == 200) {
+          if (modalData?.type == "gender") {
+            const updated = selectedGender?.filter(
+              (item) => item?.id != uncheckId
+            );
+            setSelectedGender(updated);
+          } else {
+            const updated = watch(modalData?.type)?.filter(
+              (item) => item?.id != uncheckId
+            );
+            setValue(modalData?.type, updated);
+          }
+
+          setShowDeleteModal(false);
+          store.dispatch(
+            showMessage({ message: res?.message, variant: "success" })
+          );
+        }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
   };
 
   return (
     <React.Fragment>
-      <div className="my-7 max-w-3xl">
-        <Typography className="font-medium mt-5" variant="h6">
-          Budget
-        </Typography>
-        <div className="grid gap-10 grid-cols-2">
-          <TextFieldFormsy
-            className="mx-4 mt-8 mb-16"
-            type="number"
-            name="total_budget"
-            label="Budget"
-            value={form?.total_budget}
-            variant="outlined"
-            disabled
-          />
+      <CommonActionModal
+        open={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        title={"Delete Confirmation"}
+        content={"Are you sure you want to delete this?"}
+        actions={
+          <>
+            <Button autoFocus onClick={() => setShowDeleteModal(false)}>
+              No
+            </Button>
+            <Button
+              disabled={loading ? true : false}
+              onClick={handleDeleteFilters}
+              autoFocus
+            >
+              Yes
+            </Button>
+          </>
+        }
+      />
 
-          <Typography className="font-medium mt-8">
-            Viewers: {form?.viewers}
-          </Typography>
-        </div>
-
-        <SearchLocation
-          setSelectedLocations={setSelectedLocations}
-          selectedLocations={selectedLocations}
-          locationFilterQueries={locationFilterQueries}
-          setLocationFilterQueries={setLocationFilterQueries}
+      <div className="grid gap-10 grid-cols-2">
+        <Controller
+          name="total_budget"
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Budget"
+              autoFocus
+              type="number"
+              variant="outlined"
+              disabled
+              error={errors?.total_budget || ""}
+              helperText={errors?.total_budget?.message || ""}
+            />
+          )}
         />
 
-        <Typography className="font-medium mt-5" variant="h6">
-          Select Filters
-        </Typography>
-        <div className="grid gap-10 grid-cols-2">
-          <div className="mx-4 mt-8 mb-16">
-            <Slider
-              getAriaLabel={() => "Minimum distance"}
-              value={sliderValue}
-              onChange={handleAgeChange}
-              valueLabelDisplay="auto"
-              max={65}
-              disableSwap
+        <div>
+          <Typography className="font-semibold mt-4">
+            Viewers: {watch("viewers")}
+          </Typography>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <div className="grid lg:grid-cols-2">
+          <Autocomplete
+            open={openOptionsDrawer}
+            onOpen={() => setOpenOptionsDrawer(true)}
+            onClose={() => setOpenOptionsDrawer(false)}
+            options={locationOptions}
+            loading={locationLoading}
+            getOptionLabel={(option) => option?.label}
+            onInputChange={(event, value) => handleSearchLocation(value)}
+            onChange={(event, value) => handleSelectLocation(value)}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Search Locations"
+                InputProps={{
+                  ...params.InputProps,
+                  endAdornment: (
+                    <React.Fragment>
+                      {locationLoading ? (
+                        <CircularProgress color="inherit" size={20} />
+                      ) : null}
+                      {params.InputProps.endAdornment}
+                    </React.Fragment>
+                  ),
+                }}
+                error={errors?.selected_locations || ""}
+                helperText={errors?.selected_locations?.message || ""}
+              />
+            )}
+          />
+        </div>
+
+        {selectedLocation?.length > 0 && (
+          <div className="mt-5 pb-4">
+            <FormGroup>
+              {selectedLocation?.map((item, index) => {
+                return (
+                  <FormControlLabel
+                    key={index}
+                    control={
+                      <Checkbox
+                        defaultChecked
+                        value={item?.label}
+                        onChange={(e) => handleUncheckLocation(e, item?.values)}
+                      />
+                    }
+                    label={item?.label}
+                  />
+                );
+              })}
+            </FormGroup>
+          </div>
+        )}
+      </div>
+
+      <div className="grid gap-10 mt-10">
+        <div className="mt-10">
+          <div className="font-semibold my-5">Select Age Range</div>
+          <div className="grid lg:grid-cols-2">
+            <Controller
+              name="age"
+              control={control}
+              defaultValue={0}
+              render={({ field }) => (
+                <Slider
+                  {...field}
+                  getAriaLabel={() => "Temperature range"}
+                  min={20}
+                  max={60}
+                  value={rangeValue}
+                  onChange={handleRangeChange}
+                  valueLabelDisplay="auto"
+                />
+              )}
             />
           </div>
         </div>
 
-        <Typography className="font-medium mt-5" variant="h6">
-          Gender
-        </Typography>
-        <div className="grid gap-10 grid-cols-2">
-          <FuseAutoCompleteFormsy
-            label="Gender"
-            className="mx-4 mt-8 mb-16"
-            name="gender"
-            options={genderOptions}
-            value={form?.gender}
-            onSelectValueChange={handleDropdownChange}
-            variant="outlined"
-          />
+        <div className="grid gap-4">
+          <div className="font-semibold my-5">Select Gender</div>
+          {genderOptions?.map((item, index) => {
+            const isChecked = selectedGender?.find(
+              (elem) => elem?.id == item?.id
+            );
+
+            return (
+              <FormControlLabel
+                key={index}
+                control={
+                  <Checkbox
+                    value={item?.id}
+                    checked={isChecked?.id == item?.id ? true : false}
+                    onChange={(e) => handleGenderSelect(e)}
+                  />
+                }
+                label={item?.label}
+              />
+            );
+          })}
         </div>
 
-        <Typography className="font-medium mt-5" variant="h6">
-          Occupation
-        </Typography>
-        {occupationData?.length > 0 && (
-          <div className="mt-4">
-            <label className="mt-6 flex gap-6 cursor-pointer">
-              <input
-                type="checkbox"
-                name={"select_all_occupation"}
-                checked={isAllOccSelected}
-                onChange={handleSelectAllOccupation}
-              />
-              <Typography>Select All</Typography>
-            </label>
-          </div>
-        )}
-        <div className="grid grid-cols-1">
-          <TreeView
-            aria-label="file system navigator"
-            defaultCollapseIcon={<ExpandMoreIcon />}
-            defaultExpandIcon={<ChevronRightIcon />}
-            className="mt-5"
-          >
-            {occupationData?.map((item) => {
-              return (
-                <TreeItem
-                  nodeId={item?.id?.toString()}
-                  key={item?.id}
-                  label={item?.name}
-                  sx={{ marginTop: "10px", fontSize: "20px" }}
-                >
-                  {item?.childrens?.map((elem) => {
-                    return (
-                      <TreeItem
-                        nodeId={elem?.id?.toString()}
-                        key={elem?.id}
-                        label={elem?.name}
-                        sx={{ marginTop: "10px", fontSize: "20px" }}
-                      >
-                        {elem?.childrens?.map((node) => {
-                          return (
-                            <label className="mt-3 flex gap-6 cursor-pointer">
-                              <input
-                                type="checkbox"
-                                name={"occupation"}
-                                value={node?.id}
-                                checked={
-                                  form?.occupation?.includes(
-                                    node?.id?.toString()
-                                  )
-                                    ? true
-                                    : false
+        <div>
+          <div className="font-semibold">Occupations</div>
+          <div className="mt-5">
+            <TreeView
+              aria-label="file system navigator"
+              defaultCollapseIcon={<ExpandMoreIcon />}
+              defaultExpandIcon={<ChevronRightIcon />}
+              className="mt-5"
+            >
+              {occupationOptions?.map((item) => {
+                return (
+                  <TreeItem
+                    nodeId={item?.id?.toString()}
+                    key={item?.id}
+                    label={item?.name}
+                    sx={{ marginTop: "10px", fontSize: "20px" }}
+                  >
+                    {item?.childrens?.map((elem) => {
+                      return (
+                        <TreeItem
+                          nodeId={elem?.id?.toString()}
+                          key={elem?.id}
+                          label={elem?.name}
+                          sx={{ marginTop: "10px", fontSize: "20px" }}
+                        >
+                          {elem?.childrens?.map((node) => {
+                            const isChecked = watch("occupation")?.find(
+                              (occ) => occ?.id == node?.id
+                            );
+
+                            return (
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    value={node?.id}
+                                    checked={
+                                      isChecked?.id == node?.id ? true : false
+                                    }
+                                    onChange={(e) =>
+                                      handleSelectCheckbox("occupation", e)
+                                    }
+                                  />
                                 }
-                                onChange={handleCheckboxSelect}
+                                label={node?.name}
                               />
-                              <Typography>{node?.name}</Typography>
-                            </label>
-                          );
-                        })}
-                      </TreeItem>
-                    );
-                  })}
-                </TreeItem>
+                            );
+                          })}
+                        </TreeItem>
+                      );
+                    })}
+                  </TreeItem>
+                );
+              })}
+            </TreeView>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <div className="font-semibold">Income Group</div>
+          <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
+            {incomeGroupOptions[0]?.childrens?.map((item, index) => {
+              const isChecked = watch("income_group")?.find(
+                (elem) => elem?.id == item?.id
               );
-            })}
-          </TreeView>
-        </div>
 
-        <Typography className="font-medium mt-10" variant="h6">
-          Income Group
-        </Typography>
-        {incomeGroupData[0]?.childrens?.length > 0 && (
-          <div className="mt-4">
-            <label className="mt-6 flex gap-6 cursor-pointer">
-              <input
-                type="checkbox"
-                name={"select_all_income"}
-                checked={
-                  incomeGroupData[0]?.childrens?.length ==
-                  selectedIncomeGroup?.length
-                    ? true
-                    : false
-                }
-                onChange={handleSelectAll}
-              />
-              <Typography>Select All</Typography>
-            </label>
-          </div>
-        )}
-        <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
-          {incomeGroupData[0]?.childrens?.map((item, index) => {
-            return (
-              <label className="mt-6 flex gap-6 cursor-pointer" key={index}>
-                <input
-                  type="checkbox"
-                  name={"income_group"}
-                  value={item?.id}
-                  checked={
-                    form?.income_group?.includes(item?.id?.toString())
-                      ? true
-                      : false
-                  }
-                  onChange={handleCheckboxSelect}
-                />
-                <Typography>{item?.name}</Typography>
-              </label>
-            );
-          })}
-        </div>
-
-        <Typography className="font-medium mt-10" variant="h6">
-          Religion
-        </Typography>
-        {religionData[0]?.childrens?.length > 0 && (
-          <div className="mt-4">
-            <label className="mt-6 flex gap-6 cursor-pointer">
-              <input
-                type="checkbox"
-                name={"select_all_religion"}
-                checked={
-                  religionData[0]?.childrens?.length ==
-                  selectedReligions?.length
-                    ? true
-                    : false
-                }
-                onChange={handleSelectAll}
-              />
-              <Typography>Select All</Typography>
-            </label>
-          </div>
-        )}
-        <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
-          {religionData[0]?.childrens?.map((item, index) => {
-            return (
-              <label className="mt-6 flex gap-6 cursor-pointer" key={index}>
-                <input
-                  type="checkbox"
-                  name={"religion"}
-                  value={item?.id}
-                  checked={
-                    form?.religion?.includes(item?.id?.toString())
-                      ? true
-                      : false
-                  }
-                  onChange={handleCheckboxSelect}
-                />
-                <Typography>{item?.name}</Typography>
-              </label>
-            );
-          })}
-        </div>
-
-        <Typography className="font-medium mt-10" variant="h6">
-          Interest
-        </Typography>
-        {interestsData?.length > 0 && (
-          <div className="mt-4">
-            <label className="mt-6 flex gap-6 cursor-pointer">
-              <input
-                type="checkbox"
-                name={"select_all_interest"}
-                checked={isAllIntSelected}
-                onChange={handleSelectAllInterest}
-              />
-              <Typography>Select All</Typography>
-            </label>
-          </div>
-        )}
-        <div className="grid gap-10 grid-cols-2">
-          <TreeView
-            aria-label="file system navigator"
-            defaultCollapseIcon={<ExpandMoreIcon />}
-            defaultExpandIcon={<ChevronRightIcon />}
-            className="mt-5"
-          >
-            {interestsData?.map((item) => {
               return (
-                <TreeItem
-                  nodeId={item?.id?.toString()}
-                  key={item?.id}
+                <FormControlLabel
+                  key={index}
+                  control={
+                    <Checkbox
+                      value={item?.id}
+                      checked={isChecked?.id == item?.id ? true : false}
+                      onChange={(e) => handleSelectCheckbox("income_group", e)}
+                    />
+                  }
                   label={item?.name}
-                  sx={{ marginTop: "10px", fontSize: "20px" }}
-                >
-                  {item?.childrens?.map((elem) => {
-                    return (
-                      <label className="mt-3 flex gap-6 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          name={"interests"}
-                          value={elem?.id}
-                          checked={
-                            form?.interests?.includes(elem?.id?.toString())
-                              ? true
-                              : false
-                          }
-                          onChange={handleCheckboxSelect}
-                        />
-                        <Typography>{elem?.name}</Typography>
-                      </label>
-                    );
-                  })}
-                </TreeItem>
+                />
               );
             })}
-          </TreeView>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <div className="font-semibold">Religion</div>
+          <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
+            {religionOptions[0]?.childrens?.map((item, index) => {
+              const isChecked = watch("religion")?.find(
+                (elem) => elem?.id == item?.id
+              );
+
+              return (
+                <FormControlLabel
+                  key={index}
+                  control={
+                    <Checkbox
+                      value={item?.id}
+                      checked={isChecked?.id == item?.id ? true : false}
+                      onChange={(e) => handleSelectCheckbox("religion", e)}
+                    />
+                  }
+                  label={item?.name}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <div className="font-semibold">Interest</div>
+          <div className="mt-5 grid gap-4">
+            <TreeView
+              aria-label="file system navigator"
+              defaultCollapseIcon={<ExpandMoreIcon />}
+              defaultExpandIcon={<ChevronRightIcon />}
+              className="mt-5"
+            >
+              {interestOptions?.map((item) => {
+                return (
+                  <TreeItem
+                    nodeId={item?.id?.toString()}
+                    key={item?.id}
+                    label={item?.name}
+                    sx={{ marginTop: "10px", fontSize: "20px" }}
+                  >
+                    {item?.childrens?.map((elem, index) => {
+                      const isChecked = watch("interest")?.find(
+                        (inter) => inter?.id == elem?.id
+                      );
+
+                      return (
+                        <FormControlLabel
+                          key={index}
+                          control={
+                            <Checkbox
+                              value={elem?.id}
+                              checked={isChecked?.id == elem?.id ? true : false}
+                              onChange={(e) =>
+                                handleSelectCheckbox("interest", e)
+                              }
+                            />
+                          }
+                          label={elem?.name}
+                        />
+                      );
+                    })}
+                  </TreeItem>
+                );
+              })}
+            </TreeView>
+          </div>
         </div>
       </div>
     </React.Fragment>
