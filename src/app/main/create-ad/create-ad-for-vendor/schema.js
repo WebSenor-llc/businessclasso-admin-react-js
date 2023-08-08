@@ -40,7 +40,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
       return true;
     }),
   action_one: yup.object().when("active_step", {
-    is: 2,
+    is: 3,
     then: () =>
       yup.object().shape({
         link: yup
@@ -50,10 +50,11 @@ export const CreateAdForVendorSchema = yup.object().shape({
             is: (_, value) => value !== null && value !== "",
             then: () => yup.string().url("Please enter valid link."),
           }),
+        admin_fee: yup.number().min(0, "Admin fee should be in positive."),
       }),
   }),
   action_two: yup.object().when("active_step", {
-    is: 2,
+    is: 3,
     then: () =>
       yup.object().shape({
         link: yup
@@ -63,10 +64,11 @@ export const CreateAdForVendorSchema = yup.object().shape({
             is: (_, value) => value !== null && value !== "",
             then: () => yup.string().url("Please enter valid link."),
           }),
+        admin_fee: yup.number().min(0, "Admin fee should be in positive."),
       }),
   }),
   action_three: yup.object().when("active_step", {
-    is: 2,
+    is: 3,
     then: () =>
       yup.object().shape({
         link: yup
@@ -76,6 +78,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
             is: (_, value) => value !== null && value !== "",
             then: () => yup.string().url("Please enter valid link."),
           }),
+        admin_fee: yup.number().min(0, "Admin fee should be in positive."),
       }),
   }),
 });

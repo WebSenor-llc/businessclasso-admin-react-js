@@ -16,77 +16,16 @@ import BasicInformation from "../steps/BasicInformation";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
 import AddOns from "../steps/AddOns";
 import Preview from "../steps/Preview";
-import dayjs from "dayjs";
+import RepeatAds from "../steps/RepeatAds";
+import { defaultValues } from "./defaultValues";
 
 const steps = [
   "Basic Information",
   "Advertisement Filters",
+  "Repeat Ads (Optional)",
   "Select Add Ons (Optional)",
   "Preview",
 ];
-
-const defaultValues = {
-  isVote: false,
-  isEndDate: false,
-  vendor_id: { id: "", label: "", wallet_balance: "0" },
-  store_id: { id: "", label: "" },
-  ad_type: { id: "", label: "" },
-  banners: [],
-  selected_locations: [],
-  occupation: [],
-  income_group: [],
-  religion: [],
-  interest: [],
-  viewers: "0",
-  commission: 0,
-  admin_fee: 0,
-  agent_fee: 0,
-  customer_commission: 0,
-  total_budget: 0,
-  view_ad_amount: 0,
-  share_ad_amount: 0,
-  postpaid_budget: 0,
-  view_ad: {
-    action: "view",
-    rate: 0,
-    type: "",
-    amount: 0,
-    qty: 0,
-    link: "",
-  },
-  share_ad: {
-    action: "share",
-    rate: 0,
-    type: "",
-    amount: 0,
-    qty: 0,
-    link: "",
-  },
-  action_one: {
-    rate: 0,
-    type: "",
-    qty: 0,
-    amount: 0,
-    link: "",
-  },
-  action_two: {
-    rate: 0,
-    type: "",
-    qty: 0,
-    amount: 0,
-    link: "",
-  },
-  action_three: {
-    rate: 0,
-    type: "",
-    qty: 0,
-    amount: 0,
-    link: "",
-  },
-  support_type: {
-    type: "",
-  },
-};
 
 function CreateAdForVendor() {
   const navigate = useNavigate();
@@ -108,8 +47,8 @@ function CreateAdForVendor() {
     formState: { errors },
   } = useForm({
     mode: "onChange",
-    defaultValues,
-    // resolver: yupResolver(CreateAdForVendorSchema),
+    defaultValues: defaultValues,
+    resolver: yupResolver(CreateAdForVendorSchema),
   });
 
   const handleNext = () => {
@@ -418,17 +357,148 @@ function CreateAdForVendor() {
   ]);
 
   const onSubmit = (data, event) => {
-    if (activeStep != 3) {
+    if (activeStep != 4) {
       handleNext();
     } else {
-      setLoading(true);
-      const other_platforms = [
-        data?.action_one,
-        data?.action_two,
-        data?.action_three,
-        data?.share_ad,
-        data?.view_ad,
-      ];
+      // setLoading(true);
+
+      const other_platforms = [];
+      if (data?.action_one?.amount) {
+        const commission_percentage = {
+          commission_per_view: data?.action_one.rate,
+          customer_commission: data?.action_one.customer_commission,
+          agent_fee: data?.action_one.agent_fee,
+          admin_fee: data?.action_one.admin_fee,
+        };
+        const obj = {
+          action: data?.action_one?.action,
+          platform_name: data?.action_one?.action,
+          ads_type: data?.action_one?.action,
+          amount: data?.action_one?.amount,
+          qty: data?.action_one?.qty,
+          link: data?.action_one?.link,
+          commission_percentage: JSON.stringify(commission_percentage),
+        };
+        other_platforms.push(obj);
+      }
+      if (data?.action_two?.amount) {
+        const commission_percentage = {
+          commission_per_view: data?.action_two.rate,
+          customer_commission: data?.action_two.customer_commission,
+          agent_fee: data?.action_two.agent_fee,
+          admin_fee: data?.action_two.admin_fee,
+        };
+        const obj = {
+          action: data?.action_two?.action,
+          platform_name: data?.action_two?.action,
+          ads_type: data?.action_two?.action,
+          amount: data?.action_two?.amount,
+          qty: data?.action_two?.qty,
+          link: data?.action_two?.link,
+          commission_percentage: JSON.stringify(commission_percentage),
+        };
+
+        other_platforms.push(obj);
+      }
+      if (data?.action_three?.amount) {
+        const commission_percentage = {
+          commission_per_view: data?.action_three.rate,
+          customer_commission: data?.action_three.customer_commission,
+          agent_fee: data?.action_three.agent_fee,
+          admin_fee: data?.action_three.admin_fee,
+        };
+        const obj = {
+          action: data?.action_three?.action,
+          platform_name: data?.action_three?.action,
+          ads_type: data?.action_three?.action,
+          amount: data?.action_three?.amount,
+          qty: data?.action_three?.qty,
+          link: data?.action_three?.link,
+          commission_percentage: JSON.stringify(commission_percentage),
+        };
+
+        other_platforms.push(obj);
+      }
+      if (data?.view_ad?.amount) {
+        const commission_percentage = {
+          commission_per_view: data?.view_ad.rate,
+          customer_commission: data?.view_ad.customer_commission,
+          agent_fee: data?.view_ad.agent_fee,
+          admin_fee: data?.view_ad.admin_fee,
+        };
+        const obj = {
+          action: data?.view_ad?.action,
+          platform_name: data?.view_ad?.action,
+          ads_type: data?.view_ad?.action,
+          amount: data?.view_ad?.amount,
+          qty: data?.view_ad?.qty,
+          link: "",
+          commission_percentage: JSON.stringify(commission_percentage),
+        };
+
+        other_platforms.push(obj);
+      }
+      if (data?.share_ad?.amount) {
+        const commission_percentage = {
+          commission_per_view: data?.share_ad.rate,
+          customer_commission: data?.share_ad.customer_commission,
+          agent_fee: data?.share_ad.agent_fee,
+          admin_fee: data?.share_ad.admin_fee,
+        };
+        const obj = {
+          action: data?.share_ad?.action,
+          platform_name: data?.share_ad?.action,
+          ads_type: data?.share_ad?.action,
+          amount: data?.share_ad?.amount,
+          qty: data?.share_ad?.qty,
+          link: "",
+          commission_percentage: JSON.stringify(commission_percentage),
+        };
+
+        other_platforms.push(obj);
+      }
+      if (data?.support_type?.type) {
+        const obj = {
+          action: data?.support_type,
+          platform_name: data?.support_type,
+          link: "",
+          quantity: 0,
+          amount: 0,
+          ads_type: "Postpaid",
+          commission_percentage: 0,
+        };
+        other_platforms.push(obj);
+      }
+      if (data?.isVote) {
+        const obj = {
+          action: "vote",
+          platform_name: "vote",
+          link: "",
+          quantity: 0,
+          amount: 0,
+          ads_type: "Postpaid",
+          commission_percentage: 0,
+        };
+        other_platforms.push(obj);
+      }
+      if (data?.customer_commission && data?.agent_fee && data?.admin_fee) {
+        const commission_percentage = {
+          commission_per_view: data?.commission,
+          customer_commission: data?.customer_commission,
+          agent_fee: data?.agent_fee,
+          admin_fee: data?.admin_fee,
+        };
+        const obj = {
+          action: "view",
+          platform_name: data?.ad_type?.id,
+          ads_type: data?.ad_type?.id,
+          amount: 0,
+          qty: 0,
+          link: "",
+          commission_percentage: JSON.stringify(commission_percentage),
+        };
+        other_platforms.push(obj);
+      }
 
       const _form = new FormData();
       if (event.nativeEvent.submitter.name == "draft") {
@@ -441,6 +511,17 @@ function CreateAdForVendor() {
       _form.append("ad_type", data?.ad_type?.id);
       _form.append("total_budget", data?.total_budget);
       _form.append("postpaid_budget", data?.postpaid_budget);
+      _form.append("start_date", data?.start_date);
+      if (data?.max_day_type == "date") {
+        _form.append("end_date", data?.end_date);
+        _form.append("ads_view_per_day", data?.total_days);
+      }
+      if (data?.total_days) {
+        _form.append("total_days", data?.total_days);
+      }
+      if (data?.view_limit) {
+        _form.append("view_limit", data?.view_limit)
+      }
 
       if (data?.min_age && data?.max_age) {
         _form.append("start_age", data?.min_age);
@@ -478,115 +559,32 @@ function CreateAdForVendor() {
       });
 
       other_platforms?.map((item, index) => {
-        if (item?.qty > 0) {
+        _form.append(
+          `advertising_platforms[${index}][action]`,
+          item?.action ? item?.action : "follow"
+        );
+        _form.append(
+          `advertising_platforms[${index}][platform_name]`,
+          item?.type
+        );
+        _form.append(`advertising_platforms[${index}][link]`, item?.link);
+        _form.append(`advertising_platforms[${index}][quantity]`, item?.qty);
+        _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
+        _form.append(
+          `advertising_platforms[${index}][ads_type]`,
+          item?.ads_type
+        );
+        _form.append(
+          `advertising_platforms[${index}][commission_percentage]`,
+          item?.commission_percentage
+        );
+        if (item?.primary_key) {
           _form.append(
-            `advertising_platforms[${index}][action]`,
-            item?.action ? item?.action : "follow"
+            `advertising_platforms[${index}][advertising_platforms_id]`,
+            item?.primary_key
           );
-          _form.append(
-            `advertising_platforms[${index}][platform_name]`,
-            item?.type
-          );
-          _form.append(`advertising_platforms[${index}][link]`, item?.link);
-          _form.append(`advertising_platforms[${index}][quantity]`, item?.qty);
-          _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
-          _form.append(`advertising_platforms[${index}][ads_type]`, "Postpaid");
-          if (item?.primary_key) {
-            _form.append(
-              `advertising_platforms[${index}][advertising_platforms_id]`,
-              item?.primary_key
-            );
-          }
         }
       });
-
-      if (data?.support_type?.type) {
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][action]`,
-          data?.support_type?.type
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][platform_name]`,
-          data?.support_type?.type
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][link]`,
-          ""
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][quantity]`,
-          0
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][amount]`,
-          0
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][ads_type]`,
-          "Postpaid"
-        );
-        if (data?.support_type?.primary_key) {
-          _form.append(
-            `advertising_platforms[${other_platforms?.length}][advertising_platforms_id]`,
-            data?.support_type?.primary_key
-          );
-        }
-      }
-      if (data?.isVote) {
-        _form.append(
-          `advertising_platforms[${
-            data?.support_type?.type
-              ? other_platforms?.length + 1
-              : other_platforms?.length
-          }][action]`,
-          "vote"
-        );
-        _form.append(
-          `advertising_platforms[${
-            data?.support_type?.type
-              ? other_platforms?.length + 1
-              : other_platforms?.length
-          }][platform_name]`,
-          "vote"
-        );
-        _form.append(
-          `advertising_platforms[${
-            data?.support_type?.type
-              ? other_platforms?.length + 1
-              : other_platforms?.length
-          }][link]`,
-          ""
-        );
-        _form.append(
-          `advertising_platforms[${
-            data?.support_type?.type
-              ? other_platforms?.length + 1
-              : other_platforms?.length
-          }][quantity]`,
-          0
-        );
-        _form.append(
-          `advertising_platforms[${
-            data?.support_type?.type
-              ? other_platforms?.length + 1
-              : other_platforms?.length
-          }][amount]`,
-          0
-        );
-        _form.append(
-          `advertising_platforms[${
-            data?.support_type?.type
-              ? other_platforms?.length + 1
-              : other_platforms?.length
-          }][ads_type]`,
-          "Prepaid"
-        );
-      }
-
-      _form.append(`start_date`, dayjs(data?.start_date).format("YYYY-MM-DD"));
-      if (data?.isEndDate) {
-        _form.append(`end_date`, dayjs(data?.end_date).format("YYYY-MM-DD"));
-      }
 
       data?.banners?.map((item, index) => {
         if (!item?.banner_id) {
@@ -780,6 +778,15 @@ function CreateAdForVendor() {
                     )}
 
                     {activeStep == 2 && (
+                      <RepeatAds
+                        control={control}
+                        errors={errors}
+                        setValue={setValue}
+                        watch={watch}
+                      />
+                    )}
+
+                    {activeStep == 3 && (
                       <AddOns
                         control={control}
                         errors={errors}
@@ -788,7 +795,7 @@ function CreateAdForVendor() {
                       />
                     )}
 
-                    {activeStep == 3 && <Preview watch={watch} />}
+                    {activeStep == 4 && <Preview watch={watch} />}
                   </div>
 
                   <div className="mt-5 flex gap-10 justify-end">
@@ -801,7 +808,7 @@ function CreateAdForVendor() {
                         Back
                       </Button>
                     ) : null}
-                    {activeStep !== 3 ? (
+                    {activeStep !== 4 ? (
                       <Button
                         variant="contained"
                         color="secondary"
@@ -812,7 +819,7 @@ function CreateAdForVendor() {
                     ) : null}
 
                     {adStatus == "Unpublish" ? (
-                      activeStep == 3 ? (
+                      activeStep == 4 ? (
                         <Button
                           variant="contained"
                           color="secondary"
@@ -823,7 +830,7 @@ function CreateAdForVendor() {
                       ) : null
                     ) : (
                       <>
-                        {activeStep == 3 ? (
+                        {activeStep == 4 ? (
                           <Button
                             variant="contained"
                             color="secondary"
@@ -834,7 +841,7 @@ function CreateAdForVendor() {
                           </Button>
                         ) : null}
 
-                        {activeStep == 3 ? (
+                        {activeStep == 4 ? (
                           <Button
                             variant="contained"
                             color="secondary"

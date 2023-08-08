@@ -50,7 +50,7 @@ function AdvertisementFilters({
       .getMetaCategory("gender")
       .then((res) => {
         if (res?.code == 200) {
-          setGenderOptions(res?.data?.data);
+          setGenderOptions(res?.data?.data[0]?.childrens);
         }
       })
       .catch((error) => console.log(error));
@@ -403,7 +403,7 @@ function AdvertisementFilters({
                     onChange={(e) => handleGenderSelect(e)}
                   />
                 }
-                label={item?.label}
+                label={item?.name}
               />
             );
           })}

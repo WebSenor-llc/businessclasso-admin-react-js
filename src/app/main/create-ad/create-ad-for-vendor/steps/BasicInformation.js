@@ -3,9 +3,6 @@ import {
   Autocomplete,
   Box,
   Button,
-  Checkbox,
-  FormControlLabel,
-  FormGroup,
   TextField,
   Typography,
   lighten,
@@ -13,14 +10,10 @@ import {
 import { Controller } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
 import CancelIcon from "@mui/icons-material/Cancel";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import { LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DatePicker } from "@mui/x-date-pickers";
 
 const add_type_options = [
   { id: "Banner", label: "Banner" },
@@ -77,6 +70,9 @@ function BasicInformation({
           setValue("share_ad.rate", share_ad_rate?.amount);
           setValue("share_ad.type", adType);
           setValue("view_ad.type", adType);
+          setValue('view_ad.rate', view_ad_rate?.amount)
+          const total_budget = parseInt(watch("viewers")) * parseInt(view_ad_rate?.amount)
+          setValue("total_budget", total_budget)
         }
       })
       .catch((error) => console.log(error));
@@ -237,7 +233,7 @@ function BasicInformation({
           name="commission"
           defaultValue=""
           control={control}
-          render={({ field: { onChange } }) => (
+          render={({ field: { onChange, value } }) => (
             <TextField
               className="mx-4 mt-8 mb-16"
               label="Ad Rate (Cost per view)"
@@ -248,7 +244,10 @@ function BasicInformation({
                 setValue("customer_commission", 0);
                 setValue("agent_fee", 0);
                 setValue("admin_fee", 0);
+                const total_budget = parseInt(e.target.value) * parseInt(watch("viewers"))
+                setValue("total_budget", total_budget)
               }}
+              value={value}
               error={errors?.commission || ""}
               helperText={errors?.commission?.message || ""}
             />
@@ -369,103 +368,6 @@ function BasicInformation({
               error={errors?.captions || ""}
               helperText={errors?.captions?.message || ""}
             />
-          )}
-        />
-      </div>
-
-      <div className="mt-5">
-        <Controller
-          name="isEndDate"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <FormGroup {...field}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={watch("isEndDate") ? true : false}
-                    onChange={(e) =>
-                      setValue("isEndDate", e.target.checked ? true : false)
-                    }
-                  />
-                }
-                label={"Want to schedule the end date of campaign?"}
-              />
-            </FormGroup>
-          )}
-        />
-
-        <div className="grid lg:grid-cols-2 gap-10">
-          <Controller
-            name="start_date"
-            control={control}
-            defaultValue=""
-            render={({ field }) => (
-              <LocalizationProvider dateAdapter={AdapterDayjs}>
-                <DemoContainer components={["DatePicker", "DatePicker"]}>
-                  <DatePicker
-                    className="w-full"
-                    {...field}
-                    format="YYYY-MM-DD"
-                    label="Start Date"
-                    slotProps={{
-                      textField: {
-                        helperText: errors?.start_date?.message || "",
-                        error: errors?.start_date?.message || "",
-                      },
-                    }}
-                  />
-                </DemoContainer>
-              </LocalizationProvider>
-            )}
-          />
-
-          {watch("isEndDate") && (
-            <Controller
-              name="end_date"
-              control={control}
-              defaultValue=""
-              render={({ field }) => (
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={["DatePicker", "DatePicker"]}>
-                    <DatePicker
-                      className="w-full"
-                      {...field}
-                      format="YYYY-MM-DD"
-                      label="End Date"
-                      slotProps={{
-                        textField: {
-                          helperText: errors?.end_date?.message || "",
-                          error: errors?.end_date?.message || "",
-                        },
-                      }}
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
-              )}
-            />
-          )}
-        </div>
-      </div>
-
-      <div className="mt-5">
-        <Controller
-          name="isVote"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <FormGroup {...field}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    onChange={(e) =>
-                      setValue("isVote", e.target.checked ? true : false)
-                    }
-                  />
-                }
-                label={"Enable for Vote"}
-              />
-            </FormGroup>
           )}
         />
       </div>

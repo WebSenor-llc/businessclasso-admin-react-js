@@ -389,14 +389,42 @@ function CreateAdForAdmin() {
       handleNext();
     } else {
       setLoading(true);
-      const other_platforms = [
-        data?.action_one,
-        data?.action_two,
-        data?.action_three,
-        data?.share_ad,
-        data?.view_ad,
-      ];
-
+      const other_platforms = [];
+      if (data?.action_one?.amount) {
+        other_platforms.push(data?.action_one);
+      }
+      if (data?.action_two?.amount) {
+        other_platforms.push(data?.action_two);
+      }
+      if (data?.action_three?.amount) {
+        other_platforms.push(data?.action_three);
+      }
+      if (data?.view_ad?.amount) {
+        const obj = {
+          action: data?.view_ad?.type,
+          platform_name: data?.ad_type?.id,
+          link: "",
+          quantity: data?.view_ad?.qty,
+          amount: data?.view_ad?.amount,
+          ads_type: "Postpaid",
+        }
+        other_platforms.push(obj);
+      }
+      if (data?.share_ad?.amount) {
+        other_platforms.push(data?.share_ad);
+      }
+      if (data?.support_type?.type) {
+        const obj = {
+          action: data?.support_type,
+          platform_name: data?.support_type,
+          link: "",
+          quantity: 0,
+          amount: 0,
+          ads_type: "Postpaid",
+        };
+        other_platforms.push(obj);
+      }
+      
       const _form = new FormData();
       if (event.nativeEvent.submitter.name == "draft") {
         _form.append("status", "Draft");
@@ -442,62 +470,6 @@ function CreateAdForAdmin() {
           _form.append(`interests[${index}]`, item?.id);
         }
       });
-
-      other_platforms?.map((item, index) => {
-        if (item?.qty > 0) {
-          _form.append(
-            `advertising_platforms[${index}][action]`,
-            item?.action ? item?.action : "follow"
-          );
-          _form.append(
-            `advertising_platforms[${index}][platform_name]`,
-            item?.type
-          );
-          _form.append(`advertising_platforms[${index}][link]`, item?.link);
-          _form.append(`advertising_platforms[${index}][quantity]`, item?.qty);
-          _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
-          _form.append(`advertising_platforms[${index}][ads_type]`, "Postpaid");
-          if (item?.primary_key) {
-            _form.append(
-              `advertising_platforms[${index}][advertising_platforms_id]`,
-              item?.primary_key
-            );
-          }
-        }
-      });
-
-      if (data?.support_type?.type) {
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][action]`,
-          data?.support_type?.type
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][platform_name]`,
-          data?.support_type?.type
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][link]`,
-          ""
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][quantity]`,
-          0
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][amount]`,
-          0
-        );
-        _form.append(
-          `advertising_platforms[${other_platforms?.length}][ads_type]`,
-          "Postpaid"
-        );
-        if (data?.support_type?.primary_key) {
-          _form.append(
-            `advertising_platforms[${other_platforms?.length}][advertising_platforms_id]`,
-            data?.support_type?.primary_key
-          );
-        }
-      }
 
       data?.banners?.map((item, index) => {
         if (!item?.banner_id) {
