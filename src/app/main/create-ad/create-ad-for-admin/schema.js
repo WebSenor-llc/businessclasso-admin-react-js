@@ -29,43 +29,46 @@ export const CreateAdForVendorSchema = yup.object().shape({
       }
       return true;
     }),
-  action_one: yup.object().when("active_step", {
-    is: 2,
-    then: () =>
-      yup.object().shape({
-        link: yup
-          .string()
-          .nullable()
-          .when("_", {
-            is: (_, value) => value !== null && value !== "",
-            then: () => yup.string().url("Please enter valid link."),
-          }),
-      }),
-  }),
-  action_two: yup.object().when("active_step", {
-    is: 2,
-    then: () =>
-      yup.object().shape({
-        link: yup
-          .string()
-          .nullable()
-          .when("_", {
-            is: (_, value) => value !== null && value !== "",
-            then: () => yup.string().url("Please enter valid link."),
-          }),
-      }),
-  }),
-  action_three: yup.object().when("active_step", {
-    is: 2,
-    then: () =>
-      yup.object().shape({
-        link: yup
-          .string()
-          .nullable()
-          .when("_", {
-            is: (_, value) => value !== null && value !== "",
-            then: () => yup.string().url("Please enter valid link."),
-          }),
-      }),
-  }),
+    action_one: yup.object().when("active_step", {
+      is: 3,
+      then: () =>
+        yup.object().shape({
+          link: yup
+            .string()
+            .nullable()
+            .when("_", {
+              is: (_, value) => value !== null && value !== "",
+              then: () => yup.string().url("Please enter valid link."),
+            }),
+          admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+        }),
+    }),
+    action_two: yup.object().when("active_step", {
+      is: 3,
+      then: () =>
+        yup.object().shape({
+          link: yup
+            .string()
+            .nullable()
+            .when("_", {
+              is: (_, value) => value !== null && value !== "",
+              then: () => yup.string().url("Please enter valid link."),
+            }),
+          admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+        }),
+    }),
+    action_three: yup.object().when("active_step", {
+      is: 3,
+      then: () =>
+        yup.object().shape({
+          link: yup
+            .string()
+            .nullable()
+            .when("_", {
+              is: (_, value) => value !== null && value !== "",
+              then: () => yup.string().url("Please enter valid link."),
+            }),
+          admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+        }),
+    }),
 });

@@ -134,7 +134,7 @@ export default function AdminUserForm(props) {
       } else if (value === "city") {
         _form.append(value, form[value] ? form[value].id : "");
       } else if (value === "role") {
-        _form.append(value, form[value] ? form[value].id : "");
+        _form.append(value, form[value] ? form[value].name : "");
       } else if (value === "profile_image") {
         if (isUpload) {
           _form.append("profile_image", form.profile_image);

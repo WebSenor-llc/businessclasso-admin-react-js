@@ -196,17 +196,90 @@ function BasicInformation({
           name="commission"
           defaultValue=""
           control={control}
+          render={({ field: { onChange, value } }) => (
+            <TextField
+              className="mx-4 mt-8 mb-16"
+              label="Ad Rate (Cost per view)"
+              type="number"
+              variant="outlined"
+              onChange={(e) => {
+                onChange(e.target.value);
+                setValue("customer_commission", 0);
+                setValue("agent_fee", 0);
+                setValue("admin_fee", 0);
+                const total_budget =
+                  parseInt(e.target.value) * parseInt(watch("viewers"));
+                setValue("total_budget", total_budget);
+              }}
+              value={value}
+              error={errors?.commission || ""}
+              helperText={errors?.commission?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="customer_commission"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <TextField
+              className="mx-4 mt-8 mb-16"
+              label="Customer Commission"
+              type="number"
+              variant="outlined"
+              onChange={(e) => {
+                onChange(e.target.value);
+                setValue("agent_fee", 0);
+                setValue("admin_fee", 0);
+              }}
+              value={value}
+              error={errors?.customer_commission || ""}
+              helperText={errors?.customer_commission?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="agent_fee"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <TextField
+              className="mx-4 mt-8 mb-16"
+              label="Agent Fee"
+              type="number"
+              variant="outlined"
+              onChange={(e) => {
+                onChange(e.target.value);
+                const admin_fee =
+                  Number(watch("commission")) -
+                  Number(watch("customer_commission")) -
+                  Number(e.target.value);
+
+                setValue("admin_fee", admin_fee);
+              }}
+              value={value}
+              error={errors?.agent_fee || ""}
+              helperText={errors?.agent_fee?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="admin_fee"
+          defaultValue=""
+          control={control}
           render={({ field }) => (
             <TextField
               {...field}
               className="mx-4 mt-8 mb-16"
-              label="Ad Rate"
-              autoFocus
+              label="Admin Fee"
               type="number"
-              variant="outlined"
               disabled
-              error={errors?.commission || ""}
-              helperText={errors?.commission?.message || ""}
+              variant="outlined"
+              error={errors?.admin_fee || ""}
+              helperText={errors?.admin_fee?.message || ""}
             />
           )}
         />

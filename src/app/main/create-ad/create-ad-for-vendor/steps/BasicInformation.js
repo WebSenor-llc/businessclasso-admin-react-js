@@ -70,9 +70,10 @@ function BasicInformation({
           setValue("share_ad.rate", share_ad_rate?.amount);
           setValue("share_ad.type", adType);
           setValue("view_ad.type", adType);
-          setValue('view_ad.rate', view_ad_rate?.amount)
-          const total_budget = parseInt(watch("viewers")) * parseInt(view_ad_rate?.amount)
-          setValue("total_budget", total_budget)
+          setValue("view_ad.rate", view_ad_rate?.amount);
+          const total_budget =
+            parseInt(watch("viewers")) * parseInt(view_ad_rate?.amount);
+          setValue("total_budget", total_budget);
         }
       })
       .catch((error) => console.log(error));
@@ -244,8 +245,9 @@ function BasicInformation({
                 setValue("customer_commission", 0);
                 setValue("agent_fee", 0);
                 setValue("admin_fee", 0);
-                const total_budget = parseInt(e.target.value) * parseInt(watch("viewers"))
-                setValue("total_budget", total_budget)
+                const total_budget =
+                  parseInt(e.target.value) * parseInt(watch("viewers"));
+                setValue("total_budget", total_budget);
               }}
               value={value}
               error={errors?.commission || ""}

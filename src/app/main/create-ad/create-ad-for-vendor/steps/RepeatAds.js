@@ -27,6 +27,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                             <FormControlLabel
                                 control={
                                     <Checkbox
+                                        checked={watch("isVote") ? true : false}
                                         onChange={(e) =>
                                             setValue("isVote", e.target.checked ? true : false)
                                         }

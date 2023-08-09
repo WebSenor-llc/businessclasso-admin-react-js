@@ -16,71 +16,17 @@ import BasicInformation from "../steps/BasicInformation";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
 import AddOns from "../steps/AddOns";
 import Preview from "../steps/Preview";
+import RepeatAds from "../steps/RepeatAds";
+import { defaultValues } from "./defaultValues";
+import dayjs from "dayjs";
 
 const steps = [
   "Basic Information",
   "Advertisement Filters",
+  "Repeat Ads (Optional)",
   "Select Add Ons (Optional)",
   "Preview",
 ];
-
-const defaultValues = {
-  ad_for: { id: "", label: "" },
-  vendor_id: { id: "", label: "" },
-  ad_type: { id: "", label: "" },
-  banners: [],
-  selected_locations: [],
-  occupation: [],
-  income_group: [],
-  religion: [],
-  interest: [],
-  viewers: "0",
-  commission: 0,
-  total_budget: 0,
-  view_ad_amount: 0,
-  share_ad_amount: 0,
-  postpaid_budget: 0,
-  view_ad: {
-    action: "view",
-    rate: 0,
-    type: "",
-    amount: 0,
-    qty: 0,
-    link: "",
-  },
-  share_ad: {
-    action: "share",
-    rate: 0,
-    type: "",
-    amount: 0,
-    qty: 0,
-    link: "",
-  },
-  action_one: {
-    rate: 0,
-    type: "",
-    qty: 0,
-    amount: 0,
-    link: "",
-  },
-  action_two: {
-    rate: 0,
-    type: "",
-    qty: 0,
-    amount: 0,
-    link: "",
-  },
-  action_three: {
-    rate: 0,
-    type: "",
-    qty: 0,
-    amount: 0,
-    link: "",
-  },
-  support_type: {
-    type: "",
-  },
-};
 
 function CreateAdForAdmin() {
   const navigate = useNavigate();
@@ -101,7 +47,7 @@ function CreateAdForAdmin() {
     formState: { errors },
   } = useForm({
     mode: "onChange",
-    defaultValues,
+    defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForVendorSchema),
   });
 
@@ -216,12 +162,66 @@ function CreateAdForAdmin() {
         setValue("interest", tempInterest);
         setValue("postpaid_budget", res?.data?.postpaid_budget);
 
+        const prepaid_commission_per = res?.data?.ads_commission?.find(
+          (item) => item?.ads_type == "Prepaid"
+        );
+        if (prepaid_commission_per?.commission_percentage) {
+          const parsedPrepaidComm = JSON.parse(
+            prepaid_commission_per?.commission_percentage
+          );
+          setValue("commission", parsedPrepaidComm?.commission_per_view);
+          setValue(
+            "customer_commission",
+            parsedPrepaidComm?.customer_commission
+          );
+          setValue("agent_fee", parsedPrepaidComm?.agent_fee);
+          setValue("admin_fee", parsedPrepaidComm?.admin_fee);
+          setValue("prepaid_comm_primary_key", prepaid_commission_per?.id);
+        }
+
+        if (res?.data?.view_limit) {
+          setValue("showEarnCommission", true);
+          setValue("view_limit", res?.data?.view_limit);
+        }
+
+        if (res?.data?.start_date) {
+          setValue("start_date", dayjs(res?.data?.start_date));
+        }
+
+        if (res?.data?.end_date) {
+          setValue("total_days", res?.data?.ads_view_per_day);
+          setValue("max_day_type", "date");
+          setValue("end_date", dayjs(res?.data?.end_date));
+        }
+
+        if (res?.data?.total_days) {
+          setValue("total_days", res?.data?.total_days);
+        }
+
+        const vote_data = res?.data?.ads_commission?.find(
+          (item) => item?.action_type == "vote"
+        );
+        if (vote_data?.action_type) {
+          setValue("isVote", true);
+          setValue("isVote_primary_key", vote_data?.id);
+        }
+
         const view_ad = res?.data?.ads_commission?.find(
-          (item) => item?.action_type == "view"
+          (item) => item?.action_type == "view" && item?.ads_type == "Postpaid"
         );
         setValue("view_ad.qty", view_ad?.quantity || 0);
         setValue("view_ad.amount", view_ad?.amount || 0);
         setValue("view_ad.primary_key", view_ad?.id || "");
+        if (view_ad?.commission_percentage) {
+          const parsed_view_com = JSON.parse(view_ad?.commission_percentage);
+          setValue("view_ad.rate", parsed_view_com?.commission_per_view);
+          setValue("view_ad.admin_fee", parsed_view_com?.admin_fee);
+          setValue("view_ad.agent_fee", parsed_view_com?.agent_fee);
+          setValue(
+            "view_ad.customer_commission",
+            parsed_view_com?.customer_commission
+          );
+        }
 
         const share_ad = res?.data?.ads_commission?.find(
           (item) => item?.action_type == "share"
@@ -229,6 +229,16 @@ function CreateAdForAdmin() {
         setValue("share_ad.qty", share_ad?.quantity || 0);
         setValue("share_ad.amount", share_ad?.amount || 0);
         setValue("share_ad.primary_key", share_ad?.id || "");
+        if (share_ad?.commission_percentage) {
+          const parsed_share_com = JSON.parse(share_ad?.commission_percentage);
+          setValue("share_ad.rate", parsed_share_com?.commission_per_view);
+          setValue("share_ad.admin_fee", parsed_share_com?.admin_fee);
+          setValue("share_ad.agent_fee", parsed_share_com?.agent_fee);
+          setValue(
+            "share_ad.customer_commission",
+            parsed_share_com?.customer_commission
+          );
+        }
 
         const action_one = res?.data?.ads_commission?.find(
           (item) =>
@@ -242,6 +252,21 @@ function CreateAdForAdmin() {
         setValue("action_one.amount", action_one?.amount || 0);
         setValue("action_one.link", action_one?.link || "");
         setValue("action_one.primary_key", action_one?.id || "");
+        if (action_one?.commission_percentage) {
+          const parsed_action_one_com = JSON.parse(
+            action_one?.commission_percentage
+          );
+          setValue(
+            "action_one.rate",
+            parsed_action_one_com?.commission_per_view
+          );
+          setValue("action_one.admin_fee", parsed_action_one_com?.admin_fee);
+          setValue("action_one.agent_fee", parsed_action_one_com?.agent_fee);
+          setValue(
+            "action_one.customer_commission",
+            parsed_action_one_com?.customer_commission
+          );
+        }
 
         const action_two = res?.data?.ads_commission?.find(
           (item) =>
@@ -252,6 +277,21 @@ function CreateAdForAdmin() {
         setValue("action_two.amount", action_two?.amount || 0);
         setValue("action_two.link", action_two?.link || "");
         setValue("action_two.primary_key", action_two?.id || "");
+        if (action_two?.commission_percentage) {
+          const parsed_action_two_com = JSON.parse(
+            action_two?.commission_percentage
+          );
+          setValue(
+            "action_two.rate",
+            parsed_action_two_com?.commission_per_view
+          );
+          setValue("action_two.admin_fee", parsed_action_two_com?.admin_fee);
+          setValue("action_two.agent_fee", parsed_action_two_com?.agent_fee);
+          setValue(
+            "action_two.customer_commission",
+            parsed_action_two_com?.customer_commission
+          );
+        }
 
         const action_three = res?.data?.ads_commission?.find(
           (item) => item?.type == "follow_fb" || item?.type == "follow_insta"
@@ -261,6 +301,27 @@ function CreateAdForAdmin() {
         setValue("action_three.amount", action_three?.amount || 0);
         setValue("action_three.link", action_three?.link || "");
         setValue("action_three.primary_key", action_three?.id || "");
+        if (action_three?.commission_percentage) {
+          const parsed_action_three_com = JSON.parse(
+            action_three?.commission_percentage
+          );
+          setValue(
+            "action_three.rate",
+            parsed_action_three_com?.commission_per_view
+          );
+          setValue(
+            "action_three.admin_fee",
+            parsed_action_three_com?.admin_fee
+          );
+          setValue(
+            "action_three.agent_fee",
+            parsed_action_three_com?.agent_fee
+          );
+          setValue(
+            "action_three.customer_commission",
+            parsed_action_three_com?.customer_commission
+          );
+        }
 
         const support_type = res?.data?.ads_commission?.find(
           (item) => item?.type == "call" || item?.type == "chat"
@@ -385,46 +446,157 @@ function CreateAdForAdmin() {
   ]);
 
   const onSubmit = (data, event) => {
-    if (activeStep != 3) {
+    if (activeStep != 4) {
       handleNext();
     } else {
       setLoading(true);
+
       const other_platforms = [];
       if (data?.action_one?.amount) {
-        other_platforms.push(data?.action_one);
+        const commission_percentage = {
+          commission_per_view: data?.action_one.rate || 0,
+          customer_commission: data?.action_one.customer_commission || 0,
+          agent_fee: data?.action_one.agent_fee || 0,
+          admin_fee: data?.action_one.admin_fee || 0,
+        };
+        const obj = {
+          action: data?.action_one?.type || "",
+          platform_name: data?.action_one?.type || "",
+          ads_type: "Postpaid",
+          amount: data?.action_one?.amount || 0,
+          qty: data?.action_one?.qty || 0,
+          link: data?.action_one?.link || "",
+          commission_percentage: JSON.stringify(commission_percentage),
+          primary_key: data?.action_one?.primary_key,
+        };
+        other_platforms.push(obj);
       }
       if (data?.action_two?.amount) {
-        other_platforms.push(data?.action_two);
+        const commission_percentage = {
+          commission_per_view: data?.action_two.rate || 0,
+          customer_commission: data?.action_two.customer_commission || 0,
+          agent_fee: data?.action_two.agent_fee || 0,
+          admin_fee: data?.action_two.admin_fee || 0,
+        };
+        const obj = {
+          action: data?.action_two?.type || "",
+          platform_name: data?.action_two?.type || "",
+          ads_type: "Postpaid",
+          amount: data?.action_two?.amount || 0,
+          qty: data?.action_two?.qty || 0,
+          link: data?.action_two?.link || "",
+          commission_percentage: JSON.stringify(commission_percentage),
+          primary_key: data?.action_two?.primary_key,
+        };
+
+        other_platforms.push(obj);
       }
       if (data?.action_three?.amount) {
-        other_platforms.push(data?.action_three);
+        const commission_percentage = {
+          commission_per_view: data?.action_three.rate || 0,
+          customer_commission: data?.action_three.customer_commission || 0,
+          agent_fee: data?.action_three.agent_fee || 0,
+          admin_fee: data?.action_three.admin_fee || 0,
+        };
+        const obj = {
+          action: data?.action_three?.type || "",
+          platform_name: data?.action_three?.type || "",
+          ads_type: "Postpaid",
+          amount: data?.action_three?.amount || 0,
+          qty: data?.action_three?.qty || 0,
+          link: data?.action_three?.link || "",
+          commission_percentage: JSON.stringify(commission_percentage),
+          primary_key: data?.action_three?.primary_key,
+        };
+
+        other_platforms.push(obj);
       }
       if (data?.view_ad?.amount) {
+        const commission_percentage = {
+          commission_per_view: data?.view_ad.rate || 0,
+          customer_commission: data?.view_ad.customer_commission || 0,
+          agent_fee: data?.view_ad.agent_fee || 0,
+          admin_fee: data?.view_ad.admin_fee || 0,
+        };
         const obj = {
-          action: data?.view_ad?.type,
-          platform_name: data?.ad_type?.id,
-          link: "",
-          quantity: data?.view_ad?.qty,
-          amount: data?.view_ad?.amount,
+          action: data?.view_ad?.action || "",
+          platform_name: data?.view_ad?.action || "",
           ads_type: "Postpaid",
-        }
+          amount: data?.view_ad?.amount || 0,
+          qty: data?.view_ad?.qty || 0,
+          link: "",
+          commission_percentage: JSON.stringify(commission_percentage),
+          primary_key: data?.view_ad?.primary_key,
+        };
+
         other_platforms.push(obj);
       }
       if (data?.share_ad?.amount) {
-        other_platforms.push(data?.share_ad);
+        const commission_percentage = {
+          commission_per_view: data?.share_ad.rate || 0,
+          customer_commission: data?.share_ad.customer_commission || 0,
+          agent_fee: data?.share_ad.agent_fee || 0,
+          admin_fee: data?.share_ad.admin_fee || 0,
+        };
+        const obj = {
+          action: data?.share_ad?.action || "",
+          platform_name: data?.share_ad?.action || "",
+          ads_type: "Postpaid",
+          amount: data?.share_ad?.amount || 0,
+          qty: data?.share_ad?.qty || 0,
+          link: "",
+          commission_percentage: JSON.stringify(commission_percentage),
+          primary_key: data?.share_ad?.primary_key,
+        };
+
+        other_platforms.push(obj);
       }
       if (data?.support_type?.type) {
         const obj = {
-          action: data?.support_type,
-          platform_name: data?.support_type,
+          action: data?.support_type?.type || "",
+          platform_name: data?.support_type?.type || "",
           link: "",
           quantity: 0,
           amount: 0,
           ads_type: "Postpaid",
+          commission_percentage: 0,
+          primary_key: data?.support_type?.primary_key,
         };
         other_platforms.push(obj);
       }
-      
+      if (data?.isVote) {
+        const obj = {
+          action: "vote",
+          platform_name: "vote",
+          link: "",
+          quantity: 0,
+          amount: 0,
+          ads_type: "Postpaid",
+          commission_percentage: 0,
+          primary_key: data?.isVote_primary_key,
+        };
+        other_platforms.push(obj);
+      }
+      if (data?.customer_commission && data?.agent_fee && data?.admin_fee) {
+        const commission_percentage = {
+          commission_per_view: data?.commission || 0,
+          customer_commission: data?.customer_commission || 0,
+          agent_fee: data?.agent_fee || 0,
+          admin_fee: data?.admin_fee || 0,
+        };
+        const obj = {
+          action: "view",
+          platform_name: data?.ad_type?.id || "",
+          ads_type: "Prepaid",
+          amount: 0,
+          qty: 0,
+          link: "",
+          commission_percentage: JSON.stringify(commission_percentage),
+          primary_key: data?.prepaid_comm_primary_key,
+        };
+        other_platforms.push(obj);
+      }
+
       const _form = new FormData();
       if (event.nativeEvent.submitter.name == "draft") {
         _form.append("status", "Draft");
@@ -435,6 +607,17 @@ function CreateAdForAdmin() {
       _form.append("ad_type", data?.ad_type?.id);
       _form.append("total_budget", data?.total_budget);
       _form.append("postpaid_budget", data?.postpaid_budget);
+      _form.append("start_date", data?.start_date);
+      if (data?.max_day_type == "date") {
+        _form.append("end_date", data?.end_date);
+        _form.append("ads_view_per_day", data?.total_days);
+      }
+      if (data?.total_days) {
+        _form.append("total_days", data?.total_days);
+      }
+      if (data?.view_limit) {
+        _form.append("view_limit", data?.view_limit);
+      }
 
       if (data?.min_age && data?.max_age) {
         _form.append("start_age", data?.min_age);
@@ -468,6 +651,40 @@ function CreateAdForAdmin() {
       data?.interest?.map((item, index) => {
         if (item && !item?.primary_key) {
           _form.append(`interests[${index}]`, item?.id);
+        }
+      });
+
+      other_platforms?.map((item, index) => {
+        _form.append(
+          `advertising_platforms[${index}][action]`,
+          item?.action ? item?.action : "follow"
+        );
+        _form.append(
+          `advertising_platforms[${index}][platform_name]`,
+          item?.action
+        );
+        _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
+        _form.append(
+          `advertising_platforms[${index}][quantity]`,
+          item?.qty || 0
+        );
+        _form.append(
+          `advertising_platforms[${index}][amount]`,
+          item?.amount || 0
+        );
+        _form.append(
+          `advertising_platforms[${index}][ads_type]`,
+          item?.ads_type || ""
+        );
+        _form.append(
+          `advertising_platforms[${index}][commission_percentage]`,
+          item?.commission_percentage || 0
+        );
+        if (item?.primary_key) {
+          _form.append(
+            `advertising_platforms[${index}][advertising_platforms_id]`,
+            item?.primary_key
+          );
         }
       });
 
@@ -662,6 +879,15 @@ function CreateAdForAdmin() {
                     )}
 
                     {activeStep == 2 && (
+                      <RepeatAds
+                        control={control}
+                        errors={errors}
+                        setValue={setValue}
+                        watch={watch}
+                      />
+                    )}
+
+                    {activeStep == 3 && (
                       <AddOns
                         control={control}
                         errors={errors}
@@ -670,7 +896,7 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 3 && <Preview watch={watch} />}
+                    {activeStep == 4 && <Preview watch={watch} />}
                   </div>
 
                   <div className="mt-5 flex gap-10 justify-end">
@@ -683,7 +909,7 @@ function CreateAdForAdmin() {
                         Back
                       </Button>
                     ) : null}
-                    {activeStep !== 3 ? (
+                    {activeStep !== 4 ? (
                       <Button
                         variant="contained"
                         color="secondary"
@@ -694,7 +920,7 @@ function CreateAdForAdmin() {
                     ) : null}
 
                     {adStatus == "Unpublish" ? (
-                      activeStep == 3 ? (
+                      activeStep == 4 ? (
                         <Button
                           variant="contained"
                           color="secondary"
@@ -705,7 +931,7 @@ function CreateAdForAdmin() {
                       ) : null
                     ) : (
                       <>
-                        {activeStep == 3 ? (
+                        {activeStep == 4 ? (
                           <Button
                             variant="contained"
                             color="secondary"
@@ -716,7 +942,7 @@ function CreateAdForAdmin() {
                           </Button>
                         ) : null}
 
-                        {activeStep == 3 ? (
+                        {activeStep == 4 ? (
                           <Button
                             variant="contained"
                             color="secondary"

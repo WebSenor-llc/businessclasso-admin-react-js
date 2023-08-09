@@ -245,11 +245,106 @@ function AddOns({ control, errors, setValue, watch }) {
                   field.onChange(e);
                   const newAmount =
                     parseFloat(e.target.value) *
-                    parseFloat(watch("commission")) || 0;
+                      parseFloat(watch("view_ad.rate")) || 0;
                   setValue("view_ad.amount", newAmount);
                 }}
                 error={errors?.view_ad?.qty || ""}
                 helperText={errors?.view_ad?.qty?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="view_ad.rate"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Rate"
+                autoFocus
+                type="number"
+                variant="outlined"
+                value={value}
+                onChange={(e) => {
+                  onChange(e.target.value);
+                  setValue("view_ad.customer_commission", 0);
+                  setValue("view_ad.agent_fee", 0);
+                  setValue("view_ad.admin_fee", 0);
+                  const total_amount =
+                    Number(e.target.value) * Number(watch("view_ad.qty"));
+                  setValue("view_ad.amount", total_amount);
+                }}
+                error={errors?.view_ad?.rate || ""}
+                helperText={errors?.view_ad?.rate?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="view_ad.customer_commission"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Customer Commission"
+                autoFocus
+                type="number"
+                variant="outlined"
+                value={value}
+                onChange={(e) => {
+                  onChange(e.target.value);
+                  setValue("view_ad.agent_fee", 0);
+                  setValue("view_ad.admin_fee", 0);
+                }}
+                error={errors?.view_ad?.customer_commission || ""}
+                helperText={errors?.view_ad?.customer_commission?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="view_ad.agent_fee"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Agent Fee"
+                autoFocus
+                type="number"
+                variant="outlined"
+                value={value}
+                onChange={(e) => {
+                  onChange(e.target.value);
+                  const admin_fee =
+                    Number(watch("view_ad.rate")) -
+                    Number(watch("view_ad.customer_commission")) -
+                    Number(e.target.value);
+                  setValue("view_ad.admin_fee", admin_fee);
+                }}
+                error={errors?.view_ad?.agent_fee || ""}
+                helperText={errors?.view_ad?.agent_fee?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="view_ad.admin_fee"
+            defaultValue=""
+            control={control}
+            render={({ field: { value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Admin Fee"
+                autoFocus
+                type="number"
+                variant="outlined"
+                disabled
+                value={value}
+                error={errors?.view_ad?.admin_fee || ""}
+                helperText={errors?.view_ad?.admin_fee?.message || ""}
               />
             )}
           />
@@ -317,6 +412,103 @@ function AddOns({ control, errors, setValue, watch }) {
                 }}
                 error={errors?.share_ad?.qty || ""}
                 helperText={errors?.share_ad?.qty?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="share_ad.rate"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Rate"
+                autoFocus
+                type="number"
+                variant="outlined"
+                onChange={(e) => {
+                  onChange(e.target.value);
+                  setValue("share_ad.customer_commission", 0);
+                  setValue("share_ad.agent_fee", 0);
+                  setValue("share_ad.admin_fee", 0);
+                  const total_amount =
+                    Number(e.target.value) * Number(watch("share_ad.qty"));
+                  setValue("share_ad.amount", total_amount);
+                }}
+                value={value}
+                error={errors?.share_ad?.amount || ""}
+                helperText={errors?.share_ad?.amount?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="share_ad.customer_commission"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Customer Commission"
+                autoFocus
+                type="number"
+                variant="outlined"
+                value={value}
+                onChange={(e) => {
+                  onChange(e.target.value);
+                  setValue("share_ad.agent_fee", 0);
+                  setValue("share_ad.admin_fee", 0);
+                }}
+                error={errors?.share_ad?.customer_commission || ""}
+                helperText={
+                  errors?.share_ad?.customer_commission?.message || ""
+                }
+              />
+            )}
+          />
+
+          <Controller
+            name="share_ad.agent_fee"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Agent Fee"
+                autoFocus
+                type="number"
+                variant="outlined"
+                value={value}
+                onChange={(e) => {
+                  onChange(e.target.value);
+                  const admin_fee =
+                    Number(watch("share_ad.rate")) -
+                    Number(watch("share_ad.customer_commission")) -
+                    Number(e.target.value);
+                  setValue("share_ad.admin_fee", admin_fee);
+                }}
+                error={errors?.share_ad?.agent_fee || ""}
+                helperText={errors?.share_ad?.agent_fee?.message || ""}
+              />
+            )}
+          />
+
+          <Controller
+            name="share_ad.admin_fee"
+            defaultValue=""
+            control={control}
+            render={({ field: { value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Admin Fee"
+                autoFocus
+                type="number"
+                variant="outlined"
+                disabled
+                value={value}
+                error={errors?.share_ad?.admin_fee || ""}
+                helperText={errors?.share_ad?.admin_fee?.message || ""}
               />
             )}
           />
@@ -447,7 +639,10 @@ function AddOns({ control, errors, setValue, watch }) {
                     variant="contained"
                     color="secondary"
                     onClick={() => {
-                      setModalData({ data: watch("action_one"), type: "add-on" });
+                      setModalData({
+                        data: watch("action_one"),
+                        type: "add-on",
+                      });
                       setShowDeleteModal(true);
                     }}
                   >
@@ -478,6 +673,104 @@ function AddOns({ control, errors, setValue, watch }) {
                     }}
                     error={errors?.action_one?.qty || ""}
                     helperText={errors?.action_one?.qty?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_one.rate"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Rate"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      setValue("action_one.customer_commission", 0);
+                      setValue("action_one.agent_fee", 0);
+                      setValue("action_one.admin_fee", 0);
+                      const total_amount =
+                        Number(e.target.value) *
+                        Number(watch("action_one.qty"));
+                      setValue("action_one.amount", total_amount);
+                    }}
+                    value={value}
+                    error={errors?.action_one?.rate || ""}
+                    helperText={errors?.action_one?.rate?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_one.customer_commission"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Customer Commission"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    value={value}
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      setValue("action_one.agent_fee", 0);
+                      setValue("action_one.admin_fee", 0);
+                    }}
+                    error={errors?.action_one?.customer_commission || ""}
+                    helperText={
+                      errors?.action_one?.customer_commission?.message || ""
+                    }
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_one.agent_fee"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Agent Fee"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    value={value}
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      const admin_fee =
+                        Number(watch("action_one.rate")) -
+                        Number(watch("action_one.customer_commission")) -
+                        Number(e.target.value);
+                      setValue("action_one.admin_fee", admin_fee);
+                    }}
+                    error={errors?.action_one?.agent_fee || ""}
+                    helperText={errors?.action_one?.agent_fee?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_one.admin_fee"
+                defaultValue=""
+                control={control}
+                render={({ field: { value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Admin Fee"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    disabled
+                    value={value}
+                    error={errors?.action_one?.admin_fee || ""}
+                    helperText={errors?.action_one?.admin_fee?.message || ""}
                   />
                 )}
               />
@@ -608,7 +901,10 @@ function AddOns({ control, errors, setValue, watch }) {
                     variant="contained"
                     color="secondary"
                     onClick={() => {
-                      setModalData({ data: watch("action_two"), type: "add-on" });
+                      setModalData({
+                        data: watch("action_two"),
+                        type: "add-on",
+                      });
                       setShowDeleteModal(true);
                     }}
                   >
@@ -639,6 +935,104 @@ function AddOns({ control, errors, setValue, watch }) {
                     }}
                     error={errors?.action_two?.qty || ""}
                     helperText={errors?.action_two?.qty?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_two.rate"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Rate"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      setValue("action_two.customer_commission", 0);
+                      setValue("action_two.agent_fee", 0);
+                      setValue("action_two.admin_fee", 0);
+                      const total_amount =
+                        Number(e.target.value) *
+                        Number(watch("action_two.qty"));
+                      setValue("action_two.amount", total_amount);
+                    }}
+                    value={value}
+                    error={errors?.action_two?.rate || ""}
+                    helperText={errors?.action_two?.rate?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_two.customer_commission"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Customer Commission"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    value={value}
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      setValue("action_two.agent_fee", 0);
+                      setValue("action_two.admin_fee", 0);
+                    }}
+                    error={errors?.action_two?.customer_commission || ""}
+                    helperText={
+                      errors?.action_two?.customer_commission?.message || ""
+                    }
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_two.agent_fee"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Agent Fee"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    value={value}
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      const admin_fee =
+                        Number(watch("action_two.rate")) -
+                        Number(watch("action_two.customer_commission")) -
+                        Number(e.target.value);
+                      setValue("action_two.admin_fee", admin_fee);
+                    }}
+                    error={errors?.action_two?.agent_fee || ""}
+                    helperText={errors?.action_two?.agent_fee?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_two.admin_fee"
+                defaultValue=""
+                control={control}
+                render={({ field: { value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Admin Fee"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    disabled
+                    value={value}
+                    error={errors?.action_two?.admin_fee || ""}
+                    helperText={errors?.action_two?.admin_fee?.message || ""}
                   />
                 )}
               />
@@ -725,11 +1119,109 @@ function AddOns({ control, errors, setValue, watch }) {
                       field.onChange(e);
                       const newAmount =
                         parseFloat(e.target.value) *
-                        watch("action_three.rate") || 0;
+                          watch("action_three.rate") || 0;
                       setValue("action_three.amount", newAmount);
                     }}
                     error={errors?.action_three?.qty || ""}
                     helperText={errors?.action_three?.qty?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_three.rate"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Rate"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      setValue("action_three.customer_commission", 0);
+                      setValue("action_three.agent_fee", 0);
+                      setValue("action_three.admin_fee", 0);
+                      const total_amount =
+                        Number(e.target.value) *
+                        Number(watch("action_three.qty"));
+                      setValue("action_three.amount", total_amount);
+                    }}
+                    value={value}
+                    error={errors?.action_three?.rate || ""}
+                    helperText={errors?.action_three?.rate?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_three.customer_commission"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Customer Commission"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    value={value}
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      setValue("action_three.agent_fee", 0);
+                      setValue("action_three.admin_fee", 0);
+                    }}
+                    error={errors?.action_three?.customer_commission || ""}
+                    helperText={
+                      errors?.action_three?.customer_commission?.message || ""
+                    }
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_three.agent_fee"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Agent Fee"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    value={value}
+                    onChange={(e) => {
+                      onChange(e.target.value);
+                      const admin_fee =
+                        Number(watch("action_three.rate")) -
+                        Number(watch("action_three.customer_commission")) -
+                        Number(e.target.value);
+                      setValue("action_three.admin_fee", admin_fee);
+                    }}
+                    error={errors?.action_three?.agent_fee || ""}
+                    helperText={errors?.action_three?.agent_fee?.message || ""}
+                  />
+                )}
+              />
+
+              <Controller
+                name="action_three.admin_fee"
+                defaultValue=""
+                control={control}
+                render={({ field: { value } }) => (
+                  <TextField
+                    className="mx-4 mt-8 mb-16"
+                    label="Admin Fee"
+                    autoFocus
+                    type="number"
+                    variant="outlined"
+                    disabled
+                    value={value}
+                    error={errors?.action_three?.admin_fee || ""}
+                    helperText={errors?.action_three?.admin_fee?.message || ""}
                   />
                 )}
               />
