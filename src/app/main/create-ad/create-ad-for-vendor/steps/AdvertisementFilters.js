@@ -26,6 +26,7 @@ function AdvertisementFilters({
   watch,
   selectedGender,
   setSelectedGender,
+  vendor_ad_id
 }) {
   const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
   const [locationOptions, setLocationOptions] = useState([]);
@@ -257,6 +258,60 @@ function AdvertisementFilters({
       .finally(() => setLoading(false));
   };
 
+  const handleSelectAll = (type, e) => {
+    if (e.target.checked) {
+      if (type == "occupation") {
+        const temp = [];
+        occupationOptions?.map((item) => {
+          item?.childrens?.map((elem) => {
+            elem?.childrens?.map((node) =>
+              temp.push({ id: node?.id?.toString(), isSelect: false })
+            );
+          });
+        });
+        setValue("occupation", temp);
+      }
+      if (type == "income_group") {
+        const temp = [];
+        incomeGroupOptions[0]?.childrens?.map((item) =>
+          temp.push({ id: item?.id?.toString(), isSelect: false })
+        );
+        setValue("income_group", temp);
+      }
+      if (type == "religion") {
+        const temp = [];
+        religionOptions?.map((item) => {
+          item?.childrens?.map((elem) =>
+            temp.push({ id: elem?.id?.toString(), isSelect: false })
+          );
+        });
+        setValue("religion", temp);
+      }
+      if (type == "interest") {
+        const temp = [];
+        interestOptions?.map((item) => {
+          item?.childrens?.map((elem) =>
+            temp.push({ id: elem?.id?.toString(), isSelect: false })
+          );
+        });
+        setValue("interest", temp);
+      }
+    } else {
+      if (type == "occupation") {
+        setValue("occupation", []);
+      }
+      if (type == "income_group") {
+        setValue("income_group", []);
+      }
+      if (type == "religion") {
+        setValue("religion", []);
+      }
+      if (type == "interest") {
+        setValue("interest", []);
+      }
+    }
+  };
+
   return (
     <React.Fragment>
       <CommonActionModal
@@ -411,6 +466,19 @@ function AdvertisementFilters({
 
         <div>
           <div className="font-semibold">Occupations</div>
+          {!vendor_ad_id && occupationOptions?.length > 0 && (
+            <div className="mt-5">
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    value={"All"}
+                    onChange={(e) => handleSelectAll("occupation", e)}
+                  />
+                }
+                label={"Select All"}
+              />
+            </div>
+          )}
           <div className="mt-5">
             <TreeView
               aria-label="file system navigator"
@@ -468,6 +536,19 @@ function AdvertisementFilters({
 
         <div className="mt-10">
           <div className="font-semibold">Income Group</div>
+          {!vendor_ad_id && incomeGroupOptions?.length > 0 && (
+            <div className="mt-5">
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    value={"All"}
+                    onChange={(e) => handleSelectAll("income_group", e)}
+                  />
+                }
+                label={"Select All"}
+              />
+            </div>
+          )}
           <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
             {incomeGroupOptions[0]?.childrens?.map((item, index) => {
               const isChecked = watch("income_group")?.find(
@@ -493,6 +574,19 @@ function AdvertisementFilters({
 
         <div className="mt-10">
           <div className="font-semibold">Religion</div>
+          {!vendor_ad_id && religionOptions[0]?.childrens?.length > 0 && (
+            <div className="mt-5">
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    value={"All"}
+                    onChange={(e) => handleSelectAll("religion", e)}
+                  />
+                }
+                label={"Select All"}
+              />
+            </div>
+          )}
           <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
             {religionOptions[0]?.childrens?.map((item, index) => {
               const isChecked = watch("religion")?.find(
@@ -518,6 +612,19 @@ function AdvertisementFilters({
 
         <div className="mt-10">
           <div className="font-semibold">Interest</div>
+          {!vendor_ad_id && interestOptions?.length > 0 && (
+            <div className="mt-5">
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    value={"All"}
+                    onChange={(e) => handleSelectAll("interest", e)}
+                  />
+                }
+                label={"Select All"}
+              />
+            </div>
+          )}
           <div className="mt-5 grid gap-4">
             <TreeView
               aria-label="file system navigator"

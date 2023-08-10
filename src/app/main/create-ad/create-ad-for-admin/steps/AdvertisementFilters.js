@@ -26,6 +26,7 @@ function AdvertisementFilters({
   watch,
   selectedGender,
   setSelectedGender,
+  admin_ad_id
 }) {
   const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
   const [locationOptions, setLocationOptions] = useState([]);
@@ -273,24 +274,39 @@ function AdvertisementFilters({
       if (type == "income_group") {
         const temp = [];
         incomeGroupOptions[0]?.childrens?.map((item) =>
-          temp.push({ id: item?.id, isSelect: false })
+          temp.push({ id: item?.id?.toString(), isSelect: false })
         );
         setValue("income_group", temp);
       }
-      if (type == 'religion') {
-        
+      if (type == "religion") {
+        const temp = [];
+        religionOptions?.map((item) => {
+          item?.childrens?.map((elem) =>
+            temp.push({ id: elem?.id?.toString(), isSelect: false })
+          );
+        });
+        setValue("religion", temp);
+      }
+      if (type == "interest") {
+        const temp = [];
+        interestOptions?.map((item) => {
+          item?.childrens?.map((elem) =>
+            temp.push({ id: elem?.id?.toString(), isSelect: false })
+          );
+        });
+        setValue("interest", temp);
       }
     } else {
       if (type == "occupation") {
         setValue("occupation", []);
       }
-      if (type == 'income_group') {
+      if (type == "income_group") {
         setValue("income_group", []);
       }
       if (type == "religion") {
         setValue("religion", []);
       }
-      if (type == 'interest') {
+      if (type == "interest") {
         setValue("interest", []);
       }
     }
@@ -450,7 +466,7 @@ function AdvertisementFilters({
 
         <div>
           <div className="font-semibold">Occupations</div>
-          {occupationOptions?.length > 0 && (
+          {!admin_ad_id && occupationOptions?.length > 0 && (
             <div className="mt-5">
               <FormControlLabel
                 control={
@@ -520,7 +536,7 @@ function AdvertisementFilters({
 
         <div className="mt-10">
           <div className="font-semibold">Income Group</div>
-          {incomeGroupOptions?.length > 0 && (
+          {!admin_ad_id && incomeGroupOptions?.length > 0 && (
             <div className="mt-5">
               <FormControlLabel
                 control={
@@ -558,7 +574,7 @@ function AdvertisementFilters({
 
         <div className="mt-10">
           <div className="font-semibold">Religion</div>
-          {religionOptions[0]?.childrens?.length > 0 && (
+          {!admin_ad_id && religionOptions[0]?.childrens?.length > 0 && (
             <div className="mt-5">
               <FormControlLabel
                 control={
@@ -596,12 +612,24 @@ function AdvertisementFilters({
 
         <div className="mt-10">
           <div className="font-semibold">Interest</div>
+          {!admin_ad_id && interestOptions?.length > 0 && (
+            <div className="mt-5">
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    value={"All"}
+                    onChange={(e) => handleSelectAll("interest", e)}
+                  />
+                }
+                label={"Select All"}
+              />
+            </div>
+          )}
           <div className="mt-5 grid gap-4">
             <TreeView
               aria-label="file system navigator"
               defaultCollapseIcon={<ExpandMoreIcon />}
               defaultExpandIcon={<ChevronRightIcon />}
-              className="mt-5"
             >
               {interestOptions?.map((item) => {
                 return (

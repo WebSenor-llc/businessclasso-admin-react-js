@@ -904,6 +904,7 @@ function CreateAdForVendor() {
                         watch={watch}
                         setSelectedGender={setSelectedGender}
                         selectedGender={selectedGender}
+                        vendor_ad_id={vendor_ad_id}
                       />
                     )}
 

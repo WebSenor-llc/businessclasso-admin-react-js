@@ -875,6 +875,7 @@ function CreateAdForAdmin() {
                         watch={watch}
                         setSelectedGender={setSelectedGender}
                         selectedGender={selectedGender}
+                        admin_ad_id={admin_ad_id}
                       />
                     )}
 
