@@ -28,6 +28,10 @@ const CreateAdConfig = {
     {
       path: "/apps/create-flash-ad/form",
       element: <FlashAdForm />
+    },
+    {
+      path: "/apps/create-flash-ad/form/:flash_ad_id",
+      element: <FlashAdForm />
     }
   ],
 };

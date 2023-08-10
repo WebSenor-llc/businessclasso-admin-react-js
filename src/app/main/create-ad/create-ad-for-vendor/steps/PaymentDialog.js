@@ -92,7 +92,7 @@ function PaymentDialog({ show, setShow, data }) {
               Wallet Balance :{" "}
               <span className="font-semibold">
                 ₹{" "}
-                {data?.vendor[0]?.wallet_balance}
+                {data?.vendor?.wallet_balance}
               </span>
             </div>
 
@@ -124,7 +124,7 @@ function PaymentDialog({ show, setShow, data }) {
             </div>
 
             {data?.total_budget >
-              data?.vendor[0]?.wallet_balance && (
+              data?.vendor?.wallet_balance && (
                 <div className="mt-4 text-red-600 text-center">
                   Insufficient Balance
                 </div>
@@ -143,7 +143,7 @@ function PaymentDialog({ show, setShow, data }) {
             disabled={
               loading ||
                 data?.total_budget >
-                data?.vendor[0]?.wallet_balance
+                data?.vendor?.wallet_balance
                 ? true
                 : false
             }

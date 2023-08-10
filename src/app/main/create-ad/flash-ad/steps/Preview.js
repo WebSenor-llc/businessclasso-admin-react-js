@@ -1,6 +1,47 @@
-function Preview(){
+import { Typography } from "@mui/material";
+import React, { useState } from "react";
+
+const cols = ["Action", "Budget", "Rate", "Viewers"];
+
+function Preview({ watch }) {
+    const [banners, setBanners] = useState(watch("banners"));
+
     return (
-        <div>Preview</div>
+        <React.Fragment>
+            <div className="grid sm:flex gap-10">
+                {banners?.length > 0 &&
+                    banners?.map((item, index) => {
+                        return (
+                            <div className="rounded-full" key={index}>
+                                <img
+                                    src={
+                                        item?.banner_id ? item?.url : URL?.createObjectURL(item)
+                                    }
+                                    className="h-[200px] min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
+                                        md:w-[350px] rounded-md"
+                                    alt=""
+                                />
+                            </div>
+                        );
+                    })}
+            </div>
+
+            <div className="flex gap-5 mt-10">
+                <Typography className="font-medium">Campaign Name : {watch("campaign_name")}</Typography>
+            </div>
+
+            {watch("captions") && (
+                <div className="flex gap-5 mt-10">
+                    <Typography className="font-medium">Caption : {watch("captions")}</Typography>
+                </div>
+            )}
+
+            {watch("campaign_description") && (
+                <div className="flex gap-5 mt-10">
+                    <Typography className="font-medium">Description : {watch("campaign_description")}</Typography>
+                </div>
+            )}
+        </React.Fragment>
     )
 }
 

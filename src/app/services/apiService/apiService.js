@@ -1360,6 +1360,9 @@ class ApiService extends FuseUtils.EventEmitter {
               showMessage({ message: response.message, variant: "error" })
             );
           } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
             reject(response);
           }
         }

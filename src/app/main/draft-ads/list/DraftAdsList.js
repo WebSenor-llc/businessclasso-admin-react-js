@@ -15,6 +15,14 @@ const cols = [
     showInFilter: true,
   },
   {
+    id: "advertisement_type",
+    align: "left",
+    disablePadding: false,
+    label: "Advertisement Type",
+    sort: false,
+    showInFilter: true,
+  },
+  {
     id: "ads_create_for",
     align: "left",
     disablePadding: false,
@@ -82,6 +90,8 @@ function DraftAdsList() {
   function pageEditProps(rowData) {
     if (rowData?.vendor_id) {
       navigate("/apps/create-ad-for-vendor/form/" + rowData.id);
+    } else if (rowData?.advertisement_type == 'Flash') {
+      navigate("/apps/create-flash-ad/form/" + rowData.id);
     } else {
       navigate("/apps/create-ad-for-admin/form/" + rowData.id);
     }

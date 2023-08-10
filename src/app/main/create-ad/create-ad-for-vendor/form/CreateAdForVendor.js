@@ -94,16 +94,16 @@ function CreateAdForVendor() {
         setAdData(res?.data);
         setAdStatus(res?.data?.status);
         setValue("store_id", {
-          id: res?.data?.store[0]?.id,
-          label: res?.data?.store[0]?.business_name,
+          id: res?.data?.store?.id,
+          label: res?.data?.store?.business_name,
         });
         setValue("ad_type", {
           id: res?.data?.ad_type,
           label: res?.data?.ad_type,
         });
         setValue("vendor_id", {
-          id: res?.data?.vendor[0]?.id,
-          label: res?.data?.vendor[0]?.name,
+          id: res?.data?.vendor?.id,
+          label: res?.data?.vendor?.name,
         });
         setValue("campaign_name", res?.data?.campaign_name);
         setValue("campaign_description", res?.data?.campaign_description || "");

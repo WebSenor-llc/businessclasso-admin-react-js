@@ -1,23 +1,42 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { CreateFlashAdSchema } from "../schema";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
+import FuseLoading from "@fuse/core/FuseLoading";
+import { Button, Step, StepLabel, Stepper } from "@mui/material";
+import BasicInformation from "../steps/BasicInformation";
+import Preview from "../steps/Preview";
+import dayjs from "dayjs";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
+import apiService from "src/app/services/apiService/apiService";
 
 const steps = [
     "Basic Information",
     "Preview",
 ];
 
+const defaultValues = {
+    isVote: false,
+    ad_type: { id: "", label: "" },
+    banners: [],
+    start_date: '',
+    end_date: "",
+    selected_locations: []
+}
+
 function FlashAdForm() {
     const navigate = useNavigate()
+    const { flash_ad_id } = useParams()
     const [loading, setLoading] = useState(false)
     const [noDataFound, setNoDataFound] = useState(false)
     const [adStatus, setAdStatus] = useState(null);
     const [activeStep, setActiveStep] = useState(0);
     const [banners, setBanners] = useState([]);
-    const [showPaymentModal, setShowPaymentModal] = useState(false);
-    const [adData, setAdData] = useState(null);
     const {
         handleSubmit,
         setValue,
@@ -26,7 +45,8 @@ function FlashAdForm() {
         formState: { errors },
     } = useForm({
         mode: "onChange",
-        resolver: yupResolver(CreateFlashAdSchema)
+        resolver: yupResolver(CreateFlashAdSchema),
+        defaultValues: defaultValues
     });
 
     const handleNext = () => {
@@ -39,17 +59,359 @@ function FlashAdForm() {
         setValue("active_step", activeStep - 1);
     };
 
+    const getAdvertisementDetails = () => {
+        setLoading(true)
+        apiService.getAdvertisementById(flash_ad_id).then(res => {
+            if (res?.status == 200) {
+                if (!res?.data) {
+                    setNoDataFound(true)
+                }
+
+                setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
+                setValue("campaign_name", res?.data?.campaign_name)
+                setValue("captions", res?.data?.captions)
+                setValue("campaign_description", res?.data?.campaign_description)
+                if (res?.data?.start_date) {
+                    setValue("start_date", dayjs(res?.data?.start_date))
+                }
+                if (res?.data?.end_date) {
+                    setValue("end_date", dayjs(res?.data?.end_date))
+                }
+                const tempLocations = []
+                res?.data?.location?.map(item => {
+                    let concatenatedString = ''
+                    for (const key in item) {
+                        if (
+                            key !== "id" &&
+                            key !== "advertisement_id" &&
+                            key !== "updated_at" &&
+                            key !== "created_at" &&
+                            item[key] !== null
+                        ) {
+                            concatenatedString += item[key] + " ";
+                        }
+                    }
+                    tempLocations.push({ id: item?.id, label: concatenatedString, value: item })
+                    const vote_data = res?.data?.ads_commission?.find(item => item?.action_type == 'vote')
+                    if (vote_data?.action_type) {
+                        setValue("isVote", true)
+                        setValue("isVote_primary_key", vote_data?.id);
+                    }
+                })
+                setValue("selected_locations", tempLocations)
+                const tempBanners = []
+                res?.data?.images?.map(item => {
+                    tempBanners.push({
+                        banner_id: item?.id,
+                        url: item?.image_src,
+                        primary_key: item?.id,
+                    });
+                })
+                setBanners(tempBanners);
+                setValue("banners", tempBanners)
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
+    useEffect(() => {
+        if (flash_ad_id) {
+            getAdvertisementDetails()
+        }
+    }, [])
+
     const onSubmit = (data, event) => {
         if (activeStep != 1) {
             handleNext();
         } else {
-            console.log(data)
-            console.log(event.nativeEvent.submitter.name)
+            setLoading(true)
+
+            const other_platforms = []
+            if (data?.isVote) {
+                const obj = {
+                    action: "vote",
+                    platform_name: "vote",
+                    link: "",
+                    quantity: 0,
+                    amount: 0,
+                    ads_type: "Postpaid",
+                    commission_percentage: 0,
+                    primary_key: data?.isVote_primary_key,
+                };
+                other_platforms.push(obj);
+            }
+
+            const _form = new FormData();
+            _form.append("ad_type", data?.ad_type?.id)
+            _form.append("campaign_name", data?.campaign_name);
+            _form.append("campaign_description", data?.campaign_description);
+            _form.append("captions", data?.captions);
+            _form.append('advertisement_type', "Flash")
+            _form.append("total_budget", 0)
+            if (event.nativeEvent.submitter.name == "draft") {
+                _form.append("status", "Draft");
+            } else {
+                _form.append("status", "Publish");
+            }
+            if (data?.start_date) {
+                _form.append('start_date', dayjs(data?.start_date).format("YYYY-MM-DD"))
+            }
+            if (data?.end_date) {
+                _form.append('end_date', dayjs(data?.end_date).format("YYYY-MM-DD"))
+            }
+            data?.banners?.map((item, index) => {
+                if (!item?.banner_id) {
+                    _form.append(`ad_file[${index}]`, item);
+                }
+            });
+            other_platforms?.map((item, index) => {
+                _form.append(
+                    `advertising_platforms[${index}][action]`,
+                    item?.action ? item?.action : "follow"
+                );
+                _form.append(
+                    `advertising_platforms[${index}][platform_name]`,
+                    item?.action
+                );
+                _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
+                _form.append(
+                    `advertising_platforms[${index}][quantity]`,
+                    item?.qty || 0
+                );
+                _form.append(
+                    `advertising_platforms[${index}][amount]`,
+                    item?.amount || 0
+                );
+                _form.append(
+                    `advertising_platforms[${index}][ads_type]`,
+                    item?.ads_type || ""
+                );
+                _form.append(
+                    `advertising_platforms[${index}][commission_percentage]`,
+                    item?.commission_percentage || 0
+                );
+                if (item?.primary_key) {
+                    _form.append(
+                        `advertising_platforms[${index}][advertising_platforms_id]`,
+                        item?.primary_key
+                    );
+                }
+            });
+            for (let i = 0; i < data?.selected_locations?.length; i++) {
+                if (!data?.selected_locations[i]?.values?.advertisement_id) {
+                    if (data?.selected_locations[i]?.values?.area) {
+                        _form.append(
+                            `advertising_locations[${i}][area]`,
+                            data?.selected_locations[i]?.values?.area
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.pincode) {
+                        _form.append(
+                            `advertising_locations[${i}][pincode]`,
+                            data?.selected_locations[i]?.values?.pincode
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.street_name) {
+                        _form.append(
+                            `advertising_locations[${i}][street_name]`,
+                            data?.selected_locations[i]?.values?.street_name
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.shop_no) {
+                        _form.append(
+                            `advertising_locations[${i}][shop_no]`,
+                            data?.selected_locations[i]?.values?.shop_no
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.tehsil) {
+                        _form.append(
+                            `advertising_locations[${i}][tehsil]`,
+                            data?.selected_locations[i]?.values?.tehsil
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.city) {
+                        _form.append(
+                            `advertising_locations[${i}][city]`,
+                            data?.selected_locations[i]?.values?.city
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.state) {
+                        _form.append(
+                            `advertising_locations[${i}][state]`,
+                            data?.selected_locations[i]?.values?.state
+                        );
+                    }
+                    if (data?.selected_locations[i]?.values?.country) {
+                        _form.append(
+                            `advertising_locations[${i}][country]`,
+                            data?.selected_locations[i]?.values?.country
+                        );
+                    }
+                }
+            }
+
+            if (!flash_ad_id) {
+                apiService
+                    .createAdvertisement(_form)
+                    .then((res) => {
+                        if (res?.code == 200) {
+                            store.dispatch(
+                                showMessage({ message: res?.message, variant: "success" })
+                            );
+                            setAdStatus(res?.data?.status);
+                            if (event.nativeEvent.submitter.name == "draft") {
+                                navigate("/apps/draft-ads/list");
+                            } else {
+                                navigate("/apps/advertisement/list");
+                            }
+                        }
+                    })
+                    .catch((error) => console.log(error))
+                    .finally(() => setLoading(false));
+            } else {
+                _form.append("_method", "PUT");
+                apiService
+                    .updateAdvertisement(flash_ad_id, _form)
+                    .then((res) => {
+                        if (res?.code == 200) {
+                            store.dispatch(
+                                showMessage({ message: res?.message, variant: "success" })
+                            );
+                            setAdStatus(res?.data?.status);
+                            if (event.nativeEvent.submitter.name == "draft") {
+                                navigate("/apps/draft-ads/list");
+                            } else {
+                                navigate("/apps/advertisement/list");
+                            }
+                        }
+                    })
+                    .catch((error) => console.log(error))
+                    .finally(() => setLoading(false));
+            }
         }
     }
 
-    return (
-        <div>FlashAdForm</div>
+    return noDataFound ? <FuseNoDataFound /> : (
+        <React.Fragment>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <FusePageCarded
+                    header={
+                        <CommonFormHeader hideSaveButton={true} title={"Flash Ad"} />
+                    }
+                    content={
+                        loading ? <FuseLoading /> :
+                            <div className="p-16 sm:p-24 min-h-[80vh]">
+                                <Stepper
+                                    activeStep={activeStep}
+                                    style={{ marginBottom: "20px" }}
+                                >
+                                    {steps.map((item, index) => {
+                                        return (
+                                            <Step
+                                                sx={{
+                                                    "& .MuiStepLabel-root, & .MuiStepContent-root": {
+                                                        cursor: "pointer!important",
+                                                    },
+                                                    "& .MuiStepContent-root": {
+                                                        color: "text.secondary",
+                                                        fontSize: 13,
+                                                    },
+                                                }}
+                                                key={index}
+                                            >
+                                                <StepLabel
+                                                    sx={{
+                                                        "& .MuiSvgIcon-root": {
+                                                            color: "background.default",
+                                                            "& .MuiStepIcon-text": {
+                                                                fill: (_theme) =>
+                                                                    _theme.palette.text.secondary,
+                                                            },
+                                                            "&.Mui-completed": {
+                                                                color: "secondary.main",
+                                                                "& .MuiStepIcon-text ": {
+                                                                    fill: (_theme) =>
+                                                                        _theme.palette.secondary.contrastText,
+                                                                },
+                                                            },
+                                                            "&.Mui-active": {
+                                                                color: "secondary.main",
+                                                                "& .MuiStepIcon-text ": {
+                                                                    fill: (_theme) =>
+                                                                        _theme.palette.secondary.contrastText,
+                                                                },
+                                                            },
+                                                        },
+                                                    }}
+                                                >
+                                                    {item}
+                                                </StepLabel>
+                                            </Step>
+                                        );
+                                    })}
+                                </Stepper>
+
+                                <div className="max-w-3xl mt-5">
+                                    {activeStep == 0 && (
+                                        <BasicInformation
+                                            control={control}
+                                            errors={errors}
+                                            setValue={setValue}
+                                            banners={banners}
+                                            setBanners={setBanners}
+                                            watch={watch}
+                                        />
+                                    )}
+
+                                    {activeStep == 1 && <Preview watch={watch} />}
+                                </div>
+
+                                <div className="mt-5 flex gap-10 justify-end">
+                                    {activeStep !== 0 ? (
+                                        <Button
+                                            variant="contained"
+                                            color="secondary"
+                                            onClick={handleBack}
+                                        >
+                                            Back
+                                        </Button>
+                                    ) : null}
+                                    {activeStep !== 1 ? (
+                                        <Button
+                                            variant="contained"
+                                            color="secondary"
+                                            type="submit"
+                                        >
+                                            Next
+                                        </Button>
+                                    ) : null}
+
+                                    {activeStep == 1 ? (
+                                        <Button
+                                            variant="contained"
+                                            color="secondary"
+                                            type="submit"
+                                            name="draft"
+                                        >
+                                            Save as Draft
+                                        </Button>
+                                    ) : null}
+
+                                    {activeStep == 1 ? (
+                                        <Button
+                                            variant="contained"
+                                            color="secondary"
+                                            type="submit"
+                                            name="upload"
+                                        >
+                                            Upload Ad
+                                        </Button>
+                                    ) : null}
+                                </div>
+                            </div>
+                    }
+                />
+            </form>
+        </React.Fragment >
     )
 }
 

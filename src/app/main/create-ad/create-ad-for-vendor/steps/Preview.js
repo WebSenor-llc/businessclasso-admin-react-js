@@ -53,19 +53,21 @@ function Preview({ watch }) {
           })}
       </div>
 
-      <div className="flex gap-5 mt-5">
-        <Typography className="font-medium">Campaign Name :</Typography>
-        <Typography>{watch("campaign_name")}</Typography>
+      <div className="flex gap-5 mt-10">
+        <Typography className="font-medium">Campaign Name : {watch("campaign_name")}</Typography>
       </div>
 
-      {watch("caption") ? (
-        <div className="flex gap-5 mt-5">
-          <Typography className="font-semibold min-w-[80px]">
-            Caption :
-          </Typography>
-          <Typography className="max-w-[50%]">{watch("caption")}</Typography>
+      {watch("captions") && (
+        <div className="flex gap-5 mt-10">
+          <Typography className="font-medium">Caption : {watch("captions")}</Typography>
         </div>
-      ) : null}
+      )}
+
+      {watch("campaign_description") && (
+        <div className="flex gap-5 mt-10">
+          <Typography className="font-medium">Description : {watch("campaign_description")}</Typography>
+        </div>
+      )}
 
       <div className="mt-5 max-w-3xl">
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
