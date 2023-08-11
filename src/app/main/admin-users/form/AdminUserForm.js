@@ -2,6 +2,7 @@ import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
 import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
 import { useForm } from "@fuse/hooks";
 import { Tab, Tabs } from "@mui/material";
@@ -22,6 +23,7 @@ export default function AdminUserForm(props) {
   const { user_id } = useParams();
   const [errors, setErrors] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [noDataFound, setNoDataFound] = useState(false);
   const [roles, setRole] = useState();
   const [tabValue, setTabValue] = useState(0);
   const [link, setlink] = useState();
@@ -63,7 +65,9 @@ export default function AdminUserForm(props) {
       .getAdminUserByID(id)
       .then((res) => {
         if (res.status == 200) {
-          console.log(res);
+          if(!res?.data){
+            setNoDataFound(true)
+          }
           setForm({
             name: res?.data?.name,
             email: res?.data?.email,
@@ -172,7 +176,9 @@ export default function AdminUserForm(props) {
     }
   }
 
-  return (
+  return noDataFound ? (
+    <FuseNoDataFound title={"Data"} />
+  ) : (
     <FusePageCarded
       classes={{
         content: "flex",

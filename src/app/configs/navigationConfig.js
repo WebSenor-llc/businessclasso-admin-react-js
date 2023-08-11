@@ -53,6 +53,13 @@ const navigationConfig = [
         icon: "heroicons-outline:admin",
         url: "/apps/admin-role/list",
       },
+      {
+        id: "roles.agents",
+        title: "Agents",
+        type: "item",
+        icon: "heroicons-outline:agent",
+        url: "/apps/agent/list",
+      },
     ],
   },
   {

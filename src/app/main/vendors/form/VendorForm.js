@@ -7,6 +7,7 @@ import {
   SelectFormsy,
 } from "@fuse/core/formsy";
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import { useForm } from "@fuse/hooks";
 import {
   Tab,
@@ -19,7 +20,7 @@ import store from "app/store/index";
 import Formsy from "formsy-react";
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import {  useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { submitSetCity } from "src/app/auth/store/loginSlice";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import apiService from "src/app/services/apiService/apiService";
@@ -31,6 +32,7 @@ function VendorForm() {
   const { vendor_id } = useParams();
   const [errors, setErrors] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [noDataFound, setNoDataFound] = useState(false);
   const [tabValue, setTabValue] = useState(0);
   const [link, setlink] = useState();
   const [imageFile, setImageFile] = useState();
@@ -62,6 +64,9 @@ function VendorForm() {
     apiService
       .getVendorByID(id)
       .then((res) => {
+        if (!res) {
+          setNoDataFound(true)
+        }
         setForm({
           address: res?.address?.address || "",
           state: {
@@ -186,7 +191,9 @@ function VendorForm() {
     }
   }
 
-  return (
+  return noDataFound ? (
+    <FuseNoDataFound title={"Data"} />
+  ) : (
     <FusePageCarded
       classes={{
         content: "flex",

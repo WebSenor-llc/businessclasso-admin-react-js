@@ -290,7 +290,7 @@ function FlashAdForm() {
         }
     }
 
-    return noDataFound ? <FuseNoDataFound /> : (
+    return noDataFound ? <FuseNoDataFound title="Data" /> : (
         <React.Fragment>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <FusePageCarded

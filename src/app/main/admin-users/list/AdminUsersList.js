@@ -3,7 +3,7 @@ import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import {useNavigate} from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 
 const cols = [
   {

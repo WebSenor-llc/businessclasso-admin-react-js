@@ -270,7 +270,7 @@ function ListTable(props) {
     setQuery(_query);
     setPdfQuery(_query);
 
-    if (props.resource === "admin-user") {
+    if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
       await ApiService.getProjects(
         props.resource,
         props.resourceId ? props.resourceId : ""

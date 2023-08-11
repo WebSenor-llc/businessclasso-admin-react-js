@@ -29,8 +29,10 @@ import ManageCashbackConfig from "../manage-cashback/manageCashbackConfig";
 import PrintingRequestConfig from "../printing-request/printingRequestConfig";
 import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig";
 import DraftAdsConfig from "../draft-ads/draftAdsConfig";
+import AgentConfig from "../agent/agentConfig";
 
 const appsConfigs = [
+  AgentConfig,
   DraftAdsConfig,
   AdsDesignRequestConfig,
   PrintingRequestConfig,

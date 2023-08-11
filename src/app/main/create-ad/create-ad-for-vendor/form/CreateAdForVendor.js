@@ -813,7 +813,7 @@ function CreateAdForVendor() {
   };
 
   return noDataFound ? (
-    <FuseNoDataFound />
+    <FuseNoDataFound title="Data" />
   ) : (
     <React.Fragment>
       <PaymentDialog

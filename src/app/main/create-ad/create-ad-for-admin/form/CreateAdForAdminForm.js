@@ -785,7 +785,7 @@ function CreateAdForAdmin() {
   };
 
   return noDataFound ? (
-    <FuseNoDataFound />
+    <FuseNoDataFound tile="Data" />
   ) : (
     <React.Fragment>
       <PaymentDialog
