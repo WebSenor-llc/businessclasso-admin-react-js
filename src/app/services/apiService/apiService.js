@@ -1283,6 +1283,31 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  getAdvertisementStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get("ads-analytics").then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          }
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
   getAdvertisementById = (id) => {
     return new Promise((resolve, reject) => {
       http.get("advertisement/" + id).then((response) => {

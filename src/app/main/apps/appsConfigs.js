@@ -30,8 +30,10 @@ import PrintingRequestConfig from "../printing-request/printingRequestConfig";
 import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig";
 import DraftAdsConfig from "../draft-ads/draftAdsConfig";
 import AgentConfig from "../agent/agentConfig";
+import AdReportConfig from "../ad-report/adReportConfig";
 
 const appsConfigs = [
+  AdReportConfig,
   AgentConfig,
   DraftAdsConfig,
   AdsDesignRequestConfig,

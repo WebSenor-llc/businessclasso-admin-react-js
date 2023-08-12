@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ListTable from "app/shared-components/table/ListTable";
+import { Tooltip } from "@mui/material";
+import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
+import { useNavigate } from "react-router-dom";
 
 const cols = [
   {
@@ -44,9 +47,19 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
+  {
+    id: "action",
+    align: "left",
+    disablePadding: false,
+    label: "Action",
+    sort: false,
+    isAction: true,
+    showInFilter: false,
+  },
 ];
 
 function AdvertisementList() {
+  const navigate = useNavigate()
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
 
@@ -57,6 +70,10 @@ function AdvertisementList() {
   const onGetTableData = (childData) => {
     setTableData(childData);
   };
+
+  function pageViewProps(rowData) {
+    navigate('/apps/advertisement/report/' + rowData?.id)
+  }
 
   return (
     <React.Fragment>
@@ -80,6 +97,15 @@ function AdvertisementList() {
               onGetTableData={onGetTableData}
               resource={"advertisement?status=Publish"}
               actionLength={2}
+              viewRowData={
+                <Tooltip title="View Ad Reports">
+                  <RemoveRedEyeOutlinedIcon
+                    id="view"
+                    className="cursor-pointer text-gray-800"
+                    onGetProps={pageViewProps}
+                  />
+                </Tooltip>
+              }
             />
           </div>
         }
