@@ -5,6 +5,7 @@ import FusePageSimple from "@fuse/core/FusePageSimple";
 import { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import FuseLoading from "@fuse/core/FuseLoading";
+import { useParams } from "react-router-dom";
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
     "& .FusePageSimple-header": {
@@ -39,10 +40,11 @@ const statisticsData = [
 function AdReport() {
     const [loading, setLoading] = useState(false)
     const [statData, setStatData] = useState([])
+    const { id } = useParams()
 
     const getStatData = () => {
         setLoading(true)
-        apiService.getAdvertisementStatistics().then(res => {
+        apiService.getAdvertisementStatistics(id).then(res => {
             if (res?.code == 200) {
                 statisticsData?.map((stat) => {
                     switch (stat.title) {
@@ -88,7 +90,6 @@ function AdReport() {
                         <ReportStatistics data={statData} />
 
                         <div className="mt-20">
-                            sdfs
                         </div>
                     </div>
                 }

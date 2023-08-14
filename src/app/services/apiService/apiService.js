@@ -1283,9 +1283,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
-  getAdvertisementStatistics = () => {
+  getAdvertisementStatistics = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("ads-analytics").then((response) => {
+      http.get("ads-analytics?id=" + id).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);

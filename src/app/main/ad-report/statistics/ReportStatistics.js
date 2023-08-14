@@ -39,10 +39,10 @@ function ReportStatistics({ data }) {
                                 </IconButton>
                             </div>
                             <div className="text-center mt-8">
-                                <Typography className={`text-7xl sm:text-8xl font-bold tracking-tight leading-none text-[${item?.color}]`}>
+                                <Typography className={`text-7xl sm:text-8xl font-bold tracking-tight leading-none`} style={{ color: item?.color }}>
                                     {item?.count}
                                 </Typography>
-                                <Typography className={`text-lg font-medium text-[${item?.color}]`}>
+                                <Typography className={`text-lg font-medium`} style={{ color: item?.color }}>
                                     {item?.title}
                                 </Typography>
                             </div>
