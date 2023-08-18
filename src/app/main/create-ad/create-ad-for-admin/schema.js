@@ -1,11 +1,12 @@
 import * as yup from "yup";
 
-export const CreateAdForVendorSchema = yup.object().shape({
+export const CreateAdForAdminSchema = yup.object().shape({
   active_step: 0,
   ad_type: yup.object().shape({
     id: yup.string().required("Ad Type is required."),
     label: yup.string().required("Ad Type is required."),
   }),
+  admin_fee: yup.number().min(0, "Admin fee should be in positive."),
   campaign_name: yup.string().required("Capmaign name is required."),
   banners: yup
     .array()

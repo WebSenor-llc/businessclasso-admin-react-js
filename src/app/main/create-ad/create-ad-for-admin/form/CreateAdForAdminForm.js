@@ -8,7 +8,6 @@ import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader
 import { useForm } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { CreateAdForVendorSchema } from "../schema";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import PaymentDialog from "../steps/PaymentDialog";
@@ -19,6 +18,7 @@ import Preview from "../steps/Preview";
 import RepeatAds from "../steps/RepeatAds";
 import { defaultValues } from "./defaultValues";
 import dayjs from "dayjs";
+import { CreateAdForAdminSchema } from "../schema";
 
 const steps = [
   "Basic Information",
@@ -48,7 +48,7 @@ function CreateAdForAdmin() {
   } = useForm({
     mode: "onChange",
     defaultValues: defaultValues,
-    resolver: yupResolver(CreateAdForVendorSchema),
+    resolver: yupResolver(CreateAdForAdminSchema),
   });
 
   const handleNext = () => {

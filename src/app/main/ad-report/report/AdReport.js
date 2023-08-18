@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import FuseLoading from "@fuse/core/FuseLoading";
 import { useParams } from "react-router-dom";
+import ReportChart from "./ReportChart";
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
     "& .FusePageSimple-header": {
@@ -90,6 +91,7 @@ function AdReport() {
                         <ReportStatistics data={statData} />
 
                         <div className="mt-20">
+                            <ReportChart />
                         </div>
                     </div>
                 }

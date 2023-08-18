@@ -35,7 +35,7 @@ function AdvertisementFilters({
   const [selectedLocation, setSelectedLocations] = useState(
     watch("selected_locations")
   );
-  const [rangeValue, setRangeValue] = useState([20, 37]);
+  const [rangeValue, setRangeValue] = useState([0, 100]);
   const [genderOptions, setGenderOptions] = useState([])
   const [occupationOptions, setOccupationOptions] = useState([]);
   const [incomeGroupOptions, setIncomeGroupOptions] = useState([]);
