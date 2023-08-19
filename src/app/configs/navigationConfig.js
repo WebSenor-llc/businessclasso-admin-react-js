@@ -110,6 +110,13 @@ const navigationConfig = [
         url: "/apps/manage-commission/list",
       },
       {
+        id: "advertisement.earning",
+        title: "My Earnings",
+        type: "item",
+        icon: "heroicons-outline:currency-euro",
+        url: "/apps/my-earnings/list",
+      },
+      {
         id: "advertisement.adv",
         title: "Advertisement",
         type: "collapse",

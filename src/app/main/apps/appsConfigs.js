@@ -31,8 +31,10 @@ import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig
 import DraftAdsConfig from "../draft-ads/draftAdsConfig";
 import AgentConfig from "../agent/agentConfig";
 import AdReportConfig from "../ad-report/adReportConfig";
+import MyEarningsConfig from "../my-earnings/myEarningsConfig";
 
 const appsConfigs = [
+  MyEarningsConfig,
   AdReportConfig,
   AgentConfig,
   DraftAdsConfig,

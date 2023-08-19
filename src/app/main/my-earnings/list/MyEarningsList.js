@@ -1,0 +1,90 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import ListTable from "app/shared-components/table/ListTable";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+
+const cols = [
+    {
+        id: "action_type",
+        align: "left",
+        disablePadding: false,
+        label: "Action Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "amount",
+        align: "left",
+        disablePadding: false,
+        label: "Amount",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "remark",
+        align: "left",
+        disablePadding: false,
+        label: "Remark",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "status",
+        align: "left",
+        disablePadding: false,
+        label: "Status",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Created At",
+        sort: false,
+        showInFilter: true,
+    },
+];
+
+function MyEarningsList() {
+    const navigate = useNavigate();
+    const [permission, setPermission] = useState(false);
+    const [tableData, setTableData] = useState(null);
+
+    function pageEditProps(rowData) {
+        navigate("/apps/update-admin-role/" + rowData.id);
+    }
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader title={"My Earnings"} />
+            }
+            content={
+                <ListTable
+                    propsFilter={true}
+                    cols={cols}
+                    onGetTableData={onGetTableData}
+                    resource={"commission"}
+                    actionLength={2}
+                />
+            }
+        />
+    )
+}
+
+export default MyEarningsList

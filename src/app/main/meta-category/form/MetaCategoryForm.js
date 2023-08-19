@@ -18,7 +18,7 @@ function MetaCategoryForm() {
     const { category_id } = useParams();
     const { form, setForm } = useForm({
         name: "",
-        parent_id: "0",
+        parent_id: "",
         type: "",
         status: ""
     });
@@ -72,16 +72,20 @@ function MetaCategoryForm() {
 
     const handleDropdownChange = (name, data) => {
         if (name === "type") {
-            return setForm({ ...form, ["type"]: data?.id });
+            return setForm({ ...form, ["type"]: data });
         }
-        setForm({ ...form, ["parent_id"]: data?.id });
+        setForm({ ...form, ["parent_id"]: data });
     }
-    
+
     const handleSubmit = async () => {
+        setLoading(true)
+
         const _form = new FormData();
-        for (const value in form) {
-            _form.append(value, form[value]);
-        }
+        _form.append("name", form?.name)
+        _form.append("status", form?.status)
+        _form.append("type", form?.type?.id)
+        _form.append("parent_id", form?.parent_id?.id)
+        
         if (category_id) {
             _form.append("_method", "PUT");
 
@@ -90,6 +94,7 @@ function MetaCategoryForm() {
                 .then((res) => {
                     if (res.code === 200) {
                         // navigate("/apps/manage-printing/list");
+                        setForm({})
                         dispatch(
                             showMessage({
                                 message: "Master printing updated successfully",
@@ -110,6 +115,7 @@ function MetaCategoryForm() {
                 .then((res) => {
                     if (res.code === 200) {
                         // navigate("/apps/manage-printing/list");
+                        setForm({})
                         dispatch(
                             showMessage({
                                 message: "Master printing created successfully",

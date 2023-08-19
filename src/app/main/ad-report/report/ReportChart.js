@@ -2,7 +2,7 @@
 function ReportChart() {
     return (
         <div>
-            ReportChart
+            {/* ReportChart */}
         </div>
     )
 }
