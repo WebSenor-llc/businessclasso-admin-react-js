@@ -132,15 +132,6 @@ function SignInPage() {
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between">
-              <Link
-                className="text-md font-medium"
-                to="/pages/auth/forgot-password"
-              >
-                Forgot password?
-              </Link>
-            </div>
-
             {!loading ? (
               <Button
                 variant="contained"

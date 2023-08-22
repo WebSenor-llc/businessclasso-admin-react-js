@@ -1,3 +1,5 @@
+import SubCategoryList from "./list/SubCategoryList";
+
 const { default: MetaCategoryForm } = require("./form/MetaCategoryForm");
 const { default: MetaCategoryList } = require("./list/MetaCategoryList");
 
@@ -48,6 +50,10 @@ const MetaCategoryConfig = {
         {
             path: "/apps/meta-category/business-list",
             element: <MetaCategoryList />,
+        },
+        {
+            path: '/apps/meta-category/:type/:id',
+            element: <SubCategoryList />
         },
         {
             path: "/apps/meta-category/form",

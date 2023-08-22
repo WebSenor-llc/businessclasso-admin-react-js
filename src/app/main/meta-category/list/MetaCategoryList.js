@@ -4,6 +4,8 @@ import ListTable from "app/shared-components/table/ListTable";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
+import { Tooltip } from "@mui/material";
 
 const cols = [
   {
@@ -45,23 +47,38 @@ function MetaCategoryList() {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
-
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const type = queryParams.get('type');
+
   function pageEditProps(rowData) {
     navigate("/apps/update-meta-category/" + rowData?.id);
   }
-  
+
+  function pageViewProps(rowData) {
+    navigate(`/apps/meta-category/${type}/${rowData?.id}`)
+  }
+
   const checkPermission = (childData) => {
     setPermission(childData);
   };
-  
+
   const onGetTableData = (childData) => {
     setTableData(childData);
   };
-  
- 
+
+  const formattedHeading = () => {
+    let label = type
+
+    if (label?.includes("_")) {
+      const replaced = label?.replaceAll("_", " ")
+      const capitalized = replaced?.charAt(0)?.toUpperCase() + replaced?.slice(1)
+      return label = capitalized
+    } else {
+      return label?.charAt(0)?.toLocaleUpperCase() + label?.slice(1)
+    }
+  }
+
   return (
     <React.Fragment>
       <FusePageCarded
@@ -73,8 +90,9 @@ function MetaCategoryList() {
         header={
           <React.Fragment>
             <CommonListHeader
-              title={"Meta Category"}
-              action={"/apps/meta-category/form"}
+              title={formattedHeading()}
+              action={"/apps/meta-category/form?type=" + type}
+              metaCategoryForm
             />
           </React.Fragment>
         }
@@ -91,6 +109,15 @@ function MetaCategoryList() {
                 className="cursor-pointer text-gray-800"
                 onGetProps={pageEditProps}
               />
+            }
+            viewRowData={
+              <Tooltip title="View">
+                <RemoveRedEyeOutlinedIcon
+                  id="view"
+                  className="cursor-pointer text-gray-800"
+                  onGetProps={pageViewProps}
+                />
+              </Tooltip>
             }
             actionLength={2}
           />

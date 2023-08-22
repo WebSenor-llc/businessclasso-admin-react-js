@@ -868,9 +868,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getAllMetaCategoryData = () => {
+  getAllMetaCategoryData = (query) => {
     return new Promise((resolve, reject) => {
-      http.get(`all-meta-category`).then((response) => {
+      http.get("all-meta-category?" + query).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {

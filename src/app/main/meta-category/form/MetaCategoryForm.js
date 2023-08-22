@@ -8,7 +8,7 @@ import { category_type } from "./fields_options";
 import { MenuItem } from "@mui/material";
 import { useForm } from "@fuse/hooks";
 import apiService from "src/app/services/apiService/apiService";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 function MetaCategoryForm() {
     const navigate = useNavigate()
@@ -16,10 +16,13 @@ function MetaCategoryForm() {
     const [errors, setErrors] = useState(null);
     const [metaCategory, setMetaCategory] = useState(null);
     const { category_id } = useParams();
+    const location = useLocation()
+    const queryParams = new URLSearchParams(location.search)
+    const type = queryParams.get("type")
     const { form, setForm } = useForm({
         name: "",
         parent_id: "",
-        type: "",
+        type: { id: type, name: type },
         status: ""
     });
 
@@ -51,27 +54,28 @@ function MetaCategoryForm() {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    const MetaCategory = async () => {
+    const MetaCategory = async (type) => {
         await apiService
-            .getAllMetaCategoryData()
+            .getAllMetaCategoryData("type="+type)
             .then((res) => {
                 if (res.code === 200) {
                     const temp = [];
-                    res?.data?.data?.forEach((item) => {
-                        temp.push({ id: item?.id, name: item?.name });
-                    });
-                    setMetaCategory(temp);
+                    res?.data?.data?.map(item => {
+                        temp.push({ id: item?.id, name: item?.name })
+                    })
+                    setMetaCategory(temp)
                 }
             })
             .catch((error) => console.log(error));
     };
 
     useEffect(() => {
-        MetaCategory();
+        MetaCategory(type);
     }, []);
 
     const handleDropdownChange = (name, data) => {
         if (name === "type") {
+            MetaCategory(data?.id)
             return setForm({ ...form, ["type"]: data });
         }
         setForm({ ...form, ["parent_id"]: data });
@@ -85,7 +89,7 @@ function MetaCategoryForm() {
         _form.append("status", form?.status)
         _form.append("type", form?.type?.id)
         _form.append("parent_id", form?.parent_id?.id)
-        
+
         if (category_id) {
             _form.append("_method", "PUT");
 
@@ -137,6 +141,17 @@ function MetaCategoryForm() {
         navigate(-1)
     }
 
+    const formattedHeading = () => {
+        let label = type
+        if (label?.includes("_")) {
+            const replaced = label?.replaceAll("_", " ")
+            const capitalized = replaced?.charAt(0)?.toLocaleUpperCase() + replaced?.slice(1)
+            return label = capitalized
+        } else {
+            return label?.charAt(0)?.toLocaleUpperCase() + label?.slice(1)
+        }
+    }
+
     return (
         <FusePageCarded
             classes={{
@@ -148,7 +163,7 @@ function MetaCategoryForm() {
                 <CommonFormHeader
                     // redirectUrl={"/apps/meta-category/list"}
                     navigateBack={handleNavigateBack}
-                    title={"Meta Category"}
+                    title={formattedHeading()}
                     id={category_id}
                     handleSubmit={handleSubmit}
                 />

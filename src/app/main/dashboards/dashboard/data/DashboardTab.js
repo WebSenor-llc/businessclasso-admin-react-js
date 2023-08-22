@@ -6,7 +6,7 @@ import apiService from "src/app/services/apiService/apiService";
 const DashboardTab = () => {
   const [loading, setLoading] = useState(false);
   const [dashboardData, setDashboardData] = useState();
-console.log(dashboardData);
+
   const getDashboardData = () => {
     apiService
       .getDashboardStatistics()
