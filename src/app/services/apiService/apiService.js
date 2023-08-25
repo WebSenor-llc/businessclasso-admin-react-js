@@ -328,12 +328,15 @@ class ApiService extends FuseUtils.EventEmitter {
     return new Promise((resolve, reject) => {
       http.get(`dashboard`).then((response) => {
         if (response.code === 200) {
-          resolve(response);
+          resolve(response.data);
         } else if (response.code === 504) {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
