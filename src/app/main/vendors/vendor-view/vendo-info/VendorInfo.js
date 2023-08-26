@@ -92,16 +92,6 @@ function VendorInfo({ vendorData }) {
                   <Typography className="font-medium">Address</Typography>
                   <Typography>{vendorData?.address?.city}</Typography>
                 </div>
-
-                <div className="mb-16">
-                  <Typography className="font-medium">Religion</Typography>
-                  <Typography>{vendorData?.religion}</Typography>
-                </div>
-
-                <div className="mb-16">
-                  <Typography className="font-medium">Occupation</Typography>
-                  <Typography>{vendorData?.occupation}</Typography>
-                </div>
               </div>
             </div>
           </CardContent>

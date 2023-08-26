@@ -313,7 +313,7 @@ class ApiService extends FuseUtils.EventEmitter {
   getCity = (query) => {
     return new Promise((resolve, reject) => {
       axios
-        .get("http://business-class.servepratham.com/api/city/" + query)
+        .get("https://business-class.servepratham.com/api/city/" + query)
         .then((response) => {
           if (response.data) {
             resolve(response.data.data);
@@ -583,11 +583,35 @@ class ApiService extends FuseUtils.EventEmitter {
             // );
           }
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
     });
   };
+
+  getAddressByPincode = (pincode) => {
+    return new Promise((resolve, reject) => {
+      http.get("address-details/" + pincode).then(response => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } 
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
 
   updateVendor = (id, form) => {
     return new Promise((resolve, reject) => {
