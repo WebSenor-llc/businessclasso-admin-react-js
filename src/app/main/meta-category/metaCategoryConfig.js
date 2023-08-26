@@ -56,11 +56,11 @@ const MetaCategoryConfig = {
             element: <SubCategoryList />
         },
         {
-            path: "/apps/meta-category/form",
+            path: "/apps/meta-category/form/:type",
             element: <MetaCategoryForm />,
         },
         {
-            path: "/apps/update-meta-category/:category_id",
+            path: "/apps/update-meta-category/:type/:category_id",
             element: <MetaCategoryForm />,
         },
     ],

@@ -1,61 +1,53 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
-import {
-  FuseAutoCompleteFormsy,
-  TextFieldFormsy,
-  SelectFormsy,
-} from "@fuse/core/formsy";
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
-import { useForm } from "@fuse/hooks";
 import {
+  Autocomplete,
   Tab,
   Tabs,
-  useTheme,
-  MenuItem,
+  TextField,
 } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import Formsy from "formsy-react";
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import {  useNavigate, useParams } from "react-router-dom";
-import { submitSetCity } from "src/app/auth/store/loginSlice";
+import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import apiService from "src/app/services/apiService/apiService";
 import commonUtils from "src/utils/commonUtils";
-import queryBuilder from "src/utils/queryBuilder";
+import { CustomerSchema } from "./Schema";
+import { Controller, useForm } from "react-hook-form";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import dayjs from "dayjs";
+
+const defaultValues = {
+  status: { id: "", label: "" },
+  area: { id: "", label: "" },
+}
 
 function CustomerForm() {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
   const { customer_id } = useParams();
-  const [errors, setErrors] = useState(null);
+  const [noDataFound, setNoDataFound] = useState(false);
   const [loading, setLoading] = useState(false);
   const [tabValue, setTabValue] = useState(0);
   const [link, setlink] = useState();
   const [imageFile, setImageFile] = useState();
-  const [cities, setCities] = useState([""]);
+  const [areaOptions, setAreaOptions] = useState([])
   const [isUpload, setIsUpload] = useState(false);
-  const { form, setForm } = useForm({
-    name: "",
-    email: "",
-    mobile: "",
-    address: "",
-    password: "",
-    password_confirmation: "",
-    account_holder_name: "",
-    account_number: "",
-    ifsc_code: "",
-    bank_name: "",
-    status: "",
-    pincode: "",
-    profile_image: "",
-    state: { id: "", name: "" },
-    city: { id: "", name: "" },
-    aadhar_no: "",
-    pancard_no: "",
-  });
+  const [debounceTimeout, setDebounceTimeout] = useState(null);
+  const {
+    control, handleSubmit, setValue,
+    watch, formState: { errors } } = useForm({
+      mode: "onChange",
+      defaultValues,
+      resolver: yupResolver(CustomerSchema)
+    })
 
   const getCustomerDetails = (id) => {
     setLoading(true);
@@ -63,30 +55,25 @@ function CustomerForm() {
     apiService
       .getCustomerByID(id)
       .then((res) => {
-        setForm({
-          address: res?.address?.address || "",
-          state: {
-            id: res?.address?.states?.id || "",
-            name: res?.address?.states?.name || "",
-          },
-          city: {
-            id: res?.address?.cities?.id || "",
-            name: res?.address?.cities?.name || "",
-          },
-          pincode: res?.address?.pincode,
-          name: res?.name,
-          email: res?.email,
-          mobile: res?.mobile,
-          profile_image: res?.profile_src,
-          status: res?.status,
-          account_holder_name: res?.bank_detail?.account_holder_name,
-          account_number: res?.bank_detail?.account_number,
-          bank_name: res?.bank_detail?.bank_name,
-          ifsc_code: res?.bank_detail?.ifsc_code,
-          pancard_no: res?.pancard_no,
-          aadhar_no: res?.aadhar_no,
-        });
-        setlink(res.Imagesrc);
+        if (!res) {
+          setNoDataFound(true)
+        }
+        setValue("name", res?.name)
+        setValue("email", res?.email)
+        setValue("mobile", res?.mobile)
+        setValue("status", { id: res?.status, label: res?.status })
+        setValue("address", res?.address?.address)
+        setValue("pincode", res?.address?.pincode)
+        setValue("state", res?.address?.state)
+        setValue("city", res?.address?.city)
+        setValue("bank_name", res?.bank_detail?.bank_name)
+        setValue("account_number", res?.bank_detail?.account_number)
+        setValue("account_holder_name", res?.bank_detail?.account_holder_name)
+        setValue("ifsc_code", res?.bank_detail?.ifsc_code)
+        setValue("pancard_no", res?.pancard_no)
+        setValue("aadhar_no", res?.aadhar_no)
+        setValue("dob", dayjs(res?.dob))
+        setlink(res.profile_src);
       })
       .finally(() => setLoading(false));
   };
@@ -94,6 +81,7 @@ function CustomerForm() {
   useEffect(() => {
     if (customer_id) {
       getCustomerDetails(customer_id);
+      setValue("customer_id", customer_id)
     }
   }, []);
 
@@ -101,93 +89,94 @@ function CustomerForm() {
     setTabValue(value);
   }
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
   const changeImage = (url, data) => {
     setlink(url);
-    setForm({ ...form, ["profile_image"]: data });
-    setIsUpload(true);
-  };
+    setValue("profile_image", data );
+  setIsUpload(true);
+};
 
-  const onCaptureImage = (childData) => {
-    var file = commonUtils.dataURLtoFile(childData, "img.png");
-    setImageFile(file);
-    setlink(URL.createObjectURL(file));
-  };
+const onCaptureImage = (childData) => {
+  var file = commonUtils.dataURLtoFile(childData, "img.png");
+  setImageFile(file);
+  setlink(URL.createObjectURL(file));
+};
 
-  async function onPropsReceiveChange(name, data) {
-    if (name === "state") {
-      setCities("");
-      let query = data?.id;
-      dispatch(submitSetCity(query));
-      let cities = await store.getState().auth.cities;
-      setCities(cities);
+const handleSearchLocation = (query) => {
+  if (query) {
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout);
     }
-    setForm({ ...form, [name]: data });
+    setDebounceTimeout(
+      setTimeout(() => {
+        fetchLocations(query);
+      }, 1000)
+    );
   }
+};
 
-  async function handleSubmit() {
-    setLoading(true);
-    const _form = new FormData();
-    _form.append("whatsapp_mobile", form.mobile);
+const fetchLocations = (query) => {
+  apiService.getAddressByPincode(query).then(res => {
+    if (res?.code == 200) {
+      const temp = []
+      res?.data[0]?.PostOffice?.map(item => {
+        temp.push({ id: item?.Name, label: item?.Name, data: item })
+      })
 
-    for (const value in form) {
-      if (value === "state") {
-        _form.append(value, form[value] ? form[value].id : "");
-      } else if (value === "city") {
-        _form.append(value, form[value] ? form[value].id : "");
-      } else if (value === "profile_image") {
-        if (isUpload) {
-          _form.append("profile_image", form.profile_image);
-        } else {
-        }
-      } else {
-        _form.append(value, form[value]);
-      }
+      setAreaOptions(temp)
     }
+  }).catch(error => console.log(error))
+}
 
-    if (customer_id) {
-      _form.append("_method", "PUT");
+const handleSelectArea = (data) => {
+  setValue("state", data?.data?.State)
+  setValue("city", data?.data?.District)
+}
 
-      await apiService
-        .updateCustomer(customer_id, _form)
-        .then((res) => {
-          if (res.code === 200) {
-            dispatch(
-              showMessage({
-                message: "Customer Updated Successfully",
-                variant: "success",
-              })
-            );
-            navigate("/apps/customer/list");
-          } else if (res.code === 422) {
-            setErrors(res.errors);
-          }
-        })
-        .finally(() => setLoading(false));
+function onSubmit(data) {
+  setLoading(true)
+  const _form = new FormData()
+  _form.append("whatsapp_mobile", data?.mobile);
+
+  for (const key in data) {
+    if (key == 'status' || key == 'area') {
+      _form.append(key, data[key]?.id)
+    } else if (key == 'profile_image' && isUpload) {
+      _form.append(key, data[key])
+    } else if (key == 'dob') {
+      _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
     } else {
-      await apiService
-        .addCustomer(_form)
-        .then((res) => {
-          if (res.code === 200) {
-            dispatch(
-              showMessage({
-                message: "Customer Created Successfully",
-                variant: "success",
-              })
-            );
-            navigate("/apps/customer/list");
-          } else if (res.code === 422) {
-            setErrors(res.errors);
-          }
-        })
-        .finally(() => setLoading(false));
+      _form.append(key, data[key])
     }
   }
 
-  return (
+  if (!vendor_id) {
+    apiService.addCustomer(_form)
+      .then((res) => {
+        if (res?.data?.code === 200) {
+          store.dispatch(showMessage({ message: res?.data?.message, variant: "success" }))
+          navigate("/apps/customer/list");
+        }
+      })
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false));
+  } else {
+    _form.append("_method", "PUT")
+    apiService.updateCustomer(customer_id, _form)
+      .then((res) => {
+        if (res?.data?.code === 200) {
+          store.dispatch(showMessage({ message: res?.data?.message, variant: "success" }))
+          navigate("/apps/customer/list");
+        }
+      })
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false));
+  }
+}
+
+return noDataFound ? (
+  <FuseNoDataFound title={"Data"} />
+) : (
+  <form onSubmit={handleSubmit(onSubmit)}>
     <FusePageCarded
       classes={{
         content: "flex",
@@ -202,6 +191,7 @@ function CustomerForm() {
           id={customer_id}
         />
       }
+
       content={
         loading ? (
           <FuseLoading />
@@ -219,158 +209,248 @@ function CustomerForm() {
               <Tab className="h-64" label="Basic Information" />
               <Tab className="h-64" label="Address Information" />
               <Tab className="h-64" label="Avatar" />
-              <Tab
-                className={customer_id ? "h-64" : "hidden"}
-                label="KYC Information"
-              />
-              <Tab
-                className={customer_id ? "h-64" : "hidden"}
-                label="Bank Information"
-              />
+              <Tab className="h-64" label="Bank Information" />
+              <Tab className="h-64" label="KYC Information" />
             </Tabs>
             <div className="p-16 sm:p-24 max-w-3xl">
-              <Formsy
-                onValidSubmit={handleSubmit}
-                className="flex flex-col justify-center w-full"
-              >
+              <Formsy className="flex flex-col justify-center w-full">
                 <div className={tabValue !== 0 ? "hidden" : ""}>
                   <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
+                    <Controller
                       name="name"
-                      label="Name"
-                      value={form?.name}
-                      variant="outlined"
-                      required
-                      onChange={handleChange}
-                      serverError={errors?.name}
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          name="name"
+                          label="Name"
+                          error={errors?.name?.message || ""}
+                          helperText={errors?.name?.message || ""}
+                        />
+                      )}
                     />
 
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
+                    <Controller
                       name="email"
-                      label="Email"
-                      value={form?.email}
-                      variant="outlined"
-                      onChange={handleChange}
-                      serverError={errors?.email}
-                      required
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="Email"
+                          error={errors?.email?.message || ""}
+                          helperText={errors?.email?.message || ""}
+                        />
+                      )}
                     />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="number"
+
+                    <Controller
                       name="mobile"
-                      label="Mobile"
-                      value={form?.mobile}
-                      variant="outlined"
-                      serverError={errors?.mobile}
-                      required
-                      onChange={handleChange}
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="number"
+                          label="Mobile"
+                          error={errors?.mobile?.message || ""}
+                          helperText={errors?.mobile?.message || ""}
+                        />
+                      )}
                     />
 
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16 "
-                      serverError={errors?.password}
-                      required
-                      label="Password"
-                      id="password"
-                      type="password"
-                      name="password"
-                      value={form?.password}
-                      onChange={handleChange}
-                      variant="outlined"
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="Confirm Password"
-                      name="password_confirmation"
-                      type="password"
-                      value={form?.password_confirmation}
-                      onChange={handleChange}
-                      variant="outlined"
-                      serverError={errors?.password_confirmation}
-                      required
+                    <Controller
+                      name="dob"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                          <DemoContainer components={["DatePicker", "DatePicker"]}>
+                            <DatePicker
+                              className="w-full"
+                              {...field}
+                              format="YYYY-MM-DD"
+                              label="Date of Birth"
+                              slotProps={{
+                                textField: {
+                                  helperText: errors?.dob?.message || "",
+                                  error: errors?.dob?.message || "",
+                                },
+                              }}
+                            />
+                          </DemoContainer>
+                        </LocalizationProvider>
+                      )}
                     />
 
-                    <SelectFormsy
-                      className="mx-4 mt-8 mb-20"
+                    {!customer_id && (
+                      <Controller
+                        name="password"
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            className="mx-4 mt-8 mb-16"
+                            type="password"
+                            label="Password"
+                            error={errors?.password?.message || ""}
+                            helperText={errors?.password?.message || ""}
+                          />
+                        )}
+                      />
+                    )}
+
+                    {!customer_id && (
+                      <Controller
+                        name="password_confirmation"
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            className="mx-4 mt-8 mb-16"
+                            type="password"
+                            label="Password Confirmation"
+                            error={errors?.password_confirmation?.message || ""}
+                            helperText={errors?.password_confirmation?.message || ""}
+                          />
+                        )}
+                      />
+                    )}
+
+                    <Controller
                       name="status"
-                      label="Status"
-                      variant="outlined"
-                      onChange={(e) =>
-                        setForm({ ...form, ["status"]: e.target.value })
-                      }
-                      value={form?.status}
-                      serverError={errors?.status}
-                    >
-                      <MenuItem value="Active">Active</MenuItem>
-                      <MenuItem value="Inactive">In Active</MenuItem>
-                    </SelectFormsy>
+                      defaultValue=""
+                      control={control}
+                      render={({ field: { onChange, value } }) => (
+                        <Autocomplete
+                          className="mx-4 mt-8 mb-16"
+                          onChange={(event, item) => {
+                            onChange(item);
+                            setValue("status", item);
+                          }}
+                          value={value}
+                          options={[
+                            { id: "Active", label: "Active" },
+                            { id: "Inactive", label: "Inactive" },
+                          ]}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Status"
+                              error={errors?.status || ""}
+                              helperText={errors?.status?.id?.message || ""}
+                            />
+                          )}
+                        />
+                      )}
+                    />
                   </div>
                 </div>
 
                 <div className={tabValue !== 1 ? "hidden" : ""}>
-                  <div className="grid gap-10 lg:grid-cols-1">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
+                  <div className="grid lg:grid-cols-2 gap-10">
+                    <Controller
                       name="address"
-                      label="Address"
-                      value={form?.address}
-                      serverError={errors?.address}
-                      required
-                      variant="outlined"
-                      isMulti
-                      multiline
-                      onChange={handleChange}
-                      rows={4}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <FuseAutoCompleteFormsy
-                      label="State"
-                      className="mx-4 mt-8 mb-16"
-                      name="state"
-                      options={store.getState().auth.states}
-                      variant="outlined"
-                      value={form?.state}
-                      serverError={errors?.state}
-                      required
-                      onSelectValueChange={onPropsReceiveChange}
-                    />
-                    {cities.length > 0 && (
-                      <React.Fragment>
-                        <FuseAutoCompleteFormsy
-                          label="City"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
                           className="mx-4 mt-8 mb-16"
-                          name="city"
-                          options={cities}
-                          value={form?.city}
-                          variant="outlined"
-                          serverError={errors?.city}
-                          required
-                          onSelectValueChange={onPropsReceiveChange}
+                          type="text"
+                          label="Address"
+                          error={errors?.address?.message || ""}
+                          helperText={errors?.address?.message || ""}
                         />
-                      </React.Fragment>
-                    )}
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="Pincode"
-                      type="number"
+                      )}
+                    />
+
+                    <Controller
                       name="pincode"
-                      serverError={errors?.pincode}
-                      required
-                      value={form?.pincode}
-                      onChange={handleChange}
-                      variant="outlined"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="number"
+                          label="PIN Code"
+                          onChange={(e) => {
+                            field.onChange(e)
+                            handleSearchLocation(e.target.value)
+                          }}
+                          error={errors?.pincode?.message || ""}
+                          helperText={errors?.pincode?.message || ""}
+                        />
+                      )}
+                    />
+
+                    <Controller
+                      name="area"
+                      defaultValue=""
+                      control={control}
+                      render={({ field: { onChange, value } }) => (
+                        <Autocomplete
+                          className="mx-4 mt-8 mb-16"
+                          onChange={(event, item) => {
+                            onChange(item);
+                            setValue("area", item);
+                            handleSelectArea(item)
+                          }}
+                          value={value}
+                          options={areaOptions}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Area"
+                              error={errors?.area?.id || ""}
+                              helperText={errors?.area?.id?.message || ""}
+                            />
+                          )}
+                        />
+                      )}
+                    />
+
+                    <Controller
+                      name="state"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="State"
+                          disabled
+                          error={errors?.state?.message || ""}
+                          helperText={errors?.state?.message || ""}
+                        />
+                      )}
+                    />
+
+                    <Controller
+                      name="city"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="City"
+                          disabled
+                          error={errors?.city?.message || ""}
+                          helperText={errors?.city?.message || ""}
+                        />
+                      )}
                     />
                   </div>
                 </div>
@@ -382,8 +462,8 @@ function CustomerForm() {
                   <div className="grid grid-cols-1">
                     <FuseUploadAvatar
                       name="profile_image"
-                      value={link || form?.profile_image}
-                      src={link || form?.profile_image}
+                      value={link || watch('profile_image')}
+                      src={link || watch('profile_image')}
                       onFileChange={changeImage}
                       required
                       serverError={errors?.link}
@@ -393,81 +473,104 @@ function CustomerForm() {
 
                 <div className={tabValue !== 3 ? "hidden" : ""}>
                   <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="aadhar_no"
-                      label="Aadhar Number"
-                      value={form?.aadhar_no}
-                      serverError={errors?.aadhar_no}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
+                    <Controller
+                      name="bank_name"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="Bank Name"
+                          error={errors?.bank_name?.message || ""}
+                          helperText={errors?.bank_name?.message || ""}
+                        />
+                      )}
                     />
 
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="pancard_no"
-                      label="PAN Number"
-                      value={form?.pancard_no}
-                      serverError={errors?.pancard_no}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
+                    <Controller
+                      name="account_number"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="number"
+                          label="Bank Account Number"
+                          error={errors?.account_number?.message || ""}
+                          helperText={errors?.account_number?.message || ""}
+                        />
+                      )}
+                    />
+
+                    <Controller
+                      name="account_holder_name"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="Account Holder Name"
+                          error={errors?.account_holder_name?.message || ""}
+                          helperText={errors?.account_holder_name?.message || ""}
+                        />
+                      )}
+                    />
+
+                    <Controller
+                      name="ifsc_code"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="IFSC Code"
+                          error={errors?.ifsc_code?.message || ""}
+                          helperText={errors?.ifsc_code?.message || ""}
+                        />
+                      )}
                     />
                   </div>
                 </div>
 
                 <div className={tabValue !== 4 ? "hidden" : ""}>
                   <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="bank_name"
-                      label="Bank Name"
-                      value={form?.bank_name}
-                      serverError={errors?.bank_name}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
+                    <Controller
+                      name="aadhar_no"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="Aadhar Number"
+                          error={errors?.aadhar_no?.message || ""}
+                          helperText={errors?.aadhar_no?.message || ""}
+                        />
+                      )}
                     />
 
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="account_number"
-                      label="Bank Account"
-                      value={form?.account_number}
-                      serverError={errors?.account_number}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="account_holder_name"
-                      label="Account Holder Name"
-                      value={form?.account_holder_name}
-                      serverError={errors?.account_holder_name}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
-                    />
-
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="ifsc_code"
-                      label="Bank IFSC Code"
-                      value={form?.ifsc_code}
-                      serverError={errors?.ifsc_code}
-                      variant="outlined"
-                      onChange={handleChange}
-                      rows={4}
+                    <Controller
+                      name="pancard_no"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          label="PAN Number"
+                          error={errors?.pancard_no?.message || ""}
+                          helperText={errors?.pancard_no?.message || ""}
+                        />
+                      )}
                     />
                   </div>
                 </div>
@@ -477,7 +580,8 @@ function CustomerForm() {
         )
       }
     />
-  );
+  </form>
+);
 }
 
 export default CustomerForm;

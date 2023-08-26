@@ -52,7 +52,7 @@ function MetaCategoryList() {
   const type = queryParams.get('type');
 
   function pageEditProps(rowData) {
-    navigate("/apps/update-meta-category/" + rowData?.id);
+    navigate(`/apps/update-meta-category/${type}/${rowData?.id}`);
   }
 
   function pageViewProps(rowData) {
@@ -91,7 +91,7 @@ function MetaCategoryList() {
           <React.Fragment>
             <CommonListHeader
               title={formattedHeading()}
-              action={"/apps/meta-category/form?type=" + type}
+              action={"/apps/meta-category/form/" + type}
               metaCategoryForm
             />
           </React.Fragment>

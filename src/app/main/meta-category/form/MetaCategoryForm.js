@@ -15,14 +15,11 @@ function MetaCategoryForm() {
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState(null);
     const [metaCategory, setMetaCategory] = useState(null);
-    const { category_id } = useParams();
-    const location = useLocation()
-    const queryParams = new URLSearchParams(location.search)
-    const type = queryParams.get("type")
+    const { category_id, type } = useParams();
     const { form, setForm } = useForm({
         name: "",
         parent_id: "",
-        type: { id: type, name: type },
+        type: { id: type || "", name: type || "" },
         status: ""
     });
 
@@ -56,7 +53,7 @@ function MetaCategoryForm() {
 
     const MetaCategory = async (type) => {
         await apiService
-            .getAllMetaCategoryData("type="+type)
+            .getAllMetaCategoryData("type=" + type)
             .then((res) => {
                 if (res.code === 200) {
                     const temp = [];
@@ -88,7 +85,7 @@ function MetaCategoryForm() {
         _form.append("name", form?.name)
         _form.append("status", form?.status)
         _form.append("type", form?.type?.id)
-        _form.append("parent_id", form?.parent_id?.id)
+        _form.append("parent_id", form?.parent_id?.id || '')
 
         if (category_id) {
             _form.append("_method", "PUT");
@@ -97,8 +94,8 @@ function MetaCategoryForm() {
                 .updateMetaCategory(category_id, _form)
                 .then((res) => {
                     if (res.code === 200) {
-                        // navigate("/apps/manage-printing/list");
                         setForm({})
+                        navigate('/apps/meta-category/occupation-list?type=' + type)
                         dispatch(
                             showMessage({
                                 message: "Master printing updated successfully",
@@ -118,8 +115,8 @@ function MetaCategoryForm() {
                 .addMetaCategory(_form)
                 .then((res) => {
                     if (res.code === 200) {
-                        // navigate("/apps/manage-printing/list");
                         setForm({})
+                        navigate('/apps/meta-category/occupation-list?type=' + type)
                         dispatch(
                             showMessage({
                                 message: "Master printing created successfully",
@@ -217,17 +214,22 @@ function MetaCategoryForm() {
                                     <MenuItem value="Inactive">Inactive</MenuItem>
                                 </SelectFormsy>
 
-                                <FuseAutoCompleteFormsy
-                                    label="Select Master Category"
-                                    className="mx-4 mt-8 mb-16"
-                                    name="parent_id"
-                                    options={metaCategory}
+                                <SelectFormsy
+                                    className="mx-4 mt-8 mb-20"
+                                    name="status"
+                                    label="Master Category"
                                     variant="outlined"
-                                    value={form?.parent_id}
-                                    serverError={errors?.parent_id}
                                     required
-                                    onSelectValueChange={handleDropdownChange}
-                                />
+                                    onChange={(e) =>
+                                        setForm({ ...form, ["parent_id"]: e.target.value })
+                                    }
+                                    value={form?.parent_id}
+                                    serverError={errors?.status}
+                                >
+                                    {metaCategory?.map((item, index) => (
+                                        <MenuItem value={item?.id} key={index}>{item?.name}</MenuItem>
+                                    ))}
+                                </SelectFormsy>
                             </div>
                         </Formsy>
                     </div>

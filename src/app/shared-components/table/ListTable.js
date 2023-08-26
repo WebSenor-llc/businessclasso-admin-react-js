@@ -1916,7 +1916,7 @@ function ListTable(props) {
                 >
                   <TableHead>
                     <TableRow className="h-64">
-                      {isCheckbox && (
+                      {/* {isCheckbox && (
                         <React.Fragment>
                           <TableCell
                             padding="none"
@@ -1981,7 +1981,7 @@ function ListTable(props) {
                             )}
                           </TableCell>
                         </React.Fragment>
-                      )}
+                      )} */}
                       {tableCols.map((row, key) => {
                         return (
                           <React.Fragment key={key}>
@@ -2049,7 +2049,7 @@ function ListTable(props) {
                                     key={key}
                                     selected={isSelected}
                                   >
-                                    {isCheckbox &&
+                                    {/* {isCheckbox &&
                                       (n.is_default ? (
                                         n.is_default === 0 ? (
                                           <React.Fragment>
@@ -2093,7 +2093,7 @@ function ListTable(props) {
                                             />
                                           </TableCell>
                                         </React.Fragment>
-                                      ))}
+                                      ))} */}
                                     {tableCols.map((col, key) => {
                                       let name;
                                       let value = "";
