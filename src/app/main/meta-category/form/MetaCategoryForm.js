@@ -210,7 +210,7 @@ function MetaCategoryForm() {
                                     required
                                     disabled={id ? true : false}
                                     onChange={(e) =>
-                                        setForm({ ...form, ["parent_id"]: data })
+                                        setForm({ ...form, ["parent_id"]: { id: e.target.value } })
                                     }
                                     value={form?.parent_id}
                                     serverError={errors?.status}
