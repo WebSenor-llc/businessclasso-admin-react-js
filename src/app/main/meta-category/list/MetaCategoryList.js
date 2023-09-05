@@ -1,8 +1,8 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import { Tooltip } from "@mui/material";
@@ -47,16 +47,13 @@ function MetaCategoryList() {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
-  const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  const type = queryParams.get('type');
 
   function pageEditProps(rowData) {
-    navigate(`/apps/update-meta-category/${type}/${rowData?.id}`);
+    navigate(`/apps/meta-category/form/${rowData?.id}`);
   }
 
   function pageViewProps(rowData) {
-    navigate(`/apps/meta-category/${type}/${rowData?.id}`)
+    navigate(`/apps/meta-category/${rowData?.type}/list`);
   }
 
   const checkPermission = (childData) => {
@@ -66,18 +63,6 @@ function MetaCategoryList() {
   const onGetTableData = (childData) => {
     setTableData(childData);
   };
-
-  const formattedHeading = () => {
-    let label = type
-
-    if (label?.includes("_")) {
-      const replaced = label?.replaceAll("_", " ")
-      const capitalized = replaced?.charAt(0)?.toUpperCase() + replaced?.slice(1)
-      return label = capitalized
-    } else {
-      return label?.charAt(0)?.toLocaleUpperCase() + label?.slice(1)
-    }
-  }
 
   return (
     <React.Fragment>
@@ -90,8 +75,8 @@ function MetaCategoryList() {
         header={
           <React.Fragment>
             <CommonListHeader
-              title={formattedHeading()}
-              action={"/apps/meta-category/form/" + type}
+              title={"Meta Category"}
+              action={"/apps/meta-category/form"}
               metaCategoryForm
             />
           </React.Fragment>
@@ -102,7 +87,7 @@ function MetaCategoryList() {
             cols={cols}
             isCategories={true}
             onGetTableData={onGetTableData}
-            resource={`meta-category?metatype=${type}`}
+            resource={`meta-category?parent_type=parent`}
             editRoleAction={
               <Create
                 id="edit"
@@ -111,7 +96,7 @@ function MetaCategoryList() {
               />
             }
             viewRowData={
-              <Tooltip title="View">
+              <Tooltip title="View Child Category">
                 <RemoveRedEyeOutlinedIcon
                   id="view"
                   className="cursor-pointer text-gray-800"

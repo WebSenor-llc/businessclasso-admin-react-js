@@ -8,32 +8,36 @@ import { category_type } from "./fields_options";
 import { MenuItem } from "@mui/material";
 import { useForm } from "@fuse/hooks";
 import apiService from "src/app/services/apiService/apiService";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 
 function MetaCategoryForm() {
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState(null);
+    const [noDataFound, setNoDataFound] = useState(false)
     const [metaCategory, setMetaCategory] = useState(null);
-    const { category_id, type } = useParams();
+    const { id } = useParams();
     const { form, setForm } = useForm({
         name: "",
-        parent_id: "",
-        type: { id: type || "", name: type || "" },
+        parent_id: { id: "", name: '' },
+        type: { id: "", name: "" },
         status: ""
     });
 
     const getMetaCategory = () => {
         setLoading(true);
         apiService
-            .getMetaCategoryById(category_id)
+            .getMetaCategoryById(id)
             .then((res) => {
                 if (res.code === 200) {
-
+                    if (!res?.data) {
+                        setNoDataFound(true)
+                    }
                     setForm({
                         name: res?.data?.name || "",
-                        type: { name: res?.data?.type, id: res?.data?.type } || "",
-                        parent_id: { name: res?.data?.parent_data?.name, id: res?.data?.parent_data?.id } || "",
+                        type: { name: res?.data?.type || "", id: res?.data?.type || "" },
+                        parent_id: { name: res?.data?.parent_data?.name || "", id: res?.data?.parent_data?.id || "" },
                         status: res?.data?.status,
                     });
                 }
@@ -42,7 +46,7 @@ function MetaCategoryForm() {
     };
 
     useEffect(() => {
-        if (category_id) {
+        if (id) {
             getMetaCategory();
         }
     }, []);
@@ -66,10 +70,6 @@ function MetaCategoryForm() {
             .catch((error) => console.log(error));
     };
 
-    useEffect(() => {
-        MetaCategory(type);
-    }, []);
-
     const handleDropdownChange = (name, data) => {
         if (name === "type") {
             MetaCategory(data?.id)
@@ -87,15 +87,15 @@ function MetaCategoryForm() {
         _form.append("type", form?.type?.id)
         _form.append("parent_id", form?.parent_id?.id || '')
 
-        if (category_id) {
+        if (id) {
             _form.append("_method", "PUT");
 
             await apiService
-                .updateMetaCategory(category_id, _form)
+                .updateMetaCategory(id, _form)
                 .then((res) => {
                     if (res.code === 200) {
                         setForm({})
-                        navigate('/apps/meta-category/occupation-list?type=' + type)
+                        navigate('/apps/meta-category/list')
                         dispatch(
                             showMessage({
                                 message: "Master printing updated successfully",
@@ -116,7 +116,7 @@ function MetaCategoryForm() {
                 .then((res) => {
                     if (res.code === 200) {
                         setForm({})
-                        navigate('/apps/meta-category/occupation-list?type=' + type)
+                        navigate('/apps/meta-category/list')
                         dispatch(
                             showMessage({
                                 message: "Master printing created successfully",
@@ -134,22 +134,9 @@ function MetaCategoryForm() {
         }
     };
 
-    const handleNavigateBack = () => {
-        navigate(-1)
-    }
-
-    const formattedHeading = () => {
-        let label = type
-        if (label?.includes("_")) {
-            const replaced = label?.replaceAll("_", " ")
-            const capitalized = replaced?.charAt(0)?.toLocaleUpperCase() + replaced?.slice(1)
-            return label = capitalized
-        } else {
-            return label?.charAt(0)?.toLocaleUpperCase() + label?.slice(1)
-        }
-    }
-
-    return (
+    return noDataFound ? (
+        <FuseNoDataFound title="Data" />
+    ) : (
         <FusePageCarded
             classes={{
                 content: "flex",
@@ -158,10 +145,9 @@ function MetaCategoryForm() {
             }}
             header={
                 <CommonFormHeader
-                    // redirectUrl={"/apps/meta-category/list"}
-                    navigateBack={handleNavigateBack}
-                    title={formattedHeading()}
-                    id={category_id}
+                    redirectUrl={"/apps/meta-category/list"}
+                    title={"Meta Category"}
+                    id={id}
                     handleSubmit={handleSubmit}
                 />
             }
@@ -186,6 +172,7 @@ function MetaCategoryForm() {
                                     serverError={errors?.type}
                                     required
                                     onSelectValueChange={handleDropdownChange}
+                                    disabled={id ? true : false}
                                 />
 
                                 <TextFieldFormsy
@@ -209,6 +196,7 @@ function MetaCategoryForm() {
                                     }
                                     value={form?.status}
                                     serverError={errors?.status}
+                                    disabled={id ? true : false}
                                 >
                                     <MenuItem value="Active">Active</MenuItem>
                                     <MenuItem value="Inactive">Inactive</MenuItem>
@@ -220,8 +208,9 @@ function MetaCategoryForm() {
                                     label="Master Category"
                                     variant="outlined"
                                     required
+                                    disabled={id ? true : false}
                                     onChange={(e) =>
-                                        setForm({ ...form, ["parent_id"]: e.target.value })
+                                        setForm({ ...form, ["parent_id"]: data })
                                     }
                                     value={form?.parent_id}
                                     serverError={errors?.status}

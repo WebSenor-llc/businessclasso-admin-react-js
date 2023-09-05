@@ -42,14 +42,14 @@ const cols = [
 ]
 
 function SubCategoryList() {
+    const { type } = useParams()
     const navigate = useNavigate()
-    const { type, id } = useParams()
     const [loading, setLoading] = useState(false)
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
 
     function pageEditProps(rowData) {
-        navigate("/apps/update-meta-category/" + rowData?.id);
+        // navigate(`/apps/meta-category/:type/list/:id`);
     }
 
     const checkPermission = (childData) => {
@@ -94,7 +94,7 @@ function SubCategoryList() {
                         cols={cols}
                         isCategories={true}
                         onGetTableData={onGetTableData}
-                        resource={`all-meta-category?id=${id}`}
+                        resource={`meta-category?metatype=${type}`}
                         subMetaCategory
                         actionLength={2}
                     />
