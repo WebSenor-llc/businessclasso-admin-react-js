@@ -28,6 +28,8 @@ const steps = [
   "Preview",
 ];
 
+const meta_options = ['occupation', 'income_group', 'religion', 'gender', 'interests']
+
 function CreateAdForAdmin() {
   const navigate = useNavigate();
   const { admin_ad_id } = useParams();
@@ -39,6 +41,13 @@ function CreateAdForAdmin() {
   const [selectedGender, setSelectedGender] = useState([]);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [adData, setAdData] = useState(null);
+  const [metaData, setMetaData] = useState({
+    interests: [],
+    religion: [],
+    gender: [],
+    occupation: [],
+    income_group: [],
+  })
   const {
     handleSubmit,
     setValue,
@@ -335,10 +344,34 @@ function CreateAdForAdmin() {
       .finally(() => setLoading(false));
   };
 
+  const getMetaCategoryData = async () => {
+    setLoading(true)
+    try {
+      for (const option of meta_options) {
+        const res = await apiService.getMetaCategory(option);
+        if (res?.data?.status === 200) {
+          const temp = []
+          res?.data?.data[0]?.childrens?.map(item => {
+            temp.push({ id: item?.id, parent_id: item?.parent_id, label: item?.name, childrens: item?.childrens })
+          })
+          setMetaData(prevData => ({
+            ...prevData,
+            [option]: temp
+          }));
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false)
+    }
+  };
+
   useEffect(() => {
     if (admin_ad_id) {
       getAdvertisementDetails();
     }
+    getMetaCategoryData()
   }, []);
 
   const getAudience = () => {
@@ -876,6 +909,7 @@ function CreateAdForAdmin() {
                         setSelectedGender={setSelectedGender}
                         selectedGender={selectedGender}
                         admin_ad_id={admin_ad_id}
+                        metaData={metaData}
                       />
                     )}
 

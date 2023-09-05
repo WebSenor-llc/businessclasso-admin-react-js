@@ -26,7 +26,8 @@ function AdvertisementFilters({
   watch,
   selectedGender,
   setSelectedGender,
-  vendor_ad_id
+  vendor_ad_id,
+  metaData
 }) {
   const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
   const [locationOptions, setLocationOptions] = useState([]);
@@ -36,66 +37,10 @@ function AdvertisementFilters({
     watch("selected_locations")
   );
   const [rangeValue, setRangeValue] = useState([0, 100]);
-  const [genderOptions, setGenderOptions] = useState([])
-  const [occupationOptions, setOccupationOptions] = useState([]);
-  const [incomeGroupOptions, setIncomeGroupOptions] = useState([]);
-  const [religionOptions, setReligionOptions] = useState([]);
-  const [interestOptions, setInterestOptions] = useState([]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ id: "", type: "" });
   const [loading, setLoading] = useState(false);
   const [uncheckId, setUncheckId] = useState("");
-
-  const getMetacategories = () => {
-    apiService
-      .getMetaCategory("gender")
-      .then((res) => {
-        if (res?.code == 200) {
-          setGenderOptions(res?.data?.data[0]?.childrens);
-        }
-      })
-      .catch((error) => console.log(error));
-
-    apiService
-      .getMetaCategory("occupation")
-      .then((res) => {
-        if (res?.code == 200) {
-          setOccupationOptions(res?.data?.data);
-        }
-      })
-      .catch((error) => console.log(error));
-
-    apiService
-      .getMetaCategory("income group")
-      .then((res) => {
-        if (res?.code == 200) {
-          setIncomeGroupOptions(res?.data?.data);
-        }
-      })
-      .catch((error) => console.log(error));
-
-    apiService
-      .getMetaCategory("religion")
-      .then((res) => {
-        if (res?.code == 200) {
-          setReligionOptions(res?.data?.data);
-        }
-      })
-      .catch((error) => console.log(error));
-
-    apiService
-      .getMetaCategory("Interests")
-      .then((res) => {
-        if (res?.code == 200) {
-          setInterestOptions(res?.data?.data);
-        }
-      })
-      .catch((error) => console.log(error));
-  };
-
-  useEffect(() => {
-    getMetacategories();
-  }, []);
 
   const handleRangeChange = (event, newValue) => {
     setRangeValue(newValue);
@@ -262,37 +207,31 @@ function AdvertisementFilters({
     if (e.target.checked) {
       if (type == "occupation") {
         const temp = [];
-        occupationOptions?.map((item) => {
+        metaData?.occupation?.map((item) => {
           item?.childrens?.map((elem) => {
-            elem?.childrens?.map((node) =>
-              temp.push({ id: node?.id?.toString(), isSelect: false })
-            );
+            temp.push({ id: elem?.id?.toString(), isSelect: false })
           });
         });
         setValue("occupation", temp);
       }
       if (type == "income_group") {
         const temp = [];
-        incomeGroupOptions[0]?.childrens?.map((item) =>
+        metaData?.income_group?.map((item) =>
           temp.push({ id: item?.id?.toString(), isSelect: false })
         );
         setValue("income_group", temp);
       }
       if (type == "religion") {
         const temp = [];
-        religionOptions?.map((item) => {
-          item?.childrens?.map((elem) =>
-            temp.push({ id: elem?.id?.toString(), isSelect: false })
-          );
+        metaData?.religion?.map((item) => {
+          temp.push({ id: item?.id?.toString(), isSelect: false })
         });
         setValue("religion", temp);
       }
       if (type == "interest") {
         const temp = [];
-        interestOptions?.map((item) => {
-          item?.childrens?.map((elem) =>
-            temp.push({ id: elem?.id?.toString(), isSelect: false })
-          );
+        metaData?.interests?.map((item) => {
+          temp.push({ id: item?.id?.toString(), isSelect: false })
         });
         setValue("interest", temp);
       }
@@ -441,32 +380,35 @@ function AdvertisementFilters({
           </div>
         </div>
 
-        <div className="grid gap-4">
-          <div className="font-semibold my-5">Select Gender</div>
-          {genderOptions?.map((item, index) => {
-            const isChecked = selectedGender?.find(
-              (elem) => elem?.id == item?.id
-            );
+        {metaData?.gender?.length > 0 && (
+          <div className="grid gap-4">
+            <Typography className="font-semibold my-5">Select Gender</Typography>
 
-            return (
-              <FormControlLabel
-                key={index}
-                control={
-                  <Checkbox
-                    value={item?.id}
-                    checked={isChecked?.id == item?.id ? true : false}
-                    onChange={(e) => handleGenderSelect(e)}
-                  />
-                }
-                label={item?.name}
-              />
-            );
-          })}
-        </div>
+            {metaData?.gender?.map((item, index) => {
+              const isChecked = selectedGender?.find(
+                (elem) => elem?.id == item?.id
+              );
 
-        <div>
-          <div className="font-semibold">Occupations</div>
-          {!vendor_ad_id && occupationOptions?.length > 0 && (
+              return (
+                <FormControlLabel
+                  key={index}
+                  control={
+                    <Checkbox
+                      value={item?.id}
+                      checked={isChecked?.id == item?.id ? true : false}
+                      onChange={(e) => handleGenderSelect(e)}
+                    />
+                  }
+                  label={item?.label}
+                />
+              )
+            })}
+          </div>
+        )}
+
+        {!vendor_ad_id && metaData?.occupation?.length > 0 && (
+          <div className="mt-10">
+            <Typography className="font-semibold">Occupations</Typography>
             <div className="mt-5">
               <FormControlLabel
                 control={
@@ -478,65 +420,53 @@ function AdvertisementFilters({
                 label={"Select All"}
               />
             </div>
-          )}
-          <div className="mt-5">
-            <TreeView
-              aria-label="file system navigator"
-              defaultCollapseIcon={<ExpandMoreIcon />}
-              defaultExpandIcon={<ChevronRightIcon />}
-              className="mt-5"
-            >
-              {occupationOptions?.map((item) => {
-                return (
-                  <TreeItem
-                    nodeId={item?.id?.toString()}
-                    key={item?.id}
-                    label={item?.name}
-                    sx={{ marginTop: "10px", fontSize: "20px" }}
-                  >
-                    {item?.childrens?.map((elem) => {
-                      return (
-                        <TreeItem
-                          nodeId={elem?.id?.toString()}
-                          key={elem?.id}
-                          label={elem?.name}
-                          sx={{ marginTop: "10px", fontSize: "20px" }}
-                        >
-                          {elem?.childrens?.map((node) => {
-                            const isChecked = watch("occupation")?.find(
-                              (occ) => occ?.id == node?.id
-                            );
 
-                            return (
-                              <FormControlLabel
-                                control={
-                                  <Checkbox
-                                    value={node?.id}
-                                    checked={
-                                      isChecked?.id == node?.id ? true : false
-                                    }
-                                    onChange={(e) =>
-                                      handleSelectCheckbox("occupation", e)
-                                    }
-                                  />
+            <div className="mt-5">
+              <TreeView
+                aria-label="file system navigator"
+                defaultCollapseIcon={<ExpandMoreIcon />}
+                defaultExpandIcon={<ChevronRightIcon />}
+                className="mt-5"
+              >
+                {metaData?.occupation?.map((item) => {
+                  return (
+                    <TreeItem
+                      nodeId={item?.id?.toString()}
+                      key={item?.id}
+                      label={item?.label}
+                    >
+                      {item?.childrens?.map((elem) => {
+                        const isChecked = watch("occupation")?.find(
+                          (occ) => occ?.id == elem?.id
+                        );
+
+                        return (
+                          <FormControlLabel
+                            control={
+                              <Checkbox
+                                value={elem?.id}
+                                checked={
+                                  isChecked?.id == elem?.id ? true : false
                                 }
-                                label={node?.name}
+                                onChange={(e) =>
+                                  handleSelectCheckbox("occupation", e)
+                                }
                               />
-                            );
-                          })}
-                        </TreeItem>
-                      );
-                    })}
-                  </TreeItem>
-                );
-              })}
-            </TreeView>
+                            }
+                            label={elem?.name}
+                          />)
+                      })}
+                    </TreeItem>
+                  )
+                })}
+              </TreeView>
+            </div>
           </div>
-        </div>
+        )}
 
-        <div className="mt-10">
-          <div className="font-semibold">Income Group</div>
-          {!vendor_ad_id && incomeGroupOptions?.length > 0 && (
+        {!vendor_ad_id && metaData?.income_group?.length > 0 && (
+          <div className="mt-10">
+            <Typography className="font-semibold">Income Group</Typography>
             <div className="mt-5">
               <FormControlLabel
                 control={
@@ -548,33 +478,34 @@ function AdvertisementFilters({
                 label={"Select All"}
               />
             </div>
-          )}
-          <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
-            {incomeGroupOptions[0]?.childrens?.map((item, index) => {
-              const isChecked = watch("income_group")?.find(
-                (elem) => elem?.id == item?.id
-              );
 
-              return (
-                <FormControlLabel
-                  key={index}
-                  control={
-                    <Checkbox
-                      value={item?.id}
-                      checked={isChecked?.id == item?.id ? true : false}
-                      onChange={(e) => handleSelectCheckbox("income_group", e)}
-                    />
-                  }
-                  label={item?.name}
-                />
-              );
-            })}
+            <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
+              {metaData?.income_group?.map((item, index) => {
+                const isChecked = watch("income_group")?.find(
+                  (elem) => elem?.id == item?.id
+                );
+
+                return (
+                  <FormControlLabel
+                    key={index}
+                    control={
+                      <Checkbox
+                        value={item?.id}
+                        checked={isChecked?.id == item?.id ? true : false}
+                        onChange={(e) => handleSelectCheckbox("income_group", e)}
+                      />
+                    }
+                    label={item?.label}
+                  />
+                )
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
-        <div className="mt-10">
-          <div className="font-semibold">Religion</div>
-          {!vendor_ad_id && religionOptions[0]?.childrens?.length > 0 && (
+        {!vendor_ad_id && metaData?.religion?.length > 0 && (
+          <div className="mt-10">
+            <Typography className="font-semibold">Religion</Typography>
             <div className="mt-5">
               <FormControlLabel
                 control={
@@ -586,86 +517,68 @@ function AdvertisementFilters({
                 label={"Select All"}
               />
             </div>
-          )}
-          <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
-            {religionOptions[0]?.childrens?.map((item, index) => {
-              const isChecked = watch("religion")?.find(
-                (elem) => elem?.id == item?.id
-              );
 
-              return (
-                <FormControlLabel
-                  key={index}
-                  control={
-                    <Checkbox
-                      value={item?.id}
-                      checked={isChecked?.id == item?.id ? true : false}
-                      onChange={(e) => handleSelectCheckbox("religion", e)}
-                    />
-                  }
-                  label={item?.name}
-                />
-              );
-            })}
-          </div>
-        </div>
+            <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
+              {metaData?.religion?.map((item, index) => {
+                const isChecked = watch("religion")?.find(
+                  (elem) => elem?.id == item?.id
+                );
 
-        <div className="mt-10">
-          <div className="font-semibold">Interest</div>
-          {!vendor_ad_id && interestOptions?.length > 0 && (
-            <div className="mt-5">
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    value={"All"}
-                    onChange={(e) => handleSelectAll("interest", e)}
-                  />
-                }
-                label={"Select All"}
-              />
-            </div>
-          )}
-          <div className="mt-5 grid gap-4">
-            <TreeView
-              aria-label="file system navigator"
-              defaultCollapseIcon={<ExpandMoreIcon />}
-              defaultExpandIcon={<ChevronRightIcon />}
-              className="mt-5"
-            >
-              {interestOptions?.map((item) => {
                 return (
-                  <TreeItem
-                    nodeId={item?.id?.toString()}
-                    key={item?.id}
-                    label={item?.name}
-                    sx={{ marginTop: "10px", fontSize: "20px" }}
-                  >
-                    {item?.childrens?.map((elem, index) => {
-                      const isChecked = watch("interest")?.find(
-                        (inter) => inter?.id == elem?.id
-                      );
-
-                      return (
-                        <FormControlLabel
-                          key={index}
-                          control={
-                            <Checkbox
-                              value={elem?.id}
-                              checked={isChecked?.id == elem?.id ? true : false}
-                              onChange={(e) =>
-                                handleSelectCheckbox("interest", e)
-                              }
-                            />
-                          }
-                          label={elem?.name}
-                        />
-                      );
-                    })}
-                  </TreeItem>
+                  <FormControlLabel
+                    key={index}
+                    control={
+                      <Checkbox
+                        value={item?.id}
+                        checked={isChecked?.id == item?.id ? true : false}
+                        onChange={(e) => handleSelectCheckbox("religion", e)}
+                      />
+                    }
+                    label={item?.label}
+                  />
                 );
               })}
-            </TreeView>
+            </div>
           </div>
+        )}
+
+        <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
+          {!vendor_ad_id && metaData?.interests?.length > 0 && (
+            <div className="mt-10">
+              <Typography className="font-semibold">Interests</Typography>
+              <div className="mt-5">
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      value={"All"}
+                      onChange={(e) => handleSelectAll("interest", e)}
+                    />
+                  }
+                  label={"Select All"}
+                />
+              </div>
+
+              {metaData?.interests?.map((item, index) => {
+                const isChecked = watch("interest")?.find(
+                  (elem) => elem?.id == item?.id
+                );
+
+                return (
+                  <FormControlLabel
+                    key={index}
+                    control={
+                      <Checkbox
+                        value={item?.id}
+                        checked={isChecked?.id == item?.id ? true : false}
+                        onChange={(e) => handleSelectCheckbox("interest", e)}
+                      />
+                    }
+                    label={item?.label}
+                  />
+                )
+              })}
+            </div>
+          )}
         </div>
       </div>
     </React.Fragment>
