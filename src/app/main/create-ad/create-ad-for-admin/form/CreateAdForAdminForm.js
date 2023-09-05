@@ -657,7 +657,7 @@ function CreateAdForAdmin() {
       other_platforms?.map((item, index) => {
         _form.append(
           `advertising_platforms[${index}][action]`,
-          item?.action ? item?.action : "follow"
+          item?.action ? item?.action : item?.type
         );
         _form.append(
           `advertising_platforms[${index}][platform_name]`,
