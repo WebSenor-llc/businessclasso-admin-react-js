@@ -1,8 +1,6 @@
 import { Typography } from "@mui/material";
 import React, { useState } from "react";
 
-const cols = ["Action", "Budget", "Rate", "Viewers"];
-
 function Preview({ watch }) {
     const [banners, setBanners] = useState(watch("banners"));
 

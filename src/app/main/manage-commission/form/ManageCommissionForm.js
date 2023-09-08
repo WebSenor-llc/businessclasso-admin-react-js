@@ -16,7 +16,7 @@ import store from "app/store/index";
 const defaultValues = {
   type: { id: "", label: "" },
   action_type: { id: "", label: "" },
-  status: { id: "", label: "" },
+  status: { id: "Active", label: "Active" },
 }
 
 function ManageCommissionForm() {

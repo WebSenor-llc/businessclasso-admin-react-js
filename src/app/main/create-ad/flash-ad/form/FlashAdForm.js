@@ -14,6 +14,7 @@ import dayjs from "dayjs";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import apiService from "src/app/services/apiService/apiService";
+import PollQuestions from "../steps/PollQuestions";
 
 const steps = [
     "Basic Information",
@@ -26,7 +27,8 @@ const defaultValues = {
     banners: [],
     start_date: '',
     end_date: "",
-    selected_locations: []
+    selected_locations: [],
+    answers: [{ option: '' }, { option: '' }]
 }
 
 function FlashAdForm() {
@@ -35,7 +37,7 @@ function FlashAdForm() {
     const [loading, setLoading] = useState(false)
     const [noDataFound, setNoDataFound] = useState(false)
     const [adStatus, setAdStatus] = useState(null);
-    const [activeStep, setActiveStep] = useState(0);
+    const [activeStep, setActiveStep] = useState(1);
     const [banners, setBanners] = useState([]);
     const {
         handleSubmit,
@@ -45,8 +47,8 @@ function FlashAdForm() {
         formState: { errors },
     } = useForm({
         mode: "onChange",
+        defaultValues: defaultValues,
         resolver: yupResolver(CreateFlashAdSchema),
-        defaultValues: defaultValues
     });
 
     const handleNext = () => {
@@ -96,6 +98,9 @@ function FlashAdForm() {
                     if (vote_data?.action_type) {
                         setValue("isVote", true)
                         setValue("isVote_primary_key", vote_data?.id);
+                        setValue("question", vote_data?.polling_title)
+                        const parsed_poll_opt = JSON.parse(vote_data?.polling_options)
+                        setValue("answers", parsed_poll_opt)
                     }
                 })
                 setValue("selected_locations", tempLocations)
@@ -136,6 +141,8 @@ function FlashAdForm() {
                     ads_type: "Postpaid",
                     commission_percentage: 0,
                     primary_key: data?.isVote_primary_key,
+                    polling_title: data?.question,
+                    polling_options: data?.answers
                 };
                 other_platforms.push(obj);
             }
@@ -147,6 +154,7 @@ function FlashAdForm() {
             _form.append("captions", data?.captions);
             _form.append('advertisement_type', "Flash")
             _form.append("total_budget", 0)
+
             if (event.nativeEvent.submitter.name == "draft") {
                 _form.append("status", "Draft");
             } else {
@@ -166,7 +174,7 @@ function FlashAdForm() {
             other_platforms?.map((item, index) => {
                 _form.append(
                     `advertising_platforms[${index}][action]`,
-                    item?.action ? item?.action : "follow"
+                    item?.action ? item?.action : item?.ads_type
                 );
                 _form.append(
                     `advertising_platforms[${index}][platform_name]`,
@@ -189,6 +197,19 @@ function FlashAdForm() {
                     `advertising_platforms[${index}][commission_percentage]`,
                     item?.commission_percentage || 0
                 );
+                if (item?.polling_title) {
+                    _form.append(
+                        `advertising_platforms[${index}][polling_title]`,
+                        item?.polling_title
+                    );
+                }
+                const json_polling_options = JSON.stringify(item?.polling_options)
+                if (item?.polling_options) {
+                    _form.append(
+                        `advertising_platforms[${index}][polling_options]`,
+                        json_polling_options
+                    );
+                }
                 if (item?.primary_key) {
                     _form.append(
                         `advertising_platforms[${index}][advertising_platforms_id]`,
@@ -196,6 +217,7 @@ function FlashAdForm() {
                     );
                 }
             });
+
             for (let i = 0; i < data?.selected_locations?.length; i++) {
                 if (!data?.selected_locations[i]?.values?.advertisement_id) {
                     if (data?.selected_locations[i]?.values?.area) {
@@ -350,7 +372,7 @@ function FlashAdForm() {
                                     })}
                                 </Stepper>
 
-                                <div className="max-w-3xl mt-5">
+                                <div className="max-w-3xl w-full mt-5">
                                     {activeStep == 0 && (
                                         <BasicInformation
                                             control={control}
@@ -359,6 +381,13 @@ function FlashAdForm() {
                                             banners={banners}
                                             setBanners={setBanners}
                                             watch={watch}
+                                        />
+                                    )}
+
+                                    {watch("isVote") && activeStep == 0 && (
+                                        <PollQuestions
+                                            control={control}
+                                            errors={errors}
                                         />
                                     )}
 

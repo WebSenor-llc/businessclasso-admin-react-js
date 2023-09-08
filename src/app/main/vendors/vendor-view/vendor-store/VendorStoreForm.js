@@ -24,7 +24,7 @@ import { VendorStoreSchema } from "./schema";
 import { yupResolver } from "@hookform/resolvers/yup";
 
 const defaultValues = {
-  status: { id: "", label: "" },
+  status: { id: "Active", label: "Active" },
   area: { id: "", label: "" }
 }
 

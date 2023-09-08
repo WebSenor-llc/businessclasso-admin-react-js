@@ -164,13 +164,12 @@ function BasicInformation({
                 content={"Are you sure you want to delete this?"}
                 actions={
                     <>
-                        <Button autoFocus onClick={() => setShowDeleteModal(false)}>
+                        <Button onClick={() => setShowDeleteModal(false)}>
                             No
                         </Button>
                         <Button
                             disabled={loading ? true : false}
                             onClick={handleDeleteFilters}
-                            autoFocus
                         >
                             Yes
                         </Button>
@@ -215,7 +214,7 @@ function BasicInformation({
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label="Campaign Name"
-                            autoFocus
+
                             type="text"
                             variant="outlined"
                             error={errors?.campaign_name || ""}
@@ -233,7 +232,7 @@ function BasicInformation({
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label="Campaign Description"
-                            autoFocus
+
                             type="text"
                             variant="outlined"
                             error={errors?.campaign_description || ""}
@@ -251,7 +250,7 @@ function BasicInformation({
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label="Ad Caption"
-                            autoFocus
+
                             type="text"
                             variant="outlined"
                             error={errors?.captions || ""}
@@ -369,29 +368,6 @@ function BasicInformation({
                 )}
             </div>
 
-            <div className="mt-20 grid lg:grid-cols-2 gap-10">
-                <Controller
-                    name="isVote"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                        <FormGroup {...field}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={watch("isVote") ? true : false}
-                                        onChange={(e) =>
-                                            setValue("isVote", e.target.checked ? true : false)
-                                        }
-                                    />
-                                }
-                                label={"Enable for Vote"}
-                            />
-                        </FormGroup>
-                    )}
-                />
-            </div>
-
             {watch("ad_type")?.id && (
                 <div className="mt-20">
                     <Box
@@ -456,6 +432,29 @@ function BasicInformation({
                         )}
                 </div>
             )}
+
+            <div className="mt-20 grid lg:grid-cols-2 gap-10">
+                <Controller
+                    name="isVote"
+                    defaultValue=""
+                    control={control}
+                    render={({ field }) => (
+                        <FormGroup {...field}>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        checked={watch("isVote") ? true : false}
+                                        onChange={(e) =>
+                                            setValue("isVote", e.target.checked ? true : false)
+                                        }
+                                    />
+                                }
+                                label={"Enable for Vote"}
+                            />
+                        </FormGroup>
+                    )}
+                />
+            </div>
         </React.Fragment>
     )
 }

@@ -26,7 +26,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
 
 const defaultValues = {
-  status: { id: "", label: "" },
+  status: { id: "Active", label: "Active" },
   area: { id: "", label: "" },
 }
 
