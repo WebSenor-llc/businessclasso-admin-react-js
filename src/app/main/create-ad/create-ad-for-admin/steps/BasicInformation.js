@@ -15,12 +15,6 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 
-const add_type_options = [
-  { id: "Banner", label: "Banner" },
-  { id: "Banners", label: "Banners" },
-  { id: "Video", label: "Video" },
-];
-
 const ad_for_options = [
   { id: "Customer", label: "Customer" },
   { id: "Vendor", label: "Vendor" },
@@ -35,9 +29,23 @@ function BasicInformation({
   banners,
   setBanners,
 }) {
+  const [adTypeOptions, setAdTypeOptions] = useState([])
+  const [filterLoading, setFilterLoading] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
-  const [loading, setLoading] = useState(false);
+
+  const getAdvertisementType = () => {
+    apiService.getAdvertisementType().then(res => {
+      if (res?.code == 200) {
+        const temp = []
+        res?.data?.map(item => {
+          temp.push({ id: item?.name, label: item?.name, minimum_amount: item?.minimum_amount })
+        })
+        setAdTypeOptions(temp)
+      }
+    })
+      .catch(error => console.log(error))
+  }
 
   const getAdRate = async (adType) => {
     await apiService
@@ -61,21 +69,58 @@ function BasicInformation({
   };
 
   useEffect(() => {
+    getAdvertisementType()
     if (watch("ad_type")?.id) {
       getAdRate(watch("ad_type")?.id);
     }
   }, [watch("ad_type")]);
 
+  const handleChangeAdType = (item) => {
+    setValue('minimum_amount', item?.minimum_amount)
+    setValue("ad_type", item);
+    setValue("banners", []);
+    setBanners([]);
+    getAdRate(item?.id);
+  }
+
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
-      if (watch("ad_type")?.id == "Banners") {
-        const temp = [...banners];
-        temp.push(e.target.files[0]);
-        setBanners(temp);
-        setValue("banners", temp);
+      const file = e.target.files[0]
+      const sizeInBytes = file.size
+      const sizeInMB = sizeInBytes / (1024 * 1024)
+      if (sizeInMB > 10) {
+        store.dispatch(
+          showMessage({ message: 'Banner / Video size should not greater than 10 MB' })
+        )
       } else {
-        setValue("banners", [e.target.files[0]]);
-        setBanners([e.target.files[0]]);
+        if (watch("ad_type")?.id == "Banners") {
+          const temp = [...banners];
+          temp.push(e.target.files[0]);
+          setBanners(temp);
+          setValue("banners", temp);
+        } else if (watch('ad_type')?.id == 'Video') {
+          try {
+            const videoElement = document.createElement("video");
+            videoElement.preload = "metadata";
+            videoElement.src = URL.createObjectURL(file);
+            videoElement.onloadedmetadata = () => {
+              const videoDurationInSeconds = Math.round(videoElement.duration);
+              if (videoDurationInSeconds < watch('minimum_amount')) {
+                store.dispatch(
+                  showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.` })
+                )
+              } else {
+                setValue("banners", [e.target.files[0]]);
+                setBanners([e.target.files[0]]);
+              }
+            };
+          } catch (error) {
+            console.error("Error loading video metadata:", error);
+          }
+        } else {
+          setValue("banners", [e.target.files[0]]);
+          setBanners([e.target.files[0]]);
+        }
       }
     }
   };
@@ -92,7 +137,7 @@ function BasicInformation({
   };
 
   const handleDeleteFilters = () => {
-    setLoading(true);
+    setFilterLoading(true);
     const _form = new FormData();
     _form.append("type", modalData?.type);
     _form.append("id", modalData?.data?.banner_id);
@@ -112,7 +157,7 @@ function BasicInformation({
         }
       })
       .catch((error) => console.log(error))
-      .finally(() => setLoading(false));
+      .finally(() => setFilterLoading(false));
   };
 
   return (
@@ -128,7 +173,7 @@ function BasicInformation({
               No
             </Button>
             <Button
-              disabled={loading ? true : false}
+              disabled={filterLoading ? true : false}
               onClick={handleDeleteFilters}
               autoFocus
             >
@@ -173,13 +218,10 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               onChange={(event, item) => {
                 onChange(item);
-                setValue("ad_type", item);
-                setValue("banners", []);
-                setBanners([]);
-                getAdRate(item?.id);
+                handleChangeAdType(item)
               }}
               value={value}
-              options={add_type_options}
+              options={adTypeOptions}
               renderInput={(params) => (
                 <TextField
                   {...params}

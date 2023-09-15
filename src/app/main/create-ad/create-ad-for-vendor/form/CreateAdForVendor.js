@@ -54,6 +54,7 @@ function CreateAdForVendor() {
     setValue,
     control,
     watch,
+    setError,
     formState: { errors },
   } = useForm({
     mode: "onChange",
@@ -70,6 +71,16 @@ function CreateAdForVendor() {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
     setValue("active_step", activeStep - 1);
   };
+
+  const getAdvertisementType = (type) => {
+    apiService.getAdvertisementType().then(res => {
+      if (res?.code == 200) {
+        const adTypeData = res?.data?.find(item => item?.name == type && item?.minimum_amount)
+        setValue('minimum_amount', parseInt(adTypeData?.minimum_amount))
+      }
+    })
+      .catch(error => console.log(error))
+  }
 
   const getVendorData = () => {
     setLoading(true);
@@ -110,6 +121,7 @@ function CreateAdForVendor() {
           id: res?.data?.ad_type,
           label: res?.data?.ad_type,
         });
+        getAdvertisementType(res?.data?.ad_type)
         setValue("vendor_id", {
           id: res?.data?.vendor?.id,
           label: res?.data?.vendor?.name,
@@ -480,6 +492,9 @@ function CreateAdForVendor() {
           const total_budget =
             parseFloat(watch("commission")) * res?.data?.data;
           setValue("total_budget", total_budget);
+          if (activeStep == 1 && total_budget < watch('minimum_amount')) {
+            setError('total_budget', { message: `Budget should be greater than ${watch("minimum_amount")}` })
+          }
         }
       })
       .catch((error) => console.log(error));
@@ -660,6 +675,8 @@ function CreateAdForVendor() {
       const _form = new FormData();
       if (event.nativeEvent.submitter.name == "draft") {
         _form.append("status", "Draft");
+      } else {
+        _form.append('status', "Unpublish")
       }
       _form.append("store_id", data?.store_id?.id);
       _form.append("campaign_name", data?.campaign_name);
@@ -669,6 +686,8 @@ function CreateAdForVendor() {
       _form.append("total_budget", data?.total_budget);
       _form.append("postpaid_budget", data?.postpaid_budget);
       _form.append("start_date", data?.start_date);
+      _form.append('total_viewers', data?.viewers)
+
       if (data?.max_day_type == "date") {
         _form.append("end_date", data?.end_date);
         _form.append("ads_view_per_day", data?.total_days);
@@ -816,6 +835,7 @@ function CreateAdForVendor() {
               store.dispatch(
                 showMessage({ message: res?.message, variant: "success" })
               );
+              setAdData(res?.data)
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft") {
                 navigate("/apps/draft-ads/list");
@@ -833,6 +853,7 @@ function CreateAdForVendor() {
               store.dispatch(
                 showMessage({ message: res?.message, variant: "success" })
               );
+              setAdData(res?.data)
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft") {
                 navigate("/apps/draft-ads/list");

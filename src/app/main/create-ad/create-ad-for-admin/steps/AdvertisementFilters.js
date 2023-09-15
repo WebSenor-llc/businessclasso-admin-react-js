@@ -288,7 +288,7 @@ function AdvertisementFilters({
               type="number"
               variant="outlined"
               disabled
-              error={errors?.total_budget || ""}
+              error={errors?.total_budget?.message || ""}
               helperText={errors?.total_budget?.message || ""}
             />
           )}

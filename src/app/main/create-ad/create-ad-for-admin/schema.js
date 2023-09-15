@@ -12,15 +12,15 @@ export const CreateAdForAdminSchema = yup.object().shape({
     .array()
     .min(1, "Banner is required.")
     .max(3, "Banners should not greater than 3."),
-  total_budget: yup
-    .number()
-    .test("budget", "Budget should be greater than 40.", function (value) {
-      const activeStep = this.resolve(yup.ref("active_step"));
-      if (activeStep === 1) {
-        return yup.number().min(40).isValidSync(value);
-      }
-      return true;
-    }),
+  // total_budget: yup
+  //   .number()
+  //   .test("budget", "Budget should be greater than 40.", function (value) {
+  //     const activeStep = this.resolve(yup.ref("active_step"));
+  //     if (activeStep === 1) {
+  //       return yup.number().min(40).isValidSync(value);
+  //     }
+  //     return true;
+  //   }),
   selected_locations: yup
     .array()
     .test("location", "Location is required.", function (value) {

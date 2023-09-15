@@ -37,7 +37,7 @@ function FlashAdForm() {
     const [loading, setLoading] = useState(false)
     const [noDataFound, setNoDataFound] = useState(false)
     const [adStatus, setAdStatus] = useState(null);
-    const [activeStep, setActiveStep] = useState(1);
+    const [activeStep, setActiveStep] = useState(0);
     const [banners, setBanners] = useState([]);
     const {
         handleSubmit,
