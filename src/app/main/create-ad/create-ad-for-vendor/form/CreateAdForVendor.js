@@ -783,19 +783,21 @@ function CreateAdForVendor() {
       }
 
       other_platforms?.map((item, index) => {
-        _form.append(`advertising_platforms[${index}][link]`, item?.link);
-        _form.append(`advertising_platforms[${index}][action]`, item?.action);
-        _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
-        _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
-        _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
-        _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
-        _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
-        _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
-        if (item?.primary_key) {
-          _form.append(
-            `advertising_platforms[${index}][advertising_platforms_id]`,
-            item?.primary_key
-          );
+        if (item?.amount > 0) {
+          _form.append(`advertising_platforms[${index}][link]`, item?.link);
+          _form.append(`advertising_platforms[${index}][action]`, item?.action);
+          _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
+          _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
+          _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
+          _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
+          _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
+          _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
+          if (item?.primary_key) {
+            _form.append(
+              `advertising_platforms[${index}][advertising_platforms_id]`,
+              item?.primary_key
+            );
+          }
         }
       })
 

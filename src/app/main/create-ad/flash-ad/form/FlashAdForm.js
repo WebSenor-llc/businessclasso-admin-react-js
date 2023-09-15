@@ -172,49 +172,51 @@ function FlashAdForm() {
                 }
             });
             other_platforms?.map((item, index) => {
-                _form.append(
-                    `advertising_platforms[${index}][action]`,
-                    item?.action ? item?.action : item?.ads_type
-                );
-                _form.append(
-                    `advertising_platforms[${index}][platform_name]`,
-                    item?.action
-                );
-                _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
-                _form.append(
-                    `advertising_platforms[${index}][quantity]`,
-                    item?.qty || 0
-                );
-                _form.append(
-                    `advertising_platforms[${index}][amount]`,
-                    item?.amount || 0
-                );
-                _form.append(
-                    `advertising_platforms[${index}][ads_type]`,
-                    item?.ads_type || ""
-                );
-                _form.append(
-                    `advertising_platforms[${index}][commission_percentage]`,
-                    item?.commission_percentage || 0
-                );
-                if (item?.polling_title) {
+                if (item?.amount > 0) {
                     _form.append(
-                        `advertising_platforms[${index}][polling_title]`,
-                        item?.polling_title
+                        `advertising_platforms[${index}][action]`,
+                        item?.action ? item?.action : item?.ads_type
                     );
-                }
-                const json_polling_options = JSON.stringify(item?.polling_options)
-                if (item?.polling_options) {
                     _form.append(
-                        `advertising_platforms[${index}][polling_options]`,
-                        json_polling_options
+                        `advertising_platforms[${index}][platform_name]`,
+                        item?.action
                     );
-                }
-                if (item?.primary_key) {
+                    _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
                     _form.append(
-                        `advertising_platforms[${index}][advertising_platforms_id]`,
-                        item?.primary_key
+                        `advertising_platforms[${index}][quantity]`,
+                        item?.qty || 0
                     );
+                    _form.append(
+                        `advertising_platforms[${index}][amount]`,
+                        item?.amount || 0
+                    );
+                    _form.append(
+                        `advertising_platforms[${index}][ads_type]`,
+                        item?.ads_type || ""
+                    );
+                    _form.append(
+                        `advertising_platforms[${index}][commission_percentage]`,
+                        item?.commission_percentage || 0
+                    );
+                    if (item?.polling_title) {
+                        _form.append(
+                            `advertising_platforms[${index}][polling_title]`,
+                            item?.polling_title
+                        );
+                    }
+                    const json_polling_options = JSON.stringify(item?.polling_options)
+                    if (item?.polling_options) {
+                        _form.append(
+                            `advertising_platforms[${index}][polling_options]`,
+                            json_polling_options
+                        );
+                    }
+                    if (item?.primary_key) {
+                        _form.append(
+                            `advertising_platforms[${index}][advertising_platforms_id]`,
+                            item?.primary_key
+                        );
+                    }
                 }
             });
 

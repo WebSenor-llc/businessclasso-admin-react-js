@@ -752,7 +752,8 @@ function CreateAdForAdmin() {
       }
 
       other_platforms?.map((item, index) => {
-        _form.append(`advertising_platforms[${index}][link]`, item?.link);
+        if(item?.amount > 0) {
+          _form.append(`advertising_platforms[${index}][link]`, item?.link);
         _form.append(`advertising_platforms[${index}][action]`, item?.action);
         _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
         _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
@@ -765,6 +766,7 @@ function CreateAdForAdmin() {
             `advertising_platforms[${index}][advertising_platforms_id]`,
             item?.primary_key
           );
+        }
         }
       })
 
