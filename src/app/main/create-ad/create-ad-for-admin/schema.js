@@ -6,7 +6,13 @@ export const CreateAdForAdminSchema = yup.object().shape({
     id: yup.string().required("Ad Type is required."),
     label: yup.string().required("Ad Type is required."),
   }),
-  admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+  admin_fee: yup
+    .mixed()
+    .test(
+      'non-negative',
+      'Admin fee should be a non-negative number.',
+      (value) => value === null || value === '' || value >= 0
+    ),
   campaign_name: yup.string().required("Capmaign name is required."),
   banners: yup
     .array()
@@ -41,7 +47,13 @@ export const CreateAdForAdminSchema = yup.object().shape({
             is: (_, value) => value !== null && value !== "",
             then: () => yup.string().url("Please enter valid link."),
           }),
-        admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+        admin_fee: yup
+          .mixed()
+          .test(
+            'non-negative',
+            'Admin fee should be a non-negative number.',
+            (value) => value === null || value === '' || value >= 0
+          ),
       }),
   }),
   action_two: yup.object().when("active_step", {
@@ -55,7 +67,13 @@ export const CreateAdForAdminSchema = yup.object().shape({
             is: (_, value) => value !== null && value !== "",
             then: () => yup.string().url("Please enter valid link."),
           }),
-        admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+        admin_fee: yup
+          .mixed()
+          .test(
+            'non-negative',
+            'Admin fee should be a non-negative number.',
+            (value) => value === null || value === '' || value >= 0
+          ),
       }),
   }),
   action_three: yup.object().when("active_step", {
@@ -69,7 +87,13 @@ export const CreateAdForAdminSchema = yup.object().shape({
             is: (_, value) => value !== null && value !== "",
             then: () => yup.string().url("Please enter valid link."),
           }),
-        admin_fee: yup.number().min(0, "Admin fee should be in positive."),
+        admin_fee: yup
+          .mixed()
+          .test(
+            'non-negative',
+            'Admin fee should be a non-negative number.',
+            (value) => value === null || value === '' || value >= 0
+          ),
       }),
   }),
 });

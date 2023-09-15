@@ -259,6 +259,12 @@ function CreateAdForVendor() {
         setValue("view_ad.qty", view_ad?.quantity || 0);
         setValue("view_ad.amount", view_ad?.amount || 0);
         setValue("view_ad.primary_key", view_ad?.id || "");
+
+        const view_ad_prepaid = res?.data?.ads_commission?.find(item => {
+          return item?.action_type == 'view' && item?.ads_type == 'Prepaid'
+        })
+        setValue("view_ad_prepaid_primary_key", view_ad_prepaid?.id)
+
         if (view_ad?.commission_percentage) {
           const parsed_view_com = JSON.parse(view_ad?.commission_percentage);
           setValue("view_ad.rate", parsed_view_com?.commission_per_view);
@@ -527,150 +533,132 @@ function CreateAdForVendor() {
       setLoading(true);
 
       const other_platforms = [];
-      if (data?.action_one?.amount) {
-        const commission_percentage = {
-          commission_per_view: data?.action_one.rate || 0,
-          customer_commission: data?.action_one.customer_commission || 0,
-          agent_fee: data?.action_one.agent_fee || 0,
-          admin_fee: data?.action_one.admin_fee || 0,
-        };
-        const obj = {
-          action: data?.action_one?.type || "",
-          platform_name: data?.action_one?.type || "",
-          ads_type: "Postpaid",
-          amount: data?.action_one?.amount || 0,
-          qty: data?.action_one?.qty || 0,
-          link: data?.action_one?.link || "",
-          commission_percentage: JSON.stringify(commission_percentage),
-          primary_key: data?.action_one?.primary_key,
-        };
-        other_platforms.push(obj);
+      const view_prepaid_commission = {
+        admin_fee: data?.admin_fee,
+        agent_fee: data?.agent_fee,
+        customer_commission: data?.customer_commission,
+        commission_per_view: data?.commission
       }
-      if (data?.action_two?.amount) {
-        const commission_percentage = {
-          commission_per_view: data?.action_two.rate || 0,
-          customer_commission: data?.action_two.customer_commission || 0,
-          agent_fee: data?.action_two.agent_fee || 0,
-          admin_fee: data?.action_two.admin_fee || 0,
-        };
-        const obj = {
-          action: data?.action_two?.type || "",
-          platform_name: data?.action_two?.type || "",
-          ads_type: "Postpaid",
-          amount: data?.action_two?.amount || 0,
-          qty: data?.action_two?.qty || 0,
-          link: data?.action_two?.link || "",
-          commission_percentage: JSON.stringify(commission_percentage),
-          primary_key: data?.action_two?.primary_key,
-        };
+      const view_prepaid_platform = {
+        action: 'view',
+        platform_name: data?.ad_type?.id,
+        link: '',
+        quantity: data?.viewers,
+        amount: data?.total_budget,
+        ads_type: 'Prepaid',
+        commission: data?.commission,
+        commission_percentage: JSON.stringify(view_prepaid_commission),
+        primary_key: data?.view_ad_prepaid_primary_key,
+      }
+      other_platforms.push(view_prepaid_platform)
 
-        other_platforms.push(obj);
+      const view_postpaid_commission = {
+        admin_fee: data?.view_ad?.admin_fee,
+        agent_fee: data?.view_ad?.agent_fee,
+        customer_commission: data?.view_ad?.customer_commission,
+        commission_per_view: data?.view_ad?.rate
       }
-      if (data?.action_three?.amount) {
-        const commission_percentage = {
-          commission_per_view: data?.action_three.rate || 0,
-          customer_commission: data?.action_three.customer_commission || 0,
-          agent_fee: data?.action_three.agent_fee || 0,
-          admin_fee: data?.action_three.admin_fee || 0,
-        };
-        const obj = {
-          action: data?.action_three?.type || "",
-          platform_name: data?.action_three?.type || "",
-          ads_type: "Postpaid",
-          amount: data?.action_three?.amount || 0,
-          qty: data?.action_three?.qty || 0,
-          link: data?.action_three?.link || "",
-          commission_percentage: JSON.stringify(commission_percentage),
-          primary_key: data?.action_three?.primary_key,
-        };
+      const view_postpaid_platform = {
+        action: 'view',
+        platform_name: data?.ad_type?.id,
+        link: '',
+        quantity: data?.view_ad?.qty,
+        amount: data?.view_ad?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.commission,
+        commission_percentage: JSON.stringify(view_postpaid_commission),
+        primary_key: data?.view_ad?.primary_key
+      }
+      other_platforms.push(view_postpaid_platform)
 
-        other_platforms.push(obj);
+      const share_commission = {
+        admin_fee: data?.share_ad?.admin_fee,
+        agent_fee: data?.share_ad?.agent_fee,
+        customer_commission: data?.share_ad?.customer_commission,
+        commission_per_view: data?.share_ad?.rate
       }
-      if (data?.view_ad?.amount) {
-        const commission_percentage = {
-          commission_per_view: data?.view_ad.rate || 0,
-          customer_commission: data?.view_ad.customer_commission || 0,
-          agent_fee: data?.view_ad.agent_fee || 0,
-          admin_fee: data?.view_ad.admin_fee || 0,
-        };
-        const obj = {
-          action: data?.view_ad?.action || "",
-          platform_name: data?.view_ad?.action || "",
-          ads_type: "Postpaid",
-          amount: data?.view_ad?.amount || 0,
-          qty: data?.view_ad?.qty || 0,
-          link: "",
-          commission_percentage: JSON.stringify(commission_percentage),
-          primary_key: data?.view_ad?.primary_key,
-        };
+      const share_platform = {
+        action: 'share',
+        platform_name: data?.ad_type?.id,
+        link: '',
+        quantity: data?.share_ad?.qty,
+        amount: data?.share_ad?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.share_ad?.rate,
+        commission_percentage: JSON.stringify(share_commission),
+        primary_key: data?.share_ad?.primary_key
+      }
+      other_platforms.push(share_platform)
 
-        other_platforms.push(obj);
+      const support_type_platform = {
+        action: data?.support_type?.type,
+        platform_name: data?.support_type?.type,
+        link: '',
+        quantity: 0,
+        amount: 0,
+        ads_type: 'Postpaid',
+        commission: 0,
+        commission_percentage: null,
+        primary_key: data?.support_type?.primary_key
       }
-      if (data?.share_ad?.amount) {
-        const commission_percentage = {
-          commission_per_view: data?.share_ad.rate || 0,
-          customer_commission: data?.share_ad.customer_commission || 0,
-          agent_fee: data?.share_ad.agent_fee || 0,
-          admin_fee: data?.share_ad.admin_fee || 0,
-        };
-        const obj = {
-          action: data?.share_ad?.action || "",
-          platform_name: data?.share_ad?.action || "",
-          ads_type: "Postpaid",
-          amount: data?.share_ad?.amount || 0,
-          qty: data?.share_ad?.qty || 0,
-          link: "",
-          commission_percentage: JSON.stringify(commission_percentage),
-          primary_key: data?.share_ad?.primary_key,
-        };
+      other_platforms.push(support_type_platform)
 
-        other_platforms.push(obj);
+      const action_one_commission = {
+        admin_fee: data?.action_one?.admin_fee,
+        agent_fee: data?.action_one?.agent_fee,
+        customer_commission: data?.action_one?.customer_commission,
+        commission_per_view: data?.action_one?.rate
       }
-      if (data?.support_type?.type) {
-        const obj = {
-          action: data?.support_type?.type || "",
-          platform_name: data?.support_type?.type || "",
-          link: "",
-          quantity: 0,
-          amount: 0,
-          ads_type: "Postpaid",
-          commission_percentage: 0,
-          primary_key: data?.support_type?.primary_key,
-        };
-        other_platforms.push(obj);
+      const action_one_platform = {
+        action: data?.action_one?.type,
+        platform_name: data?.action_one?.type,
+        link: data?.action_one?.link,
+        quantity: data?.action_one?.qty,
+        amount: data?.action_one?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.action_one?.rate,
+        commission_percentage: JSON.stringify(action_one_commission),
+        primary_key: data?.action_one?.primary_key
       }
-      if (data?.isVote) {
-        const obj = {
-          action: "vote",
-          platform_name: "vote",
-          link: "",
-          quantity: 0,
-          amount: 0,
-          ads_type: "Postpaid",
-          commission_percentage: 0,
-          primary_key: data?.isVote_primary_key,
-        };
-        other_platforms.push(obj);
+      other_platforms.push(action_one_platform)
+
+      const action_two_commission = {
+        admin_fee: data?.action_two?.admin_fee,
+        agent_fee: data?.action_two?.agent_fee,
+        customer_commission: data?.action_two?.customer_commission,
+        commission_per_view: data?.action_two?.rate
       }
-      if (data?.customer_commission && data?.agent_fee && data?.admin_fee) {
-        const commission_percentage = {
-          commission_per_view: data?.commission || 0,
-          customer_commission: data?.customer_commission || 0,
-          agent_fee: data?.agent_fee || 0,
-          admin_fee: data?.admin_fee || 0,
-        };
-        const obj = {
-          action: "view",
-          platform_name: data?.ad_type?.id || "",
-          ads_type: "Prepaid",
-          amount: 0,
-          qty: 0,
-          link: "",
-          commission_percentage: JSON.stringify(commission_percentage),
-          primary_key: data?.prepaid_comm_primary_key,
-        };
-        other_platforms.push(obj);
+      const action_two_platform = {
+        action: data?.action_two?.type,
+        platform_name: data?.action_two?.type,
+        link: data?.action_two?.link,
+        quantity: data?.action_two?.qty,
+        amount: data?.action_two?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.action_two?.rate,
+        commission_percentage: JSON.stringify(action_two_commission),
+        primary_key: data?.action_two?.primary_key
       }
+      other_platforms.push(action_two_platform)
+
+      const action_three_commission = {
+        admin_fee: data?.action_three?.admin_fee,
+        agent_fee: data?.action_three?.agent_fee,
+        customer_commission: data?.action_three?.customer_commission,
+        commission_per_view: data?.action_three?.rate
+      }
+      const action_three_platform = {
+        action: data?.action_three?.type,
+        platform_name: data?.action_three?.type,
+        link: data?.action_three?.link,
+        quantity: data?.action_three?.qty,
+        amount: data?.action_three?.rate,
+        ads_type: 'Postpaid',
+        commission: data?.action_three?.rate,
+        commission_percentage: JSON.stringify(action_three_commission),
+        primary_key: data?.action_three?.primary_key
+      }
+      other_platforms.push(action_three_platform)
 
       const _form = new FormData();
       if (event.nativeEvent.submitter.name == "draft") {
@@ -734,40 +722,6 @@ function CreateAdForVendor() {
         }
       });
 
-      other_platforms?.map((item, index) => {
-        _form.append(
-          `advertising_platforms[${index}][action]`,
-          item?.action ? item?.action : item?.type
-        );
-        _form.append(
-          `advertising_platforms[${index}][platform_name]`,
-          item?.action
-        );
-        _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
-        _form.append(
-          `advertising_platforms[${index}][quantity]`,
-          item?.qty || 0
-        );
-        _form.append(
-          `advertising_platforms[${index}][amount]`,
-          item?.amount || 0
-        );
-        _form.append(
-          `advertising_platforms[${index}][ads_type]`,
-          item?.ads_type || ""
-        );
-        _form.append(
-          `advertising_platforms[${index}][commission_percentage]`,
-          item?.commission_percentage || 0
-        );
-        if (item?.primary_key) {
-          _form.append(
-            `advertising_platforms[${index}][advertising_platforms_id]`,
-            item?.primary_key
-          );
-        }
-      });
-
       data?.banners?.map((item, index) => {
         if (!item?.banner_id) {
           _form.append(`ad_file[${index}]`, item);
@@ -826,6 +780,23 @@ function CreateAdForVendor() {
           }
         }
       }
+
+      other_platforms?.map((item, index) => {
+        _form.append(`advertising_platforms[${index}][link]`, item?.link);
+        _form.append(`advertising_platforms[${index}][action]`, item?.action);
+        _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
+        _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
+        _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
+        _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
+        _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
+        _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
+        if (item?.primary_key) {
+          _form.append(
+            `advertising_platforms[${index}][advertising_platforms_id]`,
+            item?.primary_key
+          );
+        }
+      })
 
       if (!vendor_ad_id) {
         apiService
