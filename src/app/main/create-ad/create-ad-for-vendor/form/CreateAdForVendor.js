@@ -730,6 +730,7 @@ function CreateAdForVendor() {
 
       for (let i = 0; i < data?.selected_locations?.length; i++) {
         if (!data?.selected_locations[i]?.values?.advertisement_id) {
+          _form.append(`advertising_locations[${i}][address_id]`, data?.selected_locations[i]?.id)
           if (data?.selected_locations[i]?.values?.area) {
             _form.append(
               `advertising_locations[${i}][area]`,
