@@ -1,9 +1,9 @@
 const AppConfig = {
   // serverpratham url
-  apiUrl: 'https://business-class.servepratham.com/api/admin',
+  // apiUrl: 'https://business-class.servepratham.com/api/admin',
 
-  // local URL
-  // apiUrl: "http://192.168.0.209:8000/api/admin",
+  // local url ->
+  apiUrl: "http://192.168.0.209:8000/api/admin",
   
   firebaseUrl: "https://fcm.googleapis.com/fcm/",
   localAppKey: "access_token",

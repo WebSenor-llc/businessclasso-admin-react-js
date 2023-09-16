@@ -49,6 +49,7 @@ function CommonFormHeader(props) {
             color="secondary"
             onClick={props?.handleSubmit}
             type="submit"
+            disabled={props?.loading ? true : false}
           >
             Save
           </Button>

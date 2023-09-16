@@ -895,6 +895,36 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getRequestedAdDesignById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('ad-design-request_by/' + id).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response)
+        }
+      })
+    })
+  }
+
+  updateRequestedAd = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('update-design-request', form).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response)
+        }
+      })
+    })
+  }
+
   getAdvertisementType =() => {
     return new Promise((resolve, reject) => {
       http.get('advertisement-type').then(response => {
