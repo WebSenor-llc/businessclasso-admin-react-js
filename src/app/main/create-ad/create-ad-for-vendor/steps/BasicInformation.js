@@ -15,12 +15,6 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 
-const add_type_options = [
-  { id: "Banner", label: "Banner" },
-  { id: "Banners", label: "Banners" },
-  { id: "Video", label: "Video" },
-];
-
 function BasicInformation({
   control,
   errors,
@@ -29,6 +23,7 @@ function BasicInformation({
   watch,
   banners,
   setBanners,
+  getAudience
 }) {
   const [adTypeOptions, setAdTypeOptions] = useState([])
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -191,7 +186,7 @@ function BasicInformation({
         content={"Are you sure you want to delete this?"}
         actions={
           <>
-            <Button autoFocus onClick={() => setShowDeleteModal(false)}>
+            <Button onClick={() => setShowDeleteModal(false)}>
               No
             </Button>
             <Button
@@ -266,6 +261,7 @@ function BasicInformation({
               onChange={(event, item) => {
                 onChange(item);
                 handleChangeAdType(item)
+                getAudience()
               }}
               value={value}
               options={adTypeOptions}

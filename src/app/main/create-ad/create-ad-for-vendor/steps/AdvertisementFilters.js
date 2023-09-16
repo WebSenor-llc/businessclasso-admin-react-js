@@ -41,11 +41,13 @@ function AdvertisementFilters({
   const [modalData, setModalData] = useState({ id: "", type: "" });
   const [loading, setLoading] = useState(false);
   const [uncheckId, setUncheckId] = useState("");
+  const [clearAgeFilter, setClearAgeFilter] = useState(false)
 
   const handleRangeChange = (event, newValue) => {
     setRangeValue(newValue);
     setValue("min_age", newValue[0]);
     setValue("max_age", newValue[1]);
+    setClearAgeFilter(true)
   };
 
   const fetchLocations = (query) => {
@@ -260,13 +262,12 @@ function AdvertisementFilters({
         content={"Are you sure you want to delete this?"}
         actions={
           <>
-            <Button autoFocus onClick={() => setShowDeleteModal(false)}>
+            <Button onClick={() => setShowDeleteModal(false)}>
               No
             </Button>
             <Button
               disabled={loading ? true : false}
               onClick={handleDeleteFilters}
-              autoFocus
             >
               Yes
             </Button>
@@ -283,8 +284,7 @@ function AdvertisementFilters({
             <TextField
               {...field}
               className="mx-4 mt-8 mb-16"
-              label="Budget"
-              autoFocus
+              label="Total Budget"
               type="number"
               variant="outlined"
               disabled
@@ -297,6 +297,40 @@ function AdvertisementFilters({
         <div>
           <Typography className="font-semibold mt-4">
             Viewers: {watch("viewers")}
+          </Typography>
+        </div>
+      </div>
+
+      <div className="grid gap-10 grid-cols-2">
+        <Controller
+          name="user_view_limit"
+          defaultValue=""
+          control={control}
+          render={({ field: { onChange, value } }) => (
+            <TextField
+              className="mx-4 mt-8 mb-16"
+              label="Limit Viewers"
+              type="number"
+              onChange={(e) => {
+                onChange(e)
+                if (e.target.value) {
+                  const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
+                  setValue("user_budget", user_budget)
+                } else {
+                  setValue("user_budget", watch("total_budget"))
+                }
+              }}
+              value={value}
+              variant="outlined"
+              error={errors?.user_view_limit?.message || ""}
+              helperText={errors?.user_view_limit?.message || ""}
+            />
+          )}
+        />
+
+        <div>
+          <Typography className="font-semibold mt-4">
+            Limit Budget: {watch("user_budget")}
           </Typography>
         </div>
       </div>
@@ -359,7 +393,11 @@ function AdvertisementFilters({
 
       <div className="grid gap-10 mt-10">
         <div className="mt-10">
-          <div className="font-semibold my-5">Select Age Range</div>
+          <Typography className="font-semibold my-5">Select Age Range</Typography>
+          <div className="my-4">
+            <Typography> Minimum Age : {rangeValue[0]} </Typography>
+            <Typography className="mt-3"> Maximum Age : {rangeValue[1]} </Typography>
+          </div>
           <div className="grid lg:grid-cols-2">
             <Controller
               name="age"
@@ -378,6 +416,20 @@ function AdvertisementFilters({
               )}
             />
           </div>
+          {clearAgeFilter && (
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => {
+                setRangeValue([0, 100])
+                setValue("min_age", 0)
+                setValue("max_age", 100)
+                setClearAgeFilter(false)
+              }}
+            >
+              Reset
+            </Button>
+          )}
         </div>
 
         {metaData?.gender?.length > 0 && (
@@ -542,7 +594,7 @@ function AdvertisementFilters({
           </div>
         )}
 
-        <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
+        <div className="mt-5 max-w-3xl">
           {!vendor_ad_id && metaData?.interests?.length > 0 && (
             <div className="mt-10">
               <Typography className="font-semibold">Interests</Typography>
@@ -558,25 +610,27 @@ function AdvertisementFilters({
                 />
               </div>
 
-              {metaData?.interests?.map((item, index) => {
-                const isChecked = watch("interest")?.find(
-                  (elem) => elem?.id == item?.id
-                );
+              <div className="mt-5 max-w-3xl">
+                {metaData?.interests?.map((item, index) => {
+                  const isChecked = watch("interest")?.find(
+                    (elem) => elem?.id == item?.id
+                  );
 
-                return (
-                  <FormControlLabel
-                    key={index}
-                    control={
-                      <Checkbox
-                        value={item?.id}
-                        checked={isChecked?.id == item?.id ? true : false}
-                        onChange={(e) => handleSelectCheckbox("interest", e)}
-                      />
-                    }
-                    label={item?.label}
-                  />
-                )
-              })}
+                  return (
+                    <FormControlLabel
+                      key={index}
+                      control={
+                        <Checkbox
+                          value={item?.id}
+                          checked={isChecked?.id == item?.id ? true : false}
+                          onChange={(e) => handleSelectCheckbox("interest", e)}
+                        />
+                      }
+                      label={item?.label}
+                    />
+                  )
+                })}
+              </div>
             </div>
           )}
         </div>

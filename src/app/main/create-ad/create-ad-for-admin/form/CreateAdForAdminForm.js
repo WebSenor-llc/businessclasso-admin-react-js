@@ -446,13 +446,18 @@ function CreateAdForAdmin() {
       interestQry += `interests[${index}]=${item?.id}&`;
     });
 
+    let ageQuery = ''
+    if (watch("min_age") > 0 && watch("max_age") < 100) {
+      ageQuery = `start_age=${watch('min_age')}&end_age=${watch("max_age")}&`
+    }
+
     const query =
       combineLocationQry?.join("") +
       genderQry +
       occupationQry +
       incomeQry +
       religionQry +
-      interestQry;
+      interestQry + ageQuery;
 
     apiService
       .audienceFilter(query)
@@ -470,6 +475,8 @@ function CreateAdForAdmin() {
           const total_budget =
             parseFloat(watch("commission")) * res?.data?.data;
           setValue("total_budget", total_budget);
+          setValue("user_budget", total_budget)
+          setValue("user_view_limit", res?.data?.data)
           if (activeStep == 1 && total_budget < watch('minimum_amount')) {
             setError('total_budget', { message: `Budget should be greater than ${watch("minimum_amount")}` })
           }
@@ -490,6 +497,8 @@ function CreateAdForAdmin() {
       getAudience();
     }
   }, [
+    watch("min_age"),
+    watch("max_age"),
     watch("selected_locations"),
     selectedGender,
     watch("occupation"),
@@ -641,10 +650,15 @@ function CreateAdForAdmin() {
       _form.append("campaign_description", data?.campaign_description);
       _form.append("captions", data?.captions);
       _form.append("ad_type", data?.ad_type?.id);
-      _form.append("total_budget", data?.total_budget);
       _form.append("postpaid_budget", data?.postpaid_budget);
       _form.append("start_date", data?.start_date);
-      _form.append('total_viewers', data?.viewers)
+      if (data?.user_view_limit && data?.user_view_limit != 0) {
+        _form.append("total_budget", data?.user_budget);
+        _form.append('total_viewers', data?.user_view_limit)
+      } else {
+        _form.append("total_budget", data?.total_budget);
+        _form.append('total_viewers', data?.viewers)
+      }
 
       if (data?.max_day_type == "date") {
         _form.append("end_date", data?.end_date);
@@ -752,21 +766,21 @@ function CreateAdForAdmin() {
       }
 
       other_platforms?.map((item, index) => {
-        if(item?.amount > 0) {
+        if (item?.amount > 0) {
           _form.append(`advertising_platforms[${index}][link]`, item?.link);
-        _form.append(`advertising_platforms[${index}][action]`, item?.action);
-        _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
-        _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
-        _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
-        _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
-        _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
-        _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
-        if (item?.primary_key) {
-          _form.append(
-            `advertising_platforms[${index}][advertising_platforms_id]`,
-            item?.primary_key
-          );
-        }
+          _form.append(`advertising_platforms[${index}][action]`, item?.action);
+          _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
+          _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
+          _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
+          _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
+          _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
+          _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
+          if (item?.primary_key) {
+            _form.append(
+              `advertising_platforms[${index}][advertising_platforms_id]`,
+              item?.primary_key
+            );
+          }
         }
       })
 
@@ -889,6 +903,7 @@ function CreateAdForAdmin() {
                         banners={banners}
                         setBanners={setBanners}
                         watch={watch}
+                        getAudience={getAudience}
                       />
                     )}
 

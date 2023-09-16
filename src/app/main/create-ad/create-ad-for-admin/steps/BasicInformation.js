@@ -28,6 +28,7 @@ function BasicInformation({
   watch,
   banners,
   setBanners,
+  getAudience
 }) {
   const [adTypeOptions, setAdTypeOptions] = useState([])
   const [filterLoading, setFilterLoading] = useState(false);
@@ -169,13 +170,12 @@ function BasicInformation({
         content={"Are you sure you want to delete this?"}
         actions={
           <>
-            <Button autoFocus onClick={() => setShowDeleteModal(false)}>
+            <Button onClick={() => setShowDeleteModal(false)}>
               No
             </Button>
             <Button
               disabled={filterLoading ? true : false}
               onClick={handleDeleteFilters}
-              autoFocus
             >
               Yes
             </Button>
@@ -219,6 +219,7 @@ function BasicInformation({
               onChange={(event, item) => {
                 onChange(item);
                 handleChangeAdType(item)
+                getAudience()
               }}
               value={value}
               options={adTypeOptions}
@@ -335,7 +336,6 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Campaign Name"
-              autoFocus
               type="text"
               variant="outlined"
               error={errors?.campaign_name || ""}
@@ -353,7 +353,6 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Campaign Description"
-              autoFocus
               type="text"
               variant="outlined"
               error={errors?.campaign_description || ""}
@@ -371,7 +370,6 @@ function BasicInformation({
               {...field}
               className="mx-4 mt-8 mb-16"
               label="Ad Caption"
-              autoFocus
               type="text"
               variant="outlined"
               error={errors?.captions || ""}

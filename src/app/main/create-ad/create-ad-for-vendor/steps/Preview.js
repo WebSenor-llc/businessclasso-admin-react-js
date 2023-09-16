@@ -88,9 +88,19 @@ function Preview({ watch }) {
               <TableCell component="th" scope="row">
                 View (Prepaid)
               </TableCell>
-              <TableCell align="left">{watch("total_budget")}</TableCell>
+              <TableCell align="left">
+                {watch("user_view_limit") != 0 &&
+                  watch("user_view_limit") != ''
+                  ? watch("user_budget")
+                  : watch("total_budget")}
+              </TableCell>
               <TableCell align="left">{watch("commission")}</TableCell>
-              <TableCell align="left">{watch("viewers")}</TableCell>
+              <TableCell align="left">
+                {watch("user_view_limit") != 0 &&
+                  watch("user_view_limit") != ''
+                  ? watch("user_view_limit")
+                  : watch("viewers")}
+              </TableCell>
             </TableRow>
 
             {postpaidData?.length > 0 &&
@@ -136,7 +146,10 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {parseFloat(watch("total_budget"))}
+                {watch("user_view_limit") != 0 &&
+                  watch("user_view_limit") != ''
+                  ? parseInt(watch("user_budget"))
+                  : parseFloat(watch("total_budget"))}
               </TableCell>
             </TableRow>
 
@@ -166,7 +179,10 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {parseFloat(watch("total_budget")) +
+                {watch("user_view_limit") != 0 &&
+                  watch("user_view_limit") != ''
+                  ? watch("user_budget")
+                  : parseFloat(watch("total_budget")) +
                   parseFloat(watch("postpaid_budget")) || 0}
               </TableCell>
             </TableRow>
