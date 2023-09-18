@@ -16,6 +16,7 @@ import QuickPanelToggleButton from '../../shared-components/quickPanel/QuickPane
 import ChatPanelToggleButton from '../../shared-components/chatPanel/ChatPanelToggleButton';
 import Logo from '../../shared-components/Logo';
 import NavbarToggleButton from '../../shared-components/NavbarToggleButton';
+import SettingsPanel from 'app/theme-layouts/shared-components/SettingsPanel';
 
 function ToolbarLayout3(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
@@ -63,9 +64,11 @@ function ToolbarLayout3(props) {
 
             <FullScreenToggle />
 
-            <QuickPanelToggleButton />
+            {/* <QuickPanelToggleButton /> */}
 
             <NotificationPanelToggleButton />
+
+            <SettingsPanel />
 
             <UserMenu />
           </div>

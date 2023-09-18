@@ -56,9 +56,9 @@ function Layout3(props) {
             />
           )}
 
-          <div className="sticky top-0 z-99">
+          {/* <div className="sticky top-0 z-99">
             <SettingsPanel />
-          </div>
+          </div> */}
 
           <div className="flex flex-col flex-auto min-h-0 relative z-10">
             <FuseDialog />
@@ -68,13 +68,13 @@ function Layout3(props) {
             {props.children}
           </div>
 
-          {config.footer.display && (
+          {/* {config.footer.display && (
             <FooterLayout3 className={config.footer.style === 'fixed' && 'sticky bottom-0'} />
-          )}
+          )} */}
         </main>
       </div>
 
-      {config.rightSidePanel.display && <RightSideLayout3 />}
+      {/* {config.rightSidePanel.display && <RightSideLayout3 />} */}
       <FuseMessage />
     </Root>
   );

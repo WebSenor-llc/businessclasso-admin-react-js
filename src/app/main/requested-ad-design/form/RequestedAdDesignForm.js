@@ -2,7 +2,7 @@ import FuseLoading from "@fuse/core/FuseLoading"
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { yupResolver } from "@hookform/resolvers/yup"
-import { Autocomplete, TextField } from "@mui/material"
+import { Autocomplete, Box, TextField, Typography, lighten } from "@mui/material"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { useNavigate, useParams } from "react-router-dom"
@@ -11,6 +11,8 @@ import apiService from "src/app/services/apiService/apiService"
 import { schema } from "./schema"
 import store from "app/store/index"
 import { showMessage } from "app/store/fuse/messageSlice"
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
+import CancelIcon from "@mui/icons-material/Cancel";
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -22,6 +24,7 @@ function RequestedAdDesignForm() {
     const navigate = useNavigate()
     const [banners, setBanners] = useState([])
     const [loading, setLoading] = useState(false)
+    const [sampleBanners, setSampleBanners] = useState([])
     const [noDataFound, setNoDataFound] = useState(false)
     const { handleSubmit, setValue, control, watch, formState: { errors } }
         = useForm({
@@ -66,12 +69,34 @@ function RequestedAdDesignForm() {
         getAdDesignDetails()
     }, [])
 
+    const handleFileChange = (e) => {
+        if (e.target.files[0]) {
+            if (watch("ad_type")?.id == 'Video') {
+                setSampleBanners([e.target.files[0]])
+            } else {
+                const temp = [...sampleBanners]
+                temp.push(e.target.files[0])
+                setSampleBanners(temp)
+            }
+        }
+    }
+
+    const handleRemoveBanners = (index) => {
+        const updated = sampleBanners.filter((item, key) => index != key && item)
+        setSampleBanners(updated)
+    }
+
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData()
         _form.append('id', id)
         _form.append('status', data?.status?.id)
         _form.append('final_cost', data?.final_cost)
+        if (sampleBanners?.length) {
+            sampleBanners?.map((item, index) => {
+                _form.append(`file[${index}]`, item)
+            })
+        }
 
         apiService.updateRequestedAd(_form).then(res => {
             if (res?.code == 200) {
@@ -236,6 +261,83 @@ function RequestedAdDesignForm() {
                                         />
                                     )}
                                 />
+                            </div>
+
+                            <Typography className="mx-4 font-medium">Upload your sample here.</Typography>
+
+                            <div className="mt-10">
+                                <Box
+                                    sx={{
+                                        backgroundColor: (theme) =>
+                                            theme.palette.mode === "light"
+                                                ? lighten(theme.palette.background.default, 0.4)
+                                                : lighten(theme.palette.background.default, 0.02),
+                                    }}
+                                    component="label"
+                                    htmlFor="button-file"
+                                    className="productImageUpload flex items-center justify-center relative 
+                                    min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
+                                    shadow hover:shadow-lg"
+                                >
+                                    <input
+                                        accept={
+                                            watch("ad_type")?.id !== "Video"
+                                                ? "image/*"
+                                                : "video/mp4,video/x-m4v,video/*"
+                                        }
+                                        className="hidden"
+                                        id="button-file"
+                                        type="file"
+                                        onChange={handleFileChange}
+                                    />
+                                    <FuseSvgIcon size={32} color="action">
+                                        heroicons-outline:upload
+                                    </FuseSvgIcon>
+                                </Box>
+                            </div>
+
+                            <div className="flex items-center gap-10 flex-wrap">
+                                {sampleBanners?.length > 0 &&
+                                    sampleBanners?.map((item, index) => {
+                                        return (
+                                            <div key={index} className="relative">
+                                                {watch("ad_type")?.id == "Video" ? (
+                                                    <video
+                                                        src={
+                                                            item?.banner_id
+                                                                ? item?.url
+                                                                : URL.createObjectURL(item)
+                                                        }
+                                                        controls
+                                                        className="h-[120px] w-[120px] rounded-md ml-4"
+                                                    ></video>
+                                                ) : (
+                                                    <img
+                                                        src={
+                                                            item?.banner_id
+                                                                ? item?.url
+                                                                : URL.createObjectURL(item)
+                                                        }
+                                                        className="h-[120px] w-[120px] rounded-md ml-4"
+                                                    />
+                                                )}
+
+                                                <div
+                                                    className="absolute bg-red-500 text-white text-sm
+                                                    font-medium rounded-full p-2 cursor-pointer"
+                                                    style={{
+                                                        top:
+                                                            watch("ad_type")?.id == "Video" ? "16px" : "-8px",
+                                                        left:
+                                                            watch("ad_type")?.id == "Video" ? "100px" : "110px",
+                                                    }}
+                                                    onClick={() => handleRemoveBanners(index)}
+                                                >
+                                                    <CancelIcon />
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
                             </div>
                         </div>
                     )
