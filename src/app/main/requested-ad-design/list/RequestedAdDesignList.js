@@ -4,6 +4,8 @@ import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
+import { IconButton } from "@mui/material"
 
 const cols = [
     {
@@ -70,6 +72,10 @@ function RequestedAdDesignList() {
         setPermission(childData);
     };
 
+    function handleChat(rowData) {
+        navigate('/apps/chat/')
+    }
+
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
@@ -99,6 +105,13 @@ function RequestedAdDesignList() {
                             className="cursor-pointer text-gray-800"
                             onGetProps={pageEditProps}
                         />
+                    }
+                    isChat={
+                        <IconButton className="mx-4">
+                            <SmsOutlinedIcon
+                                onGetProps={handleChat}
+                            />
+                        </IconButton>
                     }
                     actionLength={2}
                 />

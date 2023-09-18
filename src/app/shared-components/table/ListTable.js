@@ -715,6 +715,8 @@ function ListTable(props) {
       props.RecordingAction.props.children.props.onGetProps(rowData);
     } else if (type === "view-row-data") {
       props.viewRowData.props.children.props.onGetProps(rowData);
+    } else if (type == 'chat') {
+      props?.isChat?.props?.children?.props?.onGetProps(rowData)
     } else if (type === "delete-row-data") {
       props.deleteRowDataAction.props.children.props.onGetProps(rowData);
     } else if (type === "edit-role") {
@@ -1533,6 +1535,20 @@ function ListTable(props) {
       </React.Fragment>
     );
   };
+
+  const chatInitiate = (data) => {
+    return (
+      <React.Fragment>
+        {props.isChat && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "chat")}>
+              {props.isChat}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
 
   const deleteRowDataAction = (data) => {
     return(<React.Fragment>
@@ -3636,6 +3652,8 @@ function ListTable(props) {
 
                                                     {editRole(n)}
 
+                                                    {chatInitiate(n)}
+
                                                     <span className="ml-3">
                                                       {viewRowData(n)}
                                                     </span>
@@ -4379,7 +4397,7 @@ function ListTable(props) {
             className="flex-shrink-0 border-t-1"
             component="div"
             count={data.total ? data.total : 25}
-            rowsPerPage={data.per_page === 25 ? 25 : data.per_page}
+            rowsPerPage={data.per_page === 25 ? 25 : rowsPerPage}
             page={data.current_page - 1}
             backIconButtonProps={{
               "aria-label": "Previous Page",
