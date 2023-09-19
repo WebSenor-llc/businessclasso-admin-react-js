@@ -35,7 +35,7 @@ function Preview({ watch }) {
                     src={
                       item?.banner_id ? item?.url : URL?.createObjectURL(item)
                     }
-                    controls
+                    controls={false}
                     className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
                   ></video>
                 ) : (

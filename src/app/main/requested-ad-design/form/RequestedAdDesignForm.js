@@ -2,7 +2,7 @@ import FuseLoading from "@fuse/core/FuseLoading"
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { yupResolver } from "@hookform/resolvers/yup"
-import { Autocomplete, Box, TextField, Typography, lighten } from "@mui/material"
+import { Autocomplete, Box, Button, TextField, Typography, lighten } from "@mui/material"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { useNavigate, useParams } from "react-router-dom"
@@ -12,7 +12,7 @@ import { schema } from "./schema"
 import store from "app/store/index"
 import { showMessage } from "app/store/fuse/messageSlice"
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
-import CancelIcon from "@mui/icons-material/Cancel";
+import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -24,8 +24,10 @@ function RequestedAdDesignForm() {
     const navigate = useNavigate()
     const [banners, setBanners] = useState([])
     const [loading, setLoading] = useState(false)
-    const [sampleBanners, setSampleBanners] = useState([])
+    const [showPreview, setShowPreview] = useState(false)
+    const [previewData, setPreviewData] = useState(null)
     const [noDataFound, setNoDataFound] = useState(false)
+    const [sampleBanners, setSampleBanners] = useState([])
     const { handleSubmit, setValue, control, watch, formState: { errors } }
         = useForm({
             mode: 'onChange',
@@ -200,17 +202,24 @@ function RequestedAdDesignForm() {
                                 {banners?.length > 0 &&
                                     banners?.map((item, index) => {
                                         return (
-                                            <div key={index} className="relative">
+                                            <div
+                                                key={index}
+                                                className="relative cursor-pointer"
+                                                onClick={() => {
+                                                    setShowPreview(true)
+                                                    setPreviewData({ type: watch("ad_type.id"), url: item })
+                                                }}
+                                            >
                                                 {watch("ad_type")?.id == "Video" ? (
                                                     <video
                                                         src={item}
-                                                        controls
-                                                        className="h-[120px] w-[120px] rounded-md ml-4"
+                                                        controls={false}
+                                                        className="h-[250px] w-[250px] rounded-md ml-4"
                                                     ></video>
                                                 ) : (
                                                     <img
                                                         src={item}
-                                                        className="h-[120px] w-[120px] rounded-md ml-4"
+                                                        className="h-[250px] w-[250px] rounded-md ml-4"
                                                     />
                                                 )}
                                             </div>
@@ -308,8 +317,8 @@ function RequestedAdDesignForm() {
                                                                 ? item?.url
                                                                 : URL.createObjectURL(item)
                                                         }
-                                                        controls
-                                                        className="h-[120px] w-[120px] rounded-md ml-4"
+                                                        controls={false}
+                                                        className="h-[250px] rounded-md ml-4"
                                                     ></video>
                                                 ) : (
                                                     <img
@@ -318,23 +327,16 @@ function RequestedAdDesignForm() {
                                                                 ? item?.url
                                                                 : URL.createObjectURL(item)
                                                         }
-                                                        className="h-[120px] w-[120px] rounded-md ml-4"
+                                                        className="h-[250px] w-[250px] rounded-md ml-4"
                                                     />
                                                 )}
 
-                                                <div
-                                                    className="absolute bg-red-500 text-white text-sm
-                                                    font-medium rounded-full p-2 cursor-pointer"
-                                                    style={{
-                                                        top:
-                                                            watch("ad_type")?.id == "Video" ? "16px" : "-8px",
-                                                        left:
-                                                            watch("ad_type")?.id == "Video" ? "100px" : "110px",
-                                                    }}
+                                                <Button
+                                                    color="secondary"
                                                     onClick={() => handleRemoveBanners(index)}
                                                 >
-                                                    <CancelIcon />
-                                                </div>
+                                                    Remove
+                                                </Button>
                                             </div>
                                         );
                                     })}
@@ -343,6 +345,14 @@ function RequestedAdDesignForm() {
                     )
                 }
             />
+
+            {showPreview && (
+                <SingleBannerPreview
+                    show={showPreview}
+                    setShow={setShowPreview}
+                    data={previewData}
+                />
+            )}
         </form>
     )
 }

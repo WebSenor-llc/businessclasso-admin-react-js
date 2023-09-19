@@ -423,8 +423,8 @@ function BasicInformation({
                               ? item?.url
                               : URL.createObjectURL(item)
                           }
-                          controls
-                          className="h-[120px] w-[120px] rounded-md ml-4"
+                          controls={false}
+                          className="h-[250px] rounded-md ml-4"
                         ></video>
                       ) : (
                         <img
@@ -433,23 +433,16 @@ function BasicInformation({
                               ? item?.url
                               : URL.createObjectURL(item)
                           }
-                          className="h-[120px] w-[120px] rounded-md ml-4"
+                          className="h-[250px] w-[250px] rounded-md ml-4"
                         />
                       )}
 
-                      <div
-                        className="absolute bg-red-500 text-white 
-                        text-sm font-medium rounded-full p-2 cursor-pointer"
-                        style={{
-                          top:
-                            watch("ad_type")?.id == "Video" ? "16px" : "-8px",
-                          left:
-                            watch("ad_type")?.id == "Video" ? "100px" : "110px",
-                        }}
+                      <Button
+                        color="secondary"
                         onClick={() => handleRemoveMedia(item, index)}
                       >
-                        <CancelIcon />
-                      </div>
+                        Remove
+                      </Button>
                     </div>
                   );
                 })}
