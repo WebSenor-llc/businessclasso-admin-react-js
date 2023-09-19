@@ -925,6 +925,51 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
+  getConversations = () => {
+    return new Promise((resolve, reject) => {
+      http.get('get-conversations').then(response => {
+        if(response.code == 200){
+          resolve(response.data)
+        }else{
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
+  getChatsById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.post(`session/${id}/chats`).then(response => {
+        if(response.code == 200){
+          resolve(response.data)
+        }else{
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
+  sendChat = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("session/send/" + id, form).then(response => {
+        if(response.code == 200){
+          resolve(response.data)
+        }else{
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
   getAdvertisementType =() => {
     return new Promise((resolve, reject) => {
       http.get('advertisement-type').then(response => {

@@ -2179,7 +2179,7 @@ function ListTable(props) {
                                           typeof n[name] !== "undefined"
                                         ) {
                                           {
-                                            console.log(n[name]);
+                                            // console.log(n[name]);
                                           }
 
                                           if (

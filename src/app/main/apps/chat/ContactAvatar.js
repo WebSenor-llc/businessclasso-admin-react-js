@@ -28,19 +28,18 @@ const StyledBadge = styled(Badge)(({ theme, ...props }) => ({
   },
 }));
 
-function ContactAvatar({ contact, className }) {
-  const status = _.find(Statuses, { value: contact.status });
-
+function ContactAvatar({ contact, className, myself }) {
+  // const status = _.find(Statuses, { value: contact.status });
   return (
     <StyledBadge
       className={className}
       overlap="circular"
       anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
       variant="dot"
-      statuscolor={status?.color}
+      statuscolor={(contact?.online || myself) ? 'rgb(76, 175, 80)' : 'rgb(162,162,162)'}
     >
-      <Avatar src={contact.avatar} alt={contact.name} className="w-full h-full">
-        {!contact.avatar || contact.avatar === '' ? contact.name[0] : ''}
+      <Avatar src={contact?.data?.photoURL || contact?.profile} alt={contact?.data?.displayName} className="w-full h-full">
+        {(contact?.data?.photoURL || contact?.profile) || (contact?.data?.displayName[0] || contact?.name[0])}
       </Avatar>
     </StyledBadge>
   );

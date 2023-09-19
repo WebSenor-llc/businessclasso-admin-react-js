@@ -4,19 +4,19 @@ import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import formatDistanceToNow from 'date-fns/formatDistanceToNow';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import InputBase from '@mui/material/InputBase';
 import Paper from '@mui/material/Paper';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Toolbar from '@mui/material/Toolbar';
 import { useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
-import { getChat, selectChat, sendMessage } from '../store/chatSlice';
-import { selectContactById } from '../store/contactsSlice';
-import { selectUser } from '../store/userSlice';
 import ContactAvatar from '../ContactAvatar';
-import ChatMoreMenu from './ChatMoreMenu';
 import { ChatAppContext } from '../ChatApp';
+import apiService from 'src/app/services/apiService/apiService';
+import FuseLoading from '@fuse/core/FuseLoading';
+import TextMessage from './message-type/TextMessage';
+import ImageMessage from './message-type/ImageMessage';
 
 const StyledMessageRow = styled('div')(({ theme }) => ({
   '&.contact': {
@@ -93,25 +93,41 @@ const StyledMessageRow = styled('div')(({ theme }) => ({
 }));
 
 function Chat(props) {
-  const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
-  const dispatch = useDispatch();
-  const chat = useSelector(selectChat);
-  const user = useSelector(selectUser);
+  const chatRef = useRef(null);
   const routeParams = useParams();
   const contactId = routeParams.id;
-  const selectedContact = useSelector((state) => selectContactById(state, contactId));
-  const chatRef = useRef(null);
+  const [chats, setChats] = useState([])
+  const [loading, setLoading] = useState(false)
   const [messageText, setMessageText] = useState('');
+  const { user } = useSelector((state) => state.auth)
+  const [activeContactData, setActiveContactData] = useState(null)
+  const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
+
+  const getChatData = () => {
+    setLoading(true)
+    apiService.getChatsById(contactId).then(res => {
+      if (res?.data) {
+        setChats(res?.data)
+      }
+    })
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false))
+  }
 
   useEffect(() => {
-    dispatch(getChat(contactId));
-  }, [contactId, dispatch]);
+    if (localStorage.getItem("activeContactData")) {
+      const parsed = JSON.parse(localStorage.getItem("activeContactData"))
+      setActiveContactData(parsed)
+    }
+
+    getChatData()
+  }, [contactId])
 
   useEffect(() => {
-    if (chat) {
+    if (chats) {
       setTimeout(scrollToBottom);
     }
-  }, [chat]);
+  }, [chats]);
 
   function scrollToBottom() {
     if (!chatRef.current) {
@@ -123,14 +139,6 @@ function Chat(props) {
     });
   }
 
-  function isFirstMessageOfGroup(item, i) {
-    return i === 0 || (chat[i - 1] && chat[i - 1].contactId !== item.contactId);
-  }
-
-  function isLastMessageOfGroup(item, i) {
-    return i === chat.length - 1 || (chat[i + 1] && chat[i + 1].contactId !== item.contactId);
-  }
-
   function onInputChange(ev) {
     setMessageText(ev.target.value);
   }
@@ -140,19 +148,16 @@ function Chat(props) {
     if (messageText === '') {
       return;
     }
+    const _form = new FormData()
+    _form.append('content', messageText)
+    _form.append('to_user', activeContactData?.id)
 
-    dispatch(
-      sendMessage({
-        messageText,
-        contactId,
-      })
-    ).then(() => {
-      setMessageText('');
-    });
-  }
-
-  if (!user || !chat || !selectedContact) {
-    return null;
+    apiService.sendChat(activeContactData?.session?.id, _form).then(res => {
+      if (res?.data) {
+        setMessageText('')
+      }
+    })
+      .catch(error => console.log(error))
   }
 
   return (
@@ -185,91 +190,103 @@ function Chat(props) {
               role="button"
               tabIndex={0}
             >
-              <ContactAvatar className="relative mx-8" contact={selectedContact} />
+              <ContactAvatar className="relative mx-8" contact={activeContactData} />
               <Typography color="inherit" className="text-16 font-semibold px-4">
-                {selectedContact.name}
+                {activeContactData?.name}
               </Typography>
             </div>
           </div>
-          <ChatMoreMenu className="-mx-8" />
+          {/* <ChatMoreMenu className="-mx-8" /> */}
         </Toolbar>
       </Box>
 
       <div className="flex flex-auto h-full min-h-0 w-full">
         <div className={clsx('flex flex-1 z-10 flex-col relative', props.className)}>
-          <div ref={chatRef} className="flex flex-1 flex-col overflow-y-auto">
-            {chat?.length > 0 && (
-              <div className="flex flex-col pt-16 px-16 pb-40">
-                {chat.map((item, i) => {
-                  return (
-                    <StyledMessageRow
-                      key={i}
-                      className={clsx(
-                        'flex flex-col grow-0 shrink-0 items-start justify-end relative px-16 pb-4',
-                        item.contactId === user.id ? 'me' : 'contact',
-                        { 'first-of-group': isFirstMessageOfGroup(item, i) },
-                        { 'last-of-group': isLastMessageOfGroup(item, i) },
-                        i + 1 === chat.length && 'pb-96'
-                      )}
-                    >
-                      <div className="bubble flex relative items-center justify-center p-12 max-w-full">
-                        <div className="leading-tight whitespace-pre-wrap">{item.value}</div>
-                        <Typography
-                          className="time absolute hidden w-full text-11 mt-8 -mb-24 ltr:left-0 rtl:right-0 bottom-0 whitespace-nowrap"
-                          color="text.secondary"
-                        >
-                          {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
-                        </Typography>
-                      </div>
-                    </StyledMessageRow>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-          {chat && (
-            <Paper
-              square
-              component="form"
-              onSubmit={onMessageSubmit}
-              className="absolute border-t-1 bottom-0 right-0 left-0 py-16 px-16"
-              sx={{
-                backgroundColor: (theme) =>
-                  theme.palette.mode === 'light'
-                    ? lighten(theme.palette.background.default, 0.4)
-                    : lighten(theme.palette.background.default, 0.02),
-              }}
-            >
-              <div className="flex items-center relative">
-                <IconButton className="" type="submit" size="large">
-                  <FuseSvgIcon className="text-24" color="action">
-                    heroicons-outline:emoji-happy
-                  </FuseSvgIcon>
-                </IconButton>
+          {loading ? (
+            <FuseLoading />
+          ) : (
+            <div ref={chatRef} className="flex flex-1 flex-col overflow-y-auto">
+              {chats?.length > 0 && (
+                <div className="flex flex-col pt-16 px-16 pb-40">
+                  {chats?.map((item, i) => {
+                    return (
+                      <StyledMessageRow
+                        key={i}
+                        className={clsx(
+                          'flex flex-col grow-0 shrink-0 items-start justify-end relative px-16 pb-4',
+                          item?.user?._id == user?.data?.id ? "me" : "contact"
+                        )}
+                      >
+                        <div className="bubble flex relative items-center justify-center p-12 max-w-full">
+                          {item?.content_type == 'text' && (
+                            <TextMessage data={item} />
+                          )}
 
-                <IconButton className="" type="submit" size="large">
-                  <FuseSvgIcon className="text-24" color="action">
-                    heroicons-outline:paper-clip
-                  </FuseSvgIcon>
-                </IconButton>
+                          {item?.content_type == 'image' && (
+                            <ImageMessage data={item} />
+                          )}
 
-                <InputBase
-                  autoFocus={false}
-                  id="message-input"
-                  className="flex-1 flex grow shrink-0 h-44 mx-8 px-16 border-2 rounded-full"
-                  placeholder="Type your message"
-                  onChange={onInputChange}
-                  value={messageText}
-                  sx={{ backgroundColor: 'background.paper' }}
-                />
-                <IconButton className="" type="submit" size="large">
-                  <FuseSvgIcon className="rotate-90" color="action">
-                    heroicons-outline:paper-airplane
-                  </FuseSvgIcon>
-                </IconButton>
-              </div>
-            </Paper>
+                          <Typography
+                            className="time absolute hidden w-full text-11 mt-8 -mb-24 ltr:left-0 rtl:right-0 bottom-0 whitespace-nowrap"
+                            color="text.secondary"
+                          >
+                            {formatDistanceToNow(new Date(item?.createdAt), { addSuffix: true })}
+                          </Typography>
+                        </div>
+                      </StyledMessageRow>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           )}
+
+          <Paper
+            square
+            component="form"
+            onSubmit={onMessageSubmit}
+            className="absolute border-t-1 bottom-0 right-0 left-0 py-16 px-16"
+            sx={{
+              backgroundColor: (theme) =>
+                theme.palette.mode === 'light'
+                  ? lighten(theme.palette.background.default, 0.4)
+                  : lighten(theme.palette.background.default, 0.02),
+            }}
+          >
+            <div className="flex items-center relative">
+              {/* <IconButton className="" type="submit" size="large">
+                <FuseSvgIcon className="text-24" color="action">
+                  heroicons-outline:emoji-happy
+                </FuseSvgIcon>
+              </IconButton>
+
+              <IconButton className="" type="submit" size="large">
+                <FuseSvgIcon className="text-24" color="action">
+                  heroicons-outline:paper-clip
+                </FuseSvgIcon>
+              </IconButton> */}
+
+              <InputBase
+                autoFocus={false}
+                id="message-input"
+                className="flex-1 flex grow shrink-0 h-44 mx-8 px-16 border-2 rounded-full"
+                placeholder="Type your message"
+                onChange={onInputChange}
+                value={messageText}
+                sx={{ backgroundColor: 'background.paper' }}
+              />
+              <IconButton
+                disabled={messageText == '' ? true : false}
+                className="disabled:opacity-30"
+                type="submit"
+                size="large"
+              >
+                <FuseSvgIcon className="rotate-90" color="action">
+                  heroicons-outline:paper-airplane
+                </FuseSvgIcon>
+              </IconButton>
+            </div>
+          </Paper>
         </div>
       </div>
     </>

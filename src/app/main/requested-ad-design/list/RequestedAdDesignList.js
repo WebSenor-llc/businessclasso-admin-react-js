@@ -73,7 +73,7 @@ function RequestedAdDesignList() {
     };
 
     function handleChat(rowData) {
-        navigate('/apps/chat/')
+        navigate('/apps/chat/' + rowData?.session_id)
     }
 
     const onGetTableData = (childData) => {

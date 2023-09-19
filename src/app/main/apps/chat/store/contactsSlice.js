@@ -16,11 +16,18 @@ export const { selectAll: selectContacts, selectById: selectContactById } =
 
 const contactsSlice = createSlice({
   name: 'chatApp/contacts',
-  initialState: contactsAdapter.getInitialState({}),
-  reducers: {},
+  initialState: contactsAdapter.getInitialState({
+    selectedContact: null
+  }),
+  reducers: {
+    setSelectedContact: (state, action) => {
+      state.selectedContact = action.payload
+    }
+  },
   extraReducers: {
     [getContacts.fulfilled]: contactsAdapter.setAll,
   },
 });
 
+export const { setSelectedContact } = contactsSlice.actions
 export default contactsSlice.reducer;

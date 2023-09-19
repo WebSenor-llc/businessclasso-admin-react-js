@@ -1,34 +1,57 @@
 import FuseScrollbars from '@fuse/core/FuseScrollbars';
-import FuseUtils from '@fuse/utils';
 import Input from '@mui/material/Input';
 import List from '@mui/material/List';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { motion } from 'framer-motion';
-import { useContext, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
 import { lighten } from '@mui/material/styles';
 import ContactListItem from './ContactListItem';
-import { getChat } from '../../store/chatSlice';
-import { selectContacts } from '../../store/contactsSlice';
 import { selectChats } from '../../store/chatsSlice';
 import ContactAvatar from '../../ContactAvatar';
 import MainSidebarMoreMenu from './MainSidebarMoreMenu';
 import { ChatAppContext } from '../../ChatApp';
-import { selectUser } from '../../store/userSlice';
+import apiService from 'src/app/services/apiService/apiService';
+import FuseLoading from '@fuse/core/FuseLoading';
 
-function MainSidebar(props) {
+const container = {
+  show: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0 },
+};
+
+function MainSidebar() {
+  const [chatList, setChatList] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [searchText, setSearchText] = useState('');
+  const { user } = useSelector((state) => state.auth)
   const { setUserSidebarOpen } = useContext(ChatAppContext);
 
-  const dispatch = useDispatch();
-  const contacts = useSelector(selectContacts);
-  const chats = useSelector(selectChats);
-  const user = useSelector(selectUser);
+  const getChatListData = () => {
+    setLoading(true)
+    apiService.getConversations().then(res => {
+      if (res?.data) {
+        setChatList(res?.data)
+      }
+    })
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false))
+  }
 
-  const [searchText, setSearchText] = useState('');
+  useEffect(() => {
+    getChatListData()
+  }, [])
 
   function handleSearchText(event) {
     setSearchText(event.target.value);
@@ -54,13 +77,12 @@ function MainSidebar(props) {
               role="button"
               tabIndex={0}
             >
-              <ContactAvatar className="relative" contact={user} />
-              <Typography className="mx-16 font-medium">{user.name}</Typography>
+              <ContactAvatar myself className="relative" contact={user} />
+              <Typography className="mx-16 font-medium capitalize">{user?.data?.displayName}</Typography>
             </div>
           )}
-
-          <MainSidebarMoreMenu className="-mx-16" />
         </div>
+
         {useMemo(
           () => (
             <Paper className="flex p-4 items-center w-full px-16 py-4 border-1 h-40 rounded-full shadow-none">
@@ -85,90 +107,41 @@ function MainSidebar(props) {
         )}
       </Box>
 
-      <FuseScrollbars className="overflow-y-auto flex-1">
-        <List className="w-full">
-          {useMemo(() => {
-            function getFilteredArray(arr, _searchText) {
-              if (_searchText.length === 0) {
-                return arr;
-              }
-              return FuseUtils.filterArrayByString(arr, _searchText);
-            }
+      {loading ? (
+        <FuseLoading />
+      ) : (
+        <FuseScrollbars className="overflow-y-auto flex-1">
+          <List className="w-full">
+            <motion.div
+              className="flex flex-col shrink-0"
+              variants={container}
+              initial="hidden"
+              animate="show"
+            >
+              {chatList?.length > 0 && (
+                <motion.div variants={item}>
+                  <Typography className="font-medium text-20 px-32 py-24" color="secondary.main">
+                    Chats
+                  </Typography>
+                </motion.div>
+              )}
 
-            const chatListContacts =
-              contacts.length > 0 && chats.length > 0
-                ? chats.map((_chat) => ({
-                    ..._chat,
-                    ...contacts.find((_contact) => _contact.id === _chat.contactId),
-                  }))
-                : [];
-            const filteredContacts = getFilteredArray([...contacts], searchText);
-            const filteredChatList = getFilteredArray([...chatListContacts], searchText);
-
-            const container = {
-              show: {
-                transition: {
-                  staggerChildren: 0.1,
-                },
-              },
-            };
-
-            const item = {
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0 },
-            };
-
-            return (
-              <motion.div
-                className="flex flex-col shrink-0"
-                variants={container}
-                initial="hidden"
-                animate="show"
-              >
-                {filteredChatList.length > 0 && (
-                  <motion.div variants={item}>
-                    <Typography className="font-medium text-20 px-32 py-24" color="secondary.main">
-                      Chats
-                    </Typography>
-                  </motion.div>
-                )}
-
-                {filteredChatList.map((contact, index) => (
-                  <motion.div variants={item} key={contact.id}>
-                    <div className={clsx(filteredChatList.length !== index + 1 && 'border-b-1')}>
+              {chatList?.map((contact, index) => (
+                  <motion.div variants={item} key={index}>
+                    <div className={clsx(chatList.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem
                         chat
                         contact={contact}
-                        onContactClick={(contactId) => dispatch(getChat(contactId))}
+                        // onContactClick={(contactId) => dispatch(getChat(contactId))}
                       />
                     </div>
                   </motion.div>
                 ))}
-
-                {filteredContacts.length > 0 && (
-                  <motion.div variants={item}>
-                    <Typography className="font-medium text-20 px-32 py-24" color="secondary.main">
-                      Contacts
-                    </Typography>
-                  </motion.div>
-                )}
-
-                {filteredContacts.map((contact, index) => (
-                  <motion.div variants={item} key={contact.id}>
-                    <div className={clsx(filteredContacts.length !== index + 1 && 'border-b-1')}>
-                      <ContactListItem
-                        contact={contact}
-                        onContactClick={(contactId) => dispatch(getChat(contactId))}
-                      />
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            );
-          }, [contacts, chats, searchText, dispatch])}
-        </List>
-      </FuseScrollbars>
-    </div>
+            </motion.div>
+          </List>
+        </FuseScrollbars >
+      )}
+    </div >
   );
 }
 

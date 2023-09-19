@@ -148,12 +148,6 @@ const navigationConfig = [
             ],
           },
           {
-            id: "advertisement.ad-design",
-            title: "Requested Ad Design",
-            type: "item",
-            url: "/apps/requested-ad-design/list",
-          },
-          {
             id: "advertisement.adv",
             title: "Draft Ads",
             type: "item",
@@ -194,6 +188,12 @@ const navigationConfig = [
             title: "Ad History",
             type: "item",
             url: "/apps/ad-history/list",
+          },
+          {
+            id: "advertisement.ad-design",
+            title: "Requested Ad Design",
+            type: "item",
+            url: "/apps/requested-ad-design/list",
           },
         ],
       },
