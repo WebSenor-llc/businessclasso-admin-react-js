@@ -35,11 +35,7 @@ function ImageVideoMessage({ data }) {
                     }}
                 >
                     <video
-                        src={
-                            item?.banner_id
-                                ? item?.url
-                                : URL.createObjectURL(item)
-                        }
+                        src={data?.message}
                         controls={false}
                         className="h-full w-full rounded-md ml-4"
                     ></video>
