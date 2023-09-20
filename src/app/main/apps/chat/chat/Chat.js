@@ -18,10 +18,10 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import TextMessage from './message-type/TextMessage';
 import ImageMessage from './message-type/ImageMessage';
 
-const StyledMessageRow = styled('div')(({ theme }) => ({
+const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
   '&.contact': {
     '& .bubble': {
-      backgroundColor: theme.palette.secondary.light,
+      backgroundColor: contentType == 'text' ? theme.palette.secondary.light : '',
       color: theme.palette.secondary.contrastText,
       borderTopLeftRadius: 5,
       borderBottomLeftRadius: 5,
@@ -47,7 +47,7 @@ const StyledMessageRow = styled('div')(({ theme }) => ({
 
     '& .bubble': {
       marginLeft: 'auto',
-      backgroundColor: theme.palette.primary.light,
+      backgroundColor: contentType == 'text' ? theme.palette.primary.light : '',
       color: theme.palette.primary.contrastText,
       borderTopLeftRadius: 20,
       borderBottomLeftRadius: 20,
@@ -191,9 +191,14 @@ function Chat(props) {
               tabIndex={0}
             >
               <ContactAvatar className="relative mx-8" contact={activeContactData} />
-              <Typography color="inherit" className="text-16 font-semibold px-4">
-                {activeContactData?.name}
-              </Typography>
+              <div className="px-4">
+                <Typography color="inherit" className="text-16 font-semibold capitalize">
+                  {activeContactData?.name}
+                </Typography>
+                <Typography color="GrayText" className="text-sm font-medium">
+                  {activeContactData?.email}
+                </Typography>
+              </div>
             </div>
           </div>
           {/* <ChatMoreMenu className="-mx-8" /> */}
@@ -212,6 +217,7 @@ function Chat(props) {
                     return (
                       <StyledMessageRow
                         key={i}
+                        contentType={item?.content_type}
                         className={clsx(
                           'flex flex-col grow-0 shrink-0 items-start justify-end relative px-16 pb-4',
                           item?.user?._id == user?.data?.id ? "me" : "contact"
