@@ -2,7 +2,6 @@ import { lighten, styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
-import formatDistanceToNow from 'date-fns/formatDistanceToNow';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import InputBase from '@mui/material/InputBase';
@@ -16,7 +15,7 @@ import { ChatAppContext } from '../ChatApp';
 import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import TextMessage from './message-type/TextMessage';
-import ImageMessage from './message-type/ImageMessage';
+import ImageVideoMessage from './message-type/ImageVideoMessage';
 
 const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
   '&.contact': {
@@ -228,16 +227,10 @@ function Chat(props) {
                             <TextMessage data={item} />
                           )}
 
-                          {item?.content_type == 'image' && (
-                            <ImageMessage data={item} />
-                          )}
-
-                          {/* <Typography
-                            className="time absolute hidden w-full text-11 mt-8 -mb-24 ltr:left-0 rtl:right-0 bottom-0 whitespace-nowrap"
-                            color="text.secondary"
-                          >
-                            {formatDistanceToNow(new Date(item?.createdAt), { addSuffix: true })}
-                          </Typography> */}
+                          {(item?.content_type == 'image' || item?.content_type == 'video')
+                            && (
+                              <ImageVideoMessage data={item} />
+                            )}
                         </div>
                       </StyledMessageRow>
                     );

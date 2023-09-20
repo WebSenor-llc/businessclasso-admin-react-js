@@ -44,7 +44,7 @@ function ContactListItem(props) {
           primary: 'font-medium text-14 capitalize',
           secondary: 'truncate',
         }}
-        primary={contact?.name}
+        primary={contact?.name + ` #${contact?.session?.item_id}`}
         secondary={contact?.email}
       />
 

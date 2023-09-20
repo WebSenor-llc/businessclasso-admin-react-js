@@ -1,5 +1,7 @@
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import { Box, Button, Typography, lighten } from "@mui/material"
+import { showMessage } from "app/store/fuse/messageSlice"
+import store from "app/store/index"
 
 function UploadSample({ setValue, watch, setSampleBanners, sampleBanners, errors }) {
     const handleFileChange = (e) => {
@@ -9,9 +11,13 @@ function UploadSample({ setValue, watch, setSampleBanners, sampleBanners, errors
                 setValue("sampleBanners", [e.target.files[0]])
             } else {
                 const temp = [...sampleBanners]
-                temp.push(e.target.files[0])
-                setSampleBanners(temp)
-                setValue("sampleBanners", temp)
+                if (temp.length < 3) {
+                    temp.push(e.target.files[0])
+                    setSampleBanners(temp)
+                    setValue("sampleBanners", temp)
+                } else {
+                    store.dispatch(showMessage({ message: "Only 3 design you can upload.", variant: 'error' }))
+                }
             }
         }
     }

@@ -217,7 +217,7 @@ function RequestedAdDesignForm() {
                                                     <video
                                                         src={item}
                                                         controls={false}
-                                                        className="h-[250px] w-[250px] rounded-md ml-4"
+                                                        className="h-[250px] rounded-md ml-4"
                                                     ></video>
                                                 ) : (
                                                     <img
