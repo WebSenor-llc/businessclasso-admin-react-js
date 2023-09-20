@@ -102,10 +102,9 @@ function RequestedAdDesignForm() {
         }
 
         if (sampleBanners?.length) {
-            _form.append("file", sampleBanners[0])
-            // sampleBanners?.map((item, index) => {
-            //     _form.append(`file[${index}]`, item)
-            // })
+            sampleBanners?.map((item, index) => {
+                _form.append(`file[${index}]`, item)
+            })
         }
 
         apiService.updateRequestedAd(_form).then(res => {

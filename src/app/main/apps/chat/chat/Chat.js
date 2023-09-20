@@ -206,7 +206,7 @@ function Chat(props) {
       </Box>
 
       <div className="flex flex-auto h-full min-h-0 w-full">
-        <div className={clsx('flex flex-1 z-10 flex-col relative', props.className)}>
+        <div className={clsx('flex flex-1 z-10 flex-col relative pb-[5rem]', props.className)}>
           {loading ? (
             <FuseLoading />
           ) : (
@@ -232,12 +232,12 @@ function Chat(props) {
                             <ImageMessage data={item} />
                           )}
 
-                          <Typography
+                          {/* <Typography
                             className="time absolute hidden w-full text-11 mt-8 -mb-24 ltr:left-0 rtl:right-0 bottom-0 whitespace-nowrap"
                             color="text.secondary"
                           >
                             {formatDistanceToNow(new Date(item?.createdAt), { addSuffix: true })}
-                          </Typography>
+                          </Typography> */}
                         </div>
                       </StyledMessageRow>
                     );
@@ -260,7 +260,7 @@ function Chat(props) {
             }}
           >
             <div className="flex items-center relative">
-              {/* <IconButton className="" type="submit" size="large">
+              <IconButton className="" type="submit" size="large">
                 <FuseSvgIcon className="text-24" color="action">
                   heroicons-outline:emoji-happy
                 </FuseSvgIcon>
@@ -270,7 +270,7 @@ function Chat(props) {
                 <FuseSvgIcon className="text-24" color="action">
                   heroicons-outline:paper-clip
                 </FuseSvgIcon>
-              </IconButton> */}
+              </IconButton>
 
               <InputBase
                 autoFocus={false}
