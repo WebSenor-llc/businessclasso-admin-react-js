@@ -13,7 +13,7 @@ function ImageMessage({ data }) {
                 data={previewData}
             />
 
-            <div className="h-[300px] cursor-pointer"
+            <div className="h-[300px] w-[70%] cursor-pointer"
                 onClick={() => {
                     setPreviewData({ type: "Image", url: data?.message })
                     setShowPreview(true)

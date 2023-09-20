@@ -13,6 +13,8 @@ import store from "app/store/index"
 import { showMessage } from "app/store/fuse/messageSlice"
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
+import UploadSample from "./UploadSample"
+import UploadFinalBanner from "./UploadFinalBanner"
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -27,6 +29,7 @@ function RequestedAdDesignForm() {
     const [showPreview, setShowPreview] = useState(false)
     const [previewData, setPreviewData] = useState(null)
     const [noDataFound, setNoDataFound] = useState(false)
+    const [finalBanners, setFinalBanners] = useState([])
     const [sampleBanners, setSampleBanners] = useState([])
     const { handleSubmit, setValue, control, watch, formState: { errors } }
         = useForm({
@@ -34,7 +37,9 @@ function RequestedAdDesignForm() {
             defaultValues: {
                 banners: [],
                 sampleBanners: [],
-                isInProcess: false,
+                finalBanners: [],
+                isUploadSample: false,
+                isFinalSample: false,
                 ad_type: { id: "", label: "" },
                 status: { id: "", label: "" },
             },
@@ -57,8 +62,11 @@ function RequestedAdDesignForm() {
                 setValue("final_cost", res?.data?.final_cost)
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
                 setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
-                if (res?.data?.status == 'Inprocess') {
-                    setValue("isInProcess", true)
+                if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
+                    setValue("isUploadSample", true)
+                }
+                if (res?.data?.status == 'Design_Accept') {
+                    setValue("isFinalSample", true)
                 }
             }
         })
@@ -70,39 +78,28 @@ function RequestedAdDesignForm() {
         getAdDesignDetails()
     }, [])
 
-    const handleFileChange = (e) => {
-        if (e.target.files[0]) {
-            if (watch("ad_type")?.id == 'Video') {
-                setSampleBanners([e.target.files[0]])
-                setValue("sampleBanners", [e.target.files[0]])
-            } else {
-                const temp = [...sampleBanners]
-                temp.push(e.target.files[0])
-                setSampleBanners(temp)
-                setValue("sampleBanners", temp)
-            }
-        }
-    }
-
-    const handleRemoveBanners = (index) => {
-        const updated = sampleBanners.filter((item, key) => index != key && item)
-        setValue("sampleBanners", updated)
-        setSampleBanners(updated)
-    }
 
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData()
         _form.append('id', id)
         _form.append('final_cost', data?.final_cost)
-        if (data?.isInProcess) {
+        if (data?.isUploadSample) {
             _form.append('status', "Upload")
+        } else if (data?.isFinalSample) {
+            _form.append('status', "Final_Design_Uploaded")
         } else {
             _form.append('status', data?.status?.id)
         }
 
         if (sampleBanners?.length) {
             sampleBanners?.map((item, index) => {
+                _form.append(`file[${index}]`, item)
+            })
+        }
+
+        if (finalBanners?.length) {
+            finalBanners?.map((item, index) => {
                 _form.append(`file[${index}]`, item)
             })
         }
@@ -247,7 +244,7 @@ function RequestedAdDesignForm() {
                                             }}
                                             value={value}
                                             options={status_options}
-                                            disabled={watch("isInProcess") ? true : false}
+                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
@@ -271,7 +268,7 @@ function RequestedAdDesignForm() {
                                             label="Final Cost"
                                             type="number"
                                             variant="outlined"
-                                            disabled={watch("isInProcess") ? true : false}
+                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
                                             error={errors?.final_cost || ""}
                                             helperText={errors?.final_cost?.message || ""}
                                         />
@@ -279,83 +276,21 @@ function RequestedAdDesignForm() {
                                 />
                             </div>
 
-                            {watch("isInProcess") && (
-                                <>
-                                    <Typography className="mx-4 font-medium">Upload your sample here.</Typography>
-                                    <div className="mt-10">
-                                        <Box
-                                            sx={{
-                                                backgroundColor: (theme) =>
-                                                    theme.palette.mode === "light"
-                                                        ? lighten(theme.palette.background.default, 0.4)
-                                                        : lighten(theme.palette.background.default, 0.02),
-                                            }}
-                                            component="label"
-                                            htmlFor="button-file"
-                                            className="productImageUpload flex items-center justify-center relative 
-                                    min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
-                                    shadow hover:shadow-lg"
-                                        >
-                                            <input
-                                                accept={
-                                                    watch("ad_type")?.id !== "Video"
-                                                        ? "image/*"
-                                                        : "video/mp4,video/x-m4v,video/*"
-                                                }
-                                                className="hidden"
-                                                id="button-file"
-                                                type="file"
-                                                onChange={handleFileChange}
-                                            />
-                                            <FuseSvgIcon size={32} color="action">
-                                                heroicons-outline:upload
-                                            </FuseSvgIcon>
-                                        </Box>
-                                    </div>
-                                    <div className="flex items-center gap-10 flex-wrap">
-                                        {sampleBanners?.length > 0 &&
-                                            sampleBanners?.map((item, index) => {
-                                                return (
-                                                    <div key={index} className="relative">
-                                                        {watch("ad_type")?.id == "Video" ? (
-                                                            <video
-                                                                src={
-                                                                    item?.banner_id
-                                                                        ? item?.url
-                                                                        : URL.createObjectURL(item)
-                                                                }
-                                                                controls={false}
-                                                                className="h-[250px] rounded-md ml-4"
-                                                            ></video>
-                                                        ) : (
-                                                            <img
-                                                                src={
-                                                                    item?.banner_id
-                                                                        ? item?.url
-                                                                        : URL.createObjectURL(item)
-                                                                }
-                                                                className="h-[250px] w-[250px] rounded-md ml-4"
-                                                            />
-                                                        )}
+                            <UploadSample
+                                sampleBanners={sampleBanners}
+                                setSampleBanners={setSampleBanners}
+                                setValue={setValue}
+                                watch={watch}
+                                errors={errors}
+                            />
 
-                                                        <Button
-                                                            color="secondary"
-                                                            onClick={() => handleRemoveBanners(index)}
-                                                        >
-                                                            Remove
-                                                        </Button>
-                                                    </div>
-                                                );
-                                            })}
-                                    </div>
-                                </>
-                            )}
-
-                            {errors?.sampleBanners?.message && sampleBanners?.length == 0 && (
-                                <Typography className="text-red-600 text-sm">
-                                    {errors?.sampleBanners?.message}
-                                </Typography>
-                            )}
+                            <UploadFinalBanner
+                                finalBanners={finalBanners}
+                                setFinalBanners={setFinalBanners}
+                                setValue={setValue}
+                                watch={watch}
+                                errors={errors}
+                            />
                         </div>
                     )
                 }
