@@ -1,3 +1,4 @@
+import { Typography } from "@mui/material"
 import { useState } from "react"
 import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
 
@@ -25,6 +26,15 @@ function ImageMessage({ data }) {
                     className="w-full h-full rounded-md"
                 />
             </div>
+
+            {(data?.item_data?.status == 'Design_Accept' ||
+                data?.item_data?.status == 'Design_Rejected') && (
+                    <Typography className="mt-5 italic text-gray-600 font-semibold">
+                        This design has been
+                        {data?.item_data?.status == 'Design_Accept' ?
+                            " accepted." : " rejected."}
+                    </Typography>
+                )}
         </>
     )
 }

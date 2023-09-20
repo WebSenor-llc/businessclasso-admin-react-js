@@ -2,7 +2,7 @@ import FuseLoading from "@fuse/core/FuseLoading"
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { yupResolver } from "@hookform/resolvers/yup"
-import { Autocomplete, Box, Button, TextField, Typography, lighten } from "@mui/material"
+import { Autocomplete, TextField } from "@mui/material"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { useNavigate, useParams } from "react-router-dom"
@@ -11,7 +11,6 @@ import apiService from "src/app/services/apiService/apiService"
 import { schema } from "./schema"
 import store from "app/store/index"
 import { showMessage } from "app/store/fuse/messageSlice"
-import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
 import UploadSample from "./UploadSample"
 import UploadFinalBanner from "./UploadFinalBanner"
@@ -65,7 +64,7 @@ function RequestedAdDesignForm() {
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
                     setValue("isUploadSample", true)
                 }
-                if (res?.data?.status == 'Design_Accept') {
+                if (res?.data?.status == 'Complete_Payment') {
                     setValue("isFinalSample", true)
                 }
             }
