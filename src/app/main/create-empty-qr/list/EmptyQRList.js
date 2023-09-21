@@ -7,23 +7,38 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 
 const cols = [
     {
-        id: "user.name",
+        id: "id",
         align: "left",
         disablePadding: false,
-        label: "User Name",
+        label: "Id",
         sort: false,
         showInFilter: true,
     },
     {
-        id: "action",
+        id: "image_src",
         align: "left",
         disablePadding: false,
-        label: "Action",
+        label: "QR Image",
         sort: false,
-        isAction: true,
-        showInFilter: false,
+        showInFilter: true,
+        isImageSrc: true,
     },
-
+    {
+        id: "store_id",
+        align: "left",
+        disablePadding: false,
+        label: "Store Id",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Created At",
+        sort: false,
+        showInFilter: true,
+    },
 ];
 
 function EmptyQRList() {

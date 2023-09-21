@@ -2511,35 +2511,15 @@ function ListTable(props) {
                                                                 className="p-4 cursor-pointer md:p-4"
                                                                 component="th"
                                                                 scope="row"
-                                                                // onClick={() => onAccountRedirect(n, col)}
                                                               >
-                                                                {value ? (
-                                                                  <Visibility
-                                                                    id="view"
-                                                                    onClick={() =>
-                                                                      viewDoc(
-                                                                        value
-                                                                      )
-                                                                    }
-                                                                    className="mx-6 cursor-pointer"
-                                                                  />
-                                                                ) : (
-                                                                  " "
-                                                                )}
+                                                                <img 
+                                                                    src={value}
+                                                                    alt="" 
+                                                                    className="h-[40px] w-[40px]"
+                                                                 />
                                                               </TableCell>
                                                             </React.Fragment>
                                                           )}
-
-                                                          {/* {col.isImageSrc &&
-																														(value ? (
-																															<Visibility
-																																id="view"
-																																onClick={() => viewDoc(value)}
-																																className="ml-6 cursor-pointer"
-																															/>
-																														) : (
-																															'hii'
-																														))} */}
                                                         </React.Fragment>
                                                       )}
                                                     </React.Fragment>

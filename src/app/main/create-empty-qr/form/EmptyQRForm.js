@@ -8,6 +8,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup"
+import apiService from "src/app/services/apiService/apiService";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 const schema = yup.object().shape({
     total_qr: yup.string().required("Number of QR is required.")
@@ -30,7 +33,12 @@ function EmptyQRForm() {
     const onSubmit = (data) => {
         setLoading(true)
         apiService.createQr(data).then(res => {
-            console.log(res)
+            if (res?.code == 200) {
+                store.dispatch(
+                    showMessage({ message: 'QR created successfully', variant: 'success' })
+                )
+                navigate('/apps/create-empty-qr/list')
+            }
         })
             .catch(error => console.log(error))
             .finally(() => setLoading(false))

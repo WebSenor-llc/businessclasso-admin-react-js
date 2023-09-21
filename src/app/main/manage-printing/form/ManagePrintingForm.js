@@ -1,45 +1,52 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon/FuseSvgIcon";
-import {
-    FuseAutoCompleteFormsy,
-    SelectFormsy,
-    TextFieldFormsy,
-} from "@fuse/core/formsy";
-import { MenuItem, TextField } from "@mui/material";
-import { Box } from "@mui/system";
-import { lighten } from "@mui/material/styles";
-import Formsy from "formsy-react";
 import React, { useEffect, useState } from "react";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { useForm } from "@fuse/hooks";
 import apiService from "src/app/services/apiService/apiService";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate, useParams } from "react-router-dom";
+import { Controller, useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { ManagePrintingSchema } from "./schema";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import { Autocomplete, Box, TextField, Typography, lighten } from "@mui/material";
+import store from "app/store/index";
+
+const statusOptions = [{ id: 'Active', label: 'Active' }, { id: 'Inactive', label: 'Inactive' }]
 
 function ManagePrintingForm() {
-    const [loading, setLoading] = useState(false);
-    const [errors, setErrors] = useState(null);
+    const navigate = useNavigate()
     const { printing_id } = useParams();
-    const { form, setForm } = useForm({
-        title: "",
-        price: "0",
-        description: "",
-        status: "",
-    });
-    
+    const [banners, setBanners] = useState(null)
+    const [loading, setLoading] = useState(false);
+    const [isUpload, setIsUpload] = useState(false)
+    const [noDataFound, setNoDataFound] = useState(false)
+    const { handleSubmit, setValue, control, formState: { errors } }
+        = useForm({
+            mode: 'onChange',
+            defaultValues: {
+                banners: null,
+                status: { id: "Active", label: 'Active' }
+            },
+            resolver: yupResolver(ManagePrintingSchema)
+        })
+
     const getMasterPrintingDetails = () => {
         setLoading(true);
         apiService
             .getMasterPrinting(printing_id)
             .then((res) => {
                 if (res?.code === 200) {
-                    setForm({
-                        title: res?.data?.title || "",
-                        price: res?.data?.price || "",
-                        description: res?.data?.description || "",
-                        status: res?.data?.status,
-                    });
+                    if (!res?.data) {
+                        setNoDataFound(true)
+                    }
+                    setBanners(res?.data?.image_src)
+                    setValue('title', res?.data?.title)
+                    setValue("price", res?.data?.price)
+                    setValue("banners", res?.data?.image_src)
+                    setValue("description", res?.data?.description)
+                    setValue("status", { id: res?.data?.status, label: res?.data?.status })
                 }
             })
             .finally(() => setLoading(false));
@@ -51,174 +58,204 @@ function ManagePrintingForm() {
         }
     }, []);
 
-    const handleChange = (e) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
-    };
-
-    const handleFileChange = (data) => {
-        // console.log(data?.target?.files[0]?.name);
-        setForm({ ...form, ["file"]: data?.target?.files[0] });
-    };
-
-    const handleSubmit = async () => {
-        const _form = new FormData();
-
-        for (const value in form) {
-
-            _form.append(value, form[value]);
-
+    const handleFileChange = (e) => {
+        if (e.target.files[0]) {
+            const file = e.target.files[0]
+            setBanners(file)
+            setIsUpload(true)
+            setValue("banners", file)
         }
+    }
 
+    const onSubmit = (data) => {
+        setLoading(true)
+        const _form = new FormData();
+        _form.append('title', data?.title)
+        _form.append('price', data?.price)
+        _form.append('status', data?.status?.id)
+        if (isUpload) {
+            _form.append('file', banners)
+        }
+        if (data?.description) {
+            _form.append('description', data?.description)
+        }
         if (printing_id) {
             _form.append("_method", "PUT");
-
-            await apiService
+            apiService
                 .updateMasterPrinting(printing_id, _form)
                 .then((res) => {
-                    if (res.code === 200) {
+                    if (res?.code == 200) {
                         navigate("/apps/manage-printing/list");
-                        dispatch(
+                        store.dispatch(
                             showMessage({
-                                message: "Master printing updated successfully",
+                                message: res?.message,
                                 variant: "success",
                             })
                         );
                     }
                 })
-                .catch((error) => {
-                    if (error.code === 422) {
-                        setErrors(error.errors);
-                    }
-                })
+                .catch((error) => console.log(error))
                 .finally(() => setLoading(false));
         } else {
-            await apiService
+            apiService
                 .addMasterPrinting(_form)
                 .then((res) => {
-                    if (res.code === 200) {
+                    if (res?.code == 200) {
                         navigate("/apps/manage-printing/list");
-                        dispatch(
+                        store.dispatch(
                             showMessage({
-                                message: "Master printing created successfully",
+                                message: res?.message,
                                 variant: "success",
                             })
                         );
                     }
                 })
-                .catch((error) => {
-                    if (error.code === 422) {
-                        setErrors(error.errors);
-                    }
-                })
+                .catch((error) => console.log(error))
                 .finally(() => setLoading(false));
         }
     };
 
-    return (
-        <FusePageCarded
-            classes={{
-                content: "flex",
-                contentCard: "overflow-hidden",
-                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-            }}
-            header={
-                <CommonFormHeader
-                    redirectUrl={"/apps/manage-printing/list"}
-                    title={"Printing"}
-                    id={printing_id}
-                    handleSubmit={handleSubmit}
-                />
-            }
-            content={
-                loading ? (
-                    <FuseLoading />
-                ) : (
-                    <div className="p-16 sm:p-24 max-w-3xl">
-                        <Formsy
-                            onValidSubmit={handleSubmit}
-                            className="flex flex-col justify-center w-full"
-                        >
-                            <div className="grid gap-10 lg:grid-cols-2">
-                                <TextFieldFormsy
-                                    label="Title"
-                                    className="mx-4 mt-8 mb-16"
+    return noDataFound ? (
+        <FuseNoDataFound title="Data" />
+    ) : (
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <FusePageCarded
+                classes={{
+                    content: "flex",
+                    contentCard: "overflow-hidden",
+                    header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+                }}
+                header={
+                    <CommonFormHeader
+                        redirectUrl={"/apps/manage-printing/list"}
+                        title={"Printing"}
+                        id={printing_id}
+                        loading={loading}
+                    />
+                }
+                content={
+                    loading ? (
+                        <FuseLoading />
+                    ) : (
+                        <div className="p-16 sm:p-24 max-w-3xl">
+                            <div className="grid lg:grid-cols-2 gap-10">
+                                <Controller
                                     name="title"
-                                    value={form?.title}
-                                    onChange={handleChange}
-                                    variant="outlined"
-                                    required
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            className="mx-4 mt-8 mb-16 w-full"
+                                            type="text"
+                                            label="Title"
+                                            error={errors?.title?.message || ""}
+                                            helperText={errors?.title?.message || ""}
+                                        />
+                                    )}
                                 />
 
-                                <TextField
-                                    label="Price"
-                                    type="number"
-                                    className="mx-4 mt-8 mb-16"
+                                <Controller
                                     name="price"
-                                    options={""}
-                                    variant="outlined"
-                                    value={form?.price}
-                                    onChange={handleChange}
-                                    required
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            className="mx-4 mt-8 mb-16 w-full"
+                                            type="number"
+                                            label="Price"
+                                            error={errors?.price?.message || ""}
+                                            helperText={errors?.price?.message || ""}
+                                        />
+                                    )}
                                 />
 
-                                <SelectFormsy
-                                    className="mx-4 mt-8 mb-20"
+                                <Controller
                                     name="status"
-                                    label="Status"
-                                    variant="outlined"
-                                    required
-                                    onChange={(e) =>
-                                        setForm({ ...form, ["status"]: e.target.value })
-                                    }
-                                    value={form?.status}
-                                    serverError={errors?.status}
-                                >
-                                    <MenuItem value="Active">Active</MenuItem>
-                                    <MenuItem value="Inactive">Inactive</MenuItem>
-                                </SelectFormsy>
-
-                                <TextField
-                                    label="Description"
-                                    className="mx-4 mt-8 mb-16"
-                                    name="description"
-                                    options={""}
-                                    variant="outlined"
-                                    onChange={handleChange}
-                                    value={form?.description}
-                                    required
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            className="mx-4 mt-8 mb-16"
+                                            onChange={(event, item) => {
+                                                onChange(item);
+                                            }}
+                                            value={value}
+                                            options={statusOptions}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label="Status"
+                                                    error={errors?.status || ""}
+                                                    helperText={errors?.status?.id?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                    )}
                                 />
 
-                                <Box
-                                    sx={{
-                                        backgroundColor: (theme) =>
-                                            theme.palette.mode === "light"
-                                                ? lighten(theme.palette.background.default, 0.4)
-                                                : lighten(theme.palette.background.default, 0.02),
-                                    }}
-                                    component="label"
-                                    htmlFor="button-file"
-                                    className="productImageUpload flex items-center justify-center relative 
-                min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
-                shadow hover:shadow-lg"
-                                >
-                                    <input
-
-                                        className="hidden"
-                                        id="button-file"
-                                        type="file"
-                                        name="file"
-                                        onChange={(e) => handleFileChange(e)}
-                                    />
-                                    <FuseSvgIcon size={32} color="action">
-                                        heroicons-outline:upload
-                                    </FuseSvgIcon>
-                                </Box>
+                                <Controller
+                                    name="description"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            className="mx-4 mt-8 mb-16 w-full"
+                                            type="text"
+                                            label="Description"
+                                            error={errors?.description?.message || ""}
+                                            helperText={errors?.description?.message || ""}
+                                        />
+                                    )}
+                                />
                             </div>
-                        </Formsy>
-                    </div>
-                )
-            }
-        />
+
+                            <Box
+                                sx={{
+                                    backgroundColor: (theme) =>
+                                        theme.palette.mode === "light"
+                                            ? lighten(theme.palette.background.default, 0.4)
+                                            : lighten(theme.palette.background.default, 0.02),
+                                }}
+                                component="label"
+                                htmlFor="button-file"
+                                className="productImageUpload flex items-center justify-center relative 
+                                min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
+                                shadow hover:shadow-lg"
+                            >
+                                <input
+                                    accept="image/*"
+                                    className="hidden"
+                                    id="button-file"
+                                    type="file"
+                                    onChange={handleFileChange}
+                                />
+                                <FuseSvgIcon size={32} color="action">
+                                    heroicons-outline:upload
+                                </FuseSvgIcon>
+                            </Box>
+
+                            {banners && (
+                                <div className="h-[250px] w-[250px]">
+                                    <img
+                                        src={printing_id ? banners : URL.createObjectURL(banners)}
+                                        className="w-full h-full rounded-md"
+                                    />
+                                </div>
+                            )}
+
+                            {!banners && errors?.banners && (
+                                <Typography className="mt-2 text-sm text-red-600">
+                                    {errors?.banners?.message}
+                                </Typography>
+                            )}
+                        </div>
+                    )
+                }
+            />
+        </form>
     );
 }
 

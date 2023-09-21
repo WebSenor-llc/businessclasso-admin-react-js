@@ -1310,13 +1310,7 @@ class ApiService extends FuseUtils.EventEmitter {
     return new Promise((resolve, reject) => {
       http.post("master-printing", form).then((response) => {
         if (response.code === 200) {
-          resolve(response);
-          store.dispatch(
-            showMessage({
-              message: "Printing Created Successfully",
-              variant: "success",
-            })
-          );
+          resolve(response.data);
         } else if (response.code === 504) {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
@@ -1490,13 +1484,7 @@ class ApiService extends FuseUtils.EventEmitter {
     return new Promise((resolve, reject) => {
       http.post("master-printing/" + id, form).then((response) => {
         if (response.code === 200) {
-          resolve(response);
-          store.dispatch(
-            showMessage({
-              message: "Master printing Update Successfully",
-              variant: "success",
-            })
-          );
+          resolve(response.data);
         } else if (response.code === 504) {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
