@@ -15,7 +15,7 @@ function ImageVideoMessage({ data }) {
             />
 
             {data?.content_type == 'image' ? (
-                <div className="h-[300px] w-[70%] cursor-pointer leading-tight whitespace-pre-wrap"
+                <div className="h-[300px] cursor-pointer leading-tight whitespace-pre-wrap"
                     onClick={() => {
                         setPreviewData({ type: "Image", url: data?.message })
                         setShowPreview(true)

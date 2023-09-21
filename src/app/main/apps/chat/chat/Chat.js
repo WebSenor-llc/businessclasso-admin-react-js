@@ -156,6 +156,15 @@ function Chat(props) {
 
       apiService.sendChat(activeContactData?.session?.id, _form).then(res => {
         if (res?.data) {
+          const newMsg = {
+            content_type: "text",
+            message: messageText,
+            message_type: "chat",
+            text: messageText,
+            type: user?.data?.id,
+            user: { _id: user?.data?.id, name: "Admin" },
+          }
+          setChats((prev) => [...prev, newMsg])
           setMessageText('')
         }
       })
