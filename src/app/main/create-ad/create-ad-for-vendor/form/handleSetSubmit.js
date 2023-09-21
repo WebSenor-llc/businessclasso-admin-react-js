@@ -1,0 +1,285 @@
+
+function handleSetSubmit(data, event, selectedGender) {
+    const _form = new FormData()
+
+    selectedGender?.map((item, index) => {
+        if (item?.id && !item?.primary_key) {
+            _form.append(`gender[${index}]`, item?.id);
+        }
+    });
+
+    const other_platforms = [];
+
+    const view_prepaid_commission = {
+        admin_fee: data?.admin_fee,
+        agent_fee: data?.agent_fee,
+        customer_commission: data?.customer_commission,
+        commission_per_view: data?.commission
+    }
+    const view_prepaid_platform = {
+        action: 'view',
+        platform_name: data?.ad_type?.id,
+        link: '',
+        quantity: data?.viewers,
+        amount: data?.total_budget,
+        ads_type: 'Prepaid',
+        commission: data?.commission,
+        commission_percentage: JSON.stringify(view_prepaid_commission),
+        primary_key: data?.view_ad_prepaid_primary_key,
+    }
+    other_platforms.push(view_prepaid_platform)
+
+    const view_postpaid_commission = {
+        admin_fee: data?.view_ad?.admin_fee,
+        agent_fee: data?.view_ad?.agent_fee,
+        customer_commission: data?.view_ad?.customer_commission,
+        commission_per_view: data?.view_ad?.rate
+    }
+    const view_postpaid_platform = {
+        action: 'view',
+        platform_name: data?.ad_type?.id,
+        link: '',
+        quantity: data?.view_ad?.qty,
+        amount: data?.view_ad?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.commission,
+        commission_percentage: JSON.stringify(view_postpaid_commission),
+        primary_key: data?.view_ad?.primary_key
+    }
+    other_platforms.push(view_postpaid_platform)
+
+    const share_commission = {
+        admin_fee: data?.share_ad?.admin_fee,
+        agent_fee: data?.share_ad?.agent_fee,
+        customer_commission: data?.share_ad?.customer_commission,
+        commission_per_view: data?.share_ad?.rate
+    }
+    const share_platform = {
+        action: 'share',
+        platform_name: data?.ad_type?.id,
+        link: '',
+        quantity: data?.share_ad?.qty,
+        amount: data?.share_ad?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.share_ad?.rate,
+        commission_percentage: JSON.stringify(share_commission),
+        primary_key: data?.share_ad?.primary_key
+    }
+    other_platforms.push(share_platform)
+
+    const support_type_platform = {
+        action: data?.support_type?.type,
+        platform_name: data?.support_type?.type,
+        link: '',
+        quantity: 0,
+        amount: 0,
+        ads_type: 'Postpaid',
+        commission: 0,
+        commission_percentage: null,
+        primary_key: data?.support_type?.primary_key
+    }
+    other_platforms.push(support_type_platform)
+
+    const action_one_commission = {
+        admin_fee: data?.action_one?.admin_fee,
+        agent_fee: data?.action_one?.agent_fee,
+        customer_commission: data?.action_one?.customer_commission,
+        commission_per_view: data?.action_one?.rate
+    }
+    const action_one_platform = {
+        action: data?.action_one?.type,
+        platform_name: data?.action_one?.type,
+        link: data?.action_one?.link,
+        quantity: data?.action_one?.qty,
+        amount: data?.action_one?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.action_one?.rate,
+        commission_percentage: JSON.stringify(action_one_commission),
+        primary_key: data?.action_one?.primary_key
+    }
+    other_platforms.push(action_one_platform)
+
+    const action_two_commission = {
+        admin_fee: data?.action_two?.admin_fee,
+        agent_fee: data?.action_two?.agent_fee,
+        customer_commission: data?.action_two?.customer_commission,
+        commission_per_view: data?.action_two?.rate
+    }
+    const action_two_platform = {
+        action: data?.action_two?.type,
+        platform_name: data?.action_two?.type,
+        link: data?.action_two?.link,
+        quantity: data?.action_two?.qty,
+        amount: data?.action_two?.amount,
+        ads_type: 'Postpaid',
+        commission: data?.action_two?.rate,
+        commission_percentage: JSON.stringify(action_two_commission),
+        primary_key: data?.action_two?.primary_key
+    }
+    other_platforms.push(action_two_platform)
+
+    const action_three_commission = {
+        admin_fee: data?.action_three?.admin_fee,
+        agent_fee: data?.action_three?.agent_fee,
+        customer_commission: data?.action_three?.customer_commission,
+        commission_per_view: data?.action_three?.rate
+    }
+    const action_three_platform = {
+        action: data?.action_three?.type,
+        platform_name: data?.action_three?.type,
+        link: data?.action_three?.link,
+        quantity: data?.action_three?.qty,
+        amount: data?.action_three?.rate,
+        ads_type: 'Postpaid',
+        commission: data?.action_three?.rate,
+        commission_percentage: JSON.stringify(action_three_commission),
+        primary_key: data?.action_three?.primary_key
+    }
+    other_platforms.push(action_three_platform)
+
+    if (event.nativeEvent.submitter.name == "draft") {
+        _form.append("status", "Draft");
+    } else {
+        _form.append('status', "Unpublish")
+    }
+
+    _form.append("store_id", data?.store_id?.id);
+    _form.append("campaign_name", data?.campaign_name);
+    _form.append("campaign_description", data?.campaign_description);
+    _form.append("captions", data?.captions);
+    _form.append("ad_type", data?.ad_type?.id);
+    _form.append("postpaid_budget", data?.postpaid_budget);
+    _form.append("start_date", data?.start_date);
+
+    if (data?.user_view_limit && data?.user_view_limit != 0) {
+        _form.append("total_budget", data?.user_budget);
+        _form.append('total_viewers', data?.user_view_limit)
+    } else {
+        _form.append("total_budget", data?.total_budget);
+        _form.append('total_viewers', data?.viewers)
+    }
+
+    if (data?.max_day_type == "date") {
+        _form.append("end_date", data?.end_date);
+        _form.append("ads_view_per_day", data?.total_days);
+    }
+    if (data?.total_days) {
+        _form.append("total_days", data?.total_days);
+    }
+    if (data?.view_limit) {
+        _form.append("view_limit", data?.view_limit);
+    }
+
+    if (data?.min_age && data?.max_age) {
+        _form.append("start_age", data?.min_age);
+        _form.append("end_age", data?.max_age);
+    }
+
+    if (data?.vendor_id?.id) {
+        _form.append("vendor_id", data?.vendor_id?.id);
+    }
+
+    data?.occupations?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`occupation[${index}]`, item?.id);
+        }
+    });
+    data?.religion?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`religion[${index}]`, item?.id);
+        }
+    });
+    data?.income_group?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`income_group[${index}]`, item?.id);
+        }
+    });
+    data?.interest?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`interests[${index}]`, item?.id);
+        }
+    });
+
+    data?.banners?.map((item, index) => {
+        if (!item?.banner_id) {
+            _form.append(`ad_file[${index}]`, item);
+        }
+    });
+
+    for (let i = 0; i < data?.selected_locations?.length; i++) {
+        if (!data?.selected_locations[i]?.values?.advertisement_id) {
+            _form.append(`advertising_locations[${i}][address_id]`, data?.selected_locations[i]?.id)
+            if (data?.selected_locations[i]?.values?.area) {
+                _form.append(
+                    `advertising_locations[${i}][area]`,
+                    data?.selected_locations[i]?.values?.area
+                );
+            }
+            if (data?.selected_locations[i]?.values?.pincode) {
+                _form.append(
+                    `advertising_locations[${i}][pincode]`,
+                    data?.selected_locations[i]?.values?.pincode
+                );
+            }
+            if (data?.selected_locations[i]?.values?.street_name) {
+                _form.append(
+                    `advertising_locations[${i}][street_name]`,
+                    data?.selected_locations[i]?.values?.street_name
+                );
+            }
+            if (data?.selected_locations[i]?.values?.shop_no) {
+                _form.append(
+                    `advertising_locations[${i}][shop_no]`,
+                    data?.selected_locations[i]?.values?.shop_no
+                );
+            }
+            if (data?.selected_locations[i]?.values?.tehsil) {
+                _form.append(
+                    `advertising_locations[${i}][tehsil]`,
+                    data?.selected_locations[i]?.values?.tehsil
+                );
+            }
+            if (data?.selected_locations[i]?.values?.city) {
+                _form.append(
+                    `advertising_locations[${i}][city]`,
+                    data?.selected_locations[i]?.values?.city
+                );
+            }
+            if (data?.selected_locations[i]?.values?.state) {
+                _form.append(
+                    `advertising_locations[${i}][state]`,
+                    data?.selected_locations[i]?.values?.state
+                );
+            }
+            if (data?.selected_locations[i]?.values?.country) {
+                _form.append(
+                    `advertising_locations[${i}][country]`,
+                    data?.selected_locations[i]?.values?.country
+                );
+            }
+        }
+    }
+
+    other_platforms?.map((item, index) => {
+        if (item?.amount > 0) {
+            _form.append(`advertising_platforms[${index}][link]`, item?.link);
+            _form.append(`advertising_platforms[${index}][action]`, item?.action);
+            _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
+            _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
+            _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
+            _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
+            _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
+            _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
+            if (item?.primary_key) {
+                _form.append(
+                    `advertising_platforms[${index}][advertising_platforms_id]`,
+                    item?.primary_key
+                );
+            }
+        }
+    })
+
+    return _form
+}
+
+export default handleSetSubmit

@@ -44,7 +44,8 @@ function VendorForm() {
   const [debounceTimeout, setDebounceTimeout] = useState(null);
   const {
     control, handleSubmit, setValue,
-    watch, formState: { errors } } = useForm({
+    watch, formState: { errors } }
+    = useForm({
       mode: "onChange",
       defaultValues,
       resolver: yupResolver(VendorSchema)
@@ -189,6 +190,7 @@ function VendorForm() {
             redirectUrl={"/apps/vendor/list"}
             title={"Vendor"}
             id={vendor_id}
+            loading={loading}
           />
         }
         content={

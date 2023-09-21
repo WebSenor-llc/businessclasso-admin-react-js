@@ -323,7 +323,12 @@ function ListTable(props) {
           setLoading(false);
           setLoadingMain(false);
         }
-      });
+      })
+      .catch(error => console.log(error))
+      .finally(() => {
+          setLoading(false);
+          setLoadingMain(false);
+      })
     } else {
       await ApiService.getProjects(
         props.resource,
@@ -377,7 +382,12 @@ function ListTable(props) {
           setLoading(false);
           setLoadingMain(false);
         }
-      });
+      })
+      .catch(error => console.log(error))
+      .finally(() => {
+          setLoading(false);
+          setLoadingMain(false);
+      })
     }
 
     // }

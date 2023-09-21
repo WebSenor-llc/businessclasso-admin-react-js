@@ -33,8 +33,10 @@ import AgentConfig from "../agent/agentConfig";
 import AdReportConfig from "../ad-report/adReportConfig";
 import MyEarningsConfig from "../my-earnings/myEarningsConfig";
 import RequestedAdDesignConfig from "../requested-ad-design/requestedAdDesignConfig";
+import CreateEmptyQRConfig from "../create-empty-qr/createEmptyQRConfig";
 
 const appsConfigs = [
+  CreateEmptyQRConfig,
   RequestedAdDesignConfig,
   MyEarningsConfig,
   AdReportConfig,

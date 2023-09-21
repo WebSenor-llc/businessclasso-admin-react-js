@@ -99,6 +99,7 @@ function Chat(props) {
   const [loading, setLoading] = useState(false)
   const [messageText, setMessageText] = useState('');
   const { user } = useSelector((state) => state.auth)
+  const [isChatSending, setIsChatSending] = useState(false)
   const [activeContactData, setActiveContactData] = useState(null)
   const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
 
@@ -147,16 +148,20 @@ function Chat(props) {
     if (messageText === '') {
       return;
     }
-    const _form = new FormData()
-    _form.append('content', messageText)
-    _form.append('to_user', activeContactData?.id)
+    if (!isChatSending) {
+      setIsChatSending(true)
+      const _form = new FormData()
+      _form.append('content', messageText)
+      _form.append('to_user', activeContactData?.id)
 
-    apiService.sendChat(activeContactData?.session?.id, _form).then(res => {
-      if (res?.data) {
-        setMessageText('')
-      }
-    })
-      .catch(error => console.log(error))
+      apiService.sendChat(activeContactData?.session?.id, _form).then(res => {
+        if (res?.data) {
+          setMessageText('')
+        }
+      })
+        .catch(error => console.log(error))
+        .finally(() => setIsChatSending(false))
+    }
   }
 
   return (
@@ -270,12 +275,13 @@ function Chat(props) {
                 id="message-input"
                 className="flex-1 flex grow shrink-0 h-44 mx-8 px-16 border-2 rounded-full"
                 placeholder="Type your message"
+                autoComplete={false}
                 onChange={onInputChange}
                 value={messageText}
                 sx={{ backgroundColor: 'background.paper' }}
               />
               <IconButton
-                disabled={messageText == '' ? true : false}
+                disabled={(!messageText || isChatSending) ? true : false}
                 className="disabled:opacity-30"
                 type="submit"
                 size="large"

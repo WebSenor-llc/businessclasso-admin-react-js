@@ -89,9 +89,9 @@ function BasicInformation({
       const file = e.target.files[0]
       const sizeInBytes = file.size
       const sizeInMB = sizeInBytes / (1024 * 1024)
-      if (sizeInMB > 10) {
+      if (sizeInMB > 50) {
         store.dispatch(
-          showMessage({ message: 'Banner / Video size should not greater than 10 MB' })
+          showMessage({ message: 'Banner / Video size should not greater than 50 MB' })
         )
       } else {
         if (watch("ad_type")?.id == "Banners") {

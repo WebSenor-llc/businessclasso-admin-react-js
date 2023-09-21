@@ -218,6 +218,13 @@ const navigationConfig = [
         icon: "heroicons-outline:users",
         url: "/apps/manage-printing/list",
       },
+      {
+        id: "other_services.create_empty",
+        title: "Create Empty QR",
+        type: "item",
+        icon: "heroicons-outline:qr",
+        url: "/apps/create-empty-qr/list",
+      },
       // {
       //   id: "other_services.printing_request",
       //   title: "Printing Request",

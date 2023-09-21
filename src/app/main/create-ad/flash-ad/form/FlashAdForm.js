@@ -323,7 +323,9 @@ function FlashAdForm() {
                         <CommonFormHeader hideSaveButton={true} title={"Flash Ad"} />
                     }
                     content={
-                        loading ? <FuseLoading /> :
+                        loading ? (
+                            <FuseLoading />
+                        ) : (
                             <div className="p-16 sm:p-24 min-h-[80vh]">
                                 <Stepper
                                     activeStep={activeStep}
@@ -440,6 +442,7 @@ function FlashAdForm() {
                                     ) : null}
                                 </div>
                             </div>
+                        )
                     }
                 />
             </form>

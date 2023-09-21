@@ -101,6 +101,9 @@ class ApiService extends FuseUtils.EventEmitter {
               showMessage({ message: response.message, variant: "error" })
             );
           } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
             reject(response);
           }
         });
@@ -739,6 +742,9 @@ class ApiService extends FuseUtils.EventEmitter {
             );
           }
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
@@ -755,6 +761,9 @@ class ApiService extends FuseUtils.EventEmitter {
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
@@ -846,6 +855,9 @@ class ApiService extends FuseUtils.EventEmitter {
             showMessage({ message: response.message, variant: "error" })
           );
         } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });
@@ -877,6 +889,27 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  createQr = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('create-empty_qr', form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    })
+  }
+
   updateReportedAd = (form) => {
     return new Promise((resolve, reject) => {
       http.post("reported-ads-update", form).then((response) => {
@@ -888,6 +921,9 @@ class ApiService extends FuseUtils.EventEmitter {
               showMessage({ message: response.message, variant: "error" })
             );
           } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
             reject(response);
           }
         }
