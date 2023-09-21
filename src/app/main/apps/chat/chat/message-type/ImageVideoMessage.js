@@ -24,7 +24,7 @@ function ImageVideoMessage({ data }) {
                     <img
                         src={data?.message}
                         alt=""
-                        className="w-full h-full rounded-md"
+                        className="w-full h-full object-cover rounded-md"
                     />
                 </div>
             ) : (
@@ -37,7 +37,7 @@ function ImageVideoMessage({ data }) {
                     <video
                         src={data?.message}
                         controls={false}
-                        className="h-full w-full rounded-md ml-4"
+                        className="h-full w-full rounded-md"
                     ></video>
                 </div>
             )}

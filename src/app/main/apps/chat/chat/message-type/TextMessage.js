@@ -1,7 +1,7 @@
 
 function TextMessage({ data }) {
     return (
-        <div className="leading-tight whitespace-pre-wrap">{data?.message}</div>
+        <div className="leading-tight whitespace-pre-wrap px-12">{data?.message}</div>
     )
 }
 

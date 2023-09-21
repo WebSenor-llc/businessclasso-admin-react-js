@@ -222,7 +222,7 @@ function Chat(props) {
                           item?.user?._id == user?.data?.id ? "me" : "contact"
                         )}
                       >
-                        <div className="bubble flex relative items-center justify-center p-12 max-w-full">
+                        <div className="bubble flex relative items-center justify-center py-12 max-w-full">
                           {item?.content_type == 'text' && (
                             <TextMessage data={item} />
                           )}
