@@ -1,0 +1,470 @@
+import { Button, FormControl, FormControlLabel, ListItemIcon, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
+import { Controller } from "react-hook-form";
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import TwitterIcon from "@mui/icons-material/Twitter";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import FacebookIcon from "@mui/icons-material/Facebook";
+import InstagramIcon from "@mui/icons-material/Instagram";
+
+function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
+    return (
+        <div className="mt-10">
+            <div className="text-sm flex items-center gap-5 mt-2">
+                Follow on social media
+                <Tooltip>
+                    <InfoOutlinedIcon />
+                </Tooltip>
+            </div>
+            <div className="font-semibold">Choose any of the 2 actions</div>
+            <div className="grid gap-4">
+                <FormControl>
+                    <RadioGroup
+                        aria-labelledby="demo-radio-buttons-group-label"
+                        name="radio-buttons-group"
+                        className="grid grid-cols-2"
+                        onChange={(e) => getActionTwoRate(e.target.value)}
+                        value={watch("action_two.type")}
+                    >
+                        <FormControlLabel
+                            value="follow_twitter"
+                            control={<Radio />}
+                            label={
+                                <div className="flex items-center gap-2">
+                                    <Typography>Follow on</Typography>
+                                    <ListItemIcon>
+                                        <TwitterIcon />
+                                    </ListItemIcon>
+                                </div>
+                            }
+                        />
+                        <FormControlLabel
+                            value="follow_linkedin"
+                            control={<Radio />}
+                            label={
+                                <div className="flex items-center gap-2">
+                                    <Typography>Follow on</Typography>
+                                    <ListItemIcon>
+                                        <LinkedInIcon />
+                                    </ListItemIcon>
+                                </div>
+                            }
+                        />
+                    </RadioGroup>
+                </FormControl>
+
+                <FormControl>
+                    <RadioGroup
+                        className="grid grid-cols-2"
+                        onChange={(e) => getActionThreeRate(e.target.value)}
+                        value={watch("action_three.type")}
+                    >
+                        <FormControlLabel
+                            value="follow_fb"
+                            control={<Radio />}
+                            label={
+                                <div className="flex items-center gap-2">
+                                    <Typography>Follow on</Typography>
+                                    <ListItemIcon>
+                                        <FacebookIcon />
+                                    </ListItemIcon>
+                                </div>
+                            }
+                        />
+                        <FormControlLabel
+                            value="follow_insta"
+                            control={<Radio />}
+                            label={
+                                <div className="flex items-center gap-2">
+                                    <Typography>Follow on</Typography>
+                                    <ListItemIcon>
+                                        <InstagramIcon />
+                                    </ListItemIcon>
+                                </div>
+                            }
+                        />
+                    </RadioGroup>
+                </FormControl>
+            </div>
+
+            {/* action two --> */}
+            {watch("action_two.type") && (
+                <div className="mt-5">
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium mb-4">
+                            Rate : ₹ {watch("action_two.rate") || 0}
+                        </div>
+                        {watch("action_two.primary_key") && (
+                            <div>
+                                <Button
+                                    variant="contained"
+                                    color="secondary"
+                                    onClick={() => {
+                                        setModalData({
+                                            data: watch("action_two"),
+                                            type: "add-on",
+                                        });
+                                        setShowDeleteModal(true);
+                                    }}
+                                >
+                                    Clear
+                                </Button>
+                            </div>
+                        )}
+                    </div>
+                    <div className="grid lg:grid-cols-2 gap-10">
+                        <Controller
+                            name="action_two.qty"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Quantity"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e);
+                                        const newAmount =
+                                            parseFloat(e.target.value) * watch("action_two.rate") ||
+                                            0;
+                                        setValue("action_two.amount", newAmount);
+                                    }}
+                                    error={errors?.action_two?.qty || ""}
+                                    helperText={errors?.action_two?.qty?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_two.rate"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Rate"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        onChange(e.target.value);
+                                        setValue("action_two.customer_commission", 0);
+                                        setValue("action_two.agent_fee", 0);
+                                        setValue("action_two.admin_fee", 0);
+                                        const total_amount =
+                                            Number(e.target.value) *
+                                            Number(watch("action_two.qty"));
+                                        setValue("action_two.amount", total_amount);
+                                    }}
+                                    value={value}
+                                    error={errors?.action_two?.rate || ""}
+                                    helperText={errors?.action_two?.rate?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_two.customer_commission"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Customer Commission"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    value={value}
+                                    onChange={(e) => {
+                                        onChange(e.target.value);
+                                        setValue("action_two.agent_fee", 0);
+                                        setValue("action_two.admin_fee", 0);
+                                    }}
+                                    error={errors?.action_two?.customer_commission || ""}
+                                    helperText={
+                                        errors?.action_two?.customer_commission?.message || ""
+                                    }
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_two.agent_fee"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Agent Fee"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    value={value}
+                                    onChange={(e) => {
+                                        onChange(e.target.value);
+                                        const admin_fee =
+                                            Number(watch("action_two.rate")) -
+                                            Number(watch("action_two.customer_commission")) -
+                                            Number(e.target.value);
+                                        setValue("action_two.admin_fee", admin_fee);
+                                    }}
+                                    error={errors?.action_two?.agent_fee || ""}
+                                    helperText={errors?.action_two?.agent_fee?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_two.admin_fee"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Admin Fee"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    disabled
+                                    value={value}
+                                    error={errors?.action_two?.admin_fee || ""}
+                                    helperText={errors?.action_two?.admin_fee?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_two.amount"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Amount"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    disabled
+                                    error={errors?.action_two?.amount || ""}
+                                    helperText={errors?.action_two?.amount?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_two.link"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Add Link"
+                                    autoFocus
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.action_two?.link || ""}
+                                    helperText={errors?.action_two?.link?.message || ""}
+                                />
+                            )}
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* action three --> */}
+            {watch("action_three.type") && (
+                <div className="mt-5">
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium mb-4">
+                            Rate : ₹ {watch("action_three.rate") || 0}
+                        </div>
+                        {watch("action_three.primary_key") && (
+                            <div>
+                                <Button
+                                    variant="contained"
+                                    color="secondary"
+                                    onClick={() => {
+                                        setModalData({
+                                            data: watch("action_three"),
+                                            type: "add-on",
+                                        });
+                                        setShowDeleteModal(true);
+                                    }}
+                                >
+                                    Clear
+                                </Button>
+                            </div>
+                        )}
+                    </div>
+                    <div className="grid lg:grid-cols-2 gap-10">
+                        <Controller
+                            name="action_three.qty"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Quantity"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e);
+                                        const newAmount =
+                                            parseFloat(e.target.value) *
+                                            watch("action_three.rate") || 0;
+                                        setValue("action_three.amount", newAmount);
+                                    }}
+                                    error={errors?.action_three?.qty || ""}
+                                    helperText={errors?.action_three?.qty?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_three.rate"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Rate"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        onChange(e.target.value);
+                                        setValue("action_three.customer_commission", 0);
+                                        setValue("action_three.agent_fee", 0);
+                                        setValue("action_three.admin_fee", 0);
+                                        const total_amount =
+                                            Number(e.target.value) *
+                                            Number(watch("action_three.qty"));
+                                        setValue("action_three.amount", total_amount);
+                                    }}
+                                    value={value}
+                                    error={errors?.action_three?.rate || ""}
+                                    helperText={errors?.action_three?.rate?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_three.customer_commission"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Customer Commission"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    value={value}
+                                    onChange={(e) => {
+                                        onChange(e.target.value);
+                                        setValue("action_three.agent_fee", 0);
+                                        setValue("action_three.admin_fee", 0);
+                                    }}
+                                    error={errors?.action_three?.customer_commission || ""}
+                                    helperText={
+                                        errors?.action_three?.customer_commission?.message || ""
+                                    }
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_three.agent_fee"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Agent Fee"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    value={value}
+                                    onChange={(e) => {
+                                        onChange(e.target.value);
+                                        const admin_fee =
+                                            Number(watch("action_three.rate")) -
+                                            Number(watch("action_three.customer_commission")) -
+                                            Number(e.target.value);
+                                        setValue("action_three.admin_fee", admin_fee);
+                                    }}
+                                    error={errors?.action_three?.agent_fee || ""}
+                                    helperText={errors?.action_three?.agent_fee?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_three.admin_fee"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { value } }) => (
+                                <TextField
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Admin Fee"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    disabled
+                                    value={value}
+                                    error={errors?.action_three?.admin_fee || ""}
+                                    helperText={errors?.action_three?.admin_fee?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_three.amount"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Amount"
+                                    autoFocus
+                                    type="number"
+                                    variant="outlined"
+                                    disabled
+                                    error={errors?.action_three?.amount || ""}
+                                    helperText={errors?.action_three?.amount?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="action_three.link"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Add Link"
+                                    autoFocus
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.action_three?.link || ""}
+                                    helperText={errors?.action_three?.link?.message || ""}
+                                />
+                            )}
+                        />
+                    </div>
+                </div>
+            )}
+        </div>
+    )
+}
+
+export default SocialMedia
