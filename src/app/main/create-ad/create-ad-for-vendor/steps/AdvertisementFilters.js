@@ -11,13 +11,14 @@ import {
   Button,
 } from "@mui/material";
 import store from "app/store/index";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Controller } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import { showMessage } from "app/store/fuse/messageSlice";
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
 function AdvertisementFilters({
   control,
@@ -296,9 +297,14 @@ function AdvertisementFilters({
 
         <div>
           <Typography className="font-semibold mt-4">
-            Total Available Audience: {watch("viewers")}
+            Available Audience: {watch("viewers")}
           </Typography>
         </div>
+      </div>
+
+      <div>
+        <div><FilterAltIcon /> Filters</div>
+        <div className="text-gray-800 mt-4">All filters are optional accept location.</div>
       </div>
 
       <div className="mt-4">
@@ -650,6 +656,21 @@ function AdvertisementFilters({
             </Typography>
           </div>
         </div>
+
+        {watch("ad_type")?.id == 'Video' && (
+          <div className="text-gray-800 mx-4">
+            <Typography className="font-medium">
+              Video Duration: {watch("video_duration")} seconds
+            </Typography>
+            <Typography className="font-medium mt-2">
+              Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
+            </Typography>
+          </div>
+        )}
+
+        <Typography className="font-medium mt-4">
+          Minimum Budget is ₹{watch("minimum_amount")}
+        </Typography>
       </div>
     </React.Fragment>
   );

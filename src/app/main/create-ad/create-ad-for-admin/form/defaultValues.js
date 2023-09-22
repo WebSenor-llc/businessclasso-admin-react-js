@@ -12,6 +12,7 @@ export const defaultValues = {
     vendor_id: { id: "", label: "" },
     ad_type: { id: "", label: "" },
     ads_size: 'horizontal',
+    video_duration: 0,
     banners: { url: '', primary_key: '' },
     selected_locations: [],
     occupation: [],

@@ -122,14 +122,14 @@ function BasicInformation({
           setBanners(temp)
           setValue("banners", temp)
         } else {
-          try {
-            const videoElement = document.createElement("video");
-            videoElement.preload = "metadata";
-            videoElement.src = URL.createObjectURL(file);
-            const videoDurationInSeconds = Math.round(videoElement.duration);
-            if (videoDurationInSeconds < watch('minimum_amount')) {
+          const videoElement = document.createElement("video")
+          videoElement.src = URL.createObjectURL(file)
+          videoElement.onloadedmetadata = () => {
+            const videoDuration = Math.round(videoElement.duration)
+            setValue("video_duration", videoDuration)
+            if (videoDuration < watch('minimum_amount')) {
               store.dispatch(
-                showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.` })
+                showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.`, variant: 'error' })
               )
             } else {
               let temp = { ...banners }
@@ -137,8 +137,7 @@ function BasicInformation({
               setBanners(temp)
               setValue("banners", temp)
             }
-          } catch (error) {
-            console.error("Error loading video metadata:", error);
+            URL.revokeObjectURL(videoElement.src);
           }
         }
       }
@@ -260,31 +259,36 @@ function BasicInformation({
           )}
         />
 
-        <Controller
-          name="ad_type"
-          defaultValue=""
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <Autocomplete
-              className="mx-4 mt-8 mb-16"
-              onChange={(event, item) => {
-                onChange(item);
-                handleChangeAdType(item)
-                getAudience()
-              }}
-              value={value}
-              options={adTypeOptions}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Ad Type"
-                  error={errors?.ad_type || ""}
-                  helperText={errors?.ad_type?.id?.message || ""}
-                />
-              )}
-            />
-          )}
-        />
+        <div className="mx-4 mt-8 mb-16">
+          <Controller
+            name="ad_type"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <Autocomplete
+                onChange={(event, item) => {
+                  onChange(item);
+                  handleChangeAdType(item)
+                  getAudience()
+                }}
+                value={value}
+                options={adTypeOptions}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Ad Type"
+                    error={errors?.ad_type || ""}
+                    helperText={errors?.ad_type?.id?.message || ""}
+                  />
+                )}
+              />
+            )}
+          />
+          <Typography className="text-gray-800 mt-4 text-sm">
+            You can upload .mp4 video file you want your viewers to see.
+            Video size upto 250 mb.
+          </Typography>
+        </div>
 
         <Controller
           name="commission"
@@ -311,7 +315,20 @@ function BasicInformation({
             />
           )}
         />
+      </div>
 
+      {watch("ad_type")?.id == 'Video' && (
+        <div className="text-gray-800 mx-4">
+          <Typography className="font-medium">
+            Video Duration: {watch("video_duration")} seconds
+          </Typography>
+          <Typography className="font-medium mt-2">
+            Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
+          </Typography>
+        </div>
+      )}
+
+      <div className="grid gap-10 lg:grid-cols-2 mt-5">
         <Controller
           name="customer_commission"
           defaultValue=""

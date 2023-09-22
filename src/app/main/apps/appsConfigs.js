@@ -28,7 +28,6 @@ import MetaCategoryConfig from "../meta-category/metaCategoryConfig";
 import ManageCashbackConfig from "../manage-cashback/manageCashbackConfig";
 import PrintingRequestConfig from "../printing-request/printingRequestConfig";
 import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig";
-import DraftAdsConfig from "../draft-ads/draftAdsConfig";
 import AgentConfig from "../agent/agentConfig";
 import AdReportConfig from "../ad-report/adReportConfig";
 import MyEarningsConfig from "../my-earnings/myEarningsConfig";
@@ -41,7 +40,6 @@ const appsConfigs = [
   MyEarningsConfig,
   AdReportConfig,
   AgentConfig,
-  DraftAdsConfig,
   AdsDesignRequestConfig,
   PrintingRequestConfig,
   ManageCashbackConfig,

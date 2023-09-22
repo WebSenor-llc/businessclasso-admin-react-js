@@ -149,13 +149,7 @@ const navigationConfig = [
           },
           {
             id: "advertisement.adv",
-            title: "Draft Ads",
-            type: "item",
-            url: "/apps/draft-ads/list",
-          },
-          {
-            id: "advertisement.adv",
-            title: "Ongoing Ads",
+            title: "Advertisement",
             type: "item",
             url: "/apps/advertisement/list",
           },
