@@ -41,7 +41,7 @@ function CreateAdForVendor() {
   const [adStatus, setAdStatus] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
   const [vendorOptions, setVendorOptions] = useState([]);
-  const [banners, setBanners] = useState([]);
+  const [banners, setBanners] = useState({ url: '', primary_key: '' });
   const [selectedGender, setSelectedGender] = useState([]);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [adData, setAdData] = useState(null);
@@ -209,7 +209,7 @@ function CreateAdForVendor() {
       handleNext();
     } else {
       setLoading(true);
-      const _form = handleSetSubmit(data, event, selectedGender)
+      const _form = handleSetSubmit(data, event, banners, selectedGender)
       if (!vendor_ad_id) {
         apiService
           .createAdvertisement(_form)

@@ -4,6 +4,9 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("campaign_description", data?.campaign_description || "");
     setValue("captions", data?.captions || "");
     setValue("total_budget", data?.total_budget);
+    setValue("ads_size", data?.ads_size)
+    setBanners({ url: data?.images[0]?.image_src, primary_key: data?.images[0]?.id, })
+    setValue("banners", { url: data?.images[0]?.image_src, primary_key: data?.images?.id, })
 
     setValue("ad_type", {
         id: data?.ad_type,
@@ -13,17 +16,6 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
         id: data?.ads_create_for,
         label: data?.ads_create_for,
     });
-
-    const tempBanners = [];
-    data?.images?.map((item) => {
-        tempBanners.push({
-            banner_id: item?.id,
-            url: item?.image_src,
-            primary_key: item?.id,
-        });
-    });
-    setBanners(tempBanners);
-    setValue("banners", tempBanners);
 
     const tempLocations = [];
     data?.location?.map((item) => {

@@ -40,9 +40,9 @@ function CreateAdForAdmin() {
   const [noDataFound, setNoDataFound] = useState(false);
   const [adStatus, setAdStatus] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
-  const [banners, setBanners] = useState([]);
   const [selectedGender, setSelectedGender] = useState([]);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [banners, setBanners] = useState({ url: '', primary_key: '' });
   const [adData, setAdData] = useState(null);
   const [metaData, setMetaData] = useState({
     interests: [],
@@ -186,7 +186,7 @@ function CreateAdForAdmin() {
       handleNext();
     } else {
       setLoading(true);
-      const _form = handleSetSubmit(data, event, selectedGender)
+      const _form = handleSetSubmit(data, event, banners, selectedGender)
       if (!admin_ad_id) {
         apiService
           .createAdvertisement(_form)

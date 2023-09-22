@@ -15,16 +15,10 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("campaign_name", data?.campaign_name);
     setValue("campaign_description", data?.campaign_description || "");
     setValue("captions", data?.captions || "");
-    const tempBanners = [];
-    data?.images?.map((item) => {
-        tempBanners.push({
-            banner_id: item?.id,
-            url: item?.image_src,
-            primary_key: item?.id,
-        });
-    });
-    setBanners(tempBanners);
-    setValue("banners", tempBanners);
+    setValue("ads_size", data?.ads_size)
+    setBanners({ url: data?.images[0]?.image_src, primary_key: data?.images[0]?.id, })
+    setValue("banners", { url: data?.images[0]?.image_src, primary_key: data?.images?.id, })
+    
     setValue("total_budget", data?.total_budget);
     const tempLocations = [];
     data?.location?.map((item) => {

@@ -1,5 +1,5 @@
 
-function handleSetSubmit(data, event, selectedGender) {
+function handleSetSubmit(data, event, banners, selectedGender) {
     const _form = new FormData()
 
     selectedGender?.map((item, index) => {
@@ -150,6 +150,11 @@ function handleSetSubmit(data, event, selectedGender) {
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
     _form.append("start_date", data?.start_date);
+    _form.append('ad_file', banners?.url)
+
+    if (data?.ad_type?.id == 'Banners') {
+        _form.append("ads_size", data?.ads_size)
+    }
 
     if (data?.user_view_limit && data?.user_view_limit != 0) {
         _form.append("total_budget", data?.user_budget);
@@ -197,12 +202,6 @@ function handleSetSubmit(data, event, selectedGender) {
     data?.interest?.map((item, index) => {
         if (item && !item?.primary_key) {
             _form.append(`interests[${index}]`, item?.id);
-        }
-    });
-
-    data?.banners?.map((item, index) => {
-        if (!item?.banner_id) {
-            _form.append(`ad_file[${index}]`, item);
         }
     });
 

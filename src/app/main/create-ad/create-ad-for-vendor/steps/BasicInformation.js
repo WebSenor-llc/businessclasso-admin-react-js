@@ -6,10 +6,14 @@ import {
   TextField,
   Typography,
   lighten,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
 } from "@mui/material";
 import { Controller } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
-import CancelIcon from "@mui/icons-material/Cancel";
 import React, { useEffect, useState } from "react";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -95,62 +99,67 @@ function BasicInformation({
   const handleChangeAdType = (item) => {
     setValue('minimum_amount', item?.minimum_amount)
     setValue("ad_type", item);
-    setValue("banners", []);
-    setBanners([]);
+    setValue("banners", { url: '' });
+    setBanners({ url: '' });
     getAdRate(item?.id);
   }
 
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
+      const adType = watch("ad_type")?.id
       const file = e.target.files[0]
       const sizeInBytes = file.size
-      const sizeInMB = sizeInBytes / (1024 * 1024)
-      if (sizeInMB > 50) {
+      const sizeInMb = sizeInBytes / (1024 * 1024)
+
+      if (sizeInMb > 50) {
         store.dispatch(
-          showMessage({ message: 'Banner / Video size should not greater than 50 MB' })
+          showMessage({ message: 'Banner / Video size should not greater than 50 MB', variant: 'error' })
         )
       } else {
-        if (watch("ad_type")?.id == "Banners") {
-          const temp = [...banners];
-          temp.push(e.target.files[0]);
-          setBanners(temp);
-          setValue("banners", temp);
-        } else if (watch('ad_type')?.id == 'Video') {
+        if (adType == 'Banner' || adType == 'Banners') {
+          let temp = { ...banners }
+          temp.url = file
+          setBanners(temp)
+          setValue("banners", temp)
+        } else {
           try {
             const videoElement = document.createElement("video");
             videoElement.preload = "metadata";
             videoElement.src = URL.createObjectURL(file);
-            videoElement.onloadedmetadata = () => {
-              const videoDurationInSeconds = Math.round(videoElement.duration);
-              if (videoDurationInSeconds < watch('minimum_amount')) {
-                store.dispatch(
-                  showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.` })
-                )
-              } else {
-                setValue("banners", [e.target.files[0]]);
-                setBanners([e.target.files[0]]);
-              }
-            };
+            const videoDurationInSeconds = Math.round(videoElement.duration);
+            if (videoDurationInSeconds < watch('minimum_amount')) {
+              store.dispatch(
+                showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.` })
+              )
+            } else {
+              let temp = { ...banners }
+              temp.url = file
+              setBanners(temp)
+              setValue("banners", temp)
+            }
           } catch (error) {
             console.error("Error loading video metadata:", error);
           }
-        } else {
-          setValue("banners", [e.target.files[0]]);
-          setBanners([e.target.files[0]]);
         }
       }
     }
   };
 
-  const handleRemoveMedia = (item, key) => {
-    if (item?.primary_key) {
-      setShowDeleteModal(true);
-      setModalData({ data: item, type: "media" });
+  const handleRemoveMedia = (banners) => {
+    if (banners?.primary_key) {
+      console.log('api')
     } else {
-      const updated = banners?.filter((item, index) => index !== key && item);
-      setBanners(updated);
-      setValue("banners", updated);
+      setBanners(null)
+      setValue("banners", null)
     }
+    // if (item?.primary_key) {
+    //   setShowDeleteModal(true);
+    //   setModalData({ data: item, type: "media" });
+    // } else {
+    //   const updated = banners?.filter((item, index) => index !== key && item);
+    //   setBanners(updated);
+    //   setValue("banners", updated);
+    // }
   };
 
   const handleDeleteFilters = () => {
@@ -421,84 +430,104 @@ function BasicInformation({
         />
       </div>
 
-      <div className="mt-20">
-        {watch("ad_type")?.id && (
-          <div className="mt-5 grid max-w-3xl">
-            <Box
-              sx={{
-                backgroundColor: (theme) =>
-                  theme.palette.mode === "light"
-                    ? lighten(theme.palette.background.default, 0.4)
-                    : lighten(theme.palette.background.default, 0.02),
-              }}
-              component="label"
-              htmlFor="button-file"
-              className="productImageUpload flex items-center justify-center relative 
-                min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
-                shadow hover:shadow-lg"
+      {watch("ad_type")?.id == 'Banners' && (
+        <div className="mt-5">
+          <FormControl>
+            <FormLabel id="demo-row-radio-buttons-group-label">Select your banner dimension</FormLabel>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="row-radio-buttons-group"
+              onChange={(e) => setValue("ads_size", e.target.value)}
+              value={watch("ads_size")}
             >
-              <input
-                accept={
-                  watch("ad_type")?.id !== "Video"
-                    ? "image/*"
-                    : "video/mp4,video/x-m4v,video/*"
-                }
-                className="hidden"
-                id="button-file"
-                type="file"
-                onChange={handleFileChange}
-              />
-              <FuseSvgIcon size={32} color="action">
-                heroicons-outline:upload
-              </FuseSvgIcon>
-            </Box>
+              <FormControlLabel value="horizontal" control={<Radio />} label="Horizontal" />
+              <FormControlLabel value="vertical" control={<Radio />} label="Vertical" />
+            </RadioGroup>
+          </FormControl>
+        </div>
+      )}
 
-            <div className="grid lg:grid-cols-3">
-              {banners?.length > 0 &&
-                banners?.map((item, index) => {
-                  return (
-                    <div key={index} className="relative">
-                      {watch("ad_type")?.id == "Video" ? (
-                        <video
-                          src={
-                            item?.banner_id
-                              ? item?.url
-                              : URL.createObjectURL(item)
-                          }
-                          controls={false}
-                          className="h-[250px] rounded-md ml-4"
-                        ></video>
-                      ) : (
-                        <img
-                          src={
-                            item?.banner_id
-                              ? item?.url
-                              : URL.createObjectURL(item)
-                          }
-                          className="h-[250px] w-[250px] rounded-md ml-4"
-                        />
-                      )}
+      {watch("ad_type")?.id == 'Banners' && (
+        <div className="mt-5">
+          <FormControl>
+            <FormLabel id="demo-row-radio-buttons-group-label">Select your banner dimension</FormLabel>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="row-radio-buttons-group"
+              onChange={(e) => setValue("ads_size", e.target.value)}
+              value={watch("ads_size")}
+            >
+              <FormControlLabel value="horizontal" control={<Radio />} label="Horizontal" />
+              <FormControlLabel value="vertical" control={<Radio />} label="Vertical" />
+            </RadioGroup>
+          </FormControl>
+        </div>
+      )}
 
-                      <Button
-                        color="secondary"
-                        onClick={() => handleRemoveMedia(item, index)}
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                  );
-                })}
-            </div>
+      {watch("ad_type")?.id && !banners?.url && (
+        <Box
+          sx={{
+            backgroundColor: (theme) =>
+              theme.palette.mode === "light"
+                ? lighten(theme.palette.background.default, 0.4)
+                : lighten(theme.palette.background.default, 0.02),
+          }}
+          component="label"
+          htmlFor="button-file"
+          className="mt-5 productImageUpload flex items-center justify-center relative 
+             min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
+             shadow hover:shadow-lg"
+        >
+          <input
+            accept={
+              watch("ad_type")?.id !== "Video"
+                ? "image/*"
+                : "video/mp4,video/x-m4v,video/*"
+            }
+            className="hidden"
+            id="button-file"
+            type="file"
+            onChange={handleFileChange}
+          />
+          <FuseSvgIcon size={32} color="action">
+            heroicons-outline:upload
+          </FuseSvgIcon>
+        </Box>
+      )}
 
-            {errors?.banners &&
-              (banners?.length == 0 || banners?.length > 3) && (
-                <Typography className="mt-2 text-sm text-red-600">
-                  {errors?.banners?.message}
-                </Typography>
-              )}
-          </div>
+      <div>
+        {banners?.url && (
+          watch("ad_type")?.id == 'Video' ? (
+            <video
+              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
+              controls={false}
+              className="h-[250px] rounded-md ml-4"
+            ></video>
+          ) : (
+            <img
+              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
+              className="h-[250px] w-[250px] rounded-md ml-4"
+            />
+          )
+        )}
+
+        {banners?.url && (
+          <Button
+            color="secondary"
+            onClick={() => handleRemoveMedia(banners)}
+          >
+            Remove
+          </Button>
         )}
       </div>
+
+      {errors?.banners?.url && !banners?.url && (
+        <Typography className="mt-2 text-sm text-red-600">
+          {errors?.banners?.url?.message}
+        </Typography>
+      )}
     </React.Fragment>
   );
 }

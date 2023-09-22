@@ -296,41 +296,7 @@ function AdvertisementFilters({
 
         <div>
           <Typography className="font-semibold mt-4">
-            Viewers: {watch("viewers")}
-          </Typography>
-        </div>
-      </div>
-
-      <div className="grid gap-10 grid-cols-2">
-        <Controller
-          name="user_view_limit"
-          defaultValue=""
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <TextField
-              className="mx-4 mt-8 mb-16"
-              label="Limit Viewers"
-              type="number"
-              onChange={(e) => {
-                onChange(e)
-                if (e.target.value) {
-                  const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
-                  setValue("user_budget", user_budget)
-                } else {
-                  setValue("user_budget", watch("total_budget"))
-                }
-              }}
-              value={value}
-              variant="outlined"
-              error={errors?.user_view_limit?.message || ""}
-              helperText={errors?.user_view_limit?.message || ""}
-            />
-          )}
-        />
-
-        <div>
-          <Typography className="font-semibold mt-4">
-            Limit Budget: {watch("user_budget")}
+            Total Available Audience: {watch("viewers")}
           </Typography>
         </div>
       </div>
@@ -458,20 +424,24 @@ function AdvertisementFilters({
           </div>
         )}
 
-        {!admin_ad_id && metaData?.occupation?.length > 0 && (
+        {metaData?.occupation?.length > 0 && (
           <div className="mt-10">
-            <Typography className="font-semibold">Occupations</Typography>
-            <div className="mt-5">
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    value={"All"}
-                    onChange={(e) => handleSelectAll("occupation", e)}
+            {!admin_ad_id && (
+              <>
+                <Typography className="font-semibold">Occupations</Typography>
+                <div className="mt-5">
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        value={"All"}
+                        onChange={(e) => handleSelectAll("occupation", e)}
+                      />
+                    }
+                    label={"Select All"}
                   />
-                }
-                label={"Select All"}
-              />
-            </div>
+                </div>
+              </>
+            )}
 
             <div className="mt-5">
               <TreeView
@@ -516,20 +486,24 @@ function AdvertisementFilters({
           </div>
         )}
 
-        {!admin_ad_id && metaData?.income_group?.length > 0 && (
+        {metaData?.income_group?.length > 0 && (
           <div className="mt-10">
-            <Typography className="font-semibold">Income Group</Typography>
-            <div className="mt-5">
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    value={"All"}
-                    onChange={(e) => handleSelectAll("income_group", e)}
+            {!admin_ad_id && (
+              <>
+                <Typography className="font-semibold">Income Group</Typography>
+                <div className="mt-5">
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        value={"All"}
+                        onChange={(e) => handleSelectAll("income_group", e)}
+                      />
+                    }
+                    label={"Select All"}
                   />
-                }
-                label={"Select All"}
-              />
-            </div>
+                </div>
+              </>
+            )}
 
             <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
               {metaData?.income_group?.map((item, index) => {
@@ -555,20 +529,24 @@ function AdvertisementFilters({
           </div>
         )}
 
-        {!admin_ad_id && metaData?.religion?.length > 0 && (
+        {metaData?.religion?.length > 0 && (
           <div className="mt-10">
-            <Typography className="font-semibold">Religion</Typography>
-            <div className="mt-5">
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    value={"All"}
-                    onChange={(e) => handleSelectAll("religion", e)}
+            {!admin_ad_id && (
+              <>
+                <Typography className="font-semibold">Religion</Typography>
+                <div className="mt-5">
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        value={"All"}
+                        onChange={(e) => handleSelectAll("religion", e)}
+                      />
+                    }
+                    label={"Select All"}
                   />
-                }
-                label={"Select All"}
-              />
-            </div>
+                </div>
+              </>
+            )}
 
             <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
               {metaData?.religion?.map((item, index) => {
@@ -595,20 +573,24 @@ function AdvertisementFilters({
         )}
 
         <div className="mt-5 max-w-3xl">
-          {!admin_ad_id && metaData?.interests?.length > 0 && (
+          {metaData?.interests?.length > 0 && (
             <div className="mt-10">
-              <Typography className="font-semibold">Interests</Typography>
-              <div className="mt-5">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      value={"All"}
-                      onChange={(e) => handleSelectAll("interest", e)}
+              {!admin_ad_id && (
+                <>
+                  <Typography className="font-semibold">Interests</Typography>
+                  <div className="mt-5">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          value={"All"}
+                          onChange={(e) => handleSelectAll("interest", e)}
+                        />
+                      }
+                      label={"Select All"}
                     />
-                  }
-                  label={"Select All"}
-                />
-              </div>
+                  </div>
+                </>
+              )}
 
               <div className="grid lg:grid-cols-2 gap-4">
                 {metaData?.interests?.map((item, index) => {
@@ -634,6 +616,41 @@ function AdvertisementFilters({
             </div>
           )}
         </div>
+
+        <div className="grid gap-10 grid-cols-2">
+          <Controller
+            name="user_view_limit"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <TextField
+                className="mx-4 mt-8 mb-16"
+                label="Limit Viewers"
+                type="number"
+                onChange={(e) => {
+                  onChange(e)
+                  if (e.target.value) {
+                    const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
+                    setValue("user_budget", user_budget)
+                  } else {
+                    setValue("user_budget", watch("total_budget"))
+                  }
+                }}
+                value={value}
+                variant="outlined"
+                error={errors?.user_view_limit?.message || ""}
+                helperText={errors?.user_view_limit?.message || ""}
+              />
+            )}
+          />
+
+          <div>
+            <Typography className="font-semibold mt-4">
+              Limit Budget: {watch("user_budget")}
+            </Typography>
+          </div>
+        </div>
+
       </div>
     </React.Fragment>
   );
