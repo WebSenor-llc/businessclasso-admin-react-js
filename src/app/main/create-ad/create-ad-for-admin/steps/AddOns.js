@@ -6,6 +6,7 @@ import {
   Radio,
   RadioGroup,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
@@ -20,32 +21,14 @@ import ChatIcon from "@mui/icons-material/Chat";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function AddOns({ control, errors, setValue, watch }) {
+  const { user } = store.getState()
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const viewAdAmount = parseFloat(watch("view_ad.amount")) || 0;
-    const shareAdAmount = parseFloat(watch("share_ad.amount")) || 0;
-    const actionOneAmount = parseFloat(watch("action_one.amount")) || 0;
-    const actionTwoAmount = parseFloat(watch("action_two.amount")) || 0;
-    const actionThreeAmount = parseFloat(watch("action_three.amount")) || 0;
-    const totalAmount =
-      viewAdAmount +
-      shareAdAmount +
-      actionOneAmount +
-      actionTwoAmount +
-      actionThreeAmount;
-    setValue("postpaid_budget", totalAmount);
-  }, [
-    watch("view_ad.amount"),
-    watch("share_ad.amount"),
-    watch("action_one.amount"),
-    watch("action_two.amount"),
-    watch("action_three.amount"),
-  ]);
 
   const getActionOneRate = async (type) => {
     await apiService
@@ -197,31 +180,75 @@ function AddOns({ control, errors, setValue, watch }) {
         }
       />
 
-      <div className="mb-10 grid grid-cols-2">
-        <Controller
-          name="postpaid_budget"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Postpaid Budget"
-              autoFocus
-              type="number"
-              variant="outlined"
-              disabled
-              value={watch("postpaid_budget")}
-              error={errors?.postpaid_budget || ""}
-              helperText={errors?.postpaid_budget?.message || ""}
-            />
-          )}
-        />
+      <div>
+        <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> Wallet Balance: ₹{user?.wallet_balance}
       </div>
 
       <div className="mt-10">
         <div className="flex justify-between">
-          <div className="font-semibold">View Ad</div>
+          <div className="font-semibold flex items-center gap-5">
+            Enable call/chat
+            <Tooltip>
+              <InfoOutlinedIcon />
+            </Tooltip>
+          </div>
+          {watch("support_type.primary_key") && (
+            <div>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => {
+                  setModalData({ data: watch("support_type"), type: "add-on" });
+                  setShowDeleteModal(true);
+                }}
+              >
+                Clear
+              </Button>
+            </div>
+          )}
+        </div>
+        <div className="font-medium my-2">
+          Choose one option support for free
+        </div>
+        <FormControl>
+          <RadioGroup
+            aria-labelledby="demo-radio-buttons-group-label"
+            name="radio-buttons-group"
+            className="grid grid-cols-2"
+            onChange={(e) => setValue("support_type.type", e.target.value)}
+            value={watch("support_type.type")}
+          >
+            <FormControlLabel
+              value="call"
+              control={<Radio />}
+              label={
+                <div className="flex items-center gap-2">
+                  <div>
+                    <CallIcon />
+                  </div>
+                  <Typography>Call</Typography>
+                </div>
+              }
+            />
+            <FormControlLabel
+              value="chat"
+              control={<Radio />}
+              label={
+                <div className="flex items-center gap-2">
+                  <div>
+                    <ChatIcon />
+                  </div>
+                  <Typography>Chat</Typography>
+                </div>
+              }
+            />
+          </RadioGroup>
+        </FormControl>
+      </div>
+
+      <div className="mt-10">
+        <div className="flex justify-between">
+          <div className="font-semibold">Post Paid Addon</div>
           {watch("view_ad.primary_key") && (
             <div>
               <Button
@@ -236,6 +263,12 @@ function AddOns({ control, errors, setValue, watch }) {
               </Button>
             </div>
           )}
+        </div>
+        <div className="text-sm flex items-center gap-5 mt-2">
+          Set Views Target
+          <Tooltip>
+            <InfoOutlinedIcon />
+          </Tooltip>
         </div>
         <div className="grid grid-cols-2">
           <Controller
@@ -254,7 +287,7 @@ function AddOns({ control, errors, setValue, watch }) {
                   field.onChange(e);
                   const newAmount =
                     parseFloat(e.target.value) *
-                      parseFloat(watch("view_ad.rate")) || 0;
+                    parseFloat(watch("view_ad.rate")) || 0;
                   setValue("view_ad.amount", newAmount);
                 }}
                 error={errors?.view_ad?.qty || ""}
@@ -381,7 +414,7 @@ function AddOns({ control, errors, setValue, watch }) {
 
       <div className="mt-10">
         <div className="flex justify-between">
-          <div className="font-semibold">Share Ad</div>
+          <div className="font-semibold">Pre Paid Addon</div>
           {watch("share_ad.primary_key") && (
             <div>
               <Button
@@ -397,8 +430,11 @@ function AddOns({ control, errors, setValue, watch }) {
             </div>
           )}
         </div>
-        <div className="mt-2 mb-3">
-          Share Rate : ₹ {watch("share_ad.rate") || 0} rate/share
+        <div className="text-sm flex items-center gap-5 mt-2">
+          Set Share Target
+          <Tooltip>
+            <InfoOutlinedIcon />
+          </Tooltip>
         </div>
         <div className="grid grid-cols-2">
           <Controller
@@ -544,63 +580,12 @@ function AddOns({ control, errors, setValue, watch }) {
       </div>
 
       <div className="mt-10">
-        <div className="flex justify-between">
-          <div className="font-semibold">Enable call/chat : </div>
-          {watch("support_type.primary_key") && (
-            <div>
-              <Button
-                variant="contained"
-                color="secondary"
-                onClick={() => {
-                  setModalData({ data: watch("support_type"), type: "add-on" });
-                  setShowDeleteModal(true);
-                }}
-              >
-                Clear
-              </Button>
-            </div>
-          )}
+        <div className="text-sm flex items-center gap-5 mt-2">
+          Additional Target
+          <Tooltip>
+            <InfoOutlinedIcon />
+          </Tooltip>
         </div>
-        <div className="font-medium my-2">
-          Choose one option support for free
-        </div>
-        <FormControl>
-          <RadioGroup
-            aria-labelledby="demo-radio-buttons-group-label"
-            name="radio-buttons-group"
-            className="grid grid-cols-2"
-            onChange={(e) => setValue("support_type.type", e.target.value)}
-            value={watch("support_type.type")}
-          >
-            <FormControlLabel
-              value="call"
-              control={<Radio />}
-              label={
-                <div className="flex items-center gap-2">
-                  <div>
-                    <CallIcon />
-                  </div>
-                  <Typography>Call</Typography>
-                </div>
-              }
-            />
-            <FormControlLabel
-              value="chat"
-              control={<Radio />}
-              label={
-                <div className="flex items-center gap-2">
-                  <div>
-                    <ChatIcon />
-                  </div>
-                  <Typography>Chat</Typography>
-                </div>
-              }
-            />
-          </RadioGroup>
-        </FormControl>
-      </div>
-
-      <div className="mt-10">
         <div className="font-semibold">Choose any of the 1 action</div>
         <div className="grid grid-cols-2">
           <FormControl>
@@ -826,6 +811,12 @@ function AddOns({ control, errors, setValue, watch }) {
       </div>
 
       <div className="mt-10">
+        <div className="text-sm flex items-center gap-5 mt-2">
+          Follow on social media
+          <Tooltip>
+            <InfoOutlinedIcon />
+          </Tooltip>
+        </div>
         <div className="font-semibold">Choose any of the 2 actions</div>
         <div className="grid gap-4">
           <FormControl>
@@ -1128,7 +1119,7 @@ function AddOns({ control, errors, setValue, watch }) {
                       field.onChange(e);
                       const newAmount =
                         parseFloat(e.target.value) *
-                          watch("action_three.rate") || 0;
+                        watch("action_three.rate") || 0;
                       setValue("action_three.amount", newAmount);
                     }}
                     error={errors?.action_three?.qty || ""}

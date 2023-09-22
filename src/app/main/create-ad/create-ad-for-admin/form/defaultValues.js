@@ -27,7 +27,6 @@ export const defaultValues = {
     total_budget: '0',
     view_ad_amount: '',
     share_ad_amount: '',
-    postpaid_budget: '',
     view_ad: {
         action: "view",
         rate: '',
