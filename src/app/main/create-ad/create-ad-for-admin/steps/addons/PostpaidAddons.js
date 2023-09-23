@@ -6,7 +6,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-semibold">Post Paid Addon</div>
+                <div className="font-semibold">Postpaid Addon</div>
                 {watch("view_ad.primary_key") && (
                     <div>
                         <Button
@@ -38,7 +38,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             onChange={(e) => {
@@ -47,6 +46,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                     parseFloat(e.target.value) *
                                     parseFloat(watch("view_ad.rate")) || 0;
                                 setValue("view_ad.amount", newAmount);
+                                setValue("postpaid_budget", newAmount)
                             }}
                             error={errors?.view_ad?.qty || ""}
                             helperText={errors?.view_ad?.qty?.message || ""}
@@ -62,7 +62,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             value={value}
@@ -74,6 +73,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
+                                setValue("postpaid_budget", newAmount)
                             }}
                             error={errors?.view_ad?.rate || ""}
                             helperText={errors?.view_ad?.rate?.message || ""}
@@ -89,7 +89,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Customer Commission"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             value={value}
@@ -112,7 +111,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Agent Fee"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             value={value}
@@ -138,7 +136,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Admin Fee"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             disabled
@@ -157,7 +154,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             disabled

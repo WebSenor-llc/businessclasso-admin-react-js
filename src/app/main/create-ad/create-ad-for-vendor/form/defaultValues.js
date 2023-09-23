@@ -24,7 +24,9 @@ export const defaultValues = {
     admin_fee: '',
     agent_fee: '',
     customer_commission: '',
-    total_budget: '0',
+    addon_prepaid_budget: 0,
+    total_budget: 0,
+    postpaid_budget: 0,
     view_ad_amount: '',
     share_ad_amount: '',
     view_ad: {

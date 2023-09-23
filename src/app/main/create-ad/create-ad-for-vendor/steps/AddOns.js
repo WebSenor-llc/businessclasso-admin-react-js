@@ -1,4 +1,4 @@
-import { Button } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
@@ -10,6 +10,7 @@ import PostpaidAddons from "./addons/PostpaidAddons";
 import PrepaidAddons from "./addons/PrepaidAddons";
 import AdditionalTarget from "./addons/AdditionalTarget";
 import SocialMedia from "./addons/SocialMedia";
+import { Controller } from "react-hook-form";
 
 function AddOns({ control, errors, setValue, watch }) {
   const { user } = store.getState()
@@ -74,22 +75,6 @@ function AddOns({ control, errors, setValue, watch }) {
       .catch((error) => console.log(error));
   };
 
-  useEffect(() => {
-    if (watch("action_one.type")) {
-      getActionOneRate(watch("action_one.type"));
-    }
-    if (watch("action_two.type")) {
-      getActionTwoRate(watch("action_two.type"));
-    }
-    if (watch("action_three.type")) {
-      getActionThreeRate(watch("action_three.type"));
-    }
-  }, [
-    watch("action_one.type"),
-    watch("action_two.type"),
-    watch("action_three.type"),
-  ]);
-
   const handleDeleteFilters = () => {
     let temp = { ...modalData?.data };
     temp.type = "";
@@ -144,6 +129,47 @@ function AddOns({ control, errors, setValue, watch }) {
       .finally(() => setLoading(false));
   };
 
+  useEffect(() => {
+    if (watch("action_one.type")) {
+      getActionOneRate(watch("action_one.type"));
+    }
+    if (watch("action_two.type")) {
+      getActionTwoRate(watch("action_two.type"));
+    }
+    if (watch("action_three.type")) {
+      getActionThreeRate(watch("action_three.type"));
+    }
+  }, [
+    watch("action_one.type"),
+    watch("action_two.type"),
+    watch("action_three.type"),
+  ]);
+
+  const calculateAddonPrepaidAmount = () => {
+    const shareAmount = parseInt(watch("share_ad.amount")) || 0
+    const actionOne = parseInt(watch("action_one.amount")) || 0
+    const actionTwo = parseInt(watch("action_two.amount")) || 0
+    const actionThree = parseInt(watch("action_three.amount")) || 0
+    const prepaid_addon_amount = shareAmount + actionOne + actionTwo + actionThree
+    setValue("addon_prepaid_budget", prepaid_addon_amount)
+  }
+
+  useEffect(() => {
+    if (
+      watch("share_ad.amount") ||
+      watch("action_one.amount") ||
+      watch("action_two.amount") ||
+      watch("action_three.amount")
+    ) {
+      calculateAddonPrepaidAmount()
+    }
+  }, [
+    watch("share_ad.amount"),
+    watch("action_one.amount"),
+    watch("action_two.amount"),
+    watch("action_three.amount")
+  ])
+
   return (
     <React.Fragment>
       <CommonActionModal
@@ -169,6 +195,44 @@ function AddOns({ control, errors, setValue, watch }) {
 
       <div>
         <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> Wallet Balance: ₹{user?.wallet_balance}
+      </div>
+
+      <div className="my-5 grid gap-10 lg:grid-cols-2">
+        <Controller
+          name="postpaid_budget"
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Postpaid Budget"
+              disabled
+              type="number"
+              variant="outlined"
+              error={errors?.postpaid_budget || ""}
+              helperText={errors?.postpaid_budget?.message || ""}
+            />
+          )}
+        />
+
+        <Controller
+          name="addon_prepaid_budget"
+          defaultValue=""
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              className="mx-4 mt-8 mb-16"
+              label="Prepaid Budget"
+              disabled
+              type="number"
+              variant="outlined"
+              error={errors?.addon_prepaid_budget || ""}
+              helperText={errors?.addon_prepaid_budget?.message || ""}
+            />
+          )}
+        />
       </div>
 
       <SupportType

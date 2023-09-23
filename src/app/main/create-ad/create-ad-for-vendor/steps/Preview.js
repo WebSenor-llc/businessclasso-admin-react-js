@@ -26,31 +26,21 @@ function Preview({ watch }) {
   return (
     <React.Fragment>
       <div className="grid sm:flex gap-10">
-        {banners?.length > 0 &&
-          banners?.map((item, index) => {
-            return (
-              <div className="rounded-full" key={index}>
-                {watch("ad_type")?.id === "Video" ? (
-                  <video
-                    src={
-                      item?.banner_id ? item?.url : URL?.createObjectURL(item)
-                    }
-                    controls={false}
-                    className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
-                  ></video>
-                ) : (
-                  <img
-                    src={
-                      item?.banner_id ? item?.url : URL?.createObjectURL(item)
-                    }
-                    className="h-[200px] min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
-                        md:w-[350px] rounded-md"
-                    alt=""
-                  />
-                )}
-              </div>
-            );
-          })}
+        <div className="rounded-md">
+          {watch("ad_type")?.id == 'Video' ? (
+            <video
+              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
+              controls
+              className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
+            ></video>
+          ) : (
+            <img
+              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
+              className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
+              alt=""
+            />
+          )}
+        </div>
       </div>
 
       <div className="flex gap-5 mt-10">
@@ -146,10 +136,11 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {watch("user_view_limit") != 0 &&
-                  watch("user_view_limit") != ''
-                  ? parseInt(watch("user_budget"))
-                  : parseFloat(watch("total_budget"))}
+                {(watch("user_view_limit") != 0 || watch("user_view_limit") != '') ? (
+                  parseInt(watch("user_budget")) + parseInt(watch("addon_prepaid_budget"))
+                ) : (
+                  parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget"))
+                )}
               </TableCell>
             </TableRow>
 
@@ -164,7 +155,7 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {parseFloat(watch("postpaid_budget"))}
+                {parseInt(watch("postpaid_budget"))}
               </TableCell>
             </TableRow>
 
@@ -179,11 +170,12 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {watch("user_view_limit") != 0 &&
-                  watch("user_view_limit") != ''
-                  ? watch("user_budget")
-                  : parseFloat(watch("total_budget")) +
-                  parseFloat(watch("postpaid_budget")) || 0}
+                {(watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
+                  (
+                    parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+                  ) : (
+                    parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+                  )}
               </TableCell>
             </TableRow>
           </TableBody>

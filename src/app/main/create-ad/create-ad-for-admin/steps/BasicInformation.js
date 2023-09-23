@@ -61,6 +61,7 @@ function BasicInformation({
             (item) => item?.action_type == "view"
           );
           setValue("commission", view_ad_rate?.amount);
+          setValue("view_ad.rate", view_ad_rate?.amount)
 
           const share_ad_rate = res?.data?.data?.find(
             (item) => item?.action_type == "share"
@@ -404,24 +405,6 @@ function BasicInformation({
           )}
         />
       </div>
-
-      {watch("ad_type")?.id == 'Banners' && (
-        <div className="mt-5">
-          <FormControl>
-            <FormLabel id="demo-row-radio-buttons-group-label">Select your banner dimension</FormLabel>
-            <RadioGroup
-              row
-              aria-labelledby="demo-row-radio-buttons-group-label"
-              name="row-radio-buttons-group"
-              onChange={(e) => setValue("ads_size", e.target.value)}
-              value={watch("ads_size")}
-            >
-              <FormControlLabel value="horizontal" control={<Radio />} label="Horizontal" />
-              <FormControlLabel value="vertical" control={<Radio />} label="Vertical" />
-            </RadioGroup>
-          </FormControl>
-        </div>
-      )}
 
       {watch("ad_type")?.id == 'Banners' && (
         <div className="mt-5">

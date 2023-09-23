@@ -38,7 +38,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             onChange={(e) => {
@@ -61,7 +60,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             onChange={(e) => {
@@ -88,7 +86,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Customer Commission"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             value={value}
@@ -113,7 +110,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Agent Fee"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             value={value}
@@ -139,7 +135,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Admin Fee"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             disabled
@@ -158,7 +153,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
-                            autoFocus
                             type="number"
                             variant="outlined"
                             disabled
