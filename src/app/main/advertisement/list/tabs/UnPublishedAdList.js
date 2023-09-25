@@ -66,7 +66,7 @@ const cols = [
     },
 ];
 
-function UnpublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
+function UnpublishedAdList({ handleDuplicateAd }) {
     const navigate = useNavigate()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -80,7 +80,7 @@ function UnpublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable })
     };
 
     function pageEditProps(rowData) {
-        navigate("/apps/create-advertisement/form/" + rowData.id);
+        navigate("/apps/create-advertisement/form/" + rowData?.id);
     }
 
     return (
@@ -90,8 +90,6 @@ function UnpublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable })
             cols={cols}
             onGetTableData={onGetTableData}
             resource={"vendor/advertisement?status=Unpublish"}
-            isRefresh={refreshTable}
-            resetRefresh={setRefreshTable}
             editRoleAction={
                 <Create
                     id="edit"

@@ -65,7 +65,7 @@ const cols = [
     },
 ];
 
-function PublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
+function PublishedAdList({ handleDuplicateAd }) {
     const navigate = useNavigate()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
@@ -76,10 +76,6 @@ function PublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
 
     const onGetTableData = (childData) => {
         setTableData(childData);
-    };
-
-    function pageViewProps(rowData) {
-        navigate('/apps/advertisement/report/' + rowData?.id)
     }
 
     return (
@@ -90,8 +86,6 @@ function PublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Publish"}
             actionLength={2}
-            isRefresh={refreshTable}
-            resetRefresh={setRefreshTable}
             viewRowData={
                 <Tooltip title="Duplicate Ad">
                     <FileCopyOutlinedIcon

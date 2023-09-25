@@ -9,13 +9,14 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import { useNavigate } from "react-router-dom";
 
 function AdvertisementList() {
+  const navigate = useNavigate()
   const [tabValue, setTabValue] = useState(0);
   const [loading, setLoading] = useState(false)
   const [modalData, setModalData] = useState(null)
   const [showModal, setShowModal] = useState(false)
-  const [refreshTable, setRefreshTable] = useState(false)
 
   function handleChangeTab(event, value) {
     setTabValue(value);
@@ -30,8 +31,12 @@ function AdvertisementList() {
     setLoading(true)
     const payload = { advertisement_id: modalData?.id }
     apiService.duplicateAdvertisement(payload).then(res => {
-      if (res?.data == 200) {
-        setRefreshTable(true)
+      if (res?.code == 200) {
+        if (modalData?.vendor) {
+          navigate(`/apps/create-ad-for-vendor/form/${res?.data}`)
+        } else {
+          navigate(`/apps/create-ad-for-admin/form/${res?.data}`)
+        }
         store.dispatch(
           showMessage({ message: res?.message, variant: 'success' })
         )
@@ -105,24 +110,18 @@ function AdvertisementList() {
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList
-                refreshTable={refreshTable}
-                setRefreshTable={setRefreshTable}
                 handleDuplicateAd={handleOpenModal}
               />
             )}
 
             {tabValue == 1 && (
               <DraftAdList
-                refreshTable={refreshTable}
-                setRefreshTable={setRefreshTable}
                 handleDuplicateAd={handleOpenModal}
               />
             )}
 
             {tabValue == 2 && (
               <UnpublishedAdList
-                refreshTable={refreshTable}
-                setRefreshTable={setRefreshTable}
                 handleDuplicateAd={handleOpenModal}
               />
             )}

@@ -82,7 +82,7 @@ const cols = [
     },
 ];
 
-function DraftAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
+function DraftAdList({ handleDuplicateAd }) {
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -98,11 +98,11 @@ function DraftAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
 
     function pageEditProps(rowData) {
         if (rowData?.vendor_id) {
-            navigate("/apps/create-ad-for-vendor/form/" + rowData.id);
+            navigate("/apps/create-ad-for-vendor/form/" + rowData?.id);
         } else if (rowData?.advertisement_type == 'Flash') {
-            navigate("/apps/create-flash-ad/form/" + rowData.id);
+            navigate("/apps/create-flash-ad/form/" + rowData?.id);
         } else {
-            navigate("/apps/create-ad-for-admin/form/" + rowData.id);
+            navigate("/apps/create-ad-for-admin/form/" + rowData?.id);
         }
     }
 
@@ -116,8 +116,6 @@ function DraftAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
             cols={cols}
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Draft"}
-            isRefresh={refreshTable}
-            resetRefresh={setRefreshTable}
             editRoleAction={
                 <Create
                     id="edit"
