@@ -111,6 +111,7 @@ function BasicInformation({
       const file = e.target.files[0]
       const sizeInBytes = file.size
       const sizeInMb = sizeInBytes / (1024 * 1024)
+      setValue("isUpload", true)
 
       if (sizeInMb > 50) {
         store.dispatch(
@@ -147,36 +148,26 @@ function BasicInformation({
 
   const handleRemoveMedia = (banners) => {
     if (banners?.primary_key) {
-      console.log('api')
+      setShowDeleteModal(true);
+      setModalData({ data: banners, type: "media" });
     } else {
       setBanners(null)
       setValue("banners", null)
     }
-    // if (item?.primary_key) {
-    //   setShowDeleteModal(true);
-    //   setModalData({ data: item, type: "media" });
-    // } else {
-    //   const updated = banners?.filter((item, index) => index !== key && item);
-    //   setBanners(updated);
-    //   setValue("banners", updated);
-    // }
   };
 
   const handleDeleteFilters = () => {
     setFilterLoading(true);
     const _form = new FormData();
     _form.append("type", modalData?.type);
-    _form.append("id", modalData?.data?.banner_id);
+    _form.append("id", modalData?.data?.primary_key);
 
     apiService
       .deleteAdvertisementData(_form)
       .then((res) => {
         if (res?.code == 200) {
-          const updated = banners?.filter(
-            (item) => item?.banner_id != modalData?.data?.banner_id
-          );
-          setBanners(updated);
-          setShowDeleteModal(false);
+          setBanners(null);
+          setValue("banners", { url: '', primary_key: '' })
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
           );

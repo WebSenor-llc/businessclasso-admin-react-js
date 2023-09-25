@@ -21,7 +21,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         platform_name: data?.ad_type?.id,
         link: '',
         quantity: data?.viewers,
-        amount: data?.total_budget,
+        amount: data?.total_budget + (data?.addon_prepaid_budget || 0),
         ads_type: 'Prepaid',
         commission: data?.commission,
         commission_percentage: JSON.stringify(view_prepaid_commission),
@@ -149,17 +149,19 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
     _form.append("start_date", data?.start_date);
-    _form.append('ad_file', banners?.url)
+    if (data?.isUpload) {
+        _form.append('ad_file', banners?.url)
+    }
 
     if (data?.ad_type?.id == 'Banners') {
         _form.append("ads_size", data?.ads_size)
     }
 
     if (data?.user_view_limit && data?.user_view_limit != 0) {
-        _form.append("total_budget", data?.user_budget);
+        _form.append("total_budget", data?.user_budget + (data?.addon_prepaid_budget || 0));
         _form.append('total_viewers', data?.user_view_limit)
     } else {
-        _form.append("total_budget", data?.total_budget);
+        _form.append("total_budget", data?.total_budget + (data?.addon_prepaid_budget || 0));
         _form.append('total_viewers', data?.viewers)
     }
 
@@ -203,7 +205,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
             _form.append(`interests[${index}]`, item?.id);
         }
     });
-    
+
     for (let i = 0; i < data?.selected_locations?.length; i++) {
         if (!data?.selected_locations[i]?.values?.advertisement_id) {
             _form.append(`advertising_locations[${i}][address_id]`, data?.selected_locations[i]?.id)

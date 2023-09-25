@@ -221,7 +221,7 @@ function CreateAdForVendor() {
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/draft-ads/list");
+                navigate("/apps/advertisement/list");
               }
             }
           })
@@ -239,7 +239,7 @@ function CreateAdForVendor() {
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/draft-ads/list");
+                navigate("/apps/advertisement/list");
               }
             }
           })

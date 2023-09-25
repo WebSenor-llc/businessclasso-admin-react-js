@@ -187,6 +187,7 @@ function CreateAdForAdmin() {
     } else {
       setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender)
+     
       if (!admin_ad_id) {
         apiService
           .createAdvertisement(_form)
@@ -198,7 +199,7 @@ function CreateAdForAdmin() {
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/draft-ads/list");
+                navigate("/apps/advertisement/list");
               }
             }
           })
@@ -216,7 +217,7 @@ function CreateAdForAdmin() {
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/draft-ads/list");
+                navigate("/apps/advertisement/list");
               }
             }
           })
