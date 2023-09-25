@@ -2,12 +2,13 @@ import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import PublishedAdList from "./tabs/PublishedAdList";
-import { Tab, Tabs } from "@mui/material";
+import { Button, Tab, Tabs } from "@mui/material";
 import DraftAdList from "./tabs/DrafAdList";
 import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 
 function AdvertisementList() {
   const [tabValue, setTabValue] = useState(0);
@@ -52,6 +53,31 @@ function AdvertisementList() {
       }
       content={
         <div>
+          <CommonActionModal
+            open={showModal}
+            onClose={() => setShowModal(false)}
+            title={"Duplicate Advertisement"}
+            content={"Are you sure you want to duplicate this Advertisement?"}
+            actions={
+              <>
+                <Button
+                  variant="contained"
+                  onClick={() => setShowModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={handleDuplicateAd}
+                  disabled={loading ? true : false}
+                >
+                  Yes
+                </Button>
+              </>
+            }
+          />
+
           <Tabs
             value={tabValue}
             onChange={handleChangeTab}
