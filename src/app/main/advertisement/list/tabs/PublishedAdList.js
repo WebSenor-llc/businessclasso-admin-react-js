@@ -2,7 +2,7 @@ import { Tooltip } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
+import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 
 const cols = [
     {
@@ -14,10 +14,19 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "images.image_src",
+        align: "lef",
+        disablePadding: false,
+        label: "Banner",
+        sort: false,
+        showInFilter: true,
+        isImageSrc: true,
+    },
+    {
         id: "remaining_budget",
         align: "left",
         disablePadding: false,
-        label: "Remaining Budget",
+        label: "Prepaid Budget",
         sort: false,
         showInFilter: true,
     },
@@ -56,10 +65,10 @@ const cols = [
     },
 ];
 
-function PublishedAdList() {
+function PublishedAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
     const navigate = useNavigate()
-    const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -81,12 +90,13 @@ function PublishedAdList() {
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Publish"}
             actionLength={2}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
             viewRowData={
-                <Tooltip title="View Ad Reports">
-                    <RemoveRedEyeOutlinedIcon
-                        id="view"
+                <Tooltip title="Duplicate Ad">
+                    <FileCopyOutlinedIcon
                         className="cursor-pointer text-gray-800"
-                        onGetProps={pageViewProps}
+                        onGetProps={handleDuplicateAd}
                     />
                 </Tooltip>
             }

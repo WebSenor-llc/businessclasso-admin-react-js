@@ -5,12 +5,39 @@ import PublishedAdList from "./tabs/PublishedAdList";
 import { Tab, Tabs } from "@mui/material";
 import DraftAdList from "./tabs/DrafAdList";
 import UnpublishedAdList from "./tabs/UnPublishedAdList";
+import apiService from "src/app/services/apiService/apiService";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 function AdvertisementList() {
   const [tabValue, setTabValue] = useState(0);
+  const [loading, setLoading] = useState(false)
+  const [modalData, setModalData] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [refreshTable, setRefreshTable] = useState(false)
 
   function handleChangeTab(event, value) {
     setTabValue(value);
+  }
+
+  function handleOpenModal(rowData) {
+    setModalData(rowData)
+    setShowModal(true)
+  }
+
+  function handleDuplicateAd() {
+    setLoading(true)
+    const payload = { advertisement_id: modalData?.id }
+    apiService.duplicateAdvertisement(payload).then(res => {
+      if (res?.data == 200) {
+        setRefreshTable(true)
+        store.dispatch(
+          showMessage({ message: res?.message, variant: 'success' })
+        )
+      }
+    })
+      .catch(error => console.log(error))
+      .finally(() => setLoading(false))
   }
 
   return (
@@ -51,15 +78,27 @@ function AdvertisementList() {
 
           <div className="px-6">
             {tabValue == 0 && (
-              <PublishedAdList />
+              <PublishedAdList
+                refreshTable={refreshTable}
+                setRefreshTable={setRefreshTable}
+                handleDuplicateAd={handleOpenModal}
+              />
             )}
 
             {tabValue == 1 && (
-              <DraftAdList />
+              <DraftAdList
+                refreshTable={refreshTable}
+                setRefreshTable={setRefreshTable}
+                handleDuplicateAd={handleOpenModal}
+              />
             )}
 
             {tabValue == 2 && (
-              <UnpublishedAdList />
+              <UnpublishedAdList
+                refreshTable={refreshTable}
+                setRefreshTable={setRefreshTable}
+                handleDuplicateAd={handleOpenModal}
+              />
             )}
           </div>
         </div>

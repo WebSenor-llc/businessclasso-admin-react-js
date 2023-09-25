@@ -2,6 +2,8 @@ import { useState } from "react";
 import ListTable from "app/shared-components/table/ListTable";
 import { useNavigate } from "react-router-dom";
 import { Create } from "@mui/icons-material";
+import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
+import { Tooltip } from "@mui/material";
 
 const cols = [
     {
@@ -29,10 +31,19 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "images.image_src",
+        align: "lef",
+        disablePadding: false,
+        label: "Banner",
+        sort: false,
+        showInFilter: true,
+        isImageSrc: true,
+    },
+    {
         id: "remaining_budget",
         align: "left",
         disablePadding: false,
-        label: "Remaining Budget",
+        label: "Prepaid Budget",
         sort: false,
         showInFilter: true,
     },
@@ -71,7 +82,7 @@ const cols = [
     },
 ];
 
-function DraftAdList() {
+function DraftAdList({ handleDuplicateAd, refreshTable, setRefreshTable }) {
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -105,12 +116,22 @@ function DraftAdList() {
             cols={cols}
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Draft"}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
             editRoleAction={
                 <Create
                     id="edit"
                     className="cursor-pointer text-gray-800"
                     onGetProps={pageEditProps}
                 />
+            }
+            viewRowData={
+                <Tooltip title="Duplicate Ad">
+                    <FileCopyOutlinedIcon
+                        className="cursor-pointer text-gray-800"
+                        onGetProps={handleDuplicateAd}
+                    />
+                </Tooltip>
             }
             actionLength={2}
         />

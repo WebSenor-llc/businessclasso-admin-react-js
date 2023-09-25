@@ -450,8 +450,8 @@ function BasicInformation({
               onChange={(e) => setValue("ads_size", e.target.value)}
               value={watch("ads_size")}
             >
-              <FormControlLabel value="horizontal" control={<Radio />} label="Horizontal" />
-              <FormControlLabel value="vertical" control={<Radio />} label="Vertical" />
+              <FormControlLabel value="Horizontal" control={<Radio />} label="Horizontal" />
+              <FormControlLabel value="Vertical" control={<Radio />} label="Vertical" />
             </RadioGroup>
           </FormControl>
         </div>
