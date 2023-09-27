@@ -104,7 +104,7 @@ function SubCategoryList() {
                     cols={cols}
                     isCategories={true}
                     onGetTableData={onGetTableData}
-                    resource={`meta-category?metatype=${type}`}
+                    resource={`meta-category?metatype=${type}&parent_id=${id}`}
                     isSubCategoryList={true}
                     editRoleAction={
                         <Create

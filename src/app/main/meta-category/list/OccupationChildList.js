@@ -56,7 +56,7 @@ function OccupationChildList() {
     const [permission, setPermission] = useState(false);
 
     function pageEditProps(rowData) {
-        // navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/form`);
+        navigate(`/apps/meta-category/${type}/${id}/child/${occ_id}/${rowData?.id}/form`);
     }
 
     const checkPermission = (childData) => {

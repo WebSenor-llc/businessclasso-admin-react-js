@@ -1,5 +1,5 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
 import { MetaCategoryScehma } from "./schema";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
@@ -17,7 +17,7 @@ const defaultValues = {
 }
 
 function OccupationChildForm() {
-    const { id, type, occ_id, occ_child } = useParams()
+    const { id, type, occ_id, subchild_id } = useParams()
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [noDataFound, setNoDataFound] = useState(false)
@@ -28,6 +28,33 @@ function OccupationChildForm() {
             resolver: yupResolver(MetaCategoryScehma)
         })
 
+    const getOccupationChildData = () => {
+        setLoading(true)
+        apiService.getMetaCategoryById(subchild_id).then(res => {
+            if (res?.code == 200) {
+                if (!res?.data) {
+                    setNoDataFound(true)
+                }
+                const temp = []
+                temp.push({
+                    name: res?.data?.name,
+                    type: res?.data?.type,
+                    status: {
+                        id: res?.data?.status, label: res?.data?.status
+                    }
+                })
+                setValue("dynamicFields", temp)
+            }
+        }).catch(error => console.log(error))
+            .finally(() => setLoading(false))
+    }
+
+    useEffect(() => {
+        if (subchild_id) {
+            getOccupationChildData()
+        }
+    }, [])
+
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData()
@@ -37,7 +64,7 @@ function OccupationChildForm() {
             _form.append(`category[${index}][status]`, item?.status?.id)
             _form.append(`category[${index}][parent_id]`, occ_id)
         })
-        if (!occ_child) {
+        if (!subchild_id) {
             apiService.addMetaCategory(_form).then(res => {
                 if (res?.code == 200) {
                     navigate(`/apps/meta-category/${type}/${id}/${occ_id}/list`)
@@ -46,7 +73,7 @@ function OccupationChildForm() {
                 .finally(() => setLoading(false))
         } else {
             _form.append('_method', "PUT")
-            apiService.updateMetaCategory(occ_child, _form).then(res => {
+            apiService.updateMetaCategory(subchild_id, _form).then(res => {
                 if (res?.code == 200) {
                     navigate(`/apps/meta-category/${type}/${id}/${occ_id}/list`)
                 }
@@ -70,7 +97,7 @@ function OccupationChildForm() {
                         redirectUrl={`/apps/meta-category/${type}/${id}/${occ_id}/list`}
                         title={"Occupation Sub Category"}
                         loading={loading}
-                        id={occ_child}
+                        id={subchild_id}
                     />
                 }
                 content={
@@ -81,7 +108,7 @@ function OccupationChildForm() {
                             <MetaCategoryFields
                                 errors={errors}
                                 control={control}
-                                meta_category_id={occ_child}
+                                meta_category_id={subchild_id}
                             />
                         </div>
                     )

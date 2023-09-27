@@ -44,6 +44,10 @@ const MetaCategoryConfig = {
         {
             path: '/apps/meta-category/:type/:id/child/:occ_id/form',
             element: <OccupationChildForm />
+        },
+        {
+            path: '/apps/meta-category/:type/:id/child/:occ_id/:subchild_id/form',
+            element: <OccupationChildForm />
         }
     ],
 };
