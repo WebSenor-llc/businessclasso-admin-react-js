@@ -9,3 +9,8 @@ export const category_type = [
     { id: "type_of_ownership", name: "Type of Ownership" },
     { id: "business_category", name: "Business Category" },
 ];
+
+export const status_options = [
+    { id: "Active", label: "Active" },
+    { id: "Inactive", label: "Inactive" },
+]

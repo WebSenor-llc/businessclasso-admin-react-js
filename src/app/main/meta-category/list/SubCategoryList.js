@@ -1,6 +1,7 @@
-import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { Create } from "@mui/icons-material"
+import { Tooltip } from "@mui/material"
+import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
@@ -39,17 +40,29 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
 ]
 
 function SubCategoryList() {
-    const { type } = useParams()
     const navigate = useNavigate()
-    const [loading, setLoading] = useState(false)
-    const [permission, setPermission] = useState(false);
+    const { id, type } = useParams()
     const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
 
     function pageEditProps(rowData) {
-        // navigate(`/apps/meta-category/:type/list/:id`);
+        navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/form`);
+    }
+
+    function pageViewProps(rowData) {
+        navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/list`);
     }
 
     const checkPermission = (childData) => {
@@ -62,7 +75,6 @@ function SubCategoryList() {
 
     const formattedHeading = () => {
         let label = type
-
         if (label?.includes("_")) {
             const replaced = label?.replaceAll("_", " ")
             const capitalized = replaced?.charAt(0)?.toUpperCase() + replaced?.slice(1)
@@ -82,23 +94,36 @@ function SubCategoryList() {
             header={
                 <CommonListHeader
                     title={formattedHeading()}
-                    navigateBack={() => navigate(-1)}
+                    action={`/apps/meta-category/${type}/${id}/form`}
+                    redirectUrl={'/apps/meta-category/list'}
                 />
             }
             content={
-                loading ? (
-                    <FuseLoading />
-                ) : (
-                    <ListTable
-                        propsFilter={true}
-                        cols={cols}
-                        isCategories={true}
-                        onGetTableData={onGetTableData}
-                        resource={`meta-category?metatype=${type}`}
-                        subMetaCategory
-                        actionLength={2}
-                    />
-                )
+                <ListTable
+                    propsFilter={true}
+                    cols={cols}
+                    isCategories={true}
+                    onGetTableData={onGetTableData}
+                    resource={`meta-category?metatype=${type}`}
+                    isSubCategoryList={true}
+                    editRoleAction={
+                        <Create
+                            id="edit"
+                            className="cursor-pointer text-gray-800"
+                            onGetProps={pageEditProps}
+                        />
+                    }
+                    viewRowData={
+                        <Tooltip title="View Child Category">
+                            <RemoveRedEyeOutlinedIcon
+                                id="view"
+                                className="cursor-pointer text-gray-800"
+                                onGetProps={pageViewProps}
+                            />
+                        </Tooltip>
+                    }
+                    actionLength={2}
+                />
             }
         />
     )

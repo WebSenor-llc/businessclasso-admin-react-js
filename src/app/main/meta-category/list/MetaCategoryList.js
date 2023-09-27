@@ -53,7 +53,7 @@ function MetaCategoryList() {
   }
 
   function pageViewProps(rowData) {
-    navigate(`/apps/meta-category/${rowData?.type}/list`);
+    navigate(`/apps/meta-category/${rowData?.type}/${rowData?.id}/list`);
   }
 
   const checkPermission = (childData) => {
@@ -65,7 +65,6 @@ function MetaCategoryList() {
   };
 
   return (
-    <React.Fragment>
       <FusePageCarded
         classes={{
           content: "flex",
@@ -73,13 +72,11 @@ function MetaCategoryList() {
           header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
         }}
         header={
-          <React.Fragment>
             <CommonListHeader
               title={"Meta Category"}
               action={"/apps/meta-category/form"}
               metaCategoryForm
             />
-          </React.Fragment>
         }
         content={
           <ListTable
@@ -108,7 +105,6 @@ function MetaCategoryList() {
           />
         }
       />
-    </React.Fragment>
   );
 }
 

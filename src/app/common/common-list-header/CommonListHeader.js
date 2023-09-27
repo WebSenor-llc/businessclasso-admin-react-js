@@ -31,7 +31,7 @@ function CommonListHeader(props) {
           {props.title}
         </Typography>
 
-        {props?.navigateBack && (
+        {props?.redirectUrl && (
           <div className="mt-10">
             <FuseAnimate animation="transition.slideRightIn" delay={300}>
               <Typography
@@ -40,7 +40,6 @@ function CommonListHeader(props) {
                 color="inherit"
                 component={Link}
                 to={props?.redirectUrl}
-                onClick={props?.navigateBack}
               >
                 <Icon className="text-20">
                   {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}

@@ -1,4 +1,7 @@
+import SubCategoryForm from "./form/SubCategoryForm";
 import SubCategoryList from "./list/SubCategoryList";
+import OccupationChildList from "./list/OccupationChildList"
+import OccupationChildForm from "./form/OccupationChildForm";
 const { default: MetaCategoryForm } = require("./form/MetaCategoryForm");
 const { default: MetaCategoryList } = require("./list/MetaCategoryList");
 
@@ -23,9 +26,25 @@ const MetaCategoryConfig = {
             element: <MetaCategoryList />
         },
         {
-            path: '/apps/meta-category/:type/list',
+            path: '/apps/meta-category/:type/:id/list',
             element: <SubCategoryList />
         },
+        {
+            path: '/apps/meta-category/:type/:id/:occ_id/list',
+            element: <OccupationChildList />
+        },
+        {
+            path: '/apps/meta-category/:type/:parent_id/form',
+            element: <SubCategoryForm />
+        },
+        {
+            path: '/apps/meta-category/:type/:parent_id/:child_id/form',
+            element: <SubCategoryForm />
+        },
+        {
+            path: '/apps/meta-category/:type/:id/child/:occ_id/form',
+            element: <OccupationChildForm />
+        }
     ],
 };
 

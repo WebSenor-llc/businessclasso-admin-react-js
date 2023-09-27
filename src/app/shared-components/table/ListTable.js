@@ -3643,10 +3643,18 @@ function ListTable(props) {
                                                     {editRole(n)}
 
                                                     {chatInitiate(n)}
-
-                                                    <span className="ml-3">
-                                                      {viewRowData(n)}
-                                                    </span>
+                                                    
+                                                    {props?.isSubCategoryList && n?.type == 'occupation' && (
+                                                      <span className="ml-3">
+                                                        {viewRowData(n)}
+                                                      </span>
+                                                    )}
+                                                    
+                                                    {!props?.isSubCategoryList && (
+                                                      <span className="ml-3">
+                                                        {viewRowData(n)}
+                                                      </span>
+                                                    )}
 
                                                     <span className="ml-3">
                                                       {deleteRowDataAction(n)}

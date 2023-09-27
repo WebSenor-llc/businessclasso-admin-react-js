@@ -1536,6 +1536,24 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getDropdownDataWithPagination = (resource) => {
+    return new Promise((resolve, reject) => {
+      http.get("/" + resource).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+          } else {
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
   duplicateAdvertisement = (form) => {
     return new Promise((resolve, reject) => {
       http.post('advertisement-duplicate', form).then(response => {
