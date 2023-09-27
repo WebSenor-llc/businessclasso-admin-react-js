@@ -43,8 +43,6 @@ function Preview({ watch }) {
         </div>
       </div>
 
-      {console.log(banners)}
-
       <div className="flex gap-5 mt-10">
         <Typography className="font-medium">Campaign Name : {watch("campaign_name")}</Typography>
       </div>

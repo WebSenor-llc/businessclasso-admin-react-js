@@ -208,7 +208,7 @@ function CreateAdForAdmin() {
       } else {
         _form.append("_method", "PUT");
         apiService
-          .updateAdvertisement(admin_ad_id, _form)
+          .updateAdvertisement(adData?.id, _form)
           .then((res) => {
             if (res?.code == 200) {
               store.dispatch(

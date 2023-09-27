@@ -80,7 +80,13 @@ function UnpublishedAdList({ handleDuplicateAd }) {
     };
 
     function pageEditProps(rowData) {
-        navigate("/apps/create-advertisement/form/" + rowData?.id);
+        if (rowData?.vendor_id) {
+            navigate("/apps/create-ad-for-vendor/form/" + rowData?.uuid);
+        } else if (rowData?.advertisement_type == 'Flash') {
+            navigate("/apps/create-flash-ad/form/" + rowData?.id);
+        } else {
+            navigate("/apps/create-ad-for-admin/form/" + rowData?.uuid);
+        }
     }
 
     return (

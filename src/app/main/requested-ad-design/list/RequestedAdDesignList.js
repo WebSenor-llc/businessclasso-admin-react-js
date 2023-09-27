@@ -17,14 +17,6 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "budget",
-        align: "left",
-        disablePadding: false,
-        label: "Budget",
-        sort: false,
-        showInFilter: true,
-    },
-    {
         id: "final_cost",
         align: "left",
         disablePadding: false,

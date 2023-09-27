@@ -24,7 +24,7 @@ function ContactListItem(props) {
       localStorage.setItem("activeContactData", JSON.stringify(contact))
       resolve()
     })
-    navigate(`/apps/chat/${contact?.session?.id}`)
+    navigate(`/apps/chat/${contact?.session?.uuid}`)
   }
 
   return (
