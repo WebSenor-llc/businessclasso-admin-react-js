@@ -37,6 +37,14 @@ function CommonFormHeader(props) {
                 {props?.title}
               </Typography>
             </FuseAnimate>
+
+            {props?.subTitle && (
+              <FuseAnimate animation="transition.slideLeftIn" delay={300}>
+                <Typography className="truncate mt-5">
+                  {props?.subTitle}
+                </Typography>
+              </FuseAnimate>
+            )}
           </div>
         </div>
       </div>

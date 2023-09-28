@@ -62,7 +62,7 @@ function SubCategoryList() {
     }
 
     function pageViewProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/list`);
+        navigate(`/apps/meta-category/${type}/${rowData?.name}/${id}/${rowData?.id}/list`);
     }
 
     const checkPermission = (childData) => {

@@ -30,7 +30,7 @@ const MetaCategoryConfig = {
             element: <SubCategoryList />
         },
         {
-            path: '/apps/meta-category/:type/:id/:occ_id/list',
+            path: '/apps/meta-category/:type/:subchild/:id/:occ_id/list',
             element: <OccupationChildList />
         },
         {
@@ -42,11 +42,11 @@ const MetaCategoryConfig = {
             element: <SubCategoryForm />
         },
         {
-            path: '/apps/meta-category/:type/:id/child/:occ_id/form',
+            path: '/apps/meta-category/:type/:subchild/:id/:occ_id/form',
             element: <OccupationChildForm />
         },
         {
-            path: '/apps/meta-category/:type/:id/child/:occ_id/:subchild_id/form',
+            path: '/apps/meta-category/:type/:subchild/:id/:occ_id/:subchild_id/form',
             element: <OccupationChildForm />
         }
     ],

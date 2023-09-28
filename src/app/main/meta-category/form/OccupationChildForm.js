@@ -17,7 +17,7 @@ const defaultValues = {
 }
 
 function OccupationChildForm() {
-    const { id, type, occ_id, subchild_id } = useParams()
+    const { id, type, occ_id, subchild_id, subchild } = useParams()
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [noDataFound, setNoDataFound] = useState(false)
@@ -94,10 +94,11 @@ function OccupationChildForm() {
                 }}
                 header={
                     <CommonFormHeader
-                        redirectUrl={`/apps/meta-category/${type}/${id}/${occ_id}/list`}
+                        redirectUrl={`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/list`}
                         title={"Occupation Sub Category"}
                         loading={loading}
                         id={subchild_id}
+                        subTitle={`Under the ${subchild}`}
                     />
                 }
                 content={

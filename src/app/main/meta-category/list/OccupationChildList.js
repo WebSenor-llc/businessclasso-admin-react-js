@@ -51,12 +51,12 @@ const cols = [
 
 function OccupationChildList() {
     const navigate = useNavigate()
-    const { id, type, occ_id } = useParams()
+    const { id, type, occ_id, subchild } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
 
     function pageEditProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${id}/child/${occ_id}/${rowData?.id}/form`);
+        navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/${rowData?.id}/form`);
     }
 
     const checkPermission = (childData) => {
@@ -66,18 +66,7 @@ function OccupationChildList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
-
-    const formattedHeading = () => {
-        let label = type
-        if (label?.includes("_")) {
-            const replaced = label?.replaceAll("_", " ")
-            const capitalized = replaced?.charAt(0)?.toUpperCase() + replaced?.slice(1)
-            return label = capitalized
-        } else {
-            return label?.charAt(0)?.toLocaleUpperCase() + label?.slice(1)
-        }
-    }
-
+    
     return (
         <FusePageCarded
             classes={{
@@ -87,8 +76,8 @@ function OccupationChildList() {
             }}
             header={
                 <CommonListHeader
-                    title={formattedHeading()}
-                    action={`/apps/meta-category/${type}/${id}/child/${occ_id}/form`}
+                    title={subchild}
+                    action={`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/form`}
                     redirectUrl={`/apps/meta-category/${type}/${id}/list`}
                 />
             }

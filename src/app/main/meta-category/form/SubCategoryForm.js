@@ -28,32 +28,32 @@ function SubCategoryForm() {
             resolver: yupResolver(MetaCategoryScehma)
         })
 
-        const getSubCategoryDetails = () => {
-            setLoading(true)
-            apiService.getMetaCategoryById(child_id).then(res => {
-                if (res?.code == 200) {
-                    if (!res?.data) {
-                        setNoDataFound(true)
-                    }
-                    const temp = []
-                    temp.push({
-                        name: res?.data?.name,
-                        type: res?.data?.type,
-                        status: {
-                            id: res?.data?.status, label: res?.data?.status
-                        }
-                    })
-                    setValue("dynamicFields", temp)
+    const getSubCategoryDetails = () => {
+        setLoading(true)
+        apiService.getMetaCategoryById(child_id).then(res => {
+            if (res?.code == 200) {
+                if (!res?.data) {
+                    setNoDataFound(true)
                 }
-            }).catch(error => console.log(error))
-                .finally(() => setLoading(false))
-        }
-    
-        useEffect(() => {
-            if (child_id) {
-                getSubCategoryDetails()
+                const temp = []
+                temp.push({
+                    name: res?.data?.name,
+                    type: res?.data?.type,
+                    status: {
+                        id: res?.data?.status, label: res?.data?.status
+                    }
+                })
+                setValue("dynamicFields", temp)
             }
-        }, [])
+        }).catch(error => console.log(error))
+            .finally(() => setLoading(false))
+    }
+
+    useEffect(() => {
+        if (child_id) {
+            getSubCategoryDetails()
+        }
+    }, [])
 
     const onSubmit = (data) => {
         setLoading(true)
@@ -83,6 +83,16 @@ function SubCategoryForm() {
         }
     }
 
+    const formattedTitle = () => {
+        let title
+        if (type?.includes("_")) {
+            title = type?.split("_").map(elem => elem?.charAt(0)?.toUpperCase() + elem?.slice(1))?.join(" ")
+        } else {
+            title = type?.charAt(0)?.toLocaleUpperCase() + type?.slice(1)
+        }
+        return `Under the ${title}`
+    }
+
     return noDataFound ? (
         <FuseNoDataFound title="Data" />
     ) : (
@@ -97,6 +107,7 @@ function SubCategoryForm() {
                     <CommonFormHeader
                         redirectUrl={`/apps/meta-category/${type}/${parent_id}/list`}
                         title={"Sub Category"}
+                        subTitle={formattedTitle()}
                         loading={loading}
                         id={child_id}
                     />
