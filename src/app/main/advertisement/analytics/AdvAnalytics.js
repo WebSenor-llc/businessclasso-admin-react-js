@@ -57,7 +57,12 @@ function AdvertisementAnalytics() {
                 }
                 setAnalytics(temp)
             }
-        }).catch(error => console.log(error))
+        }).catch(error => {
+            if (error?.code == 404) {
+                setNoDataFound(true)
+            }
+            console.log(error)
+        })
             .finally(() => setLoading(false))
     }
 
