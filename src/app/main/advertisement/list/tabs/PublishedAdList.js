@@ -1,8 +1,10 @@
-import { Tooltip } from "@mui/material"
+import { IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import DialogForm from "./dialog-content/DialogForm";
 
 const cols = [
     {
@@ -65,10 +67,16 @@ const cols = [
     },
 ];
 
-function PublishedAdList({ handleDuplicateAd }) {
-    const navigate = useNavigate()
+function PublishedAdList({ handleDuplicateAd, setTabValue }) {
+    const [anchorEl, setAnchorEl] = useState(null);
     const [tableData, setTableData] = useState(null);
+    const [showModal, setShowModal] = useState(false)
+    const [modalData, setModalData] = useState(false)
+    const [actionType, setActionType] = useState(null)
     const [permission, setPermission] = useState(false);
+    const [refreshTable, setRefreshTable] = useState(false)
+    const openMenu = Boolean(anchorEl);
+    const popoverId = openMenu ? 'simple-popover' : undefined;
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -78,23 +86,72 @@ function PublishedAdList({ handleDuplicateAd }) {
         setTableData(childData);
     }
 
+    const handleOpenMenu = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleCloseMenu = () => {
+        setAnchorEl(null);
+    };
+
+    function pageEditProps(rowData) {
+        setModalData(rowData)
+    }
+
+    function handleShowModal(type) {
+        setActionType(type)
+        setShowModal(true)
+        handleCloseMenu()
+    }
+
     return (
-        <ListTable
-            propsFilter={true}
-            isCheckbox={false}
-            cols={cols}
-            onGetTableData={onGetTableData}
-            resource={"advertisement?status=Publish"}
-            actionLength={2}
-            viewRowData={
-                <Tooltip title="Duplicate Ad">
-                    <FileCopyOutlinedIcon
-                        className="cursor-pointer text-gray-800"
-                        onGetProps={handleDuplicateAd}
-                    />
-                </Tooltip>
-            }
-        />
+        <>
+            <ListTable
+                propsFilter={true}
+                isCheckbox={false}
+                cols={cols}
+                onGetTableData={onGetTableData}
+                resource={"advertisement?status=Publish"}
+                actionLength={2}
+                viewRowData={
+                    <Tooltip title="Duplicate Ad">
+                        <FileCopyOutlinedIcon
+                            className="cursor-pointer text-gray-800"
+                            onGetProps={handleDuplicateAd}
+                        />
+                    </Tooltip>
+                }
+                editRoleAction={
+                    <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>
+                        <MoreHorizIcon />
+                    </IconButton>
+                }
+            />
+            <Popover
+                id={popoverId}
+                open={openMenu}
+                anchorEl={anchorEl}
+                onClose={handleCloseMenu}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'left',
+                }}
+            >
+                <div className="p-5">
+                    <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
+                    <MenuItem onClick={() => handleShowModal('Backout')}> Terminate </MenuItem>
+                </div>
+            </Popover>
+
+            <CommonActionModal
+                open={showModal}
+                onClose={() => setShowModal(false)}
+                title={actionType == 'Pause'
+                    ? "Pause ads campaign temporarily"
+                    : "Terminate ads campaign permanently"}
+                content={<DialogForm setTabValue={setTabValue} modalData={modalData} setRefreshTable={setRefreshTable} setShowModal={setShowModal} actionType={actionType} />}
+            />
+        </>
     )
 }
 

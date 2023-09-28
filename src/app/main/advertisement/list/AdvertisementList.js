@@ -10,6 +10,8 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import { useNavigate } from "react-router-dom";
+import PausedAdList from "./tabs/PausedAdList";
+import StoppedAdList from "./tabs/StoppedAdList";
 
 function AdvertisementList() {
   const navigate = useNavigate()
@@ -104,12 +106,21 @@ function AdvertisementList() {
               className="h-64"
               label="Unpublished Ad"
             />
+            <Tab
+              className="h-64"
+              label="Paused Ad"
+            />
+            <Tab
+              className="h-64"
+              label="Stopped Ad"
+            />
           </Tabs>
 
 
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList
+                setTabValue={setTabValue}
                 handleDuplicateAd={handleOpenModal}
               />
             )}
@@ -124,6 +135,14 @@ function AdvertisementList() {
               <UnpublishedAdList
                 handleDuplicateAd={handleOpenModal}
               />
+            )}
+
+            {tabValue == 3 && (
+              <PausedAdList />
+            )}
+
+            {tabValue == 4 && (
+              <StoppedAdList />
             )}
           </div>
         </div>

@@ -18,10 +18,8 @@ import CustomerConfig from "../customers/customerConfig";
 import ManageCommissionConfig from "../manage-commission/manageCommissionConfig";
 import AdvertisementConfig from "../advertisement/advertisementConfig";
 import ReportedAdConfig from "../reported-ad/reportedAdConfig";
-import StoppedAdConfig from "../stopped-ad/stoppedAdConfig";
 import HideReviewConfig from "../hide-review/hideReviewConfig";
 import AdHistoryConfig from "../ad-history/adHistoryConfig";
-import PausedAdConfig from "../paused-ad/pausedAdConfig";
 import CreateAdConfig from "../create-ad/createAdConfig";
 import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import MetaCategoryConfig from "../meta-category/metaCategoryConfig";
@@ -46,10 +44,8 @@ const appsConfigs = [
   MetaCategoryConfig,
   ManagePrintingConfig,
   CreateAdConfig,
-  PausedAdConfig,
   AdHistoryConfig,
   HideReviewConfig,
-  StoppedAdConfig,
   ReportedAdConfig,
   AdvertisementConfig,
   ManageCommissionConfig,

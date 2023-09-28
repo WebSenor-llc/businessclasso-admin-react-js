@@ -1110,6 +1110,23 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  updateAdStatus = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('update-advertisement-status', form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
   updateMetaCategory = (id, form) => {
     return new Promise((resolve, reject) => {
       http.post("meta-category/" + id, form).then((response) => {
