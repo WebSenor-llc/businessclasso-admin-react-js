@@ -123,6 +123,12 @@ const navigationConfig = [
         icon: "heroicons-outline:advertisement",
         children: [
           {
+            id: "advertisement.dashboard",
+            title: "Dashboard",
+            type: "item",
+            url: "/apps/advertisement/dashboard",
+          },
+          {
             id: "advertisement.create",
             title: "Create Ads",
             type: "collapse",
@@ -149,7 +155,7 @@ const navigationConfig = [
           },
           {
             id: "advertisement.adv",
-            title: "Advertisement",
+            title: "Advertisements",
             type: "item",
             url: "/apps/advertisement/list",
           },
@@ -158,18 +164,6 @@ const navigationConfig = [
             title: "Reported Ads",
             type: "item",
             url: "/apps/reported-ad/list",
-          },
-          {
-            id: "advertisement.stop",
-            title: "Stopped Ads",
-            type: "item",
-            url: "/apps/stopped-ad/list",
-          },
-          {
-            id: "advertisement.pause",
-            title: "Paused Ads",
-            type: "item",
-            url: "/apps/paused-ad/list",
           },
           {
             id: "advertisement.hide",

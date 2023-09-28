@@ -1,3 +1,5 @@
+import AdvertisementAnalytics from "./analytics/AdvAnalytics";
+import AdvertisementDashboard from "./dashboard/AdvertisementDashboard";
 import AdvertisementList from "./list/AdvertisementList";
 
 const AdvertisementConfig = {
@@ -10,6 +12,14 @@ const AdvertisementConfig = {
     {
       path: "/apps/advertisement/list",
       element: <AdvertisementList />,
+    },
+    {
+      path: "/apps/advertisement/dashboard",
+      element: <AdvertisementDashboard />
+    },
+    {
+      path: "/apps/advertisement/analytics/:id",
+      element: <AdvertisementAnalytics />,
     },
   ],
 };

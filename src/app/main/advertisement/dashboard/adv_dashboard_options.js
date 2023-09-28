@@ -1,0 +1,32 @@
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import CampaignIcon from '@mui/icons-material/Campaign';
+import HistoryIcon from '@mui/icons-material/History';
+import BrushIcon from '@mui/icons-material/Brush';
+
+export const adv_dashboard_options = [
+    {
+        title: "Create Advertisement For Admin",
+        path: '/apps/create-ad-for-admin/form',
+        icon: <AddCircleOutlineIcon sx={{ fontSize: 30 }} />
+    },
+    {
+        title: "Create Advertisement For Vendor",
+        path: '/apps/create-ad-for-vendor/form',
+        icon: <AddCircleOutlineIcon sx={{ fontSize: 30 }} />
+    },
+    {
+        title: "Advertisements",
+        path: '/apps/advertisement/list',
+        icon: <CampaignIcon sx={{ fontSize: 30 }} />
+    },
+    {
+        title: "Advertisement History",
+        path: '/apps/ad-history/list',
+        icon: <HistoryIcon sx={{ fontSize: 30 }} />
+    },
+    {
+        title: "Request Ad Design",
+        path: '/apps/requested-ad-design/list',
+        icon: <BrushIcon sx={{ fontSize: 30 }} />
+    },
+]

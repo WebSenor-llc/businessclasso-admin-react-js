@@ -116,7 +116,6 @@ function AdvertisementList() {
             />
           </Tabs>
 
-
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList

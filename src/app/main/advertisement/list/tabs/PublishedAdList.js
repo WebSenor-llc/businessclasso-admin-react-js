@@ -5,6 +5,7 @@ import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import DialogForm from "./dialog-content/DialogForm";
+import { useNavigate } from "react-router-dom";
 
 const cols = [
     {
@@ -68,6 +69,7 @@ const cols = [
 ];
 
 function PublishedAdList({ handleDuplicateAd, setTabValue }) {
+    const navigate = useNavigate()
     const [anchorEl, setAnchorEl] = useState(null);
     const [tableData, setTableData] = useState(null);
     const [showModal, setShowModal] = useState(false)
@@ -102,6 +104,10 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
         setActionType(type)
         setShowModal(true)
         handleCloseMenu()
+    }
+
+    function handleViewAnalytics() {
+        navigate('/apps/advertisement/analytics/' + modalData?.id)
     }
 
     return (
@@ -140,6 +146,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
                 <div className="p-5">
                     <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
                     <MenuItem onClick={() => handleShowModal('Backout')}> Terminate </MenuItem>
+                    <MenuItem onClick={handleViewAnalytics}> View Analytics </MenuItem>
                 </div>
             </Popover>
 
