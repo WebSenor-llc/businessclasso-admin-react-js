@@ -656,17 +656,12 @@ class ApiService extends FuseUtils.EventEmitter {
                 variant: "success",
               })
             );
-          } else if (response.code === 504) {
+          } else {
             store.dispatch(
               showMessage({ message: response.message, variant: "error" })
             );
-          } else {
-            // store.dispatch(
-            //   showMessage({ message: response.message, variant: "error" })
-            // );
+            reject(response);
           }
-        } else {
-          reject(response);
         }
       });
     });
@@ -677,11 +672,10 @@ class ApiService extends FuseUtils.EventEmitter {
       http.get("customer/" + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
-        } else if (response.code === 504) {
+        } else {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
           );
-        } else {
           reject(response);
         }
       });
@@ -693,11 +687,10 @@ class ApiService extends FuseUtils.EventEmitter {
       http.get("store-statistics/" + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
-        } else if (response.code === 504) {
+        } else {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
           );
-        } else {
           reject(response);
         }
       });

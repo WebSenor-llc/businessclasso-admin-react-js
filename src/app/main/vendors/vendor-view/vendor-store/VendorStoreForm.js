@@ -1,13 +1,6 @@
-import {
-  Tab,
-  Tabs,
-  useTheme,
-  TextField,
-  Autocomplete,
-} from "@mui/material";
+import { Tab, Tabs, } from "@mui/material";
 import Formsy from "formsy-react";
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
 import commonUtils from "src/utils/commonUtils";
@@ -19,9 +12,12 @@ import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
 import clsx from "clsx";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { VendorStoreSchema } from "./schema";
 import { yupResolver } from "@hookform/resolvers/yup";
+import BasicInformation from "./tabs/BasicInformation";
+import AddressInformation from "./tabs/AddressInformation";
+import BankInformation from "./tabs/BankInformation";
 
 const defaultValues = {
   status: { id: "Active", label: "Active" },
@@ -106,12 +102,19 @@ function VendorStoreForm() {
       .then((res) => {
         if (res.code === 200) {
           if (!res?.data) {
-            setNoData(true)
+            setNoDataFound(true)
           }
-          setValue("address", res?.data?.address?.address)
-          setValue("city", res?.data?.address?.cities?.name)
-          setValue("city", res?.data?.address?.states?.name)
-          setValue("pincode", res?.data?.address?.pincode)
+          setValue("pincode", res?.address?.pincode || "");
+          setValue("country", res?.address?.country || "");
+          setValue("state", res?.address?.state || "");
+          setValue("city", res?.address?.city || "");
+          setValue("street_name", res?.address?.street_name || "");
+          setValue("tehsil", res?.address?.tehsil || "");
+          setValue("ward_no", res?.address?.ward_no || "");
+          setValue("sector", res?.address?.sector || "");
+          setValue("shop_no", res?.address?.shop_no || "");
+          setValue('street_name', res?.address?.street_name || "");
+          setValue("street_no", res?.address?.street_no || "");s
           setValue("business_mobile", res?.data?.business_mobile)
           setValue("business_name", res?.data?.business_name)
           setValue("business_type", res?.data?.business_type)
@@ -127,6 +130,7 @@ function VendorStoreForm() {
           setlink(res?.data?.business_logo_src);
         }
       })
+      .catch(error => console.log(error))
       .finally(() => setLoading(false));
   };
 
@@ -261,326 +265,11 @@ function VendorStoreForm() {
                   className="flex flex-col justify-center w-full"
                 >
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <div className="grid gap-10 lg:grid-cols-2">
-                      <Controller
-                        name="business_name"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            name="name"
-                            label="Business Name"
-                            error={errors?.business_name?.message || ""}
-                            helperText={errors?.business_name?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="email"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="Email"
-                            error={errors?.email?.message || ""}
-                            helperText={errors?.email?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="business_mobile"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="number"
-                            label="Mobile"
-                            error={errors?.business_mobile?.message || ""}
-                            helperText={errors?.business_mobile?.message || ""}
-                          />
-                        )}
-                      />
-
-                      {!store_id && (
-                        <Controller
-                          name="password"
-                          defaultValue=""
-                          control={control}
-                          render={({ field }) => (
-                            <TextField
-                              {...field}
-                              className="mx-4 mt-8 mb-16"
-                              type="password"
-                              label="Password"
-                              error={errors?.password?.message || ""}
-                              helperText={errors?.password?.message || ""}
-                            />
-                          )}
-                        />
-                      )}
-
-                      {!store_id && (
-                        <Controller
-                          name="password_confirmation"
-                          defaultValue=""
-                          control={control}
-                          render={({ field }) => (
-                            <TextField
-                              {...field}
-                              className="mx-4 mt-8 mb-16"
-                              type="password"
-                              label="Password Confirmation"
-                              error={errors?.password_confirmation?.message || ""}
-                              helperText={errors?.password_confirmation?.message || ""}
-                            />
-                          )}
-                        />
-                      )}
-
-                      <Controller
-                        name="status"
-                        defaultValue=""
-                        control={control}
-                        render={({ field: { onChange, value } }) => (
-                          <Autocomplete
-                            className="mx-4 mt-8 mb-16"
-                            onChange={(event, item) => {
-                              onChange(item);
-                              setValue("status", item);
-                            }}
-                            value={value}
-                            options={[
-                              { id: "Active", label: "Active" },
-                              { id: "Inactive", label: "Inactive" },
-                            ]}
-                            renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                label="Status"
-                                error={errors?.status || ""}
-                                helperText={errors?.status?.id?.message || ""}
-                              />
-                            )}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="monthly_turnover"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="Monthly Turnover"
-                            error={errors?.monthly_turnover?.message || ""}
-                            helperText={errors?.monthly_turnover?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="business_type"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="Business Type"
-                            error={errors?.business_type?.message || ""}
-                            helperText={errors?.business_type?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="working_days"
-                        defaultValue=""
-                        control={control}
-                        render={({ field: { onChange, value } }) => (
-                          <Autocomplete
-                            className="mx-4 mt-8 mb-16"
-                            onChange={(event, item) => {
-                              onChange(item);
-                              setValue("working_days", item);
-                            }}
-                            value={value}
-                            options={[
-                              { id: "5 Days", label: "5 Days" },
-                              { id: "6 Days", label: "6 Days" },
-                            ]}
-                            renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                label="Working Days"
-                                error={errors?.working_days || ""}
-                                helperText={errors?.working_days?.id?.message || ""}
-                              />
-                            )}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="working_time"
-                        defaultValue=""
-                        control={control}
-                        render={({ field: { onChange, value } }) => (
-                          <Autocomplete
-                            className="mx-4 mt-8 mb-16"
-                            onChange={(event, item) => {
-                              onChange(item);
-                              setValue("working_time", item);
-                            }}
-                            value={value}
-                            options={[
-                              { id: "9 AM to 5 PM", label: "9 AM to 5 PM" },
-                              { id: "9 AM to 6 PM", label: "9 AM to 6 PM" },
-                              { id: "9 AM to 7 PM", label: "9 AM to 7 PM" },
-                              { id: "10 AM to 7 PM", label: "9 AM to 6 PM" },
-                            ]}
-                            renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                label="Working Time"
-                                error={errors?.working_time || ""}
-                                helperText={errors?.working_time?.id?.message || ""}
-                              />
-                            )}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="gst_no"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="GST Number"
-                            error={errors?.gst_no?.message || ""}
-                            helperText={errors?.gst_no?.message || ""}
-                          />
-                        )}
-                      />
-                    </div>
+                    <BasicInformation store_id={store_id} setValue={setValue} errors={errors} control={control} />
                   </div>
 
                   <div className={tabValue !== 1 ? "hidden" : ""}>
-                    <div className="grid lg:grid-cols-2 gap-10">
-                      <Controller
-                        name="address"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="Address"
-                            error={errors?.address?.message || ""}
-                            helperText={errors?.address?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="pincode"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="number"
-                            label="PIN Code"
-                            onChange={(e) => {
-                              field.onChange(e)
-                              handleSearchLocation(e.target.value)
-                            }}
-                            error={errors?.pincode?.message || ""}
-                            helperText={errors?.pincode?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="area"
-                        defaultValue=""
-                        control={control}
-                        render={({ field: { onChange, value } }) => (
-                          <Autocomplete
-                            className="mx-4 mt-8 mb-16"
-                            onChange={(event, item) => {
-                              onChange(item);
-                              setValue("area", item);
-                              handleSelectArea(item)
-                            }}
-                            value={value}
-                            options={areaOptions}
-                            renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                label="Area"
-                                error={errors?.area?.id || ""}
-                                helperText={errors?.area?.id?.message || ""}
-                              />
-                            )}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="state"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="State"
-                            disabled
-                            error={errors?.state?.message || ""}
-                            helperText={errors?.state?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="city"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="City"
-                            disabled
-                            error={errors?.city?.message || ""}
-                            helperText={errors?.city?.message || ""}
-                          />
-                        )}
-                      />
-                    </div>
+                    <AddressInformation areaOptions={areaOptions} handleSelectArea={handleSelectArea} handleSearchLocation={handleSearchLocation} setValue={setValue} errors={errors} control={control} />
                   </div>
 
                   <div className={tabValue !== 2 ? "hidden" : ""}>
@@ -600,71 +289,7 @@ function VendorStoreForm() {
                   </div>
 
                   <div className={tabValue != 3 ? 'hidden' : ""}>
-                    <div className="grid gap-10 lg:grid-cols-2">
-                      <Controller
-                        name="bank_name"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="Bank Name"
-                            error={errors?.bank_name?.message || ""}
-                            helperText={errors?.bank_name?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="account_number"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="number"
-                            label="Bank Account Number"
-                            error={errors?.account_number?.message || ""}
-                            helperText={errors?.account_number?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="account_holder_name"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="Account Holder Name"
-                            error={errors?.account_holder_name?.message || ""}
-                            helperText={errors?.account_holder_name?.message || ""}
-                          />
-                        )}
-                      />
-
-                      <Controller
-                        name="ifsc_code"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            type="text"
-                            label="IFSC Code"
-                            error={errors?.ifsc_code?.message || ""}
-                            helperText={errors?.ifsc_code?.message || ""}
-                          />
-                        )}
-                      />
-                    </div>
+                    <BankInformation control={control} errors={errors} />
                   </div>
                 </Formsy>
               </div>
