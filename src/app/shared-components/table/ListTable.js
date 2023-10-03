@@ -731,6 +731,8 @@ function ListTable(props) {
       props.deleteRowDataAction.props.children.props.onGetProps(rowData);
     } else if (type === "edit-role") {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type == 'more-options') {
+      props?.moreOptions?.props?.onGetProps(rowData)
     } else if (type === "edit-plot-cancel") {
       props.editPlotCancelAction.props.onGetProps(rowData);
     } else if (type === "edit-app-content") {
@@ -1545,6 +1547,20 @@ function ListTable(props) {
       </React.Fragment>
     );
   };
+
+  const moreOptions = (data) => {
+   return (
+    <React.Fragment>
+          {props.moreOptions && (
+            <React.Fragment>
+              <slot onClick={() => onProps(data, "more-options")}>
+                {props.moreOptions}
+              </slot>
+            </React.Fragment>
+          )}
+        </React.Fragment>
+   )
+  }
 
   const chatInitiate = (data) => {
     return (
@@ -3643,6 +3659,8 @@ function ListTable(props) {
                                                     {editRole(n)}
 
                                                     {chatInitiate(n)}
+
+                                                    {moreOptions(n)}
                                                     
                                                     {props?.isSubCategoryList && n?.type == 'occupation' && (
                                                       <span className="ml-3">

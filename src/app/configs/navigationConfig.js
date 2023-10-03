@@ -200,11 +200,24 @@ const navigationConfig = [
     translate: "SERVICES",
     children: [
       {
-        id: "other_services.manage_printing",
-        title: "Manage Printing",
-        type: "item",
-        icon: "heroicons-outline:users",
-        url: "/apps/manage-printing/list",
+        id: "other_services.printing_service",
+        title: "Printing Service",
+        icon: "heroicons-outline:printer",
+        type: "collapse",
+        children: [
+          {
+            id: "printing_service.category",
+            title: "Printing Categories",
+            type: "item",
+            url: "/apps/manage-printing/category/list",
+          },
+          {
+            id: "printing_service.pricing",
+            title: "Pricing",
+            type: "item",
+            url: "",
+          }
+        ]
       },
       {
         id: "other_services.create_empty",
