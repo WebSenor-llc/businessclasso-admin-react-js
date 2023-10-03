@@ -1,6 +1,14 @@
-import { lazy } from "react";
+import { lazy } from 'react';
+import CustomerDashboard from './Customer/CustomerDashboard';
+import VendorDashboard from './Vendor/VendorDashboard';
+import BalanceDashboard from './Balance/BalanceDashboard';
+import SavingsDashboard from './Savings/SavingsDashboard';
+import WalletDashboard from './Wallet/WalletDashboard';
+import AccountingDashboard from './Accounting/AccountingDashboard';
+import CashBackDashboard from './CashBack/CashBackDashboard';
+import RefundsDashboard from './Refund/RefundsDashboard';
 
-const DashboardApp = lazy(() => import("./data/Dashboard"));
+const DashboardApp = lazy(() => import('./data/Dashboard'));
 
 const DashboardConfig = {
   settings: {
@@ -10,9 +18,41 @@ const DashboardConfig = {
   },
   routes: [
     {
-      path: "/",
+      path: '/',
       element: <DashboardApp />,
     },
+    {
+      path: '/apps/customer/dashboard',
+      element: <CustomerDashboard />,
+    },
+    {
+      path: '/apps/seller/dashboard',
+      element: <VendorDashboard />,
+    },
+    {
+      path: '/apps/balance/dashboard',
+      element: <BalanceDashboard />,
+    },
+    {
+      path: '/apps/savings/dashboard',
+      element: <SavingsDashboard />,
+    },
+    {
+      path: '/apps/wallet/dashboard',
+      element: <WalletDashboard />,
+    },
+    {
+      path: '/apps/accounting/dashboard',
+      element: <AccountingDashboard />,
+    },
+    {
+      path: '/apps/cash-back/dashboard',
+      element: <CashBackDashboard />,
+    },
+    {
+      path: '/apps/refund/dashboard',
+      element: <RefundsDashboard />,
+    }
   ],
 };
 

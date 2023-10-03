@@ -1,7 +1,8 @@
-import React from "react";
-import CustomerList from "./list/CustomerList";
-import CustomerForm from "./form/CustomerForm";
-import CustomerView from "./customer-view/CustomerView";
+import React from 'react';
+import CustomerList from './list/CustomerList';
+import CustomerForm from './form/CustomerForm';
+import CustomerView from './customer-view/CustomerView';
+import CustomerDashboard from '../dashboards/dashboard/Customer/CustomerDashboard';
 
 const CustomerConfig = {
   settings: {
@@ -11,20 +12,24 @@ const CustomerConfig = {
   },
   routes: [
     {
-      path: "/apps/customer/list",
+      path: '/apps/customer/list',
       element: <CustomerList />,
     },
     {
-      path: "/apps/customer/form",
+      path: '/apps/customer/form',
       element: <CustomerForm />,
     },
     {
-      path: "/apps/update-customer/:customer_id",
+      path: '/apps/update-customer/:customer_id',
       element: <CustomerForm />,
     },
     {
-      path: "/apps/customer-view/:customer_id",
+      path: '/apps/customer-view/:customer_id',
       element: <CustomerView />,
+    },
+    {
+      path: '/apps/customer/dashboard',
+      element: <CustomerDashboard />,
     },
   ],
 };

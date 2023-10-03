@@ -1,8 +1,17 @@
-import { motion } from "framer-motion";
-import React from "react";
-import { Input, Paper, Typography } from '@mui/material';
+import { motion } from 'framer-motion';
+import React from 'react';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
+import {
+  Card,
+  CardActions,
+  CardContent,
+  Button,
+  Input,
+  Paper,
+  Typography,
+  Tooltip,
+} from '@mui/material';
 
 const container = {
   show: {
@@ -17,23 +26,29 @@ const animate = {
   show: { opacity: 1, y: 0 },
 };
 
-const DashboardStatistics = ({ dashboardData, filteredData, setDashboardData, setSearchText, searchText }) => {
+function DashboardStatistics({
+  dashboardData,
+  filteredData,
+  setDashboardData,
+  setSearchText,
+  searchText,
+}) {
   const handleSearch = (e) => {
     const query = e.target.value;
     setSearchText(query);
     if (query) {
-      const filtered = filteredData?.filter(item => {
+      const filtered = filteredData?.filter((item) => {
         return item?.title?.toUpperCase().includes(query?.toUpperCase());
       });
       setDashboardData(filtered);
     } else {
       setDashboardData(filteredData);
     }
-  }
+  };
 
   return (
-    <React.Fragment>
-      <div className='flex justify-center mt-10 md:mt-0'>
+    <>
+      <div className="flex justify-center mt-10 md:mt-0">
         <Paper
           component={motion.div}
           initial={{ y: -20, opacity: 0 }}
@@ -50,7 +65,7 @@ const DashboardStatistics = ({ dashboardData, filteredData, setDashboardData, se
             value={searchText}
             onChange={handleSearch}
             inputProps={{
-              "aria-label": "Search",
+              'aria-label': 'Search',
             }}
           />
         </Paper>
@@ -65,45 +80,62 @@ const DashboardStatistics = ({ dashboardData, filteredData, setDashboardData, se
         >
           {dashboardData?.map((item, index) => {
             return (
-              <motion.div variants={animate} key={index}>
-                <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
-                  <div className="flex items-center justify-between px-8 pt-12">
+              <motion.div variants={animate} key={index} className="col-span-1">
+                <Card className="cursor-pointer" sx={{ height: 130 }}>
+                  <CardContent className="flex justify-center items-center p-10 m-10 flex-col">
+                    <Typography
+                      className="text-5xl font-bold tracking-tight leading-none p-10 "
+                      variant="body2"
+                      style={{ color: item?.color }}
+                    >
+                      {item?.count}
+                    </Typography>
+                    <Tooltip title={item?.title} placement="top">
+                      <Typography
+                        className="text-md font-medium tracking-tight  flex-wrap mt-5 text-center"
+                        color="text.secondary"
+                      >
+                        {item?.title}
+                      </Typography>
+                    </Tooltip>
+                  </CardContent>
+                </Card>
+                {/* <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
+                  {/* <div className="flex items-center justify-between px-8 pt-12">
                     <Typography
                       className="px-16 text-lg font-medium tracking-tight leading-6 truncate"
                       color="text.secondary"
                     >
                       {item?.title}
                     </Typography>
-                  </div>
-                  <div className="text-center mt-8">
+                  </div> */}
+                {/* <div className="text-center mt-8">
                     <Typography
-                      className={`text-7xl sm:text-8xl font-bold tracking-tight leading-none`}
+                      className="text-7xl sm:text-8xl font-bold tracking-tight leading-none"
                       style={{ color: item?.color }}
                     >
                       {item?.count}
                     </Typography>
-                  </div>
-                  <Typography
+                  </div> */}
+                {/* <Typography
                     className="flex items-baseline justify-center w-full mt-20 mb-24"
                     color="text.secondary"
                   >
-                    <span className="truncate">
-                      {item?.title}
-                    </span>:
+                    <span className="truncate">{item?.title}</span>:
                     <b className="px-8">{item?.count}</b>
-                  </Typography>
-                </Paper>
+                  </Typography> */}
+                {/* </Paper> */}
               </motion.div>
-            )
+            );
           })}
         </motion.div>
       ) : (
-        <div className='mt-10'>
-          <FuseNoDataFound title={"Data"} />
+        <div className="mt-10">
+          <FuseNoDataFound title="Data" />
         </div>
       )}
-    </React.Fragment>
-  )
-};
+    </>
+  );
+}
 
 export default DashboardStatistics;
