@@ -91,7 +91,7 @@ function PrintingCategoryList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Pritning Category"}
+                    title={"Printing Category"}
                     action={"/apps/manage-printing/category/form"}
                 />
             }
