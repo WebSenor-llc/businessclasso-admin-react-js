@@ -1,11 +1,11 @@
-import FuseUtils from "@fuse/utils/FuseUtils";
-import store from "app/store";
-import { showMessage } from "app/store/fuse/messageSlice";
-import axios from "axios";
-import { withRouter } from "react-router";
-import http from "../../../utils/http";
-import AppConfig from "../../../utils/appConfig";
-import firebaseHttp from "src/utils/firebaseHttp";
+import FuseUtils from '@fuse/utils/FuseUtils';
+import store from 'app/store';
+import { showMessage } from 'app/store/fuse/messageSlice';
+import axios from 'axios';
+import { withRouter } from 'react-router';
+import http from '../../../utils/http';
+import AppConfig from '../../../utils/appConfig';
+import firebaseHttp from 'src/utils/firebaseHttp';
 /* eslint-disable camelcase */
 
 class ApiService extends FuseUtils.EventEmitter {
@@ -16,19 +16,19 @@ class ApiService extends FuseUtils.EventEmitter {
 
   handleAuthentication = () => {
     const access_token = this.getAccessToken();
-    console.log(access_token, "isthere?");
+    console.log(access_token, 'isthere?');
     if (!access_token) {
-      this.emit("onNoAccessToken");
+      this.emit('onNoAccessToken');
 
       return;
     }
 
     if (this.isAuthTokenValid(access_token)) {
       this.setSession(access_token);
-      this.emit("onAutoLogin", true);
+      this.emit('onAutoLogin', true);
     } else {
       this.setSession(null);
-      this.emit("onAutoLogout", "access_token expired");
+      this.emit('onAutoLogout', 'access_token expired');
     }
   };
 
@@ -37,14 +37,10 @@ class ApiService extends FuseUtils.EventEmitter {
       let accessToken = this.getAccessToken();
       //req.headers.authorization = 'my secret token';
       req.baseURL = AppConfig.apiUrl;
-      req.headers.accept = "application/json";
-      req.headers["Content-Type"] = "application/json";
-      req.headers.authorization = accessToken
-        ? "Bearer " + accessToken
-        : "Bearer ";
-      req.headers.Authorization = accessToken
-        ? "Bearer " + accessToken
-        : "Bearer ";
+      req.headers.accept = 'application/json';
+      req.headers['Content-Type'] = 'application/json';
+      req.headers.authorization = accessToken ? 'Bearer ' + accessToken : 'Bearer ';
+      req.headers.Authorization = accessToken ? 'Bearer ' + accessToken : 'Bearer ';
       return req;
     });
   };
@@ -56,13 +52,9 @@ class ApiService extends FuseUtils.EventEmitter {
       },
       (err) => {
         return new Promise((resolve, reject) => {
-          if (
-            (err.response.code === 200) === 401 &&
-            err.config &&
-            !err.config.__isRetryRequest
-          ) {
+          if ((err.response.code === 200) === 401 && err.config && !err.config.__isRetryRequest) {
             // if you ever get an unauthorized response, logout the user
-            this.emit("onAutoLogout", "Invalid access_token");
+            this.emit('onAutoLogout', 'Invalid access_token');
             this.setSession(null);
             // JwtService.removeUserData();
           }
@@ -74,14 +66,12 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getDashboard = () => {
     return new Promise((resolve, reject) => {
-      http.get("home").then((response) => {
+      http.get('home').then((response) => {
         if (response.code === 200) {
           resolve(response);
           // store.dispatch(showMessage({ message: 'Successfully Retrived', variant: 'success' }));
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -91,34 +81,26 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getProjects = (resource, query, resourceId) => {
     return new Promise((resolve, reject) => {
-      http
-        .get(resourceId ? resource + "/" + resourceId : resource, query)
-        .then((response) => {
-          if (response.code === 200) {
-            resolve(response.data);
-          } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
-          } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
-            reject(response);
-          }
-        });
+      http.get(resourceId ? resource + '/' + resourceId : resource, query).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
     });
   };
 
   getEnachDetails = (id) => {
     return new Promise((resolve, reject) => {
-      http.post("enach-registration-status/" + id).then((response) => {
+      http.post('enach-registration-status/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -128,13 +110,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addBannerData = (data) => {
     return new Promise((resolve, reject) => {
-      http.post("banner-layout-create", data).then((response) => {
+      http.post('banner-layout-create', data).then((response) => {
         if (response) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -144,13 +124,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateBanner = (data) => {
     return new Promise((resolve, reject) => {
-      http.post("update-banner", data).then((response) => {
+      http.post('update-banner', data).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -159,14 +137,12 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   addCompany = (data) => {
     return new Promise((resolve, reject) => {
-      http.post("company", data).then((response) => {
+      http.post('company', data).then((response) => {
         if (response.code === 200) {
           resolve(response);
           console.log(data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -175,14 +151,12 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   paymentGateway = (data) => {
     return new Promise((resolve, reject) => {
-      http.post("payment-gateway", data).then((response) => {
+      http.post('payment-gateway', data).then((response) => {
         if (response.code === 200) {
           resolve(response);
-          console.log(response, "payment");
+          console.log(response, 'payment');
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -192,13 +166,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getCompany = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("company/" + id).then((response) => {
+      http.get('company/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -207,13 +179,11 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   getCompanyList = () => {
     return new Promise((resolve, reject) => {
-      http.get("company").then((response) => {
+      http.get('company').then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -222,13 +192,11 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   updateCompany = (id, data) => {
     return new Promise((resolve, reject) => {
-      http.post("company/" + id, data).then((response) => {
+      http.post('company/' + id, data).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -238,13 +206,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addPaymentGateway = (data) => {
     return new Promise((resolve, reject) => {
-      http.post("payment-gateway", data).then((response) => {
+      http.post('payment-gateway', data).then((response) => {
         if (response) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -253,13 +219,11 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   updatePaymentGateway = (id, data) => {
     return new Promise((resolve, reject) => {
-      http.post("payment-gateway/" + id, data).then((response) => {
+      http.post('payment-gateway/' + id, data).then((response) => {
         if (response) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -268,13 +232,11 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   getPaymentGateway = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("payment-gateway/" + id).then((response) => {
+      http.get('payment-gateway/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -288,9 +250,7 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -300,13 +260,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getActivities = () => {
     return new Promise((resolve, reject) => {
-      http.get("activities").then((response) => {
+      http.get('activities').then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -315,15 +273,13 @@ class ApiService extends FuseUtils.EventEmitter {
   };
   getCity = (query) => {
     return new Promise((resolve, reject) => {
-      axios
-        .get("https://business-class.servepratham.com/api/city/" + query)
-        .then((response) => {
-          if (response.data) {
-            resolve(response.data.data);
-          } else {
-            reject(response);
-          }
-        });
+      axios.get('https://business-class.servepratham.com/api/city/' + query).then((response) => {
+        if (response.data) {
+          resolve(response.data.data);
+        } else {
+          reject(response);
+        }
+      });
     });
   };
 
@@ -333,13 +289,9 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -348,13 +300,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAllUser = () => {
     return new Promise((resolve, reject) => {
-      http.get("admin-user").then((response) => {
+      http.get('admin-user').then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -364,19 +314,17 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addAdminUser = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("admin-user", form).then((response) => {
+      http.post('admin-user', form).then((response) => {
         resolve(response);
         if (response.code == 201) {
           store.dispatch(
             showMessage({
-              message: "User Created Successfully",
-              variant: "success",
+              message: 'User Created Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code == 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -386,13 +334,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAdminUserByID = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("admin-user/" + id).then((response) => {
+      http.get('admin-user/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -402,24 +348,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateAdminUser = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("admin-user/" + id, form).then((response) => {
+      http.post('admin-user/' + id, form).then((response) => {
         if (response) {
           resolve(response);
           if (response.code === 200) {
             store.dispatch(
               showMessage({
-                message: "User Updated Successfully",
-                variant: "success",
+                message: 'User Updated Successfully',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
           reject(response);
@@ -430,13 +372,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAdminProfile = () => {
     return new Promise((resolve, reject) => {
-      http.get("profile").then((response) => {
+      http.get('profile').then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -446,13 +386,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAllRoles = () => {
     return new Promise((resolve, reject) => {
-      http.get("role?is_admin=" + 1).then((response) => {
+      http.get('role?is_admin=' + 1).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -462,13 +400,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getRolesForAdmin = () => {
     return new Promise((resolve, reject) => {
-      http.get("role?is_admin=" + 1).then((response) => {
+      http.get('role?is_admin=' + 1).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -478,20 +414,18 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addRoles = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("role", form).then((response) => {
+      http.post('role', form).then((response) => {
         if (response) {
           resolve(response);
           if (response.code === 201) {
             store.dispatch(
               showMessage({
-                message: "Role Created Successfully",
-                variant: "success",
+                message: 'Role Created Successfully',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
             // store.dispatch(
             //   showMessage({ message: response.message, variant: "error" })
@@ -506,13 +440,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getRoleByID = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("role/" + id).then((response) => {
+      http.get('role/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -522,24 +454,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateRoles = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("role/" + id, form).then((response) => {
+      http.post('role/' + id, form).then((response) => {
         if (response) {
           resolve(response);
           if (response.code === 200) {
             store.dispatch(
               showMessage({
-                message: "Role Updated Successfully",
-                variant: "success",
+                message: 'Role Updated Successfully',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
           reject(response);
@@ -550,13 +478,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getVendorByID = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("vendor/" + id).then((response) => {
+      http.get('vendor/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -566,29 +492,25 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addVendor = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("vendor", form).then((response) => {
+      http.post('vendor', form).then((response) => {
         if (response) {
           resolve(response);
           if (response.status == 201) {
             store.dispatch(
               showMessage({
-                message: "Vendor Created Successfully",
-                variant: "success",
+                message: 'Vendor Created Successfully',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
             // store.dispatch(
             //   showMessage({ message: response.message, variant: "error" })
             // );
           }
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -597,45 +519,37 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAddressByPincode = (pincode) => {
     return new Promise((resolve, reject) => {
-      http.get("address-details/" + pincode).then(response => {
+      http.get('address-details/' + pincode).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
-          } 
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          }
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   updateVendor = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("vendor/" + id, form).then((response) => {
+      http.post('vendor/' + id, form).then((response) => {
         if (response) {
           resolve(response);
           if (response.code === 200) {
             store.dispatch(
               showMessage({
-                message: "User Updated Successfully",
-                variant: "success",
+                message: 'User Updated Successfully',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
           reject(response);
@@ -646,20 +560,18 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addCustomer = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("customer", form).then((response) => {
+      http.post('customer', form).then((response) => {
         if (response) {
           resolve(response);
           if (response.status == 201) {
             store.dispatch(
               showMessage({
-                message: "Vendor Created Successfully",
-                variant: "success",
+                message: 'Vendor Created Successfully',
+                variant: 'success',
               })
             );
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -669,13 +581,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getCustomerByID = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("customer/" + id).then((response) => {
+      http.get('customer/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -684,13 +594,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getStoreStatistics = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("store-statistics/" + id).then((response) => {
+      http.get('store-statistics/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -699,18 +607,16 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAllAdsStatistics = () => {
     return new Promise((resolve, reject) => {
-      http.get("advertisement-dashboard-statistics").then((response) => {
+      http.get('advertisement-dashboard-statistics').then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
     });
-  }
+  };
 
   getAdStatisticsBydId = (id) => {
     return new Promise((resolve, reject) => {
@@ -719,15 +625,13 @@ class ApiService extends FuseUtils.EventEmitter {
           if (response.code === 200) {
             resolve(response.data);
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
       });
-    })
-  }
+    });
+  };
 
   createPrintingSize = (id, form) => {
     return new Promise((resolve, reject) => {
@@ -830,13 +734,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getVendorStatistics = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("vendor-dashboard-statistics/" + id).then((response) => {
+      http.get('vendor-dashboard-statistics/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -844,31 +746,124 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getCustomerStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('customer-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getSellerStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('seller-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getBalanceStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('balance-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getWalletStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('wallet-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getSavingsStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('saving-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getAccountingStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('accounting-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  
+  getCashBackStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('cashback-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+  
+
+  getRefundStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('refund-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+  
   updateCustomer = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("customer/" + id, form).then((response) => {
+      http.post('customer/' + id, form).then((response) => {
         if (response) {
           resolve(response);
           if (response.code === 200) {
             store.dispatch(
               showMessage({
-                message: "User Updated Successfully",
-                variant: "success",
+                message: 'User Updated Successfully',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -877,17 +872,13 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getVendorStoreByID = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("vendor-store-by/" + id).then((response) => {
+      http.get('vendor-store-by/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -896,24 +887,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addVendorStore = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("vendor-store-create/" + id, form).then((response) => {
+      http.post('vendor-store-create/' + id, form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Store Created Successfully",
-              variant: "success",
+              message: 'Store Created Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -921,24 +908,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateVendorStore = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("vendor-store-update", form).then((response) => {
+      http.post('vendor-store-update', form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Store Update Successfully",
-              variant: "success",
+              message: 'Store Update Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -946,24 +929,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addMasterCommission(form) {
     return new Promise((resolve, reject) => {
-      http.post("master-commission", form).then((response) => {
+      http.post('master-commission', form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Commission Created Successfully",
-              variant: "success",
+              message: 'Commission Created Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -971,17 +950,13 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getMasterCommission = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("master-commission/" + id).then((response) => {
+      http.get('master-commission/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -990,24 +965,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateMasterCommission = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("master-commission/" + id, form).then((response) => {
+      http.post('master-commission/' + id, form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Commission Update Successfully",
-              variant: "success",
+              message: 'Commission Update Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1020,34 +991,26 @@ class ApiService extends FuseUtils.EventEmitter {
           if (response.code === 200) {
             resolve(response);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
       });
-    })
-  }
+    });
+  };
 
   updateReportedAd = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("reported-ads-update", form).then((response) => {
+      http.post('reported-ads-update', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -1057,103 +1020,89 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getRequestedAdDesignById = (id) => {
     return new Promise((resolve, reject) => {
-      http.get('ad-design-request_by/' + id).then(response => {
+      http.get('ad-design-request_by/' + id).then((response) => {
         if (response.code == 200) {
-          resolve(response.data)
+          resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
-          reject(response)
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   updateRequestedAd = (form) => {
     return new Promise((resolve, reject) => {
-      http.post('update-design-request', form).then(response => {
+      http.post('update-design-request', form).then((response) => {
         if (response.code == 200) {
-          resolve(response.data)
+          resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
-          reject(response)
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   getConversations = () => {
     return new Promise((resolve, reject) => {
-      http.get('get-conversations').then(response => {
-        if(response.code == 200){
-          resolve(response.data)
-        }else{
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          )
-          reject(response)
+      http.get('get-conversations').then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   getChatsById = (id) => {
     return new Promise((resolve, reject) => {
-      http.post(`session/${id}/chats`).then(response => {
-        if(response.code == 200){
-          resolve(response.data)
-        }else{
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          )
-          reject(response)
+      http.post(`session/${id}/chats`).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   sendChat = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("session/send/" + id, form).then(response => {
-        if(response.code == 200){
-          resolve(response.data)
-        }else{
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          )
-          reject(response)
-        }
-      })
-    })
-  }
-
-  getAdvertisementType =() => {
-    return new Promise((resolve, reject) => {
-      http.get('advertisement-type').then(response => {
-        if(response.code ==200){
-          resolve(response.data)
+      http.post('session/send/' + id, form).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
-          reject(response)
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
+
+  getAdvertisementType = () => {
+    return new Promise((resolve, reject) => {
+      http.get('advertisement-type').then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    });
+  };
 
   getAllMetaCategoryData = (query) => {
     return new Promise((resolve, reject) => {
-      http.get("all-meta-category?" + query).then((response) => {
+      http.get('all-meta-category?' + query).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1167,9 +1116,7 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1183,9 +1130,7 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1195,13 +1140,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getMetaCategoryById = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("meta-category/" + id).then((response) => {
+      http.get('meta-category/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1211,24 +1154,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addMetaCategory(form) {
     return new Promise((resolve, reject) => {
-      http.post("meta-category", form).then((response) => {
+      http.post('meta-category', form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Meta Category Created Successfully",
-              variant: "success",
+              message: 'Meta Category Created Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1241,36 +1180,30 @@ class ApiService extends FuseUtils.EventEmitter {
           if (response.code === 200) {
             resolve(response.data);
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
       });
     });
-  }
+  };
 
   updateMetaCategory = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("meta-category/" + id, form).then((response) => {
+      http.post('meta-category/' + id, form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Meta Category Update Successfully",
-              variant: "success",
+              message: 'Meta Category Update Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1278,13 +1211,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getMasterCashbackById = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("cashback/" + id).then((response) => {
+      http.get('cashback/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1294,24 +1225,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateMasterCashback = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("cashback/" + id, form).then((response) => {
+      http.post('cashback/' + id, form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Master Cashback Update Successfully",
-              variant: "success",
+              message: 'Master Cashback Update Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1319,24 +1246,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updatePrintingRequest = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("printing-request-update/" + id, form).then((response) => {
+      http.post('printing-request-update/' + id, form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: "Printing Request Update Successfully",
-              variant: "success",
+              message: 'Printing Request Update Successfully',
+              variant: 'success',
             })
           );
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1344,13 +1267,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getPrintingRequestById = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("printing-request-by/" + id).then((response) => {
+      http.get('printing-request-by/' + id).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1364,9 +1285,7 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response?.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response?.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1380,9 +1299,7 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response?.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response?.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1396,13 +1313,9 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -1415,13 +1328,9 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -1434,13 +1343,9 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -1449,18 +1354,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   addMasterPrinting(form) {
     return new Promise((resolve, reject) => {
-      http.post("master-printing", form).then((response) => {
+      http.post('master-printing', form).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1468,18 +1369,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   createOrder = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("create-order", form).then((response) => {
+      http.post('create-order', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -1489,18 +1386,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   createPaymentOrder = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("create-payment-order", form).then((response) => {
+      http.post('create-payment-order', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -1510,18 +1403,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   orderComplete = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("order-complete", form).then((response) => {
+      http.post('order-complete', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -1531,18 +1420,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateAdvertisement = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("advertisement/" + id, form).then((response) => {
+      http.post('advertisement/' + id, form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -1552,69 +1437,53 @@ class ApiService extends FuseUtils.EventEmitter {
 
   deleteAdvertisementData = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("delete-advertisement-data", form).then((response) => {
+      http.post('delete-advertisement-data', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
       });
     });
-  }
+  };
 
   getAdvertisementStatistics = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("ads-analytics?id=" + id).then((response) => {
+      http.get('ads-analytics?id=' + id).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
     });
-  }
+  };
 
   getAdvertisementById = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("advertisement/" + id).then((response) => {
+      http.get('advertisement/' + id).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
@@ -1623,18 +1492,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateMasterPrinting = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("master-printing/" + id, form).then((response) => {
+      http.post('master-printing/' + id, form).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
@@ -1646,9 +1511,7 @@ class ApiService extends FuseUtils.EventEmitter {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1658,18 +1521,14 @@ class ApiService extends FuseUtils.EventEmitter {
 
   createAdvertisement = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("advertisement", form).then((response) => {
+      http.post('advertisement', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
           }
         }
@@ -1679,47 +1538,41 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getDropdownDataWithPagination = (resource) => {
     return new Promise((resolve, reject) => {
-      http.get("/" + resource).then((response) => {
+      http.get('/' + resource).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
             reject(response);
           }
         }
       });
     });
-  }
+  };
 
   duplicateAdvertisement = (form) => {
     return new Promise((resolve, reject) => {
-      http.post('advertisement-duplicate', form).then(response => {
+      http.post('advertisement-duplicate', form).then((response) => {
         if (response.code == 200) {
-          resolve(response.data)
+          resolve(response.data);
         } else {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
-      })
-    })
-  }
+      });
+    });
+  };
 
   updateReview = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("hide-review-request-update", form).then((response) => {
+      http.post('hide-review-request-update', form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
             reject(response);
           }
@@ -1735,13 +1588,9 @@ class ApiService extends FuseUtils.EventEmitter {
           if (response.code === 200) {
             resolve(response);
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
           reject(response);
@@ -1752,13 +1601,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getAllPermission = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("permission").then((response) => {
+      http.get('permission').then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1768,13 +1615,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getUser = (userId) => {
     return new Promise((resolve, reject) => {
-      http.get("getuser/" + userId).then((response) => {
+      http.get('getuser/' + userId).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1784,7 +1629,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   clearLoginAttempts = (userId) => {
     return new Promise((resolve, reject) => {
-      http.get("clearLoginAttempts/" + userId).then((response) => {
+      http.get('clearLoginAttempts/' + userId).then((response) => {
         if (response) {
           resolve(response);
 
@@ -1792,17 +1637,13 @@ class ApiService extends FuseUtils.EventEmitter {
             store.dispatch(
               showMessage({
                 message: response.data.message,
-                variant: "success",
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
           reject(response);
@@ -1813,13 +1654,11 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getNotifications = (query) => {
     return new Promise((resolve, reject) => {
-      http.get("getNotification", query).then((response) => {
+      http.get('getNotification', query).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
-          store.dispatch(
-            showMessage({ message: response.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
         }
@@ -1829,7 +1668,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   sendFirebasePushNotification = (form) => {
     return new Promise((resolve, reject) => {
-      firebaseHttp.post("send", { data: form }).then((response) => {
+      firebaseHttp.post('send', { data: form }).then((response) => {
         if (response) {
         } else {
           reject(response);
@@ -1840,7 +1679,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   unsubscribeFirebaseUser = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("unsubscribe", form).then((response) => {});
+      http.post('unsubscribe', form).then((response) => {});
     });
   };
 
@@ -1852,24 +1691,20 @@ class ApiService extends FuseUtils.EventEmitter {
 
   updateTheme = (themeData) => {
     return new Promise((resolve, reject) => {
-      http.post("auth/theme-update", themeData).then((response) => {
+      http.post('auth/theme-update', themeData).then((response) => {
         if (response) {
           resolve(response);
           if (response.code === 200) {
             store.dispatch(
               showMessage({
-                message: "Theme Successfully Updated!",
-                variant: "success",
+                message: 'Theme Successfully Updated!',
+                variant: 'success',
               })
             );
           } else if (response.code === 504) {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "success" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'success' }));
           } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           }
         } else {
           reject(response);
