@@ -81,7 +81,7 @@ function PrintingRequestForm() {
         setLoading(true)
         const _payload = new FormData()
         _payload.append('id', request_id)
-        _form.append('final_cost', data?.final_cost)
+        _payload.append('final_cost', data?.final_cost)
         if (data?.isUploadSample) {
             _payload.append('status', "Upload")
         } else if (data?.isFinalSample) {
