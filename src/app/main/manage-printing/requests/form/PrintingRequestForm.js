@@ -10,6 +10,9 @@ import { useNavigate, useParams } from "react-router-dom"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
 import apiService from "src/app/services/apiService/apiService"
+import UploadSample from "./UploadSample"
+import { yupResolver } from "@hookform/resolvers/yup"
+import { PrintingRequestSchema } from "./schema"
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -19,7 +22,9 @@ const status_options = [
 function PrintingRequestForm() {
     const navigate = useNavigate()
     const { request_id } = useParams()
+    const [images, setImages] = useState([])
     const [samples, setSamples] = useState([])
+    const [finalSamples, setFinalSamples] = useState([])
     const [loading, setLoading] = useState(false)
     const [showPreview, setShowPreview] = useState(false)
     const [previewData, setPreviewData] = useState(null)
@@ -27,6 +32,14 @@ function PrintingRequestForm() {
     const { handleSubmit, setValue, control, watch, formState: { errors } }
         = useForm({
             mode: 'onChange',
+            defaultValues: {
+                status: { id: '', label: '' },
+                samples: [],
+                finalSamples: [],
+                isUploadSample: false,
+                isFinalSample: false,
+            },
+            resolver: yupResolver(PrintingRequestSchema)
         })
 
     const getPrintingRequestDetails = () => {
@@ -45,9 +58,12 @@ function PrintingRequestForm() {
                 setValue("price", res?.data?.price)
                 setValue("description", res?.data?.description)
                 setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
+                if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
+                    setValue("isUploadSample", true)
+                }
                 const temp = []
                 res?.data?.images?.map(item => temp.push(item?.image_src))
-                setSamples(temp)
+                setImages(temp)
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
@@ -60,8 +76,20 @@ function PrintingRequestForm() {
         setLoading(true)
         const _payload = new FormData()
         _payload.append('id', request_id)
-        _payload.append("status", data?.status?.id)
-        // _payload.append('file', )
+        if (data?.isUploadSample) {
+            _payload.append('status', "Upload")
+        } else if (data?.isFinalSample) {
+            _payload.append('status', "Final_Design_Uploaded")
+        } else {
+            _payload.append('status', data?.status?.id)
+        }
+
+        if (samples?.length) {
+            samples?.map((item, index) => {
+                _payload.append(`file[${index}]`, item)
+            })
+        }
+        
         apiService.updatePrintingRequest(_payload).then(res => {
             if (res?.code == 200) {
                 navigate('/apps/manage-printing/requests/list')
@@ -230,8 +258,8 @@ function PrintingRequestForm() {
                             </div>
 
                             <div className="flex gap-10 mt-10">
-                                {samples?.length > 0 &&
-                                    samples?.map((item, index) => {
+                                {images?.length > 0 &&
+                                    images?.map((item, index) => {
                                         return (
                                             <div
                                                 key={index}
@@ -263,6 +291,7 @@ function PrintingRequestForm() {
                                             }}
                                             value={value}
                                             options={status_options}
+                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
@@ -275,6 +304,14 @@ function PrintingRequestForm() {
                                     )}
                                 />
                             </div>
+
+                            <UploadSample
+                                samples={samples}
+                                setSamples={setSamples}
+                                setValue={setValue}
+                                watch={watch}
+                                errors={errors}
+                            />
                         </div>
                     )
                 }

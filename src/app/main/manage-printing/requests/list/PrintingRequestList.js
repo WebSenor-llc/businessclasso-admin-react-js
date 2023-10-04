@@ -41,6 +41,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "price",
+        align: "left",
+        disablePadding: false,
+        label: "Price",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "status",
         align: "left",
         disablePadding: false,
