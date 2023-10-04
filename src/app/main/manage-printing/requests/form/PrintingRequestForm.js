@@ -13,6 +13,7 @@ import apiService from "src/app/services/apiService/apiService"
 import UploadSample from "./UploadSample"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { PrintingRequestSchema } from "./schema"
+import UploadFinalSample from "./UploadFinalSample"
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -61,6 +62,9 @@ function PrintingRequestForm() {
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
                     setValue("isUploadSample", true)
                 }
+                if (res?.data?.status == 'Complete_Payment') {
+                    setValue("isFinalSample", true)
+                }
                 const temp = []
                 res?.data?.images?.map(item => temp.push(item?.image_src))
                 setImages(temp)
@@ -89,7 +93,13 @@ function PrintingRequestForm() {
                 _payload.append(`file[${index}]`, item)
             })
         }
-        
+
+        if (finalSamples?.length) {
+            finalSamples?.map((item, index) => {
+                _payload.append(`file[${index}]`, item)
+            })
+        }
+
         apiService.updatePrintingRequest(_payload).then(res => {
             if (res?.code == 200) {
                 navigate('/apps/manage-printing/requests/list')
@@ -308,6 +318,14 @@ function PrintingRequestForm() {
                             <UploadSample
                                 samples={samples}
                                 setSamples={setSamples}
+                                setValue={setValue}
+                                watch={watch}
+                                errors={errors}
+                            />
+
+                            <UploadFinalSample
+                                finalSamples={finalSamples}
+                                setFinalSamples={setFinalSamples}
                                 setValue={setValue}
                                 watch={watch}
                                 errors={errors}
