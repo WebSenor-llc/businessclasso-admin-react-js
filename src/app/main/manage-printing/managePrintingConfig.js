@@ -4,6 +4,8 @@ import PrintingFeatureForm from "./feature/form/PrintingFeatureForm"
 import PrintingFeatureList from "./feature/list/PrintingFeatureList"
 import ProductQualityForm from "./product-quality/form/ProductQualityForm"
 import ProductQualityList from "./product-quality/list/ProductQualityList"
+import PrintingRequestForm from "./requests/form/PrintingRequestForm"
+import PrintingRequestList from "./requests/list/PrintingRequestList"
 import PrintingSizeForm from "./size/form/PrintingSizeForm"
 import PrintingSizeList from "./size/list/PrintingSizeList"
 
@@ -62,9 +64,14 @@ const ManagePrintingConfig = {
             path: '/apps/manage-printing/:category_id/product-quality/form/:product_id',
             element: <ProductQualityForm />
         },
-        // {
-        //     path: '/apps/manage-printing/:category_id/'
-        // }
+        {
+            path: '/apps/manage-printing/requests/list',
+            element: <PrintingRequestList />
+        },
+        {
+            path: '/apps/manage-printing/requests/form/:request_id',
+            element: <PrintingRequestForm />
+        }
     ]
 }
 

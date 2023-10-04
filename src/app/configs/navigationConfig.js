@@ -216,6 +216,12 @@ const navigationConfig = [
             title: "Pricing",
             type: "item",
             url: "",
+          },
+          {
+            id: "printing_service.requests",
+            title: "Printing Requests",
+            type: "item",
+            url: "/apps/manage-printing/requests/list",
           }
         ]
       },

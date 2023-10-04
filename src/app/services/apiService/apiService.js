@@ -927,6 +927,32 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getPrintingRequestById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-request-by/' + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updatePrintingRequest = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('printing-request-update', form).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    });
+  }
+
   addMasterCommission(form) {
     return new Promise((resolve, reject) => {
       http.post('master-commission', form).then((response) => {
@@ -1231,27 +1257,6 @@ class ApiService extends FuseUtils.EventEmitter {
           store.dispatch(
             showMessage({
               message: 'Master Cashback Update Successfully',
-              variant: 'success',
-            })
-          );
-        } else if (response.code === 504) {
-          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
-        } else {
-          reject(response);
-          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
-        }
-      });
-    });
-  };
-
-  updatePrintingRequest = (id, form) => {
-    return new Promise((resolve, reject) => {
-      http.post('printing-request-update/' + id, form).then((response) => {
-        if (response.code === 200) {
-          resolve(response);
-          store.dispatch(
-            showMessage({
-              message: 'Printing Request Update Successfully',
               variant: 'success',
             })
           );
