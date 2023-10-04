@@ -59,6 +59,7 @@ function PrintingRequestForm() {
                 setValue("price", res?.data?.price)
                 setValue("description", res?.data?.description)
                 setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
+                setValue("final_cost", res?.data?.final_cost)
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
                     setValue("isUploadSample", true)
                 }
@@ -80,6 +81,7 @@ function PrintingRequestForm() {
         setLoading(true)
         const _payload = new FormData()
         _payload.append('id', request_id)
+        _form.append('final_cost', data?.final_cost)
         if (data?.isUploadSample) {
             _payload.append('status', "Upload")
         } else if (data?.isFinalSample) {
@@ -310,6 +312,24 @@ function PrintingRequestForm() {
                                                     helperText={errors?.status?.id?.message || ""}
                                                 />
                                             )}
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    name="final_cost"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            className="mx-4 mt-8 mb-16 w-full"
+                                            label="Final Cost"
+                                            type="number"
+                                            variant="outlined"
+                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
+                                            error={errors?.final_cost || ""}
+                                            helperText={errors?.final_cost?.message || ""}
                                         />
                                     )}
                                 />
