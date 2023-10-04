@@ -6,6 +6,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import apiService from "src/app/services/apiService/apiService";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 const cols = [
     {
@@ -49,6 +52,7 @@ function PrintingCategoryList() {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [singleRowData, setSingleRowData] = useState(null)
+    const [isCreatingPrice, setIsCreatingPrice] = useState(false)
     const openMenu = Boolean(anchorEl);
     const popoverId = openMenu ? 'simple-popover' : undefined;
 
@@ -79,7 +83,21 @@ function PrintingCategoryList() {
             navigate(`/apps/manage-printing/${singleRowData?.id}/feature/list`)
         } else if (type == 'product') {
             navigate(`/apps/manage-printing/${singleRowData?.id}/product-quality/list`)
+        } else if (type == 'view-price') {
+            navigate(`/apps/manage-printing/${singleRowData?.id}/price/list`)
         }
+    }
+
+    const createPrice = () => {
+        setIsCreatingPrice(true)
+        apiService.createPrintingPrice(singleRowData?.id).then(res => {
+            if (res?.code == 200) {
+                navigate(`/apps/manage-printing/${singleRowData?.id}/price/list`)
+                store.dispatch(
+                    showMessage({ message: res?.message, variant: 'success' })
+                )
+            }
+        }).catch(error => console.log(error)).finally(() => setIsCreatingPrice(false))
     }
 
     return (
@@ -129,6 +147,8 @@ function PrintingCategoryList() {
                             <MenuItem onClick={() => handleNavigate('size')}> View Sizes </MenuItem>
                             <MenuItem onClick={() => handleNavigate('feature')}> View Features </MenuItem>
                             <MenuItem onClick={() => handleNavigate('product')}> View Product Qualities </MenuItem>
+                            <MenuItem disabled={isCreatingPrice ? true : false} onClick={() => createPrice()}> Create Prices </MenuItem>
+                            <MenuItem onClick={() => handleNavigate('view-price')}> View Prices </MenuItem>
                         </div>
                     </Popover>
                 </>

@@ -212,12 +212,6 @@ const navigationConfig = [
             url: "/apps/manage-printing/category/list",
           },
           {
-            id: "printing_service.pricing",
-            title: "Pricing",
-            type: "item",
-            url: "",
-          },
-          {
             id: "printing_service.requests",
             title: "Printing Requests",
             type: "item",

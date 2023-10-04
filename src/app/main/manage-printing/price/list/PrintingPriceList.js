@@ -1,0 +1,90 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import ListTable from "app/shared-components/table/ListTable";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+
+const cols = [
+    {
+        id: "feature.features",
+        align: "left",
+        disablePadding: false,
+        label: "Feature",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "material.material",
+        align: "left",
+        disablePadding: false,
+        label: "Material",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "quality.qualitie",
+        align: "left",
+        disablePadding: false,
+        label: "Quality",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "size.size",
+        align: "left",
+        disablePadding: false,
+        label: "Size",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "price",
+        align: "left",
+        disablePadding: false,
+        label: "Price",
+        sort: false,
+        showInFilter: true,
+    },
+]
+
+function PrintingPriceList() {
+    const { category_id } = useParams()
+    const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Printing Price"}
+                    redirectUrl="/apps/manage-printing/category/list"
+                    actionTitle="Update Price"
+                    action={`/apps/manage-printing/${category_id}/price/form`}
+                />
+            }
+            content={
+                <ListTable
+                    propsFilter={true}
+                    cols={cols}
+                    onGetTableData={onGetTableData}
+                    resource={"printing-master-prices/" + category_id}
+                />
+            }
+        />
+    )
+}
+
+export default PrintingPriceList

@@ -1270,6 +1270,48 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  createPrintingPrice = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-variations-create/' + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+
+  getPrinitngPriceById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`printing-master-prices/${id}/update`).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updatePrintingPrices = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("printing-price/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+
   getPrintingRequestById = (id) => {
     return new Promise((resolve, reject) => {
       http.get('printing-request-by/' + id).then((response) => {
