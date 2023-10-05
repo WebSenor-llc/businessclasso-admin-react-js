@@ -19,8 +19,6 @@ function TableFilter(props) {
 			query: '',
 			type: 'text',
 			operators: '',
-			mode: "",
-			paymenttype: '',
 			overwrite: false,
 			status: ''
 		}
@@ -107,8 +105,6 @@ function TableFilter(props) {
 				_filters.push({
 					field: element.field?.id ?? '',
 					operators: element.operators?.id ?? '',
-					paymenttype: element.paymenttype ?? "",
-					mode: element.mode ?? '',
 					overwrite: false,
 					query: element.query,
 					type: 'text'
@@ -141,20 +137,7 @@ function TableFilter(props) {
 			let newObject = filter_array[key];
 			newObject['operators'] = row;
 			setFilters(filter_array);
-		} else if (childData.includes('paymenttype')) {
-			let key = childData.split('paymenttype')[1];
-			let filter_array = [...filters];
-			let newObject = filter_array[key];
-			newObject['paymenttype'] = row;
-			setFilters(filter_array);
-		}
-		else if (childData.includes('mode')) {
-			let key = childData.split('mode')[1];
-			let filter_array = [...filters];
-			let newObject = filter_array[key];
-			newObject['mode'] = row;
-			setFilters(filter_array);
-		}
+		} 
 		else {
 			let key = childData.split('field')[1];
 			let filter_array = [...filters];
@@ -186,90 +169,25 @@ function TableFilter(props) {
 
 	const handleApplyFilter = () => {
 		let _filters = [];
+		let _query=[];
 		console.log(filters);
 		filters.forEach(element => {
-			if (element.field?.id === 'Agreementsrc') {
-				_filters.push({
-					field: 'agreement_document',
-					operators: element.operators?.id ?? '',
-					overwrite: false,
-					query: element.query,
-					type: 'text'
-				});
-			} else if (element.field?.id === 'Registrysrc') {
-				_filters.push({
-					field: 'registry_document',
-					operators: element.operators?.id ?? '',
-					overwrite: false,
-					query: element.query,
-					type: 'text'
-				});
-			} else if (typeof props.resource !== 'undefined' && props.resource.includes('offer-list')) {
-				_filters.push({
-					field: element.field?.id ?? '',
-					operators: element.operators?.id ?? '',
-					overwrite: false,
-					value: element.query,
-					type: 'text'
-				});
-			} else if (element.mode?.id || element.paymenttype?.id) {
-				_filters.push({
-					field: element.field?.id ?? '',
-					operators: element.operators?.id ?? '',
-					overwrite: false,
-					query: element.query,
-					paymenttype: element.paymenttype ?? '',
-					mode: element.mode ?? '',
-					type: 'text'
-				});
-
-			} else {
-				_filters.push({
-					field: element.field?.id ?? '',
-					operators: element.operators?.id ?? '',
-					overwrite: false,
-					query: element.query,
-					paymenttype: element.paymenttype ?? '',
-					mode: element.mode ?? '',
-					type: 'text'
-				});
-			}
+				_query.push({...element,operators:element?.operators?.id,field:element?.field?.id})
 		});
 
 		let _filter = null;
 
-		if (filters[0].field || filters[0].mode || filters[0].paymenttype) {
-
-			if (typeof props.resource !== 'undefined' && props.resource.includes('offer-list')) {
+		if (filters[0].field ) {
 				_filter = {
-					query: _filters[0],
-					from: selectedFromDate ? moment(selectedFromDate).format('YYYY-MM-DD 00:00:00') : '',
-					to: selectedToDate ? moment(selectedToDate).format('YYYY-MM-DD 23:59:59') : ''
-				};
-			} else {
-				_filter = {
-					query: filters[0].mode?.id ? filters[0].paymenttype?.id ? "" : '' : filters[0].paymenttype?.id ? "" : _filters,
+					query:  _query,
 					field: filters[0].field?.id ?? '',
 					operators: filters[0].operators?.id ?? '',
 					overwrite: false,
-					paymenttype: filters[0].paymenttype ?? '',
-					mode: filters[0].mode ?? '',
 					type: 'text',
 					from: selectedFromDate ? moment(selectedFromDate).format('YYYY-MM-DD 00:00:00') : '',
 					to: selectedToDate ? moment(selectedToDate).format('YYYY-MM-DD 23:59:59') : ''
 				};
-			}
-		} else if (filters[0].mode?.id || filters[0].paymenttype?.id) {
-			_filter = {
-				field: filters[0].field?.id ?? '',
-				operators: filters[0].operators?.id ?? '',
-				overwrite: false,
-				query: filters[0].query,
-				paymenttype: filters[0].paymenttype ?? '',
-				mode: filters[0].mode ?? '',
-				type: 'text'
-			}
-		}
+		} 
 		else {
 
 			if (selectedFromDate) {
@@ -294,8 +212,6 @@ function TableFilter(props) {
 				type: 'text',
 				operators: '',
 				overwrite: false,
-				mode: { id: null, name: null },
-				paymenttype: { id: null, name: null },
 				status: { id: null, name: null }
 			}
 		]);
@@ -327,32 +243,7 @@ function TableFilter(props) {
 						<FuseAnimate animation="transition.slideLeftIn" delay={300}>
 							<div className="grid gap-5 lg:grid-cols-2">
 
-								{props.showInAccountReport ?
-									<div className='grid gap-5 lg:grid-cols-2'>
-										<React.Fragment>
-											<FuseAutoCompleteFormsy
-												label="Select Payment Mode"
-												className="mx-4 mb-8 min-h-12"
-												name={'mode' + key}
-												options={mode}
-												variant="outlined"
-												value={data.mode}
-												required
-												onSelectValueChange={onPropsReceiveChange}
-											/>
-											<FuseAutoCompleteFormsy
-												label="Select Transaction Type"
-												className="mx-4 mb-8 min-h-12"
-												name={'paymenttype' + key}
-												options={type}
-												variant="outlined"
-												value={data.paymenttype}
-												required
-												onSelectValueChange={onPropsReceiveChange}
-											/>
-										</React.Fragment>
-									</div>
-									: <div className="grid gap-5 lg:grid-cols-3">
+								 <div className="grid gap-5 lg:grid-cols-3">
 										{cols.length > 0 && (
 											<React.Fragment>
 												<FuseAutoCompleteFormsy
@@ -389,9 +280,9 @@ function TableFilter(props) {
 											variant="outlined"
 											required
 										/>
-									</div>}
+									</div>
 
-								{key === 0 && (filters[0].field || selectedFromDate || filters[0].mode || filters[0].paymenttype) && (
+								{key === 0 && (filters[0].field || selectedFromDate ) && (
 									<React.Fragment>
 										<div className="grid gap-5 lg:grid-cols-3">
 											<Button

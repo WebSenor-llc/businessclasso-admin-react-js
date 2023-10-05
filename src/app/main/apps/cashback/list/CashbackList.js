@@ -92,6 +92,7 @@ function CashbackList(props) {
           <ListTable
             propsFilter={true}
             cols={cols}
+            isShowFilter={true}
             onGetTableData={onGetTableData}
             resource={"customer"}
             

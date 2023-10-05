@@ -96,8 +96,6 @@ function ListTable(props) {
     page: 1,
     totalItems: 0,
     query: "",
-    transaction_type: "",
-    payment_mode: "",
     from: "",
     to: "",
   });
@@ -198,8 +196,6 @@ function ListTable(props) {
     _query.query = null;
     _query.from = filter ? filter.from : "";
     _query.to = filter ? filter.to : "";
-    _query.payment_mode = filter ? filter.mode.name : "";
-    _query.transaction_type = filter ? filter.paymenttype.name : "";
     setQuery(_query);
     if (props.resource.includes("offer-list")) {
       await ApiService.getOfferProjects(props.resource).then((res) => {
@@ -244,32 +240,13 @@ function ListTable(props) {
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
     _query.sortBy = _sortBy ? _sortBy : "";
     _query.descending = descending ? descending : false;
-    if (filter?.query?.length > 0) {
-      _query.query = filter?.query;
-    } else if (
-      typeof props.kycStatusPending !== "undefined" &&
-      props.kycStatusPending === true
-    ) {
-      _query.query = [
-        {
-          field: "kyc_status",
-          operators: "like",
-          overwrite: false,
-          query: "Pending",
-          type: "text",
-        },
-      ];
-    }
+    _query.query = filter?.query;
     _query.from = filter ? filter.from : "";
     _query.to = filter ? filter.to : "";
     _query.type = filter ? filter.type : "";
-    _query.transaction_type = filter ? filter.paymenttype?.name : "";
-    _query.payment_mode = filter ? filter.mode?.name : "";
-    // console.log(filter?.query.length, filter?.paymenttype, _query);
-
     setQuery(_query);
     setPdfQuery(_query);
-
+    console.log(filter,'final query=======>>>',query)
     if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
       await ApiService.getProjects(
         props.resource,
@@ -1801,7 +1778,7 @@ function ListTable(props) {
       <FuseScrollbars className="flex-grow overflow-x-auto">
         <Card>
           <FuseScrollbars className="flex-grow overflow-x-auto">
-            <CardContent className="p-5">
+            <CardContent className="p-5 ">
               {isShowFilter && (
                 <React.Fragment>
                   <TableFilter
@@ -1821,7 +1798,7 @@ function ListTable(props) {
                 <React.Fragment>
                   {propsFilter && (
                     <React.Fragment>
-                      {/* {!isShowFilter && (
+                      {!isShowFilter && (
                         <React.Fragment>
                           <Button
                             className="float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
@@ -1833,7 +1810,7 @@ function ListTable(props) {
                             Show Filters
                           </Button>
                         </React.Fragment>
-                      )} */}
+                      )}
                       {isShowFilter && (
                         <React.Fragment>
                           <Button
