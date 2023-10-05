@@ -31,6 +31,12 @@ import AdReportConfig from "../ad-report/adReportConfig";
 import MyEarningsConfig from "../my-earnings/myEarningsConfig";
 import RequestedAdDesignConfig from "../requested-ad-design/requestedAdDesignConfig";
 import CreateEmptyQRConfig from "../create-empty-qr/createEmptyQRConfig";
+import SavingsConfig from "./savings/SavingsConfig";
+import CashbackConfig from "./cashback/CashbackConfig";
+import CommissionConfig from "./commission/CommissionConfig";
+import ExpensesConfig from "./expenses/ExpensesConfig";
+import PaymentConfig from "./payment/PaymentConfig";
+import ActiveUserConfig from "./active-users/ActiveUserConfig";
 
 const appsConfigs = [
   CreateEmptyQRConfig,
@@ -66,6 +72,12 @@ const appsConfigs = [
   HelpCenterAppConfig,
   ProfileAppConfig,
   UserAppConfig,
+  SavingsConfig,
+  CashbackConfig,
+  CommissionConfig,
+  ExpensesConfig,
+  PaymentConfig,
+  ActiveUserConfig
 ];
 
 export default appsConfigs;

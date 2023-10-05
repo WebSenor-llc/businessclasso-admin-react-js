@@ -7,6 +7,7 @@ import WalletDashboard from './Wallet/WalletDashboard';
 import AccountingDashboard from './Accounting/AccountingDashboard';
 import CashBackDashboard from './CashBack/CashBackDashboard';
 import RefundsDashboard from './Refund/RefundsDashboard';
+import PrintingDashboard from './printing/PrintingDashboard';
 
 const DashboardApp = lazy(() => import('./data/Dashboard'));
 
@@ -52,6 +53,10 @@ const DashboardConfig = {
     {
       path: '/apps/refund/dashboard',
       element: <RefundsDashboard />,
+    },
+    {
+      path:'/apps/printing-dashboard',
+      element:<PrintingDashboard/>
     }
   ],
 };

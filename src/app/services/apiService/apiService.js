@@ -672,6 +672,40 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   };
+  getSoftwareImprovementStatistics= () => {
+    return new Promise((resolve, reject) => {
+      http.get('software-improvement-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getActiveUserStatistics= () => {
+    return new Promise((resolve, reject) => {
+      http.get('active-user-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  getAdsDesignStatistics= () => {
+    return new Promise((resolve, reject) => {
+      http.get('ads-design-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
 
   getBalanceStatistics = () => {
     return new Promise((resolve, reject) => {
@@ -721,6 +755,17 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
   
+  getPrintingData= () => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
   getCashBackStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('cashback-dashboard-statistics').then((response) => {
@@ -735,6 +780,17 @@ class ApiService extends FuseUtils.EventEmitter {
   
 
   getRefundStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('refund-dashboard-statistics').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+  getTODOStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('refund-dashboard-statistics').then((response) => {
         if (response.code === 200) {

@@ -77,18 +77,216 @@ const navigationConfig = [
       {
         id: "users.vendors",
         title: "Vendors",
-        type: "item",
+        type: "collapse",
         icon: "heroicons-outline:users",
-        url: "/apps/vendor/list",
+        children:[
+          {
+            id: "users.vendors",
+            title: "Dashboard",
+            type: "item",
+            // icon: "heroicons-outline:users",
+            url: "/apps/seller/dashboard",
+          },
+          {
+            id: "users.vendors",
+            title: "Vendors",
+            type: "item",
+            // icon: "heroicons-outline:users",
+            url: "/apps/vendor/list",
+          },
+        ]
       },
       {
         id: "users.customers",
         title: "Customers",
-        type: "item",
+        type: "collapse",
         icon: "heroicons-outline:user-group",
-        url: "/apps/customer/list",
+        children:[
+          {
+            id: "users.customers",
+            title: "Dashboard",
+            type: "item",
+            // icon: "heroicons-outline:user-group",
+            url: "/apps/customer/dashboard",
+           },
+          {
+            id: "users.customers",
+            title: "Customers",
+            type: "item",
+            // icon: "heroicons-outline:user-group",
+            url: "/apps/customer/list",
+           }
+        ]
       },
     ],
+  },
+  {
+    id: "divider-2",
+    type: "divider",
+  },
+  {
+    id: "active-users",
+    title: "Active Users",
+    subtitle: "Active Users Management",
+    type: "group",
+    icon: "",
+    translate: "ACTIVE USERS",
+    children: [
+          {
+            id: "users.dashboard",
+            title: "Dashboard",
+            type: "item",
+            icon: "heroicons-outline:chart-bar",
+            url: "/apps/active-users/dashboard",
+          },
+          {
+            id: "users.list",
+            title: "Active Users",
+            type: "item",
+            icon: "heroicons-outline:user",
+            url: "/apps/active-users/list",
+          },
+    ]
+  },
+  {
+    id: "divider-2",
+    type: "divider",
+  },
+  {
+    id: "savings",
+    title: "Savings",
+    subtitle: "Savings Management",
+    type: "group",
+    icon: "",
+    translate: "SAVINGS",
+    children: [
+          {
+            id: "savings.dashboard",
+            title: "Dashboard",
+            type: "item",
+            icon: "heroicons-outline:chart-bar",
+            url: "/apps/savings/dashboard",
+          },
+          {
+            id: "savings.dashboard",
+            title: "Savings",
+            type: "item",
+            icon: "heroicons-outline:currency-bangladeshi",
+            url: "/apps/savings/list",
+          },
+    ]
+  },
+  {
+    id: "divider-2",
+    type: "divider",
+  },
+  {
+    id: "cashback",
+    title: "Savings",
+    subtitle: "Cashback Management",
+    type: "group",
+    icon: "",
+    translate: "CASHBACK",
+    children: [
+          {
+            id: "cashback.dashboard",
+            title: "Dashboard",
+            type: "item",
+            icon: "heroicons-outline:chart-bar",
+            url: "/apps/cash-back/dashboard",
+          },
+          {
+            id: "cashback.dashboard",
+            title: "Cashback",
+            type: "item",
+            icon: "heroicons-outline:currency-bangladeshi",
+            url: "/apps/cashback/list",
+          },
+    ]
+  },
+  {
+    id: "divider-2",
+    type: "divider",
+  },
+  {
+    id: "commission",
+    title: "Commission",
+    subtitle: "Commission Management",
+    type: "group",
+    icon: "",
+    translate: "COMMISSION",
+    children: [
+          {
+            id: "commission.dashboard",
+            title: "Dashboard",
+            type: "item",
+            icon: "heroicons-outline:chart-bar",
+            url: "/apps/commission/dashboard",
+          },
+          {
+            id: "commission.dashboard",
+            title: "Commission",
+            type: "item",
+            icon: "heroicons-outline:currency-bangladeshi",
+            url: "/apps/commission/list",
+          },
+    ]
+  },
+  {
+    id: "divider-2",
+    type: "divider",
+  },
+  {
+    id: "expenses",
+    title: "Expenses",
+    subtitle: "Expenses Management",
+    type: "group",
+    icon: "",
+    translate: "EXPENSES",
+    children: [
+          {
+            id: "expenses.dashboard",
+            title: "Dashboard",
+            type: "item",
+            icon: "heroicons-outline:chart-bar",
+            url: "/apps/expenses/dashboard",
+          },
+          {
+            id: "expenses.dashboard",
+            title: "Expenses",
+            type: "item",
+            icon: "heroicons-outline:ticket",
+            url: "/apps/expenses/list",
+          },
+    ]
+  },
+  {
+    id: "divider-2",
+    type: "divider",
+  },
+  {
+    id: "payments",
+    title: "Payments",
+    subtitle: "Payment Management",
+    type: "group",
+    icon: "",
+    translate: "PAYMENT",
+    children: [
+          {
+            id: "payment.dashboard",
+            title: "Dashboard",
+            type: "item",
+            icon: "heroicons-outline:chart-bar",
+            url: "/apps/payment/dashboard",
+          },
+          {
+            id: "payment.dashboard",
+            title: "Payment",
+            type: "item",
+            icon: "heroicons-outline:currency-dollar",
+            url: "/apps/payment/list",
+          },
+    ]
   },
   {
     id: "divider-3",
@@ -201,10 +399,26 @@ const navigationConfig = [
     children: [
       {
         id: "other_services.manage_printing",
-        title: "Manage Printing",
-        type: "item",
-        icon: "heroicons-outline:users",
-        url: "/apps/manage-printing/list",
+        title: "Printing",
+        type: "collapse",
+        icon: "heroicons-outline:map",
+        // url: "/apps/manage-printing/list",
+        children:[
+          {
+            id: "other_services.manage_printing",
+            title: "Printing Dasboard",
+            type: "item",
+            // icon: "heroicons-outline:chart-bar",
+            url: "/apps/printing-dashboard",
+          },
+          {
+            id: "other_services.manage_printing",
+            title: "Manage Printing",
+            type: "item",
+            // icon: "heroicons-outline:map",
+            url: "/apps/manage-printing/list",
+          },
+        ]
       },
       {
         id: "other_services.create_empty",
@@ -213,20 +427,6 @@ const navigationConfig = [
         icon: "heroicons-outline:qr",
         url: "/apps/create-empty-qr/list",
       },
-      // {
-      //   id: "other_services.printing_request",
-      //   title: "Printing Request",
-      //   type: "item",
-      //   icon: "heroicons-outline:moon",
-      //   url: "/apps/printing-request/list",
-      // },
-      // {
-      //   id: "other_services.ads_design_request",
-      //   title: "Ads Design Request",
-      //   type: "item",
-      //   icon: "heroicons-outline:play",
-      //   url: "/apps/ads-design-request/list",
-      // },
     ],
   },
   {
