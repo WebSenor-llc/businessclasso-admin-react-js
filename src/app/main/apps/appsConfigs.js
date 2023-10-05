@@ -21,10 +21,8 @@ import ReportedAdConfig from "../reported-ad/reportedAdConfig";
 import HideReviewConfig from "../hide-review/hideReviewConfig";
 import AdHistoryConfig from "../ad-history/adHistoryConfig";
 import CreateAdConfig from "../create-ad/createAdConfig";
-import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import MetaCategoryConfig from "../meta-category/metaCategoryConfig";
 import ManageCashbackConfig from "../manage-cashback/manageCashbackConfig";
-import PrintingRequestConfig from "../printing-request/printingRequestConfig";
 import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig";
 import AgentConfig from "../agent/agentConfig";
 import AdReportConfig from "../ad-report/adReportConfig";
@@ -37,18 +35,18 @@ import CommissionConfig from "./commission/CommissionConfig";
 import ExpensesConfig from "./expenses/ExpensesConfig";
 import PaymentConfig from "./payment/PaymentConfig";
 import ActiveUserConfig from "./active-users/ActiveUserConfig";
+import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 
 const appsConfigs = [
+  ManagePrintingConfig,
   CreateEmptyQRConfig,
   RequestedAdDesignConfig,
   MyEarningsConfig,
   AdReportConfig,
   AgentConfig,
   AdsDesignRequestConfig,
-  PrintingRequestConfig,
   ManageCashbackConfig,
   MetaCategoryConfig,
-  ManagePrintingConfig,
   CreateAdConfig,
   AdHistoryConfig,
   HideReviewConfig,

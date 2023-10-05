@@ -85,7 +85,7 @@ function CommonListHeader(props) {
               color="secondary"
               startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
             >
-              Add
+              {props?.actionTitle || "Add"}
             </Button>
           </motion.div>
         )}

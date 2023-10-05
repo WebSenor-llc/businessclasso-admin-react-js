@@ -633,6 +633,105 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  createPrintingSize = (id, form) => {
+    return new Promise((resolve, reject) => {
+      const url = id ? 'printing-size/' + id : 'printing-size'
+      http.post(url, form).then(response => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
+
+  createPrintingFeature = (id, form) => {
+    return new Promise((resolve, reject) => {
+      const url = id ? 'printing-features/' + id : 'printing-features'
+      http.post(url, form).then(response => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
+
+  createProductQuality = (id, form) => {
+    return new Promise((resolve, reject) => {
+      const url = id ? 'printing-material/' + id : 'printing-material'
+      http.post(url, form).then(response => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
+
+  getProductQualityById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-material/' + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    })
+  }
+
+  getPrintingFeatureById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-features/' + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    })
+  }
+
+  getPrintingSizeById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-size/' + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    })
+  }
+
   getVendorStatistics = (id) => {
     return new Promise((resolve, reject) => {
       http.get('vendor-dashboard-statistics/' + id).then((response) => {
@@ -883,6 +982,32 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   };
+
+  getPrintingRequestById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('printing-request-by/' + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updatePrintingRequest = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('printing-request-update', form).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    });
+  }
 
   addMasterCommission(form) {
     return new Promise((resolve, reject) => {
@@ -1201,26 +1326,47 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  updatePrintingRequest = (id, form) => {
+  createPrintingPrice = (id) => {
     return new Promise((resolve, reject) => {
-      http.post('printing-request-update/' + id, form).then((response) => {
+      http.get('printing-variations-create/' + id).then((response) => {
         if (response.code === 200) {
-          resolve(response);
-          store.dispatch(
-            showMessage({
-              message: 'Printing Request Update Successfully',
-              variant: 'success',
-            })
-          );
+          resolve(response.data);
         } else if (response.code === 504) {
           store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
           reject(response);
-          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         }
       });
     });
-  };
+  }
+
+  getPrinitngPriceById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`printing-master-prices/${id}/update`).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updatePrintingPrices = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("printing-price/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
 
   getPrintingRequestById = (id) => {
     return new Promise((resolve, reject) => {

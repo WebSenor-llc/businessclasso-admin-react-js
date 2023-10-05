@@ -1,26 +1,88 @@
-import ManagePrintingForm from "./form/ManagePrintingForm";
-import ManagePrintingList from "./list/ManagePrintingList";
+import PrintingCategoryForm from "./category/form/PrintingCategoryForm"
+import PrintingCategoryList from "./category/list/PrintingCategoryList"
+import PrintingFeatureForm from "./feature/form/PrintingFeatureForm"
+import PrintingFeatureList from "./feature/list/PrintingFeatureList"
+import PrintingPriceForm from "./price/form/PrintingPriceForm"
+import PrintingPriceList from "./price/list/PrintingPriceList"
+import ProductQualityForm from "./product-quality/form/ProductQualityForm"
+import ProductQualityList from "./product-quality/list/ProductQualityList"
+import PrintingRequestForm from "./requests/form/PrintingRequestForm"
+import PrintingRequestList from "./requests/list/PrintingRequestList"
+import PrintingSizeForm from "./size/form/PrintingSizeForm"
+import PrintingSizeList from "./size/list/PrintingSizeList"
 
 const ManagePrintingConfig = {
-  settings: {
-    layout: {
-      config: {},
+    settings: {
+        layout: {
+            config: {}
+        }
     },
-  },
-  routes: [
-    {
-      path: "/apps/manage-printing/list",
-      element: <ManagePrintingList />,
-    },
-    {
-      path: "/apps/manage-printing/form",
-      element: <ManagePrintingForm />,
-    },
-    {
-      path: "/apps/update-manage-printing/:printing_id",
-      element: <ManagePrintingForm />,
-    },
-  ],
-};
+    routes: [
+        {
+            path: '/apps/manage-printing/category/list',
+            element: <PrintingCategoryList />
+        },
+        {
+            path: '/apps/manage-printing/category/form',
+            element: <PrintingCategoryForm />
+        },
+        {
+            path: '/apps/manage-printing/category/form/:category_id',
+            element: <PrintingCategoryForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/size/list',
+            element: <PrintingSizeList />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/size/form',
+            element: <PrintingSizeForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/size/form/:size_id',
+            element: <PrintingSizeForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/feature/list',
+            element: <PrintingFeatureList />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/feature/form',
+            element: <PrintingFeatureForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/feature/form/:feature_id',
+            element: <PrintingFeatureForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/product-quality/list',
+            element: <ProductQualityList />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/product-quality/form',
+            element: <ProductQualityForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/product-quality/form/:product_id',
+            element: <ProductQualityForm />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/price/list',
+            element: <PrintingPriceList />
+        },
+        {
+            path: '/apps/manage-printing/:category_id/price/form',
+            element: <PrintingPriceForm />
+        },
+        {
+            path: '/apps/manage-printing/requests/list',
+            element: <PrintingRequestList />
+        },
+        {
+            path: '/apps/manage-printing/requests/form/:request_id',
+            element: <PrintingRequestForm />
+        }
+    ]
+}
 
-export default ManagePrintingConfig;
+export default ManagePrintingConfig

@@ -16,7 +16,11 @@ function DropdownPagination(props) {
                     setTotalPage(res?.data?.total)
                     const temp = []
                     res?.data?.data?.map(item => {
-                        temp.push({ id: item?.id, label: item?.name })
+                        if (props?.resource == 'master-printing') {
+                            temp.push({ id: item?.id, label: item?.title })
+                        } else {
+                            temp.push({ id: item?.id, label: item?.name })
+                        }
                     })
                     setOptions(temp)
                 }

@@ -398,12 +398,11 @@ const navigationConfig = [
     translate: "SERVICES",
     children: [
       {
-        id: "other_services.manage_printing",
-        title: "Printing",
+        id: "other_services.printing_service",
+        title: "Printing Service",
+        icon: "heroicons-outline:printer",
         type: "collapse",
-        icon: "heroicons-outline:map",
-        // url: "/apps/manage-printing/list",
-        children:[
+        children: [
           {
             id: "other_services.manage_printing",
             title: "Printing Dasboard",
@@ -412,12 +411,17 @@ const navigationConfig = [
             url: "/apps/printing-dashboard",
           },
           {
-            id: "other_services.manage_printing",
-            title: "Manage Printing",
+            id: "printing_service.category",
+            title: "Printing Categories",
             type: "item",
-            // icon: "heroicons-outline:map",
-            url: "/apps/manage-printing/list",
+            url: "/apps/manage-printing/category/list",
           },
+          {
+            id: "printing_service.requests",
+            title: "Printing Requests",
+            type: "item",
+            url: "/apps/manage-printing/requests/list",
+          }
         ]
       },
       {
