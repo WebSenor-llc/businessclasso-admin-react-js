@@ -2488,7 +2488,7 @@ function ListTable(props) {
                                                                             "0" ||
                                                                           value ===
                                                                             0
-                                                                            ? ""
+                                                                            ? 0
                                                                             : value}
                                                                         </TableCell>
                                                                       )}

@@ -1,54 +1,44 @@
-import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
-import { Tooltip } from "@mui/material";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
+import { Create } from '@mui/icons-material';
+import { Tooltip } from '@mui/material';
+import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
+import ListTable from 'app/shared-components/table/ListTable';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 
 const cols = [
   {
-    id: "name",
-    align: "left",
+    id: 'expenses.expense_name',
+    align: 'left',
     disablePadding: false,
-    label: "Name",
+    label: 'Name',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "email",
-    align: "left",
+    id: 'expenses.expense_type',
+    align: 'left',
     disablePadding: false,
-    label: "Email",
+    label: 'Expense Type',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "mobile",
-    align: "left",
+    id: 'amount',
+    align: 'left',
     disablePadding: false,
-    label: "Mobile",
+    label: 'Amount',
+    sort: false,
+    showInFilter: true,
+  }, {
+    id: 'created_at',
+    align: 'left',
+    disablePadding: false,
+    label: 'Created On',
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "created_at",
-    align: "left",
-    disablePadding: false,
-    label: "Created On",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "status",
-    align: "left",
-    disablePadding: false,
-    label: "Active",
-    sort: false,
-    showInFilter: true,
-  },
- 
 ];
 
 function ExpensesList(props) {
@@ -57,11 +47,11 @@ function ExpensesList(props) {
   const [tableData, setTableData] = useState(null);
 
   function pageEditProps(rowData) {
-    navigate("/apps/update-customer/" + rowData?.id);
+    navigate('/apps/update-customer/' + rowData?.id);
   }
 
   function pageViewProps(rowData) {
-    navigate("/apps/customer-view/" + rowData?.id);
+    navigate('/apps/customer-view/' + rowData?.id);
   }
 
   const checkPermission = (childData) => {
@@ -76,15 +66,15 @@ function ExpensesList(props) {
     <React.Fragment>
       <FusePageCarded
         classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+          content: 'flex',
+          contentCard: 'overflow-hidden',
+          header: 'min-h-45 h-45 sm:h-72 sm:min-h-72',
         }}
         header={
           <React.Fragment>
             <CommonListHeader
-              title={"Expenses"}
-            //   action={"/apps/customer/form"}
+              title={'Expenses'}
+              //   action={"/apps/customer/form"}
             />
           </React.Fragment>
         }
@@ -93,8 +83,7 @@ function ExpensesList(props) {
             propsFilter={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"customer"}
-            
+            resource={'expenses-list-report'}
             actionLength={2}
           />
         }

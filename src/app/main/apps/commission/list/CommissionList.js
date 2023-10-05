@@ -1,67 +1,94 @@
-import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
-import { Tooltip } from "@mui/material";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
+import { Create } from '@mui/icons-material';
+import { Tooltip } from '@mui/material';
+import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
+import ListTable from 'app/shared-components/table/ListTable';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 
 const cols = [
   {
-    id: "name",
-    align: "left",
+    id: 'user.name',
+    align: 'left',
     disablePadding: false,
-    label: "Name",
+    label: 'User Name',
+    sort: false,
+    showInFilter: true,
+  },{
+    id: 'action_type',
+    align: 'left',
+    disablePadding: false,
+    label: 'Type',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "email",
-    align: "left",
+    id: 'amount',
+    align: 'left',
     disablePadding: false,
-    label: "Email",
+    label: 'Amount',
     sort: false,
-    showInFilter: true,
-  },
+    showInFilter: false,
+  }
+  ,
   {
-    id: "mobile",
-    align: "left",
+    id: 'advertisement.campaign_name',
+    align: 'left',
     disablePadding: false,
-    label: "Mobile",
+    label: 'For Campaign',
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "created_at",
-    align: "left",
-    disablePadding: false,
-    label: "Created On",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "status",
-    align: "left",
-    disablePadding: false,
-    label: "Active",
-    sort: false,
-    showInFilter: true,
-  },
- 
-];
+  
 
+  {
+    id: 'remark',
+    align: 'left',
+    disablePadding: false,
+    label: 'Remark',
+    sort: false,
+    showInFilter: false,
+  },
+
+  {
+    id: 'created_at',
+    align: 'left',
+    disablePadding: false,
+    label: 'Created On',
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: 'status',
+    align: 'left',
+    disablePadding: false,
+    label: 'Status',
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: 'action',
+    align: 'left',
+    disablePadding: false,
+    label: 'Action',
+    sort: false,
+    isAction: true,
+    showInFilter: false
+  
+  }
+];
 function CommissionList(props) {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
 
   function pageEditProps(rowData) {
-    navigate("/apps/update-customer/" + rowData?.id);
+    navigate('/apps/update-customer/' + rowData?.id);
   }
 
   function pageViewProps(rowData) {
-    navigate("/apps/customer-view/" + rowData?.id);
+    navigate('/apps/customer-view/' + rowData?.id);
   }
 
   const checkPermission = (childData) => {
@@ -76,15 +103,15 @@ function CommissionList(props) {
     <React.Fragment>
       <FusePageCarded
         classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+          content: 'flex',
+          contentCard: 'overflow-hidden',
+          header: 'min-h-45 h-45 sm:h-72 sm:min-h-72',
         }}
         header={
           <React.Fragment>
             <CommonListHeader
-              title={"Commission"}
-            //   action={"/apps/customer/form"}
+              title={'Commission'}
+              //   action={"/apps/customer/form"}
             />
           </React.Fragment>
         }
@@ -93,8 +120,7 @@ function CommissionList(props) {
             propsFilter={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"customer"}
-            
+            resource={'commissions-list-report'}
             actionLength={2}
           />
         }
