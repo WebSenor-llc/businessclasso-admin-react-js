@@ -1,67 +1,93 @@
-import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
-import { Tooltip } from "@mui/material";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
+import { Create } from '@mui/icons-material';
+import { Tooltip } from '@mui/material';
+import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
+import ListTable from 'app/shared-components/table/ListTable';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 
 const cols = [
   {
-    id: "name",
-    align: "left",
+    id: 'user.name',
+    align: 'left',
     disablePadding: false,
-    label: "Name",
+    label: 'Name',
+    sort: false,
+    showInFilter: true,
+  },
+
+  {
+    id: 'advertisement.campaign_name',
+    align: 'left',
+    disablePadding: false,
+    label: 'Campaign Name',
+    sort: false,
+    showInFilter: true,
+  },
+
+  {
+    id: 'action_type',
+    align: 'left',
+    disablePadding: false,
+    label: 'Action Aype',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "email",
-    align: "left",
+    id: 'remark',
+    align: 'left',
     disablePadding: false,
-    label: "Email",
+    label: 'Remark',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "mobile",
-    align: "left",
+    id: 'advertisement.total_view',
+    align: 'left',
     disablePadding: false,
-    label: "Mobile",
+    label: 'View On Campaign',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "created_at",
-    align: "left",
+    id: 'amount',
+    align: 'left',
     disablePadding: false,
-    label: "Created On",
+    label: 'Amount',
     sort: false,
     showInFilter: true,
   },
   {
-    id: "status",
-    align: "left",
+    id: 'status',
+    align: 'left',
     disablePadding: false,
-    label: "Active",
+    label: 'Status',
     sort: false,
     showInFilter: true,
   },
- 
+  {
+    id: 'created_at',
+    align: 'left',
+    disablePadding: false,
+    label: 'Created At',
+    sort: false,
+    showInFilter: false,
+  },
 ];
 
 function CashbackList(props) {
+  console.log('props', props)
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
 
   function pageEditProps(rowData) {
-    navigate("/apps/update-customer/" + rowData?.id);
+    navigate('/apps/update-customer/' + rowData?.id);
   }
 
   function pageViewProps(rowData) {
-    navigate("/apps/customer-view/" + rowData?.id);
+    navigate('/apps/customer-view/' + rowData?.id);
   }
 
   const checkPermission = (childData) => {
@@ -73,35 +99,35 @@ function CashbackList(props) {
   };
 
   return (
-    <React.Fragment>
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-          <React.Fragment>
-            <CommonListHeader
-              title={"Cashback"}
+    // <React.Fragment>
+    <FusePageCarded
+      classes={{
+        content: 'flex',
+        contentCard: 'overflow-hidden',
+        header: 'min-h-45 h-45 sm:h-72 sm:min-h-72',
+      }}
+      header={
+        <>
+          {console.log('tableData', tableData)}
+          <CommonListHeader
+            title="Cashback"
             //   action={"/apps/customer/form"}
-            />
-          </React.Fragment>
-        }
-        content={
-          <ListTable
-            propsFilter={true}
-            cols={cols}
-            isShowFilter={true}
-            onGetTableData={onGetTableData}
-            resource={"customer"}
-            
-            actionLength={2}
           />
-        }
-        innerScroll
-      />
-    </React.Fragment>
+        </>
+      }
+      content={
+        <ListTable
+          propsFilter={true}
+          cols={cols}
+          isShowFilter
+          onGetTableData={onGetTableData}
+          resource="cashback-list-report"
+          actionLength={2}
+        />
+      }
+      innerScroll
+    />
+    /* </React.Fragment> */
   );
 }
 

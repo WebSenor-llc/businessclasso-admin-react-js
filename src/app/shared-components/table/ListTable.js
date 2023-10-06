@@ -141,10 +141,7 @@ function ListTable(props) {
       col.label.search("Agent") === 0 ||
       col.label.search("IBP") === 0
     ) {
-      history.push(
-        "/apps/ibps/ibps-view/" +
-          (params.user ? params?.user?.id : params.user_id)
-      );
+      history.push('/apps/ibps/ibps-view/' + (params.user ? params?.user?.id : params.user_id));
     } else if (col.label.search("Sponser") === 0) {
       history.push("/apps/customers/customer-view/" + params?.id);
     }
@@ -161,6 +158,7 @@ function ListTable(props) {
   };
 
   const clearFilter = (childData) => {
+    console.log(childData);
     getTableClearData(1);
   };
 
@@ -200,7 +198,8 @@ function ListTable(props) {
     if (props.resource.includes("offer-list")) {
       await ApiService.getOfferProjects(props.resource).then((res) => {
         if (res) {
-          setData(res);
+          console.log(res)
+          setData(res.data.data);
           setLoading(false);
           setLoadingMain(false);
         }
@@ -212,7 +211,8 @@ function ListTable(props) {
         props.resourceId ? props.resourceId : ""
       ).then((res) => {
         if (res) {
-          setData(res);
+          console.log(res)
+          setData(res.data);
           setLoading(false);
           setLoadingMain(false);
         }
@@ -4387,7 +4387,7 @@ function ListTable(props) {
       {data?.data?.length > 0 && (
         <React.Fragment>
           <TablePagination
-            className="flex-shrink-0 border-t-1"
+            className="flex-shrink-0 border-t-1 "
             component="div"
             count={data.total ? data.total : 25}
             rowsPerPage={data.per_page === 25 ? 25 : rowsPerPage}
@@ -4401,6 +4401,7 @@ function ListTable(props) {
             rowsPerPageOptions={[5, 10, 15, 25, 50, 100]}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
+            
           />
         </React.Fragment>
       )}
