@@ -246,7 +246,6 @@ function ListTable(props) {
     _query.type = filter ? filter.type : "";
     setQuery(_query);
     setPdfQuery(_query);
-    console.log(filter,'final query=======>>>',query)
     if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
       await ApiService.getProjects(
         props.resource,

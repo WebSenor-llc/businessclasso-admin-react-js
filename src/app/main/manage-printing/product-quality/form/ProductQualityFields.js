@@ -20,11 +20,15 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
         setValue(`dynamicFields[${index}].isUpload`, true)
     }
 
+    const handleRemoveImage = (index) => {
+        setValue(`dynamicFields[${index}].image`, '')
+    }
+
     return (
         fields?.map((field, index) => {
             return (
-                <div className="flex items-center gap-10" key={field.id}>
-                    <div className="flex items-center gap-10 mt-10">
+                <div className="w-full flex items-center gap-10" key={field.id}>
+                    <div className="flex items-center gap-10 mt-10 w-full">
                         <Controller
                             name={`dynamicFields[${index}].title`}
                             defaultValue=""
@@ -35,6 +39,7 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
                                     label="Title"
                                     type="text"
                                     variant="outlined"
+                                    className="w-full"
                                     error={errors?.dynamicFields?.[index]?.title?.message}
                                     helperText={errors?.dynamicFields?.[index]?.title?.message || ""}
                                 />
@@ -49,8 +54,16 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
                                             ? URL.createObjectURL(watch(`dynamicFields[${index}].image`))
                                             : watch(`dynamicFields[${index}].image`)}
                                         alt=""
-                                        className="min-w-[60px] w-[60px] h-[60px] rounded-16"
+                                        className="min-w-[100px] w-[100px] h-[90px]"
                                     />
+                                    <Button
+                                        size="small"
+                                        variant="text"
+                                        color="secondary"
+                                        onClick={() => handleRemoveImage(index)}
+                                    >
+                                        Remove
+                                    </Button>
                                 </div>
                             ) : (
                                 <Box
@@ -62,7 +75,7 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
                                     }}
                                     component="label"
                                     htmlFor="button-file"
-                                    className={clsx("productImageUpload flex items-center justify-center relative min-w-[60px] w-[60px] h-[60px] rounded-16 overflow-hidden cursor-pointer shadow hover:shadow-lg border", !watch(`dynamicFields[${index}].image`) && errors?.dynamicFields?.[index]?.image ? "border border-red-600" : "")}
+                                    className={clsx("productImageUpload flex items-center justify-center relative min-w-[100px] w-[100px] h-[90px] rounded-16 overflow-hidden cursor-pointer shadow hover:shadow-lg border", !watch(`dynamicFields[${index}].image`) && errors?.dynamicFields?.[index]?.image ? "border border-red-600" : "")}
                                 >
                                     <input
                                         accept={"image/*"}

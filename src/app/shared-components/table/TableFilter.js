@@ -7,8 +7,8 @@ import { Button, Typography } from '@mui/material';
 import Formsy from 'formsy-react';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
-import { KeyboardDatePicker, MuiPickersUtilsProvider } from '@material-ui/pickers';
-import DateFnsUtils from '@date-io/date-fns';
+// import { KeyboardDatePicker, MuiPickersUtilsProvider } from '@material-ui/pickers';
+// import DateFnsUtils from '@date-io/date-fns';
 
 function TableFilter(props) {
   const [cols, setCols] = useState([]);
@@ -360,7 +360,7 @@ function TableFilter(props) {
               />
             )}
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          {/* <div className="grid gap-5 lg:grid-cols-2">
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <KeyboardDatePicker
                 margin="normal"
@@ -392,7 +392,7 @@ function TableFilter(props) {
                 inputVariant="outlined"
               />
             </MuiPickersUtilsProvider>
-          </div>
+          </div> */}
         </Formsy>
       </FuseAnimate>
     </React.Fragment>

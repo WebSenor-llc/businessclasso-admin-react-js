@@ -24,7 +24,7 @@ function SizeFields({ control, errors, size_id }) {
                             <TextField
                                 {...field}
                                 label="Size"
-                                type="number"
+                                type="text"
                                 variant="outlined"
                                 className="w-[50%]"
                                 error={errors?.dynamicFields?.[index]?.size?.message}

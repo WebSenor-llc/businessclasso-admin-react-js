@@ -411,8 +411,8 @@ const navigationConfig = [
             url: "/apps/printing-dashboard",
           },
           {
-            id: "printing_service.category",
-            title: "Printing Categories",
+            id: "printing_service.masters",
+            title: "Printing Masters",
             type: "item",
             url: "/apps/manage-printing/category/list",
           },
