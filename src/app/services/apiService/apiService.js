@@ -1341,9 +1341,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  createPrintingPrice = (id) => {
+  createPrintingPrice = (form) => {
     return new Promise((resolve, reject) => {
-      http.get('printing-variations-create/' + id).then((response) => {
+      http.post('printing-variations-create', form).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else {

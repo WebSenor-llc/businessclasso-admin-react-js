@@ -90,7 +90,9 @@ function PrintingCategoryList() {
 
     const createPrice = () => {
         setIsCreatingPrice(true)
-        apiService.createPrintingPrice(singleRowData?.id).then(res => {
+        const payload = new FormData()
+        payload.append("id", singleRowData?.id)
+        apiService.createPrintingPrice(payload).then(res => {
             if (res?.code == 200) {
                 navigate(`/apps/manage-printing/${singleRowData?.id}/price/list`)
                 store.dispatch(

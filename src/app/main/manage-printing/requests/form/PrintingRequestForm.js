@@ -302,7 +302,13 @@ function PrintingRequestForm() {
                                                 onChange(item);
                                             }}
                                             value={value}
-                                            options={status_options}
+                                            options={
+                                                watch("status.id") == 'Final_Design_Uploaded'
+                                                    ? [{ id: 'Dispatched', label: "Dispatched" }]
+                                                    : watch("status.id") == 'Dispatched'
+                                                        ? [{ id: 'Delivered', label: "Delivered" }]
+                                                        : status_options
+                                            }
                                             disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
                                             renderInput={(params) => (
                                                 <TextField
@@ -327,7 +333,7 @@ function PrintingRequestForm() {
                                             label="Final Cost"
                                             type="number"
                                             variant="outlined"
-                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
+                                            disabled={(watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered') ? true : false}
                                             error={errors?.final_cost || ""}
                                             helperText={errors?.final_cost?.message || ""}
                                         />
