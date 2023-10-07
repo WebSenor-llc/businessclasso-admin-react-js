@@ -1,19 +1,13 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Create } from "@mui/icons-material";
+import { IconButton, MenuItem, Popover } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 
 const cols = [
-    {
-        id: "id",
-        align: "left",
-        disablePadding: false,
-        label: "Feature Id",
-        sort: false,
-        showInFilter: true,
-    },
     {
         id: "material",
         align: "left",
@@ -53,8 +47,12 @@ const cols = [
 function ProductQualityList() {
     const navigate = useNavigate();
     const { category_id } = useParams()
+    const [anchorEl, setAnchorEl] = useState(null);
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const [singleRowData, setSingleRowData] = useState(null)
+    const openMenu = Boolean(anchorEl);
+    const popoverId = openMenu ? 'simple-popover' : undefined;
 
     function pageEditProps(rowData) {
         navigate(`/apps/manage-printing/${category_id}/product-quality/form/${rowData?.id}`);
@@ -67,6 +65,18 @@ function ProductQualityList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
+
+    const handleOpenMenu = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleMoreOptions = (rowData) => {
+        setSingleRowData(rowData)
+    }
+
+    const handleNavigate = () => {
+        navigate(`/apps/manage-printing/${category_id}/${singleRowData?.id}/material-quality/list`)
+    }
 
     return (
         <FusePageCarded
@@ -83,19 +93,40 @@ function ProductQualityList() {
                 />
             }
             content={
-                <ListTable
-                    propsFilter={true}
-                    cols={cols}
-                    onGetTableData={onGetTableData}
-                    resource={"printing-material?id=" + category_id}
-                    editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
-                            onGetProps={pageEditProps}
-                        />
-                    }
-                />
+                <>
+                    <ListTable
+                        propsFilter={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"printing-material?id=" + category_id}
+                        editRoleAction={
+                            <Create
+                                id="edit"
+                                className="cursor-pointer text-gray-800"
+                                onGetProps={pageEditProps}
+                            />
+                        }
+                        moreOptions={
+                            <IconButton aria-describedby={popoverId} onGetProps={handleMoreOptions} onClick={handleOpenMenu}>
+                                <MoreHorizIcon />
+                            </IconButton>
+                        }
+                    />
+                    <Popover
+                        id={popoverId}
+                        open={openMenu}
+                        anchorEl={anchorEl}
+                        onClose={() => setAnchorEl(null)}
+                        anchorOrigin={{
+                            vertical: 'bottom',
+                            horizontal: 'left',
+                        }}
+                    >
+                        <div className="p-5">
+                            <MenuItem onClick={handleNavigate}> View Material Quality </MenuItem>
+                        </div>
+                    </Popover>
+                </>
             }
         />
     )

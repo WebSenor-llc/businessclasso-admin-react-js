@@ -15,7 +15,7 @@ function SizeFields({ control, errors, size_id }) {
     return (
         fields?.map((field, index) => {
             return (
-                <div className="flex gap-10" key={field.id}>
+                <div className="flex gap-20" key={field.id}>
                     <Controller
                         name={`dynamicFields[${index}].size`}
                         defaultValue=""

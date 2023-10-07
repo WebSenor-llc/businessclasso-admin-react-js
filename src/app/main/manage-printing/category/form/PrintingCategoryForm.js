@@ -112,6 +112,7 @@ function PrintingCategoryForm() {
                         redirectUrl={"/apps/manage-printing/category/list"}
                         title={"Printing Category"}
                         loading={loading}
+                        id={category_id}
                     />
                 }
                 content={

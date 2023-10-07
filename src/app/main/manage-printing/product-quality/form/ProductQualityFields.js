@@ -27,7 +27,7 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
     return (
         fields?.map((field, index) => {
             return (
-                <div className="w-full flex items-center gap-10" key={field.id}>
+                <div className="w-full flex items-center gap-20" key={field.id}>
                     <div className="flex items-center gap-10 mt-10 w-full">
                         <Controller
                             name={`dynamicFields[${index}].title`}
@@ -98,32 +98,30 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
                         </div>
                     </div>
 
-                    {
-                        !product_id && (
-                            <>
-                                {index == 0 ? (
-                                    <Button
-                                        className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
-                                        variant="contained"
-                                        color="secondary"
-                                        onClick={handleAppend}
-                                    >
-                                        +
-                                    </Button>
-                                ) : (
-                                    <Button
-                                        className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
-                                        variant="contained"
-                                        color="error"
-                                        onClick={() => handleRemove(index)}
-                                    >
-                                        -
-                                    </Button>
-                                )}
-                            </>
-                        )
-                    }
-                </div >
+                    {!product_id && (
+                        <>
+                            {index == 0 ? (
+                                <Button
+                                    className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
+                                    variant="contained"
+                                    color="secondary"
+                                    onClick={handleAppend}
+                                >
+                                    +
+                                </Button>
+                            ) : (
+                                <Button
+                                    className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
+                                    variant="contained"
+                                    color="error"
+                                    onClick={() => handleRemove(index)}
+                                >
+                                    -
+                                </Button>
+                            )}
+                        </>
+                    )}
+                </div>
             )
         })
     )

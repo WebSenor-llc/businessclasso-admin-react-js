@@ -665,9 +665,24 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
+  getMaterialQualityById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`printing-material-qualities/` + id).then(response => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
+
   createProductQuality = (id, form) => {
     return new Promise((resolve, reject) => {
-      const url = id ? 'printing-material/' + id : 'printing-material'
+      const url = id ? 'printing-material-qualities/' + id : 'printing-material-qualities'
       http.post(url, form).then(response => {
         if (response.code === 200) {
           resolve(response.data);
@@ -1339,14 +1354,27 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+createMaterialQuality = (id, form) => {
+  const url = id ? 'printing-material-qualities/' + id : 'printing-material-qualities'
+  return new Promise((resolve, reject) => {
+    http.post(url, form).then((response) => {
+      if (response.code === 200) {
+        resolve(response.data);
+      } else {
+        store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        reject(response);
+      }
+    });
+  })
+}
+
   getPrinitngPriceById = (id) => {
     return new Promise((resolve, reject) => {
       http.get(`printing-master-prices/${id}/update`).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
-        } else if (response.code === 504) {
-          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
         } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           reject(response);
         }
       });
