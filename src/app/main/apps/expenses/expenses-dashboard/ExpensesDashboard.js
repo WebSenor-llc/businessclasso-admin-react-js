@@ -34,9 +34,10 @@ function ExpensesDashboard() {
   };
 
   const GetStatisticsData = () => {
+    console.log('GetStatisticsData')
     setLoading(true);
     apiService
-      .getAccountingStatistics()
+      .getExpensesStatistics()
       .then((res) => {
         if (res?.code == 200) {
           const temp = [];

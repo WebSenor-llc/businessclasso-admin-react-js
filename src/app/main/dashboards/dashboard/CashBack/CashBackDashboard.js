@@ -36,7 +36,7 @@ function CashBackDashboard() {
   const GetStatisticsData = () => {
     setLoading(true);
     apiService
-      .getCashBackStatistics()
+      .getCashbackStatistics()
       .then((res) => {
         if (res?.code == 200) {
           const temp = [];

@@ -3,11 +3,14 @@ import BrowserRouter from '@fuse/core/BrowserRouter';
 import FuseLayout from '@fuse/core/FuseLayout';
 import FuseTheme from '@fuse/core/FuseTheme';
 import { SnackbarProvider } from 'notistack';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+
 import { useSelector } from 'react-redux';
 import rtlPlugin from 'stylis-plugin-rtl';
 import createCache from '@emotion/cache';
 import { CacheProvider } from '@emotion/react';
 import { selectCurrentLanguageDirection } from 'app/store/i18nSlice';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { selectUser } from 'app/store/userSlice';
 import themeLayouts from 'app/theme-layouts/themeLayouts';
 import { selectMainTheme } from 'app/store/fuse/settingsSlice';
@@ -15,6 +18,7 @@ import FuseAuthorization from '@fuse/core/FuseAuthorization';
 import settingsConfig from 'app/configs/settingsConfig';
 import withAppProviders from './withAppProviders';
 import { AuthProvider } from './auth/AuthContext';
+
 
 // import axios from 'axios';
 /**
@@ -44,6 +48,8 @@ const App = () => {
 
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>
+					<LocalizationProvider utils={AdapterDayjs}>
+
       <FuseTheme theme={mainTheme} direction={langDirection}>
         <AuthProvider>
           <BrowserRouter>
@@ -67,6 +73,7 @@ const App = () => {
           </BrowserRouter>
         </AuthProvider>
       </FuseTheme>
+      </LocalizationProvider>
     </CacheProvider>
   );
 };

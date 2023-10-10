@@ -854,6 +854,30 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
   
+  getExpensesStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('expenses-statical-report').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  
+  getCashbackStatistics = () => {
+    return new Promise((resolve, reject) => {
+      http.get('cashback-statical-report').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+  
   getPrintingData= () => {
     return new Promise((resolve, reject) => {
       http.get('printing-statistics').then((response) => {

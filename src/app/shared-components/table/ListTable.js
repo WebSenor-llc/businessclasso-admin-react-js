@@ -1,21 +1,24 @@
-import { SelectFormsy, TextFieldFormsy } from "@fuse/core/formsy";
-import FuseLoading from "@fuse/core/FuseLoading";
+/* eslint-disable react/jsx-no-useless-fragment */
+/* eslint-disable no-shadow */
+/* eslint-disable react/jsx-fragments */
+import { SelectFormsy, TextFieldFormsy } from '@fuse/core/formsy';
+import FuseLoading from '@fuse/core/FuseLoading';
 // import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
-import FuseScrollbars from "@fuse/core/FuseScrollbars";
-import { useForm } from "@fuse/hooks";
-import store from "app/store";
-import { showMessage } from "app/store/fuse/messageSlice";
-import clsx from "clsx";
-import Formsy from "formsy-react";
-import jsPDF from "jspdf";
-import "jspdf-autotable";
-import moment from "moment";
-import React, { useEffect, useRef, useState } from "react";
-import ReactHtmlParser from "react-html-parser";
-import { useHistory } from "react-router";
-import withRouter from "@fuse/core/withRouter";
-import TableDropDown from "../tabledropdown/TableDropDown";
-import TableFilter from "./TableFilter";
+import FuseScrollbars from '@fuse/core/FuseScrollbars';
+import { useForm } from '@fuse/hooks';
+import store from 'app/store';
+import { showMessage } from 'app/store/fuse/messageSlice';
+import clsx from 'clsx';
+import Formsy from 'formsy-react';
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
+import moment from 'moment';
+import React, { useEffect, useRef, useState } from 'react';
+import ReactHtmlParser from 'react-html-parser';
+import { useHistory } from 'react-router';
+import withRouter from '@fuse/core/withRouter';
+import TableDropDown from '../tabledropdown/TableDropDown';
+import TableFilter from './TableFilter';
 import {
   AppBar,
   Button,
@@ -38,20 +41,20 @@ import {
   Toolbar,
   Tooltip,
   Typography,
-} from "@mui/material";
-import ApiService from "src/app/services/apiService";
-import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
-import AppConfig from "src/utils/appConfig";
-import commonUtils from "src/utils/commonUtils";
-import permissionUtils from "src/utils/permissionUtils";
-import { globalSearchService } from "src/utils/subscribe";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import { TablePagination } from "@mui/material";
+} from '@mui/material';
+import ApiService from 'src/app/services/apiService';
+import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
+import AppConfig from 'src/utils/appConfig';
+import commonUtils from 'src/utils/commonUtils';
+import permissionUtils from 'src/utils/permissionUtils';
+import { globalSearchService } from 'src/utils/subscribe';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import { TablePagination } from '@mui/material';
 function ListTable(props) {
   // const dispatch = useDispatch();
 
@@ -91,23 +94,23 @@ function ListTable(props) {
   const [data, setData] = useState([]);
   const [query, setQuery] = useState({
     rowsPerPage: 25,
-    sortBy: "",
+    sortBy: '',
     descending: false,
     page: 1,
     totalItems: 0,
-    query: "",
-    from: "",
-    to: "",
+    query: '',
+    from: '',
+    to: '',
   });
   const [pdfQuery, setPdfQuery] = useState({
     rowsPerPage: 25,
-    sortBy: "",
+    sortBy: '',
     descending: false,
     page: 1,
     totalItems: 0,
-    query: "",
-    from: "",
-    to: "",
+    query: '',
+    from: '',
+    to: '',
   });
   // const classes = useStyles(props);
   const [selectedProductsMenu, setSelectedProductsMenu] = useState(null);
@@ -115,35 +118,100 @@ function ListTable(props) {
   const [rowsPerPage, setRowsPerPage] = useState(25);
 
   const [order, setOrder] = useState({
-    direction: "asc",
+    direction: 'asc',
     id: null,
   });
 
-  const createSortHandler = (property) => (event) => {
-    // props.onRequestSort(event, property);
+  const createSortHandler = (property) => {
+    console.log('clicked')
+    const propertyNotation = property;
+    console.log(propertyNotation,order);
+
+    if (order?.direction === 'asc' ) {
+      const sorted = [...data.data].sort((a, b) => {
+        console.log(propertyNotation);
+          if (property.includes('created_at') || property.includes('updated_at')) {
+          let date1 = new Date(eval(`a?.${propertyNotation}`));
+          let date2 = new Date(eval(`b?.${propertyNotation}`));
+          return date1 - date2;
+        } else if (
+          property.includes('amount') ||
+          property.includes('price') ||
+          property.includes('rank') ||
+          property.includes('days') ||
+          property.includes('duration') ||
+          typeof a[property] === 'number'
+        ) {
+          let num1 = Number(eval(`a.${propertyNotation}`));
+          let num2 = Number(eval(`b.${propertyNotation}`));
+
+          return num1 - num2;
+        } else if (typeof eval(`a.${propertyNotation}`) === 'string') {
+          // console.log(a);
+          let var1 = eval(`a.${propertyNotation}`).toLowerCase();
+          let var2 = eval(`b.${propertyNotation}`).toLowerCase();
+          // console.log(var1, var2);
+          return var1.localeCompare(var2);
+        } else {
+          //
+        }
+      });
+      setData({ ...data, data: sorted });
+      setOrder({ direction: 'desc', id: property });
+    }
+    if (order?.direction === 'desc' ) {
+      const sorted = [...data.data].sort((a, b) => {
+        console.log(propertyNotation);
+          if (property?.includes('created_at') || property?.includes('updated_at')) {
+          let date1 = new Date(eval(`a?.${propertyNotation}`));
+          let date2 = new Date(eval(`b?.${propertyNotation}`));
+          return date2 - date1;
+        } else if (
+          property?.includes('amount') ||
+          property?.includes('price') ||
+          property?.includes('rank') ||
+          property?.includes('days') ||
+          property?.includes('duration') ||
+          typeof a[property] === 'number'
+        ) {
+          let num1 = Number(eval(`a.${propertyNotation}`));
+          let num2 = Number(eval(`b.${propertyNotation}`));
+
+          return num2 - num1;
+        } else if (typeof eval(`a.${propertyNotation}`) === 'string') {
+          // console.log(a);
+          let var1 = eval(`a.${propertyNotation}`).toLowerCase();
+          let var2 = eval(`b.${propertyNotation}`).toLowerCase();
+          // console.log(var1, var2);
+          return var2.localeCompare(var1);
+        } else {
+          //
+        }
+      });
+      setData({ ...data, data: sorted });
+      setOrder({ direction: 'asc', id: property });
+    }
+  
+   
   };
 
-  function openSelectedProductsMenu(event) {
-    setSelectedProductsMenu(event.currentTarget);
-  }
+  // function openSelectedProductsMenu(event) {
+  //   setSelectedProductsMenu(event.currentTarget);
+  // }
 
   function closeSelectedProductsMenu() {
     setSelectedProductsMenu(null);
   }
 
   function onAccountRedirect(params, col) {
-    if (col.label.search("Customer") === 0) {
+    if (col.label.search('Customer') === 0) {
       history.push(
-        "/apps/customers/customer-view/" +
-          (params.user ? params?.user?.id : params.user_id)
+        '/apps/customers/customer-view/' + (params.user ? params?.user?.id : params.user_id)
       );
-    } else if (
-      col.label.search("Agent") === 0 ||
-      col.label.search("IBP") === 0
-    ) {
+    } else if (col.label.search('Agent') === 0 || col.label.search('IBP') === 0) {
       history.push('/apps/ibps/ibps-view/' + (params.user ? params?.user?.id : params.user_id));
-    } else if (col.label.search("Sponser") === 0) {
-      history.push("/apps/customers/customer-view/" + params?.id);
+    } else if (col.label.search('Sponser') === 0) {
+      history.push('/apps/customers/customer-view/' + params?.id);
     }
   }
 
@@ -151,8 +219,8 @@ function ListTable(props) {
     getTableData(
       1,
       query.rowsPerPage ? query.rowsPerPage : 25,
-      query.sortBy ? query.sortBy : "",
-      query.descending ? query.descending : "",
+      query.sortBy ? query.sortBy : '',
+      query.descending ? query.descending : '',
       childData
     );
   };
@@ -163,7 +231,7 @@ function ListTable(props) {
   };
 
   function handleChangePage(event, value) {
-    getTableData(value + 1, data.per_page, "", false, {
+    getTableData(value + 1, data.per_page, '', false, {
       from: query.from,
       to: query.to,
     });
@@ -171,7 +239,7 @@ function ListTable(props) {
   }
 
   function handleChangeRowsPerPage(event) {
-    getTableData(query.page, event.target.value, "", false, {
+    getTableData(query.page, event.target.value, '', false, {
       from: query.from,
       to: query.to,
     });
@@ -181,7 +249,7 @@ function ListTable(props) {
   const getTableClearData = async (
     page,
     rowsPerPage,
-    sortBy = "",
+    sortBy = '',
     descending = false,
     filter = null
   ) => {
@@ -189,16 +257,16 @@ function ListTable(props) {
     let _query = query;
     _query.page = page;
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
-    _query.sortBy = sortBy ? sortBy : "";
+    _query.sortBy = sortBy ? sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = null;
-    _query.from = filter ? filter.from : "";
-    _query.to = filter ? filter.to : "";
+    _query.from = filter ? filter.from : '';
+    _query.to = filter ? filter.to : '';
     setQuery(_query);
-    if (props.resource.includes("offer-list")) {
+    if (props.resource.includes('offer-list')) {
       await ApiService.getOfferProjects(props.resource).then((res) => {
         if (res) {
-          console.log(res)
+          console.log(res);
           setData(res.data.data);
           setLoading(false);
           setLoadingMain(false);
@@ -208,10 +276,10 @@ function ListTable(props) {
       await ApiService.getProjects(
         props.resource,
         query,
-        props.resourceId ? props.resourceId : ""
+        props.resourceId ? props.resourceId : ''
       ).then((res) => {
         if (res) {
-          console.log(res)
+          console.log(res);
           setData(res.data);
           setLoading(false);
           setLoadingMain(false);
@@ -222,14 +290,14 @@ function ListTable(props) {
   const getTableData = async (
     page,
     rowsPerPage,
-    sortBy = "",
+    sortBy = '',
     descending = false,
     filter = null
   ) => {
     setLoading(true);
-    let _sortBy = "";
-    if (props?.resource?.search("customerpaymentterms") >= 0) {
-      _sortBy = "installment_date";
+    let _sortBy = '';
+    if (props?.resource?.search('customerpaymentterms') >= 0) {
+      _sortBy = 'installment_date';
     } else {
       _sortBy = sortBy;
     }
@@ -238,141 +306,133 @@ function ListTable(props) {
 
     _query.page = page;
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
-    _query.sortBy = _sortBy ? _sortBy : "";
+    _query.sortBy = _sortBy ? _sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = filter?.query;
-    _query.from = filter ? filter.from : "";
-    _query.to = filter ? filter.to : "";
-    _query.type = filter ? filter.type : "";
+    _query.from = filter ? filter.from : '';
+    _query.to = filter ? filter.to : '';
+    _query.type = filter ? filter.type : '';
     setQuery(_query);
     setPdfQuery(_query);
-    console.log(filter,'final query=======>>>',query)
-    if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
-      await ApiService.getProjects(
-        props.resource,
-        props.resourceId ? props.resourceId : ""
-      ).then((res) => {
-        if (res) {
-          if (props.hideRemovePlot) {
-            if (props.resource.search("getcustomerplot") === 0) {
-              if (res.data.length === 0) {
-                props.hideRemovePlot(false);
-              } else {
-                props.hideRemovePlot(true);
+    console.log(filter, 'final query=======>>>', query);
+    if (props.resource === 'admin-user' || props.resource === 'admin-user?type=agent') {
+      await ApiService.getProjects(props.resource, props.resourceId ? props.resourceId : '')
+        .then((res) => {
+          if (res) {
+            if (props.hideRemovePlot) {
+              if (props.resource.search('getcustomerplot') === 0) {
+                if (res.data.length === 0) {
+                  props.hideRemovePlot(false);
+                } else {
+                  props.hideRemovePlot(true);
+                }
               }
             }
-          }
 
-          if (props.hideAgreementButton) {
-            if (props.resource.search("getcustomerplot") === 0) {
-              if (res.data.Agreementsrc) {
-                props.hideAgreementButton(false);
-              } else {
-                props.hideAgreementButton(true);
+            if (props.hideAgreementButton) {
+              if (props.resource.search('getcustomerplot') === 0) {
+                if (res.data.Agreementsrc) {
+                  props.hideAgreementButton(false);
+                } else {
+                  props.hideAgreementButton(true);
+                }
               }
             }
-          }
-          if (props.resource.search("getNotification") === 0) {
-            let _apiResponse = res;
-            let _data = [];
-            res.data.forEach((element) => {
-              _data.push(JSON.parse(element.data));
-            });
-            _apiResponse.data = _data;
-            setData(_apiResponse);
-          } else {
-            let _pages = [];
-            let pageCount = Math.ceil(
-              parseInt(res.total) / parseInt(res.per_page)
-            );
-            for (var i = 0; i < pageCount; i++) {
-              _pages.push(i + 1);
+            if (props.resource.search('getNotification') === 0) {
+              let _apiResponse = res;
+              let _data = [];
+              res.data.forEach((element) => {
+                _data.push(JSON.parse(element.data));
+              });
+              _apiResponse.data = _data;
+              setData(_apiResponse);
+            } else {
+              let _pages = [];
+              let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
+              for (var i = 0; i < pageCount; i++) {
+                _pages.push(i + 1);
+              }
+              setPdfPage(_pages);
+              setPageDropdown(true);
+              setPdfData(res.data);
+              setHideExport(false);
+              setData(res);
+              if (props.onGetTableData) {
+                props.onGetTableData(res);
+              }
             }
-            setPdfPage(_pages);
-            setPageDropdown(true);
-            setPdfData(res.data);
-            setHideExport(false);
-            setData(res);
-            if (props.onGetTableData) {
-              props.onGetTableData(res);
-            }
+            setLoading(false);
+            setLoadingMain(false);
           }
+        })
+        .catch((error) => console.log(error))
+        .finally(() => {
           setLoading(false);
           setLoadingMain(false);
-        }
-      })
-      .catch(error => console.log(error))
-      .finally(() => {
-          setLoading(false);
-          setLoadingMain(false);
-      })
+        });
     } else {
-      await ApiService.getProjects(
-        props.resource,
-        query,
-        props.resourceId ? props.resourceId : ""
-      ).then((res) => {
-        if (res) {
-          if (props.hideRemovePlot) {
-            if (props.resource.search("getcustomerplot") === 0) {
-              if (res.data.length === 0) {
-                props.hideRemovePlot(false);
-              } else {
-                props.hideRemovePlot(true);
+      await ApiService.getProjects(props.resource, query, props.resourceId ? props.resourceId : '')
+        .then((res) => {
+          if (res) {
+            if (props.hideRemovePlot) {
+              if (props.resource.search('getcustomerplot') === 0) {
+                if (res.data.length === 0) {
+                  props.hideRemovePlot(false);
+                } else {
+                  props.hideRemovePlot(true);
+                }
               }
             }
-          }
-          if (props.hideAgreementButton) {
-            if (props.resource.search("getcustomerplot") === 0) {
-              if (res.data.Agreementsrc) {
-                props.hideAgreementButton(false);
-              } else {
-                props.hideAgreementButton(true);
+            if (props.hideAgreementButton) {
+              if (props.resource.search('getcustomerplot') === 0) {
+                if (res.data.Agreementsrc) {
+                  props.hideAgreementButton(false);
+                } else {
+                  props.hideAgreementButton(true);
+                }
               }
             }
-          }
-          if (props.resource.search("getNotification") === 0) {
-            let _apiResponse = res;
-            let _data = [];
-            res.data.forEach((element) => {
-              _data.push(JSON.parse(element.data));
-            });
-            _apiResponse.data = _data;
-            setData(_apiResponse);
-          } else {
-            let _pages = [];
-            let pageCount = Math.ceil(
-              parseInt(res.total) / parseInt(res.per_page)
-            );
-            for (var i = 0; i < pageCount; i++) {
-              _pages.push(i + 1);
+            if (props.resource.search('getNotification') === 0) {
+              let _apiResponse = res;
+              let _data = [];
+              res.data.forEach((element) => {
+                _data.push(JSON.parse(element.data));
+              });
+              _apiResponse.data = _data;
+              setData(_apiResponse);
+            } else {
+              let _pages = [];
+              let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
+              for (var i = 0; i < pageCount; i++) {
+                _pages.push(i + 1);
+              }
+              setPdfPage(_pages);
+              setPageDropdown(true);
+              setPdfData(res.data);
+              setHideExport(false);
+              setData(res.data);
+              if (props.onGetTableData) {
+                props.onGetTableData(res);
+              }
             }
-            setPdfPage(_pages);
-            setPageDropdown(true);
-            setPdfData(res.data);
-            setHideExport(false);
-            setData(res.data);
-            if (props.onGetTableData) {
-              props.onGetTableData(res);
-            }
+            setLoading(false);
+            setLoadingMain(false);
           }
+        })
+        .catch((error) => console.log(error))
+        .finally(() => {
           setLoading(false);
           setLoadingMain(false);
-        }
-      })
-      .catch(error => console.log(error))
-      .finally(() => {
-          setLoading(false);
-          setLoadingMain(false);
-      })
+        });
     }
 
     // }
   };
-  useEffect(()=>{
-    if(props?.isCategories){
-    getTableData(1);}
-  },[props.resource])
+  useEffect(() => {
+    if (props?.isCategories) {
+      getTableData(1);
+    }
+  }, [props.resource]);
 
   const [role, setRole] = useState();
   const [permissions, setPermissions] = useState([]);
@@ -380,18 +440,18 @@ function ListTable(props) {
   useEffect(() => {
     setPermissions(props.permissions);
     let path = props.location.pathname;
-    let data = path.split("/apps/");
-    let data1 = data[1].split("/");
+    let data = path.split('/apps/');
+    let data1 = data[1].split('/');
     setRole(data1[0]);
     let columnArray = [];
     props?.cols?.length > 0 &&
       props?.cols?.forEach((element) => {
         if (
-          typeof element.showInTable === "undefined" &&
-          typeof element.showInTableKey === "undefined"
+          typeof element.showInTable === 'undefined' &&
+          typeof element.showInTableKey === 'undefined'
         ) {
-          element["showInTable"] = true;
-          element["showInTableKey"] = "show";
+          element['showInTable'] = true;
+          element['showInTableKey'] = 'show';
           columnArray.push(element);
         } else {
           columnArray.push(element);
@@ -400,37 +460,37 @@ function ListTable(props) {
     setTableCols(columnArray);
     setColFilter(props.cols);
 
-    if (typeof props.deletableRow !== "undefined") {
+    if (typeof props.deletableRow !== 'undefined') {
       setDeletableRow(props.deletableRow);
     } else {
       setDeletableRow(true);
     }
-    if (typeof props.propsFilter !== "undefined") {
+    if (typeof props.propsFilter !== 'undefined') {
       setPropsFilter(props.propsFilter);
     } else {
       setPropsFilter(true);
     }
-    if (typeof props.isCheckbox !== "undefined") {
+    if (typeof props.isCheckbox !== 'undefined') {
       setPropsCheckbox(props.isCheckbox);
     } else {
       setPropsCheckbox(true);
     }
-    if (typeof props.isChargesOverview !== "undefined") {
+    if (typeof props.isChargesOverview !== 'undefined') {
       setChargesOverview(props.isChargesOverview);
     } else {
       setChargesOverview(false);
     }
-    if (typeof props.showPdfAction !== "undefined") {
+    if (typeof props.showPdfAction !== 'undefined') {
       setPdfAction(props.showPdfAction);
     } else {
       setPdfAction(false);
     }
-    if (typeof props.showNotificationAction !== "undefined") {
+    if (typeof props.showNotificationAction !== 'undefined') {
       setNotificationAction(props.showNotificationAction);
     } else {
       setNotificationAction(false);
     }
-    if (typeof props.isTotalRow !== "undefined") {
+    if (typeof props.isTotalRow !== 'undefined') {
       setTotalRow(props.isTotalRow);
     } else {
       setTotalRow(true);
@@ -438,16 +498,15 @@ function ListTable(props) {
     if (props.autoShowDate === true) {
       showFilter(true);
     }
-    if(!props?.isCategories){
-    getTableData(1);}
+    if (!props?.isCategories) {
+      getTableData(1);
+    }
   }, []);
 
   useEffect(() => {
-    let searchSubscription = globalSearchService
-      .getMessage()
-      .subscribe((searchedData) => {
-        setData(searchedData.searchedData);
-      });
+    let searchSubscription = globalSearchService.getMessage().subscribe((searchedData) => {
+      setData(searchedData.searchedData);
+    });
 
     /**
      * unsubscribe to prevent memory leaks
@@ -458,7 +517,7 @@ function ListTable(props) {
   }, [data]);
 
   useEffect(() => {
-    if (props.isRefresh&&!props?.isCategories) {
+    if (props.isRefresh && !props?.isCategories) {
       getTableData(1);
       props.resetRefresh(false);
     }
@@ -468,7 +527,7 @@ function ListTable(props) {
   function handleCheck(event, id) {
     const selectedIndex = selected.indexOf(id);
 
-    if (props.resource.includes("offer-list")) {
+    if (props.resource.includes('offer-list')) {
       newSelected.push(id);
     } else {
       if (selectedIndex === -1) {
@@ -512,22 +571,22 @@ function ListTable(props) {
   };
   const handleNotificationModalClose = () => {
     setForm({
-      title: "",
-      message: "",
+      title: '',
+      message: '',
     });
     setNotificationModal(false);
   };
 
   const handlePdfModalClose = () => {
     setPdfQuery({
-      rowsPerPage: "",
-      sortBy: "",
+      rowsPerPage: '',
+      sortBy: '',
       descending: false,
       page: 1,
       totalItems: 0,
-      query: "",
-      from: "",
-      to: "",
+      query: '',
+      from: '',
+      to: '',
     });
     setHideExport(false);
     setPdfModal(false);
@@ -548,7 +607,7 @@ function ListTable(props) {
     await ApiService.getExportableData(
       props.resource,
       _pdfQuery,
-      props.resourceId ? props.resourceId : ""
+      props.resourceId ? props.resourceId : ''
     ).then((res) => {
       if (res) {
         let _pages = [];
@@ -578,7 +637,7 @@ function ListTable(props) {
     await ApiService.getExportableData(
       props.resource,
       _pdfQuery,
-      props.resourceId ? props.resourceId : ""
+      props.resourceId ? props.resourceId : ''
     ).then((res) => {
       if (res) {
         setPdfData(res.data);
@@ -588,59 +647,45 @@ function ListTable(props) {
   };
   const handleModalSuccess = async () => {
     setLoading(true);
-    if (props.resource.includes("ibp-commission-slab-list")) {
+    if (props.resource.includes('ibp-commission-slab-list')) {
       await ApiService.deleteProjectBonusCommission(selected).then((res) => {
         if (res.code === 200) {
           getTableData(1);
           setDeleteModal(false);
           setSelected([]);
           setLoading(false);
-          store.dispatch(
-            showMessage({ message: res.message, variant: "success" })
-          );
+          store.dispatch(showMessage({ message: res.message, variant: 'success' }));
         } else if (res.code === 422) {
           setLoading(false);
           setDeleteModal(false);
-          store.dispatch(
-            showMessage({ message: res.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: res.message, variant: 'error' }));
         }
       });
-    } else if (props.resource.includes("get-banners")) {
-      await ApiService.deleteOfferRowData("delete-banner", selected).then(
-        (res) => {
-          if (res.code === 200) {
-            getTableData(1);
-            setSelected([]);
-            setDeleteModal(false);
-            setLoading(false);
-            store.dispatch(
-              showMessage({ message: res.message, variant: "success" })
-            );
-          } else if (res.code === 422) {
-            setLoading(false);
-            setDeleteModal(false);
-            store.dispatch(
-              showMessage({ message: res.message, variant: "error" })
-            );
-          }
+    } else if (props.resource.includes('get-banners')) {
+      await ApiService.deleteOfferRowData('delete-banner', selected).then((res) => {
+        if (res.code === 200) {
+          getTableData(1);
+          setSelected([]);
+          setDeleteModal(false);
+          setLoading(false);
+          store.dispatch(showMessage({ message: res.message, variant: 'success' }));
+        } else if (res.code === 422) {
+          setLoading(false);
+          setDeleteModal(false);
+          store.dispatch(showMessage({ message: res.message, variant: 'error' }));
         }
-      );
+      });
     } else {
       await ApiService.deleteRowData(props.resource, selected).then((res) => {
         if (res.code === 200) {
           getTableData(1);
           setDeleteModal(false);
           setLoading(false);
-          store.dispatch(
-            showMessage({ message: res.data.message, variant: "success" })
-          );
+          store.dispatch(showMessage({ message: res.data.message, variant: 'success' }));
         } else if (res.code === 422) {
           setLoading(false);
           setDeleteModal(false);
-          store.dispatch(
-            showMessage({ message: res.message, variant: "error" })
-          );
+          store.dispatch(showMessage({ message: res.message, variant: 'error' }));
         }
       });
     }
@@ -653,13 +698,13 @@ function ListTable(props) {
     for (const [key, value] of Object.entries(form)) {
       _form.append(key, value);
     }
-    _form.append("role", role);
+    _form.append('role', role);
     if (selected) {
       for (let i = 0; i < selected.length; i++) {
-        if (AppConfig.apiUrl.search("staging") > 0) {
-          _form.append(`topics[${i}]`, "T_User_ID_" + selected[i]);
+        if (AppConfig.apiUrl.search('staging') > 0) {
+          _form.append(`topics[${i}]`, 'T_User_ID_' + selected[i]);
         } else {
-          _form.append(`topics[${i}]`, "L_User_ID_" + selected[i]);
+          _form.append(`topics[${i}]`, 'L_User_ID_' + selected[i]);
         }
       }
     }
@@ -667,7 +712,7 @@ function ListTable(props) {
       if (res.code === 200) {
         setNotificationModal(false);
         setLoading(false);
-        setForm("");
+        setForm('');
       } else if (res.code === 422) {
         setLoading(false);
         setNotificationModal(false);
@@ -676,193 +721,193 @@ function ListTable(props) {
   };
 
   function hasActionPermission(permission, permissions) {
-    if (typeof permissions !== "undefined") {
+    if (typeof permissions !== 'undefined') {
       return permissionUtils.hasPermission(permission, permissions);
     }
   }
 
   function onProps(rowData, type) {
-    if (type === "edit") {
+    if (type === 'edit') {
       props.editAction.props.onGetProps(rowData);
-    } else if (type === "edit-project") {
+    } else if (type === 'edit-project') {
       props.editProjectAction.props.onGetProps(rowData);
-    } else if (type === "edit-festive-offer") {
+    } else if (type === 'edit-festive-offer') {
       props.editFestiveOfferAction.props.onGetProps(rowData);
-    } else if (type === "edit-yearly-achievement") {
+    } else if (type === 'edit-yearly-achievement') {
       props.editYearlyAchievementAction.props.onGetProps(rowData);
-    } else if (type === "edit-single-shot") {
+    } else if (type === 'edit-single-shot') {
       props.editSingleShotPaymentAction.props.onGetProps(rowData);
-    } else if (type === "edit-discount-voucher") {
+    } else if (type === 'edit-discount-voucher') {
       props.editDiscountVoucherAction.props.onGetProps(rowData);
-    } else if (type === "edit-ibp-contest") {
+    } else if (type === 'edit-ibp-contest') {
       props.editIBPContestAction.props.onGetProps(rowData);
-    } else if (type === "edit-paid-commission") {
+    } else if (type === 'edit-paid-commission') {
       props.editPaidCommissionAction.props.children.props.onGetProps(rowData);
-    } else if (type === "play-recording") {
+    } else if (type === 'play-recording') {
       props.RecordingAction.props.children.props.onGetProps(rowData);
-    } else if (type === "view-row-data") {
+    } else if (type === 'view-row-data') {
       props.viewRowData.props.children.props.onGetProps(rowData);
     } else if (type == 'chat') {
-      props?.isChat?.props?.children?.props?.onGetProps(rowData)
-    } else if (type === "delete-row-data") {
+      props?.isChat?.props?.children?.props?.onGetProps(rowData);
+    } else if (type === 'delete-row-data') {
       props.deleteRowDataAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-role") {
+    } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
     } else if (type == 'more-options') {
-      props?.moreOptions?.props?.onGetProps(rowData)
-    } else if (type === "edit-plot-cancel") {
+      props?.moreOptions?.props?.onGetProps(rowData);
+    } else if (type === 'edit-plot-cancel') {
       props.editPlotCancelAction.props.onGetProps(rowData);
-    } else if (type === "edit-app-content") {
+    } else if (type === 'edit-app-content') {
       props.editAppContentAction.props.onGetProps(rowData);
-    } else if (type === "edit-expense") {
+    } else if (type === 'edit-expense') {
       props.editExpenseAction.props.onGetProps(rowData);
-    } else if (type === "edit-allowed-ip") {
+    } else if (type === 'edit-allowed-ip') {
       props.allowedIPEditAction.props.onGetProps(rowData);
-    } else if (type === "edit-expense-type") {
+    } else if (type === 'edit-expense-type') {
       props.editExpenseTypeListAction.props.onGetProps(rowData);
-    } else if (type === "edit-admin-feedback") {
+    } else if (type === 'edit-admin-feedback') {
       props.editAdminFeedbackAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-allowance") {
+    } else if (type === 'edit-allowance') {
       props.editAllowanceAction.props.onGetProps(rowData);
-    } else if (type === "view") {
+    } else if (type === 'view') {
       props.viewAction.props.onGetProps(rowData);
-    } else if (type === "view-project") {
+    } else if (type === 'view-project') {
       props.projectViewAction.props.onGetProps(rowData);
-    } else if (type === "view-activities") {
+    } else if (type === 'view-activities') {
       props.viewActivityAction.props.onGetProps(rowData);
-    } else if (type === "commission-project") {
+    } else if (type === 'commission-project') {
       props.projectCommissionAction.props.onGetProps(rowData);
-    } else if (type === "modal") {
+    } else if (type === 'modal') {
       props.modalAction.props.onGetProps(rowData);
-    } else if (type === "model-project-level") {
+    } else if (type === 'model-project-level') {
       props.projectLevelModalAction.props.onGetProps(rowData);
-    } else if (type === "model-project-bonus-level") {
+    } else if (type === 'model-project-bonus-level') {
       props.projectBonusLevelModalAction.props.onGetProps(rowData);
-    } else if (type === "model-project-type") {
+    } else if (type === 'model-project-type') {
       props.projectTypeModalAction.props.onGetProps(rowData);
-    } else if (type === "model-app-content-type") {
+    } else if (type === 'model-app-content-type') {
       props.modalAppContentTypeAction.props.onGetProps(rowData);
-    } else if (type === "model-city") {
+    } else if (type === 'model-city') {
       props.modalCityAction.props.onGetProps(rowData);
-    } else if (type === "model-demand-notice") {
+    } else if (type === 'model-demand-notice') {
       props.modalDemandNoticeAction.props.onGetProps(rowData);
-    } else if (type === "model-state") {
+    } else if (type === 'model-state') {
       props.modalStateAction.props.onGetProps(rowData);
-    } else if (type === "ibp-gift-status") {
+    } else if (type === 'ibp-gift-status') {
       props.IBPGiftStatusAction.props.onGetProps(rowData);
-    } else if (type === "model-banner") {
+    } else if (type === 'model-banner') {
       props.modalBannerAction.props.onGetProps(rowData);
-    } else if (type === "model-config") {
+    } else if (type === 'model-config') {
       props.modalConfigAction.props.onGetProps(rowData);
-    } else if (type === "model-virtual-column") {
+    } else if (type === 'model-virtual-column') {
       props.virtualColumnModalAction.props.onGetProps(rowData);
-    } else if (type === "commission") {
+    } else if (type === 'commission') {
       props.commissionAction.props.onGetProps(rowData);
-    } else if (type === "accept_price") {
+    } else if (type === 'accept_price') {
       props.acceptPriceAction.props.onGetProps(rowData);
-    } else if (type === "reject_price") {
+    } else if (type === 'reject_price') {
       props.rejectPriceAction.props.onGetProps(rowData);
-    } else if (type === "accept_price_allowance") {
+    } else if (type === 'accept_price_allowance') {
       props.allowanceAcceptPriceAction.props.onGetProps(rowData);
-    } else if (type === "reject_price_allowance") {
+    } else if (type === 'reject_price_allowance') {
       props.allowanceRejectPriceAction.props.onGetProps(rowData);
-    } else if (type === "plot-register-enach") {
+    } else if (type === 'plot-register-enach') {
       props.registerEnachAction.props.onGetProps(rowData);
-    } else if (type === "sale-register-enach") {
+    } else if (type === 'sale-register-enach') {
       props.registerSaleEnachAction.props.onGetProps(rowData);
-    } else if (type === "download-registry-src") {
+    } else if (type === 'download-registry-src') {
       props.downloadableAction.props.onGetProps(rowData);
-    } else if (type === "book-plot") {
+    } else if (type === 'book-plot') {
       props.customerBookPlotAction.props.onGetProps(rowData);
-    } else if (type === "prospect-book-plot") {
+    } else if (type === 'prospect-book-plot') {
       props.prospectCustomerBookPlotAction.props.onGetProps(rowData);
-    } else if (type === "agent-tree") {
+    } else if (type === 'agent-tree') {
       props.agentTreeAction.props.onGetProps(rowData);
-    } else if (type === "edit-customer") {
+    } else if (type === 'edit-customer') {
       props.editCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-company") {
+    } else if (type === 'edit-company') {
       props.editCompanyAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-payment-gateway") {
+    } else if (type === 'edit-payment-gateway') {
       props.paymentGatewayAction.props.children.props.onGetProps(rowData);
-    } else if (type === "clear-customer") {
+    } else if (type === 'clear-customer') {
       props.clearCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "call-customer") {
+    } else if (type === 'call-customer') {
       props.callCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "call-prospect-customer") {
+    } else if (type === 'call-prospect-customer') {
       props.callProspectCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "view-customer") {
+    } else if (type === 'view-customer') {
       props.viewCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-lead-customer") {
+    } else if (type === 'edit-lead-customer') {
       props.editLeadCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "view-lead-customer") {
+    } else if (type === 'view-lead-customer') {
       props.viewLeadCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-prospect-customer") {
+    } else if (type === 'edit-prospect-customer') {
       props.editProspectCustomerAction.props.children.props.onGetProps(rowData);
-    } else if (type === "view-plot-commission") {
+    } else if (type === 'view-plot-commission') {
       props.plotCommissionViewAction.props.onGetProps(rowData);
-    } else if (type === "edit-ibp") {
+    } else if (type === 'edit-ibp') {
       props.editIBPAction.props.children.props.onGetProps(rowData);
-    } else if (type === "edit-prospect-ibp") {
+    } else if (type === 'edit-prospect-ibp') {
       props.editProspectIBPAction.props.children.props.onGetProps(rowData);
-    } else if (type === "view-ibp") {
+    } else if (type === 'view-ibp') {
       props.viewIBPAction.props.children.props.onGetProps(rowData);
-    } else if (type === "call-ibp") {
+    } else if (type === 'call-ibp') {
       props.callIBPAction.props.children.props.onGetProps(rowData);
-    } else if (type === "call-prospect-ibp") {
+    } else if (type === 'call-prospect-ibp') {
       props.callProspectIBPAction.props.children.props.onGetProps(rowData);
-    } else if (type === "project_plot_update") {
+    } else if (type === 'project_plot_update') {
       props.projectPlotModalAction.props.onGetProps(rowData);
-    } else if (type === "project_plot_delete") {
+    } else if (type === 'project_plot_delete') {
       props.projectPlotDeleteAction.props.onGetProps(rowData);
-    } else if (type === "project_plot_view") {
+    } else if (type === 'project_plot_view') {
       props.projectPlotViewAction.props.onGetProps(rowData);
-    } else if (type === "registry-modal") {
+    } else if (type === 'registry-modal') {
       props.registryModalAction.props.children.props.onGetProps(rowData);
-    } else if (type === "registry-enach") {
+    } else if (type === 'registry-enach') {
       props.plotEnachDetailsAction.props.children.props.onGetProps(rowData);
-    } else if (type === "sale-registry-enach") {
+    } else if (type === 'sale-registry-enach') {
       props.saleEnachDetailsAction.props.children.props.onGetProps(rowData);
-    } else if (type === "agreement-doc") {
+    } else if (type === 'agreement-doc') {
       props.agreementAction.props.onGetProps(rowData);
-    } else if (type === "download-agreement-doc") {
+    } else if (type === 'download-agreement-doc') {
       props.downloadAgreementAction.props.onGetProps(rowData);
-    } else if (type === "upload-modal") {
+    } else if (type === 'upload-modal') {
       props.uploadAction.props.onGetProps(rowData);
-    } else if (type === "registry-src-download") {
+    } else if (type === 'registry-src-download') {
       props.plotRegistrySrcAction.props.children.props.onGetProps(rowData);
-    } else if (type === "agreement-src-download") {
+    } else if (type === 'agreement-src-download') {
       props.plotAgreementSrcAction.props.children.props.onGetProps(rowData);
-    } else if (type === "plot-agreement-src-download") {
+    } else if (type === 'plot-agreement-src-download') {
       props.plotAgreemenetDownload.props.children.props.onGetProps(rowData);
-    } else if (type === "registry-enach-download") {
+    } else if (type === 'registry-enach-download') {
       props.registryENACHViewAction.props.children.props.onGetProps(rowData);
-    } else if (type === "plot-swapping") {
+    } else if (type === 'plot-swapping') {
       props.plotSwappingAction.props.children.props.onGetProps(rowData);
-    } else if (type === "old-document-upload") {
+    } else if (type === 'old-document-upload') {
       props.uploadOldDocumentAction.props.children.props.onGetProps(rowData);
-    } else if (type === "possession-letter") {
+    } else if (type === 'possession-letter') {
       props.possessionLetterAction.props.children.props.onGetProps(rowData);
-    } else if (type === "download-possession-letter") {
+    } else if (type === 'download-possession-letter') {
       props.downloadPossessionLetter.props.children.props.onGetProps(rowData);
-    } else if (type === "plot-delete") {
+    } else if (type === 'plot-delete') {
       props.deletePlotAction.props.onGetProps(rowData);
-    } else if (type === "gift-status") {
+    } else if (type === 'gift-status') {
       props.giftDeliveryStatus.props.children.props.onGetProps(rowData);
-    } else if (type === "plot-reactivate") {
+    } else if (type === 'plot-reactivate') {
       props.reactivatePlotAction.props.onGetProps(rowData);
-    } else if (type === "download-invoice-src") {
+    } else if (type === 'download-invoice-src') {
       props.downloadInvoiceAction.props.children.props.onGetProps(rowData);
-    } else if (type === "success-pay-term") {
+    } else if (type === 'success-pay-term') {
       props.successTermAction.props.children.props.onGetProps(rowData, type);
-    } else if (type === "successed-pay-term") {
+    } else if (type === 'successed-pay-term') {
       props.successedTermAction.props.children.props.onGetProps(rowData, type);
-    } else if (type === "cancel-pay-term") {
+    } else if (type === 'cancel-pay-term') {
       props.cancelTermAction.props.children.props.onGetProps(rowData, type);
-    } else if (type === "bounce-pay-term") {
+    } else if (type === 'bounce-pay-term') {
       props.bounceTermAction.props.children.props.onGetProps(rowData, type);
-    } else if (type === "edit-pay-term") {
+    } else if (type === 'edit-pay-term') {
       props.editTermAction.props.children.props.onGetProps(rowData, type);
-    } else if (type === "customer-receipt-download") {
+    } else if (type === 'customer-receipt-download') {
       props.customerReceiptDownloadAction.props.onGetProps(rowData);
     }
   }
@@ -874,10 +919,10 @@ function ListTable(props) {
           {props.registryENACHViewAction && (
             <React.Fragment>
               {hasActionPermission(
-                "admin_customer_plot_purchased_registry_enach_read",
+                'admin_customer_plot_purchased_registry_enach_read',
                 props.permissions
               ) && (
-                <slot onClick={() => onProps(n, "registry-enach-download")}>
+                <slot onClick={() => onProps(n, 'registry-enach-download')}>
                   {props.registryENACHViewAction}
                 </slot>
               )}
@@ -893,12 +938,10 @@ function ListTable(props) {
       return (
         <React.Fragment>
           {props.agreementAction && (
-            <slot onClick={() => onProps(n, "agreement-doc")}>
-              {props.agreementAction}
-            </slot>
+            <slot onClick={() => onProps(n, 'agreement-doc')}>{props.agreementAction}</slot>
           )}
           {props.downloadAgreementAction && (
-            <slot onClick={() => onProps(n, "download-agreement-doc")}>
+            <slot onClick={() => onProps(n, 'download-agreement-doc')}>
               {props.downloadAgreementAction}
             </slot>
           )}
@@ -908,14 +951,10 @@ function ListTable(props) {
       return (
         <React.Fragment>
           {props.agreementAction && (
-            <slot onClick={() => onProps(n, "agreement-doc")}>
-              {props.agreementAction}
-            </slot>
+            <slot onClick={() => onProps(n, 'agreement-doc')}>{props.agreementAction}</slot>
           )}
           {props.uploadAction && (
-            <slot onClick={() => onProps(n, "upload-modal")}>
-              {props.uploadAction}
-            </slot>
+            <slot onClick={() => onProps(n, 'upload-modal')}>{props.uploadAction}</slot>
           )}
         </React.Fragment>
       );
@@ -929,10 +968,10 @@ function ListTable(props) {
           {props.plotRegistrySrcAction && (
             <React.Fragment>
               {hasActionPermission(
-                "admin_customer_plot_purchased_registry_read",
+                'admin_customer_plot_purchased_registry_read',
                 props.permissions
               ) && (
-                <slot onClick={() => onProps(n, "registry-src-download")}>
+                <slot onClick={() => onProps(n, 'registry-src-download')}>
                   {props.plotRegistrySrcAction}
                 </slot>
               )}
@@ -949,11 +988,8 @@ function ListTable(props) {
         <React.Fragment>
           {props.successTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_success",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "success-pay-term")}>
+              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
+                <slot onClick={() => onProps(n, 'success-pay-term')}>
                   {props.successTermAction}
                 </slot>
               )}
@@ -961,13 +997,8 @@ function ListTable(props) {
           )}
           {props.cancelTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_cancel",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "cancel-pay-term")}>
-                  {props.cancelTermAction}
-                </slot>
+              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
+                <slot onClick={() => onProps(n, 'cancel-pay-term')}>{props.cancelTermAction}</slot>
               )}
             </React.Fragment>
           )}
@@ -978,11 +1009,8 @@ function ListTable(props) {
         <React.Fragment>
           {props.successedTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_success",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "successed-pay-term")}>
+              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
+                <slot onClick={() => onProps(n, 'successed-pay-term')}>
                   {props.successedTermAction}
                 </slot>
               )}
@@ -999,11 +1027,8 @@ function ListTable(props) {
         <React.Fragment>
           {props.successTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_success",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "success-pay-term")}>
+              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
+                <slot onClick={() => onProps(n, 'success-pay-term')}>
                   {props.successTermAction}
                 </slot>
               )}
@@ -1011,25 +1036,15 @@ function ListTable(props) {
           )}
           {props.bounceTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_bounce",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "bounce-pay-term")}>
-                  {props.bounceTermAction}
-                </slot>
+              {hasActionPermission('admin_report_payment_terms_bounce', props.permissions) && (
+                <slot onClick={() => onProps(n, 'bounce-pay-term')}>{props.bounceTermAction}</slot>
               )}
             </React.Fragment>
           )}
           {props.cancelTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_cancel",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "cancel-pay-term")}>
-                  {props.cancelTermAction}
-                </slot>
+              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
+                <slot onClick={() => onProps(n, 'cancel-pay-term')}>{props.cancelTermAction}</slot>
               )}
             </React.Fragment>
           )}
@@ -1038,9 +1053,7 @@ function ListTable(props) {
               {/* {hasActionPermission('admin_report_payment_terms_bank_detail', props.permissions) && (
 								<slot onClick={() => onProps(n, 'edit-pay-term')}>{props.editTermAction}</slot>
 							)} */}
-              <slot onClick={() => onProps(n, "edit-pay-term")}>
-                {props.editTermAction}
-              </slot>
+              <slot onClick={() => onProps(n, 'edit-pay-term')}>{props.editTermAction}</slot>
             </React.Fragment>
           )}
         </React.Fragment>
@@ -1053,10 +1066,9 @@ function ListTable(props) {
         <React.Fragment>
           {props.cancelledTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_cancel",
-                props.permissions
-              ) && <slot>{props.cancelledTermAction}</slot>}
+              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
+                <slot>{props.cancelledTermAction}</slot>
+              )}
             </React.Fragment>
           )}
         </React.Fragment>
@@ -1070,11 +1082,8 @@ function ListTable(props) {
         <React.Fragment>
           {props.successTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_success",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "success-pay-term")}>
+              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
+                <slot onClick={() => onProps(n, 'success-pay-term')}>
                   {props.successTermAction}
                 </slot>
               )}
@@ -1082,37 +1091,22 @@ function ListTable(props) {
           )}
           {props.bounceTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_bounce",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "bounce-pay-term")}>
-                  {props.bounceTermAction}
-                </slot>
+              {hasActionPermission('admin_report_payment_terms_bounce', props.permissions) && (
+                <slot onClick={() => onProps(n, 'bounce-pay-term')}>{props.bounceTermAction}</slot>
               )}
             </React.Fragment>
           )}
           {props.cancelTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_cancel",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "cancel-pay-term")}>
-                  {props.cancelTermAction}
-                </slot>
+              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
+                <slot onClick={() => onProps(n, 'cancel-pay-term')}>{props.cancelTermAction}</slot>
               )}
             </React.Fragment>
           )}
           {props.editTermAction && (
             <React.Fragment>
-              {hasActionPermission(
-                "admin_report_payment_terms_bank_detail",
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, "edit-pay-term")}>
-                  {props.editTermAction}
-                </slot>
+              {hasActionPermission('admin_report_payment_terms_bank_detail', props.permissions) && (
+                <slot onClick={() => onProps(n, 'edit-pay-term')}>{props.editTermAction}</slot>
               )}
             </React.Fragment>
           )}
@@ -1138,28 +1132,28 @@ function ListTable(props) {
     let column_values = [];
     cols.forEach((element) => {
       if (element.showInTable === true) {
-        if (props.resource === "report/sale-document") {
-          if (element.label !== "Action") {
+        if (props.resource === 'report/sale-document') {
+          if (element.label !== 'Action') {
             column_header.push(element.label);
           }
-          if (element.label !== "Action") {
+          if (element.label !== 'Action') {
             column_values.push(element.id);
           }
         } else {
-          if (element.label !== "Action") {
-            if (element.id !== "Registrysrc") {
+          if (element.label !== 'Action') {
+            if (element.id !== 'Registrysrc') {
               column_header.push(element.label);
             }
-          } else if (props.resource === "report/sale") {
+          } else if (props.resource === 'report/sale') {
             column_header.push(element.label);
           }
 
-          if (element.label !== "Action") {
-            if (element.id !== "Registrysrc") {
+          if (element.label !== 'Action') {
+            if (element.id !== 'Registrysrc') {
               column_values.push(element.id);
             }
           } else {
-            if (element.id !== "Registrysrc") {
+            if (element.id !== 'Registrysrc') {
               column_values.push(element.id);
             }
           }
@@ -1171,8 +1165,8 @@ function ListTable(props) {
     var temp = [];
     let pdfName;
 
-    if (props.resource.match("lead")) {
-      pdfName = "allleads";
+    if (props.resource.match('lead')) {
+      pdfName = 'allleads';
     } else {
       pdfName = props.resource;
     }
@@ -1180,227 +1174,144 @@ function ListTable(props) {
     data.forEach((element, key) => {
       var temp = [];
       column_values.forEach((item, key1) => {
-        if (item === "user.name") {
-          temp.push(element["user"] ? element["user"]["name"] : "");
-        } else if (item === "customer.email") {
-          temp.push(element["customer"] ? element["customer"]["email"] : "");
-        } else if (item === "user.mobile") {
-          temp.push(element["user"]["mobile"]);
-        } else if (item === "from_user.name") {
-          temp.push(element["from_user"]["name"]);
-        } else if (item === "to_user.name") {
-          temp.push(element["to_user"]["name"]);
-        } else if (item === "project_row_solds.project_name") {
-          temp.push(element["project_row_solds"]["project_name"]);
-        } else if (item === "project_row_solds.plot_no") {
-          temp.push(element["project_row_solds"]["plot_no"]);
-        } else if (item === "project_row_solds.plot_sqft") {
-          temp.push(element["project_row_solds"]["plot_sqft"]);
-        } else if (item === "project_row_solds.per_sqft_price") {
-          temp.push(element["project_row_solds"]["per_sqft_price"]);
-        } else if (item === "new_project_row_solds.down_payment") {
+        if (item === 'user.name') {
+          temp.push(element['user'] ? element['user']['name'] : '');
+        } else if (item === 'customer.email') {
+          temp.push(element['customer'] ? element['customer']['email'] : '');
+        } else if (item === 'user.mobile') {
+          temp.push(element['user']['mobile']);
+        } else if (item === 'from_user.name') {
+          temp.push(element['from_user']['name']);
+        } else if (item === 'to_user.name') {
+          temp.push(element['to_user']['name']);
+        } else if (item === 'project_row_solds.project_name') {
+          temp.push(element['project_row_solds']['project_name']);
+        } else if (item === 'project_row_solds.plot_no') {
+          temp.push(element['project_row_solds']['plot_no']);
+        } else if (item === 'project_row_solds.plot_sqft') {
+          temp.push(element['project_row_solds']['plot_sqft']);
+        } else if (item === 'project_row_solds.per_sqft_price') {
+          temp.push(element['project_row_solds']['per_sqft_price']);
+        } else if (item === 'new_project_row_solds.down_payment') {
           temp.push(
-            element["new_project_row_solds"]
-              ? element["new_project_row_solds"]["down_payment"]
-              : ""
+            element['new_project_row_solds'] ? element['new_project_row_solds']['down_payment'] : ''
           );
-        } else if (item === "remove_plot.payable_amount") {
-          temp.push(
-            element["remove_plot"]
-              ? element["remove_plot"]["payable_amount"]
-              : ""
-          );
-        } else if (item === "remove_plot.deduction_amount") {
-          temp.push(
-            element["remove_plot"]
-              ? element["remove_plot"]["deduction_amount"]
-              : ""
-          );
-        } else if (item === "project_row_solds.down_payment") {
-          temp.push(element["project_row_solds"]["down_payment"]);
-        } else if (item === "columnupdate") {
-          temp.push(
-            element["columnupdate"]
-              ? element["columnupdate"]["project_name"]
-              : ""
-          );
-        } else if (item === "customer.applicant_first") {
-          temp.push(
-            element["customer"] ? element["customer"]["applicant_first"] : ""
-          );
-        } else if (item === "customer.mobile_no") {
-          temp.push(
-            element["customer"] ? element["customer"]["mobile_no"] : ""
-          );
-        } else if (item === "project.name") {
-          temp.push(element["project"] ? element["project"]["name"] : "");
-        } else if (item === "projects.name") {
-          temp.push(element["projects"] ? element["projects"]["name"] : "");
-        } else if (item === "projectrow.plot_no") {
-          temp.push(
-            element["projectrow"] ? element["projectrow"]["plot_no"] : ""
-          );
-        } else if (item === "customer.name") {
-          temp.push(element["customer"] ? element["customer"]["name"] : "");
-        } else if (item === "expenses_types.name") {
-          temp.push(
-            element["expenses_types"] ? element["expenses_types"]["name"] : ""
-          );
-        } else if (item === "expenses_types.amount") {
-          temp.push(
-            element["expenses_types"] ? element["expenses_types"]["amount"] : ""
-          );
-        } else if (item === "customer.mobile") {
-          temp.push(element["customer"] ? element["customer"]["mobile"] : "");
-        } else if (item === "user.parent_detail.name") {
-          if (element["user"]) {
-            temp.push(element["user"]["parent_detail"]["name"]);
+        } else if (item === 'remove_plot.payable_amount') {
+          temp.push(element['remove_plot'] ? element['remove_plot']['payable_amount'] : '');
+        } else if (item === 'remove_plot.deduction_amount') {
+          temp.push(element['remove_plot'] ? element['remove_plot']['deduction_amount'] : '');
+        } else if (item === 'project_row_solds.down_payment') {
+          temp.push(element['project_row_solds']['down_payment']);
+        } else if (item === 'columnupdate') {
+          temp.push(element['columnupdate'] ? element['columnupdate']['project_name'] : '');
+        } else if (item === 'customer.applicant_first') {
+          temp.push(element['customer'] ? element['customer']['applicant_first'] : '');
+        } else if (item === 'customer.mobile_no') {
+          temp.push(element['customer'] ? element['customer']['mobile_no'] : '');
+        } else if (item === 'project.name') {
+          temp.push(element['project'] ? element['project']['name'] : '');
+        } else if (item === 'projects.name') {
+          temp.push(element['projects'] ? element['projects']['name'] : '');
+        } else if (item === 'projectrow.plot_no') {
+          temp.push(element['projectrow'] ? element['projectrow']['plot_no'] : '');
+        } else if (item === 'customer.name') {
+          temp.push(element['customer'] ? element['customer']['name'] : '');
+        } else if (item === 'expenses_types.name') {
+          temp.push(element['expenses_types'] ? element['expenses_types']['name'] : '');
+        } else if (item === 'expenses_types.amount') {
+          temp.push(element['expenses_types'] ? element['expenses_types']['amount'] : '');
+        } else if (item === 'customer.mobile') {
+          temp.push(element['customer'] ? element['customer']['mobile'] : '');
+        } else if (item === 'user.parent_detail.name') {
+          if (element['user']) {
+            temp.push(element['user']['parent_detail']['name']);
           } else {
-            temp.push("");
+            temp.push('');
           }
-        } else if (item === "project_row_sold.plot_sqft") {
+        } else if (item === 'project_row_sold.plot_sqft') {
+          temp.push(element['project_row_sold'] ? element['project_row_sold']['plot_sqft'] : '');
+        } else if (item === 'Agreementsrc') {
+          temp.push(element['Agreementsrc'] ? 'Uploaded' : '');
+        } else if (item === 'Registrysrc') {
+          temp.push(element['Registrysrc'] ? 'Uploaded' : '');
+        } else if (item === 'Olddocumentsrc') {
+          temp.push(element['Olddocumentsrc'] ? 'Uploaded' : '');
+        } else if (item === 'project_row_sold.flat_details') {
+          temp.push(element['project_row_sold'] ? element['project_row_sold']['flat_details'] : '');
+        } else if (item === 'project_row_sold.plot_no') {
+          temp.push(element['project_row_sold'] ? element['project_row_sold']['plot_no'] : '');
+        } else if (item === 'project_row_sold.per_sqft_price') {
           temp.push(
-            element["project_row_sold"]
-              ? element["project_row_sold"]["plot_sqft"]
-              : ""
+            element['project_row_sold'] ? element['project_row_sold']['per_sqft_price'] : ''
           );
-        } else if (item === "Agreementsrc") {
-          temp.push(element["Agreementsrc"] ? "Uploaded" : "");
-        } else if (item === "Registrysrc") {
-          temp.push(element["Registrysrc"] ? "Uploaded" : "");
-        } else if (item === "Olddocumentsrc") {
-          temp.push(element["Olddocumentsrc"] ? "Uploaded" : "");
-        } else if (item === "project_row_sold.flat_details") {
-          temp.push(
-            element["project_row_sold"]
-              ? element["project_row_sold"]["flat_details"]
-              : ""
-          );
-        } else if (item === "project_row_sold.plot_no") {
-          temp.push(
-            element["project_row_sold"]
-              ? element["project_row_sold"]["plot_no"]
-              : ""
-          );
-        } else if (item === "project_row_sold.per_sqft_price") {
-          temp.push(
-            element["project_row_sold"]
-              ? element["project_row_sold"]["per_sqft_price"]
-              : ""
-          );
-        } else if (item === "project_row_sold.total_amount") {
-          temp.push(
-            element["project_row_sold"]
-              ? element["project_row_sold"]["total_amount"]
-              : ""
-          );
-        } else if (item === "city.name") {
-          temp.push(element["city"] ? element["city"]["name"] : "");
-        } else if (item === "cities.name") {
-          temp.push(element["cities"] ? element["cities"]["name"] : "");
-        } else if (item === "state.name") {
-          temp.push(element["state"] ? element["state"]["name"] : "");
-        } else if (item === "states.name") {
-          temp.push(element["states"] ? element["states"]["name"] : "");
-        } else if (item === "project_types.name") {
-          temp.push(
-            element["project_types"] ? element["project_types"]["name"] : ""
-          );
-        } else if (item === "remove_plot.benefit_amount") {
-          temp.push(
-            element["remove_plot"]
-              ? element["remove_plot"]["benefit_amount"]
-              : ""
-          );
-        } else if (item === "remove_plot.paid_amount") {
-          temp.push(
-            element["remove_plot"] ? element["remove_plot"]["paid_amount"] : ""
-          );
-        } else if (item === "remove_plot.settled_amount") {
-          temp.push(
-            element["remove_plot"]
-              ? element["remove_plot"]["settled_amount"]
-              : ""
-          );
-        } else if (item === "remove_plot.deduction_amount") {
-          temp.push(
-            element["remove_plot"]
-              ? element["remove_plot"]["deduction_amount"]
-              : ""
-          );
-        } else if (item === "remove_plot.remove_date") {
-          if (
-            moment(
-              element["remove_plot"]["remove_date"],
-              "DD-MM-YYYY",
-              true
-            ).isValid()
-          ) {
-            temp.push(element["remove_plot"]["remove_date"]);
+        } else if (item === 'project_row_sold.total_amount') {
+          temp.push(element['project_row_sold'] ? element['project_row_sold']['total_amount'] : '');
+        } else if (item === 'city.name') {
+          temp.push(element['city'] ? element['city']['name'] : '');
+        } else if (item === 'cities.name') {
+          temp.push(element['cities'] ? element['cities']['name'] : '');
+        } else if (item === 'state.name') {
+          temp.push(element['state'] ? element['state']['name'] : '');
+        } else if (item === 'states.name') {
+          temp.push(element['states'] ? element['states']['name'] : '');
+        } else if (item === 'project_types.name') {
+          temp.push(element['project_types'] ? element['project_types']['name'] : '');
+        } else if (item === 'remove_plot.benefit_amount') {
+          temp.push(element['remove_plot'] ? element['remove_plot']['benefit_amount'] : '');
+        } else if (item === 'remove_plot.paid_amount') {
+          temp.push(element['remove_plot'] ? element['remove_plot']['paid_amount'] : '');
+        } else if (item === 'remove_plot.settled_amount') {
+          temp.push(element['remove_plot'] ? element['remove_plot']['settled_amount'] : '');
+        } else if (item === 'remove_plot.deduction_amount') {
+          temp.push(element['remove_plot'] ? element['remove_plot']['deduction_amount'] : '');
+        } else if (item === 'remove_plot.remove_date') {
+          if (moment(element['remove_plot']['remove_date'], 'DD-MM-YYYY', true).isValid()) {
+            temp.push(element['remove_plot']['remove_date']);
           } else {
-            temp.push(
-              moment(element["remove_plot"]["remove_date"]).format("DD-MM-yyyy")
-            );
+            temp.push(moment(element['remove_plot']['remove_date']).format('DD-MM-yyyy'));
           }
-        } else if (item === "admin_user.name") {
-          temp.push(element["admin_user"] ? element["admin_user"]["name"] : "");
-        } else if (item === "assigned_user.name") {
-          temp.push(
-            element["assigned_user"] ? element["assigned_user"]["name"] : ""
-          );
-        } else if (item === "meta.description") {
-          temp.push(element["meta"] ? element["meta"]["description"] : "");
-        } else if (
-          props.resource === "report/sale" &&
-          item === "project_row_sold"
-        ) {
+        } else if (item === 'admin_user.name') {
+          temp.push(element['admin_user'] ? element['admin_user']['name'] : '');
+        } else if (item === 'assigned_user.name') {
+          temp.push(element['assigned_user'] ? element['assigned_user']['name'] : '');
+        } else if (item === 'meta.description') {
+          temp.push(element['meta'] ? element['meta']['description'] : '');
+        } else if (props.resource === 'report/sale' && item === 'project_row_sold') {
           if (element.project_row_sold.enach_token) {
-            temp.push("ENACH Registered");
+            temp.push('ENACH Registered');
           } else {
-            temp.push("ENACH Not Registered");
+            temp.push('ENACH Not Registered');
           }
-        } else if (item === "user.created_date") {
-          if (
-            moment(
-              element["user"]["created_date"],
-              "DD-MM-YYYY",
-              true
-            ).isValid()
-          ) {
-            temp.push(element["user"]["created_date"]);
+        } else if (item === 'user.created_date') {
+          if (moment(element['user']['created_date'], 'DD-MM-YYYY', true).isValid()) {
+            temp.push(element['user']['created_date']);
           } else {
-            temp.push(
-              moment(element["user"]["created_date"]).format("DD-MM-yyyy")
-            );
+            temp.push(moment(element['user']['created_date']).format('DD-MM-yyyy'));
           }
         } else {
           if (
-            item.includes("date") ||
-            item === "created_on" ||
-            item === "cheque_date" ||
-            item === "transactionDate" ||
-            item === "dob" ||
-            item === "dom"
+            item.includes('date') ||
+            item === 'created_on' ||
+            item === 'cheque_date' ||
+            item === 'transactionDate' ||
+            item === 'dob' ||
+            item === 'dom'
           ) {
-            if (item.includes(".")) {
-              let date = item.split(".");
-              if (
-                moment(element[date[0]][date[1]], "DD-MM-YYYY", true).isValid()
-              ) {
+            if (item.includes('.')) {
+              let date = item.split('.');
+              if (moment(element[date[0]][date[1]], 'DD-MM-YYYY', true).isValid()) {
                 temp.push(element[date[0]][date[1]]);
               } else {
-                temp.push(
-                  moment(element[date[0]][date[1]]).format("DD-MM-yyyy")
-                );
+                temp.push(moment(element[date[0]][date[1]]).format('DD-MM-yyyy'));
               }
             } else {
               if (element[item] === null) {
-                temp.push("");
+                temp.push('');
               } else {
-                if (moment(element[item], "DD-MM-YYYY", true).isValid()) {
+                if (moment(element[item], 'DD-MM-YYYY', true).isValid()) {
                   temp.push(element[item]);
                 } else {
-                  temp.push(moment(element[item]).format("DD-MM-yyyy"));
+                  temp.push(moment(element[item]).format('DD-MM-yyyy'));
                 }
               }
             }
@@ -1412,24 +1323,24 @@ function ListTable(props) {
       rows.push(temp);
     });
 
-    var doc = new jsPDF("l");
+    var doc = new jsPDF('l');
 
     doc.autoTable(
       column_header,
       rows,
       { startY: 10 },
       { margin: 40 },
-      { theme: "grid" },
-      { pageBreak: "auto" },
-      { rowPageBreak: "avoid" },
+      { theme: 'grid' },
+      { pageBreak: 'auto' },
+      { rowPageBreak: 'avoid' },
       {
         headStyles: {
-          fillColor: "#ffffff",
-          textColor: "#333333",
+          fillColor: '#ffffff',
+          textColor: '#333333',
         },
       }
     );
-    doc.save(pdfName + ".pdf");
+    doc.save(pdfName + '.pdf');
     // setProgressBar(false);
     setPdfModal(false);
   };
@@ -1438,7 +1349,7 @@ function ListTable(props) {
     let oCols = { ...tableObjectCols };
 
     tableCols.forEach((e) => {
-      if (!e.id.includes("_") && !e.id.includes(".")) {
+      if (!e.id.includes('_') && !e.id.includes('.')) {
         if (e.id.toLowerCase() === e.label.toLowerCase()) {
           oCols[e.label] = e;
         } else {
@@ -1449,15 +1360,15 @@ function ListTable(props) {
       }
     });
 
-    if (value.showInTableKey === "hide") {
+    if (value.showInTableKey === 'hide') {
       if (!checked) {
-        oCols[value.id] = "";
+        oCols[value.id] = '';
       } else {
         oCols[value.label] = value;
       }
     } else {
       if (checked) {
-        oCols[value.label] = "";
+        oCols[value.label] = '';
       } else {
         oCols[value.label] = value;
       }
@@ -1468,7 +1379,7 @@ function ListTable(props) {
     let customCols = [];
 
     Object.keys(oCols).forEach((e) => {
-      if (oCols[e] !== "" && typeof oCols[e] !== "undefined") {
+      if (oCols[e] !== '' && typeof oCols[e] !== 'undefined') {
         customCols.push(oCols[e]);
       }
     });
@@ -1484,9 +1395,7 @@ function ListTable(props) {
           {props.editRoleAction && (
             <React.Fragment>
               {/* {hasActionPermission('admin_users_update', props.permissions) && ( */}
-              <slot onClick={() => onProps(data, "edit-role")}>
-                {props.editRoleAction}
-              </slot>
+              <slot onClick={() => onProps(data, 'edit-role')}>{props.editRoleAction}</slot>
               {/* )} */}
             </React.Fragment>
           )}
@@ -1516,9 +1425,7 @@ function ListTable(props) {
       <React.Fragment>
         {props.viewRowData && (
           <React.Fragment>
-            <slot onClick={() => onProps(data, "view-row-data")}>
-              {props.viewRowData}
-            </slot>
+            <slot onClick={() => onProps(data, 'view-row-data')}>{props.viewRowData}</slot>
           </React.Fragment>
         )}
       </React.Fragment>
@@ -1526,45 +1433,41 @@ function ListTable(props) {
   };
 
   const moreOptions = (data) => {
-   return (
-    <React.Fragment>
-          {props.moreOptions && (
-            <React.Fragment>
-              <slot onClick={() => onProps(data, "more-options")}>
-                {props.moreOptions}
-              </slot>
-            </React.Fragment>
-          )}
-        </React.Fragment>
-   )
-  }
+    return (
+      <React.Fragment>
+        {props.moreOptions && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'more-options')}>{props.moreOptions}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  };
 
   const chatInitiate = (data) => {
     return (
       <React.Fragment>
         {props.isChat && (
           <React.Fragment>
-            <slot onClick={() => onProps(data, "chat")}>
-              {props.isChat}
+            <slot onClick={() => onProps(data, 'chat')}>{props.isChat}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  };
+
+  const deleteRowDataAction = (data) => {
+    return (
+      <React.Fragment>
+        {props.deleteRowDataAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'delete-row-data')}>
+              {props.deleteRowDataAction}
             </slot>
           </React.Fragment>
         )}
       </React.Fragment>
     );
-  }
-
-  const deleteRowDataAction = (data) => {
-    return(<React.Fragment>
-      {props.deleteRowDataAction && (
-        <React.Fragment>
-          <slot onClick={() => 
-            onProps(data, "delete-row-data")
-          }>
-            {props.deleteRowDataAction}
-          </slot>
-        </React.Fragment>
-      )}
-    </React.Fragment>);
   };
 
   const viewDoc = (e) => {
@@ -1588,7 +1491,7 @@ function ListTable(props) {
           </Toolbar>
         </AppBar>
 
-        <DialogContent classes={{ root: "p-20" }}>
+        <DialogContent classes={{ root: 'p-20' }}>
           <Formsy className="flex flex-col justify-center mx-5">
             <div className="grid gap-10 min-h-250 lg:grid-cols-1">
               <TextFieldFormsy
@@ -1634,12 +1537,7 @@ function ListTable(props) {
           </Button>
         </DialogActions>
       </Dialog>
-      <Dialog
-        open={openDeleteModal}
-        onClose={handleModalClose}
-        fullWidth
-        maxWidth="sm"
-      >
+      <Dialog open={openDeleteModal} onClose={handleModalClose} fullWidth maxWidth="sm">
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
@@ -1648,7 +1546,7 @@ function ListTable(props) {
           </Toolbar>
         </AppBar>
 
-        <DialogContent classes={{ root: "p-20" }}>
+        <DialogContent classes={{ root: 'p-20' }}>
           <DialogContentText id="alert-dialog-slide-description">
             Are you sure you want to delete?
           </DialogContentText>
@@ -1673,12 +1571,7 @@ function ListTable(props) {
           </Button>
         </DialogActions>
       </Dialog>
-      <Dialog
-        open={openPdfModal}
-        onClose={handlePdfModalClose}
-        fullWidth
-        maxWidth="sm"
-      >
+      <Dialog open={openPdfModal} onClose={handlePdfModalClose} fullWidth maxWidth="sm">
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
@@ -1687,7 +1580,7 @@ function ListTable(props) {
           </Toolbar>
         </AppBar>
 
-        <DialogContent classes={{ root: "p-20" }}>
+        <DialogContent classes={{ root: 'p-20' }}>
           <DialogContentText id="alert-dialog-slide-description">
             Choose range and pages to export Data.
           </DialogContentText>
@@ -1734,7 +1627,7 @@ function ListTable(props) {
                             name="related"
                             label="Select Page"
                             variant="outlined"
-                            value={pdfQuery.page ? pdfQuery.page : ""}
+                            value={pdfQuery.page ? pdfQuery.page : ''}
                           >
                             {pdfPage.map((page, key) => {
                               return (
@@ -1788,9 +1681,7 @@ function ListTable(props) {
                     applyFilter={applyFilter}
                     showCurrentDate={props.autoShowDate === true && true}
                     cols={tableCols}
-                    documentShow={
-                      props.isDocumentReport ? props.isDocumentReport : null
-                    }
+                    documentShow={props.isDocumentReport ? props.isDocumentReport : null}
                   />
                 </React.Fragment>
               )}
@@ -1873,9 +1764,7 @@ function ListTable(props) {
                         variant="contained"
                         color="secondary"
                         disabled={showProgressBar}
-                        onClick={() =>
-                          openPdfConfirmModal(tableCols, data.data)
-                        }
+                        onClick={() => openPdfConfirmModal(tableCols, data.data)}
                         value="legacy"
                       >
                         {!showProgressBar && (
@@ -1917,7 +1806,7 @@ function ListTable(props) {
 
               {data?.data?.length === 0 && (
                 <React.Fragment>
-                  <FuseNoDataFound title={"data"}></FuseNoDataFound>
+                  <FuseNoDataFound title={'data'}></FuseNoDataFound>
                 </React.Fragment>
               )}
               {loading && (
@@ -2010,31 +1899,23 @@ function ListTable(props) {
                                   className="p-4 md:p-4"
                                   key={key}
                                   align={row.align}
-                                  padding={
-                                    row.disablePadding ? "none" : "default"
-                                  }
-                                  sortDirection={
-                                    order.id === row.id
-                                      ? order.direction
-                                      : false
-                                  }
+                                  padding={row.disablePadding ? 'none' : 'default'}
+                                  sortDirection={order.id === row.id ? order.direction : false}
                                 >
                                   {/* {row.sort && ( */}
                                   <Tooltip
                                     key={key}
                                     title="Sort"
                                     placement={
-                                      row.align === "right"
-                                        ? "bottom-end"
-                                        : "bottom-start"
+                                      row.align === 'right' ? 'bottom-end' : 'bottom-start'
                                     }
                                     enterDelay={300}
                                   >
                                     <TableSortLabel
                                       key={row.id}
                                       active={order.id === row.id}
-                                      direction={order.direction}
-                                      onClick={createSortHandler(row.id)}
+                                      direction={order.direction? order.direction : 'asc'}
+                                      onClick={()=> createSortHandler(row.id)}
                                     >
                                       {row.label}
                                     </TableSortLabel>
@@ -2115,51 +1996,42 @@ function ListTable(props) {
                                       ))} */}
                                     {tableCols.map((col, key) => {
                                       let name;
-                                      let value = "";
+                                      let value = '';
                                       if (
                                         col.showInTable === false &&
-                                        col.showInTableKey === "hide"
+                                        col.showInTableKey === 'hide'
                                       ) {
                                       } else {
                                         name = col.id;
-                                        if (name?.indexOf(".") < 0) {
+                                        if (name?.indexOf('.') < 0) {
                                           value = n[name];
                                         } else {
-                                          let fields = name?.split(".");
+                                          let fields = name?.split('.');
 
                                           if (fields?.length === 2) {
-                                            value = n[fields[0]]
-                                              ? n[fields[0]][fields[1]]
-                                              : "";
+                                            value = n[fields[0]] ? n[fields[0]][fields[1]] : '';
                                           } else if (fields?.length === 3) {
                                             if (n[fields[0]]) {
                                               value = n[fields[0]][fields[1]]
-                                                ? n[fields[0]][fields[1]][
-                                                    fields[2]
-                                                  ]
-                                                : "";
+                                                ? n[fields[0]][fields[1]][fields[2]]
+                                                : '';
                                             }
                                           }
                                         }
                                       }
-                                     
 
                                       if (name) {
-                                        if (name.indexOf(".") < 0) {
+                                        if (name.indexOf('.') < 0) {
                                           value = n[name];
                                         } else {
-                                          let fields = name.split(".");
+                                          let fields = name.split('.');
                                           if (fields.length === 2) {
-                                            value = n[fields[0]]
-                                              ? n[fields[0]][fields[1]]
-                                              : "";
+                                            value = n[fields[0]] ? n[fields[0]][fields[1]] : '';
                                           } else if (fields.length === 3) {
                                             if (n[fields[0]]) {
                                               value = n[fields[0]][fields[1]]
-                                                ? n[fields[0]][fields[1]][
-                                                    fields[2]
-                                                  ]
-                                                : "";
+                                                ? n[fields[0]][fields[1]][fields[2]]
+                                                : '';
                                             }
                                           }
                                         }
@@ -2168,108 +2040,88 @@ function ListTable(props) {
                                         /* if (!name.includes('update')) { */
                                       }
                                       if (
-                                        name === "created_on" ||
-                                        name === "created_at" ||
-                                        name === "transaction_date" ||
-                                        name === "transactionDate" ||
-                                        name === "cheque_date" ||
-                                        name === "dob" ||
-                                        name === "dom" ||
-                                        name === "date"
+                                        name === 'created_on' ||
+                                        name === 'created_at' ||
+                                        name === 'transaction_date' ||
+                                        name === 'transactionDate' ||
+                                        name === 'cheque_date' ||
+                                        name === 'dob' ||
+                                        name === 'dom' ||
+                                        name === 'date'
                                       ) {
                                         if (
-                                          name.indexOf(".") < 0 &&
-                                          typeof n[name] !== "undefined"
+                                          name.indexOf('.') < 0 &&
+                                          typeof n[name] !== 'undefined'
                                         ) {
                                           {
                                             // console.log(n[name]);
                                           }
 
-                                          if (
-                                            n[name] !== null &&
-                                            n[name].includes(" ")
-                                          ) {
+                                          if (n[name] !== null && n[name].includes(' ')) {
                                             value = n[name];
                                           } else {
                                             if (n[name]) {
-                                              if (
-                                                moment(
-                                                  n[name],
-                                                  "DD-MM-YYYY",
-                                                  true
-                                                ).isValid()
-                                              ) {
+                                              if (moment(n[name], 'DD-MM-YYYY', true).isValid()) {
                                                 value = n[name];
                                               } else {
-                                                value = moment(n[name]).format(
-                                                  "DD-MM-yyyy"
-                                                );
+                                                value = moment(n[name]).format('DD-MM-yyyy');
                                               }
                                             }
                                           }
                                         } else {
-                                          let fields = name.split(".");
+                                          let fields = name.split('.');
                                           if (fields.length === 2) {
                                             if (
                                               moment(
                                                 n[fields[0]][fields[1]],
-                                                "DD-MM-YYYY",
+                                                'DD-MM-YYYY',
                                                 true
                                               ).isValid()
                                             ) {
-                                              value = n[fields[0]]
-                                                ? n[fields[0]][fields[1]]
-                                                : "";
+                                              value = n[fields[0]] ? n[fields[0]][fields[1]] : '';
                                             } else {
-                                              value = moment(
-                                                n[fields[0]][fields[1]]
-                                              ).format("DD-MM-yyyy");
+                                              value = moment(n[fields[0]][fields[1]]).format(
+                                                'DD-MM-yyyy'
+                                              );
                                             }
                                           }
                                         }
                                       }
-                                      if (
-                                        name === "callsessions.recording_date"
-                                      ) {
-                                        let data = name.split(".");
+                                      if (name === 'callsessions.recording_date') {
+                                        let data = name.split('.');
                                         value = n[data[0]][data[1]];
                                       }
 
-                                      if (name === "reward_type") {
-                                        if (n[name] === "gift_hamper") {
-                                          value = "Gift Hamper";
+                                      if (name === 'reward_type') {
+                                        if (n[name] === 'gift_hamper') {
+                                          value = 'Gift Hamper';
                                         } else {
-                                          value = "Cash";
+                                          value = 'Cash';
                                         }
                                       }
 
-                                      if (name === "reward_redeem_type") {
-                                        if (n[name] === "flat") {
-                                          if (
-                                            n["reward_type"] === "gift_hamper"
-                                          ) {
-                                            value = "";
+                                      if (name === 'reward_redeem_type') {
+                                        if (n[name] === 'flat') {
+                                          if (n['reward_type'] === 'gift_hamper') {
+                                            value = '';
                                           } else {
-                                            value = "Flat Amount";
+                                            value = 'Flat Amount';
                                           }
                                         } else {
-                                          value = "Percentage";
+                                          value = 'Percentage';
                                         }
                                       }
 
-                                      if (name === "field.available_for") {
-                                        let data = name.split(".");
+                                      if (name === 'field.available_for') {
+                                        let data = name.split('.');
 
-                                        if (n[data[0]][data[1]] === "both") {
-                                          value = "Both";
+                                        if (n[data[0]][data[1]] === 'both') {
+                                          value = 'Both';
                                         } else {
-                                          if (
-                                            n[data[0]][data[1]] ===
-                                            "new_customers"
-                                          ) {
-                                            value = "New Customers";
+                                          if (n[data[0]][data[1]] === 'new_customers') {
+                                            value = 'New Customers';
                                           } else {
-                                            value = "Old Customers";
+                                            value = 'Old Customers';
                                           }
                                         }
                                       }
@@ -2279,33 +2131,28 @@ function ListTable(props) {
                                       // 	}
                                       // }
                                       if (col.isArray) {
-                                        var names = n[name].map(function (
-                                          item
-                                        ) {
-                                          return item["title"];
+                                        var names = n[name].map(function (item) {
+                                          return item['title'];
                                         });
                                         if (names.length > 1) {
-                                          value = names.join(", ");
+                                          value = names.join(', ');
                                         } else {
                                           value = names[0];
                                         }
                                       }
                                       if (col.isLongText) {
-                                        let _location = "";
+                                        let _location = '';
                                         _location =
                                           n?.allowance?.from_city_name +
-                                          "-" +
+                                          '-' +
                                           n?.allowance?.to_city_name;
                                         value = _location;
                                       }
 
                                       if (col.isDefaultName) {
-                                        let _name = "";
+                                        let _name = '';
 
-                                        if (
-                                          typeof n[name]?.project_name ===
-                                          "undefined"
-                                        ) {
+                                        if (typeof n[name]?.project_name === 'undefined') {
                                           _name = n[name]?.name;
                                         } else {
                                           _name = n[name]?.project_name;
@@ -2315,31 +2162,27 @@ function ListTable(props) {
 
                                       if (col.isTotal) {
                                         let name = col.id;
-                                        let value = "";
+                                        let value = '';
                                         if (name) {
-                                          if (name.indexOf(".") < 0) {
+                                          if (name.indexOf('.') < 0) {
                                             allData.push({
                                               key: name,
                                               value: n[name],
                                             });
                                           } else {
-                                            let fields = name.split(".");
+                                            let fields = name.split('.');
 
                                             if (fields.length === 2) {
                                               allData.push({
                                                 key: name,
-                                                value:
-                                                  n[fields[0]] &&
-                                                  n[fields[0]][fields[1]],
+                                                value: n[fields[0]] && n[fields[0]][fields[1]],
                                               });
                                             } else if (fields.length === 3) {
                                               allData.push({
                                                 key: name,
                                                 value:
                                                   n[fields[0]] &&
-                                                  n[fields[0]][fields[1]][
-                                                    fields[2]
-                                                  ],
+                                                  n[fields[0]][fields[1]][fields[2]],
                                               });
                                             }
                                           }
@@ -2347,95 +2190,78 @@ function ListTable(props) {
                                       }
 
                                       if (
-                                        props.resource.includes("offer-list") &&
-                                        (name === "term_condition" ||
-                                          name === "description")
+                                        props.resource.includes('offer-list') &&
+                                        (name === 'term_condition' || name === 'description')
                                       ) {
                                         value = ReactHtmlParser(n[name]);
                                       }
-                                      if (col.id === "is_online_block") {
+                                      if (col.id === 'is_online_block') {
                                         if (n[col.id] === 1) {
-                                          value = "Online Blocked";
+                                          value = 'Online Blocked';
                                         } else {
-                                          value = "";
+                                          value = '';
                                         }
-                                      } else if (
-                                        col.id === "is_block_for_emi"
-                                      ) {
+                                      } else if (col.id === 'is_block_for_emi') {
                                         if (n[col.id] === 1) {
-                                          value = "EMI Blocked";
+                                          value = 'EMI Blocked';
                                         } else {
-                                          value = "";
+                                          value = '';
                                         }
-                                      } else if (
-                                        col.id === "is_block_for_offers"
-                                      ) {
+                                      } else if (col.id === 'is_block_for_offers') {
                                         if (n[col.id] === 1) {
-                                          value = "Offers Blocked";
+                                          value = 'Offers Blocked';
                                         } else {
-                                          value = "";
+                                          value = '';
                                         }
                                       }
 
-                                      if (
-                                        typeof col.type !== "undefined" &&
-                                        col.type === "offer"
-                                      ) {
+                                      if (typeof col.type !== 'undefined' && col.type === 'offer') {
                                         let name = col.id;
-                                        if (name.indexOf(".") < 0) {
+                                        if (name.indexOf('.') < 0) {
                                           allData.push({
                                             key: name,
                                             value: n[name],
                                           });
                                         } else {
-                                          let fields = name.split(".");
+                                          let fields = name.split('.');
 
                                           if (fields.length === 2) {
-                                            let data = fields[0].split(" ");
-                                            value =
-                                              n[data[0]][data[1]][fields[1]];
+                                            let data = fields[0].split(' ');
+                                            value = n[data[0]][data[1]][fields[1]];
                                           } else if (fields.length === 3) {
-                                            let data = fields[0].split(" ");
-                                            value =
-                                              n[data[0]][data[1]][fields[1]][
-                                                fields[2]
-                                              ];
+                                            let data = fields[0].split(' ');
+                                            value = n[data[0]][data[1]][fields[1]][fields[2]];
                                           } else if (fields.length === 4) {
-                                            let data = fields[0].split(" ");
+                                            let data = fields[0].split(' ');
                                             value =
-                                              n[data[0]][data[1]][fields[1]][
-                                                fields[2]
-                                              ][fields[3]];
+                                              n[data[0]][data[1]][fields[1]][fields[2]][fields[3]];
                                           }
                                         }
                                       }
-                                      if (col.id === "is_test_mode") {
+                                      if (col.id === 'is_test_mode') {
                                         if (n[col.id] === 1) {
-                                          value = "true";
+                                          value = 'true';
                                         } else {
-                                          value = "false";
+                                          value = 'false';
                                         }
                                       }
-                                      if(col?.vendorStore) {
-                                        if (name.indexOf("[0]") < 0) {
+                                      if (col?.vendorStore) {
+                                        if (name.indexOf('[0]') < 0) {
                                           value = n[name];
-                                         } else {
-                                           let fields = name.split("[0]");
-                                           
-                                           if (fields?.length === 2) {
-                                             value = n[fields[0]]
-                                             ? n[fields[0]][0][fields[1]]
-                                             : "";
-                                         } else if (fields?.length === 3) {
-                                           if (n[fields[0]]) {
-                                             value = n[fields[0]][fields[1]]
-                                               ? n[fields[0]][fields[1]][
-                                                   fields[2]
-                                                 ]
-                                               : "";
-                                           }
-                                         }
-                                       }}
+                                        } else {
+                                          let fields = name.split('[0]');
+
+                                          if (fields?.length === 2) {
+                                            value = n[fields[0]] ? n[fields[0]][0][fields[1]] : '';
+                                          } else if (fields?.length === 3) {
+                                            if (n[fields[0]]) {
+                                              value = n[fields[0]][fields[1]]
+                                                ? n[fields[0]][fields[1]][fields[2]]
+                                                : '';
+                                            }
+                                          }
+                                        }
+                                      }
                                       return (
                                         <React.Fragment key={key}>
                                           {col.showInTable && (
@@ -2454,17 +2280,13 @@ function ListTable(props) {
                                                                     <React.Fragment>
                                                                       {!col.is_active && (
                                                                         <TableCell
-                                                                          key={
-                                                                            key
-                                                                          }
+                                                                          key={key}
                                                                           className="p-4 md:p-4"
                                                                           component="th"
                                                                           scope="row"
                                                                         >
-                                                                          {value ===
-                                                                            "0" ||
-                                                                          value ===
-                                                                            0
+                                                                          {value === '0' ||
+                                                                          value === 0
                                                                             ? 0
                                                                             : value}
                                                                         </TableCell>
@@ -2484,15 +2306,10 @@ function ListTable(props) {
                                                                 component="th"
                                                                 scope="row"
                                                                 onClick={() =>
-                                                                  onAccountRedirect(
-                                                                    n,
-                                                                    col
-                                                                  )
+                                                                  onAccountRedirect(n, col)
                                                                 }
                                                               >
-                                                                {value
-                                                                  ? value
-                                                                  : ""}
+                                                                {value ? value : ''}
                                                               </TableCell>
                                                             </React.Fragment>
                                                           )}
@@ -2505,11 +2322,11 @@ function ListTable(props) {
                                                                 component="th"
                                                                 scope="row"
                                                               >
-                                                                <img 
-                                                                    src={value}
-                                                                    alt="" 
-                                                                    className="h-[40px] w-[40px]"
-                                                                 />
+                                                                <img
+                                                                  src={value}
+                                                                  alt=""
+                                                                  className="h-[40px] w-[40px]"
+                                                                />
                                                               </TableCell>
                                                             </React.Fragment>
                                                           )}
@@ -2518,8 +2335,7 @@ function ListTable(props) {
                                                     </React.Fragment>
                                                   )}
 
-                                                  {(col.isStatus ||
-                                                    col.is_active) && (
+                                                  {(col.isStatus || col.is_active) && (
                                                     <React.Fragment>
                                                       <TableCell
                                                         key={key}
@@ -2527,21 +2343,15 @@ function ListTable(props) {
                                                         component="th"
                                                         scope="row"
                                                       >
-                                                        {(value === 1 ||
-                                                          value === 0) && (
+                                                        {(value === 1 || value === 0) && (
                                                           <React.Fragment>
-                                                            {value === 1
-                                                              ? "Active"
-                                                              : "InActive"}
+                                                            {value === 1 ? 'Active' : 'InActive'}
                                                           </React.Fragment>
                                                         )}
 
-                                                        {(value === "Y" ||
-                                                          value === "N") && (
+                                                        {(value === 'Y' || value === 'N') && (
                                                           <React.Fragment>
-                                                            {value === "Y"
-                                                              ? "Active"
-                                                              : "InActive"}
+                                                            {value === 'Y' ? 'Active' : 'InActive'}
                                                           </React.Fragment>
                                                         )}
                                                       </TableCell>
@@ -2555,12 +2365,9 @@ function ListTable(props) {
                                                         component="th"
                                                         scope="row"
                                                       >
-                                                        {(value === 1 ||
-                                                          value === 0) && (
+                                                        {(value === 1 || value === 0) && (
                                                           <React.Fragment>
-                                                            {value === 1
-                                                              ? "Yes"
-                                                              : "No"}
+                                                            {value === 1 ? 'Yes' : 'No'}
                                                           </React.Fragment>
                                                         )}
                                                       </TableCell>
@@ -2569,8 +2376,7 @@ function ListTable(props) {
                                                 </React.Fragment>
                                               )}
 
-                                              {col.id ===
-                                                "callsessions.call_recording" && (
+                                              {col.id === 'callsessions.call_recording' && (
                                                 <React.Fragment>
                                                   <TableCell
                                                     key={key}
@@ -2579,21 +2385,15 @@ function ListTable(props) {
                                                     scope="row"
                                                     // onClick={() => onAccountRedirect(n, col)}
                                                   >
-                                                    {value &&
-                                                      props.RecordingAction && (
-                                                        <slot
-                                                          onClick={() =>
-                                                            onProps(
-                                                              value,
-                                                              "play-recording"
-                                                            )
-                                                          }
-                                                        >
-                                                          {
-                                                            props.RecordingAction
-                                                          }
-                                                        </slot>
-                                                      )}
+                                                    {value && props.RecordingAction && (
+                                                      <slot
+                                                        onClick={() =>
+                                                          onProps(value, 'play-recording')
+                                                        }
+                                                      >
+                                                        {props.RecordingAction}
+                                                      </slot>
+                                                    )}
                                                   </TableCell>
                                                 </React.Fragment>
                                               )}
@@ -2607,31 +2407,22 @@ function ListTable(props) {
                                                     scope="row"
                                                   >
                                                     {props.editAction && (
-                                                      <slot
-                                                        onClick={() =>
-                                                          onProps(n, "edit")
-                                                        }
-                                                      >
+                                                      <slot onClick={() => onProps(n, 'edit')}>
                                                         {props.editAction}
                                                       </slot>
                                                     )}
                                                     {props.editProjectAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_update",
+                                                          'admin_project_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-project"
-                                                              )
+                                                              onProps(n, 'edit-project')
                                                             }
                                                           >
-                                                            {
-                                                              props.editProjectAction
-                                                            }
+                                                            {props.editProjectAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2639,20 +2430,15 @@ function ListTable(props) {
                                                     {props.editFestiveOfferAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_festive_offer_update",
+                                                          'admin_festive_offer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-festive-offer"
-                                                              )
+                                                              onProps(n, 'edit-festive-offer')
                                                             }
                                                           >
-                                                            {
-                                                              props.editFestiveOfferAction
-                                                            }
+                                                            {props.editFestiveOfferAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2661,20 +2447,15 @@ function ListTable(props) {
                                                     {props.editYearlyAchievementAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_yearly_achievement_offer_update",
+                                                          'admin_yearly_achievement_offer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-yearly-achievement"
-                                                              )
+                                                              onProps(n, 'edit-yearly-achievement')
                                                             }
                                                           >
-                                                            {
-                                                              props.editYearlyAchievementAction
-                                                            }
+                                                            {props.editYearlyAchievementAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2682,20 +2463,15 @@ function ListTable(props) {
                                                     {props.editSingleShotPaymentAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_one_time_payment_offer_update",
+                                                          'admin_one_time_payment_offer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-single-shot"
-                                                              )
+                                                              onProps(n, 'edit-single-shot')
                                                             }
                                                           >
-                                                            {
-                                                              props.editSingleShotPaymentAction
-                                                            }
+                                                            {props.editSingleShotPaymentAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2703,20 +2479,15 @@ function ListTable(props) {
                                                     {props.editDiscountVoucherAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_discount_voucher_offer_update",
+                                                          'admin_discount_voucher_offer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-discount-voucher"
-                                                              )
+                                                              onProps(n, 'edit-discount-voucher')
                                                             }
                                                           >
-                                                            {
-                                                              props.editDiscountVoucherAction
-                                                            }
+                                                            {props.editDiscountVoucherAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2724,20 +2495,15 @@ function ListTable(props) {
                                                     {props.editIBPContestAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_contest_offer_update",
+                                                          'admin_contest_offer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-ibp-contest"
-                                                              )
+                                                              onProps(n, 'edit-ibp-contest')
                                                             }
                                                           >
-                                                            {
-                                                              props.editIBPContestAction
-                                                            }
+                                                            {props.editIBPContestAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2745,42 +2511,32 @@ function ListTable(props) {
                                                     {props.editPlotCancelAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_plot_cancel_update",
+                                                          'admin_plot_cancel_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-plot-cancel"
-                                                              )
+                                                              onProps(n, 'edit-plot-cancel')
                                                             }
                                                           >
-                                                            {
-                                                              props.editPlotCancelAction
-                                                            }
+                                                            {props.editPlotCancelAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
                                                     )}
                                                     {props.editPaidCommissionAction &&
-                                                      n.status === "Unpaid" && (
+                                                      n.status === 'Unpaid' && (
                                                         <React.Fragment>
                                                           {hasActionPermission(
-                                                            "paid_commission_update",
+                                                            'paid_commission_update',
                                                             props.permissions
                                                           ) && (
                                                             <slot
                                                               onClick={() =>
-                                                                onProps(
-                                                                  n,
-                                                                  "edit-paid-commission"
-                                                                )
+                                                                onProps(n, 'edit-paid-commission')
                                                               }
                                                             >
-                                                              {
-                                                                props.editPaidCommissionAction
-                                                              }
+                                                              {props.editPaidCommissionAction}
                                                             </slot>
                                                           )}
                                                         </React.Fragment>
@@ -2788,20 +2544,15 @@ function ListTable(props) {
                                                     {props.editAllowanceAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_allowance_list_update",
+                                                          'admin_setting_allowance_list_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-allowance"
-                                                              )
+                                                              onProps(n, 'edit-allowance')
                                                             }
                                                           >
-                                                            {
-                                                              props.editAllowanceAction
-                                                            }
+                                                            {props.editAllowanceAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2809,20 +2560,15 @@ function ListTable(props) {
                                                     {props.editAppContentAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_cms_update",
+                                                          'admin_cms_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-app-content"
-                                                              )
+                                                              onProps(n, 'edit-app-content')
                                                             }
                                                           >
-                                                            {
-                                                              props.editAppContentAction
-                                                            }
+                                                            {props.editAppContentAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2830,20 +2576,15 @@ function ListTable(props) {
                                                     {props.editExpenseAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_cms_update",
+                                                          'admin_cms_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-expense"
-                                                              )
+                                                              onProps(n, 'edit-expense')
                                                             }
                                                           >
-                                                            {
-                                                              props.editExpenseAction
-                                                            }
+                                                            {props.editExpenseAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2851,20 +2592,15 @@ function ListTable(props) {
                                                     {props.editExpenseTypeListAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_expenses_type_update",
+                                                          'admin_setting_expenses_type_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-expense-type"
-                                                              )
+                                                              onProps(n, 'edit-expense-type')
                                                             }
                                                           >
-                                                            {
-                                                              props.editExpenseTypeListAction
-                                                            }
+                                                            {props.editExpenseTypeListAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2872,20 +2608,15 @@ function ListTable(props) {
                                                     {props.editAdminFeedbackAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_feedback_questionnaire_update",
+                                                          'admin_setting_feedback_questionnaire_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-admin-feedback"
-                                                              )
+                                                              onProps(n, 'edit-admin-feedback')
                                                             }
                                                           >
-                                                            {
-                                                              props.editAdminFeedbackAction
-                                                            }
+                                                            {props.editAdminFeedbackAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2893,20 +2624,15 @@ function ListTable(props) {
                                                     {props.allowedIPEditAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_allowed_ip_update",
+                                                          'admin_setting_allowed_ip_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-allowed-ip"
-                                                              )
+                                                              onProps(n, 'edit-allowed-ip')
                                                             }
                                                           >
-                                                            {
-                                                              props.allowedIPEditAction
-                                                            }
+                                                            {props.allowedIPEditAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2914,20 +2640,15 @@ function ListTable(props) {
                                                     {props.projectCommissionAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_level_commission_read",
+                                                          'admin_project_level_commission_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "commission-project"
-                                                              )
+                                                              onProps(n, 'commission-project')
                                                             }
                                                           >
-                                                            {
-                                                              props.projectCommissionAction
-                                                            }
+                                                            {props.projectCommissionAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2935,20 +2656,15 @@ function ListTable(props) {
                                                     {props.projectViewAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_read",
+                                                          'admin_project_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "view-project"
-                                                              )
+                                                              onProps(n, 'view-project')
                                                             }
                                                           >
-                                                            {
-                                                              props.projectViewAction
-                                                            }
+                                                            {props.projectViewAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -2956,59 +2672,41 @@ function ListTable(props) {
                                                     {props.viewActivityAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_activity_log_read",
+                                                          'admin_setting_activity_log_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "view-activities"
-                                                              )
+                                                              onProps(n, 'view-activities')
                                                             }
                                                           >
-                                                            {
-                                                              props.viewActivityAction
-                                                            }
+                                                            {props.viewActivityAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
                                                     )}
                                                     {props.viewAction && (
-                                                      <slot
-                                                        onClick={() =>
-                                                          onProps(n, "view")
-                                                        }
-                                                      >
+                                                      <slot onClick={() => onProps(n, 'view')}>
                                                         {props.viewAction}
                                                       </slot>
                                                     )}
                                                     {props.modalAction && (
-                                                      <slot
-                                                        onClick={() =>
-                                                          onProps(n, "modal")
-                                                        }
-                                                      >
+                                                      <slot onClick={() => onProps(n, 'modal')}>
                                                         {props.modalAction}
                                                       </slot>
                                                     )}
                                                     {props.projectLevelModalAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_level_commission_update",
+                                                          'admin_project_level_commission_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-project-level"
-                                                              )
+                                                              onProps(n, 'model-project-level')
                                                             }
                                                           >
-                                                            {
-                                                              props.projectLevelModalAction
-                                                            }
+                                                            {props.projectLevelModalAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3017,20 +2715,18 @@ function ListTable(props) {
                                                     {props.projectBonusLevelModalAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_bonus_commission_update",
+                                                          'admin_project_bonus_commission_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
                                                               onProps(
                                                                 n,
-                                                                "model-project-bonus-level"
+                                                                'model-project-bonus-level'
                                                               )
                                                             }
                                                           >
-                                                            {
-                                                              props.projectBonusLevelModalAction
-                                                            }
+                                                            {props.projectBonusLevelModalAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3038,20 +2734,15 @@ function ListTable(props) {
                                                     {props.projectTypeModalAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_type_update",
+                                                          'admin_project_type_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-project-type"
-                                                              )
+                                                              onProps(n, 'model-project-type')
                                                             }
                                                           >
-                                                            {
-                                                              props.projectTypeModalAction
-                                                            }
+                                                            {props.projectTypeModalAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3059,20 +2750,13 @@ function ListTable(props) {
                                                     {props.modalCityAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_city_update",
+                                                          'admin_setting_city_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-city"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'model-city')}
                                                           >
-                                                            {
-                                                              props.modalCityAction
-                                                            }
+                                                            {props.modalCityAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3080,20 +2764,15 @@ function ListTable(props) {
                                                     {props.modalDemandNoticeAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_demand_notice_view",
+                                                          'admin_demand_notice_view',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-demand-notice"
-                                                              )
+                                                              onProps(n, 'model-demand-notice')
                                                             }
                                                           >
-                                                            {
-                                                              props.modalDemandNoticeAction
-                                                            }
+                                                            {props.modalDemandNoticeAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3101,20 +2780,15 @@ function ListTable(props) {
                                                     {props.modalAppContentTypeAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_app_content_update",
+                                                          'admin_setting_app_content_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-app-content-type"
-                                                              )
+                                                              onProps(n, 'model-app-content-type')
                                                             }
                                                           >
-                                                            {
-                                                              props.modalAppContentTypeAction
-                                                            }
+                                                            {props.modalAppContentTypeAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3122,20 +2796,15 @@ function ListTable(props) {
                                                     {props.modalBannerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_banners_update",
+                                                          'admin_banners_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-banner"
-                                                              )
+                                                              onProps(n, 'model-banner')
                                                             }
                                                           >
-                                                            {
-                                                              props.modalBannerAction
-                                                            }
+                                                            {props.modalBannerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3143,31 +2812,23 @@ function ListTable(props) {
                                                     {props.modalStateAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_state_update",
+                                                          'admin_setting_state_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-state"
-                                                              )
+                                                              onProps(n, 'model-state')
                                                             }
                                                           >
-                                                            {
-                                                              props.modalStateAction
-                                                            }
+                                                            {props.modalStateAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
                                                     )}
 
-                                                    {typeof n.offer !==
-                                                      "undefined" &&
-                                                      n.offer[0]
-                                                        ?.reward_type !==
-                                                        "cash" &&
-                                                      n.status === "Winner" &&
+                                                    {typeof n.offer !== 'undefined' &&
+                                                      n.offer[0]?.reward_type !== 'cash' &&
+                                                      n.status === 'Winner' &&
                                                       props.IBPGiftStatusAction && (
                                                         <React.Fragment>
                                                           {/* {hasActionPermission(
@@ -3176,15 +2837,10 @@ function ListTable(props) {
 																													) && ( */}
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "ibp-gift-status"
-                                                              )
+                                                              onProps(n, 'ibp-gift-status')
                                                             }
                                                           >
-                                                            {
-                                                              props.IBPGiftStatusAction
-                                                            }
+                                                            {props.IBPGiftStatusAction}
                                                           </slot>
                                                           {/* )} */}
                                                         </React.Fragment>
@@ -3192,20 +2848,15 @@ function ListTable(props) {
                                                     {props.modalConfigAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_config_update",
+                                                          'admin_setting_config_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-config"
-                                                              )
+                                                              onProps(n, 'model-config')
                                                             }
                                                           >
-                                                            {
-                                                              props.modalConfigAction
-                                                            }
+                                                            {props.modalConfigAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3213,20 +2864,15 @@ function ListTable(props) {
                                                     {props.virtualColumnModalAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_virtual_column_update",
+                                                          'admin_virtual_column_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "model-virtual-column"
-                                                              )
+                                                              onProps(n, 'model-virtual-column')
                                                             }
                                                           >
-                                                            {
-                                                              props.virtualColumnModalAction
-                                                            }
+                                                            {props.virtualColumnModalAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3234,20 +2880,13 @@ function ListTable(props) {
                                                     {props.editIBPAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_agent_update",
+                                                          'admin_agent_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-ibp"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'edit-ibp')}
                                                           >
-                                                            {
-                                                              props.editIBPAction
-                                                            }
+                                                            {props.editIBPAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3255,20 +2894,15 @@ function ListTable(props) {
                                                     {props.editProspectIBPAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_project_update",
+                                                          'admin_project_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-prospect-ibp"
-                                                              )
+                                                              onProps(n, 'edit-prospect-ibp')
                                                             }
                                                           >
-                                                            {
-                                                              props.editProspectIBPAction
-                                                            }
+                                                            {props.editProspectIBPAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3276,20 +2910,13 @@ function ListTable(props) {
                                                     {props.viewIBPAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_agent_read",
+                                                          'admin_agent_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "view-ibp"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'view-ibp')}
                                                           >
-                                                            {
-                                                              props.viewIBPAction
-                                                            }
+                                                            {props.viewIBPAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3297,20 +2924,13 @@ function ListTable(props) {
                                                     {props.callIBPAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_ibp_call",
+                                                          'admin_ibp_call',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "call-ibp"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'call-ibp')}
                                                           >
-                                                            {
-                                                              props.callIBPAction
-                                                            }
+                                                            {props.callIBPAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3318,20 +2938,13 @@ function ListTable(props) {
                                                     {props.callProspectIBPAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_prospect_ibp_call",
+                                                          'admin_prospect_ibp_call',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "call-ibp"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'call-ibp')}
                                                           >
-                                                            {
-                                                              props.callProspectIBPAction
-                                                            }
+                                                            {props.callProspectIBPAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3339,20 +2952,13 @@ function ListTable(props) {
                                                     {props.agentTreeAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_ibp_tree",
+                                                          'admin_ibp_tree',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "agent-tree"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'agent-tree')}
                                                           >
-                                                            {
-                                                              props.agentTreeAction
-                                                            }
+                                                            {props.agentTreeAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3360,20 +2966,15 @@ function ListTable(props) {
                                                     {props.viewCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_read",
+                                                          'admin_customer_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "view-customer"
-                                                              )
+                                                              onProps(n, 'view-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.viewCustomerAction
-                                                            }
+                                                            {props.viewCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3381,20 +2982,15 @@ function ListTable(props) {
                                                     {props.editCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_update",
+                                                          'admin_customer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-customer"
-                                                              )
+                                                              onProps(n, 'edit-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.editCustomerAction
-                                                            }
+                                                            {props.editCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3403,20 +2999,15 @@ function ListTable(props) {
                                                     {props.editCompanyAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_update",
+                                                          'admin_customer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-company"
-                                                              )
+                                                              onProps(n, 'edit-company')
                                                             }
                                                           >
-                                                            {
-                                                              props.editCompanyAction
-                                                            }
+                                                            {props.editCompanyAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3425,20 +3016,15 @@ function ListTable(props) {
                                                     {props.paymentGatewayAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_update",
+                                                          'admin_customer_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-payment-gateway"
-                                                              )
+                                                              onProps(n, 'edit-payment-gateway')
                                                             }
                                                           >
-                                                            {
-                                                              props.paymentGatewayAction
-                                                            }
+                                                            {props.paymentGatewayAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3446,20 +3032,15 @@ function ListTable(props) {
                                                     {props.clearCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_login_attempts_clear",
+                                                          'admin_customer_login_attempts_clear',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "clear-customer"
-                                                              )
+                                                              onProps(n, 'clear-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.clearCustomerAction
-                                                            }
+                                                            {props.clearCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3467,20 +3048,15 @@ function ListTable(props) {
                                                     {props.callCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_call",
+                                                          'admin_customer_call',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "call-customer"
-                                                              )
+                                                              onProps(n, 'call-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.callCustomerAction
-                                                            }
+                                                            {props.callCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3488,20 +3064,15 @@ function ListTable(props) {
                                                     {props.callProspectCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_prospect_customer_call",
+                                                          'admin_prospect_customer_call',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "call-prospect-customer"
-                                                              )
+                                                              onProps(n, 'call-prospect-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.callProspectCustomerAction
-                                                            }
+                                                            {props.callProspectCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3509,20 +3080,15 @@ function ListTable(props) {
                                                     {props.viewLeadCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "lead_read",
+                                                          'lead_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "view-lead-customer"
-                                                              )
+                                                              onProps(n, 'view-lead-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.viewLeadCustomerAction
-                                                            }
+                                                            {props.viewLeadCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3530,20 +3096,15 @@ function ListTable(props) {
                                                     {props.editLeadCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "lead_update",
+                                                          'lead_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-lead-customer"
-                                                              )
+                                                              onProps(n, 'edit-lead-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.editLeadCustomerAction
-                                                            }
+                                                            {props.editLeadCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3551,20 +3112,15 @@ function ListTable(props) {
                                                     {props.editProspectCustomerAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_prospect_update",
+                                                          'admin_customer_prospect_update',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "edit-prospect-customer"
-                                                              )
+                                                              onProps(n, 'edit-prospect-customer')
                                                             }
                                                           >
-                                                            {
-                                                              props.editProspectCustomerAction
-                                                            }
+                                                            {props.editProspectCustomerAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3572,20 +3128,15 @@ function ListTable(props) {
                                                     {props.plotCommissionViewAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_report_plot_commission_read",
+                                                          'admin_report_plot_commission_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "view-plot-commission"
-                                                              )
+                                                              onProps(n, 'view-plot-commission')
                                                             }
                                                           >
-                                                            {
-                                                              props.plotCommissionViewAction
-                                                            }
+                                                            {props.plotCommissionViewAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3593,20 +3144,13 @@ function ListTable(props) {
                                                     {props.customerBookPlotAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "customer_plot_book_create",
+                                                          'customer_plot_book_create',
                                                           props.permissions
                                                         ) && (
                                                           <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "book-plot"
-                                                              )
-                                                            }
+                                                            onClick={() => onProps(n, 'book-plot')}
                                                           >
-                                                            {
-                                                              props.customerBookPlotAction
-                                                            }
+                                                            {props.customerBookPlotAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3614,20 +3158,15 @@ function ListTable(props) {
                                                     {props.prospectCustomerBookPlotAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_prospect_book_plot",
+                                                          'admin_customer_prospect_book_plot',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "prospect-book-plot"
-                                                              )
+                                                              onProps(n, 'prospect-book-plot')
                                                             }
                                                           >
-                                                            {
-                                                              props.prospectCustomerBookPlotAction
-                                                            }
+                                                            {props.prospectCustomerBookPlotAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3638,17 +3177,16 @@ function ListTable(props) {
                                                     {chatInitiate(n)}
 
                                                     {moreOptions(n)}
-                                                    
-                                                    {props?.isSubCategoryList && n?.type == 'occupation' && (
-                                                      <span className="ml-3">
-                                                        {viewRowData(n)}
-                                                      </span>
-                                                    )}
-                                                    
+
+                                                    {props?.isSubCategoryList &&
+                                                      n?.type == 'occupation' && (
+                                                        <span className="ml-3">
+                                                          {viewRowData(n)}
+                                                        </span>
+                                                      )}
+
                                                     {!props?.isSubCategoryList && (
-                                                      <span className="ml-3">
-                                                        {viewRowData(n)}
-                                                      </span>
+                                                      <span className="ml-3">{viewRowData(n)}</span>
                                                     )}
 
                                                     <span className="ml-3">
@@ -3660,98 +3198,80 @@ function ListTable(props) {
                                                         {props.registerEnachAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_report_sale_read_resgistry_download",
+                                                              'admin_report_sale_read_resgistry_download',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "plot-register-enach"
-                                                                  )
+                                                                  onProps(n, 'plot-register-enach')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.registerEnachAction
-                                                                }
+                                                                {props.registerEnachAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {n.project_row_sold
-                                                      ?.enach_token
+                                                    {n.project_row_sold?.enach_token
                                                       ? props.saleEnachDetailsAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_customer_sale_registry_read",
+                                                              'admin_customer_sale_registry_read',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "sale-registry-enach"
-                                                                  )
+                                                                  onProps(n, 'sale-registry-enach')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.saleEnachDetailsAction
-                                                                }
+                                                                {props.saleEnachDetailsAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )
-                                                      : n.project_row_sold
-                                                          ?.enach_reg && (
+                                                      : n.project_row_sold?.enach_reg && (
                                                           <React.Fragment>
                                                             {props.registerSaleEnachAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_report_sale_read_resgistry_download",
+                                                                  'admin_report_sale_read_resgistry_download',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
                                                                       onProps(
                                                                         n,
-                                                                        "sale-register-enach"
+                                                                        'sale-register-enach'
                                                                       )
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.registerSaleEnachAction
-                                                                    }
+                                                                    {props.registerSaleEnachAction}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
                                                             )}
                                                           </React.Fragment>
                                                         )}
-                                                    {props.actionType ===
-                                                      "invoiceDownload" && (
+                                                    {props.actionType === 'invoiceDownload' && (
                                                       <React.Fragment>
-                                                        {value ===
-                                                          "Success" && (
+                                                        {value === 'Success' && (
                                                           <React.Fragment>
                                                             {props.downloadInvoiceAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_customer_payment_term_download",
+                                                                  'admin_customer_payment_term_download',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
                                                                       onProps(
                                                                         n,
-                                                                        "download-invoice-src"
+                                                                        'download-invoice-src'
                                                                       )
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.downloadInvoiceAction
-                                                                    }
+                                                                    {props.downloadInvoiceAction}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
@@ -3765,62 +3285,51 @@ function ListTable(props) {
                                                         {props.downloadableAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_report_registry_download",
+                                                              'admin_report_registry_download',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
                                                                   onProps(
                                                                     n,
-                                                                    "download-registry-src"
+                                                                    'download-registry-src'
                                                                   )
                                                                 }
                                                               >
-                                                                {
-                                                                  props.downloadableAction
-                                                                }
+                                                                {props.downloadableAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {props.actionType ===
-                                                      "ibpCommission" && (
+                                                    {props.actionType === 'ibpCommission' && (
                                                       <React.Fragment>
-                                                        {value === "Paid" && (
+                                                        {value === 'Paid' && (
                                                           <React.Fragment>
                                                             {props.paidCommissionAction && (
                                                               <slot>
-                                                                {
-                                                                  props.paidCommissionAction
-                                                                }
+                                                                {props.paidCommissionAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {props.actionType ===
-                                                      "reactivatePlot" && (
+                                                    {props.actionType === 'reactivatePlot' && (
                                                       <React.Fragment>
                                                         {props.reactivatePlotAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_customer_plot_reactivate_read",
+                                                              'admin_customer_plot_reactivate_read',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "plot-reactivate"
-                                                                  )
+                                                                  onProps(n, 'plot-reactivate')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.reactivatePlotAction
-                                                                }
+                                                                {props.reactivatePlotAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
@@ -3830,20 +3339,15 @@ function ListTable(props) {
                                                     {props.uploadOldDocumentAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_plot_swap_read",
+                                                          'admin_customer_plot_swap_read',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "old-document-upload"
-                                                              )
+                                                              onProps(n, 'old-document-upload')
                                                             }
                                                           >
-                                                            {
-                                                              props.uploadOldDocumentAction
-                                                            }
+                                                            {props.uploadOldDocumentAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
@@ -3851,45 +3355,41 @@ function ListTable(props) {
                                                     {props.customerReceiptDownloadAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_customer_previos_receipt_download",
+                                                          'admin_customer_previos_receipt_download',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
                                                               onProps(
                                                                 n,
-                                                                "customer-receipt-download"
+                                                                'customer-receipt-download'
                                                               )
                                                             }
                                                           >
-                                                            {
-                                                              props.customerReceiptDownloadAction
-                                                            }
+                                                            {props.customerReceiptDownloadAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
                                                     )}
                                                     {props.actionType ===
-                                                      "customerPurchasedPlot" && (
+                                                      'customerPurchasedPlot' && (
                                                       <React.Fragment>
                                                         {n.Agreementsrc &&
                                                           props.plotAgreementSrcAction && (
                                                             <React.Fragment>
                                                               {hasActionPermission(
-                                                                "admin_customer_plot_purchased_agreement_download",
+                                                                'admin_customer_plot_purchased_agreement_download',
                                                                 props.permissions
                                                               ) && (
                                                                 <slot
                                                                   onClick={() =>
                                                                     onProps(
                                                                       n,
-                                                                      "agreement-src-download"
+                                                                      'agreement-src-download'
                                                                     )
                                                                   }
                                                                 >
-                                                                  {
-                                                                    props.plotAgreementSrcAction
-                                                                  }
+                                                                  {props.plotAgreementSrcAction}
                                                                 </slot>
                                                               )}
                                                             </React.Fragment>
@@ -3897,20 +3397,15 @@ function ListTable(props) {
                                                         {props.plotEnachDetailsAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_customer_plot_purchased_registry_read",
+                                                              'admin_customer_plot_purchased_registry_read',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "registry-enach"
-                                                                  )
+                                                                  onProps(n, 'registry-enach')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.plotEnachDetailsAction
-                                                                }
+                                                                {props.plotEnachDetailsAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
@@ -3920,20 +3415,15 @@ function ListTable(props) {
                                                         {props.registryModalAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_customer_plot_purchased_registry_read",
+                                                              'admin_customer_plot_purchased_registry_read',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "registry-modal"
-                                                                  )
+                                                                  onProps(n, 'registry-modal')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.registryModalAction
-                                                                }
+                                                                {props.registryModalAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
@@ -3942,43 +3432,36 @@ function ListTable(props) {
                                                         {props.plotSwappingAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_customer_plot_swap_read",
+                                                              'admin_customer_plot_swap_read',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "plot-swapping"
-                                                                  )
+                                                                  onProps(n, 'plot-swapping')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.plotSwappingAction
-                                                                }
+                                                                {props.plotSwappingAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )}
 
-                                                        {n.possessionsrc === ""
+                                                        {n.possessionsrc === ''
                                                           ? props.possessionLetterAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_customer_plot_swap_read",
+                                                                  'admin_customer_plot_swap_read',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
                                                                       onProps(
                                                                         n,
-                                                                        "possession-letter"
+                                                                        'possession-letter'
                                                                       )
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.possessionLetterAction
-                                                                    }
+                                                                    {props.possessionLetterAction}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
@@ -3986,46 +3469,40 @@ function ListTable(props) {
                                                           : props.downloadPossessionLetter && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_customer_plot_swap_read",
+                                                                  'admin_customer_plot_swap_read',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
                                                                       onProps(
                                                                         n,
-                                                                        "download-possession-letter"
+                                                                        'download-possession-letter'
                                                                       )
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.downloadPossessionLetter
-                                                                    }
+                                                                    {props.downloadPossessionLetter}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
                                                             )}
-                                                        {purchasedPlotEnachRegAction(
-                                                          n
-                                                        )}
+                                                        {purchasedPlotEnachRegAction(n)}
 
                                                         {n.Olddocumentsrc &&
                                                           props.plotAgreemenetDownload && (
                                                             <React.Fragment>
                                                               {hasActionPermission(
-                                                                "admin_customer_plot_purchased_agreement_download",
+                                                                'admin_customer_plot_purchased_agreement_download',
                                                                 props.permissions
                                                               ) && (
                                                                 <slot
                                                                   onClick={() =>
                                                                     onProps(
                                                                       n,
-                                                                      "plot-agreement-src-download"
+                                                                      'plot-agreement-src-download'
                                                                     )
                                                                   }
                                                                 >
-                                                                  {
-                                                                    props.plotAgreemenetDownload
-                                                                  }
+                                                                  {props.plotAgreemenetDownload}
                                                                 </slot>
                                                               )}
                                                             </React.Fragment>
@@ -4034,75 +3511,58 @@ function ListTable(props) {
                                                         {props.deletePlotAction && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "plot-delete"
-                                                              )
+                                                              onProps(n, 'plot-delete')
                                                             }
                                                           >
-                                                            {
-                                                              props.deletePlotAction
-                                                            }
+                                                            {props.deletePlotAction}
                                                           </slot>
                                                         )}
                                                         {console.log(n)}
-                                                        {n.discount_coupon !==
-                                                          null &&
-                                                          n.discount_coupon
-                                                            .type ===
-                                                            "festive_seasons" &&
-                                                          n.discount_coupon
-                                                            .reward_type ===
-                                                            "gift_hamper" &&
+                                                        {n.discount_coupon !== null &&
+                                                          n.discount_coupon.type ===
+                                                            'festive_seasons' &&
+                                                          n.discount_coupon.reward_type ===
+                                                            'gift_hamper' &&
                                                           props.giftDeliveryStatus &&
                                                           hasActionPermission(
-                                                            "admin_gift_status",
+                                                            'admin_gift_status',
                                                             props.permissions
                                                           ) && (
                                                             <slot
                                                               onClick={() =>
-                                                                onProps(
-                                                                  n,
-                                                                  "gift-status"
-                                                                )
+                                                                onProps(n, 'gift-status')
                                                               }
                                                             >
-                                                              {
-                                                                props.giftDeliveryStatus
-                                                              }
+                                                              {props.giftDeliveryStatus}
                                                             </slot>
                                                           )}
                                                       </React.Fragment>
                                                     )}
                                                     {props.actionType ===
-                                                      "customerAgreementDetails" && (
+                                                      'customerAgreementDetails' && (
                                                       <React.Fragment>
                                                         {showAgreement(n)}
                                                       </React.Fragment>
                                                     )}
-                                                    {props.actionType ===
-                                                      "monthlyPayTerm" && (
+                                                    {props.actionType === 'monthlyPayTerm' && (
                                                       <React.Fragment>
-                                                        {value ===
-                                                          "Success" && (
+                                                        {value === 'Success' && (
                                                           <React.Fragment>
                                                             {props.successedTermAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_report_payment_terms_success",
+                                                                  'admin_report_payment_terms_success',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
                                                                       onProps(
                                                                         n,
-                                                                        "successed-pay-term"
+                                                                        'successed-pay-term'
                                                                       )
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.successedTermAction
-                                                                    }
+                                                                    {props.successedTermAction}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
@@ -4112,30 +3572,21 @@ function ListTable(props) {
                                                         {bounceSuccess(
                                                           n,
                                                           value,
-                                                          "Bounce",
-                                                          "Success"
+                                                          'Bounce',
+                                                          'Success'
                                                         )}
                                                         {cancelSuccess(
                                                           n,
                                                           value,
-                                                          "Cancel",
-                                                          "Success"
+                                                          'Cancel',
+                                                          'Success'
                                                         )}
-                                                        {pending(
-                                                          n,
-                                                          value,
-                                                          "Pending"
-                                                        )}
+                                                        {pending(n, value, 'Pending')}
                                                       </React.Fragment>
                                                     )}
-                                                    {props.actionType ===
-                                                      "voucher" && (
+                                                    {props.actionType === 'voucher' && (
                                                       <React.Fragment>
-                                                        {successCheque(
-                                                          n,
-                                                          value,
-                                                          "Success"
-                                                        )}
+                                                        {successCheque(n, value, 'Success')}
                                                         {/* {bounceSuccess(n, value, 'Bounce', 'Success')}
 																										{cancelSuccess(n, value, 'Cancel', 'Success')}
 																										{pending(n, value, 'Pending')} */}
@@ -4144,48 +3595,37 @@ function ListTable(props) {
                                                     {props.allowanceAcceptPriceAction && (
                                                       <React.Fragment>
                                                         {hasActionPermission(
-                                                          "admin_setting_allowance_request_accept",
+                                                          'admin_setting_allowance_request_accept',
                                                           props.permissions
                                                         ) && (
                                                           <slot
                                                             onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                "accept_price_allowance"
-                                                              )
+                                                              onProps(n, 'accept_price_allowance')
                                                             }
                                                           >
-                                                            {
-                                                              props.allowanceAcceptPriceAction
-                                                            }
+                                                            {props.allowanceAcceptPriceAction}
                                                           </slot>
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {(props.actionType ===
-                                                      "plotPriceRequest" ||
+                                                    {(props.actionType === 'plotPriceRequest' ||
                                                       props.actionType ===
-                                                        "offerUpdateRequest") && (
+                                                        'offerUpdateRequest') && (
                                                       <React.Fragment>
-                                                        {value !== "Accept" && (
+                                                        {value !== 'Accept' && (
                                                           <React.Fragment>
                                                             {props.acceptPriceAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_plot_price_update_accept",
+                                                                  'admin_plot_price_update_accept',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        "accept_price"
-                                                                      )
+                                                                      onProps(n, 'accept_price')
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.acceptPriceAction
-                                                                    }
+                                                                    {props.acceptPriceAction}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
@@ -4193,20 +3633,15 @@ function ListTable(props) {
                                                             {props.rejectPriceAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_plot_price_update_reject",
+                                                                  'admin_plot_price_update_reject',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        "reject_price"
-                                                                      )
+                                                                      onProps(n, 'reject_price')
                                                                     }
                                                                   >
-                                                                    {
-                                                                      props.rejectPriceAction
-                                                                    }
+                                                                    {props.rejectPriceAction}
                                                                   </slot>
                                                                 )}
                                                               </React.Fragment>
@@ -4215,23 +3650,21 @@ function ListTable(props) {
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {props.actionType ===
-                                                      "allowanceRequest" && (
+                                                    {props.actionType === 'allowanceRequest' && (
                                                       <React.Fragment>
-                                                        {value ===
-                                                          "Pending" && (
+                                                        {value === 'Pending' && (
                                                           <React.Fragment>
                                                             {props.allowanceRejectPriceAction && (
                                                               <React.Fragment>
                                                                 {hasActionPermission(
-                                                                  "admin_setting_allowance_request_reject",
+                                                                  'admin_setting_allowance_request_reject',
                                                                   props.permissions
                                                                 ) && (
                                                                   <slot
                                                                     onClick={() =>
                                                                       onProps(
                                                                         n,
-                                                                        "reject_price_allowance"
+                                                                        'reject_price_allowance'
                                                                       )
                                                                     }
                                                                   >
@@ -4246,75 +3679,60 @@ function ListTable(props) {
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {value !== "Sold" && (
+                                                    {value !== 'Sold' && (
                                                       <React.Fragment>
                                                         {props.projectPlotModalAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_project_plot_update",
+                                                              'admin_project_plot_update',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "project_plot_update"
-                                                                  )
+                                                                  onProps(n, 'project_plot_update')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.projectPlotModalAction
-                                                                }
+                                                                {props.projectPlotModalAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {value === "Sold" && (
+                                                    {value === 'Sold' && (
                                                       <React.Fragment>
                                                         {props.projectPlotViewAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_project_plot_update",
+                                                              'admin_project_plot_update',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "project_plot_view"
-                                                                  )
+                                                                  onProps(n, 'project_plot_view')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.projectPlotViewAction
-                                                                }
+                                                                {props.projectPlotViewAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
                                                         )}
                                                       </React.Fragment>
                                                     )}
-                                                    {value === "Unsold" && (
+                                                    {value === 'Unsold' && (
                                                       <React.Fragment>
                                                         {props.projectPlotDeleteAction && (
                                                           <React.Fragment>
                                                             {hasActionPermission(
-                                                              "admin_project_plot_update",
+                                                              'admin_project_plot_update',
                                                               props.permissions
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    "project_plot_delete"
-                                                                  )
+                                                                  onProps(n, 'project_plot_delete')
                                                                 }
                                                               >
-                                                                {
-                                                                  props.projectPlotDeleteAction
-                                                                }
+                                                                {props.projectPlotDeleteAction}
                                                               </slot>
                                                             )}
                                                           </React.Fragment>
@@ -4353,17 +3771,15 @@ function ListTable(props) {
                                                     col.id === value.key &&
                                                     value.value !== null
                                                   ) {
-                                                    rowTotal += parseInt(
-                                                      value.value
-                                                    );
+                                                    rowTotal += parseInt(value.value);
                                                   }
                                                 }
                                               })}
 
                                               <span className="font-light">
-                                                {col.isTotal && "Total:"}{" "}
+                                                {col.isTotal && 'Total:'}{' '}
                                               </span>
-                                              {col.isTotal && "₹" + rowTotal}
+                                              {col.isTotal && '₹' + rowTotal}
                                             </TableCell>
                                           </React.Fragment>
                                         )}
@@ -4393,15 +3809,14 @@ function ListTable(props) {
             rowsPerPage={data.per_page === 25 ? 25 : rowsPerPage}
             page={data.current_page - 1}
             backIconButtonProps={{
-              "aria-label": "Previous Page",
+              'aria-label': 'Previous Page',
             }}
             nextIconButtonProps={{
-              "aria-label": "Next Page",
+              'aria-label': 'Next Page',
             }}
             rowsPerPageOptions={[5, 10, 15, 25, 50, 100]}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
-            
           />
         </React.Fragment>
       )}

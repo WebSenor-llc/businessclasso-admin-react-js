@@ -3,12 +3,14 @@
 import { FuseAutoCompleteFormsy, TextFieldFormsy } from '@fuse/core/formsy';
 import FuseAnimate from '@fuse/core/FuseAnimate';
 // import { Button, Typography } from '@material-ui/core';
+import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { Button, Typography } from '@mui/material';
 import Formsy from 'formsy-react';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import { KeyboardDatePicker, MuiPickersUtilsProvider } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
+import { DatePicker } from '@mui/x-date-pickers';
 
 function TableFilter(props) {
   const [cols, setCols] = useState([]);
@@ -160,6 +162,8 @@ function TableFilter(props) {
     setFilters(queryArray);
   };
   const handleFromDateChange = (date) => {
+    console.log(date);
+    console.log(moment(date).format('YYYY-MM-DD 00:00:00'));
     setFromDate(date);
   };
 
@@ -337,7 +341,8 @@ function TableFilter(props) {
               </Typography>
             )}
             {date && typeof data.field.id !== 'undefined' && data.field.id === 'end_date' && (
-              <Typography className="mx-3 text-red-700 text-11">
+              <Typography clas
+              sName="mx-3 text-red-700 text-11">
                 *Date Format should be 'YYYY-MM-dd'
               </Typography>
             )}
@@ -361,29 +366,30 @@ function TableFilter(props) {
             )}
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
-            <MuiPickersUtilsProvider utils={DateFnsUtils}>
-              <KeyboardDatePicker
+              <DatePicker
                 margin="normal"
-                id="dob"
+                id="from"
                 className="mx-4 mt-8 mb-16"
                 label="From"
-                format="dd-MM-yyyy"
-                name="dob"
+                format="DD-MM-YYYY"
+                name="from"
                 value={selectedFromDate ? moment(selectedFromDate) : null}
                 onChange={handleFromDateChange}
                 KeyboardButtonProps={{
                   'aria-label': 'change date',
                 }}
                 inputVariant="outlined"
+                onError={(e)=> console.log(e) }
               />
 
-              <KeyboardDatePicker
+
+              <DatePicker
                 margin="normal"
-                id="dob"
+                id="to"
                 className="mx-4 mt-8 mb-16"
                 label="To"
-                format="dd-MM-yyyy"
-                name="dob"
+                format="DD-MM-YYYY"
+                name="to"
                 value={selectedToDate ? moment(selectedToDate) : null}
                 onChange={handleToDateChange}
                 KeyboardButtonProps={{
@@ -391,7 +397,6 @@ function TableFilter(props) {
                 }}
                 inputVariant="outlined"
               />
-            </MuiPickersUtilsProvider>
           </div>
         </Formsy>
       </FuseAnimate>
