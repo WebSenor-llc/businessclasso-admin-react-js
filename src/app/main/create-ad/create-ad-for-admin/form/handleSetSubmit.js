@@ -60,7 +60,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         link: '',
         quantity: data?.share_ad?.qty,
         amount: data?.share_ad?.amount,
-        ads_type: 'Postpaid',
+        ads_type: 'Prepaid',
         commission: data?.share_ad?.rate,
         commission_percentage: JSON.stringify(share_commission),
         primary_key: data?.share_ad?.primary_key
@@ -73,7 +73,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         link: '',
         quantity: 0,
         amount: 0,
-        ads_type: 'Postpaid',
+        ads_type: 'Prepaid',
         commission: 0,
         commission_percentage: null,
         primary_key: data?.support_type?.primary_key
@@ -92,7 +92,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         link: data?.action_one?.link,
         quantity: data?.action_one?.qty,
         amount: data?.action_one?.amount,
-        ads_type: 'Postpaid',
+        ads_type: 'Prepaid',
         commission: data?.action_one?.rate,
         commission_percentage: JSON.stringify(action_one_commission),
         primary_key: data?.action_one?.primary_key
@@ -111,7 +111,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         link: data?.action_two?.link,
         quantity: data?.action_two?.qty,
         amount: data?.action_two?.amount,
-        ads_type: 'Postpaid',
+        ads_type: 'Prepaid',
         commission: data?.action_two?.rate,
         commission_percentage: JSON.stringify(action_two_commission),
         primary_key: data?.action_two?.primary_key
@@ -130,7 +130,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         link: data?.action_three?.link,
         quantity: data?.action_three?.qty,
         amount: data?.action_three?.rate,
-        ads_type: 'Postpaid',
+        ads_type: 'Prepaid',
         commission: data?.action_three?.rate,
         commission_percentage: JSON.stringify(action_three_commission),
         primary_key: data?.action_three?.primary_key

@@ -124,8 +124,8 @@ function PaymentDialog({ show, setShow, data }) {
               </div>
             </div>
 
-            {data?.total_budget >
-              user?.wallet_balance && (
+            {parseFloat(data?.total_budget) >
+              parseFloat(user?.wallet_balance) && (
                 <div className="mt-4 text-red-600 text-center">
                   Insufficient Balance
                 </div>
@@ -143,8 +143,8 @@ function PaymentDialog({ show, setShow, data }) {
             color="secondary"
             disabled={
               loading ||
-                data?.total_budget >
-                user?.wallet_balance
+                parseFloat(data?.total_budget) >
+                parseFloat(user?.wallet_balance)
                 ? true
                 : false
             }
