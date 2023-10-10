@@ -91,6 +91,7 @@ function PrintingSizeForm() {
                         redirectUrl={`/apps/manage-printing/${category_id}/size/list`}
                         title={"Printing Size"}
                         loading={loading}
+                        id={size_id}
                     />
                 }
                 content={

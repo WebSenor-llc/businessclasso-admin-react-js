@@ -314,20 +314,21 @@ function ListTable(props) {
     _query.type = filter ? filter.type : '';
     setQuery(_query);
     setPdfQuery(_query);
-    console.log(filter, 'final query=======>>>', query);
-    if (props.resource === 'admin-user' || props.resource === 'admin-user?type=agent') {
-      await ApiService.getProjects(props.resource, props.resourceId ? props.resourceId : '')
-        .then((res) => {
-          if (res) {
-            if (props.hideRemovePlot) {
-              if (props.resource.search('getcustomerplot') === 0) {
-                if (res.data.length === 0) {
-                  props.hideRemovePlot(false);
-                } else {
-                  props.hideRemovePlot(true);
-                }
+    if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
+      await ApiService.getProjects(
+        props.resource,
+        props.resourceId ? props.resourceId : ""
+      ).then((res) => {
+        if (res) {
+          if (props.hideRemovePlot) {
+            if (props.resource.search("getcustomerplot") === 0) {
+              if (res.data.length === 0) {
+                props.hideRemovePlot(false);
+              } else {
+                props.hideRemovePlot(true);
               }
             }
+          }
 
             if (props.hideAgreementButton) {
               if (props.resource.search('getcustomerplot') === 0) {

@@ -67,7 +67,7 @@ function OccupationChildForm() {
         if (!subchild_id) {
             apiService.addMetaCategory(_form).then(res => {
                 if (res?.code == 200) {
-                    navigate(`/apps/meta-category/${type}/${id}/${occ_id}/list`)
+                    navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/list`)
                 }
             }).catch(error => console.log(error))
                 .finally(() => setLoading(false))
@@ -75,7 +75,7 @@ function OccupationChildForm() {
             _form.append('_method', "PUT")
             apiService.updateMetaCategory(subchild_id, _form).then(res => {
                 if (res?.code == 200) {
-                    navigate(`/apps/meta-category/${type}/${id}/${occ_id}/list`)
+                    navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/list`)
                 }
             }).catch(error => console.log(error))
                 .finally(() => setLoading(false))

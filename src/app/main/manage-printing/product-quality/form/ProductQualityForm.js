@@ -23,10 +23,10 @@ const schema = yup.object().shape({
 
 function ProductQualityForm() {
     const navigate = useNavigate();
-    const { product_id, category_id } = useParams()
-    const [loading, setLoading] = useState(false);
-    const [noDataFound, setNoDataFound] = useState(false);
     const [form, setForm] = useState([])
+    const [loading, setLoading] = useState(false);
+    const { product_id, category_id } = useParams()
+    const [noDataFound, setNoDataFound] = useState(false);
     const { handleSubmit, control, setValue, watch, formState: { errors } }
         = useForm({
             mode: 'onChange', defaultValues: {
@@ -106,6 +106,7 @@ function ProductQualityForm() {
                         redirectUrl={`/apps/manage-printing/${category_id}/product-quality/list`}
                         title={"Product Quality"}
                         loading={loading}
+                        id={product_id}
                     />
                 }
                 content={
