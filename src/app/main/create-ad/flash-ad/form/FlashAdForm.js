@@ -168,7 +168,7 @@ function FlashAdForm() {
             }
             data?.banners?.map((item, index) => {
                 if (!item?.banner_id) {
-                    _form.append(`ad_file[${index}]`, item);
+                    _form.append(`ad_file`, item);
                 }
             });
             other_platforms?.map((item, index) => {
