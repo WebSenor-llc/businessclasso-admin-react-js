@@ -124,7 +124,7 @@ function DraftAdList({ handleDuplicateAd }) {
                 />
             }
             viewRowData={
-                <Tooltip title="Duplicate Ad">
+                <Tooltip title="Repeat Ad">
                     <FileCopyOutlinedIcon
                         className="cursor-pointer text-gray-800"
                         onGetProps={handleDuplicateAd}

@@ -120,7 +120,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
                 resource={"advertisement?status=Publish"}
                 actionLength={2}
                 viewRowData={
-                    <Tooltip title="Duplicate Ad">
+                    <Tooltip title="Repeat Ad">
                         <FileCopyOutlinedIcon
                             className="cursor-pointer text-gray-800"
                             onGetProps={handleDuplicateAd}
@@ -145,7 +145,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
             >
                 <div className="p-5">
                     <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
-                    <MenuItem onClick={() => handleShowModal('Backout')}> Terminate </MenuItem>
+                    <MenuItem onClick={() => handleShowModal('Backout')}> Stop </MenuItem>
                     <MenuItem onClick={handleViewAnalytics}> View Analytics </MenuItem>
                 </div>
             </Popover>
@@ -155,7 +155,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
                 onClose={() => setShowModal(false)}
                 title={actionType == 'Pause'
                     ? "Pause ads campaign temporarily"
-                    : "Terminate ads campaign permanently"}
+                    : "Stop ads campaign permanently"}
                 content={<DialogForm setTabValue={setTabValue} modalData={modalData} setRefreshTable={setRefreshTable} setShowModal={setShowModal} actionType={actionType} />}
             />
         </>

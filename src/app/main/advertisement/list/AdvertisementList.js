@@ -63,8 +63,8 @@ function AdvertisementList() {
           <CommonActionModal
             open={showModal}
             onClose={() => setShowModal(false)}
-            title={"Duplicate Advertisement"}
-            content={"Are you sure you want to duplicate this Advertisement?"}
+            title={"Repeat Advertisement"}
+            content={"Are you sure you want to repeat this Advertisement?"}
             actions={
               <>
                 <Button

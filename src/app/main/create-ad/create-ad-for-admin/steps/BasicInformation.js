@@ -44,7 +44,7 @@ function BasicInformation({
       if (res?.code == 200) {
         const temp = []
         res?.data?.map(item => {
-          temp.push({ id: item?.name, label: item?.name, minimum_amount: item?.minimum_amount })
+          temp.push({ id: item?.name, label: item?.name == "Banners" ? "Double Banners" : item?.name, minimum_amount: item?.minimum_amount })
         })
         setAdTypeOptions(temp)
       }
