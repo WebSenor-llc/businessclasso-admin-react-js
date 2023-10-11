@@ -172,7 +172,6 @@ function FlashAdForm() {
                 }
             });
             other_platforms?.map((item, index) => {
-                if (item?.amount > 0) {
                     _form.append(
                         `advertising_platforms[${index}][action]`,
                         item?.action ? item?.action : item?.ads_type
@@ -217,7 +216,6 @@ function FlashAdForm() {
                             item?.primary_key
                         );
                     }
-                }
             });
 
             for (let i = 0; i < data?.selected_locations?.length; i++) {
