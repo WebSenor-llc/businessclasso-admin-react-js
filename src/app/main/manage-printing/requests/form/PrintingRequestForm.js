@@ -58,6 +58,7 @@ function PrintingRequestForm() {
                 setValue("quantity", res?.data?.quantity)
                 setValue("price", res?.data?.price)
                 setValue("description", res?.data?.description)
+                setValue("priting_color", { id: res?.data?.printing_color, label: res?.data?.printing_color })
                 setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
                 setValue("final_cost", res?.data?.final_cost)
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
@@ -247,6 +248,31 @@ function PrintingRequestForm() {
                                             disabled
                                             error={errors?.quantity || ""}
                                             helperText={errors?.quantity?.message || ""}
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    name="priting_color"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            className="mx-4 mt-8 mb-16"
+                                            onChange={(event, item) => {
+                                                onChange(item);
+                                            }}
+                                            value={value}
+                                            options={[]}
+                                            disabled
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label="Printing color"
+                                                    error={errors?.priting_color?.id || ""}
+                                                    helperText={errors?.priting_color?.id?.message || ""}
+                                                />
+                                            )}
                                         />
                                     )}
                                 />
