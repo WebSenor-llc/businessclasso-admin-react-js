@@ -1,5 +1,6 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Create } from "@mui/icons-material";
+import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
@@ -66,7 +67,7 @@ function OccupationChildList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
-    
+
     return (
         <FusePageCarded
             classes={{
@@ -90,11 +91,14 @@ function OccupationChildList() {
                     resource={`meta-category?parent_id=${occ_id}`}
                     isSubCategoryList={true}
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
                     actionLength={2}
                 />

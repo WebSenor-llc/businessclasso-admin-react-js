@@ -1,4 +1,4 @@
-import { IconButton } from "@mui/material";
+import { Button, IconButton } from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
@@ -106,11 +106,14 @@ function PrintingRequestList() {
                     onGetTableData={onGetTableData}
                     resource={"printing-request"}
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
                     isChat={
                         <IconButton IconButton className="mx-4">

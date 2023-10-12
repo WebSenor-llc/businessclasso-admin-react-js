@@ -2,7 +2,7 @@
 /* eslint-disable react/jsx-fragments */
 import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
 import { Create } from '@mui/icons-material';
-import { Tooltip } from '@mui/material';
+import { Button, Tooltip } from '@mui/material';
 import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
 import ListTable from 'app/shared-components/table/ListTable';
 import React, { useState } from 'react';
@@ -102,20 +102,26 @@ function VendorList(props) {
             onGetTableData={onGetTableData}
             resource="vendor"
             editRoleAction={
-              <Create
-                id="edit"
-                className="cursor-pointer text-gray-800"
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
                 onGetProps={pageEditProps}
-              />
+              >
+                Edit
+              </Button>
             }
             viewRowData={
-              <Tooltip title="Vendor Overview">
-                <RemoveRedEyeOutlinedIcon
-                  id="view"
-                  className="cursor-pointer text-gray-800"
+              <React.Fragment>
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
                   onGetProps={pageViewProps}
-                />
-              </Tooltip>
+                >
+                  View
+                </Button>
+              </React.Fragment>
             }
             actionLength={2}
           />

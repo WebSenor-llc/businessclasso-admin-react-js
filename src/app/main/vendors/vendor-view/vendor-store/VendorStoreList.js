@@ -1,14 +1,16 @@
-import { Card, CardContent, Typography,Dialog,
+import {
+  Card, CardContent, Typography, Dialog,
   DialogActions,
   DialogContent,
-  DialogContentText,Button,AppBar,Toolbar } from "@mui/material";
+  DialogContentText, Button, AppBar, Toolbar
+} from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { Create } from "@mui/icons-material";
 import { useNavigate, useParams } from "react-router-dom";
 import { Tooltip } from "@mui/material";
-import { useState } from "react";
+import React, { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -78,16 +80,16 @@ function VendorStoreList() {
     setOpenDeleteModal(true)
   }
 
-  function handleDelete(){
+  function handleDelete() {
     setLoading(true)
 
-    apiService.deleteRowData('vendor-store-delete',rowData?.store[0]?.id).then(res => {
-      if(res.data.code === 200){
+    apiService.deleteRowData('vendor-store-delete', rowData?.store[0]?.id).then(res => {
+      if (res.data.code === 200) {
         setLoading(false)
         store.dispatch(
           showMessage({ message: res.data.message, variant: "success" })
         );
-      }else if (res.code === 422) {
+      } else if (res.code === 422) {
         setLoading(false)
         setOpenDeleteModal(false);
         store.dispatch(
@@ -132,7 +134,7 @@ function VendorStoreList() {
             className="normal-case whitespace-no-wrap"
             variant="contained"
             color="secondary"
-            disabled={loading}  
+            disabled={loading}
           >
             Delete
           </Button>
@@ -164,31 +166,27 @@ function VendorStoreList() {
               onGetTableData={onGetTableData}
               resource={"vendor-store/" + vendor_id}
               editRoleAction={
-                <Create
-                  id="edit"
-                  className="cursor-pointer text-gray-800"
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
                   onGetProps={pageEditProps}
-                />
+                >
+                  Edit
+                </Button>
               }
               viewRowData={
-                <Tooltip title="Store Overview">
-                  <RemoveRedEyeOutlinedIcon
-                    id="view"
-                    className="cursor-pointer text-gray-800"
+                <React.Fragment>
+                  <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
                     onGetProps={pageViewProps}
-                  />
-                </Tooltip>
+                  >
+                    View
+                  </Button>
+                </React.Fragment>
               }
-              deleteRowDataAction={
-                <Tooltip title="Delete">
-                  <DeleteOutlineOutlinedIcon
-                    id="delete"
-                    className="cursor-pointer text-gray-800"
-                    onGetProps={pageDeleteProps}
-                  />
-                </Tooltip>
-              }
-              actionLength={3}
             />
           </div>
         </CardContent>

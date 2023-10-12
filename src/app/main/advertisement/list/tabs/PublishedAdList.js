@@ -1,6 +1,6 @@
-import { IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
+import { Button, IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
-import { useState } from "react";
+import React, { useState } from "react";
 import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
@@ -120,12 +120,16 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
                 resource={"advertisement?status=Publish"}
                 actionLength={2}
                 viewRowData={
-                    <Tooltip title="Repeat Ad">
-                        <FileCopyOutlinedIcon
-                            className="cursor-pointer text-gray-800"
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={handleDuplicateAd}
-                        />
-                    </Tooltip>
+                        >
+                            Repeat Ad
+                        </Button>
+                    </React.Fragment>
                 }
                 editRoleAction={
                     <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>

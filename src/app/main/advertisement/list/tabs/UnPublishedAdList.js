@@ -1,9 +1,9 @@
 import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
-import { Tooltip } from "@mui/material";
+import { Button, Tooltip } from "@mui/material";
 
 const cols = [
     {
@@ -97,21 +97,27 @@ function UnpublishedAdList({ handleDuplicateAd }) {
             onGetTableData={onGetTableData}
             resource={"vendor/advertisement?status=Unpublish"}
             editRoleAction={
-                <Create
-                    id="edit"
-                    className="cursor-pointer text-gray-800"
+                <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
                     onGetProps={pageEditProps}
-                />
+                >
+                    Edit
+                </Button>
             }
             viewRowData={
-                <Tooltip title="Repeat Ad">
-                    <FileCopyOutlinedIcon
-                        className="cursor-pointer text-gray-800"
+                <React.Fragment>
+                    <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
                         onGetProps={handleDuplicateAd}
-                    />
-                </Tooltip>
+                    >
+                        Repeat Ad
+                    </Button>
+                </React.Fragment>
             }
-            actionLength={2}
         />
     )
 }

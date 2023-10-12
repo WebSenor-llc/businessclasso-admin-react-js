@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
-import { IconButton } from "@mui/material"
+import { Button, IconButton } from "@mui/material"
 
 const cols = [
     {
@@ -92,11 +92,14 @@ function RequestedAdDesignList() {
                     onGetTableData={onGetTableData}
                     resource={"ad-design-request"}
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
                     isChat={
                         <IconButton className="mx-4">

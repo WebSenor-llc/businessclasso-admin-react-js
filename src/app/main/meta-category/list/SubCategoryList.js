@@ -1,9 +1,9 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { Create } from "@mui/icons-material"
-import { Tooltip } from "@mui/material"
+import { Button, Tooltip } from "@mui/material"
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import ListTable from "app/shared-components/table/ListTable"
-import { useState } from "react"
+import React, { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 
@@ -107,20 +107,26 @@ function SubCategoryList() {
                     resource={`meta-category?metatype=${type}&parent_id=${id}`}
                     isSubCategoryList={true}
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
                     viewRowData={
-                        <Tooltip title="View Child Category">
-                            <RemoveRedEyeOutlinedIcon
-                                id="view"
-                                className="cursor-pointer text-gray-800"
+                        <React.Fragment>
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
                                 onGetProps={pageViewProps}
-                            />
-                        </Tooltip>
+                            >
+                                View
+                            </Button>
+                        </React.Fragment>
                     }
                     actionLength={2}
                 />
