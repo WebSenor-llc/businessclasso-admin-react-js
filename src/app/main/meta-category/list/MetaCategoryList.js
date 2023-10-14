@@ -3,7 +3,7 @@ import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import { Button } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 
 const cols = [
   {
@@ -45,6 +45,9 @@ function MetaCategoryList() {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const [searchedValue, setSearchedValue] = useState('')
+  const [debounceTimeout, setDebounceTimeout] = useState(null);
+  const [refreshTable, setRefreshTable] = useState(false)
 
   function pageEditProps(rowData) {
     navigate(`/apps/meta-category/form/${rowData?.id}`);
@@ -62,6 +65,18 @@ function MetaCategoryList() {
     setTableData(childData);
   };
 
+  const handleSearchMetacategory = (e) => {
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout)
+    }
+    setDebounceTimeout(
+      setTimeout(() => {
+        setSearchedValue(e.target.value)
+        setRefreshTable(true)
+      }, 1000)
+    )
+  }
+
   return (
     <FusePageCarded
       classes={{
@@ -77,35 +92,50 @@ function MetaCategoryList() {
         />
       }
       content={
-        <ListTable
-          propsFilter={true}
-          cols={cols}
-          isCategories={true}
-          onGetTableData={onGetTableData}
-          resource={`meta-category?parent_type=parent`}
-          editRoleAction={
-            <Button
-              size="small"
-              color="secondary"
-              variant="contained"
-              onGetProps={pageEditProps}
-            >
-              Edit
-            </Button>
-          }
-          viewRowData={
-            <React.Fragment>
+        <div className="px-6">
+          <div className="flex items-center gap-10 p-10 justify-center">
+            <TextField
+              label="Search here"
+              type="text"
+              variant="outlined"
+              className="w-full"
+              onChange={handleSearchMetacategory}
+            />
+          </div>
+
+          <ListTable
+            propsFilter={true}
+            cols={cols}
+            isCategories={true}
+            onGetTableData={onGetTableData}
+            resource={`meta-category?parent_type=parent`}
+            advanceSearch={searchedValue}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
+            editRoleAction={
               <Button
                 size="small"
                 color="secondary"
                 variant="contained"
-                onGetProps={pageViewProps}
+                onGetProps={pageEditProps}
               >
-                View
+                Edit
               </Button>
-            </React.Fragment>
-          }
-        />
+            }
+            viewRowData={
+              <React.Fragment>
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
+                  onGetProps={pageViewProps}
+                >
+                  View
+                </Button>
+              </React.Fragment>
+            }
+          />
+        </div>
       }
     />
   );

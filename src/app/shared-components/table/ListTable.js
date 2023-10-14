@@ -305,6 +305,7 @@ function ListTable(props) {
     let _query = query;
 
     _query.page = page;
+    _query.search=props?.advanceSearch || '';
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
     _query.sortBy = _sortBy ? _sortBy : '';
     _query.descending = descending ? descending : false;
@@ -523,6 +524,14 @@ function ListTable(props) {
       props.resetRefresh(false);
     }
   }, [props.isRefresh]);
+
+  useEffect(() => {
+    if (props.isRefresh) {
+      getTableData(1);
+      props.resetRefresh(false);
+    }
+  }, [props.isRefresh]);
+  
   let newSelected = [];
 
   function handleCheck(event, id) {

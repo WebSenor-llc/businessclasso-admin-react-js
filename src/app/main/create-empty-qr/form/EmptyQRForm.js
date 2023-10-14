@@ -11,8 +11,13 @@ import * as yup from "yup"
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
 
 const schema = yup.object().shape({
+    agent: yup.object({
+        id: yup.string().required("Agent is required."),
+        label: yup.string().required("Agent is required.")
+    }),
     total_qr: yup.string().required("Number of QR is required.")
         .test('is-not-zero', "Number of QR should greater than zero.",
             value => value != '0'
@@ -27,12 +32,17 @@ function EmptyQRForm() {
     const { handleSubmit, control, formState: { errors } }
         = useForm({
             mode: 'onChange',
-            resolver: yupResolver(schema)
+            resolver: yupResolver(schema),
+            defaultValues: { agent: { id: '', label: '' } },
         })
 
     const onSubmit = (data) => {
         setLoading(true)
-        apiService.createQr(data).then(res => {
+        const payload = {
+            promoter_id: data?.agent?.id,
+            total_qr: data?.total_qr
+        }
+        apiService.createQr(payload).then(res => {
             if (res?.code == 200) {
                 store.dispatch(
                     showMessage({ message: 'QR created successfully', variant: 'success' })
@@ -67,22 +77,41 @@ function EmptyQRForm() {
                         <FuseLoading />
                     ) : (
                         <div className="p-16 sm:p-24 max-w-3xl">
-                            <Controller
-                                name="total_qr"
-                                defaultValue=""
-                                control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        className="mx-4 mt-8 mb-16 w-full"
-                                        type="number"
-                                        name="total_qr"
-                                        label="Number of QR"
-                                        error={errors?.total_qr?.message || ""}
-                                        helperText={errors?.total_qr?.message || ""}
-                                    />
-                                )}
-                            />
+                            <div className="grid gap-20">
+                                <Controller
+                                    name="agent"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <DropdownPagination
+                                            label={"Agent"}
+                                            onChange={(event, item) => {
+                                                onChange(item);
+                                            }}
+                                            value={value}
+                                            resource="promoter-list"
+                                            errors={Boolean(errors?.agent?.id)}
+                                            helperText={errors?.agent?.id?.message}
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    name="total_qr"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            type="number"
+                                            name="total_qr"
+                                            label="Number of QR"
+                                            error={errors?.total_qr?.message || ""}
+                                            helperText={errors?.total_qr?.message || ""}
+                                        />
+                                    )}
+                                />
+                            </div>
                         </div>
                     )
                 }

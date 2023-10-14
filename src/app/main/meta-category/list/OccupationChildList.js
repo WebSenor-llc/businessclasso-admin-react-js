@@ -1,6 +1,6 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Create } from "@mui/icons-material";
-import { Button } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
@@ -55,6 +55,9 @@ function OccupationChildList() {
     const { id, type, occ_id, subchild } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const [searchedValue, setSearchedValue] = useState('')
+    const [debounceTimeout, setDebounceTimeout] = useState(null);
+    const [refreshTable, setRefreshTable] = useState(false)
 
     function pageEditProps(rowData) {
         navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/${rowData?.id}/form`);
@@ -67,6 +70,18 @@ function OccupationChildList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
+
+    const handleSearchMetacategory = (e) => {
+        if (debounceTimeout) {
+            clearTimeout(debounceTimeout)
+        }
+        setDebounceTimeout(
+            setTimeout(() => {
+                setSearchedValue(e.target.value)
+                setRefreshTable(true)
+            }, 1000)
+        )
+    }
 
     return (
         <FusePageCarded
@@ -83,25 +98,39 @@ function OccupationChildList() {
                 />
             }
             content={
-                <ListTable
-                    propsFilter={true}
-                    cols={cols}
-                    isCategories={true}
-                    onGetTableData={onGetTableData}
-                    resource={`meta-category?parent_id=${occ_id}`}
-                    isSubCategoryList={true}
-                    editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
-                    }
-                    actionLength={2}
-                />
+                <div>
+                    <div className="flex items-center gap-10 p-10 justify-center">
+                        <TextField
+                            label="Search here"
+                            type="text"
+                            variant="outlined"
+                            className="w-full"
+                            onChange={handleSearchMetacategory}
+                        />
+                    </div>
+
+                    <ListTable
+                        propsFilter={true}
+                        cols={cols}
+                        isCategories={true}
+                        onGetTableData={onGetTableData}
+                        resource={`meta-category?parent_id=${occ_id}`}
+                        isSubCategoryList={true}
+                        advanceSearch={searchedValue}
+                        isRefresh={refreshTable}
+                        resetRefresh={setRefreshTable}
+                        editRoleAction={
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        }
+                    />
+                </div>
             }
         />
     )
