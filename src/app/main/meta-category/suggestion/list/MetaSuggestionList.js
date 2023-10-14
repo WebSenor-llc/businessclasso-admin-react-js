@@ -1,0 +1,74 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import ListTable from "app/shared-components/table/ListTable";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+
+const cols = [
+    {
+        id: "name",
+        align: "left",
+        disablePadding: false,
+        label: "Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "type",
+        align: "left",
+        disablePadding: false,
+        label: "Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Created At",
+        sort: false,
+        showInFilter: true,
+    }
+]
+
+function MetaSuggestionList() {
+    const navigate = useNavigate();
+    const [permission, setPermission] = useState(false);
+    const [tableData, setTableData] = useState(null);
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Meta Category Suggestions"}
+                    action={"/apps/meta-category/form"}
+                    metaCategoryForm
+                />
+            }
+            content={
+                <ListTable
+                    propsFilter={true}
+                    cols={cols}
+                    isCategories={true}
+                    onGetTableData={onGetTableData}
+                    resource={"meta-suggestions-list"}
+                />
+            }
+        />
+    )
+}
+
+export default MetaSuggestionList

@@ -2,6 +2,7 @@ import SubCategoryForm from "./form/SubCategoryForm";
 import SubCategoryList from "./list/SubCategoryList";
 import OccupationChildList from "./list/OccupationChildList"
 import OccupationChildForm from "./form/OccupationChildForm";
+import MetaSuggestionList from "./suggestion/list/MetaSuggestionList";
 const { default: MetaCategoryForm } = require("./form/MetaCategoryForm");
 const { default: MetaCategoryList } = require("./list/MetaCategoryList");
 
@@ -48,6 +49,10 @@ const MetaCategoryConfig = {
         {
             path: '/apps/meta-category/:type/:subchild/:id/:occ_id/:subchild_id/form',
             element: <OccupationChildForm />
+        },
+        {
+            path: '/apps/meta-category/suggestions/list',
+            element: <MetaSuggestionList />
         }
     ],
 };

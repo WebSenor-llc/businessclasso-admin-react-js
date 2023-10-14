@@ -1,11 +1,9 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import { Button, Tooltip } from "@mui/material";
+import { Button } from "@mui/material";
 
 const cols = [
   {
