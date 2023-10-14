@@ -1,5 +1,6 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Create } from "@mui/icons-material";
+import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -80,11 +81,14 @@ function PrintingSizeList() {
                     onGetTableData={onGetTableData}
                     resource={"printing-size?id=" + category_id}
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
                 />
             }

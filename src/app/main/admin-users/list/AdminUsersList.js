@@ -4,6 +4,7 @@ import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useNavigate } from "react-router-dom"
+import { Button } from "@mui/material";
 
 const cols = [
   {
@@ -92,11 +93,14 @@ function AdminUsersList(props) {
             onGetTableData={onGetTableData}
             resource={"admin-user"}
             editRoleAction={
-              <Create
-                id="edit"
-                className="cursor-pointer text-gray-800"
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
                 onGetProps={pageEditProps}
-              />
+              >
+                Edit
+              </Button>
             }
             actionLength={2}
           />

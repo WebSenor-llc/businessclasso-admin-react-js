@@ -358,24 +358,6 @@ const navigationConfig = [
             url: "/apps/advertisement/list",
           },
           {
-            id: "advertisement.rprt",
-            title: "Reported Ads",
-            type: "item",
-            url: "/apps/reported-ad/list",
-          },
-          {
-            id: "advertisement.hide",
-            title: "Hide Review",
-            type: "item",
-            url: "/apps/hide-review/list",
-          },
-          {
-            id: "advertisement.history",
-            title: "Ad History",
-            type: "item",
-            url: "/apps/ad-history/list",
-          },
-          {
             id: "advertisement.ad-design",
             title: "Requested Ad Design",
             type: "item",

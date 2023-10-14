@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import { Tooltip } from "@mui/material";
+import { Button, Tooltip } from "@mui/material";
 
 const cols = [
   {
@@ -65,46 +65,51 @@ function MetaCategoryList() {
   };
 
   return (
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-            <CommonListHeader
-              title={"Meta Category"}
-              action={"/apps/meta-category/form"}
-              metaCategoryForm
-            />
-        }
-        content={
-          <ListTable
-            propsFilter={true}
-            cols={cols}
-            isCategories={true}
-            onGetTableData={onGetTableData}
-            resource={`meta-category?parent_type=parent`}
-            editRoleAction={
-              <Create
-                id="edit"
-                className="cursor-pointer text-gray-800"
-                onGetProps={pageEditProps}
-              />
-            }
-            viewRowData={
-              <Tooltip title="View Child Category">
-                <RemoveRedEyeOutlinedIcon
-                  id="view"
-                  className="cursor-pointer text-gray-800"
-                  onGetProps={pageViewProps}
-                />
-              </Tooltip>
-            }
-            actionLength={2}
-          />
-        }
-      />
+    <FusePageCarded
+      classes={{
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+      }}
+      header={
+        <CommonListHeader
+          title={"Meta Category"}
+          action={"/apps/meta-category/form"}
+          metaCategoryForm
+        />
+      }
+      content={
+        <ListTable
+          propsFilter={true}
+          cols={cols}
+          isCategories={true}
+          onGetTableData={onGetTableData}
+          resource={`meta-category?parent_type=parent`}
+          editRoleAction={
+            <Button
+              size="small"
+              color="secondary"
+              variant="contained"
+              onGetProps={pageEditProps}
+            >
+              Edit
+            </Button>
+          }
+          viewRowData={
+            <React.Fragment>
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={pageViewProps}
+              >
+                View
+              </Button>
+            </React.Fragment>
+          }
+        />
+      }
+    />
   );
 }
 
