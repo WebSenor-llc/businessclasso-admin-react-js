@@ -83,7 +83,7 @@ function AgentList() {
                     propsFilter={true}
                     cols={cols}
                     onGetTableData={onGetTableData}
-                    resource={"admin-user?type=agent"}
+                    resource={"promoter-list"}
                     editRoleAction={
                         <Create
                             id="edit"

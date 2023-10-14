@@ -4,6 +4,8 @@ import FuseLayout from '@fuse/core/FuseLayout';
 import FuseTheme from '@fuse/core/FuseTheme';
 import { SnackbarProvider } from 'notistack';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment'
+
 
 import { useSelector } from 'react-redux';
 import rtlPlugin from 'stylis-plugin-rtl';
@@ -48,7 +50,8 @@ const App = () => {
 
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>
-					<LocalizationProvider utils={AdapterDayjs}>
+    <LocalizationProvider dateAdapter={AdapterMoment}>
+           
 
       <FuseTheme theme={mainTheme} direction={langDirection}>
         <AuthProvider>
