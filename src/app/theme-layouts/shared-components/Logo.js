@@ -20,7 +20,7 @@ function Logo() {
     <Root className="flex items-center">
       <img
         className="logo-icon w-32 h-32"
-        src="assets/images/logo/Logo.png"
+        src="assets/images/logo/Logo.svg"
         alt="logo"
       />
     </Root>
