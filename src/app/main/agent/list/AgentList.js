@@ -95,7 +95,9 @@ function AgentList() {
                             Edit
                         </Button>
                     }
-                    actionLength={2}
+                    isDeletable={true}
+                    deleteResource="promoter-delete/"
+                    deleteMethod="get"
                 />
             }
             innerScroll

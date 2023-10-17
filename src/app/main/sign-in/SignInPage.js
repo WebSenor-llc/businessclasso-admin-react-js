@@ -16,6 +16,7 @@ import { useDispatch } from "react-redux";
 import { CircularProgress } from "@mui/material";
 import JwtService from "src/app/services/jwtService";
 import { setUser } from "app/store/userSlice";
+import OneSignal from "react-onesignal";
 
 /**
  * Form Validation Schema
@@ -54,6 +55,10 @@ function SignInPage() {
 
     JwtService.signInWithEmailAndPassword(email, password)
       .then((user) => {
+        OneSignal.login(user?.uuid)
+        setTimeout(() => {
+          window.location.reload()
+        }, 1000)
         dispatch(setUser(user));
         return dispatch(loginSuccess());
       })

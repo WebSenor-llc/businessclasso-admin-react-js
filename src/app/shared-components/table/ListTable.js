@@ -55,6 +55,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { TablePagination } from '@mui/material';
+import http from 'src/utils/http';
 function ListTable(props) {
   // const dispatch = useDispatch();
 
@@ -760,7 +761,7 @@ function ListTable(props) {
     } else if (type == 'chat') {
       props?.isChat?.props?.children?.props?.onGetProps(rowData);
     } else if (type === 'delete-row-data') {
-      props.deleteRowDataAction.props.children.props.onGetProps(rowData);
+      props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
     } else if (type == 'more-options') {
@@ -1465,6 +1466,23 @@ function ListTable(props) {
       </React.Fragment>
     );
   };
+
+  const deleteRowData = async (rowData) => {
+    setLoading(true);
+    if (props?.deleteMethod == 'get') {
+      http.get(props?.deleteResource + rowData?.id).then(res => {
+        if(res?.code ==200){
+          getTableData(1)
+          store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
+        }else{
+          console.log(res)
+          store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
+        }
+      }).finally(() => setLoading(false))
+    } else {
+      // http.delete(props?.delete)
+    }
+  }
 
   const deleteRowDataAction = (data) => {
     return (
@@ -3199,9 +3217,19 @@ function ListTable(props) {
                                                       <span className="ml-3">{viewRowData(n)}</span>
                                                     )}
 
-                                                    <span className="ml-3">
-                                                      {deleteRowDataAction(n)}
-                                                    </span>
+                                                    {props?.isDeletable && (
+                                                      <span className="ml-3">
+                                                      <Button
+                                                          size="small"
+                                                          color="error"
+                                                          variant="contained"
+                                                          onClick={() => deleteRowData(n)}
+                                                      >
+                                                          Delete
+                                                      </Button>
+                                                        {/* {deleteRowDataAction(n)} */}
+                                                      </span>
+                                                    )}
 
                                                     {value?.enach_reg && (
                                                       <React.Fragment>

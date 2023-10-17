@@ -20,6 +20,9 @@ import FuseAuthorization from '@fuse/core/FuseAuthorization';
 import settingsConfig from 'app/configs/settingsConfig';
 import withAppProviders from './withAppProviders';
 import { AuthProvider } from './auth/AuthContext';
+import OneSignal from 'react-onesignal';
+import AppConfig from 'src/utils/appConfig';
+import { useEffect } from 'react';
 
 
 // import axios from 'axios';
@@ -48,34 +51,44 @@ const App = () => {
   const langDirection = useSelector(selectCurrentLanguageDirection);
   const mainTheme = useSelector(selectMainTheme);
 
+  const runOneSignal = async () => {
+    await OneSignal.init({
+      appId: AppConfig.oneSignalAppId,
+      allowLocalhostAsSecureOrigin: true
+    });
+    OneSignal.Slidedown.promptPush()
+  }
+
+  useEffect(() => {
+    runOneSignal()
+  }, [])
+
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>
-    <LocalizationProvider dateAdapter={AdapterMoment}>
-           
-
-      <FuseTheme theme={mainTheme} direction={langDirection}>
-        <AuthProvider>
-          <BrowserRouter>
-            <FuseAuthorization
-              userRole={user.role}
-              loginRedirectUrl={settingsConfig.loginRedirectUrl}
-            >
-              <SnackbarProvider
-                maxSnack={5}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'right',
-                }}
-                classes={{
-                  containerRoot: 'bottom-0 right-0 mb-52 md:mb-68 mr-8 lg:mr-80 z-99',
-                }}
+      <LocalizationProvider dateAdapter={AdapterMoment}>
+        <FuseTheme theme={mainTheme} direction={langDirection}>
+          <AuthProvider>
+            <BrowserRouter>
+              <FuseAuthorization
+                userRole={user.role}
+                loginRedirectUrl={settingsConfig.loginRedirectUrl}
               >
-                <FuseLayout layouts={themeLayouts} />
-              </SnackbarProvider>
-            </FuseAuthorization>
-          </BrowserRouter>
-        </AuthProvider>
-      </FuseTheme>
+                <SnackbarProvider
+                  maxSnack={5}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                  }}
+                  classes={{
+                    containerRoot: 'bottom-0 right-0 mb-52 md:mb-68 mr-8 lg:mr-80 z-99',
+                  }}
+                >
+                  <FuseLayout layouts={themeLayouts} />
+                </SnackbarProvider>
+              </FuseAuthorization>
+            </BrowserRouter>
+          </AuthProvider>
+        </FuseTheme>
       </LocalizationProvider>
     </CacheProvider>
   );
