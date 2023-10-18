@@ -57,15 +57,15 @@ function SubCategoryList() {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [searchedValue, setSearchedValue] = useState('')
-    const [debounceTimeout, setDebounceTimeout] = useState(null);
     const [refreshTable, setRefreshTable] = useState(false)
+    const [debounceTimeout, setDebounceTimeout] = useState(null);
 
     function pageEditProps(rowData) {
         navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/form`);
     }
 
     function pageViewProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${rowData?.name}/${id}/${rowData?.id}/list`);
+        navigate(`/apps/meta-category/${type}/${id}/${rowData?.name}/${rowData?.id}/list`)
     }
 
     const checkPermission = (childData) => {
@@ -134,7 +134,6 @@ function SubCategoryList() {
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
-                        isSubCategoryList={true}
                         editRoleAction={
                             <Button
                                 size="small"

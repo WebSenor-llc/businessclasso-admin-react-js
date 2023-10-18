@@ -1,8 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import { Button, TextField } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -50,17 +49,17 @@ const cols = [
     },
 ]
 
-function OccupationChildList() {
+function GrandChildList() {
     const navigate = useNavigate()
-    const { id, type, occ_id, subchild } = useParams()
+    const { parent_id, type, child_name, child_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [searchedValue, setSearchedValue] = useState('')
-    const [debounceTimeout, setDebounceTimeout] = useState(null);
     const [refreshTable, setRefreshTable] = useState(false)
+    const [debounceTimeout, setDebounceTimeout] = useState(null);
 
     function pageEditProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/${rowData?.id}/form`);
+        navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form/${rowData?.id}`);
     }
 
     const checkPermission = (childData) => {
@@ -92,13 +91,13 @@ function OccupationChildList() {
             }}
             header={
                 <CommonListHeader
-                    title={subchild}
-                    action={`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/form`}
-                    redirectUrl={`/apps/meta-category/${type}/${id}/list`}
+                    title={child_name}
+                    action={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form`}
+                    redirectUrl={`/apps/meta-category/${type}/${parent_id}/list`}
                 />
             }
             content={
-                <div>
+                <div className="px-6">
                     <div className="flex items-center gap-10 p-10 justify-center">
                         <TextField
                             label="Search here"
@@ -114,8 +113,7 @@ function OccupationChildList() {
                         cols={cols}
                         isCategories={true}
                         onGetTableData={onGetTableData}
-                        resource={`meta-category?parent_id=${occ_id}`}
-                        isSubCategoryList={true}
+                        resource={`meta-category?metatype=${type}&parent_id=${child_id}`}
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
@@ -136,4 +134,4 @@ function OccupationChildList() {
     )
 }
 
-export default OccupationChildList
+export default GrandChildList

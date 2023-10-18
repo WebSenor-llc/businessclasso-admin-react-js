@@ -3206,16 +3206,13 @@ function ListTable(props) {
 
                                                     {moreOptions(n)}
 
-                                                    {props?.isSubCategoryList &&
-                                                      n?.type == 'occupation' && (
                                                         <span className="ml-3">
                                                           {viewRowData(n)}
                                                         </span>
-                                                      )}
 
-                                                    {!props?.isSubCategoryList && (
+                                                    {/* {!props?.isSubCategoryList && (
                                                       <span className="ml-3">{viewRowData(n)}</span>
-                                                    )}
+                                                    )} */}
 
                                                     {props?.isDeletable && (
                                                       <span className="ml-3">
