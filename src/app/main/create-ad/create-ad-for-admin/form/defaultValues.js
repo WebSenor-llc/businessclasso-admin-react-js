@@ -1,5 +1,7 @@
 export const defaultValues = {
     isVote: false,
+    question: '',
+    answers: [{ option: '' }, { option: '' }],
     minimum_amount: '',
     showEarnCommission: false,
     showMaxDayLimit: false,

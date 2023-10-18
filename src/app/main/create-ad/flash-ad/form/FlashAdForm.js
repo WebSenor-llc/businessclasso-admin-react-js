@@ -271,7 +271,6 @@ function FlashAdForm() {
                     }
                 }
             }
-
             if (!flash_ad_id) {
                 apiService
                     .createAdvertisement(_form)

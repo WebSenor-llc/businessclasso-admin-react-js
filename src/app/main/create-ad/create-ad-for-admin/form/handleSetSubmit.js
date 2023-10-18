@@ -137,6 +137,22 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     }
     other_platforms.push(action_three_platform)
 
+    if (data?.isVote) {
+        const vote_platform = {
+            action: "vote",
+            platform_name: "vote",
+            link: "",
+            quantity: 0,
+            amount: 0,
+            ads_type: "Postpaid",
+            commission_percentage: 0,
+            primary_key: data?.isVote_primary_key,
+            polling_title: data?.question,
+            polling_options: data?.answers
+        }
+        other_platforms.push(vote_platform)
+    }
+
     if (event.nativeEvent.submitter.name == "draft") {
         _form.append("status", "Draft");
     } else {
@@ -261,19 +277,36 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     }
 
     other_platforms?.map((item, index) => {
-        if (item?.amount > 0) {
+        if (item?.amount > 0 || item?.action == 'vote') {
             _form.append(`advertising_platforms[${index}][link]`, item?.link);
             _form.append(`advertising_platforms[${index}][action]`, item?.action);
             _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
             _form.append(`advertising_platforms[${index}][ads_type]`, item?.ads_type);
             _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
-            _form.append(`advertising_platforms[${index}][commission]`, item?.commission)
+            _form.append(`advertising_platforms[${index}][commission]`, item?.commission || 0)
             _form.append(`advertising_platforms[${index}][platform_name]`, item?.platform_name);
             _form.append(`advertising_platforms[${index}][commission_percentage]`, item?.commission_percentage);
+            if (item?.action == 'vote') {
+                const json_polling_options = JSON.stringify(item?.polling_options)
+                if (item?.polling_options) {
+                    _form.append(
+                        `advertising_platforms[${index}][polling_options]`,
+                        json_polling_options
+                    );
+                }
+                if (item?.polling_title) {
+                    _form.append(
+                        `advertising_platforms[${index}][polling_title]`,
+                        item?.polling_title
+                    );
+                }
+                _form.append(
+                    `advertising_platforms[${index}][advertising_platforms_id]`, data?.isVote_primary_key
+                );
+            }
             if (item?.primary_key) {
                 _form.append(
-                    `advertising_platforms[${index}][advertising_platforms_id]`,
-                    item?.primary_key
+                    `advertising_platforms[${index}][advertising_platforms_id]`, item?.primary_key
                 );
             }
         }

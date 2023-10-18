@@ -1,6 +1,8 @@
 
 export const defaultValues = {
     isVote: false,
+    question: '',
+    answers: [{ option: '' }, { option: '' }],
     showEarnCommission: false,
     showMaxDayLimit: false,
     max_day_type: "input",

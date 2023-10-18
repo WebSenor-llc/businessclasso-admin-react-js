@@ -132,6 +132,9 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     if (vote_data?.action_type) {
         setValue("isVote", true);
         setValue("isVote_primary_key", vote_data?.id);
+        setValue("question", vote_data?.polling_title)
+        const parsed_options = JSON.parse(vote_data?.polling_options)
+        setValue("answers", parsed_options)
     }
 
     const view_ad = data?.ads_commission?.find(
