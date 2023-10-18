@@ -44,7 +44,9 @@ function MaterialQualityForm() {
     }
 
     useEffect(() => {
-        getMaterialQualityData()
+        if (material_id) {
+            getMaterialQualityData()
+        }
     }, [])
 
     const onSubmit = (data) => {
