@@ -3200,7 +3200,10 @@ function ListTable(props) {
                                                       </React.Fragment>
                                                     )}
 
-                                                    {editRole(n)}
+                                                    {!props?.isPringingRequest && editRole(n)}
+
+                                                    {props?.isPringingRequest && n?.status != 'Cancel'
+                                                    && (editRole(n))}
 
                                                     {chatInitiate(n)}
 

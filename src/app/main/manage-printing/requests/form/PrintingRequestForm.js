@@ -39,6 +39,7 @@ function PrintingRequestForm() {
                 finalSamples: [],
                 isUploadSample: false,
                 isFinalSample: false,
+                isCancelled: false
             },
             resolver: yupResolver(PrintingRequestSchema)
         })
@@ -66,6 +67,9 @@ function PrintingRequestForm() {
                 }
                 if (res?.data?.status == 'Complete_Payment') {
                     setValue("isFinalSample", true)
+                }
+                if (res?.data?.status == 'Cancel') {
+                    setValue("isCancelled", true)
                 }
                 const temp = []
                 res?.data?.images?.map(item => temp.push(item?.image_src))
@@ -335,7 +339,7 @@ function PrintingRequestForm() {
                                                         ? [{ id: 'Delivered', label: "Delivered" }]
                                                         : status_options
                                             }
-                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
+                                            disabled={watch("isUploadSample") || watch("isFinalSample") || watch("isCancelled") ? true : false}
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
@@ -359,7 +363,7 @@ function PrintingRequestForm() {
                                             label="Final Cost"
                                             type="number"
                                             variant="outlined"
-                                            disabled={(watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered') ? true : false}
+                                            disabled={(watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered' || watch("isCancelled")) ? true : false}
                                             error={errors?.final_cost || ""}
                                             helperText={errors?.final_cost?.message || ""}
                                         />
