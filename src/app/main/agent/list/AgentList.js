@@ -1,5 +1,6 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { Create } from "@mui/icons-material"
+import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react"
 import { useNavigate } from "react-router-dom"
@@ -83,15 +84,20 @@ function AgentList() {
                     propsFilter={true}
                     cols={cols}
                     onGetTableData={onGetTableData}
-                    resource={"admin-user?type=agent"}
+                    resource={"promoter-list"}
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
-                    actionLength={2}
+                    isDeletable={true}
+                    deleteResource="promoter-delete/"
+                    deleteMethod="get"
                 />
             }
             innerScroll

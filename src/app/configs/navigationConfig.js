@@ -79,7 +79,7 @@ const navigationConfig = [
         title: "Vendors",
         type: "collapse",
         icon: "heroicons-outline:users",
-        children:[
+        children: [
           {
             id: "users.vendors",
             title: "Dashboard",
@@ -101,21 +101,21 @@ const navigationConfig = [
         title: "Customers",
         type: "collapse",
         icon: "heroicons-outline:user-group",
-        children:[
+        children: [
           {
             id: "users.customers",
             title: "Dashboard",
             type: "item",
             // icon: "heroicons-outline:user-group",
             url: "/apps/customer/dashboard",
-           },
+          },
           {
             id: "users.customers",
             title: "Customers",
             type: "item",
             // icon: "heroicons-outline:user-group",
             url: "/apps/customer/list",
-           }
+          }
         ]
       },
     ],
@@ -132,20 +132,20 @@ const navigationConfig = [
     icon: "",
     translate: "ACTIVE USERS",
     children: [
-          {
-            id: "users.dashboard",
-            title: "Dashboard",
-            type: "item",
-            icon: "heroicons-outline:chart-bar",
-            url: "/apps/active-users/dashboard",
-          },
-          {
-            id: "users.list",
-            title: "Active Users",
-            type: "item",
-            icon: "heroicons-outline:user",
-            url: "/apps/active-users/list",
-          },
+      {
+        id: "users.dashboard",
+        title: "Dashboard",
+        type: "item",
+        icon: "heroicons-outline:chart-bar",
+        url: "/apps/active-users/dashboard",
+      },
+      {
+        id: "users.list",
+        title: "Active Users",
+        type: "item",
+        icon: "heroicons-outline:user",
+        url: "/apps/active-users/list",
+      },
     ]
   },
   {
@@ -160,20 +160,20 @@ const navigationConfig = [
     icon: "",
     translate: "SAVINGS",
     children: [
-          {
-            id: "savings.dashboard",
-            title: "Dashboard",
-            type: "item",
-            icon: "heroicons-outline:chart-bar",
-            url: "/apps/savings/dashboard",
-          },
-          {
-            id: "savings.dashboard",
-            title: "Savings",
-            type: "item",
-            icon: "heroicons-outline:currency-bangladeshi",
-            url: "/apps/savings/list",
-          },
+      {
+        id: "savings.dashboard",
+        title: "Dashboard",
+        type: "item",
+        icon: "heroicons-outline:chart-bar",
+        url: "/apps/savings/dashboard",
+      },
+      {
+        id: "savings.dashboard",
+        title: "Savings",
+        type: "item",
+        icon: "heroicons-outline:currency-bangladeshi",
+        url: "/apps/savings/list",
+      },
     ]
   },
   {
@@ -188,20 +188,20 @@ const navigationConfig = [
     icon: "",
     translate: "CASHBACK",
     children: [
-          {
-            id: "cashback.dashboard",
-            title: "Dashboard",
-            type: "item",
-            icon: "heroicons-outline:chart-bar",
-            url: "/apps/cash-back/dashboard",
-          },
-          {
-            id: "cashback.dashboard",
-            title: "Cashback",
-            type: "item",
-            icon: "heroicons-outline:currency-bangladeshi",
-            url: "/apps/cashback/list",
-          },
+      {
+        id: "cashback.dashboard",
+        title: "Dashboard",
+        type: "item",
+        icon: "heroicons-outline:chart-bar",
+        url: "/apps/cash-back/dashboard",
+      },
+      {
+        id: "cashback.dashboard",
+        title: "Cashback",
+        type: "item",
+        icon: "heroicons-outline:currency-bangladeshi",
+        url: "/apps/cashback/list",
+      },
     ]
   },
   {
@@ -216,20 +216,20 @@ const navigationConfig = [
     icon: "",
     translate: "COMMISSION",
     children: [
-          {
-            id: "commission.dashboard",
-            title: "Dashboard",
-            type: "item",
-            icon: "heroicons-outline:chart-bar",
-            url: "/apps/commission/dashboard",
-          },
-          {
-            id: "commission.dashboard",
-            title: "Commission",
-            type: "item",
-            icon: "heroicons-outline:currency-bangladeshi",
-            url: "/apps/commission/list",
-          },
+      {
+        id: "commission.dashboard",
+        title: "Dashboard",
+        type: "item",
+        icon: "heroicons-outline:chart-bar",
+        url: "/apps/commission/dashboard",
+      },
+      {
+        id: "commission.dashboard",
+        title: "Commission",
+        type: "item",
+        icon: "heroicons-outline:currency-bangladeshi",
+        url: "/apps/commission/list",
+      },
     ]
   },
   {
@@ -244,20 +244,20 @@ const navigationConfig = [
     icon: "",
     translate: "EXPENSES",
     children: [
-          {
-            id: "expenses.dashboard",
-            title: "Dashboard",
-            type: "item",
-            icon: "heroicons-outline:chart-bar",
-            url: "/apps/expenses/dashboard",
-          },
-          {
-            id: "expenses.dashboard",
-            title: "Expenses",
-            type: "item",
-            icon: "heroicons-outline:ticket",
-            url: "/apps/expenses/list",
-          },
+      {
+        id: "expenses.dashboard",
+        title: "Dashboard",
+        type: "item",
+        icon: "heroicons-outline:chart-bar",
+        url: "/apps/expenses/dashboard",
+      },
+      {
+        id: "expenses.dashboard",
+        title: "Expenses",
+        type: "item",
+        icon: "heroicons-outline:ticket",
+        url: "/apps/expenses/list",
+      },
     ]
   },
   {
@@ -272,20 +272,20 @@ const navigationConfig = [
     icon: "",
     translate: "PAYMENT",
     children: [
-          {
-            id: "payment.dashboard",
-            title: "Dashboard",
-            type: "item",
-            icon: "heroicons-outline:chart-bar",
-            url: "/apps/payment/dashboard",
-          },
-          {
-            id: "payment.dashboard",
-            title: "Payment",
-            type: "item",
-            icon: "heroicons-outline:currency-dollar",
-            url: "/apps/payment/list",
-          },
+      {
+        id: "payment.dashboard",
+        title: "Dashboard",
+        type: "item",
+        icon: "heroicons-outline:chart-bar",
+        url: "/apps/payment/dashboard",
+      },
+      {
+        id: "payment.dashboard",
+        title: "Payment",
+        type: "item",
+        icon: "heroicons-outline:currency-dollar",
+        url: "/apps/payment/list",
+      },
     ]
   },
   {
@@ -356,24 +356,6 @@ const navigationConfig = [
             title: "Advertisements",
             type: "item",
             url: "/apps/advertisement/list",
-          },
-          {
-            id: "advertisement.rprt",
-            title: "Reported Ads",
-            type: "item",
-            url: "/apps/reported-ad/list",
-          },
-          {
-            id: "advertisement.hide",
-            title: "Hide Review",
-            type: "item",
-            url: "/apps/hide-review/list",
-          },
-          {
-            id: "advertisement.history",
-            title: "Ad History",
-            type: "item",
-            url: "/apps/ad-history/list",
           },
           {
             id: "advertisement.ad-design",
@@ -448,9 +430,22 @@ const navigationConfig = [
       {
         id: "meta-category.admin",
         title: "Meta Category",
-        icon: "heroicons-outline:currency-rupee",
-        type: "item",
-        url: '/apps/meta-category/list'
+        icon: "heroicons-outline:meta-category",
+        type: "collapse",
+        children: [
+          {
+            id: "meta-category.admin",
+            title: "View Meta Category",
+            type: "item",
+            url: '/apps/meta-category/list'
+          },
+          {
+            id: "meta-category.admin",
+            title: "View Suggestions",
+            type: "item",
+            url: '/apps/meta-category/suggestions/list'
+          },
+        ]
         // children: [
         //   {
         //     id: "interests.admin",

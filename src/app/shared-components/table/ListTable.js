@@ -55,6 +55,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { TablePagination } from '@mui/material';
+import http from 'src/utils/http';
 function ListTable(props) {
   // const dispatch = useDispatch();
 
@@ -305,6 +306,7 @@ function ListTable(props) {
     let _query = query;
 
     _query.page = page;
+    _query.search=props?.advanceSearch || '';
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
     _query.sortBy = _sortBy ? _sortBy : '';
     _query.descending = descending ? descending : false;
@@ -316,7 +318,7 @@ function ListTable(props) {
     setPdfQuery(_query);
     if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
       await ApiService.getProjects(
-        props.resource,
+        props.resource,query ,
         props.resourceId ? props.resourceId : ""
       ).then((res) => {
         if (res) {
@@ -523,6 +525,14 @@ function ListTable(props) {
       props.resetRefresh(false);
     }
   }, [props.isRefresh]);
+
+  useEffect(() => {
+    if (props.isRefresh) {
+      getTableData(1);
+      props.resetRefresh(false);
+    }
+  }, [props.isRefresh]);
+  
   let newSelected = [];
 
   function handleCheck(event, id) {
@@ -751,7 +761,7 @@ function ListTable(props) {
     } else if (type == 'chat') {
       props?.isChat?.props?.children?.props?.onGetProps(rowData);
     } else if (type === 'delete-row-data') {
-      props.deleteRowDataAction.props.children.props.onGetProps(rowData);
+      props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
     } else if (type == 'more-options') {
@@ -1456,6 +1466,23 @@ function ListTable(props) {
       </React.Fragment>
     );
   };
+
+  const deleteRowData = async (rowData) => {
+    setLoading(true);
+    if (props?.deleteMethod == 'get') {
+      http.get(props?.deleteResource + rowData?.id).then(res => {
+        if(res?.code ==200){
+          getTableData(1)
+          store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
+        }else{
+          console.log(res)
+          store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
+        }
+      }).finally(() => setLoading(false))
+    } else {
+      // http.delete(props?.delete)
+    }
+  }
 
   const deleteRowDataAction = (data) => {
     return (
@@ -3173,26 +3200,36 @@ function ListTable(props) {
                                                       </React.Fragment>
                                                     )}
 
-                                                    {editRole(n)}
+                                                    {!props?.isPringingRequest && editRole(n)}
+
+                                                    {props?.isPringingRequest && n?.status != 'Cancel'
+                                                    && (editRole(n))}
 
                                                     {chatInitiate(n)}
 
                                                     {moreOptions(n)}
 
-                                                    {props?.isSubCategoryList &&
-                                                      n?.type == 'occupation' && (
                                                         <span className="ml-3">
                                                           {viewRowData(n)}
                                                         </span>
-                                                      )}
 
-                                                    {!props?.isSubCategoryList && (
+                                                    {/* {!props?.isSubCategoryList && (
                                                       <span className="ml-3">{viewRowData(n)}</span>
-                                                    )}
+                                                    )} */}
 
-                                                    <span className="ml-3">
-                                                      {deleteRowDataAction(n)}
-                                                    </span>
+                                                    {props?.isDeletable && (
+                                                      <span className="ml-3">
+                                                      <Button
+                                                          size="small"
+                                                          color="error"
+                                                          variant="contained"
+                                                          onClick={() => deleteRowData(n)}
+                                                      >
+                                                          Delete
+                                                      </Button>
+                                                        {/* {deleteRowDataAction(n)} */}
+                                                      </span>
+                                                    )}
 
                                                     {value?.enach_reg && (
                                                       <React.Fragment>

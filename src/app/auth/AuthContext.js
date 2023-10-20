@@ -1,13 +1,13 @@
-import * as React from "react";
-import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import FuseSplashScreen from "@fuse/core/FuseSplashScreen";
-import { showMessage } from "app/store/fuse/messageSlice";
-import { logoutUser, setUser } from "app/store/userSlice";
-import JwtService from "../services/jwtService";
-import store from "../store";
-import { submitSetState } from "./store/loginSlice";
-import queryBuilder from "src/utils/queryBuilder";
+import * as React from 'react';
+import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import FuseSplashScreen from '@fuse/core/FuseSplashScreen';
+import { showMessage } from 'app/store/fuse/messageSlice';
+import { logoutUser, setUser } from 'app/store/userSlice';
+import JwtService from '../services/jwtService';
+import store from '../store';
+import { submitSetState } from './store/loginSlice';
+import queryBuilder from 'src/utils/queryBuilder';
 const AuthContext = React.createContext();
 
 function AuthProvider({ children }) {
@@ -17,49 +17,45 @@ function AuthProvider({ children }) {
 
   useEffect(() => {
     new Promise((resolve) => {
-      JwtService.on("onAutoLogin", () => {
-        dispatch(
-          showMessage({ message: "Logged in with JWT", variant: "success" })
-        );
+      JwtService.on('onAutoLogin', () => {
+        dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
         /**
          * Sign in and retrieve user data from Api
          */
         JwtService.signInWithToken()
           .then((user) => {
             dispatch(setUser(user));
-            let query = queryBuilder.createQuery("name", "like", "", 100);
+            let query = queryBuilder.createQuery('name', 'like', '', 100);
             dispatch(submitSetState(query));
             setWaitAuthCheck(false);
             setIsAuthenticated(true);
             // store.dispatch(submitUserRoles(query));
             // dispatch(setDefaultSettings(user.theme_setting));
             resolve();
-            dispatch(
-              showMessage({ message: "Logged in with JWT", variant: "success" })
-            );
+            dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
           })
           .catch((error) => {
             dispatch(showMessage({ message: error.message }));
             resolve();
           });
       });
-      JwtService.on("onLogin", (user) => {
-        success(user, "Signed in");
+      JwtService.on('onLogin', (user) => {
+        success(user, 'Signed in');
       });
 
-      JwtService.on("onLogout", () => {
-        pass("Signed out");
+      JwtService.on('onLogout', () => {
+        pass('Signed out');
 
         dispatch(logoutUser());
       });
 
-      JwtService.on("onAutoLogout", (message) => {
+      JwtService.on('onAutoLogout', (message) => {
         pass(message);
 
         dispatch(logoutUser());
       });
 
-      JwtService.on("onNoAccessToken", () => {
+      JwtService.on('onNoAccessToken', () => {
         pass();
       });
     });
@@ -94,16 +90,14 @@ function AuthProvider({ children }) {
   
     <FuseSplashScreen />
   ) : (
-    <AuthContext.Provider value={{ isAuthenticated }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={{ isAuthenticated }}>{children}</AuthContext.Provider>
   );
 }
 
 function useAuth() {
   const context = React.useContext(AuthContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within a AuthProvider");
+    throw new Error('useAuth must be used within a AuthProvider');
   }
   return context;
 }

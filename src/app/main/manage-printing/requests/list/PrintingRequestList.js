@@ -1,13 +1,21 @@
-import { IconButton } from "@mui/material";
+import { Button, IconButton } from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import FusePageCarded from "@fuse/core/FusePageCarded";
+import AppConfig from "src/utils/appConfig";
 
 const cols = [
+    {
+        id: "user.name",
+        align: "left",
+        disablePadding: false,
+        label: "Seller",
+        sort: false,
+        showInFilter: true,
+    },
     {
         id: "feature",
         align: "left",
@@ -81,7 +89,22 @@ function PrintingRequestList() {
     };
 
     function handleChat(rowData) {
-        navigate('/apps/chat')
+        const adminId = localStorage.getItem(AppConfig.localUserIdkey)
+        const activeRoomData = {
+            id: rowData?.user?.id,
+            name: rowData?.user?.name,
+            profile: rowData?.user?.profile_src || "",
+            session:{
+                id: rowData?.session_id,
+                users: [
+                    rowData?.user?.id,
+                    adminId
+                ],
+                item_id: rowData?.id
+            }
+        }
+        localStorage.setItem("activeContactData", JSON.stringify(activeRoomData))
+        navigate('/apps/chat/' + rowData?.session_id)
     }
 
     const onGetTableData = (childData) => {
@@ -105,21 +128,24 @@ function PrintingRequestList() {
                     isCategories={true}
                     onGetTableData={onGetTableData}
                     resource={"printing-request"}
+                    isPringingRequest
                     editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
                             onGetProps={pageEditProps}
-                        />
+                        >
+                            Edit
+                        </Button>
                     }
                     isChat={
                         <IconButton IconButton className="mx-4">
                             <SmsOutlinedIcon
                                 onGetProps={handleChat}
                             />
-                        </IconButton >
+                        </IconButton>
                     }
-                    actionLength={2}
                 />
             }
         />

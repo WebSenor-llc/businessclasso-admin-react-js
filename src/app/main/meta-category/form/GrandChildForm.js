@@ -1,13 +1,13 @@
-import { yupResolver } from "@hookform/resolvers/yup";
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom"
-import { MetaCategoryScehma } from "./schema";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useNavigate, useParams } from "react-router-dom";
+import { MetaCategoryScehma } from "./schema";
+import { yupResolver } from "@hookform/resolvers/yup";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
+import FusePageCarded from "@fuse/core/FusePageCarded";
 import FuseLoading from "@fuse/core/FuseLoading";
 import MetaCategoryFields from "./MetaCategoryFields";
-import FusePageCarded from "@fuse/core/FusePageCarded";
-import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { useForm } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
 
 const defaultValues = {
@@ -16,9 +16,9 @@ const defaultValues = {
     ]
 }
 
-function OccupationChildForm() {
-    const { id, type, occ_id, subchild_id, subchild } = useParams()
+function GrandChildForm() {
     const navigate = useNavigate()
+    const { type, parent_id, child_name, child_id, subchild_id } = useParams()
     const [loading, setLoading] = useState(false);
     const [noDataFound, setNoDataFound] = useState(false)
     const { handleSubmit, setValue, control, formState: { errors } }
@@ -28,7 +28,7 @@ function OccupationChildForm() {
             resolver: yupResolver(MetaCategoryScehma)
         })
 
-    const getOccupationChildData = () => {
+    const getGrandChildDetails = () => {
         setLoading(true)
         apiService.getMetaCategoryById(subchild_id).then(res => {
             if (res?.code == 200) {
@@ -45,40 +45,37 @@ function OccupationChildForm() {
                 })
                 setValue("dynamicFields", temp)
             }
-        }).catch(error => console.log(error))
-            .finally(() => setLoading(false))
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
     useEffect(() => {
         if (subchild_id) {
-            getOccupationChildData()
+            getGrandChildDetails()
         }
     }, [])
 
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData()
-        data?.dynamicFields?.map((item, index) => {
+        data?.dynamicFields?.forEach((item, index) => {
             _form.append(`category[${index}][type]`, type)
             _form.append(`category[${index}][name]`, item?.name)
             _form.append(`category[${index}][status]`, item?.status?.id)
-            _form.append(`category[${index}][parent_id]`, occ_id)
+            _form.append(`category[${index}][parent_id]`, child_id)
         })
         if (!subchild_id) {
             apiService.addMetaCategory(_form).then(res => {
                 if (res?.code == 200) {
-                    navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/list`)
+                    navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/list`)
                 }
-            }).catch(error => console.log(error))
-                .finally(() => setLoading(false))
+            }).catch(error => console.log(error)).finally(() => setLoading(false))
         } else {
             _form.append('_method', "PUT")
             apiService.updateMetaCategory(subchild_id, _form).then(res => {
                 if (res?.code == 200) {
-                    navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/list`)
+                    navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/list`)
                 }
-            }).catch(error => console.log(error))
-                .finally(() => setLoading(false))
+            }).catch(error => console.log(error)).finally(() => setLoading(false))
         }
     }
 
@@ -94,11 +91,11 @@ function OccupationChildForm() {
                 }}
                 header={
                     <CommonFormHeader
-                        redirectUrl={`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/list`}
-                        title={"Occupation Sub Category"}
+                        redirectUrl={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/list`}
+                        title={"Sub Category"}
+                        subTitle={"Under the " + child_name}
                         loading={loading}
                         id={subchild_id}
-                        subTitle={`Under the ${subchild}`}
                     />
                 }
                 content={
@@ -119,4 +116,4 @@ function OccupationChildForm() {
     )
 }
 
-export default OccupationChildForm
+export default GrandChildForm

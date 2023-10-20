@@ -13,6 +13,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
 import React from "react";
 import { Controller } from "react-hook-form";
+import PollQuestions from "../../flash-ad/steps/PollQuestions";
 
 function RepeatAds({ control, errors, setValue, watch }) {
     return (
@@ -41,6 +42,12 @@ function RepeatAds({ control, errors, setValue, watch }) {
 
                 <div className="font-semibold">Viewers : {watch('viewers')} </div>
             </div>
+
+            {watch("isVote") && (
+                <div className="mt-5">
+                    <PollQuestions control={control} errors={errors} />
+                </div>
+            )}
 
             <div className="mt-5">
                 <Controller

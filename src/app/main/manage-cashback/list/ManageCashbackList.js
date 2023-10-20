@@ -1,5 +1,6 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Create } from "@mui/icons-material";
+import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -72,7 +73,7 @@ function ManageCashbackList() {
                     <React.Fragment>
                         <CommonListHeader
                             title={"Manage Cashback"}
-                            // action={"/apps/manage-cashback/form"}
+                        // action={"/apps/manage-cashback/form"}
                         />
                     </React.Fragment>
                 }
@@ -83,13 +84,15 @@ function ManageCashbackList() {
                         onGetTableData={onGetTableData}
                         resource={"cashback"}
                         editRoleAction={
-                            <Create
-                                id="edit"
-                                className="cursor-pointer text-gray-800"
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
                                 onGetProps={pageEditProps}
-                            />
+                            >
+                                Edit
+                            </Button>
                         }
-                        actionLength={1}
                     />
                 }
             />

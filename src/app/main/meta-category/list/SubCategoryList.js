@@ -1,9 +1,9 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { Create } from "@mui/icons-material"
-import { Tooltip } from "@mui/material"
+import { Button, TextField, Tooltip } from "@mui/material"
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import ListTable from "app/shared-components/table/ListTable"
-import { useState } from "react"
+import React, { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 
@@ -56,13 +56,16 @@ function SubCategoryList() {
     const { id, type } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const [searchedValue, setSearchedValue] = useState('')
+    const [refreshTable, setRefreshTable] = useState(false)
+    const [debounceTimeout, setDebounceTimeout] = useState(null);
 
     function pageEditProps(rowData) {
         navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/form`);
     }
 
     function pageViewProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${rowData?.name}/${id}/${rowData?.id}/list`);
+        navigate(`/apps/meta-category/${type}/${id}/${rowData?.name}/${rowData?.id}/list`)
     }
 
     const checkPermission = (childData) => {
@@ -84,6 +87,18 @@ function SubCategoryList() {
         }
     }
 
+    const handleSearchMetacategory = (e) => {
+        if (debounceTimeout) {
+            clearTimeout(debounceTimeout)
+        }
+        setDebounceTimeout(
+            setTimeout(() => {
+                setSearchedValue(e.target.value)
+                setRefreshTable(true)
+            }, 1000)
+        )
+    }
+
     return (
         <FusePageCarded
             classes={{
@@ -99,31 +114,51 @@ function SubCategoryList() {
                 />
             }
             content={
-                <ListTable
-                    propsFilter={true}
-                    cols={cols}
-                    isCategories={true}
-                    onGetTableData={onGetTableData}
-                    resource={`meta-category?metatype=${type}&parent_id=${id}`}
-                    isSubCategoryList={true}
-                    editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
-                            onGetProps={pageEditProps}
+                <div className="px-6">
+                    <div className="flex items-center gap-10 p-10 justify-center">
+                        <TextField
+                            label="Search here"
+                            type="text"
+                            variant="outlined"
+                            className="w-full"
+                            onChange={handleSearchMetacategory}
                         />
-                    }
-                    viewRowData={
-                        <Tooltip title="View Child Category">
-                            <RemoveRedEyeOutlinedIcon
-                                id="view"
-                                className="cursor-pointer text-gray-800"
-                                onGetProps={pageViewProps}
-                            />
-                        </Tooltip>
-                    }
-                    actionLength={2}
-                />
+                    </div>
+
+                    <ListTable
+                        propsFilter={true}
+                        cols={cols}
+                        isCategories={true}
+                        onGetTableData={onGetTableData}
+                        resource={`meta-category?metatype=${type}&parent_id=${id}`}
+                        advanceSearch={searchedValue}
+                        isRefresh={refreshTable}
+                        resetRefresh={setRefreshTable}
+                        editRoleAction={
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        }
+                        viewRowData={
+                            <React.Fragment>
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={pageViewProps}
+                                >
+                                    View
+                                </Button>
+                            </React.Fragment>
+                        }
+                        actionLength={2}
+                    />
+                </div>
             }
         />
     )

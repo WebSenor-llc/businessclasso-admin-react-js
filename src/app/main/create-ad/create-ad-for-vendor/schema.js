@@ -2,6 +2,7 @@ import * as yup from "yup";
 
 export const CreateAdForVendorSchema = yup.object().shape({
   active_step: 0,
+  isVote: yup.boolean(),
   vendor_id: yup.object().shape({
     id: yup.string().required("Vendor is required."),
     label: yup.string().required("Vendor is required."),
@@ -33,6 +34,18 @@ export const CreateAdForVendorSchema = yup.object().shape({
       }
       return true;
     }),
+  question: yup.string().when(["active_step", "isVote"], {
+    is: (active_step, isVote) => active_step === 2 && isVote,
+    then: () => yup.string().required("Poll question is required.")
+  }),
+  answers: yup.array().when(["active_step", "isVote"], {
+    is: (active_step, isVote) => active_step === 2 && isVote,
+    then: () => yup.array().of(
+      yup.object().shape({
+        option: yup.string().required("Option is required.")
+      })
+    )
+  }),
   action_one: yup.object().when("active_step", {
     is: 3,
     then: () =>

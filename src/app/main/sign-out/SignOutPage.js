@@ -16,7 +16,7 @@ function SignOutPage() {
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
           <img
             className="w-48 mx-auto"
-            src="assets/images/logo/Logo.png"
+            src="assets/images/logo/Logo.svg"
             alt="logo"
           />
 

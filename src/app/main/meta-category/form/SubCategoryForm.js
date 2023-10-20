@@ -45,8 +45,7 @@ function SubCategoryForm() {
                 })
                 setValue("dynamicFields", temp)
             }
-        }).catch(error => console.log(error))
-            .finally(() => setLoading(false))
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
     useEffect(() => {
@@ -70,16 +69,14 @@ function SubCategoryForm() {
                 if (res?.code == 200) {
                     navigate(`/apps/meta-category/${type}/${parent_id}/list`)
                 }
-            }).catch(error => console.log(error))
-                .finally(() => setLoading(false))
+            }).catch(error => console.log(error)).finally(() => setLoading(false))
         } else {
             _form.append('_method', "PUT")
             apiService.updateMetaCategory(child_id, _form).then(res => {
                 if (res?.code == 200) {
                     navigate(`/apps/meta-category/${type}/${parent_id}/list`)
                 }
-            }).catch(error => console.log(error))
-                .finally(() => setLoading(false))
+            }).catch(error => console.log(error)).finally(() => setLoading(false))
         }
     }
 

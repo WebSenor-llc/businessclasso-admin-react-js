@@ -4,6 +4,7 @@ import { Create } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ListTable from "app/shared-components/table/ListTable";
+import { Button } from "@mui/material";
 
 const cols = [
   {
@@ -113,11 +114,14 @@ function ManageCommissionList() {
             onGetTableData={onGetTableData}
             resource={"master-commission"}
             editRoleAction={
-              <Create
-                id="edit"
-                className="cursor-pointer text-gray-800"
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
                 onGetProps={pageEditProps}
-              />
+              >
+                Edit
+              </Button>
             }
             actionLength={2}
           />

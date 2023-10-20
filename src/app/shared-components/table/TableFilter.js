@@ -146,9 +146,6 @@ function TableFilter(props) {
 
       let newObject = filter_array[key];
       newObject['field'] = row;
-      console.log('====================================');
-      console.log(filter_array);
-      console.log('====================================');
       setFilters(filter_array);
     }
   };
@@ -162,8 +159,6 @@ function TableFilter(props) {
     setFilters(queryArray);
   };
   const handleFromDateChange = (date) => {
-    console.log(date);
-    console.log(moment(date).format('YYYY-MM-DD 00:00:00'));
     setFromDate(date);
   };
 
@@ -174,7 +169,6 @@ function TableFilter(props) {
   const handleApplyFilter = () => {
     let _filters = [];
     let _query = [];
-    console.log(filters);
     filters.forEach((element) => {
       _query.push({ ...element, operators: element?.operators?.id, field: element?.field?.id });
     });
@@ -379,7 +373,6 @@ function TableFilter(props) {
                   'aria-label': 'change date',
                 }}
                 inputVariant="outlined"
-                onError={(e)=> console.log(e) }
               />
 
 

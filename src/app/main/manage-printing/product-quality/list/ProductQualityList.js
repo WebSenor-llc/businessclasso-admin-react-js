@@ -1,6 +1,6 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Create } from "@mui/icons-material";
-import { IconButton, MenuItem, Popover } from "@mui/material";
+import { Button, IconButton, MenuItem, Popover } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -100,11 +100,14 @@ function ProductQualityList() {
                         onGetTableData={onGetTableData}
                         resource={"printing-material?id=" + category_id}
                         editRoleAction={
-                            <Create
-                                id="edit"
-                                className="cursor-pointer text-gray-800"
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
                                 onGetProps={pageEditProps}
-                            />
+                            >
+                                Edit
+                            </Button>
                         }
                         moreOptions={
                             <IconButton aria-describedby={popoverId} onGetProps={handleMoreOptions} onClick={handleOpenMenu}>

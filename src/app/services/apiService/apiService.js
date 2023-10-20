@@ -881,6 +881,7 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
   
+  
   getCashbackStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('cashback-statical-report').then((response) => {
@@ -891,7 +892,20 @@ class ApiService extends FuseUtils.EventEmitter {
         }
       });
     });
+  }; 
+
+  getPincodeData = (pincode) => {
+    return new Promise((resolve, reject) => {
+      http.get(`address-details/${pincode}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          reject(response);
+        }
+      });
+    });
   };
+  
   
   getPrintingData= () => {
     return new Promise((resolve, reject) => {

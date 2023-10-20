@@ -1,11 +1,9 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import { Tooltip } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 
 const cols = [
   {
@@ -47,6 +45,9 @@ function MetaCategoryList() {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const [searchedValue, setSearchedValue] = useState('')
+  const [debounceTimeout, setDebounceTimeout] = useState(null);
+  const [refreshTable, setRefreshTable] = useState(false)
 
   function pageEditProps(rowData) {
     navigate(`/apps/meta-category/form/${rowData?.id}`);
@@ -64,47 +65,79 @@ function MetaCategoryList() {
     setTableData(childData);
   };
 
+  const handleSearchMetacategory = (e) => {
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout)
+    }
+    setDebounceTimeout(
+      setTimeout(() => {
+        setSearchedValue(e.target.value)
+        setRefreshTable(true)
+      }, 1000)
+    )
+  }
+
   return (
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-            <CommonListHeader
-              title={"Meta Category"}
-              action={"/apps/meta-category/form"}
-              metaCategoryForm
+    <FusePageCarded
+      classes={{
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+      }}
+      header={
+        <CommonListHeader
+          title={"Meta Category"}
+          action={"/apps/meta-category/form"}
+          metaCategoryForm
+        />
+      }
+      content={
+        <div className="px-6">
+          <div className="flex items-center gap-10 p-10 justify-center">
+            <TextField
+              label="Search here"
+              type="text"
+              variant="outlined"
+              className="w-full"
+              onChange={handleSearchMetacategory}
             />
-        }
-        content={
+          </div>
+
           <ListTable
             propsFilter={true}
             cols={cols}
             isCategories={true}
             onGetTableData={onGetTableData}
             resource={`meta-category?parent_type=parent`}
+            advanceSearch={searchedValue}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
             editRoleAction={
-              <Create
-                id="edit"
-                className="cursor-pointer text-gray-800"
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
                 onGetProps={pageEditProps}
-              />
+              >
+                Edit
+              </Button>
             }
             viewRowData={
-              <Tooltip title="View Child Category">
-                <RemoveRedEyeOutlinedIcon
-                  id="view"
-                  className="cursor-pointer text-gray-800"
+              <React.Fragment>
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
                   onGetProps={pageViewProps}
-                />
-              </Tooltip>
+                >
+                  View
+                </Button>
+              </React.Fragment>
             }
-            actionLength={2}
           />
-        }
-      />
+        </div>
+      }
+    />
   );
 }
 

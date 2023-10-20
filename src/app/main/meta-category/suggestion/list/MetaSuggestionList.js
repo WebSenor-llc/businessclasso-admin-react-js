@@ -1,8 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom"
+import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
 const cols = [
@@ -23,41 +22,19 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "status",
-        align: "left",
-        disablePadding: false,
-        label: "Status",
-        sort: false,
-        showInFilter: true,
-    },
-    {
         id: "created_at",
         align: "left",
         disablePadding: false,
         label: "Created At",
         sort: false,
         showInFilter: true,
-    },
-    {
-        id: "action",
-        align: "left",
-        disablePadding: false,
-        label: "Action",
-        sort: false,
-        isAction: true,
-        showInFilter: false,
-    },
+    }
 ]
 
-function OccupationChildList() {
-    const navigate = useNavigate()
-    const { id, type, occ_id, subchild } = useParams()
-    const [tableData, setTableData] = useState(null);
+function MetaSuggestionList() {
+    const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
-
-    function pageEditProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/${rowData?.id}/form`);
-    }
+    const [tableData, setTableData] = useState(null);
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -66,7 +43,7 @@ function OccupationChildList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
-    
+
     return (
         <FusePageCarded
             classes={{
@@ -76,9 +53,9 @@ function OccupationChildList() {
             }}
             header={
                 <CommonListHeader
-                    title={subchild}
-                    action={`/apps/meta-category/${type}/${subchild}/${id}/${occ_id}/form`}
-                    redirectUrl={`/apps/meta-category/${type}/${id}/list`}
+                    title={"Meta Category Suggestions"}
+                    action={"/apps/meta-category/form"}
+                    metaCategoryForm
                 />
             }
             content={
@@ -87,20 +64,11 @@ function OccupationChildList() {
                     cols={cols}
                     isCategories={true}
                     onGetTableData={onGetTableData}
-                    resource={`meta-category?parent_id=${occ_id}`}
-                    isSubCategoryList={true}
-                    editRoleAction={
-                        <Create
-                            id="edit"
-                            className="cursor-pointer text-gray-800"
-                            onGetProps={pageEditProps}
-                        />
-                    }
-                    actionLength={2}
+                    resource={"meta-suggestions-list"}
                 />
             }
         />
     )
 }
 
-export default OccupationChildList
+export default MetaSuggestionList
