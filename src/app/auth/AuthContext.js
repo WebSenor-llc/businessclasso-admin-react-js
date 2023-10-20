@@ -91,6 +91,7 @@ function AuthProvider({ children }) {
   }, []);
 
   return waitAuthCheck ? (
+  
     <FuseSplashScreen />
   ) : (
     <AuthContext.Provider value={{ isAuthenticated }}>

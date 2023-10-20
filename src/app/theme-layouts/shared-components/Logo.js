@@ -19,7 +19,7 @@ function Logo() {
   return (
     <Root className="flex items-center">
       <img
-        className="logo-icon w-32 h-32"
+        className="logo-icon w-full h-48"
         src="assets/images/logo/Logo.png"
         alt="logo"
       />

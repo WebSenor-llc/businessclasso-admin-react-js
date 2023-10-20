@@ -16,7 +16,7 @@ function FuseTheme(props) {
     document.body.classList.remove(mode === 'light' ? 'dark' : 'light');
   }, [mode]);
 
-  // console.warn('FuseTheme:: rendered',mainTheme);
+  console.warn('FuseTheme:: rendered',theme);
   return <ThemeProvider theme={theme}>{props.children}</ThemeProvider>;
 }
 

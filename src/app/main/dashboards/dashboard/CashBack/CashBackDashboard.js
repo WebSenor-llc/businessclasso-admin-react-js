@@ -48,7 +48,7 @@ function CashBackDashboard() {
               color: generateRandomColor(),
             });
           }
-          setAnalytics(temp);
+          setAnalytics(res?.data);
         }
       })
       .catch((error) => console.log(error))

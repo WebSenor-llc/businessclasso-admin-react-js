@@ -12,6 +12,8 @@ import {
   Typography,
   Tooltip,
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
+import generateRandomColor from 'src/utils/generateRandomColor';
 
 const container = {
   show: {
@@ -33,8 +35,10 @@ function DashboardStatistics({
   setSearchText,
   searchText,
 }) {
+  const navigate=useNavigate();
   const handleSearch = (e) => {
     const query = e.target.value;
+   
     setSearchText(query);
     if (query) {
       const filtered = filteredData?.filter((item) => {
@@ -81,14 +85,18 @@ function DashboardStatistics({
           {dashboardData?.map((item, index) => {
             return (
               <motion.div variants={animate} key={index} className="col-span-1">
-                <Card className="cursor-pointer" sx={{ height: 130 }}>
+                <Card className="cursor-pointer" sx={{ height: 130 }} onClick={()=>{
+                  if(item.href!==""){
+                    navigate(item.href)
+                  }
+                }}>
                   <CardContent className="flex justify-center items-center p-10 m-10 flex-col">
                     <Typography
                       className="text-5xl font-bold tracking-tight leading-none p-10 "
                       variant="body2"
-                      style={{ color: item?.color }}
+                      style={{ color: generateRandomColor() }}
                     >
-                      {item?.count}
+                      {item?.value}
                     </Typography>
                     <Tooltip title={item?.title} placement="top">
                       <Typography

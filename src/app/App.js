@@ -49,7 +49,7 @@ const App = () => {
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>
 					<LocalizationProvider utils={AdapterDayjs}>
-
+  
       <FuseTheme theme={mainTheme} direction={langDirection}>
         <AuthProvider>
           <BrowserRouter>

@@ -42,8 +42,8 @@ function DashboardApp() {
           tempData.push({ title, count: res?.data[key], color: generateRandomColor() })
         }
 
-        setDashboardData(tempData)
-        setFilteredData(tempData)
+        setDashboardData(res?.data)
+        setFilteredData(res?.data)
       }
     })
       .catch(error => console.log(error))

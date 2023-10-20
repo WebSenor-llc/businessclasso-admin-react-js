@@ -72,7 +72,7 @@ function DashboardAppHeader(props) {
             </div>
           </div>
         </div>
-        <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
+        {/* <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
           <Button
             className="whitespace-nowrap"
             variant="contained"
@@ -89,7 +89,7 @@ function DashboardAppHeader(props) {
           >
             Settings
           </Button>
-        </div>
+        </div> */}
       </div>
       {/* <div className="flex items-center">
         <Button

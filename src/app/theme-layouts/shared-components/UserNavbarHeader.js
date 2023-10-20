@@ -13,7 +13,7 @@ const Root = styled("div")(({ theme }) => ({
   },
 
   "& .avatar": {
-    background: theme.palette.background.default,
+    border:"2px solid black",
     transition: theme.transitions.create("all", {
       duration: theme.transitions.duration.shortest,
       easing: theme.transitions.easing.easeInOut,
@@ -33,8 +33,8 @@ function UserNavbarHeader(props) {
       <div className="flex items-center justify-center mb-24">
         <Avatar
           sx={{
-            backgroundColor: "background.paper",
-            color: "text.secondary",
+            backgroundColor: "white",
+            color: "black",
           }}
           className="avatar text-32 font-bold w-96 h-96 uppercase"
           src={user?.data?.photoURL}
@@ -43,7 +43,7 @@ function UserNavbarHeader(props) {
           {user.data.displayName.charAt(0)}
         </Avatar>
       </div>
-      <Typography className="username text-14 whitespace-nowrap font-medium capitalize">
+      <Typography className="username text-14 whitespace-nowrap font-medium capitalize"  color="text.secondary">
         {user.data.displayName}
       </Typography>
       <Typography

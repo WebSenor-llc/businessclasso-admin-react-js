@@ -158,3 +158,8 @@ input:-webkit-autofill:active
 .fc-scrollgrid-section-liquid {
     height: 1px !important;
 }
+
+
+.MuiButton-root:hover{
+    background-color: #006565  !important;
+}
