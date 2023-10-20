@@ -1,6 +1,9 @@
 const AppConfig = {
-  // serverpratham url
-  apiUrl: 'https://businessclass.peclick.co.in/api/admin',
+  // serverpratham url -> 
+  apiUrl: "https://business-class.servepratham.com/api/admin",
+
+  // peclick url -> 
+  // apiUrl: "https://businessclass.peclick.co.in/api/admin",
 
   // local url ->
   // apiUrl: "http://192.168.0.209:8000/api/admin",

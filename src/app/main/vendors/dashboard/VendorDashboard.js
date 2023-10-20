@@ -40,14 +40,14 @@ function CustomerDashboard() {
       .then((res) => {
         if (res?.code == 200) {
           const temp = [];
-          for (const key in res?.data) {
-            console.log(res.data);
-            temp.push({
-              title: FormattedTitle(key),
-              count: res?.data[key] || 0,
-              color: generateRandomColor(),
-            });
-          }
+          // for (const key in res?.data) {
+          //   console.log(res.data);
+          //   temp.push({
+          //     title: FormattedTitle(key),
+          //     count: res?.data[key] || 0,
+          //     color: generateRandomColor(),
+          //   });
+          // }
           setAnalytics(temp);
         }
       })

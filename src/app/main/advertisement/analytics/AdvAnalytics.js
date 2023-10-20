@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import { motion } from "framer-motion";
 import apiService from "src/app/services/apiService/apiService";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import FuseLoading from "@fuse/core/FuseLoading";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import generateRandomColor from "src/utils/generateRandomColor";
@@ -33,29 +33,20 @@ const animate = {
 
 function AdvertisementAnalytics() {
     const { id } = useParams()
+    const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
     const [analytics, setAnalytics] = useState([])
     const [noDataFound, setNoDataFound] = useState(false)
-
-    const FormattedTitle = (string) => {
-        let title
-        if (string?.includes("_")) {
-            title = string?.split("_").map(el => el?.charAt(0)?.toUpperCase() + el?.slice(1)).join(" ")
-        } else {
-            title = string?.charAt(0)?.toUpperCase() + string?.slice(1)
-        }
-        return title
-    }
 
     const GetStatisticsData = () => {
         setLoading(true)
         apiService.getAdStatisticsBydId(id).then(res => {
             if (res?.code == 200) {
-                const temp = []
-                for (const key in res?.data) {
-                    temp.push({ title: FormattedTitle(key), count: res?.data[key] || 0, color: generateRandomColor() })
+                const tempData = []
+                for (let i = 0; i < res?.data?.length; i++) {
+                    tempData.push({ ...res?.data[i], color: generateRandomColor() })
                 }
-                setAnalytics(temp)
+                setAnalytics(tempData);
             }
         }).catch(error => {
             if (error?.code == 404) {
@@ -89,19 +80,33 @@ function AdvertisementAnalytics() {
                             >
                                 {analytics?.map((item, index) => {
                                     return (
-                                        <motion.div variants={animate} key={index}>
-                                            <Paper className="p-20 flex flex-col text-center flex-auto shadow rounded-2xl overflow-hidden">
+                                        <motion.div
+                                            variants={animate}
+                                            initial="hidden"
+                                            animate="show">
+                                            <Paper
+                                                key={index}
+                                                onClick={() => navigate(item?.herf)}
+                                                className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
+                                                <div className="text-center mt-8">
+                                                    <Typography className="text-xl mt-20 font-bold tracking-tight leading-none"
+                                                        style={{ color: item?.color }}
+                                                    >
+                                                        {item?.title}
+                                                    </Typography>
+                                                    <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
+                                                        {item?.value}
+                                                    </Typography>
+                                                </div>
                                                 <Typography
-                                                    className="text-[20px] font-medium tracking-tight leading-6 truncate"
+                                                    className="flex flex-col items-baseline justify-center w-full mt-20 mb-20"
                                                     color="text.secondary"
                                                 >
-                                                    {item?.title}
-                                                </Typography>
-                                                <Typography
-                                                    className={`mt-[20px] text-[30px] font-bold tracking-tight leading-none`}
-                                                    style={{ color: item?.color }}
-                                                >
-                                                    {item?.count}
+                                                    {item?.sub?.length > 0 && item?.sub?.map((sub, key) => (
+                                                        <span className="truncate my-2 mx-auto" key={key}>
+                                                            {sub?.title}: <span className="ml-3">{sub?.value}</span>
+                                                        </span>
+                                                    ))}
                                                 </Typography>
                                             </Paper>
                                         </motion.div>

@@ -172,7 +172,7 @@ class JwtService extends FuseUtils.EventEmitter {
               variant: "error",
             });
             this.logout();
-            this.removeUserData();
+            // this.removeUserData();
             reject(new Error("Failed to login with token."));
 
             // commonUtils.redirectionPage(`${process.env.PUBLIC_URL}/logout`);

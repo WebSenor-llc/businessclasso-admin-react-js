@@ -19,34 +19,17 @@ function AdvertisementDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
 
-  const FormattedTitle = (string) => {
-    let title;
-    if (string?.includes('_')) {
-      title = string
-        ?.split('_')
-        .map((el) => el?.charAt(0)?.toUpperCase() + el?.slice(1))
-        .join(' ');
-    } else {
-      title = string?.charAt(0)?.toUpperCase() + string?.slice(1);
-    }
-    return title;
-  };
-
   const GetStatisticsData = () => {
     setLoading(true);
     apiService
       .getAllAdsStatistics()
       .then((res) => {
         if (res?.code == 200) {
-          const temp = [];
-          for (const key in res?.data) {
-            temp.push({
-              title: FormattedTitle(key),
-              count: res?.data[key] || 0,
-              color: generateRandomColor(),
-            });
+          const tempData = []
+          for (let i = 0; i < res?.data?.length; i++) {
+            tempData.push({ ...res?.data[i], color: generateRandomColor() })
           }
-          setAnalytics(temp);
+          setAnalytics(tempData);
         }
       })
       .catch((error) => console.log(error))
