@@ -1,3 +1,5 @@
+import ManageCashback from "./ManageCashback";
+
 const { default: ManageCashbackForm } = require("./form/ManageCashbackForm");
 const { default: ManageCashbackList } = require("./list/ManageCashbackList");
 
@@ -20,6 +22,10 @@ const ManageCashbackConfig = {
             path: "/apps/update-manage-cashback/:cashback_id",
             element: <ManageCashbackForm />,
         },
+        {
+            path:'/apps/manage-cashback',
+            element:<ManageCashback/>
+        }
     ],
 };
 

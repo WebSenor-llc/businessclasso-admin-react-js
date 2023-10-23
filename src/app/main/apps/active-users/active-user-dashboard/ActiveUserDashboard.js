@@ -24,10 +24,12 @@ function ActiveUserDashboard() {
       .getActiveUserStatistics()
       .then((res) => {
         if (res?.code == 200) {
+          console.log(res)
            const tempData = []
           for (let i = 0; i < res?.data?.length; i++) {
             tempData.push({ ...res?.data[i], color: generateRandomColor() })
           }
+          console.log(tempData)
           setAnalytics(tempData);
         }
       })

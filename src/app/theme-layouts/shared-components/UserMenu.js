@@ -26,8 +26,8 @@ function UserMenu(props) {
 
   return (
     <>
-      <Button
-        className="min-h-40 min-w-40 px-0 md:px-16 py-0 md:py-6"
+      <div
+        className="min-h-40 min-w-40 px-0 md:px-16 py-0 md:py-6 flex cursor-pointer"
         onClick={userMenuClick}
         color="inherit"
       >
@@ -46,7 +46,7 @@ function UserMenu(props) {
         ) : (
           <Avatar className="md:mx-4 uppercase">{user.data.displayName[0]}</Avatar>
         )}
-      </Button>
+      </div>
 
       <Popover
         open={Boolean(userMenu)}

@@ -94,6 +94,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getCommissionData=()=>{
+    return new Promise((resolve, reject) => {
+      http.get('master-commission').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    });
+  }
+
   getEnachDetails = (id) => {
     return new Promise((resolve, reject) => {
       http.post('enach-registration-status/' + id).then((response) => {

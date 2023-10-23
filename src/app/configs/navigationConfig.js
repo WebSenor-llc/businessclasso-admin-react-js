@@ -300,12 +300,19 @@ const navigationConfig = [
     icon: "heroicons-outline:home",
     translate: "MANAGE ADVERTISEMENT",
     children: [
-      {
+     /*  {
         id: "advertisement.commission",
         title: "Manage Commission",
         type: "item",
         icon: "heroicons-outline:currency-rupee",
         url: "/apps/manage-commission/list",
+      }, */
+      {
+        id: "advertisement.commission",
+        title: "Manage Commission",
+        type: "item",
+        icon: "heroicons-outline:currency-rupee",
+        url:'/apps/manage-commission'
       },
       {
         id: "advertisement.earning",
@@ -509,6 +516,13 @@ const navigationConfig = [
         type: "item",
         icon: "heroicons-outline:currency-rupee",
         url: "/apps/manage-cashback/list",
+      },
+      {
+        id: "app-settings.cashback",
+        title: "Manage Cashback",
+        type: "item",
+        icon: "heroicons-outline:currency-rupee",
+        url: "/apps/manage-cashback",
       },
     ],
   },
