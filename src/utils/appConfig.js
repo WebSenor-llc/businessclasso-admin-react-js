@@ -2,6 +2,9 @@ const AppConfig = {
   // serverpratham url -> 
   apiUrl: "https://business-class.servepratham.com/api/admin",
 
+  // live url --> 
+  // apiUrl : 'https://api.businessclasso.com/api/admin',
+
   // peclick url -> 
   // apiUrl: "https://businessclass.peclick.co.in/api/admin",
 

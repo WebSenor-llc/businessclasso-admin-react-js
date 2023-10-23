@@ -152,7 +152,7 @@ class FuseUtils {
     return [...routes];
   }
 
-  static generateRoutesFromConfigs(configs, defaultAuth) {
+  static generateRoutesFromConfigs(configs, defaultAuth, dd) {
     let allRoutes = [];
     configs.forEach((config) => {
       allRoutes = [...allRoutes, ...this.setRoutes(config, defaultAuth)];

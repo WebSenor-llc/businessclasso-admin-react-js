@@ -15,7 +15,8 @@ import { showMessage } from "app/store/fuse/messageSlice";
 const schema = yup.object().shape({
     dynamicFields: yup.array().of(
         yup.object().shape({
-            quality: yup.string().required("Quality is required.")
+            quality: yup.number().typeError("Quality is required.")
+                .required("Quality is required.").min(1, "Quality is should not less than 1.")
         })
     )
 })
