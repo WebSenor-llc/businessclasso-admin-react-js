@@ -93,7 +93,7 @@ function ActiveUsersList(props) {
             propsFilter={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"customer"}
+            resource={"customer?status=Active"}
             
             actionLength={2}
           />

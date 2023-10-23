@@ -3,7 +3,7 @@ const AppConfig = {
   apiUrl: "https://business-class.servepratham.com/api/admin",
 
   // live url --> 
-  // apiUrl : 'https://api.businessclasso.com/api/admin',
+   //apiUrl : 'https://api.businessclasso.com/api/admin',
 
   // peclick url -> 
   // apiUrl: "https://businessclass.peclick.co.in/api/admin",

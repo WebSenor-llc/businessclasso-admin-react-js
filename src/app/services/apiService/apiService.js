@@ -108,7 +108,21 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   }
-
+getCashbackData=()=>{
+  
+  return new Promise((resolve, reject) => {
+    http.get('cashback').then((response) => {
+      if (response.code === 200) {
+        resolve(response.data);
+      } else if (response.code === 504) {
+        store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+      } else {
+        store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        reject(response);
+      }
+    });
+  });
+}
   getEnachDetails = (id) => {
     return new Promise((resolve, reject) => {
       http.post('enach-registration-status/' + id).then((response) => {
@@ -123,6 +137,19 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  uploadExcelData=(data)=>{
+    return new Promise((resolve, reject) => {
+      http.post('meta-category',data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  }
   addBannerData = (data) => {
     return new Promise((resolve, reject) => {
       http.post('banner-layout-create', data).then((response) => {

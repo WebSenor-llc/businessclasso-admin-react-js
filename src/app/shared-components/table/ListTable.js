@@ -78,6 +78,7 @@ function ListTable(props) {
   const [isShowFilter, showFilter] = useState(false);
   const [hideExport, setHideExport] = useState(false);
   const [pdfPage, setPdfPage] = useState([]);
+  const [rowDatas,setRowData]=useState(null)
   const [isShowCharges, showCharges] = useState(false);
   const [propsFilter, setPropsFilter] = useState(false);
   const [filterCols, setColFilter] = useState([]);
@@ -1479,8 +1480,17 @@ function ListTable(props) {
           store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
         }
       }).finally(() => setLoading(false))
-    } else {
-      // http.delete(props?.delete)
+    } else if(props.deleteMethod==='DELETE'){
+      http.delete(props?.resource.split('?')[0] + '/'+rowData?.id).then(res => {
+        if(res?.code ==200){
+          getTableData(1);
+          setDeleteModal(false);
+          store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
+        }else{
+          console.log(res)
+          store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
+        }
+      }).finally(() => setLoading(false))
     }
   }
 
@@ -1589,7 +1599,7 @@ function ListTable(props) {
             Close
           </Button>
           <Button
-            onClick={handleModalSuccess}
+            onClick={()=>{ deleteRowData(rowDatas)}}
             className="normal-case whitespace-no-wrap"
             variant="contained"
             color="secondary"
@@ -1845,7 +1855,8 @@ function ListTable(props) {
 
               {data?.data?.length > 0 && (
                 <Table
-                  ref={myTabelRef}
+                   ref={myTabelRef}
+                  id='table1'
                   stickyHeader
                   className="min-w-xl"
                   aria-labelledby="tableTitle"
@@ -3221,9 +3232,8 @@ function ListTable(props) {
                                                       <span className="ml-3">
                                                       <Button
                                                           size="small"
-                                                          color="error"
-                                                          variant="contained"
-                                                          onClick={() => deleteRowData(n)}
+                                                          className='bg-red-500 text-white'
+                                                          onClick={() =>{setRowData(n);setDeleteModal(true)}}
                                                       >
                                                           Delete
                                                       </Button>

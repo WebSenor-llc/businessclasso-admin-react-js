@@ -198,7 +198,7 @@ function VendorForm() {
         header={
           <CommonFormHeader
             redirectUrl={"/apps/vendor/list"}
-            title={"Vendor"}
+            title={"Partner"}
             id={vendor_id}
             loading={loading}
           />

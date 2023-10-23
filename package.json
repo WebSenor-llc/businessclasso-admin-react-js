@@ -64,6 +64,7 @@
         "react-apexcharts": "1.4.0",
         "react-autosuggest": "10.1.0",
         "react-beautiful-dnd": "13.1.1",
+        "react-csv": "^2.2.2",
         "react-dom": "18.2.0",
         "react-draft-wysiwyg": "1.15.0",
         "react-draggable": "4.4.5",
@@ -98,6 +99,7 @@
         "stylis-plugin-rtl": "2.1.1",
         "velocity-react": "^1.4.3",
         "web-vitals": "3.3.0",
+        "xlsx": "^0.18.5",
         "yup": "1.0.2"
     },
     "peerDependencies": {

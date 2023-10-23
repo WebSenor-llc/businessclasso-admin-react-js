@@ -80,7 +80,7 @@ function VendorStoreView() {
               <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
                 <FuseAnimate animation="transition.slideLeftIn" delay={300}>
                   <Typography className="truncate font-medium text-16 sm:text-20">
-                    Vendor Store
+                    Partner Store
                   </Typography>
                 </FuseAnimate>
               </div>

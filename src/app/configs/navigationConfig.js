@@ -55,7 +55,7 @@ const navigationConfig = [
       },
       {
         id: "roles.agents",
-        title: "Agents",
+        title: "Promoters",
         type: "item",
         icon: "heroicons-outline:agent",
         url: "/apps/agent/list",
@@ -76,7 +76,7 @@ const navigationConfig = [
     children: [
       {
         id: "users.vendors",
-        title: "Vendors",
+        title: "Partners",
         type: "collapse",
         icon: "heroicons-outline:users",
         children: [
@@ -89,7 +89,7 @@ const navigationConfig = [
           },
           {
             id: "users.vendors",
-            title: "Vendors",
+            title: "Partners",
             type: "item",
             // icon: "heroicons-outline:users",
             url: "/apps/vendor/list",
@@ -152,7 +152,7 @@ const navigationConfig = [
     id: "divider-2",
     type: "divider",
   },
-  {
+  /* {
     id: "savings",
     title: "Savings",
     subtitle: "Savings Management",
@@ -175,7 +175,7 @@ const navigationConfig = [
         url: "/apps/savings/list",
       },
     ]
-  },
+  }, */
   {
     id: "divider-2",
     type: "divider",
@@ -183,7 +183,7 @@ const navigationConfig = [
   {
     id: "cashback",
     title: "Savings",
-    subtitle: "Cashback Management",
+    subtitle: "Cashback Report Management",
     type: "group",
     icon: "",
     translate: "CASHBACK",
@@ -197,7 +197,7 @@ const navigationConfig = [
       },
       {
         id: "cashback.dashboard",
-        title: "Cashback",
+        title: "Cashback Report",
         type: "item",
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/cashback/list",
@@ -211,7 +211,7 @@ const navigationConfig = [
   {
     id: "commission",
     title: "Commission",
-    subtitle: "Commission Management",
+    subtitle: "Commission Report Management",
     type: "group",
     icon: "",
     translate: "COMMISSION",
@@ -225,7 +225,7 @@ const navigationConfig = [
       },
       {
         id: "commission.dashboard",
-        title: "Commission",
+        title: "Commission Report",
         type: "item",
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/commission/list",
@@ -239,7 +239,7 @@ const navigationConfig = [
   {
     id: "expenses",
     title: "Expenses",
-    subtitle: "Expenses Management",
+    subtitle: "Expenses Report Management",
     type: "group",
     icon: "",
     translate: "EXPENSES",
@@ -253,7 +253,7 @@ const navigationConfig = [
       },
       {
         id: "expenses.dashboard",
-        title: "Expenses",
+        title: "Expenses Report",
         type: "item",
         icon: "heroicons-outline:ticket",
         url: "/apps/expenses/list",
@@ -264,7 +264,7 @@ const navigationConfig = [
     id: "divider-2",
     type: "divider",
   },
-  {
+ /*  {
     id: "payments",
     title: "Payments",
     subtitle: "Payment Management",
@@ -287,7 +287,7 @@ const navigationConfig = [
         url: "/apps/payment/list",
       },
     ]
-  },
+  }, */
   {
     id: "divider-3",
     type: "divider",
@@ -510,13 +510,13 @@ const navigationConfig = [
         //   },
         // ],
       },
-      {
+      /* {
         id: "app-settings.cashback",
         title: "Manage Cashback",
         type: "item",
         icon: "heroicons-outline:currency-rupee",
         url: "/apps/manage-cashback/list",
-      },
+      }, */
       {
         id: "app-settings.cashback",
         title: "Manage Cashback",

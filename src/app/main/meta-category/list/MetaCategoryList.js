@@ -1,10 +1,13 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import { Button, TextField } from "@mui/material";
-
+import { AppBar, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, TextField, Typography } from "@mui/material";
+import Slide from '@mui/material/Slide';
+import FuseUpload from "@fuse/core/formsy/FuseUpload";
+import Formsy from "formsy-react";
+import apiService from "src/app/services/apiService/apiService";
 const cols = [
   {
     id: "name",
@@ -40,7 +43,9 @@ const cols = [
     showInFilter: false,
   },
 ]
-
+const Transition = React.forwardRef(function Transition(props, ref) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
 function MetaCategoryList() {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
@@ -48,7 +53,8 @@ function MetaCategoryList() {
   const [searchedValue, setSearchedValue] = useState('')
   const [debounceTimeout, setDebounceTimeout] = useState(null);
   const [refreshTable, setRefreshTable] = useState(false)
-
+  const [excel,setExcel]=useState({link:"",file:""})
+  const [openModal,setOpenModal]=useState(false);
   function pageEditProps(rowData) {
     navigate(`/apps/meta-category/form/${rowData?.id}`);
   }
@@ -77,7 +83,59 @@ function MetaCategoryList() {
     )
   }
 
+  const handleClose=()=>{
+    setExcel({link:"",file:""})
+    setOpenModal(false);
+  }
+  const handleFileUpload=()=>{
+    const _form=new FormData();
+    _form.append('file',excel?.file);
+    _form.append('type','excel_export')
+    apiService.uploadExcelData(_form).then(res=>{
+      if(res.code===200){
+        setOpenModal(false);
+        setExcel({link:"",file:""})
+        setRefreshTable(true)
+      }
+    })
+  }
+  
   return (
+    <>
+     <Dialog
+        open={openModal}
+        TransitionComponent={Transition}
+        keepMounted
+        fullWidth
+        onClose={handleClose}
+        maxWidth="sm"
+        aria-describedby="alert-dialog-slide-description"
+      >
+        <DialogTitle className='bg-[#006565] text-white'>
+            <Typography variant="subtitle1">
+          {"Upload Meta Category"}
+            </Typography>
+          </DialogTitle>
+        <DialogContent className="my-24">
+          <DialogContentText id="alert-dialog-slide-description" className="flex justify-center">
+            <Formsy>
+           <FuseUpload
+           label="Upload Meta Category"
+           inputType='doc'
+           name='upload_excel'
+           removeImg={(e,file,name)=>{setExcel({link:'',file:''});}}
+           src={excel.link}
+           onFileChange={(e,file,name)=>{setExcel({link:e,file:file});console.log(e,name)}}
+           accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+           />
+           </Formsy>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}  className="rounded bg-grey-300">Cancel</Button>
+          <Button onClick={handleFileUpload} className='bg-[#006565] text-white rounded'>Upload</Button>
+        </DialogActions>
+      </Dialog>
     <FusePageCarded
       classes={{
         content: "flex",
@@ -88,7 +146,11 @@ function MetaCategoryList() {
         <CommonListHeader
           title={"Meta Category"}
           action={"/apps/meta-category/form"}
+          isMetaCategory={true}
           metaCategoryForm
+          setOpenModal={setOpenModal}
+          download={true}
+          downloadData={tableData?.data?.data}
         />
       }
       content={
@@ -111,7 +173,9 @@ function MetaCategoryList() {
             resource={`meta-category?parent_type=parent`}
             advanceSearch={searchedValue}
             isRefresh={refreshTable}
+            deleteMethod="DELETE"
             resetRefresh={setRefreshTable}
+            isDeletable={true}
             editRoleAction={
               <Button
                 size="small"
@@ -138,6 +202,7 @@ function MetaCategoryList() {
         </div>
       }
     />
+    </>
   );
 }
 

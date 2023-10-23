@@ -8,6 +8,8 @@ import { Link } from "react-router-dom";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import FuseAnimate from "@fuse/core/FuseAnimate";
 import { Icon, useTheme } from "@mui/material";
+import { CSVLink } from "react-csv";
+import { useEffect, useState } from "react";
 // import {
 //   selectProductsSearchText,
 //   setProductsSearchText,
@@ -17,7 +19,22 @@ function CommonListHeader(props) {
   const theme = useTheme();
   // const dispatch = useDispatch();
   // const searchText = useSelector(selectProductsSearchText);
-
+  const [downloadData,setDownloadData]=useState([]);
+  
+  useEffect(()=>{
+    if(props?.downloadData?.length>0){
+    setDownloadData(
+      [
+        ["id", "parent_id", "name", "type", "status"],
+        ...props?.downloadData.map(({ id, name, parent_id, type, status }) => [
+          id,
+          parent_id,
+          name,
+          type,
+          status,
+        ]),
+      ])}
+  },[props?.downloadData])
   return (
     <div className="flex flex-col sm:flex-row space-y-16 sm:space-y-0 flex-1 w-full items-center justify-between py-32 px-24 md:px-32">
       <div>
@@ -72,6 +89,35 @@ function CommonListHeader(props) {
           // onChange={(ev) => dispatch(setProductsSearchText(ev))}
           />
         </Paper> */}
+        {console.log(props.downloadData)}
+        {props.download&&(
+          
+           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
+            <Button
+           className="text-white bg-[#006565]"
+           variant="contained"
+           
+           >Export to CSV
+         </Button>
+         </CSVLink>
+        )}
+        {props.isMetaCategory&&(
+           <motion.div
+           initial={{ opacity: 0, x: 20 }}
+           animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
+         >
+           <Button
+             className=""
+             variant="contained"
+             color="secondary"
+             onClick={()=>{
+              if(props.setOpenModal){
+              props.setOpenModal(true);}}}
+           >
+             Upload {props.title}
+           </Button>
+         </motion.div>
+        )}
         {props?.action && (
           <motion.div
             initial={{ opacity: 0, x: 20 }}

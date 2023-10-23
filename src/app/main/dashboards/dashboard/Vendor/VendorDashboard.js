@@ -41,7 +41,7 @@ function VendorDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title="Vendor Dashboard" hideSearch />}
+      header={<CommonListHeader title="Partner Dashboard" hideSearch />}
       content={
         loading ? (
           <FuseLoading />

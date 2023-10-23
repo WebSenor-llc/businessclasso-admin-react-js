@@ -1,4 +1,5 @@
 import _ from '@lodash';
+import { GridListTileBar } from '@material-ui/core';
 import { FormControl, FormHelperText, Icon, IconButton, Typography, makeStyles } from '@mui/material';
 // import GridListTileBar from '@material-ui/core/GridListTileBar';
 import store from 'app/store';
@@ -6,8 +7,8 @@ import { showMessage } from 'app/store/fuse/messageSlice';
 import clsx from 'clsx';
 import { withFormsy } from 'formsy-react';
 import React, { useState } from 'react';
-const doc = 'assets/images/examples/docp.png';
-const useStyles = makeStyles(theme => ({
+const doc = 'assets/images/excel.jpg';
+/* const useStyles = makeStyles(theme => ({
 	productImageUpload: {
 		transitionProperty: 'box-shadow',
 		transitionDuration: theme.transitions.duration.short,
@@ -21,10 +22,10 @@ const useStyles = makeStyles(theme => ({
 		color: 'white',
 		align: 'right'
 	}
-}));
+})); */
 
 function FuseUpload(props) {
-	const classes = useStyles(props);
+	/* const classes = useStyles(props); */
 	const [sizeError, setSizeError] = useState(false);
 	const importedProps = _.pick(props, [
 		'onChange',
@@ -59,6 +60,7 @@ function FuseUpload(props) {
 				store.dispatch(showMessage({ message: 'Size must be smaller than 8 MB.', variant: 'error' }));
 			}
 		}
+		return false
 	}
 
 	const removeImage = name => {
@@ -86,10 +88,11 @@ function FuseUpload(props) {
 				id={props.name}
 				htmlFor={props.id}
 				className={clsx(
-					classes.productImageUpload,
+					
 					'flex items-center border mt-10 justify-center relative w-128 h-128 rounded-8 mx-8 mb-16 overflow-hidden cursor-pointer shadow-1 hover:shadow-5',
 					props.serverError ? 'border-red-800' : ''
 				)}
+				style={{transitionProperty: 'box-shadow',}}
 			>
 				{typeof props.remove !== undefined && props.remove === false ? (
 					''
@@ -101,6 +104,10 @@ function FuseUpload(props) {
 							accept={props.accept}
 							className="invisible w-0"
 							id={props.id}
+							onClick={(event)=> { 
+								event.target.value = null
+						   }}
+				 
 							type="file"
 							data-id={props.name}
 							onChange={e => onChildChange(e, props.name)}
@@ -126,14 +133,14 @@ function FuseUpload(props) {
 							<GridListTileBar
 								titlePosition="top"
 								actionIcon={
-									<IconButton className={classes.icon}>
+									<IconButton className={'text-white text-right'}>
 										<Icon className="z-9999" onClick={() => removeImage(props.name)}>
 											delete
 										</Icon>
 									</IconButton>
 								}
 								actionPosition="right"
-								className={classes.titleBar}
+								style={{background:'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, ' + 'rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)'}}
 							/>
 						)}
 					</React.Fragment>

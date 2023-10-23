@@ -92,7 +92,7 @@ function VendorList(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title="Vendors" action="/apps/vendor/form" />
+            <CommonListHeader title="Partners" action="/apps/vendor/form" />
           </React.Fragment>
         }
         content={

@@ -4,7 +4,7 @@ import { Create } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ListTable from "app/shared-components/table/ListTable";
-import { AppBar, Autocomplete, Button, Card, CardContent, CardHeader, Checkbox, FormControlLabel, TextField, Typography } from "@mui/material";
+import { AppBar, Autocomplete, Button, Card, CardContent, CardHeader, Checkbox, CircularProgress, FormControlLabel, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import ApiService from "src/app/services/apiService";
@@ -22,6 +22,7 @@ const defaultValues = {
 }
 function ManageCommission() {
     const [currenType, setCurrentType] = useState('');
+    const [loading,setLoading]=useState(false)
     const [actionType, setActionType] = useState({
         other_platform: false,
         multiple_banner: false,
@@ -48,12 +49,14 @@ function ManageCommission() {
         })
 
     const onSubmit = async (data, action_type, type) => {
-        /* setLoading(true) */
+        setLoading(true)
         const _form = new FormData()
   
         if (data === undefined || data === "") {
+            setLoading(false)
             setErrors({ ...errors, [`${type}`]: { ...errors[`${type}`], [`${action_type}`]: { amount: 'Rate is required.', other_fee: 'Other fee is required.', admin_fee: 'Admin Commission is required.', status: 'Status is required.', commission: "User Commission is required" } } })
         }else if(data!==undefined&&(data?.other_fee===undefined||data?.commission===undefined||data?.admin_fee===undefined||data?.amount===undefined||data?.status===undefined)){
+            setLoading(false)
             const err={...errors};
             if(data?.other_fee===undefined){
                 err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],other_fee:'Other Fee is required.'}}
@@ -97,7 +100,7 @@ function ManageCommission() {
                         }
                     })
                     .catch((error) => console.log(error))
-                    .finally(() => ''
+                    .finally(() => setLoading(false)
                     );
             } else {
                 await apiService
@@ -110,10 +113,13 @@ function ManageCommission() {
                                     variant: "success",
                                 })
                             );
+
+                        }else{
+                            setLoading(false)
                         }
                     })
                     .catch((error) => console.log(error))
-                    .finally(() => ''
+                    .finally(() => setLoading(false)
                     );
             }
 
@@ -147,7 +153,7 @@ function ManageCommission() {
                 header={
                     <React.Fragment>
                         <CommonListHeader
-                            title={"Manage Commission"}
+                            title={"Commission Management"}
                         />
                     </React.Fragment>
                 }
@@ -316,7 +322,7 @@ function ManageCommission() {
                                                         />
 
                                                     </div>
-                                                    <Button type="submit" onClick={() => { onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">Submit</Button>
+                                                    <Button type="submit" onClick={() => { onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}} />:"Submit"}</Button>
                                                 </CardContent>
                                             </Card>
                                             <Card className="my-14">
@@ -477,7 +483,7 @@ function ManageCommission() {
                                                             )}
                                                         />
                                                     </div>
-                                                    <Button type="submit" onClick={() => { onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">Submit</Button>
+                                                    <Button type="submit" onClick={() => { onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}} />:"Submit"}</Button>
                                                 </CardContent>
                                             </Card>
                                         </>
@@ -627,7 +633,7 @@ function ManageCommission() {
 
 
                                         </div>
-                                        <Button type="submit" onClick={() => { setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">Submit</Button>
+                                        <Button type="submit" onClick={() => { setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}} />:"Submit"}</Button>
 
                                     </CardContent>
                                 </Card>

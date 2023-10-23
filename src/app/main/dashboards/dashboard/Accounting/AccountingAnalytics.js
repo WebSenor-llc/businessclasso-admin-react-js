@@ -38,14 +38,15 @@ function AccountingAnalytics({ analytics }) {
                 onClick={() => navigate(item?.herf)}
                 className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
                 <div className="text-center mt-8">
-                  <Typography className="text-xl mt-20 font-bold tracking-tight leading-none"
-                    style={{ color: item?.color }}
+                <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
+                    {item?.value}
+                  </Typography>
+                  <Typography className="text-15 mt-20 font-300 tracking-tight text-black leading-none"
+                    
                   >
                     {item?.title}
                   </Typography>
-                  <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
-                    {item?.value}
-                  </Typography>
+                 
                 </div>
                 <Typography
                   className="flex flex-col items-baseline justify-center w-full mt-20 mb-20"
