@@ -38,7 +38,7 @@ const cols = [
         disablePadding: false,
         label: "Created At",
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
     },
     {
         id: "action",

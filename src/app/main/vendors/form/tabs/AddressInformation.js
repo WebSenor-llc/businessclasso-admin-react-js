@@ -58,7 +58,7 @@ function AddressInformation({ areaOptions, control, errors, handleSelectArea, ha
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Contry"
+                        label="Country"
                         type="text"
                         variant="outlined"
                         disabled

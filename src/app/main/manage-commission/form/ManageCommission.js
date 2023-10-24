@@ -30,10 +30,19 @@ function ManageCommission() {
         video: false
     })
     const [form, setForm] = useState({
-        Other_platforms: {},
-        Banners: {},
-        Banner: {},
-        Video: {}
+        Other_platforms: {view:{},
+        share:{},
+        follow_twitter:{},
+        follow_insta:{},
+        follow_fb:{},
+        linkedin:{},
+        subscribe:{},
+        install_app:{},
+        buy_now:{},
+        visit_website:{},},
+        Banners: {view:{},share:{}},
+        Banner:{view:{},share:{}},
+        Video: {view:{},share:{}}
     });
     const [errors, setErrors] = useState({
         Other_platforms: {},
@@ -129,7 +138,7 @@ function ManageCommission() {
         apiService.getCommissionData().then(res => {
             if (res.code === 200) {
                 if (res.data.length > 0) {
-                    let option = {};
+                    let option = {...form};
                     res.data.map((item) => {
                         option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item } }
                     })
@@ -182,12 +191,11 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['view']?.amount : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['view']?.amount;
-                                                                        if (form[child.id] && form[child.id]['view']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], amount: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { amount: e.target.value } } })
-                                                                        }
-
+                                                                        let tempValue={...form};
+                                                                        console.log(tempValue)
+                                                                        tempValue[child.id]['view'].amount=e.target.value;
+                                                                        tempValue[child.id]['view'].commission=Math.abs(e.target.value-tempValue[child.id]['view'].admin_fee);
+                                                                        setForm(tempValue)
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
@@ -195,7 +203,7 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Rate(To be seen to be Vendor)"
+                                                                    label="Rate(To be seen to be Partners) (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
                                                                 />
@@ -213,18 +221,20 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['view']?.admin_fee : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['view']?.admin_fee;
-                                                                        if (form[child.id] && form[child.id]['view']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], admin_fee: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { admin_fee: e.target.value } } })
+                                                                            let tempValue={...form};
+                                                                            if(Number(e.target.value)<=Number(tempValue[child.id]['view'].amount)){
+                                                                            tempValue[child.id]['view'].admin_fee=e.target.value;
+                                                                            tempValue[child.id]['view'].commission=Math.abs(tempValue[child.id]['view'].amount-e.target.value);
+                                                                            setForm(tempValue)
                                                                         }
+                                                                       
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Admin Commission"
+                                                                    label="Admin Commission (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
                                                                 />
@@ -241,19 +251,20 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     value={form[child.id] ? form[child.id]['view']?.commission : ""}
-                                                                    onChange={(e) => {
+                                                                    /* onChange={(e) => {
                                                                         delete errors[child.id]['view']?.commission;
                                                                         if (form[child.id] && form[child.id]['view']) {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], commission: e.target.value } } })
                                                                         } else {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { commission: e.target.value } } })
                                                                         }
-                                                                    }}
+                                                                    }} */
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
                                                                     variant="outlined"
-                                                                    label="User Commission"
+                                                                    disabled={true}
+                                                                    label="User Commission (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.commission : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.commission : ""}
                                                                 />
@@ -261,34 +272,6 @@ function ManageCommission() {
                                                         />
 
 
-                                                        <Controller
-                                                            name="other_fee"
-                                                            defaultValue=""
-                                                            control={control}
-                                                            render={({ field }) => (
-                                                                <TextField
-                                                                    {...field}
-                                                                    className="mx-4 mt-8 mb-16"
-                                                                    type="number"
-                                                                    value={form[child.id] ? form[child.id]['view']?.other_fee : ""}
-                                                                    onChange={(e) => {
-                                                                        delete errors[child.id]['view']?.other_fee;
-                                                                        if (form[child.id] && form[child.id]['view']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], other_fee: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { other_fee: e.target.value } } })
-                                                                        }
-                                                                    }}
-                                                                    InputLabelProps={{
-                                                                        shrink: true,
-                                                                      }}
-                                                                    variant="outlined"
-                                                                    label="Other Fee"
-                                                                    error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.other_fee : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.other_fee : ""}
-                                                                />
-                                                            )}
-                                                        />
                                                         <Controller
                                                             name="status"
                                                             defaultValue=""
@@ -341,11 +324,10 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['share']?.amount : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['share']?.amount;
-                                                                        if (form[child.id] && form[child.id]['share']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], amount: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { amount: e.target.value } } })
-                                                                        }
+                                                                        let tempValue={...form};
+                                                                        tempValue[child.id]['share'].amount=e.target.value;
+                                                                        tempValue[child.id]['share'].commission=Math.abs(e.target.value-tempValue[child.id]['share'].admin_fee);
+                                                                        setForm(tempValue)
 
                                                                     }}
                                                                     InputLabelProps={{
@@ -354,7 +336,7 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Rate(To be seen to be Vendor)"
+                                                                    label="Rate(To be seen to be Partners) (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.amount : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.amount : ''}
                                                                 />
@@ -372,10 +354,12 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['share']?.admin_fee : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['share']?.admin_fee;
-                                                                        if (form[child.id] && form[child.id]['share']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], admin_fee: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { admin_fee: e.target.value } } })
+                                                                      
+                                                                        let tempValue={...form};
+                                                                        if(Number(e.target.value)<=Number(tempValue[child.id]['share'].amount)){
+                                                                        tempValue[child.id]['share'].admin_fee=e.target.value;
+                                                                        tempValue[child.id]['share'].commission=Math.abs(tempValue[child.id]['share'].amount-e.target.value);
+                                                                        setForm(tempValue)
                                                                         }
                                                                     }}
                                                                     InputLabelProps={{
@@ -383,7 +367,7 @@ function ManageCommission() {
                                                                       }}
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Admin Commission"
+                                                                    label="Admin Commission (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
                                                                 />
@@ -400,18 +384,19 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     value={form[child.id] ? form[child.id]['share']?.commission : ""}
-                                                                    onChange={(e) => {
+                                                                   /*  onChange={(e) => {
                                                                         delete errors[child.id]['share']?.commission;
                                                                         if (form[child.id] && form[child.id]['share']) {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], commission: e.target.value } } })
                                                                         } else {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
                                                                         }
-                                                                    }}
+                                                                    }} */
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
-                                                                    label="User Commission"
+                                                                      disabled={true}
+                                                                    label="User Commission (In Rs.)"
                                                                     variant="outlined"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.commission : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.commission : ""}
@@ -443,7 +428,7 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Other Fee"
+                                                                    label="Sharable Fee (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
                                                                 />
@@ -491,7 +476,7 @@ function ManageCommission() {
                                 </div>
                             </>))}
                         {/* *********************Other Platforms************************ */}
-                        <div  onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }}  className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4'/>Other Platforms Ads</div>
+                        <div  onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }}  className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4'/>Other Ads Actions</div>
                         <div className="grid md:grid-cols-2 gap-28 grid-cols-1  bg-grey-200 -mt-10 px-14">
                             {actionType.other_platform === true && other_platform_opt.map((item, index) => (
                                 <Card key={index} className='my-14 '>
@@ -510,11 +495,14 @@ function ManageCommission() {
                                                         value={form?.Other_platforms ? form?.Other_platforms[item.id]?.amount : ""}
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.amount;
-                                                            setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], amount: e.target.value } } })
-                                                        }}
+                                                            let tempValue={...form};
+                                                            tempValue.Other_platforms[item.id].amount=e.target.value;
+                                                            tempValue.Other_platforms[item.id].commission=Math.abs(e.target.value-tempValue.Other_platforms[item.id].admin_fee);
+                                                            setForm(tempValue)
+                                                            }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
-                                                        label="Rate(To be seen to be Vendor)"
+                                                        label="Rate(To be seen to be Partners) (In Rs.)"
                                                         variant="outlined"
                                                         InputLabelProps={{
                                                             shrink: true,
@@ -536,12 +524,17 @@ function ManageCommission() {
                                                         value={form?.Other_platforms ? form?.Other_platforms[item.id]?.admin_fee : ""}
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.admin_fee;
-                                                            setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], admin_fee: e.target.value } } })
+                                                            let tempValue={...form};
+                                                            if(Number(e.target.value)<=Number(tempValue.Other_platforms[item.id].amount)){
+                                                            tempValue.Other_platforms[item.id].admin_fee=e.target.value;
+                                                            tempValue.Other_platforms[item.id].commission=Math.abs(tempValue.Other_platforms[item.id].amount-e.target.value);
+                                                            setForm(tempValue)
+                                                            }
                                                         }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
                                                         variant="outlined"
-                                                        label="Admin Commission"
+                                                        label="Admin Commission (In Rs.)"
                                                         InputLabelProps={{
                                                             shrink: true,
                                                           }}
@@ -560,14 +553,15 @@ function ManageCommission() {
                                                         {...field}
 
                                                         value={form?.Other_platforms ? form?.Other_platforms[item.id]?.commission : ""}
-                                                        onChange={(e) => {
+                                                        /* onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.commission;
                                                             setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], commission: e.target.value } } })
-                                                        }}
+                                                        }} */
+                                                        disabled={true}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
                                                         variant="outlined"
-                                                        label="User Commission"
+                                                        label="User Commission (In Rs.)"
                                                         InputLabelProps={{
                                                             shrink: true,
                                                           }}
@@ -576,31 +570,7 @@ function ManageCommission() {
                                                     />
                                                 )}
                                             />
-                                            <Controller
-                                                name="other_fee"
-                                                defaultValue=""
-                                                control={control}
-                                                render={({ field }) => (
-                                                    <TextField
-                                                        {...field}
-
-                                                        value={form?.Other_platforms ? form?.Other_platforms[item.id]?.other_fee : ""}
-                                                        onChange={(e) => {
-                                                            delete errors?.Other_platforms[item.id]?.other_fee;
-                                                            setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], other_fee: e.target.value } } })
-                                                        }}
-                                                        className="mx-4 mt-8 mb-16"
-                                                        type="number"
-                                                        label="Other Fee"
-                                                        variant="outlined"
-                                                        InputLabelProps={{
-                                                            shrink: true,
-                                                          }}
-                                                        error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.other_fee : ""}
-                                                        helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.other_fee : ""}
-                                                    />
-                                                )}
-                                            />
+                                            
                                             <Controller
                                                 name="status"
                                                 defaultValue=""

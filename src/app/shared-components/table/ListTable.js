@@ -312,8 +312,8 @@ function ListTable(props) {
     _query.sortBy = _sortBy ? _sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = filter?.query;
-    _query.from = filter ? filter.from : '';
-    _query.to = filter ? filter.to : '';
+    _query.from_date = filter ? filter.from : '';
+    _query.to_date = filter ? filter.to : '';
     _query.type = filter ? filter.type : '';
     setQuery(_query);
     setPdfQuery(_query);
@@ -1730,7 +1730,7 @@ function ListTable(props) {
                       {!isShowFilter && (
                         <React.Fragment>
                           <Button
-                            className="float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                            className="float-left h-32 mx-4 bg-[#006565] mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
                             color="secondary"
                             onClick={() => showFilter(true)}
@@ -1743,7 +1743,7 @@ function ListTable(props) {
                       {isShowFilter && (
                         <React.Fragment>
                           <Button
-                            className="float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                            className="float-left h-32 mx-4 bg-[#006565] mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
                             color="secondary"
                             onClick={() => showFilter(false)}

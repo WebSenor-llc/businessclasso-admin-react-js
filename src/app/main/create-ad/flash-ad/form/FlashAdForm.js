@@ -280,11 +280,9 @@ function FlashAdForm() {
                                 showMessage({ message: res?.message, variant: "success" })
                             );
                             setAdStatus(res?.data?.status);
-                            if (event.nativeEvent.submitter.name == "draft") {
-                                navigate("/apps/draft-ads/list");
-                            } else {
+                            
                                 navigate("/apps/advertisement/list");
-                            }
+                            
                         }
                     })
                     .catch((error) => console.log(error))
@@ -299,11 +297,9 @@ function FlashAdForm() {
                                 showMessage({ message: res?.message, variant: "success" })
                             );
                             setAdStatus(res?.data?.status);
-                            if (event.nativeEvent.submitter.name == "draft") {
-                                navigate("/apps/draft-ads/list");
-                            } else {
+                            
                                 navigate("/apps/advertisement/list");
-                            }
+                            
                         }
                     })
                     .catch((error) => console.log(error))

@@ -72,14 +72,13 @@ export default function AdminUserForm(props) {
       .then((res) => {
         const pages = [];
         res?.data?.data?.forEach((element) => {
-          pages.push({ id: element?.id, name: element?.name });
+          pages.push({ id: element?.name, name: element?.title });
         });
         setRole(pages);
       })
       .finally(() => setLoading(false));
   };
 
-  // console.log(store.getState().auth.states);
 
   const getPincodes = debounce((e) => {
     const pincode = e.target.value;
@@ -109,7 +108,6 @@ export default function AdminUserForm(props) {
             });
 
             // setAddressData(res?.data[0]?.PostOffice);
-            console.log(res, area, 'area');
             // setAreasOptions(temp);
             // setAddressData(res?.data[0]?.PostOffice);
           }
@@ -118,12 +116,6 @@ export default function AdminUserForm(props) {
     }
   }, 1000);
 
-  // useEffect(() => {
-  //   console.log(store.getState().auth.states);
-  //   if (value.length > 0) {
-  //     setStateOptions(value);
-  //   }
-  // }, [value]);
   const getUserDetails = (id) => {
     setLoading(true);
     apiService
@@ -133,8 +125,7 @@ export default function AdminUserForm(props) {
           if (!res?.data) {
             setNoDataFound(true);
           }
-          console.log(res.data, 'res.data');
-          setForm({
+                    setForm({
             name: res?.data?.name,
             username: res?.data?.username,
             email: res?.data?.email,
@@ -168,22 +159,19 @@ export default function AdminUserForm(props) {
     setTabValue(value);
   }
 
+  console.log(form);
   const handleChange = (e) => {
-    console.log(form);
-    console.log(e.target.value === '' ? 1 : 0, e.target.name);
     if (
       (e.target.name === 'password_confirmation' || e.target.name === 'password') &&
       e.target.value.length <= 7 &&
       e.target.value.length > 0
     ) {
-      console.log(errors);
 
       setErrors({ ...errors, [e.target.name]: 'Password must be 8 characters long.' });
     } else if (
       (e.target.name === 'password' || e.target.name === 'password_confirmation') &&
       (e.target.value === '' || e.target.value.length >= 8)
     ) {
-      console.log(errors, e.target.value);
       const updateError = { ...errors };
 
       delete updateError[e.target.name];
@@ -199,13 +187,15 @@ export default function AdminUserForm(props) {
         setForm({ ...form, [e.target.name]: e.target.value });
       }
     } else {
+      const updateError = { ...errors };
+
+      delete updateError[e.target.name];
+      setErrors(updateError);
       setForm({ ...form, [e.target.name]: e.target.value });
     }
   };
 
   useEffect(() => {
-    console.log(user_id);
-    console.log(errors);
     if (
       form.password?.length >= 8 &&
       form.password === form.password_confirmation &&
@@ -262,6 +252,7 @@ export default function AdminUserForm(props) {
     setlink(URL.createObjectURL(file));
   };
 
+
   async function onPropsReceiveChange(name, data) {
     if (name === 'state') {
       setCities('');
@@ -270,7 +261,6 @@ export default function AdminUserForm(props) {
       const cities = await store.getState().auth.cities;
       setCities(cities);
     }
-    console.log(data, name, 'data');
     if (name === 'area') {
       setForm({
         ...form,
@@ -280,13 +270,17 @@ export default function AdminUserForm(props) {
         area: data
       });
     } else {
+      const updateError = { ...errors };
+
+      delete updateError[name];
+      setErrors(updateError);
       setForm({ ...form, [name]: data });
     }
   }
 
   function checkError() {
     let hasErrors = false;
-
+    console.log('errrrorr check',form)
     if (form.role.name) {
       const updatedErrors = { ...errors };
       delete updatedErrors.role;
@@ -326,7 +320,7 @@ export default function AdminUserForm(props) {
       if (value === 'area') {
         _form.append(value, form[value] ? form[value].id : '');
       } else if (value === 'role') {
-        _form.append(value, form[value] ? form[value].name : '');
+        _form.append(value, form[value] ? form[value].id : '');
       } else if (value === 'profile_image') {
         if (isUpload) {
           _form.append('profile_image', form.profile_image);
@@ -339,7 +333,6 @@ export default function AdminUserForm(props) {
     // _form.append('username', 'WS-Vimal');
     if (valid) {
       if (user_id && user_id !== undefined) {
-        console.log(user_id);
         _form.append('_method', 'PUT');
         _form.append('status', 'Active');
         await apiService
@@ -347,8 +340,8 @@ export default function AdminUserForm(props) {
           .then((res) => {
             if (res.code === 200) {
               // eslint-disable-next-line no-unused-expressions
-              _form.get('role') === 'Agent'
-                ? navigate('/apps/agent/list')
+              _form.get('role') === 'agent'
+                ? navigate('/apps/promoters/list')
                 : navigate('/apps/admin-role/list');
             } else if (res.code === 422) {
               setErrors(res.errors);
@@ -356,13 +349,12 @@ export default function AdminUserForm(props) {
           })
           .finally(() => setLoading(false));
       } else {
-        console.log('addd');
         await apiService
           .addAdminUser(_form)
           .then((res) => {
             if (res.code === 200) {
               _form.get('role') === 'Agent'
-                ? navigate('/apps/agent/list')
+                ? navigate('/apps/promoters/list')
                 : navigate('/apps/admin-role/list');
             } else if (res.code === 422) {
               setErrors(res.errors);
@@ -372,7 +364,6 @@ export default function AdminUserForm(props) {
       }
     } else {
       setLoading(false);
-      console.log(errors);
       store.dispatch(showMessage({ message: 'Please fill all the required fields' }));
     }
   }

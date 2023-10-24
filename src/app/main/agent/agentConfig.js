@@ -9,7 +9,7 @@ const AgentConfig = {
 
     routes: [
         {
-            path: "/apps/agent/list",
+            path: "/apps/promoters/list",
             element: <AgentList />
         }
     ]

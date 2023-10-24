@@ -37,13 +37,13 @@ const cols = [
     disablePadding: false,
     label: "Created On",
     sort: false,
-    showInFilter: true,
+    showInFilter: false,
   },
   {
     id: "status",
     align: "left",
     disablePadding: false,
-    label: "Active",
+    label: "Status",
     sort: false,
     showInFilter: true,
   },
@@ -91,7 +91,7 @@ function AdminUsersList(props) {
             propsFilter={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"admin-user"}
+            resource={"admin-user?user_type=admin"}
             editRoleAction={
               <Button
                 size="small"

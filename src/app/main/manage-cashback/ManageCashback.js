@@ -28,8 +28,8 @@ export default function ManageCashback(){
     const type_opt=[
         {id:"after_sale",label:"Manage Sell Cashback"},
         {id:"after_review",label:"Manage Review Cashback"},
-        {id:"ads_agent",label:"Agent Ads Cashback"},
-        {id:"todo_list",label:"Manage ToDo List Cashback"},
+        {id:"ads_agent",label:"Promoters Ads Cashback"},
+        {id:"todo_list",label:"Manage Today List Cashback"},
         {id:"b2b_after_sale",label:"Manage B2B Sell Cashback"},
     ]
     const onSubmit = async (data,type) => {
@@ -185,7 +185,7 @@ export default function ManageCashback(){
                                                                     shrink: true,
                                                                   }}
                                                                 variant="outlined"
-                                                                label="Agent Cashback (In %)"
+                                                                label="Promoters Cashback (In %)"
                                                                 error={errors[child.id]? errors[child.id]?.agent : ""}
                                                                 helperText={errors[child.id]  ? errors[child.id]?.agent : ""}
                                                             />
@@ -267,7 +267,7 @@ export default function ManageCashback(){
                                                                 shrink: true,
                                                               }}
                                                             variant="outlined"
-                                                            label="Agent Cashback Duration (In Days)"
+                                                            label="Promoters Cashback Duration (In Days)"
                                                             error={errors[child.id]  ? errors[child.id]?.agent_cashback_duration : ""}
                                                             helperText={errors[child.id]  ? errors[child.id]?.agent_cashback_duration : ""}
                                                         />

@@ -58,7 +58,7 @@ const navigationConfig = [
         title: "Promoters",
         type: "item",
         icon: "heroicons-outline:agent",
-        url: "/apps/agent/list",
+        url: "/apps/promoters/list",
       },
     ],
   },
@@ -124,7 +124,7 @@ const navigationConfig = [
     id: "divider-2",
     type: "divider",
   },
-  {
+  /* {
     id: "active-users",
     title: "Active Users",
     subtitle: "Active Users Management",
@@ -147,7 +147,7 @@ const navigationConfig = [
         url: "/apps/active-users/list",
       },
     ]
-  },
+  }, */
   {
     id: "divider-2",
     type: "divider",

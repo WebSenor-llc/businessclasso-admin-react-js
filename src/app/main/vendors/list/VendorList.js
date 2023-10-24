@@ -11,10 +11,10 @@ import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader
 
 const cols = [
   {
-    id: 'name',
+    id: 'username',
     align: 'left',
     disablePadding: false,
-    label: 'Name',
+    label: 'User Name',
     sort: false,
     showInFilter: true,
   },
@@ -40,13 +40,13 @@ const cols = [
     disablePadding: false,
     label: 'Created On',
     sort: false,
-    showInFilter: true,
+    showInFilter: false,
   },
   {
     id: 'status',
     align: 'left',
     disablePadding: false,
-    label: 'Active',
+    label: 'Status',
     sort: false,
     showInFilter: true,
   },

@@ -74,7 +74,7 @@ function EmptyQRList() {
             }
             content={
                 <ListTable
-                    propsFilter={true}
+                    propsFilter={false}
                     cols={cols}
                     onGetTableData={onGetTableData}
                     resource={"empty_qr-list"}

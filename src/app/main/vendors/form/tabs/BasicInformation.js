@@ -23,6 +23,23 @@ function BasicInformation({ control, errors, setValue, vendor_id }) {
                     />
                 )}
             />
+            <Controller
+                name="username"
+                defaultValue=""
+                control={control}
+                render={({ field }) => (
+                    <TextField
+                    {...field}
+                    disabled={vendor_id?true:false}
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        name="username"
+                        label="User Name"
+                        error={errors?.username?.message || ""}
+                        helperText={errors?.username?.message || ""}
+                    />
+                )}
+            />
 
             <Controller
                 name="email"

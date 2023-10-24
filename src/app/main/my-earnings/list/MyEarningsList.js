@@ -27,7 +27,7 @@ const cols = [
         disablePadding: false,
         label: "Remark",
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
     },
     {
         id: "status",
@@ -43,7 +43,7 @@ const cols = [
         disablePadding: false,
         label: "Created At",
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
     },
 ];
 

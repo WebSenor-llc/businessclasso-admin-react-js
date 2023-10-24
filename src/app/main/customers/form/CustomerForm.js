@@ -53,9 +53,14 @@ function CustomerForm() {
         if (!res) {
           setNoDataFound(true)
         }
+        if(res?.address?.pincode){
+          fetchLocations(res?.address?.pincode);
+        }
         setValue("name", res?.name)
+        setValue("username", res?.username)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
+        setValue('area',res?.address!==null&&res?.address?.area!==null?{id:res?.address?.area,label:res?.address?.area}:"")
         setValue("status", { id: res?.status, label: res?.status })
         setValue("pincode", res?.address?.pincode || "");
         setValue("country", res?.address?.country || "");
@@ -147,6 +152,10 @@ function CustomerForm() {
         _form.append(key, data[key])
       } else if (key == 'dob') {
         _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
+      }else if(key==='username'){
+        if(!customer_id){
+          _form.append(key, data[key])
+        }
       } else {
         _form.append(key, data[key])
       }
@@ -218,7 +227,7 @@ function CustomerForm() {
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy className="flex flex-col justify-center w-full">
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <BasicInformation errors={errors} control={control} customer_id={customer_id} />
+                    <BasicInformation errors={errors} control={control} customer_id={customer_id} setValue={setValue} />
                   </div>
 
                   <div className={tabValue !== 1 ? "hidden" : ""}>

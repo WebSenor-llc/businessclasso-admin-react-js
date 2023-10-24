@@ -8,10 +8,10 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 
 const cols = [
     {
-        id: "name",
+        id: "username",
         align: "left",
         disablePadding: false,
-        label: "Name",
+        label: "User Name",
         sort: false,
         showInFilter: true,
     },
@@ -36,6 +36,14 @@ const cols = [
         align: "left",
         disablePadding: false,
         label: "Whatsapp Mobile",
+        sort: false,
+        showInFilter: false,
+    },
+    {
+        id:"promo_code",
+        align: "left",
+        disablePadding: false,
+        label: "Referral Code",
         sort: false,
         showInFilter: true,
     },

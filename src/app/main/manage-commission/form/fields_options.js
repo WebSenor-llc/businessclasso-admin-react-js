@@ -1,14 +1,14 @@
 export const other_platform_opt = [
+  { id: "view", label: "Ads View(PostPaid)" },
+  { id: "share", label: "Share" },
   { id: "follow_twitter", label: "Follow Twitter" },
   { id: "follow_insta", label: "Follow Instagram" },
   { id: "follow_fb", label: "Follow Facebook" },
-  { id: "view", label: "Ads View(PostPaid)" },
-  { id: "share", label: "Share" },
-  { id: "subscribe", label: "Subscribe" },
+  {id:'linkedin',label:'Follow LinkedIn'},
+  { id: "subscribe", label: "Youtube Channel Subscribe" },
   { id: "install_app", label: "Install App" },
   { id: "buy_now", label: "Buy Now" },
   { id: "visit_website", label: "Visit Website" },
-  {id:'linkedin',label:'LinkedIn'}
 ];
 
 export const banners_option = [

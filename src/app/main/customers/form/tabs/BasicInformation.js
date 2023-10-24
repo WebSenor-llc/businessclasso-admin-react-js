@@ -4,7 +4,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({ control, errors, customer_id }) {
+function BasicInformation({ control, errors, customer_id,setValue }) {
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -20,6 +20,23 @@ function BasicInformation({ control, errors, customer_id }) {
                         label="Name"
                         error={errors?.name?.message || ""}
                         helperText={errors?.name?.message || ""}
+                    />
+                )}
+            />
+            <Controller
+                name="username"
+                defaultValue=""
+                control={control}
+                render={({ field }) => (
+                    <TextField
+                    {...field}
+                    disabled={customer_id?true:false}
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        name="username"
+                        label="User Name"
+                        error={errors?.username?.message || ""}
+                        helperText={errors?.username?.message || ""}
                     />
                 )}
             />

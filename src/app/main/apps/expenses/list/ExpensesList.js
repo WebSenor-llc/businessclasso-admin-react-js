@@ -37,7 +37,7 @@ const cols = [
     disablePadding: false,
     label: 'Created On',
     sort: false,
-    showInFilter: true,
+    showInFilter: false,
   },
 ];
 

@@ -63,9 +63,14 @@ function VendorForm() {
         if (!res) {
           setNoDataFound(true)
         }
+      
+        if(res?.address?.pincode!==""){
+          fetchLocations(res?.address?.pincode)
+        }
         setValue("name", res?.name)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
+        setValue('area',res?.address!==null&&res?.address?.area!==null?{id:res?.address?.area,label:res?.address?.area}:"")
         setValue("status", { id: res?.status, label: res?.status })
         setValue("pincode", res?.address?.pincode || "");
         setValue("country", res?.address?.country || "");
@@ -84,13 +89,15 @@ function VendorForm() {
         setValue("ifsc_code", res?.bank_detail?.ifsc_code)
         setValue("pancard_no", res?.pancard_no)
         setValue("aadhar_no", res?.aadhar_no)
+        setValue('username',res?.username)
         setValue("dob", dayjs(res?.dob))
         setlink(res.profile_src);
       })
       .catch(error => console.log(error))
       .finally(() => setLoading(false));
+     
   };
-
+console.log(errors)
   useEffect(() => {
     if (vendor_id) {
       getVendorDetails(vendor_id);
@@ -146,6 +153,7 @@ function VendorForm() {
   }
 
   const onSubmit = (data) => {
+
     setLoading(true)
     const _form = new FormData()
     _form.append("whatsapp_mobile", data?.mobile);
@@ -156,7 +164,12 @@ function VendorForm() {
         _form.append(key, data[key])
       } else if (key == 'dob') {
         _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
-      } else {
+      } else if(key==='username'){
+        if(!vendor_id){
+          _form.append(key, data[key])
+        }
+      }else {
+        
         _form.append(key, data[key])
       }
     }
@@ -173,6 +186,7 @@ function VendorForm() {
         .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT")
+      
       apiService.updateVendor(vendor_id, _form)
         .then((res) => {
           if (res?.data?.code === 200) {
