@@ -83,6 +83,7 @@ function AdminUsersList(props) {
             <CommonListHeader
               title={"Admin Users"}
               action={"/apps/admin-role/form"}
+              navigateBack={()=>{navigate(-1)}}
             />
           </React.Fragment>
         }

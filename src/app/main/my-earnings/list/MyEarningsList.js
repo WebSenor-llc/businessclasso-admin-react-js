@@ -72,7 +72,7 @@ function MyEarningsList() {
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
             header={
-                <CommonListHeader title={"My Earnings"} />
+                <CommonListHeader title={"My Earnings"} navigateBack={()=>{navigate(-1)}}/>
             }
             content={
                 <ListTable

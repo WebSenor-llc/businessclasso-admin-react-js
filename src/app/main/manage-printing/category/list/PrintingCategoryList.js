@@ -113,6 +113,7 @@ function PrintingCategoryList() {
                 <CommonListHeader
                     title={"Printing Category"}
                     action={"/apps/manage-printing/category/form"}
+                    navigateBack={()=>{navigate(-1)}}
                 />
             }
             content={

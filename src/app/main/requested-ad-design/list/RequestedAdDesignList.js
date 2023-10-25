@@ -82,6 +82,7 @@ function RequestedAdDesignList() {
             header={
                 <CommonListHeader
                     title={"Requested Ad Design"}
+                    navigateBack={()=>{navigate(-1)}}
                 />
             }
             content={

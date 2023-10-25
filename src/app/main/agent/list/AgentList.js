@@ -84,7 +84,7 @@ function AgentList() {
             }}
             header={
                 <React.Fragment>
-                    <CommonListHeader title={"Promoters"}   action={"/apps/admin-role/form"}/>
+                    <CommonListHeader title={"Promoters"}   action={"/apps/admin-role/form"} navigateBack={()=>{navigate(-1)}}/>
                 </React.Fragment>
             }
             content={

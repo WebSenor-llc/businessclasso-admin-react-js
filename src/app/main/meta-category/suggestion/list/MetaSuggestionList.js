@@ -56,6 +56,7 @@ function MetaSuggestionList() {
                     title={"Meta Category Suggestions"}
                     action={"/apps/meta-category/form"}
                     metaCategoryForm
+                    navigateBack={()=>{navigate(-1)}}
                 />
             }
             content={

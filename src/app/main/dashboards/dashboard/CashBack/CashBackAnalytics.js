@@ -38,14 +38,14 @@ function Analytics({ analytics }) {
                 key={index}
                 onClick={() => navigate(item?.herf)}
                 className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
-                <div className="text-center mt-8">
-                <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
-                    {item?.value}
-                  </Typography>
-                  <Typography className="text-15 mt-20 font-300 tracking-tight text-black leading-none"
+                  <Typography className="text-15 mt-20 font-300 ml-24 tracking-tight text-black leading-none"
                     
                   >
                     {item?.title}
+                  </Typography>
+                <div className="text-center mt-8">
+                <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
+                    {item?.value}
                   </Typography>
                  
                 </div>

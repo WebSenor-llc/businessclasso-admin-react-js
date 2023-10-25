@@ -70,6 +70,7 @@ function EmptyQRList() {
                 <CommonListHeader
                     title={"Empty QR"}
                     action={"/apps/create-empty-qr/form"}
+                    navigateBack={()=>{navigate(-1)}}
                 />
             }
             content={

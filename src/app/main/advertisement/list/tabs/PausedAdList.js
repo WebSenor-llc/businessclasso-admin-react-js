@@ -6,7 +6,7 @@ const cols = [
         id: "campaign_name",
         align: "left",
         disablePadding: false,
-        label: "Capaign Name",
+        label: "Campaign Name",
         sort: false,
         showInFilter: true,
     },

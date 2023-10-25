@@ -2,13 +2,14 @@ import React, { useState } from "react";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ListTable from "app/shared-components/table/ListTable";
+import { useNavigate } from "react-router-dom";
 
 const cols = [
   {
     id: "campaign_name",
     align: "left",
     disablePadding: false,
-    label: "Capaign Name",
+    label: "Campaign Name",
     sort: false,
     showInFilter: true,
   },
@@ -49,6 +50,7 @@ const cols = [
 function AdHistoryList() {
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const navigate=useNavigate();
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -68,7 +70,7 @@ function AdHistoryList() {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title={"Advertisement History"} />
+            <CommonListHeader title={"Advertisement History"} navigateBack={()=>{navigate(-1)}}/>
           </React.Fragment>
         }
         content={

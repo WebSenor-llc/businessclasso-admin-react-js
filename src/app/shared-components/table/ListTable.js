@@ -262,9 +262,16 @@ function ListTable(props) {
     _query.sortBy = sortBy ? sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = null;
-    _query.from = filter ? filter.from : '';
-    _query.to = filter ? filter.to : '';
+    _query.from_date = filter!==null ? filter.from : '';
+    _query.to_date = filter!==null ? filter.to : '';
+    if(filter===null){
+      query.from_date="";
+      query.to_date='';
+    }
+    delete query.from;
+    delete query.to;
     setQuery(_query);
+    console.log(_query,filter)
     if (props.resource.includes('offer-list')) {
       await ApiService.getOfferProjects(props.resource).then((res) => {
         if (res) {
@@ -305,17 +312,23 @@ function ListTable(props) {
     }
 
     let _query = query;
-
+    
     _query.page = page;
     _query.search=props?.advanceSearch || '';
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
     _query.sortBy = _sortBy ? _sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = filter?.query;
-    _query.from_date = filter ? filter.from : '';
-    _query.to_date = filter ? filter.to : '';
+    _query.from_date = filter!==null ? filter.from : '';
+    _query.to_date = filter!==null ? filter.to : '';
     _query.type = filter ? filter.type : '';
     setQuery(_query);
+    delete query.from;
+    delete query.to;
+    if(filter===null){
+      query.from_date="";
+      query.to_date='';
+    }
     setPdfQuery(_query);
     if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
       await ApiService.getProjects(
@@ -759,13 +772,25 @@ function ListTable(props) {
       props.RecordingAction.props.children.props.onGetProps(rowData);
     } else if (type === 'view-row-data') {
       props.viewRowData.props.children.props.onGetProps(rowData);
-    } else if (type == 'chat') {
+    }
+    else if (type === 'business-row-data') {
+      props.businessRowData.props.children.props.onGetProps(rowData);
+    }
+    else if (type == 'chat') {
       props?.isChat?.props?.children?.props?.onGetProps(rowData);
     } else if (type === 'delete-row-data') {
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
-    } else if (type == 'more-options') {
+    }
+    else if (type === 'edit-business') {
+      props.editBusinessAction.props.onGetProps(rowData);
+    }
+    else if (type === 'download-business') {
+      props.downloadBusinessAction.props.onGetProps(rowData);
+    }
+    
+    else if (type == 'more-options') {
       props?.moreOptions?.props?.onGetProps(rowData);
     } else if (type === 'edit-plot-cancel') {
       props.editPlotCancelAction.props.onGetProps(rowData);
@@ -1432,12 +1457,45 @@ function ListTable(props) {
     // }
   };
 
+  const editBusinessAction=(data)=>{
+    return (
+      <React.Fragment>
+        {props.editBusinessAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'edit-business')}>{props.editBusinessAction}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
+  const downloadBusinessAction=(data)=>{
+    return (
+      <React.Fragment>
+        {props.downloadBusinessAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'download-business')}>{props.downloadBusinessAction}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
   const viewRowData = (data) => {
     return (
       <React.Fragment>
         {props.viewRowData && (
           <React.Fragment>
             <slot onClick={() => onProps(data, 'view-row-data')}>{props.viewRowData}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  };
+  const businessRowData= (data) => {
+    return (
+      <React.Fragment>
+        {props.businessRowData && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'business-row-data')}>{props.businessRowData}</slot>
           </React.Fragment>
         )}
       </React.Fragment>
@@ -3223,7 +3281,15 @@ function ListTable(props) {
                                                         <span className="ml-3">
                                                           {viewRowData(n)}
                                                         </span>
-
+                                                        <span  className='ml-3'>
+                                                          {businessRowData(n)}
+                                                        </span>
+                                                        <span className='ml-3'>
+                                                          {editBusinessAction(n)}
+                                                        </span>
+                                                        <span className='ml-3'>
+                                                          {downloadBusinessAction(n)}
+                                                        </span>
                                                     {/* {!props?.isSubCategoryList && (
                                                       <span className="ml-3">{viewRowData(n)}</span>
                                                     )} */}

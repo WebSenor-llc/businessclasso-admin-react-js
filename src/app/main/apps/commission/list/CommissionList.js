@@ -112,6 +112,7 @@ function CommissionList(props) {
             <CommonListHeader
               title={'Commission'}
               //   action={"/apps/customer/form"}
+              navigateBack={()=>{navigate(-1)}}
             />
           </React.Fragment>
         }

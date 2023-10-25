@@ -54,6 +54,7 @@ function CreateAdForAdmin() {
   const {
     handleSubmit,
     setValue,
+    getValues,
     control,
     watch,
     setError,
@@ -307,6 +308,7 @@ function CreateAdForAdmin() {
                         banners={banners}
                         setBanners={setBanners}
                         watch={watch}
+                        getValues={getValues}
                         getAudience={getAudience}
                       />
                     )}

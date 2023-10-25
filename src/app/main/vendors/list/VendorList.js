@@ -74,6 +74,9 @@ function VendorList(props) {
     navigate('/apps/vendor-view/' + rowData?.id);
   }
 
+  function pageBusinessProps(rowData){
+    navigate('/apps/partner-business/'+rowData?.id)
+  }
   const checkPermission = (childData) => {
     setPermission(childData);
   };
@@ -92,7 +95,7 @@ function VendorList(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title="Partners" action="/apps/vendor/form" />
+            <CommonListHeader title="Partners" action="/apps/vendor/form" navigateBack={()=>{navigate(-1)}}/>
           </React.Fragment>
         }
         content={
@@ -120,6 +123,18 @@ function VendorList(props) {
                   onGetProps={pageViewProps}
                 >
                   View
+                </Button>
+              </React.Fragment>
+            }
+            businessRowData={
+              <React.Fragment>
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
+                  onGetProps={pageBusinessProps}
+                >
+                  Business
                 </Button>
               </React.Fragment>
             }

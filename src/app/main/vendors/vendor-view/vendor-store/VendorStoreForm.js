@@ -114,7 +114,7 @@ function VendorStoreForm() {
           setValue("sector", res?.address?.sector || "");
           setValue("shop_no", res?.address?.shop_no || "");
           setValue('street_name', res?.address?.street_name || "");
-          setValue("street_no", res?.address?.street_no || "");s
+          setValue("street_no", res?.address?.street_no || "");
           setValue("business_mobile", res?.data?.business_mobile)
           setValue("business_name", res?.data?.business_name)
           setValue("business_type", res?.data?.business_type)

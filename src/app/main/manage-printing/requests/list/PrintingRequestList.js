@@ -119,7 +119,7 @@ function PrintingRequestList() {
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
             header={
-                <CommonListHeader title={"Printing Requests"} />
+                <CommonListHeader title={"Printing Requests"} navigateBack={()=>{navigate(-1)}}/>
             }
             content={
                 <ListTable

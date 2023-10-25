@@ -101,6 +101,7 @@ function CustomerList(props) {
             <CommonListHeader
               title={"Customer"}
               action={"/apps/customer/form"}
+              navigateBack={()=>{navigate(-1)}}
             />
           </React.Fragment>
         }

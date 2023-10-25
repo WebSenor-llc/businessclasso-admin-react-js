@@ -75,6 +75,7 @@ function ExpensesList(props) {
             <CommonListHeader
               title={'Expenses'}
               //   action={"/apps/customer/form"}
+              navigateBack={()=>{navigate(-1)}}
             />
           </React.Fragment>
         }

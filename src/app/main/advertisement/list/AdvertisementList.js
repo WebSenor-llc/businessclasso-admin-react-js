@@ -56,7 +56,7 @@ function AdvertisementList() {
         header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
       }}
       header={
-        <CommonListHeader title={"Advertisements"} />
+        <CommonListHeader title={"Advertisements"} navigateBack={()=>{navigate(-1)}}/>
       }
       content={
         <div>

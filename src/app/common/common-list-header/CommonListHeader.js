@@ -38,6 +38,25 @@ function CommonListHeader(props) {
   return (
     <div className="flex flex-col sm:flex-row space-y-16 sm:space-y-0 flex-1 w-full items-center justify-between py-32 px-24 md:px-32">
       <div>
+                {props?.redirectUrl || props?.navigateBack ? (
+          <FuseAnimate animation="transition.slideRightIn" delay={300}>
+            <Typography
+              className="flex items-center normal-case sm:mb-12"
+              role="button"
+              color="inherit"
+              component={Link}
+              to={props?.redirectUrl}
+              onClick={props?.navigateBack}
+            >
+              <Icon className="text-20">
+                {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
+              </Icon>
+              <span className="mx-4">Go Back</span>
+            </Typography>
+          </FuseAnimate>
+        ) : null}
+      <div>
+        
         <Typography
           component={motion.span}
           initial={{ x: -20 }}
@@ -48,25 +67,10 @@ function CommonListHeader(props) {
           {props.title}
         </Typography>
 
-        {props?.redirectUrl && (
-          <div className="mt-10">
-            <FuseAnimate animation="transition.slideRightIn" delay={300}>
-              <Typography
-                className="flex items-center normal-case sm:mb-12"
-                role="button"
-                color="inherit"
-                component={Link}
-                to={props?.redirectUrl}
-              >
-                <Icon className="text-20">
-                  {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
-                </Icon>
-                <span className="mx-4">Back To List</span>
-              </Typography>
-            </FuseAnimate>
-          </div>
-        )}
+      
       </div>
+      </div>
+
 
       <div className="flex flex-col w-full sm:w-auto sm:flex-row space-y-16 sm:space-y-0 flex-1 items-center justify-end space-x-8">
         {/* <Paper

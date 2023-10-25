@@ -108,10 +108,10 @@ function CashbackList(props) {
       }}
       header={
         <>
-          {console.log('tableData', tableData)}
           <CommonListHeader
             title="Cashback"
             //   action={"/apps/customer/form"}
+            navigateBack={()=>{navigate(-1)}}
           />
         </>
       }

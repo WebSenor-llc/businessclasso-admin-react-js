@@ -4,7 +4,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({ control, errors, setValue, vendor_id }) {
+function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -160,6 +160,173 @@ function BasicInformation({ control, errors, setValue, vendor_id }) {
                     />
                 )}
             />
+            <Controller
+                name="aadhar_no"
+                defaultValue=""
+                control={control}
+                render={({ field }) => (
+                    <TextField
+                        {...field}
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        label="Aadhar Card Number"
+                        error={errors?.aadhar_no?.message || ""}
+                        helperText={errors?.aadhar_no?.message || ""}
+                    />
+                )}
+            />
+            <Controller
+                name="gender"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("gender", item);
+                        }}
+                        value={value}
+                        options={metaData?.gender}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Gender"
+                                error={errors?.gender || ""}
+                                helperText={errors?.gender?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+             <Controller
+                name="religion"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("religion", item);
+                        }}
+                        value={value}
+                        options={metaData?.religion}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Religion"
+                                error={errors?.religion || ""}
+                                helperText={errors?.religion?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+            <Controller
+                name="marital_status"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("marital_status", item);
+                        }}
+                        value={value}
+                        options={[
+                            {id:"Married",label:"Married"},
+                            {id:'Unmarried',label:"Unmarried"}
+                        ]}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Marital Status"
+                                error={errors?.marital_status || ""}
+                                helperText={errors?.marital_status?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+            <Controller
+                name="language"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("language", item);
+                        }}
+                        value={value}
+                        options={[
+                            {id:"Hindi",label:"Hindi"},
+                            {id:'English',label:"English"}
+                        ]}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Prefered Language"
+                                error={errors?.language || ""}
+                                helperText={errors?.language?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+
+            <Controller
+                name="occupation"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("occupation", item);
+                        }}
+                        value={value}
+                        options={metaData?.occupation}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Occupation"
+                                error={errors?.occupation || ""}
+                                helperText={errors?.occupation?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+            <Controller
+                name="qualification"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("qualification", item);
+                        }}
+                        value={value}
+                        options={metaData?.qualification}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Qualification"
+                                error={errors?.qualification || ""}
+                                helperText={errors?.qualification?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+
         </div>
     )
 }

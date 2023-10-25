@@ -24,4 +24,21 @@ export const VendorSchema = yup.object({
     }),
     tehsil: yup.string().required("Tehsil is required."),
     ward_no: yup.string().required("Ward number is required."),
+    gender: yup.object({
+        id: yup.string().required("Gender is required."),
+        label: yup.string().required("Gender is required."),
+    }),
+    religion: yup.object({
+        id: yup.string().required("Religion is required."),
+        label: yup.string().required("Religion is required."),
+    }),
+   
+    occupation: yup.object({
+        id: yup.string().required("Occupation is required."),
+        label: yup.string().required("Occupation is required."),
+    }),
+    qualification: yup.object({
+        id: yup.string().required("qualification is required."),
+        label: yup.string().required("qualification is required."),
+    }),
 })

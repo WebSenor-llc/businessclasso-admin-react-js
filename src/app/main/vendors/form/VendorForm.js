@@ -37,6 +37,13 @@ const defaultValues = {
 
 function VendorForm() {
   const navigate = useNavigate();
+  const [metaData, setMetaData] = useState({
+    qualification: [],
+    religion: [],
+    gender: [],
+    occupation: [],
+    income_group: [],
+  });
   const { vendor_id } = useParams();
   const [loading, setLoading] = useState(false);
   const [noDataFound, setNoDataFound] = useState(false);
@@ -63,14 +70,15 @@ function VendorForm() {
         if (!res) {
           setNoDataFound(true)
         }
-      
-        if(res?.address?.pincode!==""){
+
+        if (res?.address?.pincode !== "") {
           fetchLocations(res?.address?.pincode)
         }
+        console.log(res,'res')
         setValue("name", res?.name)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
-        setValue('area',res?.address!==null&&res?.address?.area!==null?{id:res?.address?.area,label:res?.address?.area}:"")
+        setValue('area', res?.address !== null && res?.address?.area !== null ? { id: res?.address?.area, label: res?.address?.area } : "")
         setValue("status", { id: res?.status, label: res?.status })
         setValue("pincode", res?.address?.pincode || "");
         setValue("country", res?.address?.country || "");
@@ -89,22 +97,48 @@ function VendorForm() {
         setValue("ifsc_code", res?.bank_detail?.ifsc_code)
         setValue("pancard_no", res?.pancard_no)
         setValue("aadhar_no", res?.aadhar_no)
-        setValue('username',res?.username)
+        setValue('username', res?.username)
         setValue("dob", dayjs(res?.dob))
+        setValue('gender', res?.gender !== null  ? { id: res?.gender, label: res?.gender } : "")
+        setValue('religion', res?.religion !== null  ? { id: res?.religion, label: res?.religion } : "")
+        setValue('marital_status', res?.marital_status !== null  ? { id: res?.marital_status, label: res?.marital_status } : "")
+        setValue('language', res?.language !== null  ? { id: res?.language, label: res?.language } : "")
+        setValue('occupation', res?.occupation !== null  ? { id: res?.occupation, label: res?.occupation } : "")
+        setValue('qualification', res?.qualification !== null  ? { id: res?.qualification, label: res?.qualification } : "")
         setlink(res.profile_src);
       })
       .catch(error => console.log(error))
       .finally(() => setLoading(false));
-     
+
   };
-console.log(errors)
   useEffect(() => {
     if (vendor_id) {
       getVendorDetails(vendor_id);
       setValue("vendor_id", vendor_id)
     }
+    getMetadata();
   }, []);
 
+
+  const getMetadata = async () => {
+    try {
+      for (const option of ['qualification','religion','gender','occupation','income_group']) {
+        const res = await apiService.getMetaCategory(option);
+        if (res?.data?.status === 200) {
+          const temp = []
+          res?.data?.data[0]?.childrens?.map(item => {
+            temp.push({ id: item?.id, parent_id: item?.parent_id, label: item?.name, childrens: item?.childrens })
+          })
+          setMetaData(prevData => ({
+            ...prevData,
+            [option]: temp
+          }));
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
   function handleChangeTab(event, value) {
     setTabValue(value);
   }
@@ -158,18 +192,18 @@ console.log(errors)
     const _form = new FormData()
     _form.append("whatsapp_mobile", data?.mobile);
     for (const key in data) {
-      if (key == 'status' || key == 'area') {
+      if (key == 'status' || key == 'area'||key==='qualification'||key==='gender'||key==='occupation'||key==='marital_status'||key==='language'||key==='religion') {
         _form.append(key, data[key]?.id)
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])
       } else if (key == 'dob') {
         _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
-      } else if(key==='username'){
-        if(!vendor_id){
+      } else if (key === 'username') {
+        if (!vendor_id) {
           _form.append(key, data[key])
         }
-      }else {
-        
+      } else {
+
         _form.append(key, data[key])
       }
     }
@@ -186,7 +220,7 @@ console.log(errors)
         .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT")
-      
+
       apiService.updateVendor(vendor_id, _form)
         .then((res) => {
           if (res?.data?.code === 200) {
@@ -232,10 +266,10 @@ console.log(errors)
                 classes={{ root: "w-full h-64 border-b-1" }}
               >
                 <Tab className="h-64" label="Basic Information" />
-                <Tab className="h-64" label="Address Information" />
+                {/* <Tab className="h-64" label="Address Information" />
                 <Tab className="h-64" label="Avatar" />
                 <Tab className="h-64" label="Bank Information" />
-                <Tab className="h-64" label="KYC Information" />
+                <Tab className="h-64" label="KYC Information" /> */}
               </Tabs>
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy
@@ -243,14 +277,14 @@ console.log(errors)
                   className="flex flex-col justify-center w-full"
                 >
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <BasicInformation control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
+                    <BasicInformation metaData={metaData} control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
                   </div>
 
-                  <div className={tabValue !== 1 ? "hidden" : ""}>
+                {/*   <div className={tabValue !== 1 ? "hidden" : ""}>
                     <AddressInformation areaOptions={areaOptions} control={control} errors={errors} handleSelectArea={handleSelectArea} handleSearchLocation={handleSearchLocation} setValue={setValue} />
-                  </div>
+                  </div> */}
 
-                  <div className={tabValue !== 2 ? "hidden" : ""}>
+                 {/*  <div className={tabValue !== 2 ? "hidden" : ""}>
                     <div className="m-10">
                       <FuseWebCam onCaptureImage={onCaptureImage} />
                     </div>
@@ -272,7 +306,7 @@ console.log(errors)
 
                   <div className={tabValue !== 4 ? "hidden" : ""}>
                     <KYCInformation errors={errors} control={control} />
-                  </div>
+                  </div> */}
                 </Formsy>
               </div>
             </>

@@ -1,7 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
 const cols = [
@@ -51,7 +51,7 @@ function PrintingPriceList() {
     const { category_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
-
+    const navigate=useNavigate();
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -70,6 +70,7 @@ function PrintingPriceList() {
             header={
                 <CommonListHeader
                     title={"Printing Price"}
+                    navigateBack={()=>{navigate(-1)}}
                     redirectUrl="/apps/manage-printing/category/list"
                     actionTitle="Update Price"
                     action={`/apps/manage-printing/${category_id}/price/form`}

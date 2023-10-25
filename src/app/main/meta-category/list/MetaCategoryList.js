@@ -150,6 +150,7 @@ function MetaCategoryList() {
           metaCategoryForm
           setOpenModal={setOpenModal}
           download={true}
+          navigateBack={()=>{navigate(-1)}}
           downloadData={tableData?.data?.data}
         />
       }

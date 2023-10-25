@@ -4,6 +4,7 @@ import VendorForm from "./form/VendorForm";
 import VendorView from "./vendor-view/VendorView";
 import VendorStoreView from "./vendor-view/vendor-store/VendorStoreView";
 import VendorStoreForm from "./vendor-view/vendor-store/VendorStoreForm";
+import VendorStoreList from "./list/VendorStoreList";
 
 const VendorConfig = {
   settings: {
@@ -23,6 +24,10 @@ const VendorConfig = {
     {
       path: "/apps/update-vendor/:vendor_id",
       element: <VendorForm />,
+    },
+    {
+      path: "/apps/partner-business/:partner_id",
+      element: <VendorStoreList />,
     },
     {
       path: "/apps/vendor-view/:vendor_id",

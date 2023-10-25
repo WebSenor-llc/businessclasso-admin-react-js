@@ -32,6 +32,7 @@ function BasicInformation({
   watch,
   banners,
   setBanners,
+  getValues,
   getAudience
 }) {
   const [adTypeOptions, setAdTypeOptions] = useState([])
@@ -235,20 +236,20 @@ function BasicInformation({
               />
             )}
           />
-          <Typography className="text-gray-800 mt-4 text-sm">
-            You can upload .mp4 video file you want your viewers to see.
-            Video size upto 250 mb.
-          </Typography>
+          
         </div>
       </div>
 
       {watch("ad_type")?.id == 'Video' && (
         <div className="text-gray-800 mx-4">
           <Typography className="font-medium">
+            Video(size/type): 250mb/.mp4
+          </Typography>
+          <Typography className="font-medium mt-2">
             Video Duration: {watch("video_duration")} seconds
           </Typography>
           <Typography className="font-medium mt-2">
-            Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
+            Rate: ₹{watch("commission")?watch("video_duration") * watch("commission"):0} per view @ ₹{watch("commission")?watch("commission"):0} per second.
           </Typography>
         </div>
       )}

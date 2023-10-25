@@ -8,7 +8,7 @@ function PauseContent({ control, errors, setValue, watch }) {
     return (
         <div>
             <Typography className="mb-20">
-                Your ads will immediately stop showing to uses. When should it be resumed?
+                Your ads will immediately stop showing to users. When should it be resumed?
             </Typography>
 
             <div className="grid lg:grid-cols-2 gap-10">

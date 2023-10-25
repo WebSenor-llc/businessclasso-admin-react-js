@@ -61,7 +61,7 @@ function Role(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title={"Roles"} action={"/apps/role/form"} />
+            <CommonListHeader title={"Roles"} action={"/apps/role/form"} navigateBack={()=>{navigate(-1)}}/>
           </React.Fragment>
         }
         content={
