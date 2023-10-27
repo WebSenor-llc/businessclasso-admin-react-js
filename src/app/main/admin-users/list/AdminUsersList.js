@@ -91,6 +91,7 @@ function AdminUsersList(props) {
           <ListTable
             propsFilter={true}
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource={"admin-user?user_type=admin"}
             editRoleAction={

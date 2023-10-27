@@ -104,18 +104,18 @@ function VendorStoreForm() {
           if (!res?.data) {
             setNoDataFound(true)
           }
-          setValue("pincode", res?.address?.pincode || "");
-          setValue("country", res?.address?.country || "");
-          setValue("state", res?.address?.state || "");
-          setValue("city", res?.address?.city || "");
-          setValue("street_name", res?.address?.street_name || "");
-          setValue("tehsil", res?.address?.tehsil || "");
-          setValue("ward_no", res?.address?.ward_no || "");
-          setValue("sector", res?.address?.sector || "");
-          setValue("shop_no", res?.address?.shop_no || "");
-          setValue('street_name', res?.address?.street_name || "");
-          setValue("street_no", res?.address?.street_no || "");
-          setValue("business_mobile", res?.data?.business_mobile)
+          setValue("pincode", res?.data?.address?.pincode || "");
+          setValue("country", res?.data?.address?.country || "");
+          setValue("state", res?.data?.address?.state || "");
+          setValue("city", res?.data?.address?.city || "");
+          setValue("street_name", res?.data?.address?.street_name || "");
+          setValue("tehsil", res?.data?.address?.tehsil || "");
+          setValue("ward_no", res?.data?.address?.ward_no || "");
+          setValue("sector", res?.data?.address?.sector || "");
+          setValue("shop_no", res?.data?.address?.shop_no || "");
+          setValue('street_name', res?.data?.address?.street_name || "");
+          setValue("street_no", res?.data?.address?.street_no || "");
+          setValue("business_mobile", res?.data?.user?.mobile)
           setValue("business_name", res?.data?.business_name)
           setValue("business_type", res?.data?.business_type)
           setValue("gst_no", res?.data?.gst_no)
@@ -126,7 +126,11 @@ function VendorStoreForm() {
           setValue("account_holder_name", res?.data?.account_holder_name)
           setValue("bank_name", res?.data?.bank_name)
           setValue("ifsc_code", res?.data?.ifsc_code)
-          setValue("email", res?.data?.email)
+          setValue('bank_name',res?.data?.bank?.bank_name);
+          setValue('account_number',res?.data?.bank?.account_number);
+          setValue('account_holder_name',res?.data?.bank?.account_holder_name);
+          setValue('ifsc_code',res?.data?.bank?.ifsc_code)
+          setValue("email", res?.data?.user?.email)
           setlink(res?.data?.business_logo_src);
         }
       })

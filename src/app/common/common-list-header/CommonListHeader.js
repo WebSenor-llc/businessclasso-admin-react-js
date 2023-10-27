@@ -93,7 +93,6 @@ function CommonListHeader(props) {
           // onChange={(ev) => dispatch(setProductsSearchText(ev))}
           />
         </Paper> */}
-        {console.log(props.downloadData)}
         {props.download&&(
           
            <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
@@ -135,7 +134,7 @@ function CommonListHeader(props) {
               color="secondary"
               startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
             >
-              {props?.actionTitle || "Add"}
+              {props?.actionTitle ||props.title.includes('QR') ?"Generate":"Add"}
             </Button>
           </motion.div>
         )}

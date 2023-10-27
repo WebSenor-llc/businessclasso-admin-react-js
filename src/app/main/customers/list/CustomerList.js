@@ -109,6 +109,7 @@ function CustomerList(props) {
           <ListTable
             propsFilter={true}
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource={"customer"}
             editRoleAction={

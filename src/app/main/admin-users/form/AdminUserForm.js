@@ -62,6 +62,7 @@ export default function AdminUserForm(props) {
     area: { id: '', name: '' },
     country: '',
     city: '',
+    is_admin:0,
   });
 
   const getRoles = () => {
@@ -134,6 +135,7 @@ export default function AdminUserForm(props) {
               id: res?.data?.user_roles[0]?.name || '',
               name: res?.data?.user_roles[0]?.title || '',
             },
+            is_admin:res?.data?.user_roles[0]?.is_admin || '',
             profile_image: res?.data?.profile_src,
             pincode: res?.data?.pincode,
             state: res?.data?.state || '',
@@ -428,6 +430,7 @@ export default function AdminUserForm(props) {
                       variant="outlined"
                       onChange={handleChange}
                       serverError={errors?.email}
+                      disabled={form?.is_admin===1?true:false}
                       required
                     />
                   </div>
@@ -484,7 +487,7 @@ export default function AdminUserForm(props) {
                     {roles?.length > 0 && (
                       <FuseAutoCompleteFormsy
                         label="Role Type"
-                        disabled={form.role.name === 'Agent'}
+                        disabled={form.role.name === 'Agent'||form?.is_admin===1}
                         className="mx-4 mt-8 mb-20"
                         name="role"
                         options={roles}

@@ -60,14 +60,16 @@ function ManageCommission() {
     const onSubmit = async (data, action_type, type) => {
         setLoading(true)
         const _form = new FormData()
-  
+        console.log(data,errors)
+        if(errors[type])
+        console.log((errors[type][action_type]&&Object.keys(errors[type][action_type]).length === 0)||(errors[type]&&Object.keys(errors[type]).length === 0))
         if (data === undefined || data === "") {
             setLoading(false)
-            setErrors({ ...errors, [`${type}`]: { ...errors[`${type}`], [`${action_type}`]: { amount: 'Rate is required.', other_fee: 'Other fee is required.', admin_fee: 'Admin Commission is required.', status: 'Status is required.', commission: "User Commission is required" } } })
-        }else if(data!==undefined&&(data?.other_fee===undefined||data?.commission===undefined||data?.admin_fee===undefined||data?.amount===undefined||data?.status===undefined)){
+            setErrors({ ...errors, [`${type}`]: { ...errors[`${type}`], [`${action_type}`]: { amount: 'Rate is required.',  admin_fee: 'Admin Commission is required.', status: 'Status is required.', customer_fee: "User Commission is required" } } })
+        }else if(data!==undefined&&(data?.customer_fee===undefined||data?.admin_fee===undefined||data?.amount===undefined||data?.status===undefined)){
             setLoading(false)
             const err={...errors};
-            if(data?.other_fee===undefined){
+            if(action_type=='share'&&data?.other_fee===undefined){
                 err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],other_fee:'Other Fee is required.'}}
             }
             if(data?.amount===undefined){
@@ -76,8 +78,8 @@ function ManageCommission() {
             if(data?.admin_fee===undefined){
                 err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],admin_fee:'Admin Commission is required.'}}
             }
-            if(data?.commission===undefined){
-                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],commission:'User Commission is required.'}}
+            if(data?.customer_fee===undefined){
+                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],customer_fee:'User Commission is required.'}}
             }
             if(data?.status===undefined){
                 err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],status:'Status is required.'}}
@@ -85,14 +87,16 @@ function ManageCommission() {
             setErrors(err)
 
         } else if ((errors[type][action_type]&&Object.keys(errors[type][action_type]).length === 0)||(errors[type]&&Object.keys(errors[type]).length === 0)) {
-            _form.append('other_fee', data?.other_fee)
-            _form.append('commission', data?.commission)
+            
+            _form.append('customer_fee', data?.customer_fee)
             _form.append('admin_fee', data?.admin_fee)
             _form.append('amount', data?.amount)
             _form.append('status', data?.status)
             _form.append('action_type', action_type)
             _form.append('type', type)
-
+            if(action_type=='share'){
+                _form.append('other_fee', data?.other_fee)
+            }
             if (data.id) {
                 _form.append("_method", "PUT");
 
@@ -191,10 +195,11 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['view']?.amount : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['view']?.amount;
+                                                                        delete errors[child.id]['view']?.customer_fee;
                                                                         let tempValue={...form};
                                                                         console.log(tempValue)
                                                                         tempValue[child.id]['view'].amount=e.target.value;
-                                                                        tempValue[child.id]['view'].commission=Math.abs(e.target.value-tempValue[child.id]['view'].admin_fee);
+                                                                        tempValue[child.id]['view'].customer_fee=Math.abs(e.target.value-tempValue[child.id]['view'].admin_fee);
                                                                         setForm(tempValue)
                                                                     }}
                                                                     InputLabelProps={{
@@ -221,10 +226,11 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['view']?.admin_fee : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['view']?.admin_fee;
+                                                                        delete errors[child.id]['view']?.customer_fee;
                                                                             let tempValue={...form};
                                                                             if(Number(e.target.value)<=Number(tempValue[child.id]['view'].amount)){
                                                                             tempValue[child.id]['view'].admin_fee=e.target.value;
-                                                                            tempValue[child.id]['view'].commission=Math.abs(tempValue[child.id]['view'].amount-e.target.value);
+                                                                            tempValue[child.id]['view'].customer_fee=Math.abs(tempValue[child.id]['view'].amount-e.target.value);
                                                                             setForm(tempValue)
                                                                         }
                                                                        
@@ -242,7 +248,7 @@ function ManageCommission() {
                                                         />
 
                                                         <Controller
-                                                            name="commission"
+                                                            name="customer_fee"
                                                             defaultValue=""
                                                             control={control}
                                                             render={({ field }) => (
@@ -250,13 +256,13 @@ function ManageCommission() {
                                                                     {...field}
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
-                                                                    value={form[child.id] ? form[child.id]['view']?.commission : ""}
+                                                                    value={form[child.id] ? (form[child.id]['view']?.customer_fee) : ""}
                                                                     /* onChange={(e) => {
-                                                                        delete errors[child.id]['view']?.commission;
+                                                                        delete errors[child.id]['view']?.customer_fee;
                                                                         if (form[child.id] && form[child.id]['view']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], commission: e.target.value } } })
+                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], customer_fee: e.target.value } } })
                                                                         } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { commission: e.target.value } } })
+                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { customer_fee: e.target.value } } })
                                                                         }
                                                                     }} */
                                                                     InputLabelProps={{
@@ -265,8 +271,8 @@ function ManageCommission() {
                                                                     variant="outlined"
                                                                     disabled={true}
                                                                     label="User Commission (In Rs.)"
-                                                                    error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.commission : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.commission : ""}
+                                                                    error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
+                                                                    helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
                                                                 />
                                                             )}
                                                         />
@@ -324,9 +330,10 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['share']?.amount : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['share']?.amount;
+                                                                        delete errors[child.id]['share']?.customer_fee;
                                                                         let tempValue={...form};
                                                                         tempValue[child.id]['share'].amount=e.target.value;
-                                                                        tempValue[child.id]['share'].commission=Math.abs(e.target.value-tempValue[child.id]['share'].admin_fee);
+                                                                        tempValue[child.id]['share'].customer_fee=Math.abs(e.target.value-tempValue[child.id]['share'].admin_fee);
                                                                         setForm(tempValue)
 
                                                                     }}
@@ -354,11 +361,11 @@ function ManageCommission() {
                                                                     value={form[child.id] ? form[child.id]['share']?.admin_fee : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['share']?.admin_fee;
-                                                                      
+                                                                        delete errors[child.id]['share']?.customer_fee;
                                                                         let tempValue={...form};
                                                                         if(Number(e.target.value)<=Number(tempValue[child.id]['share'].amount)){
                                                                         tempValue[child.id]['share'].admin_fee=e.target.value;
-                                                                        tempValue[child.id]['share'].commission=Math.abs(tempValue[child.id]['share'].amount-e.target.value);
+                                                                        tempValue[child.id]['share'].customer_fee=Math.abs(tempValue[child.id]['share'].amount-e.target.value);
                                                                         setForm(tempValue)
                                                                         }
                                                                     }}
@@ -375,7 +382,7 @@ function ManageCommission() {
                                                         />
 
                                                         <Controller
-                                                            name="commission"
+                                                            name="customer_fee"
                                                             defaultValue=""
                                                             control={control}
                                                             render={({ field }) => (
@@ -383,7 +390,7 @@ function ManageCommission() {
                                                                     {...field}
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
-                                                                    value={form[child.id] ? form[child.id]['share']?.commission : ""}
+                                                                    value={form[child.id] ? form[child.id]['share']?.customer_fee : ""}
                                                                    /*  onChange={(e) => {
                                                                         delete errors[child.id]['share']?.commission;
                                                                         if (form[child.id] && form[child.id]['share']) {
@@ -398,8 +405,8 @@ function ManageCommission() {
                                                                       disabled={true}
                                                                     label="User Commission (In Rs.)"
                                                                     variant="outlined"
-                                                                    error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.commission : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.commission : ""}
+                                                                    error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
+                                                                    helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
                                                                 />
                                                             )}
                                                         />
@@ -495,9 +502,10 @@ function ManageCommission() {
                                                         value={form?.Other_platforms ? form?.Other_platforms[item.id]?.amount : ""}
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.amount;
+                                                            delete errors?.Other_platforms[item.id]?.customer_fee;
                                                             let tempValue={...form};
                                                             tempValue.Other_platforms[item.id].amount=e.target.value;
-                                                            tempValue.Other_platforms[item.id].commission=Math.abs(e.target.value-tempValue.Other_platforms[item.id].admin_fee);
+                                                            tempValue.Other_platforms[item.id].customer_fee=Math.abs(e.target.value-tempValue.Other_platforms[item.id].admin_fee);
                                                             setForm(tempValue)
                                                             }}
                                                         className="mx-4 mt-8 mb-16"
@@ -524,10 +532,11 @@ function ManageCommission() {
                                                         value={form?.Other_platforms ? form?.Other_platforms[item.id]?.admin_fee : ""}
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.admin_fee;
+                                                            delete errors?.Other_platforms[item.id]?.customer_fee;
                                                             let tempValue={...form};
                                                             if(Number(e.target.value)<=Number(tempValue.Other_platforms[item.id].amount)){
                                                             tempValue.Other_platforms[item.id].admin_fee=e.target.value;
-                                                            tempValue.Other_platforms[item.id].commission=Math.abs(tempValue.Other_platforms[item.id].amount-e.target.value);
+                                                            tempValue.Other_platforms[item.id].customer_fee=Math.abs(tempValue.Other_platforms[item.id].amount-e.target.value);
                                                             setForm(tempValue)
                                                             }
                                                         }}
@@ -545,14 +554,14 @@ function ManageCommission() {
                                             />
 
                                             <Controller
-                                                name="commission"
+                                                name="customer_fee"
                                                 defaultValue=""
                                                 control={control}
                                                 render={({ field }) => (
                                                     <TextField
                                                         {...field}
 
-                                                        value={form?.Other_platforms ? form?.Other_platforms[item.id]?.commission : ""}
+                                                        value={form?.Other_platforms ? form?.Other_platforms[item.id]?.customer_fee : ""}
                                                         /* onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.commission;
                                                             setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], commission: e.target.value } } })
@@ -565,8 +574,8 @@ function ManageCommission() {
                                                         InputLabelProps={{
                                                             shrink: true,
                                                           }}
-                                                        error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.commission : ""}
-                                                        helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.commission : ""}
+                                                        error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
+                                                        helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
                                                     />
                                                 )}
                                             />

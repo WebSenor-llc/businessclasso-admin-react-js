@@ -56,6 +56,9 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { TablePagination } from '@mui/material';
 import http from 'src/utils/http';
+import apiService from 'src/app/services/apiService/apiService';
+import { Controller } from 'react-hook-form';
+import DropdownPagination from 'src/app/common/dropdown-pagination/DropdownPagination';
 function ListTable(props) {
   // const dispatch = useDispatch();
 
@@ -64,6 +67,10 @@ function ListTable(props) {
   // 		background: theme.palette.background.paper
   // 	}
   // }));
+  const [promoterId,setPromoterId]=useState({id:"",label:""});
+const [filterData,setFilterData]=useState({
+  from_id:"",to_id:""
+})
   const history = useHistory();
   const [loadingMain, setLoadingMain] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -115,6 +122,7 @@ function ListTable(props) {
     to: '',
   });
   // const classes = useStyles(props);
+  
   const [selectedProductsMenu, setSelectedProductsMenu] = useState(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(25);
@@ -197,9 +205,9 @@ function ListTable(props) {
    
   };
 
-  // function openSelectedProductsMenu(event) {
-  //   setSelectedProductsMenu(event.currentTarget);
-  // }
+   function openSelectedProductsMenu(event) {
+     setSelectedProductsMenu(event.currentTarget);
+   }
 
   function closeSelectedProductsMenu() {
     setSelectedProductsMenu(null);
@@ -445,6 +453,68 @@ function ListTable(props) {
 
     // }
   };
+
+  const handleApplyFilter=async(type)=>{
+    const queryNew={...query,from_id:filterData.from_id,to_id:filterData.to_id}
+    if(type==='clear'){
+      delete queryNew.from_id;
+      delete queryNew.to_id;
+     
+    }
+    await ApiService.getProjects(props.resource, queryNew, props.resourceId ? props.resourceId : '')
+    .then((res) => {
+      if (res) {
+        if (props.hideRemovePlot) {
+          if (props.resource.search('getcustomerplot') === 0) {
+            if (res.data.length === 0) {
+              props.hideRemovePlot(false);
+            } else {
+              props.hideRemovePlot(true);
+            }
+          }
+        }
+        if (props.hideAgreementButton) {
+          if (props.resource.search('getcustomerplot') === 0) {
+            if (res.data.Agreementsrc) {
+              props.hideAgreementButton(false);
+            } else {
+              props.hideAgreementButton(true);
+            }
+          }
+        }
+        if (props.resource.search('getNotification') === 0) {
+          let _apiResponse = res;
+          let _data = [];
+          res.data.forEach((element) => {
+            _data.push(JSON.parse(element.data));
+          });
+          _apiResponse.data = _data;
+          setData(_apiResponse);
+        } else {
+          let _pages = [];
+          let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
+          for (var i = 0; i < pageCount; i++) {
+            _pages.push(i + 1);
+          }
+          setPdfPage(_pages);
+          setPageDropdown(true);
+          setPdfData(res.data);
+          setHideExport(false);
+          setData(res.data);
+          if (props.onGetTableData) {
+            props.onGetTableData(res);
+          }
+        }
+        setLoading(false);
+        setLoadingMain(false);
+      }
+    })
+    .catch((error) => console.log(error))
+    .finally(() => {
+      setLoading(false);
+      setLoadingMain(false);
+    });
+  }
   useEffect(() => {
     if (props?.isCategories) {
       getTableData(1);
@@ -590,9 +660,26 @@ function ListTable(props) {
   function onDeleteRow() {
     setDeleteModal(true);
   }
+   function downloadQR(){
+    let _form=new FormData();
+    console.log(selected)
+    selected.forEach(item=>{
+      _form.append(`empty_qr_id[]`,item);
+    })
+    _form.append('promoter_id',promoterId?.id)
+    apiService.downloadQR(_form).then(res=>{
+      commonUtils.fileDownload(res?.data?.data?.pdf);
+      setDeleteModal(false)
+      setPromoterId({id:"",label:""})
+      setSelected([]);
+      handleApplyFilter();
+    })
+  }
 
   const handleModalClose = () => {
+    setPromoterId({id:'',label:""})
     setDeleteModal(false);
+    setSelected([])
   };
   const handleNotificationModalClose = () => {
     setForm({
@@ -949,208 +1036,7 @@ function ListTable(props) {
     }
   }
 
-  const purchasedPlotEnachRegAction = (n) => {
-    if (n.enach_reg) {
-      return (
-        <React.Fragment>
-          {props.registryENACHViewAction && (
-            <React.Fragment>
-              {hasActionPermission(
-                'admin_customer_plot_purchased_registry_enach_read',
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, 'registry-enach-download')}>
-                  {props.registryENACHViewAction}
-                </slot>
-              )}
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
-
-  const showAgreement = (n) => {
-    if (n.Agreementsrc) {
-      return (
-        <React.Fragment>
-          {props.agreementAction && (
-            <slot onClick={() => onProps(n, 'agreement-doc')}>{props.agreementAction}</slot>
-          )}
-          {props.downloadAgreementAction && (
-            <slot onClick={() => onProps(n, 'download-agreement-doc')}>
-              {props.downloadAgreementAction}
-            </slot>
-          )}
-        </React.Fragment>
-      );
-    } else {
-      return (
-        <React.Fragment>
-          {props.agreementAction && (
-            <slot onClick={() => onProps(n, 'agreement-doc')}>{props.agreementAction}</slot>
-          )}
-          {props.uploadAction && (
-            <slot onClick={() => onProps(n, 'upload-modal')}>{props.uploadAction}</slot>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
-
-  const purchasedPlotAction = (n) => {
-    if (n.Registrysrc) {
-      return (
-        <React.Fragment>
-          {props.plotRegistrySrcAction && (
-            <React.Fragment>
-              {hasActionPermission(
-                'admin_customer_plot_purchased_registry_read',
-                props.permissions
-              ) && (
-                <slot onClick={() => onProps(n, 'registry-src-download')}>
-                  {props.plotRegistrySrcAction}
-                </slot>
-              )}
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
-
-  const successCheque = (n, value, val1) => {
-    if (value !== val1) {
-      return (
-        <React.Fragment>
-          {props.successTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
-                <slot onClick={() => onProps(n, 'success-pay-term')}>
-                  {props.successTermAction}
-                </slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.cancelTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
-                <slot onClick={() => onProps(n, 'cancel-pay-term')}>{props.cancelTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    } else {
-      return (
-        <React.Fragment>
-          {props.successedTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
-                <slot onClick={() => onProps(n, 'successed-pay-term')}>
-                  {props.successedTermAction}
-                </slot>
-              )}
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
-
-  const bounceSuccess = (n, value, val1, val2) => {
-    if (value === val1 && value !== val2) {
-      return (
-        <React.Fragment>
-          {props.successTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
-                <slot onClick={() => onProps(n, 'success-pay-term')}>
-                  {props.successTermAction}
-                </slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.bounceTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_bounce', props.permissions) && (
-                <slot onClick={() => onProps(n, 'bounce-pay-term')}>{props.bounceTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.cancelTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
-                <slot onClick={() => onProps(n, 'cancel-pay-term')}>{props.cancelTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.editTermAction && (
-            <React.Fragment>
-              {/* {hasActionPermission('admin_report_payment_terms_bank_detail', props.permissions) && (
-								<slot onClick={() => onProps(n, 'edit-pay-term')}>{props.editTermAction}</slot>
-							)} */}
-              <slot onClick={() => onProps(n, 'edit-pay-term')}>{props.editTermAction}</slot>
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
-  const cancelSuccess = (n, value, val1, val2) => {
-    if (value === val1 && value !== val2) {
-      return (
-        <React.Fragment>
-          {props.cancelledTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
-                <slot>{props.cancelledTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
-
-  const pending = (n, value, val1) => {
-    if (value === val1) {
-      return (
-        <React.Fragment>
-          {props.successTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_success', props.permissions) && (
-                <slot onClick={() => onProps(n, 'success-pay-term')}>
-                  {props.successTermAction}
-                </slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.bounceTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_bounce', props.permissions) && (
-                <slot onClick={() => onProps(n, 'bounce-pay-term')}>{props.bounceTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.cancelTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_cancel', props.permissions) && (
-                <slot onClick={() => onProps(n, 'cancel-pay-term')}>{props.cancelTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-          {props.editTermAction && (
-            <React.Fragment>
-              {hasActionPermission('admin_report_payment_terms_bank_detail', props.permissions) && (
-                <slot onClick={() => onProps(n, 'edit-pay-term')}>{props.editTermAction}</slot>
-              )}
-            </React.Fragment>
-          )}
-        </React.Fragment>
-      );
-    }
-  };
+ 
 
   const openPdfConfirmModal = (cols, data) => {
     setPdfCols(cols);
@@ -1552,24 +1438,7 @@ function ListTable(props) {
     }
   }
 
-  const deleteRowDataAction = (data) => {
-    return (
-      <React.Fragment>
-        {props.deleteRowDataAction && (
-          <React.Fragment>
-            <slot onClick={() => onProps(data, 'delete-row-data')}>
-              {props.deleteRowDataAction}
-            </slot>
-          </React.Fragment>
-        )}
-      </React.Fragment>
-    );
-  };
-
-  const viewDoc = (e) => {
-    commonUtils.fileDownload(e);
-  };
-
+ 
   let allData = [];
   return (
     <div className="flex flex-col w-full">
@@ -1637,15 +1506,24 @@ function ListTable(props) {
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-              Delete Confirmation
+             Assign QR To Store
             </Typography>
           </Toolbar>
         </AppBar>
 
         <DialogContent classes={{ root: 'p-20' }}>
-          <DialogContentText id="alert-dialog-slide-description">
-            Are you sure you want to delete?
-          </DialogContentText>
+        
+                                        <DropdownPagination
+                                            label={"Promoter"}
+                                            onChange={(event, item) => {
+                                                setPromoterId(item)
+                                            }}
+                                            value={promoterId}
+                                            resource="promoter-list"
+                                            /* errors={Boolean(errors?.agent?.id)}
+                                            helperText={errors?.agent?.id?.message} */
+                                        />
+        
         </DialogContent>
         <DialogActions>
           <Button
@@ -1657,13 +1535,13 @@ function ListTable(props) {
             Close
           </Button>
           <Button
-            onClick={()=>{ deleteRowData(rowDatas)}}
+            onClick={()=>{ if(promoterId?.id!==''){downloadQR()}}}
             className="normal-case whitespace-no-wrap"
             variant="contained"
             color="secondary"
             disabled={loading}
           >
-            Delete
+            Assign
           </Button>
         </DialogActions>
       </Dialog>
@@ -1770,7 +1648,54 @@ function ListTable(props) {
             <CardContent className="p-5 ">
               {isShowFilter && (
                 <React.Fragment>
-                  <TableFilter
+                {props?.isQR?
+                  <>
+                  <div className='flex mt-14'>
+                  <Formsy>
+                      <TextFieldFormsy
+                              className="mx-4 mb-8"
+                              type="text"
+                              name={'from_id'}
+                              label="From ID"
+                              onChange={(event) => setFilterData({...filterData,from_id:event.target.value})}
+                              value={filterData.from_id}
+                              variant="outlined"
+                              required
+                            />
+                      <TextFieldFormsy
+                              className="mx-4 mb-8"
+                              type="text"
+                              name={'to_id'}
+                              label="To ID"
+                              onChange={(event) => setFilterData({...filterData,to_id:event.target.value})}
+                              value={filterData.to_id}
+                              variant="outlined"
+                              required
+                            />
+                  </Formsy>
+                  <div className='flex gap-14 ml-14 mt-10'>
+                  <Button
+                        className="h-32 mx-4  normal-case whitespace-no-wrap"
+                        variant="contained"
+                        color="secondary"
+                        onClick={() => handleApplyFilter('apply')}
+                        value="legacy"
+                      >
+                        Apply
+                      </Button>
+                      <Button
+                        className="h-32 mx-4  text-white normal-case whitespace-no-wrap bg-gray-900 hover:bg-gray-900 hover:text-white"
+                        variant="contained"
+                        onClick={() => {handleApplyFilter('clear');setFilterData({from_id:"",to_id:""})}}
+                        value="legacy"
+                      >
+                        Clear
+                      </Button>
+                  </div>
+                  </div>
+                  </>
+                  
+                :  <TableFilter
                     showInAccountReport={props?.monthly}
                     resource={props.resource}
                     clearFilter={clearFilter}
@@ -1778,7 +1703,7 @@ function ListTable(props) {
                     showCurrentDate={props.autoShowDate === true && true}
                     cols={tableCols}
                     documentShow={props.isDocumentReport ? props.isDocumentReport : null}
-                  />
+                  />}
                 </React.Fragment>
               )}
               {data?.data?.length > 0 && (
@@ -1921,7 +1846,7 @@ function ListTable(props) {
                 >
                   <TableHead>
                     <TableRow className="h-64">
-                      {/* {isCheckbox && (
+                      {isCheckbox && (
                         <React.Fragment>
                           <TableCell
                             padding="none"
@@ -1973,8 +1898,21 @@ function ListTable(props) {
                                               <Icon>delete</Icon>
                                             </ListItemIcon>
                                             <ListItemText
+                                              onClick={downloadQR}
+                                              primary="Download QR"
+                                            />
+                                          </MenuItem>
+                                          <MenuItem
+                                            onClick={() => {
+                                              closeSelectedProductsMenu();
+                                            }}
+                                          >
+                                            <ListItemIcon className="min-w-40">
+                                              <Icon>delete</Icon>
+                                            </ListItemIcon>
+                                            <ListItemText
                                               onClick={onDeleteRow}
-                                              primary="Delete"
+                                              primary="Add Store"
                                             />
                                           </MenuItem>
                                         </MenuList>
@@ -1986,7 +1924,7 @@ function ListTable(props) {
                             )}
                           </TableCell>
                         </React.Fragment>
-                      )} */}
+                      )}
                       {tableCols.map((row, key) => {
                         return (
                           <React.Fragment key={key}>
@@ -2046,7 +1984,7 @@ function ListTable(props) {
                                     key={key}
                                     selected={isSelected}
                                   >
-                                    {/* {isCheckbox &&
+                                    {isCheckbox &&
                                       (n.is_default ? (
                                         n.is_default === 0 ? (
                                           <React.Fragment>
@@ -2090,7 +2028,7 @@ function ListTable(props) {
                                             />
                                           </TableCell>
                                         </React.Fragment>
-                                      ))} */}
+                                      ))}
                                     {tableCols.map((col, key) => {
                                       let name;
                                       let value = '';
@@ -2473,28 +2411,7 @@ function ListTable(props) {
                                                 </React.Fragment>
                                               )}
 
-                                              {col.id === 'callsessions.call_recording' && (
-                                                <React.Fragment>
-                                                  <TableCell
-                                                    key={key}
-                                                    className="p-4 cursor-pointer md:p-4"
-                                                    component="th"
-                                                    scope="row"
-                                                    // onClick={() => onAccountRedirect(n, col)}
-                                                  >
-                                                    {value && props.RecordingAction && (
-                                                      <slot
-                                                        onClick={() =>
-                                                          onProps(value, 'play-recording')
-                                                        }
-                                                      >
-                                                        {props.RecordingAction}
-                                                      </slot>
-                                                    )}
-                                                  </TableCell>
-                                                </React.Fragment>
-                                              )}
-
+                                             
                                               {col.isAction && (
                                                 <React.Fragment>
                                                   <TableCell
@@ -2507,280 +2424,6 @@ function ListTable(props) {
                                                       <slot onClick={() => onProps(n, 'edit')}>
                                                         {props.editAction}
                                                       </slot>
-                                                    )}
-                                                    {props.editProjectAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_project_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-project')
-                                                            }
-                                                          >
-                                                            {props.editProjectAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editFestiveOfferAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_festive_offer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-festive-offer')
-                                                            }
-                                                          >
-                                                            {props.editFestiveOfferAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-
-                                                    {props.editYearlyAchievementAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_yearly_achievement_offer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-yearly-achievement')
-                                                            }
-                                                          >
-                                                            {props.editYearlyAchievementAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editSingleShotPaymentAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_one_time_payment_offer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-single-shot')
-                                                            }
-                                                          >
-                                                            {props.editSingleShotPaymentAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editDiscountVoucherAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_discount_voucher_offer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-discount-voucher')
-                                                            }
-                                                          >
-                                                            {props.editDiscountVoucherAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editIBPContestAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_contest_offer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-ibp-contest')
-                                                            }
-                                                          >
-                                                            {props.editIBPContestAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editPlotCancelAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_plot_cancel_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-plot-cancel')
-                                                            }
-                                                          >
-                                                            {props.editPlotCancelAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editPaidCommissionAction &&
-                                                      n.status === 'Unpaid' && (
-                                                        <React.Fragment>
-                                                          {hasActionPermission(
-                                                            'paid_commission_update',
-                                                            props.permissions
-                                                          ) && (
-                                                            <slot
-                                                              onClick={() =>
-                                                                onProps(n, 'edit-paid-commission')
-                                                              }
-                                                            >
-                                                              {props.editPaidCommissionAction}
-                                                            </slot>
-                                                          )}
-                                                        </React.Fragment>
-                                                      )}
-                                                    {props.editAllowanceAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_allowance_list_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-allowance')
-                                                            }
-                                                          >
-                                                            {props.editAllowanceAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editAppContentAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_cms_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-app-content')
-                                                            }
-                                                          >
-                                                            {props.editAppContentAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editExpenseAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_cms_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-expense')
-                                                            }
-                                                          >
-                                                            {props.editExpenseAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editExpenseTypeListAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_expenses_type_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-expense-type')
-                                                            }
-                                                          >
-                                                            {props.editExpenseTypeListAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editAdminFeedbackAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_feedback_questionnaire_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-admin-feedback')
-                                                            }
-                                                          >
-                                                            {props.editAdminFeedbackAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.allowedIPEditAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_allowed_ip_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-allowed-ip')
-                                                            }
-                                                          >
-                                                            {props.allowedIPEditAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.projectCommissionAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_project_level_commission_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'commission-project')
-                                                            }
-                                                          >
-                                                            {props.projectCommissionAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.projectViewAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_project_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'view-project')
-                                                            }
-                                                          >
-                                                            {props.projectViewAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.viewActivityAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_activity_log_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'view-activities')
-                                                            }
-                                                          >
-                                                            {props.viewActivityAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
                                                     )}
                                                     {props.viewAction && (
                                                       <slot onClick={() => onProps(n, 'view')}>
@@ -2809,465 +2452,7 @@ function ListTable(props) {
                                                       </React.Fragment>
                                                     )}
 
-                                                    {props.projectBonusLevelModalAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_project_bonus_commission_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                'model-project-bonus-level'
-                                                              )
-                                                            }
-                                                          >
-                                                            {props.projectBonusLevelModalAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.projectTypeModalAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_project_type_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-project-type')
-                                                            }
-                                                          >
-                                                            {props.projectTypeModalAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.modalCityAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_city_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'model-city')}
-                                                          >
-                                                            {props.modalCityAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.modalDemandNoticeAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_demand_notice_view',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-demand-notice')
-                                                            }
-                                                          >
-                                                            {props.modalDemandNoticeAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.modalAppContentTypeAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_app_content_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-app-content-type')
-                                                            }
-                                                          >
-                                                            {props.modalAppContentTypeAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.modalBannerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_banners_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-banner')
-                                                            }
-                                                          >
-                                                            {props.modalBannerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.modalStateAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_state_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-state')
-                                                            }
-                                                          >
-                                                            {props.modalStateAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-
-                                                    {typeof n.offer !== 'undefined' &&
-                                                      n.offer[0]?.reward_type !== 'cash' &&
-                                                      n.status === 'Winner' &&
-                                                      props.IBPGiftStatusAction && (
-                                                        <React.Fragment>
-                                                          {/* {hasActionPermission(
-																														'admin_setting_state_update',
-																														props.permissions
-																													) && ( */}
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'ibp-gift-status')
-                                                            }
-                                                          >
-                                                            {props.IBPGiftStatusAction}
-                                                          </slot>
-                                                          {/* )} */}
-                                                        </React.Fragment>
-                                                      )}
-                                                    {props.modalConfigAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_config_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-config')
-                                                            }
-                                                          >
-                                                            {props.modalConfigAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.virtualColumnModalAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_virtual_column_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-virtual-column')
-                                                            }
-                                                          >
-                                                            {props.virtualColumnModalAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editIBPAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_agent_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'edit-ibp')}
-                                                          >
-                                                            {props.editIBPAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editProspectIBPAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_project_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-prospect-ibp')
-                                                            }
-                                                          >
-                                                            {props.editProspectIBPAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.viewIBPAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_agent_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'view-ibp')}
-                                                          >
-                                                            {props.viewIBPAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.callIBPAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_ibp_call',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'call-ibp')}
-                                                          >
-                                                            {props.callIBPAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.callProspectIBPAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_prospect_ibp_call',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'call-ibp')}
-                                                          >
-                                                            {props.callProspectIBPAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.agentTreeAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_ibp_tree',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'agent-tree')}
-                                                          >
-                                                            {props.agentTreeAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.viewCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'view-customer')
-                                                            }
-                                                          >
-                                                            {props.viewCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-customer')
-                                                            }
-                                                          >
-                                                            {props.editCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-
-                                                    {props.editCompanyAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-company')
-                                                            }
-                                                          >
-                                                            {props.editCompanyAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-
-                                                    {props.paymentGatewayAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-payment-gateway')
-                                                            }
-                                                          >
-                                                            {props.paymentGatewayAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.clearCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_login_attempts_clear',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'clear-customer')
-                                                            }
-                                                          >
-                                                            {props.clearCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.callCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_call',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'call-customer')
-                                                            }
-                                                          >
-                                                            {props.callCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.callProspectCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_prospect_customer_call',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'call-prospect-customer')
-                                                            }
-                                                          >
-                                                            {props.callProspectCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.viewLeadCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'lead_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'view-lead-customer')
-                                                            }
-                                                          >
-                                                            {props.viewLeadCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editLeadCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'lead_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-lead-customer')
-                                                            }
-                                                          >
-                                                            {props.editLeadCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.editProspectCustomerAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_prospect_update',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'edit-prospect-customer')
-                                                            }
-                                                          >
-                                                            {props.editProspectCustomerAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.plotCommissionViewAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_report_plot_commission_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'view-plot-commission')
-                                                            }
-                                                          >
-                                                            {props.plotCommissionViewAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.customerBookPlotAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'customer_plot_book_create',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() => onProps(n, 'book-plot')}
-                                                          >
-                                                            {props.customerBookPlotAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.prospectCustomerBookPlotAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_prospect_book_plot',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'prospect-book-plot')
-                                                            }
-                                                          >
-                                                            {props.prospectCustomerBookPlotAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
+                                                    
 
                                                     {!props?.isPringingRequest && editRole(n)}
 
@@ -3307,552 +2492,9 @@ function ListTable(props) {
                                                       </span>
                                                     )}
 
-                                                    {value?.enach_reg && (
-                                                      <React.Fragment>
-                                                        {props.registerEnachAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_report_sale_read_resgistry_download',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'plot-register-enach')
-                                                                }
-                                                              >
-                                                                {props.registerEnachAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {n.project_row_sold?.enach_token
-                                                      ? props.saleEnachDetailsAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_customer_sale_registry_read',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'sale-registry-enach')
-                                                                }
-                                                              >
-                                                                {props.saleEnachDetailsAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )
-                                                      : n.project_row_sold?.enach_reg && (
-                                                          <React.Fragment>
-                                                            {props.registerSaleEnachAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_report_sale_read_resgistry_download',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        'sale-register-enach'
-                                                                      )
-                                                                    }
-                                                                  >
-                                                                    {props.registerSaleEnachAction}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                    {props.actionType === 'invoiceDownload' && (
-                                                      <React.Fragment>
-                                                        {value === 'Success' && (
-                                                          <React.Fragment>
-                                                            {props.downloadInvoiceAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_customer_payment_term_download',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        'download-invoice-src'
-                                                                      )
-                                                                    }
-                                                                  >
-                                                                    {props.downloadInvoiceAction}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {value && (
-                                                      <React.Fragment>
-                                                        {props.downloadableAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_report_registry_download',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(
-                                                                    n,
-                                                                    'download-registry-src'
-                                                                  )
-                                                                }
-                                                              >
-                                                                {props.downloadableAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType === 'ibpCommission' && (
-                                                      <React.Fragment>
-                                                        {value === 'Paid' && (
-                                                          <React.Fragment>
-                                                            {props.paidCommissionAction && (
-                                                              <slot>
-                                                                {props.paidCommissionAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType === 'reactivatePlot' && (
-                                                      <React.Fragment>
-                                                        {props.reactivatePlotAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_customer_plot_reactivate_read',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'plot-reactivate')
-                                                                }
-                                                              >
-                                                                {props.reactivatePlotAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.uploadOldDocumentAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_plot_swap_read',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'old-document-upload')
-                                                            }
-                                                          >
-                                                            {props.uploadOldDocumentAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.customerReceiptDownloadAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_customer_previos_receipt_download',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(
-                                                                n,
-                                                                'customer-receipt-download'
-                                                              )
-                                                            }
-                                                          >
-                                                            {props.customerReceiptDownloadAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType ===
-                                                      'customerPurchasedPlot' && (
-                                                      <React.Fragment>
-                                                        {n.Agreementsrc &&
-                                                          props.plotAgreementSrcAction && (
-                                                            <React.Fragment>
-                                                              {hasActionPermission(
-                                                                'admin_customer_plot_purchased_agreement_download',
-                                                                props.permissions
-                                                              ) && (
-                                                                <slot
-                                                                  onClick={() =>
-                                                                    onProps(
-                                                                      n,
-                                                                      'agreement-src-download'
-                                                                    )
-                                                                  }
-                                                                >
-                                                                  {props.plotAgreementSrcAction}
-                                                                </slot>
-                                                              )}
-                                                            </React.Fragment>
-                                                          )}
-                                                        {props.plotEnachDetailsAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_customer_plot_purchased_registry_read',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'registry-enach')
-                                                                }
-                                                              >
-                                                                {props.plotEnachDetailsAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-
-                                                        {purchasedPlotAction(n)}
-                                                        {props.registryModalAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_customer_plot_purchased_registry_read',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'registry-modal')
-                                                                }
-                                                              >
-                                                                {props.registryModalAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-
-                                                        {props.plotSwappingAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_customer_plot_swap_read',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'plot-swapping')
-                                                                }
-                                                              >
-                                                                {props.plotSwappingAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-
-                                                        {n.possessionsrc === ''
-                                                          ? props.possessionLetterAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_customer_plot_swap_read',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        'possession-letter'
-                                                                      )
-                                                                    }
-                                                                  >
-                                                                    {props.possessionLetterAction}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )
-                                                          : props.downloadPossessionLetter && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_customer_plot_swap_read',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        'download-possession-letter'
-                                                                      )
-                                                                    }
-                                                                  >
-                                                                    {props.downloadPossessionLetter}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                        {purchasedPlotEnachRegAction(n)}
-
-                                                        {n.Olddocumentsrc &&
-                                                          props.plotAgreemenetDownload && (
-                                                            <React.Fragment>
-                                                              {hasActionPermission(
-                                                                'admin_customer_plot_purchased_agreement_download',
-                                                                props.permissions
-                                                              ) && (
-                                                                <slot
-                                                                  onClick={() =>
-                                                                    onProps(
-                                                                      n,
-                                                                      'plot-agreement-src-download'
-                                                                    )
-                                                                  }
-                                                                >
-                                                                  {props.plotAgreemenetDownload}
-                                                                </slot>
-                                                              )}
-                                                            </React.Fragment>
-                                                          )}
-
-                                                        {props.deletePlotAction && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'plot-delete')
-                                                            }
-                                                          >
-                                                            {props.deletePlotAction}
-                                                          </slot>
-                                                        )}
-                                                        {console.log(n)}
-                                                        {n.discount_coupon !== null &&
-                                                          n.discount_coupon.type ===
-                                                            'festive_seasons' &&
-                                                          n.discount_coupon.reward_type ===
-                                                            'gift_hamper' &&
-                                                          props.giftDeliveryStatus &&
-                                                          hasActionPermission(
-                                                            'admin_gift_status',
-                                                            props.permissions
-                                                          ) && (
-                                                            <slot
-                                                              onClick={() =>
-                                                                onProps(n, 'gift-status')
-                                                              }
-                                                            >
-                                                              {props.giftDeliveryStatus}
-                                                            </slot>
-                                                          )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType ===
-                                                      'customerAgreementDetails' && (
-                                                      <React.Fragment>
-                                                        {showAgreement(n)}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType === 'monthlyPayTerm' && (
-                                                      <React.Fragment>
-                                                        {value === 'Success' && (
-                                                          <React.Fragment>
-                                                            {props.successedTermAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_report_payment_terms_success',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        'successed-pay-term'
-                                                                      )
-                                                                    }
-                                                                  >
-                                                                    {props.successedTermAction}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                        {bounceSuccess(
-                                                          n,
-                                                          value,
-                                                          'Bounce',
-                                                          'Success'
-                                                        )}
-                                                        {cancelSuccess(
-                                                          n,
-                                                          value,
-                                                          'Cancel',
-                                                          'Success'
-                                                        )}
-                                                        {pending(n, value, 'Pending')}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType === 'voucher' && (
-                                                      <React.Fragment>
-                                                        {successCheque(n, value, 'Success')}
-                                                        {/* {bounceSuccess(n, value, 'Bounce', 'Success')}
-																										{cancelSuccess(n, value, 'Cancel', 'Success')}
-																										{pending(n, value, 'Pending')} */}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.allowanceAcceptPriceAction && (
-                                                      <React.Fragment>
-                                                        {hasActionPermission(
-                                                          'admin_setting_allowance_request_accept',
-                                                          props.permissions
-                                                        ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'accept_price_allowance')
-                                                            }
-                                                          >
-                                                            {props.allowanceAcceptPriceAction}
-                                                          </slot>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {(props.actionType === 'plotPriceRequest' ||
-                                                      props.actionType ===
-                                                        'offerUpdateRequest') && (
-                                                      <React.Fragment>
-                                                        {value !== 'Accept' && (
-                                                          <React.Fragment>
-                                                            {props.acceptPriceAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_plot_price_update_accept',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(n, 'accept_price')
-                                                                    }
-                                                                  >
-                                                                    {props.acceptPriceAction}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                            {props.rejectPriceAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_plot_price_update_reject',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(n, 'reject_price')
-                                                                    }
-                                                                  >
-                                                                    {props.rejectPriceAction}
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {props.actionType === 'allowanceRequest' && (
-                                                      <React.Fragment>
-                                                        {value === 'Pending' && (
-                                                          <React.Fragment>
-                                                            {props.allowanceRejectPriceAction && (
-                                                              <React.Fragment>
-                                                                {hasActionPermission(
-                                                                  'admin_setting_allowance_request_reject',
-                                                                  props.permissions
-                                                                ) && (
-                                                                  <slot
-                                                                    onClick={() =>
-                                                                      onProps(
-                                                                        n,
-                                                                        'reject_price_allowance'
-                                                                      )
-                                                                    }
-                                                                  >
-                                                                    {
-                                                                      props.allowanceRejectPriceAction
-                                                                    }
-                                                                  </slot>
-                                                                )}
-                                                              </React.Fragment>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {value !== 'Sold' && (
-                                                      <React.Fragment>
-                                                        {props.projectPlotModalAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_project_plot_update',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'project_plot_update')
-                                                                }
-                                                              >
-                                                                {props.projectPlotModalAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {value === 'Sold' && (
-                                                      <React.Fragment>
-                                                        {props.projectPlotViewAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_project_plot_update',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'project_plot_view')
-                                                                }
-                                                              >
-                                                                {props.projectPlotViewAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
-                                                    {value === 'Unsold' && (
-                                                      <React.Fragment>
-                                                        {props.projectPlotDeleteAction && (
-                                                          <React.Fragment>
-                                                            {hasActionPermission(
-                                                              'admin_project_plot_update',
-                                                              props.permissions
-                                                            ) && (
-                                                              <slot
-                                                                onClick={() =>
-                                                                  onProps(n, 'project_plot_delete')
-                                                                }
-                                                              >
-                                                                {props.projectPlotDeleteAction}
-                                                              </slot>
-                                                            )}
-                                                          </React.Fragment>
-                                                        )}
-                                                      </React.Fragment>
-                                                    )}
+                                                   
+                                                    
+                                                    
                                                   </TableCell>
                                                 </React.Fragment>
                                               )}

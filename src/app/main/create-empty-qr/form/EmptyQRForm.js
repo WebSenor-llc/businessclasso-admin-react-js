@@ -12,12 +12,12 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
-
+import { saveAs } from 'file-saver';
 const schema = yup.object().shape({
-    agent: yup.object({
+    /* agent: yup.object({
         id: yup.string().required("Agent is required."),
         label: yup.string().required("Agent is required.")
-    }),
+    }), */
     total_qr: yup.string().required("Number of QR is required.")
         .test('is-not-zero', "Number of QR should greater than zero.",
             value => value != '0'
@@ -38,22 +38,53 @@ function EmptyQRForm() {
 
     const onSubmit = (data) => {
         setLoading(true)
-        const payload = {
-            promoter_id: data?.agent?.id,
-            total_qr: data?.total_qr
+        
+        const _payload=new FormData();
+        _payload.append('total_qr',Number(data?.total_qr));
+        if(data?.agent?.id!==""){
+            _payload.append('promoter_id',data?.agent?.id)
         }
-        apiService.createQr(payload).then(res => {
+        apiService.createQr(_payload).then(res => {
             if (res?.code == 200) {
                 store.dispatch(
                     showMessage({ message: 'QR created successfully', variant: 'success' })
                 )
-                navigate('/apps/create-empty-qr/list')
+                window.open(res?.data?.data?.pdf,'_blank')
+                /* fetch('https://cors-anywhere.herokuapp.com/' + res?.data?.data?.pdf, {
+                    method: 'GET',
+                    headers: {
+                    'Content-Type': 'application/pdf',
+                    },
+                })
+                    .then(response => response.blob())
+                    .then(blob => {
+                    const url = window.URL.createObjectURL(new Blob([blob]));
+
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'emptyQR.pdf';
+
+                    document.body.appendChild(link);
+
+                    link.click();
+
+                    link.parentNode.removeChild(link);
+                    }); */
+                /* var pdf = res?.data?.data?.pdf;
+               
+                 const link = document.createElement('a');
+                link.download = 'Example-PDF-File';
+            
+                link.href = pdf;
+            
+                link.click(); */
+                 navigate('/apps/create-empty-qr/list')
             }
         })
             .catch(error => console.log(error))
             .finally(() => setLoading(false))
     }
-
+    
     return noDataFound ? (
         <FuseNoDataFound title="Data" />
     ) : (
@@ -84,7 +115,7 @@ function EmptyQRForm() {
                                     control={control}
                                     render={({ field: { onChange, value } }) => (
                                         <DropdownPagination
-                                            label={"Agent"}
+                                            label={"Promoter(optional)"}
                                             onChange={(event, item) => {
                                                 onChange(item);
                                             }}

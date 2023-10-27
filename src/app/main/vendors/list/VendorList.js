@@ -102,6 +102,7 @@ function VendorList(props) {
           <ListTable
             propsFilter
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource="vendor"
             editRoleAction={

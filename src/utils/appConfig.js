@@ -10,7 +10,7 @@ const AppConfig = {
 
   // local url ->
   // apiUrl: "http://192.168.0.209:8000/api/admin",
-
+  appName:'Business Classo',
   firebaseUrl: "https://fcm.googleapis.com/fcm/",
   localAppKey: "access_token",
   localRoleKey: "role",

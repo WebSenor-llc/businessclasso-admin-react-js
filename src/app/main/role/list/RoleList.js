@@ -69,6 +69,7 @@ function Role(props) {
             propsFilter={true}
             // permissions={allPermissions}
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource={"role"}
             editRoleAction={

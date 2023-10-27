@@ -25,6 +25,14 @@ const cols = [
         isImageSrc: true,
     },
     {
+        id: "promoter.name",
+        align: "left",
+        disablePadding: false,
+        label: "Promoter Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "store_id",
         align: "left",
         disablePadding: false,
@@ -75,7 +83,9 @@ function EmptyQRList() {
             }
             content={
                 <ListTable
-                    propsFilter={false}
+                isQR={true}
+                    propsFilter={true}
+                    isCheckbox={true}
                     cols={cols}
                     onGetTableData={onGetTableData}
                     resource={"empty_qr-list"}

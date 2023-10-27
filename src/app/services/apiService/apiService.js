@@ -600,6 +600,30 @@ getCashbackData=()=>{
     });
   };
 
+  downloadQR = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('empty-qr-assign', form).then((response) => {
+        if (response) {
+          resolve(response);
+          if (response.code === 200) {
+            store.dispatch(
+              showMessage({
+                message: 'QR Download Successfully',
+                variant: 'success',
+              })
+            );
+          } else if (response.code === 504) {
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          } else {
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          }
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   addCustomer = (form) => {
     return new Promise((resolve, reject) => {
       http.post('customer', form).then((response) => {

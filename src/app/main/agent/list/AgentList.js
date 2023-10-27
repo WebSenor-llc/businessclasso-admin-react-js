@@ -91,6 +91,7 @@ function AgentList() {
                 <ListTable
                     propsFilter={true}
                     cols={cols}
+                    isCheckbox={false}
                     onGetTableData={onGetTableData}
                     resource={"promoter-list"}
                     editRoleAction={
