@@ -1,18 +1,20 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-  Typography,
-} from "@mui/material";
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography, } from "@mui/material";
+import store from "app/store/index";
 import React, { useEffect, useState } from "react";
 
 const cols = ["Action", "Budget", "Rate", "Viewers"];
 
 function Preview({ watch }) {
+  const { userConfig } = store.getState()
   const [banners, setBanners] = useState(watch("banners"));
   const [postpaidData, setePostPadData] = useState([]);
+  const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
+    (
+      parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+    ) : (
+      parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+    )
+  const taxAmount = subTotal * userConfig?.data?.services_tax / 100
 
   useEffect(() => {
     const temp = [
@@ -164,18 +166,43 @@ function Preview({ watch }) {
               sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
               <TableCell component="th" scope="row" className="font-semibold">
+                Sub Total
+              </TableCell>
+              <TableCell align="left"></TableCell>
+              <TableCell align="left"></TableCell>
+              <TableCell align="left"></TableCell>
+              <TableCell align="left" className="font-semibold">
+                {subTotal}
+              </TableCell>
+            </TableRow>
+
+            <TableRow
+              hover
+              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+            >
+              <TableCell component="th" scope="row" className="font-semibold">
+                {userConfig?.data?.services_tax} % GST
+              </TableCell>
+              <TableCell align="left"></TableCell>
+              <TableCell align="left"></TableCell>
+              <TableCell align="left"></TableCell>
+              <TableCell align="left" className="font-semibold">
+                {taxAmount}
+              </TableCell>
+            </TableRow>
+
+            <TableRow
+              hover
+              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+            >
+              <TableCell component="th" scope="row" className="font-semibold">
                 Total
               </TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {(watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
-                  (
-                    parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
-                  ) : (
-                    parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
-                  )}
+                {subTotal + taxAmount}
               </TableCell>
             </TableRow>
           </TableBody>

@@ -864,6 +864,21 @@ getCashbackData=()=>{
     });
   };
 
+  getUserConfig = () => {
+    return new Promise((resolve, reject) => {
+      http.get('user-config').then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
   getActiveUserStatistics= () => {
     return new Promise((resolve, reject) => {
       http.get('active-user-dashboard-statistics').then((response) => {

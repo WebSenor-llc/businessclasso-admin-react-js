@@ -149,7 +149,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_two.customer_commission", 0);
-                                        setValue("action_two.agent_fee", 0);
                                         setValue("action_two.admin_fee", 0);
                                         const total_amount =
                                             Number(e.target.value) *
@@ -176,38 +175,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_two.agent_fee", 0);
                                         setValue("action_two.admin_fee", 0);
                                     }}
                                     error={errors?.action_two?.customer_commission || ""}
                                     helperText={
                                         errors?.action_two?.customer_commission?.message || ""
                                     }
-                                />
-                            )}
-                        />
-
-                        <Controller
-                            name="action_two.agent_fee"
-                            defaultValue=""
-                            control={control}
-                            render={({ field: { onChange, value } }) => (
-                                <TextField
-                                    className="mx-4 mt-8 mb-16"
-                                    label="Agent Fee"
-                                    type="number"
-                                    variant="outlined"
-                                    value={value}
-                                    onChange={(e) => {
-                                        onChange(e.target.value);
-                                        const admin_fee =
-                                            Number(watch("action_two.rate")) -
-                                            Number(watch("action_two.customer_commission")) -
-                                            Number(e.target.value);
-                                        setValue("action_two.admin_fee", admin_fee);
-                                    }}
-                                    error={errors?.action_two?.agent_fee || ""}
-                                    helperText={errors?.action_two?.agent_fee?.message || ""}
                                 />
                             )}
                         />
@@ -331,7 +304,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_three.customer_commission", 0);
-                                        setValue("action_three.agent_fee", 0);
                                         setValue("action_three.admin_fee", 0);
                                         const total_amount =
                                             Number(e.target.value) *
@@ -358,38 +330,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_three.agent_fee", 0);
                                         setValue("action_three.admin_fee", 0);
                                     }}
                                     error={errors?.action_three?.customer_commission || ""}
                                     helperText={
                                         errors?.action_three?.customer_commission?.message || ""
                                     }
-                                />
-                            )}
-                        />
-
-                        <Controller
-                            name="action_three.agent_fee"
-                            defaultValue=""
-                            control={control}
-                            render={({ field: { onChange, value } }) => (
-                                <TextField
-                                    className="mx-4 mt-8 mb-16"
-                                    label="Agent Fee"
-                                    type="number"
-                                    variant="outlined"
-                                    value={value}
-                                    onChange={(e) => {
-                                        onChange(e.target.value);
-                                        const admin_fee =
-                                            Number(watch("action_three.rate")) -
-                                            Number(watch("action_three.customer_commission")) -
-                                            Number(e.target.value);
-                                        setValue("action_three.admin_fee", admin_fee);
-                                    }}
-                                    error={errors?.action_three?.agent_fee || ""}
-                                    helperText={errors?.action_three?.agent_fee?.message || ""}
                                 />
                             )}
                         />

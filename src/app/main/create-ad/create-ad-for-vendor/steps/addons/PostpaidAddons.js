@@ -68,7 +68,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             onChange={(e) => {
                                 onChange(e.target.value);
                                 setValue("view_ad.customer_commission", 0);
-                                setValue("view_ad.agent_fee", 0);
                                 setValue("view_ad.admin_fee", 0);
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
@@ -94,36 +93,10 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("view_ad.agent_fee", 0);
                                 setValue("view_ad.admin_fee", 0);
                             }}
                             error={errors?.view_ad?.customer_commission || ""}
                             helperText={errors?.view_ad?.customer_commission?.message || ""}
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="view_ad.agent_fee"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                        <TextField
-                            className="mx-4 mt-8 mb-16"
-                            label="Agent Fee"
-                            type="number"
-                            variant="outlined"
-                            value={value}
-                            onChange={(e) => {
-                                onChange(e.target.value);
-                                const admin_fee =
-                                    Number(watch("view_ad.rate")) -
-                                    Number(watch("view_ad.customer_commission")) -
-                                    Number(e.target.value);
-                                setValue("view_ad.admin_fee", admin_fee);
-                            }}
-                            error={errors?.view_ad?.agent_fee || ""}
-                            helperText={errors?.view_ad?.agent_fee?.message || ""}
                         />
                     )}
                 />

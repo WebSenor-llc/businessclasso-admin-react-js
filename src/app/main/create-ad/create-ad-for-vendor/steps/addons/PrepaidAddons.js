@@ -65,7 +65,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             onChange={(e) => {
                                 onChange(e.target.value);
                                 setValue("share_ad.customer_commission", 0);
-                                setValue("share_ad.agent_fee", 0);
                                 setValue("share_ad.admin_fee", 0);
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("share_ad.qty"));
@@ -91,38 +90,12 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("share_ad.agent_fee", 0);
                                 setValue("share_ad.admin_fee", 0);
                             }}
                             error={errors?.share_ad?.customer_commission || ""}
                             helperText={
                                 errors?.share_ad?.customer_commission?.message || ""
                             }
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="share_ad.agent_fee"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                        <TextField
-                            className="mx-4 mt-8 mb-16"
-                            label="Agent Fee"
-                            type="number"
-                            variant="outlined"
-                            value={value}
-                            onChange={(e) => {
-                                onChange(e.target.value);
-                                const admin_fee =
-                                    Number(watch("share_ad.rate")) -
-                                    Number(watch("share_ad.customer_commission")) -
-                                    Number(e.target.value);
-                                setValue("share_ad.admin_fee", admin_fee);
-                            }}
-                            error={errors?.share_ad?.agent_fee || ""}
-                            helperText={errors?.share_ad?.agent_fee?.message || ""}
                         />
                     )}
                 />

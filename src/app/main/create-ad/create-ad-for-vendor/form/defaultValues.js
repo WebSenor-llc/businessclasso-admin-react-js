@@ -24,7 +24,6 @@ export const defaultValues = {
     viewers: "0",
     commission: '',
     admin_fee: '',
-    agent_fee: '',
     customer_commission: '',
     addon_prepaid_budget: 0,
     total_budget: 0,
@@ -39,7 +38,6 @@ export const defaultValues = {
         qty: '',
         link: "",
         customer_commission: '',
-        agent_fee: '',
         admin_fee: ''
     },
     share_ad: {
@@ -50,7 +48,6 @@ export const defaultValues = {
         qty: '',
         link: "",
         customer_commission: '',
-        agent_fee: '',
         admin_fee: ''
     },
     action_one: {
@@ -60,7 +57,6 @@ export const defaultValues = {
         amount: '',
         link: "",
         customer_commission: '',
-        agent_fee: '',
         admin_fee: ''
     },
     action_two: {
@@ -70,7 +66,6 @@ export const defaultValues = {
         amount: '',
         link: "",
         customer_commission: '',
-        agent_fee: '',
         admin_fee: ''
     },
     action_three: {
@@ -80,7 +75,6 @@ export const defaultValues = {
         amount: '',
         link: "",
         customer_commission: '',
-        agent_fee: '',
         admin_fee: ''
     },
     support_type: {

@@ -8,6 +8,8 @@ import JwtService from '../services/jwtService';
 import store from '../store';
 import { submitSetState } from './store/loginSlice';
 import queryBuilder from 'src/utils/queryBuilder';
+import apiService from '../services/apiService/apiService';
+import { setUserConfig } from 'app/store/userConfigSlice';
 const AuthContext = React.createContext();
 
 function AuthProvider({ children }) {
@@ -58,6 +60,13 @@ function AuthProvider({ children }) {
       JwtService.on('onNoAccessToken', () => {
         pass();
       });
+
+      // set user configs -->
+      apiService.getUserConfig().then(res => {
+        if (res?.code == 200) {
+          dispatch(setUserConfig(res?.data))
+        }
+      }).catch(error => console.log('user config -> ', error))
     });
 
     JwtService.init();
@@ -87,7 +96,7 @@ function AuthProvider({ children }) {
   }, []);
 
   return waitAuthCheck ? (
-  
+
     <FuseSplashScreen />
   ) : (
     <AuthContext.Provider value={{ isAuthenticated }}>{children}</AuthContext.Provider>

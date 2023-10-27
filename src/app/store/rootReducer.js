@@ -3,6 +3,7 @@ import fuse from './fuse';
 import i18n from './i18nSlice';
 import user from './userSlice';
 import auth from "../auth/store/index"
+import userConfig from './userConfigSlice';
 
 const createReducer = (asyncReducers) => (state, action) => {
   const combinedReducer = combineReducers({
@@ -10,6 +11,7 @@ const createReducer = (asyncReducers) => (state, action) => {
     fuse,
     i18n,
     user,
+    userConfig,
     ...asyncReducers,
   });
 

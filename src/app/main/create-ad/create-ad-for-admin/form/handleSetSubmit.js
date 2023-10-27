@@ -12,7 +12,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const view_prepaid_commission = {
         admin_fee: data?.admin_fee,
-        agent_fee: data?.agent_fee,
+        agent_fee: 0,
         customer_commission: data?.customer_commission,
         commission_per_view: data?.commission
     }
@@ -31,7 +31,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const view_postpaid_commission = {
         admin_fee: data?.view_ad?.admin_fee,
-        agent_fee: data?.view_ad?.agent_fee,
+        agent_fee: 0,
         customer_commission: data?.view_ad?.customer_commission,
         commission_per_view: data?.view_ad?.rate
     }
@@ -50,7 +50,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const share_commission = {
         admin_fee: data?.share_ad?.admin_fee,
-        agent_fee: data?.share_ad?.agent_fee,
+        agent_fee: 0,
         customer_commission: data?.share_ad?.customer_commission,
         commission_per_view: data?.share_ad?.rate
     }
@@ -82,7 +82,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const action_one_commission = {
         admin_fee: data?.action_one?.admin_fee,
-        agent_fee: data?.action_one?.agent_fee,
+        agent_fee: 0,
         customer_commission: data?.action_one?.customer_commission,
         commission_per_view: data?.action_one?.rate
     }
@@ -101,7 +101,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const action_two_commission = {
         admin_fee: data?.action_two?.admin_fee,
-        agent_fee: data?.action_two?.agent_fee,
+        agent_fee: 0,
         customer_commission: data?.action_two?.customer_commission,
         commission_per_view: data?.action_two?.rate
     }
@@ -120,7 +120,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const action_three_commission = {
         admin_fee: data?.action_three?.admin_fee,
-        agent_fee: data?.action_three?.agent_fee,
+        agent_fee: 0,
         customer_commission: data?.action_three?.customer_commission,
         commission_per_view: data?.action_three?.rate
     }
