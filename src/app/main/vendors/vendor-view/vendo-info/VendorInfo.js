@@ -14,7 +14,7 @@ function VendorInfo({ vendorData }) {
   const navigate = useNavigate();
 
   const handleNavigate = (id) => {
-    navigate("/apps/update-vendor/" + id);
+    navigate("/apps/update-partner/" + id);
   };
 
   return (
@@ -49,12 +49,12 @@ function VendorInfo({ vendorData }) {
 
               <div className="col-span-2 grid lg:grid-cols-2 md:grid-cols-2 px-10">
                 <div className="mb-16">
-                  <Typography className="font-medium">Vendor ID</Typography>
+                  <Typography className="font-medium">Partner ID</Typography>
                   <Typography>{vendorData?.id}</Typography>
                 </div>
 
                 <div className="mb-16">
-                  <Typography className="font-medium">Vendor Name</Typography>
+                  <Typography className="font-medium">Partner Name</Typography>
                   <Typography>{vendorData?.name}</Typography>
                 </div>
 

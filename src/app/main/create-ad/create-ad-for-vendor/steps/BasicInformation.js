@@ -217,7 +217,7 @@ function BasicInformation({
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Vendor"
+                  label="Partner"
                   error={errors?.vendor_id || ""}
                   helperText={errors?.vendor_id?.id?.message || ""}
                 />

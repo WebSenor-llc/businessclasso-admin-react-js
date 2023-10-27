@@ -42,13 +42,13 @@ function VendorStoreView() {
   };
 
   const handleNavigate = (id) => {
-    navigate("/apps/vendor-store-update/" + id);
+    navigate("/apps/partner-store-update/" + id);
   };
 
   useEffect(() => {
     getStoreDetails();
   }, []);
-
+console.log(storeData)
   return (
     <FusePageCarded
       classes={{
@@ -72,7 +72,7 @@ function VendorStoreView() {
                 <Icon className="text-20">
                   {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
                 </Icon>
-                <span className="mx-4">Back To Vendor Overview</span>
+                <span className="mx-4">Back To Partner Overview</span>
               </div>
             </FuseAnimate>
 
@@ -80,7 +80,7 @@ function VendorStoreView() {
               <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
                 <FuseAnimate animation="transition.slideLeftIn" delay={300}>
                   <Typography className="truncate font-medium text-16 sm:text-20">
-                    Partner Store
+                    Partner Business
                   </Typography>
                 </FuseAnimate>
               </div>
@@ -134,7 +134,7 @@ function VendorStoreView() {
                           <div className="col-span-2 grid lg:grid-cols-2 md:grid-cols-2 px-10">
                             <div className="mb-16">
                               <Typography className="font-medium">
-                                Store ID
+                                Business ID
                               </Typography>
                               <Typography>{storeData?.id}</Typography>
                             </div>
@@ -162,7 +162,7 @@ function VendorStoreView() {
                                 Monthly Turnover
                               </Typography>
                               <Typography>
-                                {storeData?.monthly_turnover}
+                                {storeData?.monthly_turnover.length>0?storeData?.monthly_turnover[0].name:""}
                               </Typography>
                             </div>
 
@@ -171,7 +171,7 @@ function VendorStoreView() {
                                 Business Type
                               </Typography>
                               <Typography>
-                                {storeData?.business_type}
+                                {storeData?.business_type.length>0?storeData?.business_type[0]?.name:""}
                               </Typography>
                             </div>
 
@@ -180,8 +180,8 @@ function VendorStoreView() {
                                 Address
                               </Typography>
                               <Typography>
-                                {storeData?.address?.city +
-                                  storeData?.address?.state +
+                                {storeData?.address?.city +' '+
+                                  storeData?.address?.state +' '+
                                   storeData?.address?.country}
                               </Typography>
                             </div>
@@ -193,19 +193,7 @@ function VendorStoreView() {
                               <Typography>{storeData?.gst_no}</Typography>
                             </div>
 
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                Working Time
-                              </Typography>
-                              <Typography>{storeData?.working_time}</Typography>
-                            </div>
-
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                Working Days
-                              </Typography>
-                              <Typography>{storeData?.working_days}</Typography>
-                            </div>
+                           
 
                             <div className="mb-16">
                               <Typography className="font-medium">
@@ -241,6 +229,34 @@ function VendorStoreView() {
                               <Typography>
                                 {storeData?.bank?.ifsc_code}
                               </Typography>
+                            </div>
+                            <div className="mb-16">
+                              <Typography className="font-medium">
+                                Working Time
+                              </Typography>
+                              <Typography>{storeData?.working_time}</Typography>
+                            </div>
+
+                            <div className="mb-16 col-span-2">
+                              <Typography className="font-medium">
+                                Working Days
+                              </Typography>
+                              <div className="grid my-14 gap-24 w-full  grid-cols-3">
+                            {storeData?.working_day.map((el)=>(
+                              <>
+                                <div >
+                                <Typography className="font-medium">First Shift</Typography>
+                                <div>from: {el?.first_shift?.from}</div>
+                                <div>to: {el?.first_shift?.to}</div>
+                                </div>
+                                <div >
+                                <Typography className="font-medium">Second Shift</Typography>
+                                <div>from: {el?.second_shift?.from}</div>
+                                <div>to: {el?.second_shift?.to}</div>
+                                </div>
+                                </>
+                              ))}
+                                </div>
                             </div>
                           </div>
                         </div>

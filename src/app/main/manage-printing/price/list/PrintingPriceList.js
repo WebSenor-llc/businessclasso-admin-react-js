@@ -80,6 +80,7 @@ function PrintingPriceList() {
                 <ListTable
                     propsFilter={true}
                     cols={cols}
+                    isCheckbox={false}
                     onGetTableData={onGetTableData}
                     resource={"printing-master-prices/" + category_id}
                 />

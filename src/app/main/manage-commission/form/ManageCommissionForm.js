@@ -199,7 +199,7 @@ function ManageCommissionForm() {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
-                        label="Amount (Rate seen by Vendor)"
+                        label="Amount (Rate seen by Partner)"
                         error={errors?.amount?.message || ""}
                         helperText={errors?.amount?.message || ""}
                       />

@@ -53,7 +53,7 @@ function VendorStoreList(props) {
   const [tableData, setTableData] = useState(null);
 
   function pageEditProps(rowData) {
-    navigate('/apps/vendor-store-update/' + rowData?.id);
+    navigate('/apps/partner-store-update/' + rowData?.id);
   }
 
   function pageViewProps(rowData) {
@@ -87,6 +87,7 @@ function VendorStoreList(props) {
           <ListTable
             propsFilter
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource={`vendor-store/${params?.partner_id}`}
             editBusinessAction={

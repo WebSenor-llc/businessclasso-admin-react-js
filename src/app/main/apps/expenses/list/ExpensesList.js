@@ -83,6 +83,7 @@ function ExpensesList(props) {
           <ListTable
             propsFilter={true}
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource={'expenses-list-report'}
             actionLength={2}

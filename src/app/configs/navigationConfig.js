@@ -6,8 +6,7 @@ import tr from "./navigation-i18n/tr";
 import authRoles from "../auth/authRoles";
 
 i18next.addResourceBundle("en", "navigation", en);
-i18next.addResourceBundle("tr", "navigation", tr);
-i18next.addResourceBundle("ar", "navigation", ar);
+i18next.addResourceBundle("hin", "navigation", tr);
 
 const navigationConfig = [
   {
@@ -16,7 +15,7 @@ const navigationConfig = [
     subtitle: "Dashboard Details",
     type: "group",
     icon: "heroicons-outline:home",
-    translate: "DASHBOARDS",
+    translate: 'DASHBOARDS',
     children: [
       {
         id: "dashboards.dashboard",
@@ -92,7 +91,7 @@ const navigationConfig = [
             title: "Partners",
             type: "item",
             // icon: "heroicons-outline:users",
-            url: "/apps/vendor/list",
+            url: "/apps/partner/list",
           },
         ]
       },
@@ -346,9 +345,9 @@ const navigationConfig = [
               },
               {
                 id: "create-ad.vendor",
-                title: "Create Ad For Vendor",
+                title: "Create Ad For Partner",
                 type: "item",
-                url: "/apps/create-ad-for-vendor/form",
+                url: "/apps/create-ad-for-partner/form",
               },
               {
                 id: "create-ad.flash",

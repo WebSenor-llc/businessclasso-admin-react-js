@@ -67,11 +67,11 @@ function VendorList(props) {
   const [tableData, setTableData] = useState(null);
 
   function pageEditProps(rowData) {
-    navigate('/apps/update-vendor/' + rowData?.id);
+    navigate('/apps/update-partner/' + rowData?.id);
   }
 
   function pageViewProps(rowData) {
-    navigate('/apps/vendor-view/' + rowData?.id);
+    navigate('/apps/partner-view/' + rowData?.id);
   }
 
   function pageBusinessProps(rowData){
@@ -95,7 +95,7 @@ function VendorList(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title="Partners" action="/apps/vendor/form" navigateBack={()=>{navigate(-1)}}/>
+            <CommonListHeader title="Partners" action="/apps/partner/form" navigateBack={()=>{navigate(-1)}}/>
           </React.Fragment>
         }
         content={
@@ -127,18 +127,7 @@ function VendorList(props) {
                 </Button>
               </React.Fragment>
             }
-            businessRowData={
-              <React.Fragment>
-                <Button
-                  size="small"
-                  color="secondary"
-                  variant="contained"
-                  onGetProps={pageBusinessProps}
-                >
-                  Business
-                </Button>
-              </React.Fragment>
-            }
+            
             actionLength={2}
           />
         }

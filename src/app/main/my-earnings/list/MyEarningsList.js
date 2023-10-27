@@ -78,6 +78,7 @@ function MyEarningsList() {
                 <ListTable
                     propsFilter={true}
                     cols={cols}
+                    isCheckbox={false}
                     onGetTableData={onGetTableData}
                     resource={"commission"}
                     actionLength={2}

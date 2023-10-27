@@ -169,6 +169,7 @@ function MetaCategoryList() {
           <ListTable
             propsFilter={true}
             cols={cols}
+            isCheckbox={false}
             isCategories={true}
             onGetTableData={onGetTableData}
             resource={`meta-category?parent_type=parent`}

@@ -78,6 +78,7 @@ function MaterialQualityList() {
                 <ListTable
                     propsFilter={true}
                     cols={cols}
+                    isCheckbox={false}
                     onGetTableData={onGetTableData}
                     resource={"printing-material-qualities?id=" + product_id}
                     editRoleAction={

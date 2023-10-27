@@ -119,6 +119,7 @@ function CashbackList(props) {
         <ListTable
           propsFilter={true}
           cols={cols}
+          isCheckbox={false}
           isShowFilter
           onGetTableData={onGetTableData}
           resource="cashback-list-report"

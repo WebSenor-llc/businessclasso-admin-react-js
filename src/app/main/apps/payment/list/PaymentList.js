@@ -90,6 +90,7 @@ function PaymentList(props) {
         }
         content={
           <ListTable
+          isCheckbox={false}
             propsFilter={true}
             cols={cols}
             onGetTableData={onGetTableData}

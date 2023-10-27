@@ -1506,7 +1506,7 @@ const [filterData,setFilterData]=useState({
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-             Assign QR To Store
+             Assign QR To Business
             </Typography>
           </Toolbar>
         </AppBar>
@@ -1912,7 +1912,7 @@ const [filterData,setFilterData]=useState({
                                             </ListItemIcon>
                                             <ListItemText
                                               onClick={onDeleteRow}
-                                              primary="Add Store"
+                                              primary="Add Promoter"
                                             />
                                           </MenuItem>
                                         </MenuList>

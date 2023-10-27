@@ -10,8 +10,8 @@ export const adv_dashboard_options = [
         icon: <AddCircleOutlineIcon sx={{ fontSize: 30 }} />
     },
     {
-        title: "Create Advertisement For Vendor",
-        path: '/apps/create-ad-for-vendor/form',
+        title: "Create Advertisement For Partner",
+        path: '/apps/create-ad-for-partner/form',
         icon: <AddCircleOutlineIcon sx={{ fontSize: 30 }} />
     },
     {

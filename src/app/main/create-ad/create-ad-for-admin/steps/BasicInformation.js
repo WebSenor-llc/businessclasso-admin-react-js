@@ -21,7 +21,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 
 const ad_for_options = [
   { id: "Customer", label: "Customer" },
-  { id: "Vendor", label: "Vendor" },
+  { id: "Vendor", label: "Partner" },
   { id: "Both", label: "Both" },
 ];
 

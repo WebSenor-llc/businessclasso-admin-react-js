@@ -51,7 +51,7 @@ function VendorView() {
                 role="button"
                 color="inherit"
                 component={Link}
-                to={"/apps/vendor/list"}
+                to={"/apps/partner/list"}
               >
                 <Icon className="text-20">
                   {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}

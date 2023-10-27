@@ -62,6 +62,7 @@ function MetaSuggestionList() {
             content={
                 <ListTable
                     propsFilter={true}
+                    isCheckbox={false}
                     cols={cols}
                     isCategories={true}
                     onGetTableData={onGetTableData}

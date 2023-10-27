@@ -18,11 +18,11 @@ const CreateAdConfig = {
       element: <CreateAdForAdminForm />,
     },
     {
-      path: "/apps/create-ad-for-vendor/form",
+      path: "/apps/create-ad-for-partner/form",
       element: <CreateAdForVendorForm />,
     },
     {
-      path: "/apps/create-ad-for-vendor/form/:vendor_ad_id",
+      path: "/apps/create-ad-for-partner/form/:vendor_ad_id",
       element: <CreateAdForVendorForm />,
     },
     {

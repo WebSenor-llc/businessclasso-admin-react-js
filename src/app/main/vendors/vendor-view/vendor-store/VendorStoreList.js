@@ -17,7 +17,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 
 const cols = [
   {
-    id: "store[0]business_name",
+    id: "business_name",
     align: "left",
     disablePadding: false,
     vendorStore: true,
@@ -26,7 +26,7 @@ const cols = [
     showInFilter: true,
   },
   {
-    id: "store[0]business_mobile",
+    id: "business_mobile",
     align: "left",
     disablePadding: false,
     label: "Mobile",
@@ -35,7 +35,7 @@ const cols = [
     showInFilter: true,
   },
   {
-    id: "store[0]created_at",
+    id: "created_at",
     align: "left",
     disablePadding: false,
     vendorStore: true,
@@ -68,11 +68,11 @@ function VendorStoreList() {
 
   function pageEditProps(rowData) {
     localStorage.setItem("current_vendor_id", vendor_id);
-    navigate("/apps/vendor-store-update/" + rowData.store[0].id);
+    navigate("/apps/partner-store-update/" + rowData.id);
   }
 
   function pageViewProps(rowData) {
-    navigate("/apps/vendor-store/" + rowData.store[0].id);
+    navigate("/apps/partner-store/" + rowData.id);
   }
 
   function pageDeleteProps(data) {
@@ -83,7 +83,7 @@ function VendorStoreList() {
   function handleDelete() {
     setLoading(true)
 
-    apiService.deleteRowData('vendor-store-delete', rowData?.store[0]?.id).then(res => {
+    apiService.deleteRowData('vendor-store-delete', rowData?.id).then(res => {
       if (res.data.code === 200) {
         setLoading(false)
         store.dispatch(
@@ -145,13 +145,13 @@ function VendorStoreList() {
         <CardContent>
           <div className="flex justify-between items-center">
             <Typography variant="h5" component="div">
-              Vendor Store
+              Partner Business
             </Typography>
 
             <div
               role="button"
               onClick={() => {
-                navigate("/apps/vendor-store-form");
+                navigate("/apps/partner-store-form");
                 localStorage.setItem("current_vendor_id", vendor_id);
               }}
             >
@@ -163,6 +163,7 @@ function VendorStoreList() {
             <ListTable
               propsFilter={true}
               cols={cols}
+              isCheckbox={false}
               onGetTableData={onGetTableData}
               resource={"vendor-store/" + vendor_id}
               editRoleAction={

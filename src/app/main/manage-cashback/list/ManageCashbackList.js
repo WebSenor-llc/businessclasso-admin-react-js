@@ -79,6 +79,7 @@ function ManageCashbackList() {
                 }
                 content={
                     <ListTable
+                    isCheckbox={false}
                         propsFilter={true}
                         cols={cols}
                         onGetTableData={onGetTableData}

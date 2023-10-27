@@ -110,6 +110,7 @@ function ManageCommissionList() {
         content={
           <ListTable
             propsFilter={true}
+            isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
             resource={"master-commission"}

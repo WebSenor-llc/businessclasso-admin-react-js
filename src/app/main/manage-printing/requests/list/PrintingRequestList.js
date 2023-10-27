@@ -125,6 +125,7 @@ function PrintingRequestList() {
                 <ListTable
                     propsFilter={true}
                     cols={cols}
+                    isCheckbox={false}
                     isCategories={true}
                     onGetTableData={onGetTableData}
                     resource={"printing-request"}

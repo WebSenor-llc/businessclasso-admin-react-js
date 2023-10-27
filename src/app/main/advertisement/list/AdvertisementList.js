@@ -35,7 +35,7 @@ function AdvertisementList() {
     apiService.duplicateAdvertisement(payload).then(res => {
       if (res?.code == 200) {
         if (modalData?.vendor) {
-          navigate(`/apps/create-ad-for-vendor/form/${res?.data}`)
+          navigate(`/apps/create-ad-for-partner/form/${res?.data}`)
         } else {
           navigate(`/apps/create-ad-for-admin/form/${res?.data}`)
         }

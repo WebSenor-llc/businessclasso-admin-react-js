@@ -1098,12 +1098,12 @@ getCashbackData=()=>{
 
   updateVendorStore = (form) => {
     return new Promise((resolve, reject) => {
-      http.post('vendor-store-update', form).then((response) => {
+      http.post('store-profile-update', form).then((response) => {
         if (response.code === 200) {
           resolve(response);
           store.dispatch(
             showMessage({
-              message: 'Store Update Successfully',
+              message: 'Business Update Successfully',
               variant: 'success',
             })
           );
@@ -1342,7 +1342,7 @@ getCashbackData=()=>{
 
   getMetaCategory = (type) => {
     return new Promise((resolve, reject) => {
-      http.get(`get-meta-category?type=${type}`).then((response) => {
+      http.get(type==='custom'?`get-meta-category?custom=allConfigData`:`get-meta-category?type=${type}`).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {

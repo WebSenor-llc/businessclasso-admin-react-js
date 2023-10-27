@@ -120,6 +120,7 @@ function PrintingCategoryList() {
                 <>
                     <ListTable
                         propsFilter={true}
+                        isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
                         resource={"master-printing"}

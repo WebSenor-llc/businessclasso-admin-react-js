@@ -14,15 +14,15 @@ const VendorConfig = {
   },
   routes: [
     {
-      path: "/apps/vendor/list",
+      path: "/apps/partner/list",
       element: <VendorList />,
     },
     {
-      path: "/apps/vendor/form",
+      path: "/apps/partner/form",
       element: <VendorForm />,
     },
     {
-      path: "/apps/update-vendor/:vendor_id",
+      path: "/apps/update-partner/:vendor_id",
       element: <VendorForm />,
     },
     {
@@ -30,19 +30,19 @@ const VendorConfig = {
       element: <VendorStoreList />,
     },
     {
-      path: "/apps/vendor-view/:vendor_id",
+      path: "/apps/partner-view/:vendor_id",
       element: <VendorView />,
     },
     { 
-      path: "/apps/vendor-store/:store_id",
+      path: "/apps/partner-store/:store_id",
       element: <VendorStoreView />,
     },
     {
-      path: "/apps/vendor-store-form",
+      path: "/apps/partner-store-form",
       element: <VendorStoreForm />,
     },
     {
-      path: "/apps/vendor-store-update/:store_id",
+      path: "/apps/partner-store-update/:store_id",
       element: <VendorStoreForm />,
     },
   ],

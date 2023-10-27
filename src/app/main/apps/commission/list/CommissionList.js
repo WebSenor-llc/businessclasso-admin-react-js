@@ -120,6 +120,7 @@ function CommissionList(props) {
           <ListTable
             propsFilter={true}
             cols={cols}
+            isCheckbox={false}
             onGetTableData={onGetTableData}
             resource={'commissions-list-report'}
             actionLength={2}

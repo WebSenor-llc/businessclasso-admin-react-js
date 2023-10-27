@@ -81,7 +81,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
 
     function pageEditProps(rowData) {
         if (rowData?.vendor_id) {
-            navigate("/apps/create-ad-for-vendor/form/" + rowData?.uuid);
+            navigate("/apps/create-ad-for-partner/form/" + rowData?.uuid);
         } else if (rowData?.advertisement_type == 'Flash') {
             navigate("/apps/create-flash-ad/form/" + rowData?.id);
         } else {

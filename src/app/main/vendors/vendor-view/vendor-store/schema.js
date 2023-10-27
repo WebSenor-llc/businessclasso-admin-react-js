@@ -3,7 +3,6 @@ import * as yup from "yup"
 export const VendorStoreSchema = yup.object({
     store_id: yup.string(),
     business_name: yup.string().required("Business name is required."),
-    email: yup.string().email("Enter valid email.").required("Email is required."),
     status: yup.object().shape({ id: yup.string().required("Status is required."), label: yup.string().required("Status is required.") }),
     password: yup.string().when("store_id", {
         is: (store_id) => !store_id || store_id == '',
@@ -13,7 +12,6 @@ export const VendorStoreSchema = yup.object({
         is: (store_id) => !store_id || store_id == '',
         then: () => yup.string().required("Password confirmation is required.").oneOf([yup.ref("password"), null], "Passwords must match"),
     }),
-    business_type: yup.string().required("Business type is required."),
     area: yup.object({
         id: yup.string().required("Area is required."),
         label: yup.string().required("Area is required."),

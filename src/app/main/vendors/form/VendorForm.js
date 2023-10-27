@@ -213,7 +213,7 @@ function VendorForm() {
         .then((res) => {
           if (res?.data?.code === 200) {
             store.dispatch(showMessage({ message: res?.data?.message, variant: "success" }))
-            navigate("/apps/vendor/list");
+            navigate("/apps/partner/list");
           }
         })
         .catch(error => console.log(error))
@@ -225,7 +225,7 @@ function VendorForm() {
         .then((res) => {
           if (res?.data?.code === 200) {
             store.dispatch(showMessage({ message: res?.data?.message, variant: "success" }))
-            navigate("/apps/vendor/list");
+            navigate("/apps/partner/list");
           }
         })
         .catch(error => console.log(error))
@@ -245,7 +245,7 @@ function VendorForm() {
         }}
         header={
           <CommonFormHeader
-            redirectUrl={"/apps/vendor/list"}
+            redirectUrl={"/apps/partner/list"}
             title={"Partner"}
             id={vendor_id}
             loading={loading}
