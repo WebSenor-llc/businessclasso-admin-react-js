@@ -16,6 +16,9 @@ import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import TextMessage from './message-type/TextMessage';
 import ImageVideoMessage from './message-type/ImageVideoMessage';
+import { echo } from 'src/app/services/pusher/pusher';
+import ChatSpeedDial from './actions/speed-dial/ChatSpeedDial';
+import ChatFileUpload from './actions/file-upload/ChatFileUpload';
 
 const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
   '&.contact': {
@@ -101,7 +104,23 @@ function Chat(props) {
   const { user } = useSelector((state) => state.auth)
   const [isChatSending, setIsChatSending] = useState(false)
   const [activeContactData, setActiveContactData] = useState(null)
+  const [selectedFile, setSelectedFile] = useState(null)
+  const [showFileUploadDrawer, setShowFileUploadDrawer] = useState(false)
   const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
+
+  const messageListner = (activeRoom) => {
+    const channel1 = echo.channel(`Chat.${activeRoom?.session?.id}`)
+    channel1.listen('ChatEvent', (data) => {
+      if (data) {
+        if (activeRoom?.session?.id == data?.data?.session_id) {
+          setChats((prev) => [...prev, data?.data])
+        }
+      }
+    })
+    return () => {
+      channel1.stopListening("ChatEvent")
+    }
+  }
 
   const getChatData = () => {
     setLoading(true)
@@ -109,15 +128,14 @@ function Chat(props) {
       if (res?.data) {
         setChats(res?.data)
       }
-    })
-      .catch(error => console.log(error))
-      .finally(() => setLoading(false))
+    }).catch(error => console.log(error)).finally(() => setLoading(false))
   }
 
   useEffect(() => {
     if (localStorage.getItem("activeContactData")) {
       const parsed = JSON.parse(localStorage.getItem("activeContactData"))
       setActiveContactData(parsed)
+      messageListner(parsed)
     }
 
     getChatData()
@@ -153,23 +171,12 @@ function Chat(props) {
       const _form = new FormData()
       _form.append('content', messageText)
       _form.append('to_user', activeContactData?.id)
-
+      _form.append("content_type", "text")
       apiService.sendChat(activeContactData?.session?.id, _form).then(res => {
         if (res?.data) {
-          const newMsg = {
-            content_type: "text",
-            message: messageText,
-            message_type: "chat",
-            text: messageText,
-            type: user?.data?.id,
-            user: { _id: user?.data?.id, name: "Admin" },
-          }
-          setChats((prev) => [...prev, newMsg])
           setMessageText('')
         }
-      })
-        .catch(error => console.log(error))
-        .finally(() => setIsChatSending(false))
+      }).catch(error => console.log(error)).finally(() => setIsChatSending(false))
     }
   }
 
@@ -222,6 +229,12 @@ function Chat(props) {
         <div className={clsx('flex flex-1 z-10 flex-col relative pb-[5rem]', props.className)}>
           {loading ? (
             <FuseLoading />
+          ) : showFileUploadDrawer ? (
+            <ChatFileUpload
+              file={selectedFile}
+              setShow={setShowFileUploadDrawer}
+              activeContactData={activeContactData}
+            />
           ) : (
             <div ref={chatRef} className="flex flex-1 flex-col overflow-y-auto">
               {chats?.length > 0 && (
@@ -267,17 +280,10 @@ function Chat(props) {
             }}
           >
             <div className="flex items-center relative">
-              <IconButton className="" type="submit" size="large">
-                <FuseSvgIcon className="text-24" color="action">
-                  heroicons-outline:emoji-happy
-                </FuseSvgIcon>
-              </IconButton>
-
-              <IconButton className="" type="submit" size="large">
-                <FuseSvgIcon className="text-24" color="action">
-                  heroicons-outline:paper-clip
-                </FuseSvgIcon>
-              </IconButton>
+              <ChatSpeedDial
+                setShowFileUploadDrawer={setShowFileUploadDrawer}
+                setSelectedFile={setSelectedFile}
+              />
 
               <InputBase
                 autoFocus={false}
