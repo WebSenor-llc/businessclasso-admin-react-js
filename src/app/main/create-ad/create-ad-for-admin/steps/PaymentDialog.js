@@ -1,11 +1,5 @@
-import {
-  Button,
-  FormControl,
-  FormControlLabel,
-  Radio,
-  RadioGroup,
-} from "@mui/material";
-import { useState } from "react";
+import { Button, FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/material";
+import { useEffect, useState } from "react";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import PaymentIcon from "./PaymentIcon";
 import { useSelector } from "react-redux";
@@ -13,70 +7,123 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate } from "react-router-dom";
+import useRazorpay from "react-razorpay";
 
-function PaymentDialog({ show, setShow, data }) {
+function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();
+  const { userConfig } = store.getState()
   const { user } = useSelector((state) => state?.auth);
-  const [paymentMethod, setPaymentMethod] = useState("Wallet");
+  const [paymentMethod, setPaymentMethod] = useState("");
+  const [paymentMethods, setPaymentMethods] = useState([])
   const [loading, setLoading] = useState(false);
+  const [amount, setAmount] = useState(0)
+  const [Razorpay] = useRazorpay()
+
+  const getPaymentConfigData = () => {
+    setLoading(true)
+    apiService.getPaymentConfig().then(res => {
+      if (res?.code == 200) {
+        setPaymentMethods(res?.data)
+      }
+    }).catch(error => console.log(error)).finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    getPaymentConfigData()
+  }, [])
+
+  useEffect(() => {
+    const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
+      (
+        parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+      ) : (
+        parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+      )
+    const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
+    const total = subTotal + taxAmount
+    setAmount(total)
+  }, [watch("total_budget")])
 
   const handleSubmit = () => {
     setLoading(true);
-
-    const order_create_payload = {
-      item_id: data?.id,
-      price: data?.total_budget,
-      payment_method: paymentMethod,
-    };
-
-    apiService
-      .createOrder(order_create_payload)
-      .then((res) => {
-        if (res?.code == 200) {
-          const create_payment_payload = {
-            paymentable_id: res?.data?.id,
-          };
-
-          apiService
-            .createPaymentOrder(create_payment_payload)
-            .then((pay_res) => {
-              if (pay_res?.code == 200) {
-                const order_complete_payload = {
-                  order_id: pay_res?.data?.paymentable_id,
-                };
-
-                apiService
-                  .orderComplete(order_complete_payload)
-                  .then((complete_res) => {
-                    if (complete_res?.code == 200) {
-                      setLoading(false);
-                      store.dispatch(
-                        showMessage({
-                          message: complete_res?.message,
-                          variant: "success",
-                        })
-                      );
-
-                      navigate("/apps/advertisement/list");
-                    }
-                  })
-                  .catch((error) => {
-                    console.log("error at order complete -> ", error);
-                    setLoading(false);
-                  });
-              }
-            })
-            .catch((error) => {
-              console.log("error at payment create order -> ", error);
-              setLoading(false);
-            });
-        }
-      })
-      .catch((error) => {
-        console.log("error at order create -> ", error);
-        setLoading(false);
-      });
+    const order_create_payload = new FormData()
+    order_create_payload.append("item_id", data?.id)
+    order_create_payload.append("price", amount)
+    order_create_payload.append("payment_method", paymentMethod)
+    apiService.createOrder(order_create_payload).then((res) => {
+      if (res?.code == 200) {
+        const create_payment_payload = new FormData()
+        create_payment_payload.append('paymentable_id', res?.data?.id)
+        apiService.createPaymentOrder(create_payment_payload).then((pay_res) => {
+          if (pay_res?.code == 200) {
+            if (paymentMethod == 'wallet') {
+              handleOrderComplete(pay_res, amount)
+            } else {
+              handleRazorPay(pay_res, amount)
+            }
+          }
+        }).catch((error) => {
+          console.log("error at payment create order -> ", error);
+          setLoading(false);
+        });
+      }
+    }).catch((error) => {
+      console.log("error at order create -> ", error);
+      setLoading(false);
+    });
   };
+
+  const handleOrderComplete = (order_id) => {
+    const order_complete_payload = new FormData()
+    order_complete_payload.append("order_id", order_id)
+    apiService.orderComplete(order_complete_payload).then((complete_res) => {
+      if (complete_res?.code == 200) {
+        setLoading(false);
+        store.dispatch(
+          showMessage({
+            message: complete_res?.message,
+            variant: "success",
+          })
+        );
+        navigate("/apps/advertisement/list");
+      }
+    }).catch((error) => {
+      console.log("error at order complete -> ", error);
+      setLoading(false);
+    });
+  }
+
+  const handleRazorPay = (params, amount) => {
+    setShow(false)
+    const options = {
+      key: AppConfig.razorPayKey,
+      amount: amount * 100,
+      currency: user?.data?.selected_store?.currency_data?.code,
+      name: 'Advertisement Razorpay Test',
+      order_id: params?.data?.payment_gateway_order_id,
+      handler: function (response) {
+        store.dispatch(showMessage({ message: "Payment successfully!", variant: 'success' }))
+        handleOrderComplete(params?.data?.paymentable_id)
+        setLoading(false)
+      },
+      modal: {
+        "ondismiss": function () {
+          setLoading(false)
+          setShow(true)
+        }
+      },
+      theme: {
+        color: "#3399cc",
+      },
+    }
+    const rzp1 = new Razorpay(options)
+    rzp1.on("payment.failed", function (response) {
+      console.log('Razorpay failed -> ', response)
+      setLoading(false)
+      store.dispatch(showMessage({ message: "Something went wrong!", variant: 'error' }))
+    })
+    rzp1.open()
+  }
 
   return (
     <CommonActionModal
@@ -90,46 +137,56 @@ function PaymentDialog({ show, setShow, data }) {
           </div>
 
           <div className="text-center text-lg mt-20">
-            <div className="font-medium">
-              Wallet Balance :{" "}
-              <span className="font-semibold">
-                ₹ {user?.wallet_balance}
-              </span>
-            </div>
-
+            {paymentMethod == 'wallet' && (
+              <div className="font-medium">
+                Wallet Balance :{" "}
+                <span className="font-semibold">
+                  ₹ {user?.wallet_balance}
+                </span>
+              </div>
+            )}
             <div className="font-medium mt-4">
               Amount :{" "}
               <span className="font-semibold">
-                ₹ {data?.total_budget} (Prepaid Amount)
+                ₹ {amount}
               </span>
             </div>
 
-            <div className="font-medium mt-4 flex gap-6 items-center justify-center">
-              <div>Payment Method :</div>
-              <div className="mt-4">
+            <div className="font-medium mt-4 text-center">
+              <div>Choose Payment Method</div>
+              <div className="mt-4 grid gap-10 max-w-[70%] my-4 mx-auto">
                 <FormControl>
-                  <RadioGroup
-                    aria-labelledby="demo-radio-buttons-group-label"
-                    name="radio-buttons-group"
-                    value={paymentMethod}
-                    onChange={(e) => setPaymentMethod(e.target.value)}
-                  >
-                    <FormControlLabel
-                      value="Wallet"
-                      control={<Radio />}
-                      label={"Wallet"}
-                    />
-                  </RadioGroup>
+                  {paymentMethods?.map((item, index) => {
+                    return (
+                      <RadioGroup
+                        key={index}
+                        aria-labelledby="demo-radio-buttons-group-label"
+                        name="radio-buttons-group"
+                        value={paymentMethod}
+                        onChange={(e) => setPaymentMethod(e.target.value)}
+                      >
+                        <FormControlLabel
+                          value={item?.slug}
+                          control={<Radio />}
+                          label={item?.gateway_name}
+                        />
+                      </RadioGroup>
+                    )
+                  })}
                 </FormControl>
               </div>
             </div>
 
-            {parseFloat(data?.total_budget) >
-              parseFloat(user?.wallet_balance) && (
-                <div className="mt-4 text-red-600 text-center">
-                  Insufficient Balance
-                </div>
-              )}
+            {paymentMethod == 'wallet' && (
+              <>
+                {parseFloat(amount) >
+                  parseFloat(user?.wallet_balance) && (
+                    <div className="mt-4 text-red-600 text-center">
+                      Insufficient Balance
+                    </div>
+                  )}
+              </>
+            )}
           </div>
         </div>
       }
@@ -143,8 +200,8 @@ function PaymentDialog({ show, setShow, data }) {
             color="secondary"
             disabled={
               loading ||
-                parseFloat(data?.total_budget) >
-                parseFloat(user?.wallet_balance)
+                parseFloat(amount) >
+                parseFloat(user?.wallet_balance) || !paymentMethod
                 ? true
                 : false
             }

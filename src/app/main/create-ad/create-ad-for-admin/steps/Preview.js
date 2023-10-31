@@ -14,7 +14,8 @@ function Preview({ watch }) {
     ) : (
       parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
     )
-  const taxAmount = subTotal * userConfig?.data?.services_tax / 100
+  const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
+  const total = subTotal + taxAmount
 
   useEffect(() => {
     const temp = [
@@ -172,7 +173,7 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {subTotal}
+                {subTotal?.toFixed(2)}
               </TableCell>
             </TableRow>
 
@@ -202,7 +203,7 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {subTotal + taxAmount}
+                {total?.toFixed(0)}
               </TableCell>
             </TableRow>
           </TableBody>
