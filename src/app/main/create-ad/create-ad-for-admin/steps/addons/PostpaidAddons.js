@@ -39,6 +39,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
                             type="number"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             variant="outlined"
                             onChange={(e) => {
                                 field.onChange(e);
@@ -64,6 +67,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Rate"
                             type="number"
                             variant="outlined"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -90,6 +96,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Customer Commission"
                             type="number"
                             variant="outlined"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -112,6 +121,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             type="number"
                             variant="outlined"
                             disabled
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             value={value}
                             error={errors?.view_ad?.admin_fee || ""}
                             helperText={errors?.view_ad?.admin_fee?.message || ""}
@@ -127,6 +139,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             type="number"
                             variant="outlined"
                             disabled

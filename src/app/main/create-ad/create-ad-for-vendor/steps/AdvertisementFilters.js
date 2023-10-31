@@ -288,6 +288,9 @@ function AdvertisementFilters({
               label="Total Budget"
               type="number"
               variant="outlined"
+              InputProps={{
+                inputProps: { min: 0 }
+              }}
               disabled
               error={errors?.total_budget || ""}
               helperText={errors?.total_budget?.message || ""}
@@ -633,6 +636,9 @@ function AdvertisementFilters({
                 className="mx-4 mt-8 mb-16"
                 label="Limit Viewers"
                 type="number"
+                InputProps={{
+                  inputProps: { min: 0 }
+                }}
                 onChange={(e) => {
                   onChange(e)
                   if (e.target.value) {

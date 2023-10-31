@@ -288,6 +288,9 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               label="Ad Rate (Cost per view)"
               type="number"
+              InputProps={{
+                inputProps: { min: 0 }
+              }}
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
@@ -329,12 +332,16 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               label="Customer Commission"
               type="number"
+              
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
                 setValue("admin_fee", 0);
               }}
               value={value}
+              InputProps={{
+                inputProps: { min: 0 }
+              }}
               error={errors?.customer_commission || ""}
               helperText={errors?.customer_commission?.message || ""}
             />
@@ -351,6 +358,9 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               label="Admin Fee"
               type="number"
+              InputProps={{
+                inputProps: { min: 0 }
+              }}
               disabled
               variant="outlined"
               error={errors?.admin_fee || ""}

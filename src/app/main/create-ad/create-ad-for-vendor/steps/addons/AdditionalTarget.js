@@ -81,6 +81,9 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Quantity"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         field.onChange(e);
@@ -104,6 +107,9 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Rate"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -130,6 +136,9 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Customer Commission"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     value={value}
                                     onChange={(e) => {
@@ -153,6 +162,9 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Admin Fee"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -173,6 +185,9 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Amount"
                                     type="number"
                                     variant="outlined"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     disabled
                                     error={errors?.action_one?.amount || ""}
                                     helperText={errors?.action_one?.amount?.message || ""}

@@ -206,6 +206,9 @@ function AddOns({ control, errors, setValue, watch }) {
               label="Postpaid Budget"
               disabled
               type="number"
+              InputProps={{
+                inputProps: { min: 0 }
+              }}
               variant="outlined"
               error={errors?.postpaid_budget || ""}
               helperText={errors?.postpaid_budget?.message || ""}
@@ -225,6 +228,9 @@ function AddOns({ control, errors, setValue, watch }) {
               disabled
               type="number"
               variant="outlined"
+              InputProps={{
+                inputProps: { min: 0 }
+              }}
               error={errors?.addon_prepaid_budget || ""}
               helperText={errors?.addon_prepaid_budget?.message || ""}
             />

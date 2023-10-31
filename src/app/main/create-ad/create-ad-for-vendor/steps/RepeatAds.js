@@ -86,6 +86,9 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                 className="mx-4 mt-8 mb-16"
                                 label="View Limit"
                                 type="number"
+                                InputProps={{
+                                    inputProps: { min: 0 }
+                                  }}
                                 variant="outlined"
                                 error={errors?.view_limit || ""}
                                 helperText={errors?.view_limit?.message || ""}
@@ -166,6 +169,9 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                 className="mx-4 mt-8 mb-16"
                                 label="Maximum number of View Per Day limit"
                                 type="number"
+                                InputProps={{
+                                    inputProps: { min: 0 }
+                                  }}
                                 variant="outlined"
                                 value={value}
                                 onChange={(e) => {
@@ -227,6 +233,9 @@ function RepeatAds({ control, errors, setValue, watch }) {
                             className="mx-4 mt-8 mb-16"
                             label={`Total ${watch("max_day_type") == 'input' ? " Days" : " View"}`}
                             type="number"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             variant="outlined"
                             disabled
                             error={errors?.total_days || ""}

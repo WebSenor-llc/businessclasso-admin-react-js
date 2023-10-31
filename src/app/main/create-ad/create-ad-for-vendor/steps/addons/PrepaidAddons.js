@@ -38,6 +38,9 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             type="number"
                             variant="outlined"
                             onChange={(e) => {
@@ -61,6 +64,9 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
                             type="number"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             variant="outlined"
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -85,6 +91,9 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Customer Commission"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             type="number"
                             variant="outlined"
                             value={value}
@@ -110,6 +119,9 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             label="Admin Fee"
                             type="number"
                             variant="outlined"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             disabled
                             value={value}
                             error={errors?.share_ad?.admin_fee || ""}
@@ -126,6 +138,9 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
+                            InputProps={{
+                                inputProps: { min: 0 }
+                              }}
                             type="number"
                             variant="outlined"
                             disabled

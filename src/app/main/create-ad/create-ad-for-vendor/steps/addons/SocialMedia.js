@@ -122,6 +122,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Quantity"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         field.onChange(e);
@@ -145,6 +148,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Rate"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -171,6 +177,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Customer Commission"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     value={value}
                                     onChange={(e) => {
@@ -193,6 +202,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
                                     label="Admin Fee"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     type="number"
                                     variant="outlined"
                                     disabled
@@ -213,6 +225,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     disabled
                                     error={errors?.action_two?.amount || ""}
@@ -276,6 +291,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Quantity"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     type="number"
                                     variant="outlined"
                                     onChange={(e) => {
@@ -301,6 +319,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Rate"
                                     type="number"
                                     variant="outlined"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_three.customer_commission", 0);
@@ -327,6 +348,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Customer Commission"
                                     type="number"
                                     variant="outlined"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -349,6 +373,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Admin Fee"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -368,6 +395,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
                                     type="number"
+                                    InputProps={{
+                                        inputProps: { min: 0 }
+                                      }}
                                     variant="outlined"
                                     disabled
                                     error={errors?.action_three?.amount || ""}
