@@ -12,6 +12,7 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate } from "react-router-dom";
+import AppConfig from "src/utils/appConfig";
 
 function PaymentDialog({ show, setShow, data }) {
   const navigate = useNavigate();
@@ -20,32 +21,22 @@ function PaymentDialog({ show, setShow, data }) {
 
   const handleSubmit = () => {
     setLoading(true);
-
     const order_create_payload = {
       item_id: data?.id,
       price: data?.total_budget,
       payment_method: paymentMethod,
     };
-
-    apiService
-      .createOrder(order_create_payload)
-      .then((res) => {
+    apiService.createOrder(order_create_payload).then((res) => {
         if (res?.code == 200) {
           const create_payment_payload = {
             paymentable_id: res?.data?.id,
           };
-
-          apiService
-            .createPaymentOrder(create_payment_payload)
-            .then((pay_res) => {
+          apiService.createPaymentOrder(create_payment_payload).then((pay_res) => {
               if (pay_res?.code == 200) {
                 const order_complete_payload = {
                   order_id: pay_res?.data?.paymentable_id,
                 };
-
-                apiService
-                  .orderComplete(order_complete_payload)
-                  .then((complete_res) => {
+                apiService.orderComplete(order_complete_payload).then((complete_res) => {
                     if (complete_res?.code == 200) {
                       setLoading(false);
                       store.dispatch(
@@ -57,14 +48,12 @@ function PaymentDialog({ show, setShow, data }) {
 
                       navigate("/apps/advertisement/list");
                     }
-                  })
-                  .catch((error) => {
+                  }).catch((error) => {
                     console.log("error at order complete -> ", error);
                     setLoading(false);
                   });
               }
-            })
-            .catch((error) => {
+            }).catch((error) => {
               console.log("error at payment create order -> ", error);
               setLoading(false);
             });

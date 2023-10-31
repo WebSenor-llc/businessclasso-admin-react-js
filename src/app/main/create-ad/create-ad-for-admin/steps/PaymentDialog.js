@@ -8,6 +8,7 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate } from "react-router-dom";
 import useRazorpay from "react-razorpay";
+import AppConfig from "src/utils/appConfig";
 
 function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();

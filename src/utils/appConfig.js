@@ -18,8 +18,9 @@ const AppConfig = {
   localUserIdkey: "user_id",
   localContactIdKey: "contact_id",
   oneSignalAppId: '75a85933-2225-4fbf-b494-6971953b07be',
+  razorPayKey: 'rzp_test_JkuOJRxnbzfYM6',
   pusherKey: '2c0c5f0117102ac018b2',
-  pusherAppUrl: 'api.businessclasso.com'
+  pusherAppUrl: 'api.businessclasso.com',
 };
 
 export default AppConfig;
