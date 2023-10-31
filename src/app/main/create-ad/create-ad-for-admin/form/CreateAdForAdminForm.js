@@ -133,7 +133,7 @@ function CreateAdForAdmin() {
   }, []);
 
   const getAudience = () => {
-    const query = setAudienceQueries(watch,selectedGender)
+    const query = setAudienceQueries(watch, selectedGender)
     apiService
       .audienceFilter(query)
       .then((res) => {
@@ -188,7 +188,7 @@ function CreateAdForAdmin() {
     } else {
       setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender)
-     
+
       if (!admin_ad_id) {
         apiService
           .createAdvertisement(_form)
@@ -232,11 +232,14 @@ function CreateAdForAdmin() {
     <FuseNoDataFound tile="Data" />
   ) : (
     <React.Fragment>
-      <PaymentDialog
-        data={adData}
-        show={showPaymentModal}
-        setShow={setShowPaymentModal}
-      />
+      {showPaymentModal && (
+        <PaymentDialog
+          data={adData}
+          watch={watch}
+          show={showPaymentModal}
+          setShow={setShowPaymentModal}
+        />
+      )}
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <FusePageCarded
