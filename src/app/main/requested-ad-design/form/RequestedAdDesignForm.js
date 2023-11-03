@@ -22,7 +22,7 @@ const status_options = [
 
 function RequestedAdDesignForm() {
     const { id } = useParams()
-    const[status,setStatus]=useState('');
+    const [status, setStatus] = useState('');
     const navigate = useNavigate()
     const [banners, setBanners] = useState([])
     const [loading, setLoading] = useState(false)
@@ -45,13 +45,13 @@ function RequestedAdDesignForm() {
             },
             resolver: yupResolver(schema)
         })
-        const handleKeyPress = (event) => {
-            if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-              event.preventDefault();
-            }
-          };
-        
-        
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+            event.preventDefault();
+        }
+    };
+
+
     const getAdDesignDetails = () => {
         setLoading(true)
         apiService.getRequestedAdDesignById(id).then(res => {
@@ -68,7 +68,7 @@ function RequestedAdDesignForm() {
                 setValue("remark", res?.data?.remark)
                 setValue("final_cost", res?.data?.final_cost)
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
-                setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
+                // setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
                     setValue("isUploadSample", true)
                 }
@@ -85,7 +85,6 @@ function RequestedAdDesignForm() {
         getAdDesignDetails()
     }, [])
 
-
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData()
@@ -98,21 +97,19 @@ function RequestedAdDesignForm() {
         } else {
             _form.append('status', data?.status?.id)
         }
-
         if (sampleBanners?.length) {
             sampleBanners?.map((item, index) => {
                 _form.append(`file[${index}]`, item)
             })
         }
-
         if (finalBanners?.length) {
             finalBanners?.map((item, index) => {
                 _form.append(`file[${index}]`, item)
             })
         }
-        if(data?.status?.id==='Cancel'){
+        if (data?.status?.id === 'Cancel') {
             _form.delete('final_cost');
-       }
+        }
         apiService.updateRequestedAd(_form).then(res => {
             if (res?.code == 200) {
                 store.dispatch(
@@ -120,9 +117,7 @@ function RequestedAdDesignForm() {
                 )
                 navigate('/apps/requested-ad-design/list')
             }
-        })
-            .catch(error => console.log(error))
-            .finally(() => setLoading(false))
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
     return noDataFound ? (
@@ -273,30 +268,32 @@ function RequestedAdDesignForm() {
                                     )}
                                 />
 
-                                <Controller
-                                    name="final_cost"
-                                    defaultValue=""
-                                    control={control}
-                                    render={({ field }) => (
-                                        <TextField
-                                            {...field}
-                                            className="mx-4 mt-8 mb-16 w-full"
-                                            label="Final Cost"
-                                            InputProps={{
-                                                inputProps: {
-                                                    min: 0,
-                                                    inputMode: 'numeric',
-                                                },
-                                                onKeyPress: handleKeyPress,
-                                            }}
-                                            type="number"
-                                            variant="outlined"
-                                            disabled={status==='Accept'?true:watch("isUploadSample") || watch("isFinalSample") ? true : false}
-                                            error={errors?.final_cost || ""}
-                                            helperText={errors?.final_cost?.message || ""}
-                                        />
-                                    )}
-                                />
+                                {watch("status")?.id != 'Cancel' && (
+                                    <Controller
+                                        name="final_cost"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field }) => (
+                                            <TextField
+                                                {...field}
+                                                className="mx-4 mt-8 mb-16 w-full"
+                                                label="Final Cost"
+                                                InputProps={{
+                                                    inputProps: {
+                                                        min: 0,
+                                                        inputMode: 'numeric',
+                                                    },
+                                                    onKeyPress: handleKeyPress,
+                                                }}
+                                                type="number"
+                                                variant="outlined"
+                                                disabled={status === 'Accept' ? true : watch("isUploadSample") || watch("isFinalSample") ? true : false}
+                                                error={errors?.final_cost || ""}
+                                                helperText={errors?.final_cost?.message || ""}
+                                            />
+                                        )}
+                                    />
+                                )}
                             </div>
 
                             <UploadSample
