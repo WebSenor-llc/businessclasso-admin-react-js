@@ -156,7 +156,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     if (event.nativeEvent.submitter.name == "draft") {
         _form.append("status", "Draft");
     } else {
-        _form.append('status', "Unpublish")
+        _form.append('status', "Publish")
     }
 
     _form.append("campaign_name", data?.campaign_name);

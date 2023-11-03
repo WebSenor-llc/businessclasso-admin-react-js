@@ -41,7 +41,6 @@ function CreateAdForAdmin() {
   const [adStatus, setAdStatus] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
   const [selectedGender, setSelectedGender] = useState([]);
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [banners, setBanners] = useState({ url: '', primary_key: '' });
   const [adData, setAdData] = useState(null);
   const [metaData, setMetaData] = useState({
@@ -217,9 +216,7 @@ function CreateAdForAdmin() {
               );
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/advertisement/list");
-              }
+              navigate("/apps/advertisement/list");
             }
           })
           .catch((error) => console.log(error))
@@ -232,15 +229,6 @@ function CreateAdForAdmin() {
     <FuseNoDataFound tile="Data" />
   ) : (
     <React.Fragment>
-      {showPaymentModal && (
-        <PaymentDialog
-          data={adData}
-          watch={watch}
-          show={showPaymentModal}
-          setShow={setShowPaymentModal}
-        />
-      )}
-
       <form onSubmit={handleSubmit(onSubmit)}>
         <FusePageCarded
           header={
@@ -353,8 +341,6 @@ function CreateAdForAdmin() {
                   <SubmitButtons
                     activeStep={activeStep}
                     handleBack={handleBack}
-                    adStatus={adStatus}
-                    setShowPaymentModal={setShowPaymentModal}
                   />
                 </div>
               </div>
