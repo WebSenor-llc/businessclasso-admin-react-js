@@ -42,6 +42,7 @@ function PauseContent({ control, errors, setValue, watch }) {
                                 <DatePicker
                                     {...field}
                                     className="w-full"
+                                    disablePast
                                     format="YYYY-MM-DD"
                                     label="Date"
                                     disabled={watch("date_type") == 'do_not_set' ? true : false}

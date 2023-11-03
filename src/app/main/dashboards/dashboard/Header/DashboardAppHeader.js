@@ -8,22 +8,20 @@ import _ from '@lodash';
 import Button from '@mui/material/Button';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { selectUser } from 'app/store/userSlice';
-import { getProjects, selectProjects } from '../../project/store/projectsSlice';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 // import { getProjects, selectProjects } from './store/projectsSlice';
 
 function DashboardAppHeader(props) {
   const dispatch = useDispatch();
-  const projects = useSelector(selectProjects);
-  const user = useSelector(selectUser);
-
+  const navigate=useNavigate();
+   const user = useSelector(selectUser);
+  const { t } = useTranslation('dashboard');
   const [selectedProject, setSelectedProject] = useState({
     id: 1,
     menuEl: null,
   });
 
-  useEffect(() => {
-    dispatch(getProjects());
-  }, [dispatch]);
 
   function handleChangeProject(id) {
     setSelectedProject({
@@ -46,9 +44,7 @@ function DashboardAppHeader(props) {
     });
   }
 
-  if (_.isEmpty(projects)) {
-    return null;
-  }
+ 
 
   return (
     <div className="flex flex-col w-full px-24 sm:px-32">
@@ -59,37 +55,38 @@ function DashboardAppHeader(props) {
           </Avatar>
           <div className="flex flex-col min-w-0 mx-16">
             <Typography className="text-2xl md:text-5xl font-semibold tracking-tight leading-7 md:leading-snug truncate capitalize">
-              {`Welcome back, ${user.data.displayName}!`}
+              {`${t('WELCOMEBACK')}, ${user.data.displayName}!`}
             </Typography>
 
-            <div className="flex items-center">
+            {/* <div className="flex items-center">
               <FuseSvgIcon size={20} color="action">
                 heroicons-solid:bell
               </FuseSvgIcon>
               <Typography className="mx-6 leading-6 truncate" color="text.secondary">
-                You have 2 new messages and 15 new tasks
+                {t('DASBOARDMESSAGE')}
               </Typography>
-            </div>
+            </div> */}
           </div>
         </div>
-        {/* <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
+         <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
           <Button
             className="whitespace-nowrap"
             variant="contained"
             color="primary"
+            onClick={()=>{navigate('apps/chat')}}
             startIcon={<FuseSvgIcon size={20}>heroicons-solid:mail</FuseSvgIcon>}
           >
             Messages
           </Button>
-          <Button
+         {/* <Button
             className="whitespace-nowrap"
             variant="contained"
             color="secondary"
             startIcon={<FuseSvgIcon size={20}>heroicons-solid:cog</FuseSvgIcon>}
           >
             Settings
-          </Button>
-        </div> */}
+          </Button>*/}
+        </div> 
       </div>
       {/* <div className="flex items-center">
         <Button

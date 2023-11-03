@@ -22,6 +22,7 @@ const status_options = [
 
 function RequestedAdDesignForm() {
     const { id } = useParams()
+    const[status,setStatus]=useState('');
     const navigate = useNavigate()
     const [banners, setBanners] = useState([])
     const [loading, setLoading] = useState(false)
@@ -44,7 +45,13 @@ function RequestedAdDesignForm() {
             },
             resolver: yupResolver(schema)
         })
-
+        const handleKeyPress = (event) => {
+            if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+              event.preventDefault();
+            }
+          };
+        
+        
     const getAdDesignDetails = () => {
         setLoading(true)
         apiService.getRequestedAdDesignById(id).then(res => {
@@ -57,6 +64,7 @@ function RequestedAdDesignForm() {
                 setValue("banners", temp)
                 setBanners(temp)
                 setValue("budget", res?.data?.budget)
+                setStatus(res?.data?.status)
                 setValue("remark", res?.data?.remark)
                 setValue("final_cost", res?.data?.final_cost)
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
@@ -102,7 +110,9 @@ function RequestedAdDesignForm() {
                 _form.append(`file[${index}]`, item)
             })
         }
-
+        if(data?.status?.id==='Cancel'){
+            _form.delete('final_cost');
+       }
         apiService.updateRequestedAd(_form).then(res => {
             if (res?.code == 200) {
                 store.dispatch(
@@ -176,6 +186,13 @@ function RequestedAdDesignForm() {
                                             type="number"
                                             variant="outlined"
                                             disabled
+                                            InputProps={{
+                                                inputProps: {
+                                                    min: 0,
+                                                    inputMode: 'numeric',
+                                                },
+                                                onKeyPress: handleKeyPress,
+                                            }}
                                             error={errors?.budget || ""}
                                             helperText={errors?.budget?.message || ""}
                                         />
@@ -265,9 +282,16 @@ function RequestedAdDesignForm() {
                                             {...field}
                                             className="mx-4 mt-8 mb-16 w-full"
                                             label="Final Cost"
+                                            InputProps={{
+                                                inputProps: {
+                                                    min: 0,
+                                                    inputMode: 'numeric',
+                                                },
+                                                onKeyPress: handleKeyPress,
+                                            }}
                                             type="number"
                                             variant="outlined"
-                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
+                                            disabled={status==='Accept'?true:watch("isUploadSample") || watch("isFinalSample") ? true : false}
                                             error={errors?.final_cost || ""}
                                             helperText={errors?.final_cost?.message || ""}
                                         />

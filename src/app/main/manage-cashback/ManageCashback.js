@@ -13,7 +13,7 @@ export default function ManageCashback(){
         todo_list:{}
     })
     const[loading,setLoading]=useState(false);
-   
+    const [selected,setSelected]=useState('')
     const [errors,setErrors]=useState({
         after_sale:{},
         after_review:{},
@@ -54,9 +54,11 @@ export default function ManageCashback(){
                             variant: "success",
                         })
                     );
+                    setSelected('')
                 }
             })
             .catch((error) => {
+                setSelected('')
                /*  if (code.error === 422) {
                     setErrors(error.errors);
                 } */
@@ -83,6 +85,11 @@ export default function ManageCashback(){
     useEffect(()=>{
         getData();
     },[])
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
     return(
         <React.Fragment>
         <FusePageCarded
@@ -121,16 +128,24 @@ export default function ManageCashback(){
                                                                 className="mx-4 mt-8 mb-16"
                                                                 value={form[child.id] ? form[child.id]?.admin : ""}
                                                                 onChange={(e) => {
-                                                                    delete errors[child.id]?.admin;
-                                                                    let states={...form};
-                                                                    if(e.target.value<=100){
-                                                                    form[child.id].admin=e.target.value;
-                                                                    form[child.id].customer=100-e.target.value;
-                                                                    }
-                                                                    setForm(states)
-                                                                }}
+                                                                        delete errors[child.id]?.admin;
+                                                                        let states={...form};
+                                                                        if(e.target.value<=100){
+                                                                        form[child.id].admin=e.target.value;
+                                                                        form[child.id].customer=100-e.target.value;
+                                                                        }
+                                                                        setForm(states)
+                                                                  }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
+                                                                    
+                                                                  }}
+                                                                  InputProps={{
+                                                                    inputProps: {
+                                                                      min: 0,
+                                                                      inputMode: 'numeric',
+                                                                    },
+                                                                    onKeyPress: handleKeyPress,
                                                                   }}
                                                                 type="number"
                                                                 variant="outlined"
@@ -157,6 +172,14 @@ export default function ManageCashback(){
                                                                 }} */
                                                                 InputLabelProps={{
                                                                     shrink: true,
+                                                                   
+                                                                  }}
+                                                                  InputProps={{
+                                                                    inputProps: {
+                                                                      min: 0,
+                                                                      inputMode: 'numeric',
+                                                                    },
+                                                                    onKeyPress: handleKeyPress,
                                                                   }}
                                                                   disabled={true}
                                                                 variant="outlined"
@@ -182,7 +205,15 @@ export default function ManageCashback(){
                                                                         setForm({ ...form, [child.id]: { ...form[child.id],agent: e.target.value  } })}
                                                                 }}
                                                                 InputLabelProps={{
+                                                                    
                                                                     shrink: true,
+                                                                  }}
+                                                                  InputProps={{
+                                                                    inputProps: {
+                                                                      min: 0,
+                                                                      inputMode: 'numeric',
+                                                                    },
+                                                                    onKeyPress: handleKeyPress,
                                                                   }}
                                                                 variant="outlined"
                                                                 label="Promoters Cashback (In %)"
@@ -209,7 +240,14 @@ export default function ManageCashback(){
                                                                         setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value  } })}
                                                                 }}
                                                                 InputLabelProps={{
-                                                                    shrink: true,
+                                                                     shrink: true,
+                                                                  }}
+                                                                  InputProps={{
+                                                                    inputProps: {
+                                                                      min: 0,
+                                                                      inputMode: 'numeric',
+                                                                    },
+                                                                    onKeyPress: handleKeyPress,
                                                                   }}
                                                                 variant="outlined"
                                                                 label="Referral Cashback (In %)"
@@ -236,7 +274,15 @@ export default function ManageCashback(){
                                                                  }}
                                                                  InputLabelProps={{
                                                                      shrink: true,
+                                                                     
                                                                    }}
+                                                                   InputProps={{
+                                                                    inputProps: {
+                                                                      min: 0,
+                                                                      inputMode: 'numeric',
+                                                                    },
+                                                                    onKeyPress: handleKeyPress,
+                                                                  }}
                                                                  variant="outlined"
                                                                  label="Customer Cashback Duration (In Days)"
                                                                  error={errors[child.id]  ? errors[child.id]?.customer_cashback_duration : ""}
@@ -266,6 +312,13 @@ export default function ManageCashback(){
                                                             InputLabelProps={{
                                                                 shrink: true,
                                                               }}
+                                                              InputProps={{
+                                                                inputProps: {
+                                                                  min: 0,
+                                                                  inputMode: 'numeric',
+                                                                },
+                                                                onKeyPress: handleKeyPress,
+                                                              }}
                                                             variant="outlined"
                                                             label="Promoters Cashback Duration (In Days)"
                                                             error={errors[child.id]  ? errors[child.id]?.agent_cashback_duration : ""}
@@ -276,7 +329,7 @@ export default function ManageCashback(){
                                                   )}
 
                                                 </div>
-                                                <Button type="submit" disabled={loading} onClick={() => { onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit"}</Button>
+                                                <Button type="submit" disabled={selected!==''?child.id!==selected?true:loading:false} onClick={() => {setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id===selected?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
                                             </CardContent>
                                         </Card>
                                        

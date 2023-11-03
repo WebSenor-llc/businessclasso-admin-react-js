@@ -8,7 +8,14 @@ import { yupResolver } from "@hookform/resolvers/yup";
 
 function BasicInformation(props) {
     let {  control,store_id,handleSubmit,setValue,handleDaysChange,shift_options, watch,errors, onCaptureImage,changeImage,link ,area,getPincodes,options,daysOptions}=props;
-    /* const {
+   
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+     /* const {
      handleSubmit } = useForm({
           mode: "onChange",
           resolver: yupResolver(VendorStoreSchema)
@@ -544,6 +551,13 @@ function BasicInformation(props) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         label="Shop no/House no/Office no"
                         error={errors?.shop_no?.message || ""}
                         helperText={errors?.shop_no?.message || ""}

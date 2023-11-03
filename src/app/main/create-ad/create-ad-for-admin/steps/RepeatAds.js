@@ -16,6 +16,13 @@ import { Controller } from "react-hook-form";
 import PollQuestions from "../../flash-ad/steps/PollQuestions";
 
 function RepeatAds({ control, errors, setValue, watch }) {
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   return (
     <React.Fragment>
       <div className="mt-5 flex gap-10 items-center">
@@ -87,7 +94,11 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 label="View Limit"
                 type="number"
                 InputProps={{
-                  inputProps: { min: 0 }
+                  inputProps: {
+                    min: 0,
+                    inputMode: 'numeric',
+                  },
+                  onKeyPress: handleKeyPress,
                 }}
                 variant="outlined"
                 error={errors?.view_limit || ""}
@@ -170,7 +181,11 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 label="Maximum number of View Per Day limit"
                 type="number"
                 InputProps={{
-                  inputProps: { min: 0 }
+                  inputProps: {
+                    min: 0,
+                    inputMode: 'numeric',
+                  },
+                  onKeyPress: handleKeyPress,
                 }}
                 variant="outlined"
                 value={value}

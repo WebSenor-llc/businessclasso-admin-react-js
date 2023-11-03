@@ -58,6 +58,12 @@ function ManageCommissionForm() {
       getMasterCommissionDetails();
     }
   }, []);
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
 
   const onSubmit = async (data) => {
     setLoading(true)
@@ -199,6 +205,13 @@ function ManageCommissionForm() {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         label="Amount (Rate seen by Partner)"
                         error={errors?.amount?.message || ""}
                         helperText={errors?.amount?.message || ""}
@@ -215,6 +228,13 @@ function ManageCommissionForm() {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         label="Admin Fee"
                         error={errors?.admin_fee?.message || ""}
                         helperText={errors?.admin_fee?.message || ""}
@@ -231,6 +251,13 @@ function ManageCommissionForm() {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         label="Commission"
                         error={errors?.commission?.message || ""}
                         helperText={errors?.commission?.message || ""}
@@ -272,6 +299,13 @@ function ManageCommissionForm() {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         label="Other Fee"
                         error={errors?.other_fee?.message || ""}
                         helperText={errors?.other_fee?.message || ""}

@@ -47,7 +47,10 @@ export const selectNavigation = createSelector(
       // loop through every object in the array
       return data.map((item) => {
         if (item.translate && item.title) {
-          item.title = i18next.t(`${item.translate}`);
+          item.title = i18next.t(`navigation:${item.translate}`);
+        }
+        if (item.subtitle_translate && item.subtitle) {
+          item.subtitle = i18next.t(`navigation:${item.subtitle_translate}`);
         }
 
         // see if there is a children node

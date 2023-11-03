@@ -145,12 +145,13 @@ function MetaCategoryList() {
       header={
         <CommonListHeader
           title={"Meta Category"}
-          action={"/apps/meta-category/form"}
+          /* action={"/apps/meta-category/form"} */
           isMetaCategory={true}
           metaCategoryForm
           setOpenModal={setOpenModal}
-          download={true}
+          uploadButtonLabel="Upload Categrory"
           navigateBack={()=>{navigate(-1)}}
+          download={true}
           downloadData={tableData?.data?.data}
         />
       }

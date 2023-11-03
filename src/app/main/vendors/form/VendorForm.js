@@ -78,24 +78,7 @@ function VendorForm() {
         setValue("name", res?.name)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
-        setValue('area', res?.address !== null && res?.address?.area !== null ? { id: res?.address?.area, label: res?.address?.area } : "")
         setValue("status", { id: res?.status, label: res?.status })
-        setValue("pincode", res?.address?.pincode || "");
-        setValue("country", res?.address?.country || "");
-        setValue("state", res?.address?.state || "");
-        setValue("city", res?.address?.city || "");
-        setValue("street_name", res?.address?.street_name || "");
-        setValue("tehsil", res?.address?.tehsil || "");
-        setValue("ward_no", res?.address?.ward_no || "");
-        setValue("sector", res?.address?.sector || "");
-        setValue("shop_no", res?.address?.shop_no || "");
-        setValue('street_name', res?.address?.street_name || "");
-        setValue("street_no", res?.address?.street_no || "");
-        setValue("bank_name", res?.bank_detail?.bank_name)
-        setValue("account_number", res?.bank_detail?.account_number)
-        setValue("account_holder_name", res?.bank_detail?.account_holder_name)
-        setValue("ifsc_code", res?.bank_detail?.ifsc_code)
-        setValue("pancard_no", res?.pancard_no)
         setValue("aadhar_no", res?.aadhar_no)
         setValue('username', res?.username)
         setValue("dob", dayjs(res?.dob))
@@ -232,6 +215,8 @@ function VendorForm() {
         .finally(() => setLoading(false));
     }
   }
+
+  console.log(errors)
 
   return noDataFound ? (
     <FuseNoDataFound title={"Data"} />

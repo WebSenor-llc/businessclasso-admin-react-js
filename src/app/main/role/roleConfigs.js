@@ -2,7 +2,11 @@ import React from "react";
 import { lazy } from "react";
 import Role from "./list/RoleList";
 import RoleForm from "./form/RoleForm";
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'role', en);
+i18next.addResourceBundle('tr', 'role', tr);
 const RoleConfig = {
   settings: {
     layout: {

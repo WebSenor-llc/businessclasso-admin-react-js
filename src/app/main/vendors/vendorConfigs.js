@@ -5,7 +5,11 @@ import VendorView from "./vendor-view/VendorView";
 import VendorStoreView from "./vendor-view/vendor-store/VendorStoreView";
 import VendorStoreForm from "./vendor-view/vendor-store/VendorStoreForm";
 import VendorStoreList from "./list/VendorStoreList";
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'vendor', en);
+i18next.addResourceBundle('tr', 'vendor', tr);
 const VendorConfig = {
   settings: {
     layout: {

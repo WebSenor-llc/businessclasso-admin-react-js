@@ -63,13 +63,15 @@ function ProductQualityForm() {
     }, [watch("dynamicFields")])
 
     const onSubmit = (data) => {
-        setLoading(true)
+        setLoading(true);
+        let id='';
         const _payload = new FormData()
         _payload.append("master_printing_id", category_id)
         form?.map((item, index) => {
             if (product_id) {
+                id=product_id
                 _payload.append("_method", "PUT")
-                _payload.append("id", product_id)
+                /* _payload.append("id", product_id) */
                 _payload.append(`title`, item?.title)
                 if (item?.isUpload) {
                     _payload.append(`image`, item?.image)
@@ -81,7 +83,7 @@ function ProductQualityForm() {
                 }
             }
         })
-        apiService.createProductQuality(product_id, _payload).then(res => {
+        apiService.createProductMaterial(_payload,id).then(res => {
             if (res?.code == 200) {
                 navigate(`/apps/manage-printing/${category_id}/product-quality/list`)
                 store.dispatch(

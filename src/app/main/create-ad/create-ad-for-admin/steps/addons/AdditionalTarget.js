@@ -3,6 +3,13 @@ import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="mt-10">
             <div className="text-sm flex items-center gap-5 mt-2">
@@ -83,8 +90,12 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     onChange={(e) => {
                                         field.onChange(e);
                                         const newAmount =
@@ -118,8 +129,12 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         setValue("action_one.amount", total_amount);
                                     }}
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     value={value}
                                     error={errors?.action_one?.rate || ""}
                                     helperText={errors?.action_one?.rate?.message || ""}
@@ -138,8 +153,12 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -163,8 +182,12 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Admin Fee"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -186,8 +209,12 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     disabled
                                     error={errors?.action_one?.amount || ""}
                                     helperText={errors?.action_one?.amount?.message || ""}

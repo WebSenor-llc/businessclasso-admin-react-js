@@ -78,6 +78,7 @@ const [filterData,setFilterData]=useState({
   const [pdfData, setPdfData] = useState([]);
   const [tableObjectCols, setTableObjectCols] = useState(null);
   const [openDeleteModal, setDeleteModal] = React.useState(false);
+  const [deleteModal,setDeleteRowModal]=React.useState(false);
   const [openNotificationModal, setNotificationModal] = React.useState(false);
   const [openPdfModal, setPdfModal] = React.useState(false);
   const [selected, setSelected] = useState([]);
@@ -1412,10 +1413,10 @@ const [filterData,setFilterData]=useState({
     );
   };
 
-  const deleteRowData = async (rowData) => {
+  const deleteRowData = async () => {
     setLoading(true);
     if (props?.deleteMethod == 'get') {
-      http.get(props?.deleteResource + rowData?.id).then(res => {
+      http.get(props?.deleteResource + rowDatas?.id).then(res => {
         if(res?.code ==200){
           getTableData(1)
           store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
@@ -1423,18 +1424,18 @@ const [filterData,setFilterData]=useState({
           console.log(res)
           store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
         }
-      }).finally(() => setLoading(false))
+      }).finally(() => {setLoading(false);  setDeleteRowModal(false);})
     } else if(props.deleteMethod==='DELETE'){
-      http.delete(props?.resource.split('?')[0] + '/'+rowData?.id).then(res => {
+      http.delete(props?.resource.split('?')[0] + '/'+rowDatas?.id).then(res => {
         if(res?.code ==200){
           getTableData(1);
-          setDeleteModal(false);
+          setDeleteRowModal(false);
           store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
         }else{
           console.log(res)
           store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
         }
-      }).finally(() => setLoading(false))
+      }).finally(() =>{ setLoading(false);  setDeleteRowModal(false);})
     }
   }
 
@@ -1542,6 +1543,41 @@ const [filterData,setFilterData]=useState({
             disabled={loading}
           >
             Assign
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog open={deleteModal} onClose={()=>{setDeleteRowModal(false)}} fullWidth maxWidth="sm">
+        <AppBar position="static" elevation={1}>
+          <Toolbar className="flex w-full">
+            <Typography variant="subtitle1" color="inherit">
+             Delete Confirmation
+            </Typography>
+          </Toolbar>
+        </AppBar>
+
+        <DialogContent classes={{ root: 'p-20' }}>
+        <Typography variant="subtitle1" color="inherit">
+            Are you sure you want to delete?
+            </Typography>
+        
+        </DialogContent>
+        <DialogActions>
+          <Button
+            className="normal-case whitespace-no-wrap"
+            variant="contained"
+            onClick={()=>setDeleteRowModal(false)}
+            color="primary"
+          >
+            Close
+          </Button>
+          <Button
+            onClick={()=>{ deleteRowData()}}
+            className="normal-case whitespace-no-wrap"
+            variant="contained"
+            color="secondary"
+            disabled={loading}
+          >
+            Delete
           </Button>
         </DialogActions>
       </Dialog>
@@ -2484,7 +2520,7 @@ const [filterData,setFilterData]=useState({
                                                       <Button
                                                           size="small"
                                                           className='bg-red-500 text-white'
-                                                          onClick={() =>{setRowData(n);setDeleteModal(true)}}
+                                                          onClick={() =>{setRowData(n);setDeleteRowModal(true)}}
                                                       >
                                                           Delete
                                                       </Button>

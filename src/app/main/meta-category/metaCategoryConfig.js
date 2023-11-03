@@ -5,7 +5,11 @@ import SubCategoryList from "./list/SubCategoryList";
 import MetaSuggestionList from "./suggestion/list/MetaSuggestionList";
 const { default: MetaCategoryForm } = require("./form/MetaCategoryForm");
 const { default: MetaCategoryList } = require("./list/MetaCategoryList");
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'meta-category', en);
+i18next.addResourceBundle('tr', 'meta-category', tr);
 const MetaCategoryConfig = {
     settings: {
         layout: {

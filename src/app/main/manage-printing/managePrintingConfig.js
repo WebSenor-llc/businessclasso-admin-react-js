@@ -12,7 +12,11 @@ import PrintingRequestForm from "./requests/form/PrintingRequestForm"
 import PrintingRequestList from "./requests/list/PrintingRequestList"
 import PrintingSizeForm from "./size/form/PrintingSizeForm"
 import PrintingSizeList from "./size/list/PrintingSizeList"
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'manage-printing', en);
+i18next.addResourceBundle('tr', 'manage-printing', tr);
 const ManagePrintingConfig = {
     settings: {
         layout: {

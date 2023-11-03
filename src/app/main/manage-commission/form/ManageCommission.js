@@ -29,6 +29,7 @@ function ManageCommission() {
         banner: true,
         video: false
     })
+    const [selected,setSelected]=useState('')
     const [form, setForm] = useState({
         Other_platforms: {view:{},
         share:{},
@@ -56,7 +57,13 @@ function ManageCommission() {
             defaultValues,
             /*  resolver: yupResolver(ManageCommissionSchema) */
         })
-
+        const handleKeyPress = (event) => {
+            if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+              event.preventDefault();
+            }
+          };
+        
+        
     const onSubmit = async (data, action_type, type) => {
         setLoading(true)
         const _form = new FormData()
@@ -110,9 +117,10 @@ function ManageCommission() {
                                     variant: "success",
                                 })
                             )
+                            setSelected('')
                         }
                     })
-                    .catch((error) => console.log(error))
+                    .catch((error) => {console.log(error);setSelected('')})
                     .finally(() => setLoading(false)
                     );
             } else {
@@ -126,12 +134,14 @@ function ManageCommission() {
                                     variant: "success",
                                 })
                             );
+                            setSelected('')
 
                         }else{
+                            setSelected('')
                             setLoading(false)
                         }
                     })
-                    .catch((error) => console.log(error))
+                    .catch((error) => {console.log(error);setSelected('')})
                     .finally(() => setLoading(false)
                     );
             }
@@ -207,6 +217,13 @@ function ManageCommission() {
                                                                       }}
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     variant="outlined"
                                                                     label="Rate(To be seen to be Partners) (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
@@ -234,6 +251,13 @@ function ManageCommission() {
                                                                             setForm(tempValue)
                                                                         }
                                                                        
+                                                                    }}
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
@@ -265,6 +289,13 @@ function ManageCommission() {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { customer_fee: e.target.value } } })
                                                                         }
                                                                     }} */
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
@@ -295,6 +326,13 @@ function ManageCommission() {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], status: el.id } } })
                                                                         }
                                                                     }}
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     value={form[child.id] && form[child.id]['view'] && form[child.id]['view'].status ? { id: form[child.id] ? form[child.id]['view']?.status : "", label: form[child.id] ? form[child.id]['view']?.status : "" } : ""}
                                                                     options={status_otp}
                                                                     variant="outlined"
@@ -311,7 +349,7 @@ function ManageCommission() {
                                                         />
 
                                                     </div>
-                                                    <Button type="submit" onClick={() => { onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}} />:"Submit"}</Button>
+                                                    <Button type="submit" disabled={selected!==''?child.id!==selected?true:loading:false} onClick={() => {setSelected(child.id+'view'); onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected===child.id+'view'?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
                                                 </CardContent>
                                             </Card>
                                             <Card className="my-14">
@@ -340,6 +378,13 @@ function ManageCommission() {
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
+                                                                      InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
@@ -372,6 +417,13 @@ function ManageCommission() {
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
+                                                                      InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     type="number"
                                                                     variant="outlined"
                                                                     label="Admin Commission (In Rs.)"
@@ -399,6 +451,13 @@ function ManageCommission() {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
                                                                         }
                                                                     }} */
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
                                                                       }}
@@ -435,6 +494,13 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
                                                                     label="Sharable Fee (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
@@ -475,7 +541,7 @@ function ManageCommission() {
                                                             )}
                                                         />
                                                     </div>
-                                                    <Button type="submit" onClick={() => { onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}} />:"Submit"}</Button>
+                                                    <Button type="submit" disabled={selected!==''?child.id!==selected?true:loading:false} onClick={() => {setSelected(child.id+'share'); onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected===child.id+'share'?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
                                                 </CardContent>
                                             </Card>
                                         </>
@@ -510,6 +576,13 @@ function ManageCommission() {
                                                             }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
+                                                        InputProps={{
+                                                            inputProps: {
+                                                                min: 0,
+                                                                inputMode: 'numeric',
+                                                            },
+                                                            onKeyPress: handleKeyPress,
+                                                        }}
                                                         label="Rate(To be seen to be Partners) (In Rs.)"
                                                         variant="outlined"
                                                         InputLabelProps={{
@@ -542,6 +615,13 @@ function ManageCommission() {
                                                         }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
+                                                        InputProps={{
+                                                            inputProps: {
+                                                                min: 0,
+                                                                inputMode: 'numeric',
+                                                            },
+                                                            onKeyPress: handleKeyPress,
+                                                        }}
                                                         variant="outlined"
                                                         label="Admin Commission (In Rs.)"
                                                         InputLabelProps={{
@@ -570,6 +650,13 @@ function ManageCommission() {
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
                                                         variant="outlined"
+                                                        InputProps={{
+                                                            inputProps: {
+                                                                min: 0,
+                                                                inputMode: 'numeric',
+                                                            },
+                                                            onKeyPress: handleKeyPress,
+                                                        }}
                                                         label="User Commission (In Rs.)"
                                                         InputLabelProps={{
                                                             shrink: true,
@@ -612,7 +699,7 @@ function ManageCommission() {
 
 
                                         </div>
-                                        <Button type="submit" onClick={() => { setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{loading?<CircularProgress size={18} style={{height:18,width:18}} />:"Submit"}</Button>
+                                        <Button type="submit" disabled={selected!==''?item.id!==selected?true:loading:false} onClick={() => {setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id===selected?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
 
                                     </CardContent>
                                 </Card>

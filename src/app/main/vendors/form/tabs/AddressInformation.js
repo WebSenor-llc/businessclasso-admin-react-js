@@ -2,6 +2,13 @@ import { Autocomplete, TextField } from "@mui/material";
 import { Controller } from "react-hook-form";
 
 function AddressInformation({ areaOptions, control, errors, handleSelectArea, handleSearchLocation, setValue }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="grid lg:grid-cols-2 gap-10">
             <Controller
@@ -14,6 +21,13 @@ function AddressInformation({ areaOptions, control, errors, handleSelectArea, ha
                         className="mx-4 mt-8 mb-16"
                         type="number"
                         label="PIN Code"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         onChange={(e) => {
                             field.onChange(e)
                             handleSearchLocation(e.target.value)
@@ -129,6 +143,13 @@ function AddressInformation({ areaOptions, control, errors, handleSelectArea, ha
                         className="mx-4 mt-8 mb-16"
                         label="Ward number"
                         type="number"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         variant="outlined"
                         fullWidth
                         error={errors?.ward_no || ""}
@@ -148,6 +169,13 @@ function AddressInformation({ areaOptions, control, errors, handleSelectArea, ha
                         label="Sector number"
                         type="number"
                         variant="outlined"
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                         fullWidth
                     />
                 )}
@@ -165,6 +193,13 @@ function AddressInformation({ areaOptions, control, errors, handleSelectArea, ha
                         type="number"
                         variant="outlined"
                         fullWidth
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                     />
                 )}
             />
@@ -197,6 +232,13 @@ function AddressInformation({ areaOptions, control, errors, handleSelectArea, ha
                         type="number"
                         variant="outlined"
                         fullWidth
+                        InputProps={{
+                                    inputProps: {
+                                        min: 0,
+                                        inputMode: 'numeric',
+                                    },
+                                    onKeyPress: handleKeyPress,
+                                }}
                     />
                 )}
             />

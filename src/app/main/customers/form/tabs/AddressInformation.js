@@ -2,6 +2,13 @@ import { Autocomplete, TextField } from "@mui/material";
 import { Controller } from "react-hook-form";
 
 function AddressInformation({ control, errors, areaOptions, setValue, handleSearchLocation, handleSelectArea }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="grid lg:grid-cols-2 gap-10">
             <Controller
@@ -13,6 +20,13 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         label="PIN Code"
                         onChange={(e) => {
                             field.onChange(e)
@@ -130,6 +144,13 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         label="Ward number"
                         type="number"
                         variant="outlined"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         fullWidth
                         error={errors?.ward_no || ""}
                         helperText={errors?.ward_no?.message || ""}
@@ -147,6 +168,13 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         className="mx-4 mt-8 mb-16"
                         label="Sector number"
                         type="number"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         variant="outlined"
                         fullWidth
                     />
@@ -164,6 +192,13 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         label="Shop no/House no/Office no"
                         type="number"
                         variant="outlined"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         fullWidth
                     />
                 )}
@@ -195,6 +230,13 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         className="mx-4 mt-8 mb-16"
                         label="Street number"
                         type="number"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         variant="outlined"
                         fullWidth
                     />

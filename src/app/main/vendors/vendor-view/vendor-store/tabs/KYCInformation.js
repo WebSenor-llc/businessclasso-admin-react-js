@@ -2,6 +2,13 @@ import { TextField } from "@mui/material"
 import { Controller } from "react-hook-form"
 
 function KYCInformation({ control, errors, }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             
@@ -14,6 +21,13 @@ function KYCInformation({ control, errors, }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         label="Aadhar Card Number"
                         error={errors?.aadhar_no?.message || ""}
                         helperText={errors?.aadhar_no?.message || ""}

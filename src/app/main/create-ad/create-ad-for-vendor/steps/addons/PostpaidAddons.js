@@ -3,6 +3,13 @@ import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="mt-10">
             <div className="flex justify-between">
@@ -41,8 +48,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             type="number"
                             variant="outlined"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             onChange={(e) => {
                                 field.onChange(e);
                                 const newAmount =
@@ -67,8 +78,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Rate"
                             type="number"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             value={value}
                             onChange={(e) => {
@@ -96,8 +111,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Customer Commission"
                             type="number"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             value={value}
                             onChange={(e) => {
@@ -120,8 +139,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Admin Fee"
                             type="number"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             disabled
                             value={value}
@@ -141,8 +164,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Amount"
                             type="number"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             disabled
                             value={value}

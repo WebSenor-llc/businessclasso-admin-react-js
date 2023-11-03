@@ -311,6 +311,13 @@ export default function AdminUserForm(props) {
     return !hasErrors;
   }
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   async function handleSubmit() {
     console.log(errors);
     const valid = checkError();
@@ -333,6 +340,7 @@ export default function AdminUserForm(props) {
       }
     }
     // _form.append('username', 'WS-Vimal');
+   
     if (valid) {
       if (user_id && user_id !== undefined) {
         _form.append('_method', 'PUT');
@@ -342,7 +350,7 @@ export default function AdminUserForm(props) {
           .then((res) => {
             if (res.code === 200) {
               // eslint-disable-next-line no-unused-expressions
-              _form.get('role') === 'agent'
+              form?.role?.id === 'agent'
                 ? navigate('/apps/promoters/list')
                 : navigate('/apps/admin-role/list');
             } else if (res.code === 422) {
@@ -355,7 +363,7 @@ export default function AdminUserForm(props) {
           .addAdminUser(_form)
           .then((res) => {
             if (res.code === 200) {
-              _form.get('role') === 'Agent'
+              form?.role?.id === 'Agent'
                 ? navigate('/apps/promoters/list')
                 : navigate('/apps/admin-role/list');
             } else if (res.code === 422) {
@@ -402,13 +410,28 @@ export default function AdminUserForm(props) {
               classes={{ root: 'w-full h-64 border-b-1' }}
             >
               <Tab className="h-64" label="Basic Information" />
-              <Tab className="h-64" label="Address Information" />
-              <Tab className="h-64" label="Avatar" />
             </Tabs>
-            <div className="p-16 sm:p-24 max-w-3xl">
-              <Formsy onValidSubmit={handleSubmit} className="flex flex-col justify-center w-full">
-                <div className={tabValue !== 0 ? 'hidden' : ''}>
-                  <div className="grid gap-10 lg:grid-cols-2">
+            <div className="p-16 sm:p-24 ">
+              <Formsy onValidSubmit={handleSubmit} className=" w-full">
+                <div className={'grid gap-24 grid-cols-3'}>
+                <div className='px-10'>
+                  <div className="m-10">
+                    <FuseWebCam onCaptureImage={onCaptureImage} />
+                  </div>
+                  <div className="grid grid-cols-1">
+                    <FuseUploadAvatar
+                      name="profile_image"
+                      value={link || form?.profile_image}
+                      src={link || form?.profile_image}
+                      onFileChange={changeImage}
+                      required
+                      serverError={errors?.link}
+                    />
+                  </div>
+                </div>
+                
+                <div className='col-span-2 mt-48'>
+                <div className="grid gap-10 lg:grid-cols-2">
                     <TextFieldFormsy
                       className="mx-4 mt-8 mb-16"
                       type="text"
@@ -451,6 +474,13 @@ export default function AdminUserForm(props) {
                       type="number"
                       name="mobile"
                       label="Mobile"
+                      InputProps={{
+                        inputProps: {
+                          min: 0,
+                          inputMode: 'numeric',
+                        },
+                        onKeyPress: handleKeyPress,
+                      }}
                       value={form?.mobile}
                       variant="outlined"
                       serverError={errors?.mobile}
@@ -500,130 +530,11 @@ export default function AdminUserForm(props) {
                     )}
                   </div>
                 </div>
-
-                <div className={tabValue !== 1 ? 'hidden' : ''}>
-                  <div className="grid gap-10 lg:grid-cols-1">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="address"
-                      label="Address"
-                      value={form?.address}
-                      serverError={errors?.address}
-                      required
-                      variant="outlined"
-                      isMulti
-                      multiline
-                      onChange={handleChange}
-                      rows={4}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="Pincode"
-                      type="number"
-                      name="pincode"
-                      serverError={errors?.pincode}
-                      required
-                      value={form?.pincode}
-                      onChange={(e) => {
-                        getPincodes(e);
-                        // handleChange(e);
-                      }}
-                      variant="outlined"
-                    />
-                    { 
-                      <React.Fragment>
-                        <FuseAutoCompleteFormsy
-                          label="Area"
-                          className="mx-4 mt-8 mb-16"
-                          name="area"
-                          options={area}
-                          value={form?.area}
-                          variant="outlined"
-                          serverError={errors?.area}
-                          required
-                          onSelectValueChange={onPropsReceiveChange}
-                        />
-                      </React.Fragment>
-                    }
-                  </div>
-
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="Country"
-                      type="text"
-                      name="country"
-                      disabled
-                      serverError={errors?.pincode}
-                      required
-                      value={form?.country}
-                      variant="outlined"
-                    />
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="State"
-                      type="text"
-                      name="state"
-                      disabled
-                      serverError={errors?.state}
-                      required
-                      value={form?.state}
-                      variant="outlined"
-                    />
-                  </div>
-
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="City"
-                      type="text"
-                      name="city"
-                      disabled
-                      serverError={errors?.city}
-                      required
-                      value={form?.city}
-                      variant="outlined"
-                    />
-                  </div>
-
-                  {/* 
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    {cities.length > 0 && (
-                      <React.Fragment>
-                        <FuseAutoCompleteFormsy
-                          label="City"
-                          className="mx-4 mt-8 mb-16"
-                          name="city"
-                          options={cities}
-                          value={form?.city}
-                          variant="outlined"
-                          serverError={errors?.city}
-                          required
-                          onSelectValueChange={onPropsReceiveChange}
-                        />
-                      </React.Fragment>
-                    )}
-                  </div> */}
                 </div>
 
-                <div className={tabValue !== 2 ? 'hidden' : ''}>
-                  <div className="m-10">
-                    <FuseWebCam onCaptureImage={onCaptureImage} />
-                  </div>
-                  <div className="grid grid-cols-1">
-                    <FuseUploadAvatar
-                      name="profile_image"
-                      value={link || form?.profile_image}
-                      src={link || form?.profile_image}
-                      onFileChange={changeImage}
-                      required
-                      serverError={errors?.link}
-                    />
-                  </div>
-                </div>
+              
+
+                
               </Formsy>
             </div>
           </>

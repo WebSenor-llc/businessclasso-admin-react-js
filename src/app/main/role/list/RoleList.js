@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Button } from "@mui/material"
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -36,6 +37,7 @@ const cols = [
 
 function Role(props) {
   const navigate = useNavigate();
+  const {t}=useTranslation('role');
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
 
@@ -61,7 +63,7 @@ function Role(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title={"Roles"} action={"/apps/role/form"} navigateBack={()=>{navigate(-1)}}/>
+            <CommonListHeader title={t("ROLES")} action={"/apps/role/form"} navigateBack={()=>{navigate(-1)}}/>
           </React.Fragment>
         }
         content={

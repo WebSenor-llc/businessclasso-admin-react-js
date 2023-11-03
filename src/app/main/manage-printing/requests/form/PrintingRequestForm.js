@@ -27,6 +27,7 @@ function PrintingRequestForm() {
     const [samples, setSamples] = useState([])
     const [finalSamples, setFinalSamples] = useState([])
     const [loading, setLoading] = useState(false)
+    const [statusField,setStatus]=useState('');
     const [showPreview, setShowPreview] = useState(false)
     const [previewData, setPreviewData] = useState(null)
     const [noDataFound, setNoDataFound] = useState(false)
@@ -51,6 +52,7 @@ function PrintingRequestForm() {
                 if (!res?.data) {
                     setNoDataFound(true)
                 }
+                setStatus(res?.data?.status)
                 setValue("master_printing", { id: res?.data?.master_printing?.id, label: res?.data?.master_printing?.title })
                 setValue("feature", res?.data?.feature)
                 setValue("product_quality", res?.data?.product_quality)
@@ -81,7 +83,13 @@ function PrintingRequestForm() {
     useEffect(() => {
         getPrintingRequestDetails()
     }, [])
-
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     const onSubmit = (data) => {
         setLoading(true)
         const _payload = new FormData()
@@ -107,6 +115,9 @@ function PrintingRequestForm() {
             })
         }
 
+        if(data?.status?.id==='Cancel'){
+             _payload.delete('final_cost');
+        }
         apiService.updatePrintingRequest(_payload).then(res => {
             if (res?.code == 200) {
                 navigate('/apps/manage-printing/requests/list')
@@ -362,8 +373,15 @@ function PrintingRequestForm() {
                                             className="mx-4 mt-8 mb-16 w-full"
                                             label="Final Cost"
                                             type="number"
+                                            InputProps={{
+                                                inputProps: {
+                                                    min: 0,
+                                                    inputMode: 'numeric',
+                                                },
+                                                onKeyPress: handleKeyPress,
+                                            }}
                                             variant="outlined"
-                                            disabled={(watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered' || watch("isCancelled")) ? true : false}
+                                            disabled={statusField==='Accept'?true:(watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered' || watch("isCancelled")) ? true : false}
                                             error={errors?.final_cost || ""}
                                             helperText={errors?.final_cost?.message || ""}
                                         />

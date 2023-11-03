@@ -1,7 +1,7 @@
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import withReducer from 'app/store/withReducer';
 import { styled } from '@mui/material/styles';
-import reducer from '../../project/store';
+
 import DashboardStatistics from './DashboardStatistics';
 import DashboardAppHeader from '../Header/DashboardAppHeader';
 import { useEffect, useState } from 'react';
@@ -18,6 +18,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 
 function DashboardApp() {
   const [loading, setLoading] = useState(false);
+
   const [dashboardData, setDashboardData] = useState([])
 
   const getDashboardData = () => {
@@ -53,4 +54,4 @@ function DashboardApp() {
   );
 }
 
-export default withReducer('projectDashboardApp', reducer)(DashboardApp);
+export default DashboardApp;

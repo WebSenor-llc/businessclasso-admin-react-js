@@ -126,6 +126,13 @@ function AddOns({ control, errors, setValue, watch }) {
       .finally(() => setLoading(false));
   };
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   useEffect(() => {
     if (watch("action_one.type")) {
       getActionOneRate(watch("action_one.type"));
@@ -207,7 +214,11 @@ function AddOns({ control, errors, setValue, watch }) {
               disabled
               type="number"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               variant="outlined"
               error={errors?.postpaid_budget || ""}
@@ -229,7 +240,11 @@ function AddOns({ control, errors, setValue, watch }) {
               type="number"
               variant="outlined"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               error={errors?.addon_prepaid_budget || ""}
               helperText={errors?.addon_prepaid_budget?.message || ""}

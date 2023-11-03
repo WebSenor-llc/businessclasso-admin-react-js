@@ -206,6 +206,13 @@ function AdvertisementFilters({
       .finally(() => setLoading(false));
   };
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   const handleSelectAll = (type, e) => {
     if (e.target.checked) {
       if (type == "occupation") {
@@ -288,7 +295,11 @@ function AdvertisementFilters({
               label="Total Budget"
               type="number"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               variant="outlined"
               disabled
@@ -637,7 +648,11 @@ function AdvertisementFilters({
                 label="Limit Viewers"
                 type="number"
                 InputProps={{
-                  inputProps: { min: 0 }
+                  inputProps: {
+                    min: 0,
+                    inputMode: 'numeric',
+                  },
+                  onKeyPress: handleKeyPress,
                 }}
                 onChange={(e) => {
                   onChange(e)

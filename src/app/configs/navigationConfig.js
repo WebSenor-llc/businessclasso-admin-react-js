@@ -4,15 +4,16 @@ import ar from "./navigation-i18n/ar";
 import en from "./navigation-i18n/en";
 import tr from "./navigation-i18n/tr";
 import authRoles from "../auth/authRoles";
-
-i18next.addResourceBundle("en", "navigation", en);
-i18next.addResourceBundle("hin", "navigation", tr);
+i18next.addResourceBundle('en', 'navigation', en);
+i18next.addResourceBundle('tr', 'navigation', tr);
+/* i18next.addResourceBundle('ar', 'navigation', ar); */
 
 const navigationConfig = [
   {
     id: "dashboards",
     title: "Dashboards",
     subtitle: "Dashboard Details",
+    subtitle_translate:"DASHBOARDDETAILS",
     type: "group",
     icon: "heroicons-outline:home",
     translate: 'DASHBOARDS',
@@ -20,6 +21,7 @@ const navigationConfig = [
       {
         id: "dashboards.dashboard",
         title: "Dashboard",
+        translate: 'DASHBOARDS',
         type: "item",
         icon: "heroicons-outline:chart-bar",
         url: "/",
@@ -34,14 +36,16 @@ const navigationConfig = [
     id: "roles",
     title: "Roles and Permissions",
     subtitle: "Manage Roles",
+    subtitle_translate:"MANAGEROLES",
     type: "group",
     icon: "heroicons-outline:home",
-    translate: "ROLES AND PERMISSIONS",
+    translate: "ROLESANDPERMISSIONS",
     children: [
       {
         id: "roles.roles",
         title: "Roles",
         type: "item",
+        translate:"ROLES",
         icon: "heroicons-outline:users",
         url: "/apps/role/list",
       },
@@ -49,12 +53,14 @@ const navigationConfig = [
         id: "roles.admin",
         title: "Admin Users",
         type: "item",
+        translate:"ADMINUSERS",
         icon: "heroicons-outline:admin",
         url: "/apps/admin-role/list",
       },
       {
         id: "roles.agents",
         title: "Promoters",
+        translate:"PROMOTERS",
         type: "item",
         icon: "heroicons-outline:agent",
         url: "/apps/promoters/list",
@@ -69,6 +75,7 @@ const navigationConfig = [
     id: "users",
     title: "Users",
     subtitle: "Users Management",
+    subtitle_translate:"USERMANAGEMENT",
     type: "group",
     icon: "",
     translate: "USERS",
@@ -77,12 +84,14 @@ const navigationConfig = [
         id: "users.vendors",
         title: "Partners",
         type: "collapse",
+        translate:"PARTNERS",
         icon: "heroicons-outline:users",
         children: [
           {
             id: "users.vendors",
             title: "Dashboard",
             type: "item",
+            translate:"DASHBOARD",
             // icon: "heroicons-outline:users",
             url: "/apps/seller/dashboard",
           },
@@ -90,6 +99,7 @@ const navigationConfig = [
             id: "users.vendors",
             title: "Partners",
             type: "item",
+            translate:"PARTNERS",
             // icon: "heroicons-outline:users",
             url: "/apps/partner/list",
           },
@@ -100,16 +110,19 @@ const navigationConfig = [
         title: "Customers",
         type: "collapse",
         icon: "heroicons-outline:user-group",
+        translate:"CUSTOMERS",
         children: [
           {
             id: "users.customers",
             title: "Dashboard",
+            translate:"DASHBOARD",
             type: "item",
             // icon: "heroicons-outline:user-group",
             url: "/apps/customer/dashboard",
           },
           {
             id: "users.customers",
+            translate:"CUSTOMERS",
             title: "Customers",
             type: "item",
             // icon: "heroicons-outline:user-group",
@@ -183,6 +196,7 @@ const navigationConfig = [
     id: "cashback",
     title: "Savings",
     subtitle: "Cashback Report Management",
+    subtitle_translate:"CASHBACKREPORTMANAGEMENT",
     type: "group",
     icon: "",
     translate: "CASHBACK",
@@ -191,12 +205,14 @@ const navigationConfig = [
         id: "cashback.dashboard",
         title: "Dashboard",
         type: "item",
+        translate:"DASHBOARD",
         icon: "heroicons-outline:chart-bar",
         url: "/apps/cash-back/dashboard",
       },
       {
         id: "cashback.dashboard",
         title: "Cashback Report",
+        translate:"CASHBACKREPORT",
         type: "item",
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/cashback/list",
@@ -211,6 +227,7 @@ const navigationConfig = [
     id: "commission",
     title: "Commission",
     subtitle: "Commission Report Management",
+    subtitle_translate:"COMMISSIONREPORTMANAGEMENT",
     type: "group",
     icon: "",
     translate: "COMMISSION",
@@ -220,11 +237,13 @@ const navigationConfig = [
         title: "Dashboard",
         type: "item",
         icon: "heroicons-outline:chart-bar",
+        translate:"DASHBOARD",
         url: "/apps/commission/dashboard",
       },
       {
         id: "commission.dashboard",
         title: "Commission Report",
+        translate:"COMMISSIONREPORT",
         type: "item",
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/commission/list",
@@ -239,6 +258,7 @@ const navigationConfig = [
     id: "expenses",
     title: "Expenses",
     subtitle: "Expenses Report Management",
+    subtitle_translate:"EXPENSESREPORTMANAGEMENT",
     type: "group",
     icon: "",
     translate: "EXPENSES",
@@ -246,6 +266,7 @@ const navigationConfig = [
       {
         id: "expenses.dashboard",
         title: "Dashboard",
+        translate:"DASHBOARD",
         type: "item",
         icon: "heroicons-outline:chart-bar",
         url: "/apps/expenses/dashboard",
@@ -253,6 +274,7 @@ const navigationConfig = [
       {
         id: "expenses.dashboard",
         title: "Expenses Report",
+        translate:"EXPENSESREPORT",
         type: "item",
         icon: "heroicons-outline:ticket",
         url: "/apps/expenses/list",
@@ -295,9 +317,10 @@ const navigationConfig = [
     id: "advertisement",
     title: "Manage Advertisements",
     subtitle: "Manage Advertisements",
+    subtitle_translate:"MANAGEADVERTISEMENTS",
     type: "group",
     icon: "heroicons-outline:home",
-    translate: "MANAGE ADVERTISEMENT",
+    translate: "MANAGEADVERTISEMENT",
     children: [
      /*  {
         id: "advertisement.commission",
@@ -310,12 +333,15 @@ const navigationConfig = [
         id: "advertisement.commission",
         title: "Manage Commission",
         type: "item",
+        translate:"MANAGECOMMISSION",
         icon: "heroicons-outline:currency-rupee",
         url:'/apps/manage-commission'
+        
       },
       {
         id: "advertisement.earning",
         title: "My Earnings",
+        translate:"MYEARNING",
         type: "item",
         icon: "heroicons-outline:currency-euro",
         url: "/apps/my-earnings/list",
@@ -324,34 +350,40 @@ const navigationConfig = [
         id: "advertisement.adv",
         title: "Advertisement",
         type: "collapse",
+        translate:"ADVERTISEMENT",
         icon: "heroicons-outline:advertisement",
         children: [
           {
             id: "advertisement.dashboard",
             title: "Dashboard",
             type: "item",
+            translate:"DASHBOARD",
             url: "/apps/advertisement/dashboard",
           },
           {
             id: "advertisement.create",
             title: "Create Ads",
             type: "collapse",
+            translate:"CREATEADS",
             children: [
               {
                 id: "create-ad.admin",
                 title: "Create Ad For Admin",
+                translate:"CREATEADSFORADMIN",
                 type: "item",
                 url: "/apps/create-ad-for-admin/form",
               },
               {
                 id: "create-ad.vendor",
                 title: "Create Ad For Partner",
+                translate:"CREATEADFORPARTNER",
                 type: "item",
                 url: "/apps/create-ad-for-partner/form",
               },
               {
                 id: "create-ad.flash",
                 title: "Flash Ads",
+                translate:"FLASHADS",
                 type: "item",
                 url: "/apps/create-flash-ad/form",
               },
@@ -361,10 +393,12 @@ const navigationConfig = [
             id: "advertisement.adv",
             title: "Advertisements",
             type: "item",
+            translate:"ADVERTISEMENTS",
             url: "/apps/advertisement/list",
           },
           {
             id: "advertisement.ad-design",
+            translate:"REQUESTEDADDESIGN",
             title: "Requested Ad Design",
             type: "item",
             url: "/apps/requested-ad-design/list",
@@ -381,6 +415,7 @@ const navigationConfig = [
     id: "other_services",
     title: "Other Services",
     subtitle: "Other Services",
+    subtitle_translate:"OTHERSERVICES",
     type: "group",
     icon: "",
     translate: "SERVICES",
@@ -389,23 +424,27 @@ const navigationConfig = [
         id: "other_services.printing_service",
         title: "Printing Service",
         icon: "heroicons-outline:printer",
+        translate:"PRINTINGSERVICE",
         type: "collapse",
         children: [
           {
             id: "other_services.manage_printing",
             title: "Printing Dasboard",
             type: "item",
+            translate:"PRINTINGDASHBOARD",
             // icon: "heroicons-outline:chart-bar",
             url: "/apps/printing-dashboard",
           },
           {
             id: "printing_service.masters",
+            translate:"PRINTINGMASTERS",
             title: "Printing Masters",
             type: "item",
             url: "/apps/manage-printing/category/list",
           },
           {
             id: "printing_service.requests",
+            translate:"PRINTINGREQUESTS",
             title: "Printing Requests",
             type: "item",
             url: "/apps/manage-printing/requests/list",
@@ -416,6 +455,7 @@ const navigationConfig = [
         id: "other_services.create_empty",
         title: "Create Empty QR",
         type: "item",
+        translate:"CRAETEEMPTYQR",
         icon: "heroicons-outline:qr",
         url: "/apps/create-empty-qr/list",
       },
@@ -429,25 +469,30 @@ const navigationConfig = [
     id: "app-settings",
     title: "App Settings",
     subtitle: "Manage App Settings",
+    subtitle_translate:"MANAGEAPPSETTINGS",
     type: "group",
     icon: "heroicons-outline:settings",
-    translate: "APP SETTINGS",
+    translate: "APPSETTINGS",
     children: [
       {
         id: "meta-category.admin",
         title: "Meta Category",
         icon: "heroicons-outline:meta-category",
         type: "collapse",
+        translate:"METACATEGORY",
         children: [
           {
             id: "meta-category.admin",
             title: "View Meta Category",
+            translate:"VIEWMETACATEGORY",
             type: "item",
             url: '/apps/meta-category/list'
+            
           },
           {
             id: "meta-category.admin",
             title: "View Suggestions",
+            translate:"VIEWSUGGESTIONS",
             type: "item",
             url: '/apps/meta-category/suggestions/list'
           },
@@ -520,6 +565,7 @@ const navigationConfig = [
         id: "app-settings.cashback",
         title: "Manage Cashback",
         type: "item",
+        translate:"MANAGECASHBACK",
         icon: "heroicons-outline:currency-rupee",
         url: "/apps/manage-cashback",
       },
@@ -533,12 +579,14 @@ const navigationConfig = [
     id: "auth",
     title: "Auth",
     type: "group",
+    translate: "AUTH",
     icon: "verified_user",
     children: [
       {
         id: "sign-in",
         title: "Sign in",
         type: "item",
+        translate:"SIGNIN",
         url: "sign-in",
         auth: authRoles.onlyGuest,
         icon: "lock",
@@ -546,6 +594,7 @@ const navigationConfig = [
       {
         id: "register",
         title: "Register",
+        translate:"REGISTER",
         type: "item",
         url: "register",
         auth: authRoles.onlyGuest,
@@ -554,6 +603,7 @@ const navigationConfig = [
       {
         id: "sign-out",
         title: "Sign out",
+        translate:"SIGNOUT",
         type: "item",
         auth: authRoles.user,
         url: "sign-out",

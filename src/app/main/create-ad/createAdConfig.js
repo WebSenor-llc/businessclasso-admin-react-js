@@ -1,7 +1,11 @@
 import CreateAdForAdminForm from "./create-ad-for-admin/form/CreateAdForAdminForm";
 import CreateAdForVendorForm from "./create-ad-for-vendor/form/CreateAdForVendor";
 import FlashAdForm from "./flash-ad/form/FlashAdForm";
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'create-ad-config', en);
+i18next.addResourceBundle('tr', 'create-ad-config', tr);
 const CreateAdConfig = {
   settings: {
     layout: {

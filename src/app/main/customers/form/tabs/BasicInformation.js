@@ -4,7 +4,14 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({ control, errors, customer_id,setValue }) {
+function BasicInformation({metaData, control, errors, customer_id,setValue }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -67,6 +74,13 @@ function BasicInformation({ control, errors, customer_id,setValue }) {
                         className="mx-4 mt-8 mb-16"
                         type="number"
                         label="Mobile"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         error={errors?.mobile?.message || ""}
                         helperText={errors?.mobile?.message || ""}
                     />
@@ -155,6 +169,54 @@ function BasicInformation({ control, errors, customer_id,setValue }) {
                                 label="Status"
                                 error={errors?.status || ""}
                                 helperText={errors?.status?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+             <Controller
+                name="religion"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("religion", item);
+                        }}
+                        value={value}
+                        options={metaData?.religion}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Religion"
+                                error={errors?.religion || ""}
+                                helperText={errors?.religion?.id?.message || ""}
+                            />
+                        )}
+                    />
+                )}
+            />
+            <Controller
+                name="occupation"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                        className="mx-4 mt-8 mb-16"
+                        onChange={(event, item) => {
+                            onChange(item);
+                            setValue("occupation", item);
+                        }}
+                        value={value}
+                        options={metaData?.occupation}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label="Occupation"
+                                error={errors?.occupation || ""}
+                                helperText={errors?.occupation?.id?.message || ""}
                             />
                         )}
                     />

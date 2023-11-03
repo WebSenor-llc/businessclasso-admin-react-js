@@ -15,6 +15,8 @@ const cols = [
     label: 'User Name',
     sort: false,
     showInFilter: true,
+    showInExcel:true
+
   },{
     id: 'action_type',
     align: 'left',
@@ -22,6 +24,7 @@ const cols = [
     label: 'Type',
     sort: false,
     showInFilter: true,
+    showInExcel:true
   },
   {
     id: 'amount',
@@ -30,6 +33,7 @@ const cols = [
     label: 'Amount',
     sort: false,
     showInFilter: false,
+    showInExcel:true
   }
   ,
   {
@@ -39,8 +43,8 @@ const cols = [
     label: 'For Campaign',
     sort: false,
     showInFilter: true,
+    showInExcel:true
   },
-  
 
   {
     id: 'remark',
@@ -49,6 +53,7 @@ const cols = [
     label: 'Remark',
     sort: false,
     showInFilter: false,
+    showInExcel:true
   },
 
   {
@@ -58,6 +63,7 @@ const cols = [
     label: 'Created On',
     sort: false,
     showInFilter: false,
+    showInExcel:true
   },
   {
     id: 'status',
@@ -66,17 +72,9 @@ const cols = [
     label: 'Status',
     sort: false,
     showInFilter: true,
+    showInExcel:true
   },
-  {
-    id: 'action',
-    align: 'left',
-    disablePadding: false,
-    label: 'Action',
-    sort: false,
-    isAction: true,
-    showInFilter: false
-  
-  }
+ 
 ];
 function CommissionList(props) {
   const navigate = useNavigate();
@@ -113,6 +111,9 @@ function CommissionList(props) {
               title={'Commission'}
               //   action={"/apps/customer/form"}
               navigateBack={()=>{navigate(-1)}}
+              downloadExcel={true}
+              cols={cols}
+              downloadData={tableData?.data?.data} 
             />
           </React.Fragment>
         }

@@ -58,7 +58,7 @@ function MaterialQualityForm() {
             if (material_id) {
                 _payload.append("_method", "PUT")
                 _payload.append("materials_id", product_id)
-                _payload.append("id", material_id)
+               /*  _payload.append("id", material_id) */
                 _payload.append("qualitie", item?.quality)
             } else {
                 _payload.append(`material[${index}][materials_id]`, product_id)

@@ -15,6 +15,7 @@ const cols = [
     label: 'Name',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'expenses.expense_type',
@@ -23,6 +24,7 @@ const cols = [
     label: 'Expense Type',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'amount',
@@ -31,6 +33,7 @@ const cols = [
     label: 'Amount',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   }, {
     id: 'created_at',
     align: 'left',
@@ -38,6 +41,7 @@ const cols = [
     label: 'Created On',
     sort: false,
     showInFilter: false,
+    showInExcel:true,
   },
 ];
 
@@ -76,6 +80,9 @@ function ExpensesList(props) {
               title={'Expenses'}
               //   action={"/apps/customer/form"}
               navigateBack={()=>{navigate(-1)}}
+              downloadExcel={true}
+              cols={cols}
+              downloadData={tableData?.data?.data} 
             />
           </React.Fragment>
         }

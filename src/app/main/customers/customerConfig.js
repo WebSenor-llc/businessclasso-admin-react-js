@@ -3,7 +3,11 @@ import CustomerList from './list/CustomerList';
 import CustomerForm from './form/CustomerForm';
 import CustomerView from './customer-view/CustomerView';
 import CustomerDashboard from '../dashboards/dashboard/Customer/CustomerDashboard';
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'customer', en);
+i18next.addResourceBundle('tr', 'customer', tr);
 const CustomerConfig = {
   settings: {
     layout: {

@@ -15,15 +15,19 @@ export const VendorSchema = yup.object({
         is: (vendor_id) => !vendor_id || vendor_id == '',
         then: () => yup.string().required("Password confirmation is required.").oneOf([yup.ref("password"), null], "Passwords must match"),
     }),
-    pincode: yup.string().required("Pincode is required.")
+    aadhar_no:yup.string().test('is-aadhaar', 'Aadhar number should be 12 digit.', (value) => {
+        if (!value) return true; // Allow empty values
+        return /^[0-9]{12}$/.test(value); // Check if Aadhaar is 12 digits
+      }),  
+    /* pincode: yup.string().required("Pincode is required.")
         .min(6, 'Pincode length should 6 digits only.')
-        .max(6, 'Pincode length should 6 digits only.'),
-    area: yup.object({
+        .max(6, 'Pincode length should 6 digits only.'), */
+   /*  area: yup.object({
         id: yup.string().required("Area is required."),
         label: yup.string().required("Area is required."),
-    }),
-    tehsil: yup.string().required("Tehsil is required."),
-    ward_no: yup.string().required("Ward number is required."),
+    }), */
+   /*  tehsil: yup.string().required("Tehsil is required."),
+    ward_no: yup.string().required("Ward number is required."), */
     gender: yup.object({
         id: yup.string().required("Gender is required."),
         label: yup.string().required("Gender is required."),
@@ -41,4 +45,6 @@ export const VendorSchema = yup.object({
         id: yup.string().required("qualification is required."),
         label: yup.string().required("qualification is required."),
     }),
-})
+},
+
+)

@@ -131,6 +131,13 @@ function BasicInformation({
     }
   };
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   const handleRemoveMedia = (banners) => {
     if (banners?.primary_key) {
       setShowDeleteModal(true);
@@ -236,7 +243,7 @@ function BasicInformation({
               />
             )}
           />
-          
+
         </div>
       </div>
 
@@ -249,7 +256,7 @@ function BasicInformation({
             Video Duration: {watch("video_duration")} seconds
           </Typography>
           <Typography className="font-medium mt-2">
-            Rate: ₹{watch("commission")?watch("video_duration") * watch("commission"):0} per view @ ₹{watch("commission")?watch("commission"):0} per second.
+            Rate: ₹{watch("commission") ? watch("video_duration") * watch("commission") : 0} per view @ ₹{watch("commission") ? watch("commission") : 0} per second.
           </Typography>
         </div>
       )}
@@ -266,7 +273,11 @@ function BasicInformation({
               type="number"
               variant="outlined"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               onChange={(e) => {
                 onChange(e.target.value);
@@ -293,7 +304,11 @@ function BasicInformation({
               label="Customer Commission"
               type="number"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               variant="outlined"
               onChange={(e) => {
@@ -318,7 +333,11 @@ function BasicInformation({
               label="Admin Fee"
               type="number"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               disabled
               variant="outlined"

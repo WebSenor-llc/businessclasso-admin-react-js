@@ -6,6 +6,7 @@ import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import ExpensesAnalytics from './ExpensesAnalytics';
+import { useTranslation } from 'react-i18next';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -17,7 +18,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function ExpensesDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
-
+  const {t}=useTranslation('dashboard')
   const GetStatisticsData = () => {
     console.log('GetStatisticsData')
     setLoading(true);
@@ -42,7 +43,7 @@ function ExpensesDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title="Expenses Dashboard" hideSearch />}
+      header={<CommonListHeader title={t("EXPENSESDASHBOARD")} hideSearch />}
       content={
         loading ? (
           <FuseLoading />

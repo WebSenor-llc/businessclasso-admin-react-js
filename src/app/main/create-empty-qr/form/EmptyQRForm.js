@@ -35,7 +35,13 @@ function EmptyQRForm() {
             resolver: yupResolver(schema),
             defaultValues: { agent: { id: '', label: '' } },
         })
-
+        const handleKeyPress = (event) => {
+            if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+              event.preventDefault();
+            }
+          };
+        
+        
     const onSubmit = (data) => {
         setLoading(true)
         
@@ -84,6 +90,7 @@ function EmptyQRForm() {
             .catch(error => console.log(error))
             .finally(() => setLoading(false))
     }
+    
     
     return noDataFound ? (
         <FuseNoDataFound title="Data" />
@@ -136,6 +143,13 @@ function EmptyQRForm() {
                                             {...field}
                                             type="number"
                                             name="total_qr"
+                                            InputProps={{
+                                                inputProps: {
+                                                  min: 0,
+                                                  inputMode: 'numeric',
+                                                },
+                                                onKeyPress: handleKeyPress,
+                                              }}
                                             label="Number of QR"
                                             error={errors?.total_qr?.message || ""}
                                             helperText={errors?.total_qr?.message || ""}

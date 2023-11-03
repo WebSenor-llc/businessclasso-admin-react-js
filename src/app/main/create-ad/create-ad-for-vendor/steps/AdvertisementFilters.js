@@ -174,6 +174,13 @@ function AdvertisementFilters({
     }
   };
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   const handleDeleteFilters = () => {
     setLoading(true);
     const _form = new FormData();
@@ -289,7 +296,11 @@ function AdvertisementFilters({
               type="number"
               variant="outlined"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               disabled
               error={errors?.total_budget || ""}
@@ -637,7 +648,11 @@ function AdvertisementFilters({
                 label="Limit Viewers"
                 type="number"
                 InputProps={{
-                  inputProps: { min: 0 }
+                  inputProps: {
+                    min: 0,
+                    inputMode: 'numeric',
+                  },
+                  onKeyPress: handleKeyPress,
                 }}
                 onChange={(e) => {
                   onChange(e)

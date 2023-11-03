@@ -71,6 +71,13 @@ function BasicInformation({
     getAdvertisementType()
   }, [])
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   const getAdRate = async (adType) => {
     await apiService
       .getCommissionRate(adType)
@@ -276,7 +283,7 @@ function BasicInformation({
               />
             )}
           />
-         
+
         </div>
 
         <Controller
@@ -289,7 +296,11 @@ function BasicInformation({
               label="Ad Rate (Cost per view)"
               type="number"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               variant="outlined"
               onChange={(e) => {
@@ -317,7 +328,7 @@ function BasicInformation({
             Video Duration: {watch("video_duration")} seconds
           </Typography>
           <Typography className="font-medium mt-2">
-            Rate: ₹{watch("commission")?watch("video_duration") * watch("commission"):""} per view @ ₹{watch("commission")?watch("commission"):0} per second.
+            Rate: ₹{watch("commission") ? watch("video_duration") * watch("commission") : ""} per view @ ₹{watch("commission") ? watch("commission") : 0} per second.
           </Typography>
         </div>
       )}
@@ -332,7 +343,7 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               label="Customer Commission"
               type="number"
-              
+
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
@@ -340,7 +351,11 @@ function BasicInformation({
               }}
               value={value}
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               error={errors?.customer_commission || ""}
               helperText={errors?.customer_commission?.message || ""}
@@ -359,7 +374,11 @@ function BasicInformation({
               label="Admin Fee"
               type="number"
               InputProps={{
-                inputProps: { min: 0 }
+                inputProps: {
+                  min: 0,
+                  inputMode: 'numeric',
+                },
+                onKeyPress: handleKeyPress,
               }}
               disabled
               variant="outlined"

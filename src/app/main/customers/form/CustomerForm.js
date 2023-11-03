@@ -29,6 +29,10 @@ const defaultValues = {
 function CustomerForm() {
   const navigate = useNavigate();
   const { customer_id } = useParams();
+  const [metaData, setMetaData] = useState({
+    religion: [],
+    occupation: [],
+  });
   const [noDataFound, setNoDataFound] = useState(false);
   const [loading, setLoading] = useState(false);
   const [tabValue, setTabValue] = useState(0);
@@ -75,6 +79,8 @@ function CustomerForm() {
         setValue("street_no", res?.address?.street_no || "");
         setValue("bank_name", res?.bank_detail?.bank_name)
         setValue("account_number", res?.bank_detail?.account_number)
+        setValue('occupation', res?.occupation !== null  ? { id: res?.occupation, label: res?.occupation } : "")
+        setValue('religion', res?.religion !== null  ? { id: res?.religion, label: res?.religion } : "")
         setValue("account_holder_name", res?.bank_detail?.account_holder_name)
         setValue("ifsc_code", res?.bank_detail?.ifsc_code)
         setValue("pancard_no", res?.pancard_no)
@@ -91,6 +97,7 @@ function CustomerForm() {
       getCustomerDetails(customer_id);
       setValue("customer_id", customer_id)
     }
+    getMetadata();
   }, []);
 
   function handleChangeTab(event, value) {
@@ -135,9 +142,29 @@ function CustomerForm() {
     }).catch(error => console.log(error))
   }
 
+  const getMetadata = async () => {
+    try {
+      for (const option of ['religion','occupation']) {
+        const res = await apiService.getMetaCategory(option);
+        if (res?.data?.status === 200) {
+          const temp = []
+          res?.data?.data[0]?.childrens?.map(item => {
+            temp.push({ id: item?.id, parent_id: item?.parent_id, label: item?.name, childrens: item?.childrens })
+          })
+          setMetaData(prevData => ({
+            ...prevData,
+            [option]: temp
+          }));
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
   const handleSelectArea = (data) => {
     setValue("state", data?.data?.State)
     setValue("city", data?.data?.District)
+    setValue("country", data?.data?.Country)
   }
 
   function onSubmit(data) {
@@ -146,7 +173,7 @@ function CustomerForm() {
     _form.append("whatsapp_mobile", data?.mobile);
 
     for (const key in data) {
-      if (key == 'status' || key == 'area') {
+      if (key == 'status' || key == 'area'||key==='religion'||key==='occupation') {
         _form.append(key, data[key]?.id)
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])
@@ -227,7 +254,7 @@ function CustomerForm() {
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy className="flex flex-col justify-center w-full">
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <BasicInformation errors={errors} control={control} customer_id={customer_id} setValue={setValue} />
+                    <BasicInformation metaData={metaData} errors={errors} control={control} customer_id={customer_id} setValue={setValue} />
                   </div>
 
                   <div className={tabValue !== 1 ? "hidden" : ""}>

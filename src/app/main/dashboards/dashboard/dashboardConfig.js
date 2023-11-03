@@ -8,8 +8,13 @@ import AccountingDashboard from './Accounting/AccountingDashboard';
 import CashBackDashboard from './CashBack/CashBackDashboard';
 import RefundsDashboard from './Refund/RefundsDashboard';
 import PrintingDashboard from './printing/PrintingDashboard';
-
+import en from './i18n/en';
+import tr from './i18n/tr';
+import i18next from 'i18next';
+i18next.addResourceBundle('en', 'dashboard', en);
+i18next.addResourceBundle('tr', 'dashboard', tr);
 const DashboardApp = lazy(() => import('./data/Dashboard'));
+
 
 const DashboardConfig = {
   settings: {

@@ -9,6 +9,7 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import CustomerAnalytics from './BalanceAnalytics';
 import VendorAnalytics from './BalanceAnalytics';
+import { useTranslation } from 'react-i18next';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -20,7 +21,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function BalanceDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
-
+  const {t}=useTranslation('dashboard');
   const FormattedTitle = (string) => {
     let title;
     if (string?.includes('_')) {
@@ -62,7 +63,7 @@ function BalanceDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title="Balance Dashboard" hideSearch />}
+      header={<CommonListHeader title={t("BALANCEDASHBOARD")} hideSearch />}
       content={
         loading ? (
           <FuseLoading />

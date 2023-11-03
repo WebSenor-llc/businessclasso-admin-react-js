@@ -5,6 +5,13 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { Controller } from "react-hook-form";
 
 function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -67,6 +74,13 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                         className="mx-4 mt-8 mb-16"
                         type="number"
                         label="Mobile"
+                        InputProps={{
+                            inputProps: {
+                                min: 0,
+                                inputMode: 'numeric',
+                            },
+                            onKeyPress: handleKeyPress,
+                        }}
                         error={errors?.mobile?.message || ""}
                         helperText={errors?.mobile?.message || ""}
                     />

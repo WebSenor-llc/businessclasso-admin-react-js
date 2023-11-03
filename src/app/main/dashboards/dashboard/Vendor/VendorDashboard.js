@@ -6,6 +6,7 @@ import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import VendorAnalytics from './VendorAnalytics';
+import { useTranslation } from 'react-i18next';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -17,7 +18,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function VendorDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
-
+  const { t } = useTranslation('dashboard');
   const GetStatisticsData = () => {
     setLoading(true);
     apiService
@@ -41,7 +42,7 @@ function VendorDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title="Partner Dashboard" hideSearch />}
+      header={<CommonListHeader title={t("PARTNERDASHBOARD")} hideSearch />}
       content={
         loading ? (
           <FuseLoading />

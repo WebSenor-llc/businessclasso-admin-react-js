@@ -75,7 +75,7 @@ function TextFieldFormsy(props) {
 		<TextField
 			{...importedProps}
 			onChange={changeValue}
-			value={value}
+			value={props.type === 'number' ?Math.abs(value):value}
 			// readOnly={dis === true && true}
 			error={Boolean((!props.isPristine && props.showRequired) || props.serverError)}
 			autoComplete="off"

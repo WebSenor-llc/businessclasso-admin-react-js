@@ -8,6 +8,7 @@ import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import Analytics from '../Analytics';
+import { useTranslation } from 'react-i18next';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -19,7 +20,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function RefundsDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
-
+const {t}=useTranslation('dashboard');
   const FormattedTitle = (string) => {
     let title;
     if (string?.includes('_')) {
@@ -61,7 +62,7 @@ function RefundsDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title="Refund Dashboard" hideSearch />}
+      header={<CommonListHeader title={t("REFUNDDASHBOARD")} hideSearch />}
       content={
         loading ? (
           <FuseLoading />

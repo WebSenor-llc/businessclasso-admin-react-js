@@ -3,7 +3,13 @@ import { Controller, useFieldArray } from "react-hook-form"
 
 function PriceFields({ control, errors, }) {
     const { fields } = useFieldArray({ control, name: 'dynamicFields' })
-
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         fields?.map((field, index) => (
             <div className="grid lg:grid-cols-2 gap-20 mt-32" key={field?.id}>
@@ -76,6 +82,13 @@ function PriceFields({ control, errors, }) {
                             {...field}
                             label="Price"
                             type="number"
+                            InputProps={{
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             error={errors?.dynamicFields?.[index]?.price?.message}
                             helperText={errors?.dynamicFields?.[index]?.price?.message || ""}

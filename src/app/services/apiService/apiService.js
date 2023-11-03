@@ -761,7 +761,20 @@ getCashbackData=()=>{
       })
     })
   }
-
+  createProductMaterial = (form,id) => {
+    return new Promise((resolve, reject) => {
+      http.post(id!==''?`printing-material/${id}`:'printing-material', form).then(response => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
   getProductQualityById = (id) => {
     return new Promise((resolve, reject) => {
       http.get('printing-material/' + id).then((response) => {

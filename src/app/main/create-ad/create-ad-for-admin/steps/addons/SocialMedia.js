@@ -7,6 +7,13 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
 
 function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="mt-10">
             <div className="text-sm flex items-center gap-5 mt-2">
@@ -123,8 +130,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Quantity"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         field.onChange(e);
@@ -149,8 +160,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Rate"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -178,8 +193,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Customer Commission"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     value={value}
                                     onChange={(e) => {
@@ -204,8 +223,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Admin Fee"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -225,8 +248,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     type="number"
                                     variant="outlined"
                                     disabled
@@ -293,8 +320,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Quantity"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         field.onChange(e);
@@ -319,8 +350,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Rate"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -348,8 +383,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Customer Commission"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     value={value}
                                     onChange={(e) => {
@@ -374,8 +413,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Admin Fee"
                                     type="number"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -395,8 +438,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
                                     InputProps={{
-                                        inputProps: { min: 0 }
-                                      }}
+                                        inputProps: {
+                                            min: 0,
+                                            inputMode: 'numeric',
+                                        },
+                                        onKeyPress: handleKeyPress,
+                                    }}
                                     type="number"
                                     variant="outlined"
                                     disabled

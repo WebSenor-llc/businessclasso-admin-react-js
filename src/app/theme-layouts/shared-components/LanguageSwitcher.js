@@ -31,17 +31,17 @@ function LanguageSwitcher(props) {
 
   return (
     <>
-      <Button className="h-40 w-64" onClick={langMenuClick}>
-        <img
+      <div className="p-4 rounded border cursor-pointer" onClick={langMenuClick}>
+     {/*    <img
           className="mx-4 min-w-20"
           src={`assets/images/flags/${currentLanguage.flag}.svg`}
           alt={currentLanguage.title}
-        />
+        /> */}
 
         <Typography className="mx-4 font-semibold uppercase" color="text.secondary">
-          {currentLanguage.id}
+          {currentLanguage.id==='tr'?'Hin':currentLanguage.id}
         </Typography>
-      </Button>
+      </div>
 
       <Popover
         open={Boolean(menu)}
@@ -61,25 +61,25 @@ function LanguageSwitcher(props) {
       >
         {languages.map((lng) => (
           <MenuItem key={lng.id} onClick={() => handleLanguageChange(lng)}>
-            <ListItemIcon className="min-w-40">
+            {/* <ListItemIcon className="min-w-40">
               <img
                 className="min-w-20"
                 src={`assets/images/flags/${lng.flag}.svg`}
                 alt={lng.title}
               />
-            </ListItemIcon>
+            </ListItemIcon> */}
             <ListItemText primary={lng.title} />
           </MenuItem>
         ))}
 
-        <MenuItem
+       {/*  <MenuItem
           component={Link}
           to="/documentation/configuration/multi-language"
           onClick={langMenuClose}
           role="button"
         >
           <ListItemText primary="Learn More" />
-        </MenuItem>
+        </MenuItem> */}
       </Popover>
     </>
   );

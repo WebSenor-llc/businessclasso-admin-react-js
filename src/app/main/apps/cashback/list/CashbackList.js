@@ -15,6 +15,7 @@ const cols = [
     label: 'Name',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
 
   {
@@ -24,6 +25,7 @@ const cols = [
     label: 'Campaign Name',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
 
   {
@@ -33,6 +35,7 @@ const cols = [
     label: 'Action Aype',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'remark',
@@ -41,6 +44,7 @@ const cols = [
     label: 'Remark',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'advertisement.total_view',
@@ -49,6 +53,7 @@ const cols = [
     label: 'View On Campaign',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'amount',
@@ -57,6 +62,7 @@ const cols = [
     label: 'Amount',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'status',
@@ -65,6 +71,7 @@ const cols = [
     label: 'Status',
     sort: false,
     showInFilter: true,
+    showInExcel:true,
   },
   {
     id: 'created_at',
@@ -73,6 +80,7 @@ const cols = [
     label: 'Created At',
     sort: false,
     showInFilter: false,
+    showInExcel:true,
   },
 ];
 
@@ -112,6 +120,9 @@ function CashbackList(props) {
             title="Cashback"
             //   action={"/apps/customer/form"}
             navigateBack={()=>{navigate(-1)}}
+            downloadExcel={true}
+              cols={cols}
+              downloadData={tableData?.data?.data} 
           />
         </>
       }

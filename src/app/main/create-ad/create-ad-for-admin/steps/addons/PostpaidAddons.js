@@ -3,6 +3,13 @@ import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+          event.preventDefault();
+        }
+      };
+    
+    
     return (
         <div className="mt-10">
             <div className="flex justify-between">
@@ -40,8 +47,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Quantity"
                             type="number"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             onChange={(e) => {
                                 field.onChange(e);
@@ -68,8 +79,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             type="number"
                             variant="outlined"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -97,8 +112,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             type="number"
                             variant="outlined"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -122,8 +141,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             variant="outlined"
                             disabled
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             value={value}
                             error={errors?.view_ad?.admin_fee || ""}
                             helperText={errors?.view_ad?.admin_fee?.message || ""}
@@ -140,8 +163,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
                             InputProps={{
-                                inputProps: { min: 0 }
-                              }}
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             type="number"
                             variant="outlined"
                             disabled
