@@ -27,7 +27,7 @@ function PrintingRequestForm() {
     const [samples, setSamples] = useState([])
     const [finalSamples, setFinalSamples] = useState([])
     const [loading, setLoading] = useState(false)
-    const [statusField,setStatus]=useState('');
+    const [statusField, setStatus] = useState('');
     const [showPreview, setShowPreview] = useState(false)
     const [previewData, setPreviewData] = useState(null)
     const [noDataFound, setNoDataFound] = useState(false)
@@ -62,7 +62,7 @@ function PrintingRequestForm() {
                 setValue("price", res?.data?.price)
                 setValue("description", res?.data?.description)
                 setValue("priting_color", { id: res?.data?.printing_color, label: res?.data?.printing_color })
-                setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
+                // setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
                 setValue("final_cost", res?.data?.final_cost)
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
                     setValue("isUploadSample", true)
@@ -85,11 +85,11 @@ function PrintingRequestForm() {
     }, [])
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     const onSubmit = (data) => {
         setLoading(true)
         const _payload = new FormData()
@@ -115,8 +115,8 @@ function PrintingRequestForm() {
             })
         }
 
-        if(data?.status?.id==='Cancel'){
-             _payload.delete('final_cost');
+        if (data?.status?.id === 'Cancel') {
+            _payload.delete('final_cost');
         }
         apiService.updatePrintingRequest(_payload).then(res => {
             if (res?.code == 200) {
@@ -363,30 +363,32 @@ function PrintingRequestForm() {
                                     )}
                                 />
 
-                                <Controller
-                                    name="final_cost"
-                                    defaultValue=""
-                                    control={control}
-                                    render={({ field }) => (
-                                        <TextField
-                                            {...field}
-                                            className="mx-4 mt-8 mb-16 w-full"
-                                            label="Final Cost"
-                                            type="number"
-                                            InputProps={{
-                                                inputProps: {
-                                                    min: 0,
-                                                    inputMode: 'numeric',
-                                                },
-                                                onKeyPress: handleKeyPress,
-                                            }}
-                                            variant="outlined"
-                                            disabled={statusField==='Accept'?true:(watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered' || watch("isCancelled")) ? true : false}
-                                            error={errors?.final_cost || ""}
-                                            helperText={errors?.final_cost?.message || ""}
-                                        />
-                                    )}
-                                />
+                                {watch("status")?.id != 'Cancel' && (
+                                    <Controller
+                                        name="final_cost"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field }) => (
+                                            <TextField
+                                                {...field}
+                                                className="mx-4 mt-8 mb-16 w-full"
+                                                label="Final Cost"
+                                                type="number"
+                                                InputProps={{
+                                                    inputProps: {
+                                                        min: 0,
+                                                        inputMode: 'numeric',
+                                                    },
+                                                    onKeyPress: handleKeyPress,
+                                                }}
+                                                variant="outlined"
+                                                disabled={statusField === 'Accept' ? true : (watch("isUploadSample") || watch("isFinalSample") || watch("status.id") == 'Final_Design_Uploaded' || watch("status.id") == 'Dispatched' || watch("status.id") == 'Delivered' || watch("isCancelled")) ? true : false}
+                                                error={errors?.final_cost || ""}
+                                                helperText={errors?.final_cost?.message || ""}
+                                            />
+                                        )}
+                                    />
+                                )}
                             </div>
 
                             <UploadSample
