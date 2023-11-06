@@ -152,7 +152,10 @@ function MainSidebar() {
             >
               <Tabs
                 value={tabValue}
-                onChange={(event, value) => setTabValue(value)}
+                onChange={(event, value) => {
+                  setTabValue(value)
+                  setSearchText("")
+                }}
                 indicatorColor="secondary"
                 textColor="secondary"
                 variant="scrollable"
