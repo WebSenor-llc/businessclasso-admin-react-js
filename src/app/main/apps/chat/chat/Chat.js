@@ -215,13 +215,9 @@ function Chat(props) {
                 <Typography color="inherit" className="text-16 font-semibold capitalize">
                   {activeContactData?.name}
                 </Typography>
-                <Typography color="GrayText" className="text-sm font-medium">
-                  {activeContactData?.email}
-                </Typography>
               </div>
             </div>
           </div>
-          {/* <ChatMoreMenu className="-mx-8" /> */}
         </Toolbar>
       </Box>
 

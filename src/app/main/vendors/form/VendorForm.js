@@ -80,13 +80,15 @@ function VendorForm() {
         setValue("status", { id: res?.status, label: res?.status })
         setValue("aadhar_no", res?.aadhar_no)
         setValue('username', res?.username)
-        setValue("dob", dayjs(res?.dob))
-        setValue('gender', res?.gender !== null  ? { id: gender?.id, label: gender?.id } : "")
-        setValue('religion', res?.religion !== null  ? { id: res?.religion, label: res?.religion } : "")
-        setValue('marital_status', res?.marital_status !== null  ? { id: res?.marital_status, label: res?.marital_status } : "")
-        setValue('language', res?.language !== null  ? { id: res?.language, label: res?.language } : "")
-        setValue('occupation', res?.occupation !== null  ? { id: res?.occupation, label: res?.occupation } : "")
-        setValue('qualification', res?.qualification !== null  ? { id: res?.qualification, label: res?.qualification } : "")
+        if (res?.dob) {
+          setValue("dob", dayjs(res?.dob))
+        }
+        setValue('gender', res?.gender !== null ? { id: gender?.id, label: gender?.id } : "")
+        setValue('religion', res?.religion !== null ? { id: res?.religion, label: res?.religion } : "")
+        setValue('marital_status', res?.marital_status !== null ? { id: res?.marital_status, label: res?.marital_status } : "")
+        setValue('language', res?.language !== null ? { id: res?.language, label: res?.language } : "")
+        setValue('occupation', res?.occupation !== null ? { id: res?.occupation, label: res?.occupation } : "")
+        setValue('qualification', res?.qualification !== null ? { id: res?.qualification, label: res?.qualification } : "")
         setlink(res.profile_src);
       })
       .catch(error => console.log(error))
@@ -104,7 +106,7 @@ function VendorForm() {
 
   const getMetadata = async () => {
     try {
-      for (const option of ['qualification','religion','gender','occupation','income_group']) {
+      for (const option of ['qualification', 'religion', 'gender', 'occupation', 'income_group']) {
         const res = await apiService.getMetaCategory(option);
         if (res?.data?.status === 200) {
           const temp = []
@@ -174,7 +176,7 @@ function VendorForm() {
     const _form = new FormData()
     _form.append("whatsapp_mobile", data?.mobile);
     for (const key in data) {
-      if (key == 'status' || key == 'area'||key==='qualification'||key==='gender'||key==='occupation'||key==='marital_status'||key==='language'||key==='religion') {
+      if (key == 'status' || key == 'area' || key === 'qualification' || key === 'gender' || key === 'occupation' || key === 'marital_status' || key === 'language' || key === 'religion') {
         _form.append(key, data[key]?.id)
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])
@@ -262,11 +264,11 @@ function VendorForm() {
                     <BasicInformation metaData={metaData} control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
                   </div>
 
-                {/*   <div className={tabValue !== 1 ? "hidden" : ""}>
+                  {/*   <div className={tabValue !== 1 ? "hidden" : ""}>
                     <AddressInformation areaOptions={areaOptions} control={control} errors={errors} handleSelectArea={handleSelectArea} handleSearchLocation={handleSearchLocation} setValue={setValue} />
                   </div> */}
 
-                 {/*  <div className={tabValue !== 2 ? "hidden" : ""}>
+                  {/*  <div className={tabValue !== 2 ? "hidden" : ""}>
                     <div className="m-10">
                       <FuseWebCam onCaptureImage={onCaptureImage} />
                     </div>

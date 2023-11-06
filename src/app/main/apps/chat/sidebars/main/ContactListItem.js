@@ -45,18 +45,18 @@ function ContactListItem(props) {
           secondary: 'truncate',
         }}
         primary={contact?.name + ` #${contact?.session?.item_id}`}
-        secondary={contact?.email}
+        // secondary={contact?.email}
       />
 
       {/* {contact?.contactId && ( */}
       <div className="flex flex-col justify-center items-end">
         {/* {contact?.lastMessageAt && ( */}
-        <Typography
+        {/* <Typography
           className="whitespace-nowrap mb-8 font-medium text-12"
           color="text.secondary"
         >
           {format(new Date(), 'PP')}
-        </Typography>
+        </Typography> */}
         {/* )} */}
         <div className="items-center">
           {contact?.muted && (
@@ -64,7 +64,7 @@ function ContactListItem(props) {
               heroicons-solid:volume-off
             </FuseSvgIcon>
           )}
-          {Boolean(contact?.unreadCount) && (
+          {Boolean(contact?.session?.unreadCount) && (
             <Box
               sx={{
                 backgroundColor: 'secondary.main',
@@ -72,7 +72,7 @@ function ContactListItem(props) {
               }}
               className="flex items-center justify-center min-w-20 h-20 rounded-full font-medium text-10 text-center"
             >
-              {contact?.unreadCount}
+              {contact?.session?.unreadCount}
             </Box>
           )}
         </div>

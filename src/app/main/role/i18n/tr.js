@@ -1,8 +1,8 @@
 const locale = {
-  ROLES:"",
-  GOBACK:"",
-  EXPORTCSV:"",
-  DOWNLOADREPORT:""
+  ROLES: "ROLES",
+  GOBACK: "GOBACK",
+  EXPORTCSV: "EXPORTCSV",
+  DOWNLOADREPORT: "DOWNLOADREPORT",
 };
 
 export default locale;

@@ -76,7 +76,7 @@ function DashboardAppHeader(props) {
             onClick={()=>{navigate('apps/chat')}}
             startIcon={<FuseSvgIcon size={20}>heroicons-solid:mail</FuseSvgIcon>}
           >
-            Messages
+            My Chats
           </Button>
          {/* <Button
             className="whitespace-nowrap"

@@ -142,7 +142,7 @@ function getSuggestions(value, data) {
 
   return inputLength === 0
     ? []
-    : data.filter((suggestion) => {
+    : data?.filter((suggestion) => {
         const keep = count < 10 && match(suggestion.title, inputValue).length > 0;
 
         if (keep) {
@@ -363,10 +363,10 @@ function FuseSearch(props) {
             </div>
           </Tooltip>
 
-          {state.opened && (
+          {!state.opened && (
             <ClickAwayListener onClickAway={handleClickAway}>
-              <Paper className="absolute left-0 right-0 top-0 h-full z-9999 shadow-0" square>
-                <div className="flex items-center w-full h-full" ref={popperNode}>
+              <Paper className="absolute w-[50%] my-0 py-[4px] mx-auto left-0 right-0 top-0 h-full shadow-0" square>
+                <div className="flex items-center border-2 rounded-md w-full h-full" ref={popperNode}>
                   <Autosuggest
                     {...autosuggestProps}
                     inputProps={{
@@ -376,7 +376,7 @@ function FuseSearch(props) {
                       InputLabelProps: {
                         shrink: true,
                       },
-                      autoFocus: true,
+                      // autoFocus: true,
                     }}
                     theme={{
                       container: 'flex flex-1 w-full',
@@ -408,9 +408,9 @@ function FuseSearch(props) {
                       </Popper>
                     )}
                   />
-                  <IconButton onClick={hideSearch} className="mx-8" size="large">
+                  {/* <IconButton onClick={hideSearch} className="mx-8" size="large">
                     <FuseSvgIcon>heroicons-outline:x</FuseSvgIcon>
-                  </IconButton>
+                  </IconButton> */}
                 </div>
               </Paper>
             </ClickAwayListener>

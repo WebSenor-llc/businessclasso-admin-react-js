@@ -86,7 +86,9 @@ function CustomerForm() {
         setValue("ifsc_code", res?.bank_detail?.ifsc_code)
         setValue("pancard_no", res?.pancard_no)
         setValue("aadhar_no", res?.aadhar_no)
-        setValue("dob", dayjs(res?.dob))
+        if (res?.dob) {
+          setValue("dob", dayjs(res?.dob))
+        }
         setlink(res.profile_src);
       })
       .catch(error => console.log(error))
@@ -228,6 +230,7 @@ function CustomerForm() {
             handleSubmit={handleSubmit}
             redirectUrl={"/apps/customer/list"}
             title={"Customer"}
+            disabled={Object.keys(errors)?.length > 0 ? true : false}
             id={customer_id}
           />
         }

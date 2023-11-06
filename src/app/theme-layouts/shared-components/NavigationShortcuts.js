@@ -18,7 +18,7 @@ function NavigationShortcuts(props) {
     <FuseShortcuts
       className={className}
       variant={variant}
-      // navigation={navigation}
+      navigation={navigation}
       shortcuts={shortcuts}
       onChange={handleShortcutsChange}
     />

@@ -5,18 +5,18 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { motion } from 'framer-motion';
 import { useContext, useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Box from '@mui/material/Box';
 import { lighten } from '@mui/material/styles';
 import ContactListItem from './ContactListItem';
-import { selectChats } from '../../store/chatsSlice';
 import ContactAvatar from '../../ContactAvatar';
-import MainSidebarMoreMenu from './MainSidebarMoreMenu';
 import { ChatAppContext } from '../../ChatApp';
 import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
+import { Tab, Tabs } from '@mui/material';
+import FuseUtils from '@fuse/utils/FuseUtils';
 
 const container = {
   show: {
@@ -37,16 +37,32 @@ function MainSidebar() {
   const [searchText, setSearchText] = useState('');
   const { user } = useSelector((state) => state.auth)
   const { setUserSidebarOpen } = useContext(ChatAppContext);
+  const [adDesignList, setAdDesignList] = useState([])
+  const [printRequestList, setPrintRequestList] = useState([])
+  const [supportChatList, setSupportChatList] = useState([])
+  const [tabValue, setTabValue] = useState(0);
 
   const getChatListData = () => {
     setLoading(true)
     apiService.getConversations().then(res => {
       if (res?.data) {
-        setChatList(res?.data)
+        const tempAdDesign = []
+        const tempPrintRequest = []
+        const tempSupportChat = []
+        res?.data?.forEach((item) => {
+          if (item?.session?.type == 'printing_request') {
+            tempPrintRequest.push(item)
+          } else if (item?.session?.type == 'ads_design_request') {
+            tempAdDesign.push(item)
+          } else {
+            tempSupportChat.push(item)
+          }
+        })
+        setAdDesignList(tempAdDesign)
+        setPrintRequestList(tempPrintRequest)
+        setSupportChatList(tempSupportChat)
       }
-    })
-      .catch(error => console.log(error))
-      .finally(() => setLoading(false))
+    }).catch(error => console.log(error)).finally(() => setLoading(false))
   }
 
   useEffect(() => {
@@ -118,30 +134,61 @@ function MainSidebar() {
               initial="hidden"
               animate="show"
             >
-              {chatList?.length > 0 && (
-                <motion.div variants={item}>
-                  <Typography className="font-medium text-20 px-32 py-24" color="secondary.main">
-                    Chats
-                  </Typography>
-                </motion.div>
-              )}
+              <Tabs
+                value={tabValue}
+                onChange={(event, value) => setTabValue(value)}
+                indicatorColor="secondary"
+                textColor="secondary"
+                variant="scrollable"
+                scrollButtons="auto"
+                classes={{ root: "w-full h-64 border-b-1" }}
+              >
+                <Tab className="h-64" label="Request Ad Design" />
+                <Tab className="h-64" label="Printing Request" />
+                <Tab className="h-64" label="Support" />
+              </Tabs>
+            </motion.div>
 
-              {chatList?.map((contact, index) => (
+            <motion.div
+              className="flex flex-col shrink-0"
+              variants={container}
+              initial="hidden"
+              animate="show"
+            >
+              {tabValue == 0 && (
+                adDesignList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
-                    <div className={clsx(chatList.length !== index + 1 && 'border-b-1')}>
-                      <ContactListItem
-                        chat
-                        contact={contact}
-                        // onContactClick={(contactId) => dispatch(getChat(contactId))}
-                      />
+                    <div className={clsx(adDesignList.length !== index + 1 && 'border-b-1')}>
+                      <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                ))}
+                ))
+              )}
+
+              {tabValue == 1 && (
+                printRequestList?.map((contact, index) => (
+                  <motion.div variants={item} key={index}>
+                    <div className={clsx(printRequestList.length !== index + 1 && 'border-b-1')}>
+                      <ContactListItem chat contact={contact} />
+                    </div>
+                  </motion.div>
+                ))
+              )}
+
+              {tabValue == 1 && (
+                supportChatList?.map((contact, index) => (
+                  <motion.div variants={item} key={index}>
+                    <div className={clsx(supportChatList.length !== index + 1 && 'border-b-1')}>
+                      <ContactListItem chat contact={contact} />
+                    </div>
+                  </motion.div>
+                ))
+              )}
             </motion.div>
           </List>
-        </FuseScrollbars >
+        </FuseScrollbars>
       )}
-    </div >
+    </div>
   );
 }
 

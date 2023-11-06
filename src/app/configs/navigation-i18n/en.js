@@ -49,8 +49,7 @@ const locale = {
   MANAGEADVERTISEMENTS:"Manage Advertisements",
   OTHERSERVICES:"Other Services",
   MANAGEAPPSETTINGS:"Manage App Settings",
-
-
+  MYCHATS: 'My Chats'
 };
 
 export default locale;
