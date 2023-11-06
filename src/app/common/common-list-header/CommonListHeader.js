@@ -53,7 +53,13 @@ function CommonListHeader(props) {
             if(child.id.includes('.')){
               let first=child.id.split('.');
               if(first.length===2){
-              final.push(ele[first[0]][first[1]])}
+                console.log(ele[first[0]])
+                if(ele[first[0]]&&ele[first[0]][first[1]])
+             { final.push(ele[first[0]][first[1]])
+            }else{
+              final.push('')
+            }
+          }
             }else if(child.id.includes('created')){
               final.push(moment(ele[child.id]).format('DD-MM-YYYY'))  
             }else{

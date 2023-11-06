@@ -11,7 +11,6 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
         }
       };
     
-    
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller

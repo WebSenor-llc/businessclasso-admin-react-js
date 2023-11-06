@@ -4,6 +4,7 @@ export const CustomerSchema = yup.object({
     customer_id: yup.string(),
     name: yup.string().required("Name is required."),
     email: yup.string().email("Enter valid email.").required("Email is required."),
+    dob: yup.string().required("Date of Birth is required."),
     mobile: yup.string().required("Monile is required.").min(10, "Mobile should be 10 digit").max(10, "Mobile should be 10 digit."),
     status: yup.object().shape({ id: yup.string().required("Status is required."), label: yup.string().required("Status is required.") }),
     password: yup.string().when("customer_id", {

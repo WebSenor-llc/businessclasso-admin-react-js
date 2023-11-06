@@ -3,6 +3,7 @@ import * as yup from "yup"
 export const VendorSchema = yup.object({
     vendor_id: yup.string(),
     name: yup.string().required("Name is required."),
+    dob: yup.string().required("Date of birth is required."),
     username:yup.string().required('User Name is required'),
     email: yup.string().email("Enter valid email.").required("Email is required."),
     mobile: yup.string().required("Monile is required.").min(10, "Mobile should be 10 digit").max(10, "Mobile should be 10 digit."),

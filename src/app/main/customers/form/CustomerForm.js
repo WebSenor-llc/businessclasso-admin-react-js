@@ -20,6 +20,7 @@ import BasicInformation from "./tabs/BasicInformation";
 import AddressInformation from "./tabs/AddressInformation";
 import BankInformation from "./tabs/BankInformation";
 import KYCInformation from "./tabs/KYCInformation";
+import clsx from "clsx";
 
 const defaultValues = {
   status: { id: "Active", label: "Active" },
@@ -57,14 +58,14 @@ function CustomerForm() {
         if (!res) {
           setNoDataFound(true)
         }
-        if(res?.address?.pincode){
+        if (res?.address?.pincode) {
           fetchLocations(res?.address?.pincode);
         }
         setValue("name", res?.name)
         setValue("username", res?.username)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
-        setValue('area',res?.address!==null&&res?.address?.area!==null?{id:res?.address?.area,label:res?.address?.area}:"")
+        setValue('area', res?.address !== null && res?.address?.area !== null ? { id: res?.address?.area, label: res?.address?.area } : "")
         setValue("status", { id: res?.status, label: res?.status })
         setValue("pincode", res?.address?.pincode || "");
         setValue("country", res?.address?.country || "");
@@ -79,8 +80,8 @@ function CustomerForm() {
         setValue("street_no", res?.address?.street_no || "");
         setValue("bank_name", res?.bank_detail?.bank_name)
         setValue("account_number", res?.bank_detail?.account_number)
-        setValue('occupation', res?.occupation !== null  ? { id: res?.occupation, label: res?.occupation } : "")
-        setValue('religion', res?.religion !== null  ? { id: res?.religion, label: res?.religion } : "")
+        setValue('occupation', res?.occupation !== null ? { id: res?.occupation, label: res?.occupation } : "")
+        setValue('religion', res?.religion !== null ? { id: res?.religion, label: res?.religion } : "")
         setValue("account_holder_name", res?.bank_detail?.account_holder_name)
         setValue("ifsc_code", res?.bank_detail?.ifsc_code)
         setValue("pancard_no", res?.pancard_no)
@@ -144,7 +145,7 @@ function CustomerForm() {
 
   const getMetadata = async () => {
     try {
-      for (const option of ['religion','occupation']) {
+      for (const option of ['religion', 'occupation']) {
         const res = await apiService.getMetaCategory(option);
         if (res?.data?.status === 200) {
           const temp = []
@@ -173,14 +174,14 @@ function CustomerForm() {
     _form.append("whatsapp_mobile", data?.mobile);
 
     for (const key in data) {
-      if (key == 'status' || key == 'area'||key==='religion'||key==='occupation') {
+      if (key == 'status' || key == 'area' || key === 'religion' || key === 'occupation') {
         _form.append(key, data[key]?.id)
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])
       } else if (key == 'dob') {
         _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
-      }else if(key==='username'){
-        if(!customer_id){
+      } else if (key === 'username') {
+        if (!customer_id) {
           _form.append(key, data[key])
         }
       } else {
@@ -245,8 +246,13 @@ function CustomerForm() {
                 scrollButtons="auto"
                 classes={{ root: "w-full h-64 border-b-1" }}
               >
-                <Tab className="h-64" label="Basic Information" />
-                <Tab className="h-64" label="Address Information" />
+                <Tab className={clsx(
+                  "h-64", (errors?.name || errors?.email || errors?.mobile || errors?.password
+                    || errors?.password_confirmation || errors?.dob) && "text-red-600"
+                )} label="Basic Information" />
+                <Tab className={clsx(
+                  "h-64", (errors?.pincode || errors?.area?.id || errors?.tehsil || errors?.ward_no) && "text-red-600"
+                )} label="Address Information" />
                 <Tab className="h-64" label="Avatar" />
                 <Tab className="h-64" label="Bank Information" />
                 <Tab className="h-64" label="KYC Information" />

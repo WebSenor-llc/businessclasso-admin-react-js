@@ -62,7 +62,7 @@ export default function AdminUserForm(props) {
     area: { id: '', name: '' },
     country: '',
     city: '',
-    is_admin:0,
+    is_admin: 0,
   });
 
   const getRoles = () => {
@@ -126,7 +126,7 @@ export default function AdminUserForm(props) {
           if (!res?.data) {
             setNoDataFound(true);
           }
-                    setForm({
+          setForm({
             name: res?.data?.name,
             username: res?.data?.username,
             email: res?.data?.email,
@@ -135,7 +135,7 @@ export default function AdminUserForm(props) {
               id: res?.data?.user_roles[0]?.name || '',
               name: res?.data?.user_roles[0]?.title || '',
             },
-            is_admin:res?.data?.user_roles[0]?.is_admin || '',
+            is_admin: res?.data?.user_roles[0]?.is_admin || '',
             profile_image: res?.data?.profile_src,
             pincode: res?.data?.pincode,
             state: res?.data?.state || '',
@@ -282,7 +282,7 @@ export default function AdminUserForm(props) {
 
   function checkError() {
     let hasErrors = false;
-    console.log('errrrorr check',form)
+    console.log('errrrorr check', form)
     if (form.role.name) {
       const updatedErrors = { ...errors };
       delete updatedErrors.role;
@@ -340,7 +340,7 @@ export default function AdminUserForm(props) {
       }
     }
     // _form.append('username', 'WS-Vimal');
-   
+
     if (valid) {
       if (user_id && user_id !== undefined) {
         _form.append('_method', 'PUT');
@@ -414,127 +414,129 @@ export default function AdminUserForm(props) {
             <div className="p-16 sm:p-24 ">
               <Formsy onValidSubmit={handleSubmit} className=" w-full">
                 <div className={'grid gap-24 grid-cols-3'}>
-                <div className='px-10'>
-                  <div className="m-10">
-                    <FuseWebCam onCaptureImage={onCaptureImage} />
-                  </div>
-                  <div className="grid grid-cols-1">
-                    <FuseUploadAvatar
-                      name="profile_image"
-                      value={link || form?.profile_image}
-                      src={link || form?.profile_image}
-                      onFileChange={changeImage}
-                      required
-                      serverError={errors?.link}
-                    />
-                  </div>
-                </div>
-                
-                <div className='col-span-2 mt-48'>
-                <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="name"
-                      label="Name"
-                      value={form?.name}
-                      variant="outlined"
-                      required
-                      onChange={handleChange}
-                      serverError={errors?.name}
-                    />
-
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="email"
-                      label="Email"
-                      value={form?.email}
-                      variant="outlined"
-                      onChange={handleChange}
-                      serverError={errors?.email}
-                      disabled={form?.is_admin===1?true:false}
-                      required
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="text"
-                      name="username"
-                      label="User Name"
-                      value={form?.username}
-                      variant="outlined"
-                      serverError={errors?.username}
-                      required
-                      onChange={handleChange}
-                    />
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      type="number"
-                      name="mobile"
-                      label="Mobile"
-                      InputProps={{
-                        inputProps: {
-                          min: 0,
-                          inputMode: 'numeric',
-                        },
-                        onKeyPress: handleKeyPress,
-                      }}
-                      value={form?.mobile}
-                      variant="outlined"
-                      serverError={errors?.mobile}
-                      // required
-                      onChange={handleChange}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16 "
-                      serverError={errors?.password}
-                      // required={user_id ? false : true}
-                      label="Password"
-                      id="password"
-                      type="password"
-                      name="password"
-                      value={form?.password}
-                      onChange={handleChange}
-                      variant="outlined"
-                    />
-                    <TextFieldFormsy
-                      className="mx-4 mt-8 mb-16"
-                      label="Confirm Password"
-                      // required={user_id ? false : true}
-                      name="password_confirmation"
-                      type="password"
-                      value={form?.password_confirmation}
-                      onChange={handleChange}
-                      variant="outlined"
-                      serverError={errors?.password_confirmation}
-                    />
-                  </div>
-                  <div className="grid gap-10 lg:grid-cols-2">
-                    {roles?.length > 0 && (
-                      <FuseAutoCompleteFormsy
-                        label="Role Type"
-                        disabled={form.role.name === 'Agent'||form?.is_admin===1}
-                        className="mx-4 mt-8 mb-20"
-                        name="role"
-                        options={roles}
-                        variant="outlined"
-                        value={form?.role}
-                        serverError={errors?.role}
+                  <div className='px-10'>
+                    <div className="m-10">
+                      <FuseWebCam onCaptureImage={onCaptureImage} />
+                    </div>
+                    <div className="grid grid-cols-1">
+                      <FuseUploadAvatar
+                        name="profile_image"
+                        value={link || form?.profile_image}
+                        src={link || form?.profile_image}
+                        onFileChange={changeImage}
                         required
-                        onSelectValueChange={onPropsReceiveChange}
+                        serverError={errors?.link}
                       />
-                    )}
+                    </div>
+                  </div>
+
+                  <div className='col-span-2 mt-48'>
+                    <div className="grid gap-10 lg:grid-cols-2">
+                      <TextFieldFormsy
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        name="name"
+                        label="Name"
+                        value={form?.name}
+                        variant="outlined"
+                        required
+                        onChange={handleChange}
+                        serverError={errors?.name}
+                      />
+
+                      <TextFieldFormsy
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        name="email"
+                        label="Email"
+                        value={form?.email}
+                        variant="outlined"
+                        onChange={handleChange}
+                        serverError={errors?.email}
+                        disabled={form?.is_admin === 1 ? true : false}
+                        required
+                      />
+                    </div>
+                    <div className="grid gap-10 lg:grid-cols-2">
+                      {!user_id && (
+                        <TextFieldFormsy
+                          className="mx-4 mt-8 mb-16"
+                          type="text"
+                          name="username"
+                          label="User Name"
+                          value={form?.username}
+                          variant="outlined"
+                          serverError={errors?.username}
+                          required
+                          onChange={handleChange}
+                        />
+                      )}
+                      <TextFieldFormsy
+                        className="mx-4 mt-8 mb-16"
+                        type="number"
+                        name="mobile"
+                        label="Mobile"
+                        InputProps={{
+                          inputProps: {
+                            min: 0,
+                            inputMode: 'numeric',
+                          },
+                          onKeyPress: handleKeyPress,
+                        }}
+                        value={form?.mobile}
+                        variant="outlined"
+                        serverError={errors?.mobile}
+                        // required
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="grid gap-10 lg:grid-cols-2">
+                      <TextFieldFormsy
+                        className="mx-4 mt-8 mb-16 "
+                        serverError={errors?.password}
+                        // required={user_id ? false : true}
+                        label="Password"
+                        id="password"
+                        type="password"
+                        name="password"
+                        value={form?.password}
+                        onChange={handleChange}
+                        variant="outlined"
+                      />
+                      <TextFieldFormsy
+                        className="mx-4 mt-8 mb-16"
+                        label="Confirm Password"
+                        // required={user_id ? false : true}
+                        name="password_confirmation"
+                        type="password"
+                        value={form?.password_confirmation}
+                        onChange={handleChange}
+                        variant="outlined"
+                        serverError={errors?.password_confirmation}
+                      />
+                    </div>
+                    <div className="grid gap-10 lg:grid-cols-2">
+                      {roles?.length > 0 && (
+                        <FuseAutoCompleteFormsy
+                          label="Role Type"
+                          disabled={form.role.name === 'Agent' || form?.is_admin === 1}
+                          className="mx-4 mt-8 mb-20"
+                          name="role"
+                          options={roles}
+                          variant="outlined"
+                          value={form?.role}
+                          serverError={errors?.role}
+                          required
+                          onSelectValueChange={onPropsReceiveChange}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
-                </div>
 
-              
 
-                
+
+
               </Formsy>
             </div>
           </>

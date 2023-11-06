@@ -74,7 +74,6 @@ function VendorForm() {
         if (res?.address?.pincode !== "") {
           fetchLocations(res?.address?.pincode)
         }
-        console.log(res,'res')
         setValue("name", res?.name)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
@@ -82,7 +81,7 @@ function VendorForm() {
         setValue("aadhar_no", res?.aadhar_no)
         setValue('username', res?.username)
         setValue("dob", dayjs(res?.dob))
-        setValue('gender', res?.gender !== null  ? { id: res?.gender, label: res?.gender } : "")
+        setValue('gender', res?.gender !== null  ? { id: gender?.id, label: gender?.id } : "")
         setValue('religion', res?.religion !== null  ? { id: res?.religion, label: res?.religion } : "")
         setValue('marital_status', res?.marital_status !== null  ? { id: res?.marital_status, label: res?.marital_status } : "")
         setValue('language', res?.language !== null  ? { id: res?.language, label: res?.language } : "")
@@ -215,8 +214,6 @@ function VendorForm() {
         .finally(() => setLoading(false));
     }
   }
-
-  console.log(errors)
 
   return noDataFound ? (
     <FuseNoDataFound title={"Data"} />
