@@ -366,17 +366,21 @@ function FuseSearch(props) {
           {!state.opened && (
             <ClickAwayListener onClickAway={handleClickAway}>
               <Paper className="absolute w-[50%] my-0 py-[4px] mx-auto left-0 right-0 top-0 h-full shadow-0" square>
-                <div className="flex items-center border-2 rounded-md w-full h-full" ref={popperNode}>
+                <div className="flex items-center rounded-lg w-full h-full" ref={popperNode}>
                   <Autosuggest
                     {...autosuggestProps}
                     inputProps={{
                       placeholder: props.placeholder,
                       value: state.searchText,
                       onChange: handleChange,
+                      style: {
+                        backgroundColor: '#edeff3',
+                        color: 'white',
+                        borderRadius: '20px'
+                      },
                       InputLabelProps: {
                         shrink: true,
                       },
-                      // autoFocus: true,
                     }}
                     theme={{
                       container: 'flex flex-1 w-full',
@@ -433,7 +437,7 @@ FuseSearch.defaultProps = {
     </IconButton>
   ),
   variant: 'full',
-  placeholder: 'Search',
+  placeholder: 'Search for an app or page',
   noResults: 'No results..',
 };
 

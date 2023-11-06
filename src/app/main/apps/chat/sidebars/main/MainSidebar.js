@@ -32,7 +32,6 @@ const item = {
 };
 
 function MainSidebar() {
-  const [chatList, setChatList] = useState([])
   const [loading, setLoading] = useState(false)
   const [searchText, setSearchText] = useState('');
   const { user } = useSelector((state) => state.auth)
@@ -73,6 +72,24 @@ function MainSidebar() {
     setSearchText(event.target.value);
   }
 
+  const filteredAdDesignList = useMemo(() => {
+    return adDesignList?.filter(contact =>
+      contact?.name?.toLowerCase().includes(searchText?.toLowerCase())
+    )
+  }, [searchText, adDesignList])
+
+  const filteredPrintRequestList = useMemo(() => {
+    return printRequestList?.filter(contact =>
+      contact?.name?.toLowerCase().includes(searchText?.toLocaleLowerCase())
+    )
+  })
+
+  const filteredSupportChatList = useMemo(() => {
+    return supportChatList?.filter(contact =>
+      contact?.name?.toLowerCase().includes(searchText?.toLocaleLowerCase())
+    )
+  })
+
   return (
     <div className="flex flex-col flex-auto h-full">
       <Box
@@ -98,7 +115,6 @@ function MainSidebar() {
             </div>
           )}
         </div>
-
         {useMemo(
           () => (
             <Paper className="flex p-4 items-center w-full px-16 py-4 border-1 h-40 rounded-full shadow-none">
@@ -148,7 +164,6 @@ function MainSidebar() {
                 <Tab className="h-64" label="Support" />
               </Tabs>
             </motion.div>
-
             <motion.div
               className="flex flex-col shrink-0"
               variants={container}
@@ -156,29 +171,27 @@ function MainSidebar() {
               animate="show"
             >
               {tabValue == 0 && (
-                adDesignList?.map((contact, index) => (
+                filteredAdDesignList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
-                    <div className={clsx(adDesignList.length !== index + 1 && 'border-b-1')}>
+                    <div className={clsx(filteredAdDesignList?.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
                 ))
               )}
-
               {tabValue == 1 && (
-                printRequestList?.map((contact, index) => (
+                filteredPrintRequestList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
-                    <div className={clsx(printRequestList.length !== index + 1 && 'border-b-1')}>
+                    <div className={clsx(filteredPrintRequestList?.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
                 ))
               )}
-
               {tabValue == 1 && (
-                supportChatList?.map((contact, index) => (
+                filteredSupportChatList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
-                    <div className={clsx(supportChatList.length !== index + 1 && 'border-b-1')}>
+                    <div className={clsx(filteredSupportChatList?.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
