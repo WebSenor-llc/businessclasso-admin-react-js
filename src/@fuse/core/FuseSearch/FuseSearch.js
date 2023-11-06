@@ -365,7 +365,7 @@ function FuseSearch(props) {
 
           {!state.opened && (
             <ClickAwayListener onClickAway={handleClickAway}>
-              <Paper className="absolute w-[50%] my-0 py-[4px] mx-auto left-0 right-0 top-0 h-full shadow-0" square>
+              <Paper className="absolute w-[30%] my-0 py-[4px] mx-auto left-0 right-0 top-0 h-full shadow-0" square>
                 <div className="flex items-center rounded-lg w-full h-full" ref={popperNode}>
                   <Autosuggest
                     {...autosuggestProps}

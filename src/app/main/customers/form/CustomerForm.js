@@ -230,7 +230,6 @@ function CustomerForm() {
             handleSubmit={handleSubmit}
             redirectUrl={"/apps/customer/list"}
             title={"Customer"}
-            disabled={Object.keys(errors)?.length > 0 ? true : false}
             id={customer_id}
           />
         }

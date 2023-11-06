@@ -141,9 +141,17 @@ function Chat(props) {
     getChatData()
   }, [contactId])
 
+  function focusOnLastMessage() {
+    const chatContainer = document.getElementById('chat-container'); // Get the chat container by its id
+    if (chatContainer) {
+      chatContainer.scrollTop = chatContainer.scrollHeight; // Scroll to the bottom
+    }
+  }
+
   useEffect(() => {
     if (chats) {
-      setTimeout(scrollToBottom);
+      // setTimeout(scrollToBottom);
+      focusOnLastMessage()
     }
   }, [chats]);
 
@@ -232,7 +240,7 @@ function Chat(props) {
               activeContactData={activeContactData}
             />
           ) : (
-            <div ref={chatRef} className="flex flex-1 flex-col overflow-y-auto">
+            <div ref={chatRef} className="flex flex-1 flex-col overflow-y-auto" id="chat-container">
               {chats?.length > 0 && (
                 <div className="flex flex-col pt-16 px-16 pb-40">
                   {chats?.map((item, i) => {
@@ -255,6 +263,12 @@ function Chat(props) {
                               <ImageVideoMessage data={item} />
                             )}
                         </div>
+                        <Typography
+                          className={clsx('w-full text-sm mb-5', item?.user?._id == user?.data?.id ? "flex justify-end" : "")}
+                          color="text.secondary"
+                        >
+                          {item?.send_at}
+                        </Typography>
                       </StyledMessageRow>
                     );
                   })}
