@@ -351,7 +351,7 @@ function FuseSearch(props) {
     case 'full': {
       return (
         <Root className={clsx('flex', props.className)}>
-          <Tooltip title="Click to search" placement="bottom">
+          {/* <Tooltip title="Click to search" placement="bottom">
             <div
               onClick={showSearch}
               onKeyDown={showSearch}
@@ -361,7 +361,7 @@ function FuseSearch(props) {
             >
               {props.trigger}
             </div>
-          </Tooltip>
+          </Tooltip> */}
 
           {!state.opened && (
             <ClickAwayListener onClickAway={handleClickAway}>
@@ -376,7 +376,7 @@ function FuseSearch(props) {
                       style: {
                         backgroundColor: '#edeff3',
                         color: 'white',
-                        borderRadius: '20px'
+                        borderRadius: '20px',
                       },
                       InputLabelProps: {
                         shrink: true,

@@ -176,9 +176,9 @@ function MetaCategoryList() {
             resource={`meta-category?parent_type=parent`}
             advanceSearch={searchedValue}
             isRefresh={refreshTable}
-            deleteMethod="DELETE"
+            // deleteMethod="DELETE"
             resetRefresh={setRefreshTable}
-            isDeletable={true}
+            // isDeletable={true}
             editRoleAction={
               <Button
                 size="small"
