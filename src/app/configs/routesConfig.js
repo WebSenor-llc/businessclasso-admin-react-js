@@ -7,11 +7,12 @@ import SignUpConfig from '../main/sign-up/SignUpConfig';
 import SignOutConfig from '../main/sign-out/SignOutConfig';
 import dashboardsConfigs from '../main/dashboards/dashboardsConfigs';
 import appsConfigs from '../main/apps/appsConfigs';
+import pagesConfigs from '../main/pages/pagesConfig';
 
 const routeConfigs = [
   ...appsConfigs,
   ...dashboardsConfigs,
-  
+  ...pagesConfigs,
   SignOutConfig,
   SignInConfig,
   SignUpConfig,

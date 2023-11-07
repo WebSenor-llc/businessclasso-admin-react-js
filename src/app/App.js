@@ -23,6 +23,7 @@ import { AuthProvider } from './auth/AuthContext';
 import OneSignal from 'react-onesignal';
 import AppConfig from 'src/utils/appConfig';
 import { useEffect } from 'react';
+import store from './store';
 
 
 // import axios from 'axios';
@@ -48,12 +49,13 @@ const emotionCacheOptions = {
 
 const App = () => {
   const user = useSelector(selectUser);
+  const { userConfig } = store.getState()
   const langDirection = useSelector(selectCurrentLanguageDirection);
   const mainTheme = useSelector(selectMainTheme);
 
   const runOneSignal = async () => {
     await OneSignal.init({
-      appId: AppConfig.oneSignalAppId,
+      appId: userConfig?.data?.ONESIGNAL_APPID || AppConfig.oneSignalAppId,
       allowLocalhostAsSecureOrigin: true
     });
     OneSignal.Slidedown.promptPush()
