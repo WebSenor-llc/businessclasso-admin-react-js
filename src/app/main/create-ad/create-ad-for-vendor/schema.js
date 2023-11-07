@@ -8,8 +8,8 @@ export const CreateAdForVendorSchema = yup.object().shape({
     label: yup.string().required("Partner is required."),
   }),
   store_id: yup.object().shape({
-    id: yup.string().required("Store is required."),
-    label: yup.string().required("Store is required."),
+    id: yup.string().required("Business is required."),
+    label: yup.string().required("Business is required."),
   }),
   ad_type: yup.object().shape({
     id: yup.string().required("Ad Type is required."),

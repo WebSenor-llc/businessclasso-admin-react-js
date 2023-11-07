@@ -359,7 +359,7 @@ function VendorStoreForm() {
           if (res.code === 200) {
             navigate(-1);
             store.dispatch(showMessage({
-              message: "Store Updated Successfully",
+              message: "Business Updated Successfully",
               variant: "success",
             }))
           }
@@ -373,7 +373,7 @@ function VendorStoreForm() {
           if (res.code === 200) {
             navigate(-1);
             store.dispatch(showMessage({
-              message: "Store Created Successfully",
+              message: "Business Created Successfully",
               variant: "success",
             }))
           }
@@ -423,7 +423,7 @@ function VendorStoreForm() {
         }}
         header={
           <CommonFormHeader
-            title={"Store"}
+            title={"Business"}
             hideSaveButton={true}
             id={store_id}
             navigateBack={handleNavigateBack}

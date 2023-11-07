@@ -36,7 +36,7 @@ const cols = [
         id: "store_id",
         align: "left",
         disablePadding: false,
-        label: "Store Id",
+        label: "Business Id",
         sort: false,
         showInFilter: true,
     },

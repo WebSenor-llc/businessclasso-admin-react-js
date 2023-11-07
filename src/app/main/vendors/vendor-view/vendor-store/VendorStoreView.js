@@ -48,7 +48,7 @@ function VendorStoreView() {
   useEffect(() => {
     getStoreDetails();
   }, []);
-console.log(storeData)
+  console.log(storeData)
   return (
     <FusePageCarded
       classes={{
@@ -162,7 +162,7 @@ console.log(storeData)
                                 Monthly Turnover
                               </Typography>
                               <Typography>
-                                {storeData?.monthly_turnover.length>0?storeData?.monthly_turnover[0].name:""}
+                                {storeData?.monthly_turnover ? storeData?.monthly_turnover.name : ""}
                               </Typography>
                             </div>
 
@@ -171,7 +171,7 @@ console.log(storeData)
                                 Business Type
                               </Typography>
                               <Typography>
-                                {storeData?.business_type.length>0?storeData?.business_type[0]?.name:""}
+                                {storeData?.business_type ? storeData?.business_type?.name : ""}
                               </Typography>
                             </div>
 
@@ -180,8 +180,8 @@ console.log(storeData)
                                 Address
                               </Typography>
                               <Typography>
-                                {storeData?.address?.city +' '+
-                                  storeData?.address?.state +' '+
+                                {storeData?.address?.city + ' ' +
+                                  storeData?.address?.state + ' ' +
                                   storeData?.address?.country}
                               </Typography>
                             </div>
@@ -193,7 +193,7 @@ console.log(storeData)
                               <Typography>{storeData?.gst_no}</Typography>
                             </div>
 
-                           
+
 
                             <div className="mb-16">
                               <Typography className="font-medium">
@@ -242,21 +242,21 @@ console.log(storeData)
                                 Working Days
                               </Typography>
                               <div className="grid my-14 gap-24 w-full  grid-cols-3">
-                            {storeData?.working_day.map((el)=>(
-                              <>
-                                <div >
-                                <Typography className="font-medium">First Shift</Typography>
-                                <div>from: {el?.first_shift?.from}</div>
-                                <div>to: {el?.first_shift?.to}</div>
-                                </div>
-                                <div >
-                                <Typography className="font-medium">Second Shift</Typography>
-                                <div>from: {el?.second_shift?.from}</div>
-                                <div>to: {el?.second_shift?.to}</div>
-                                </div>
-                                </>
-                              ))}
-                                </div>
+                                {storeData?.working_day.map((el) => (
+                                  <>
+                                    <div >
+                                      <Typography className="font-medium">First Shift</Typography>
+                                      <div>from: {el?.first_shift?.from}</div>
+                                      <div>to: {el?.first_shift?.to}</div>
+                                    </div>
+                                    <div >
+                                      <Typography className="font-medium">Second Shift</Typography>
+                                      <div>from: {el?.second_shift?.from}</div>
+                                      <div>to: {el?.second_shift?.to}</div>
+                                    </div>
+                                  </>
+                                ))}
+                              </div>
                             </div>
                           </div>
                         </div>

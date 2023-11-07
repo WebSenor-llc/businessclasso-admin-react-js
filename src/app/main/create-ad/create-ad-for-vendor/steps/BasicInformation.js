@@ -249,7 +249,7 @@ function BasicInformation({
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Store"
+                  label="Business"
                   error={errors?.store_id || ""}
                   helperText={errors?.store_id?.id?.message || ""}
                 />
