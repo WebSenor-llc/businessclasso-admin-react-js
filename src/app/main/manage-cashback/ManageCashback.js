@@ -5,45 +5,45 @@ import { Controller, useForm } from "react-hook-form";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import SavingsIcon from '@mui/icons-material/Savings';
 import apiService from "src/app/services/apiService/apiService";
-export default function ManageCashback(){
-    const [form,setForm]=useState({
-        after_sale:{},
-        after_review:{},
-        b2b_after_sale:{},
-        todo_list:{}
+export default function ManageCashback() {
+    const [form, setForm] = useState({
+        after_sale: {},
+        after_review: {},
+        b2b_after_sale: {},
+        todo_list: {}
     })
-    const[loading,setLoading]=useState(false);
-    const [selected,setSelected]=useState('')
-    const [errors,setErrors]=useState({
-        after_sale:{},
-        after_review:{},
-        b2b_after_sale:{},
-        todo_list:{}
+    const [loading, setLoading] = useState(false);
+    const [selected, setSelected] = useState('')
+    const [errors, setErrors] = useState({
+        after_sale: {},
+        after_review: {},
+        b2b_after_sale: {},
+        todo_list: {}
     })
     const { handleSubmit, setValue, control, } =
         useForm({
             mode: "onChange",
             /*  resolver: yupResolver(ManageCommissionSchema) */
         })
-    const type_opt=[
-        {id:"after_sale",label:"Manage Sell Cashback"},
-        {id:"after_review",label:"Manage Review Cashback"},
-        {id:"ads_agent",label:"Promoters Ads Cashback"},
-        {id:"todo_list",label:"Manage Today List Cashback"},
-        {id:"b2b_after_sale",label:"Manage B2B Sell Cashback"},
+    const type_opt = [
+        { id: "after_sale", label: "Manage Sell Cashback" },
+        { id: "after_review", label: "Manage Review Cashback" },
+        { id: "ads_agent", label: "Promoters Ads Cashback" },
+        { id: "todo_list", label: "Manage Today List Cashback" },
+        { id: "b2b_after_sale", label: "Manage B2B Sell Cashback" },
     ]
-    const onSubmit = async (data,type) => {
+    const onSubmit = async (data, type) => {
         setLoading(true)
         const _form = new FormData()
-          _form.append('referral', data?.referral)
-            _form.append('customer', data?.customer)
-            _form.append('admin', data?.admin)
-            _form.append('agent', data?.agent)
-            _form.append('type', type);
-            _form.append('customer_cashback_duration', data?.customer_cashback_duration)
-            _form.append('vendor_cashback_duration', data?.vendor_cashback_duration)
-            _form.append('_method','PUT')
-            apiService
+        _form.append('referral', data?.referral)
+        _form.append('customer', data?.customer)
+        _form.append('admin', data?.admin)
+        _form.append('agent', data?.agent)
+        _form.append('type', type);
+        _form.append('customer_cashback_duration', data?.customer_cashback_duration)
+        _form.append('vendor_cashback_duration', data?.vendor_cashback_duration)
+        _form.append('_method', 'PUT')
+        apiService
             .updateMasterCashback(data?.id, _form)
             .then((res) => {
                 if (res?.code === 200) {
@@ -59,66 +59,62 @@ export default function ManageCashback(){
             })
             .catch((error) => {
                 setSelected('')
-               /*  if (code.error === 422) {
-                    setErrors(error.errors);
-                } */
+                /*  if (code.error === 422) {
+                     setErrors(error.errors);
+                 } */
             })
             .finally(() => setLoading(false));
-
-
     };
 
-    const getData=()=>{
-        apiService.getCashbackData().then(res=>{
-            console.log(res)
-            if(res.code===200){
-                if(res.data?.data?.length>0){
+    const getData = () => {
+        apiService.getCashbackData().then(res => {
+            if (res.code === 200) {
+                if (res.data?.data?.length > 0) {
                     let option = {};
                     res.data?.data.map((item) => {
-                        option[item.type] =item
+                        option[item.type] = item
                     })
                     setForm(option)
                 }
             }
         })
     }
-    useEffect(()=>{
+    useEffect(() => {
         getData();
-    },[])
+    }, [])
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    return(
+    };
+    return (
         <React.Fragment>
-        <FusePageCarded
-            classes={{
-                content: "flex",
-                contentCard: "overflow-hidden",
-                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-            }}
-            header={
-                <React.Fragment>
-                    <CommonListHeader
-                        title={"Cashback Management"}
-                    />
-                </React.Fragment>
-            }
-            content={
-                <div className=" gap-10 flex  flex-col p-14">
-                    {/* *************************Multiple Banner/Banner/Video******************************* */}
-                    <div className="grid grid-cols-2 gap-28 bg-grey-200 p-20  -mt-10">
-                    {type_opt.map((child, index) => (
-                        <>
+            <FusePageCarded
+                classes={{
+                    content: "flex",
+                    contentCard: "overflow-hidden",
+                    header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+                }}
+                header={
+                    <React.Fragment>
+                        <CommonListHeader
+                            title={"Cashback Management"}
+                        />
+                    </React.Fragment>
+                }
+                content={
+                    <div className=" gap-10 flex  flex-col p-14">
+                        {/* *************************Multiple Banner/Banner/Video******************************* */}
+                        <div className="grid grid-cols-2 gap-28 bg-grey-200 p-20  -mt-10">
+                            {type_opt.map((child, index) => (
+                                <>
                                     <>
                                         <Card className="my-14">
-                                            <CardHeader title={<div><SavingsIcon className='mx-4 text-32 -mt-4'/>{child.label}</div>} color="primary" sx={{ fontSize: "18px" }} className="bg-[#006565] text-white text-md">
+                                            <CardHeader title={<div><SavingsIcon className='mx-4 text-32 -mt-4' />{child.label}</div>} color="primary" sx={{ fontSize: "18px" }} className="bg-[#006565] text-white text-md">
                                             </CardHeader>
                                             <CardContent>
                                                 <div className="grid md:grid-cols-2 grid-cols-1">
-
-                                                    {child.id!=='ads_agent'&&<Controller
+                                                    {child.id !== 'ads_agent' && <Controller
                                                         name="admin"
                                                         defaultValue=""
                                                         control={control}
@@ -128,35 +124,40 @@ export default function ManageCashback(){
                                                                 className="mx-4 mt-8 mb-16"
                                                                 value={form[child.id] ? form[child.id]?.admin : ""}
                                                                 onChange={(e) => {
-                                                                        delete errors[child.id]?.admin;
-                                                                        let states={...form};
-                                                                        if(e.target.value<=100){
-                                                                        form[child.id].admin=e.target.value;
-                                                                        form[child.id].customer=100-e.target.value;
+                                                                    delete errors[child.id]?.admin;
+                                                                    let states = { ...form };
+                                                                    if (e.target.value <= 100) {
+                                                                        form[child.id].admin = e.target.value;
+                                                                        form[child.id].customer = 100 - e.target.value;
+                                                                        if (e.target.value === "0" || !e.target.value) {
+                                                                            form[child.id].agent = 0;
+                                                                        } else {
+                                                                            form[child.id].agent = '';
                                                                         }
-                                                                        setForm(states)
-                                                                  }}
+                                                                    }
+                                                                    setForm(states)
+                                                                }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
-                                                                    
-                                                                  }}
-                                                                  InputProps={{
+
+                                                                }}
+                                                                InputProps={{
                                                                     inputProps: {
-                                                                      min: 0,
-                                                                      inputMode: 'numeric',
+                                                                        min: 0,
+                                                                        inputMode: 'numeric',
                                                                     },
                                                                     onKeyPress: handleKeyPress,
-                                                                  }}
+                                                                }}
                                                                 type="number"
                                                                 variant="outlined"
                                                                 label="Admin Cashback (In %)"
-                                                                error={errors[child.id]  ? errors[child.id]?.admin : ""}
-                                                                helperText={errors[child.id]  ? errors[child.id]?.admin : ""}
+                                                                error={errors[child.id] ? errors[child.id]?.admin : ""}
+                                                                helperText={errors[child.id] ? errors[child.id]?.admin : ""}
                                                             />
                                                         )}
                                                     />}
 
-                                                    {child.id!=='ads_agent'&&<Controller
+                                                    {child.id !== 'ads_agent' && <Controller
                                                         name="customer"
                                                         defaultValue=""
                                                         control={control}
@@ -172,24 +173,24 @@ export default function ManageCashback(){
                                                                 }} */
                                                                 InputLabelProps={{
                                                                     shrink: true,
-                                                                   
-                                                                  }}
-                                                                  InputProps={{
+
+                                                                }}
+                                                                InputProps={{
                                                                     inputProps: {
-                                                                      min: 0,
-                                                                      inputMode: 'numeric',
+                                                                        min: 0,
+                                                                        inputMode: 'numeric',
                                                                     },
                                                                     onKeyPress: handleKeyPress,
-                                                                  }}
-                                                                  disabled={true}
+                                                                }}
+                                                                disabled={true}
                                                                 variant="outlined"
                                                                 label="Customer Cashback (In %)"
-                                                                error={errors[child.id]? errors[child.id]?.customer : ""}
-                                                                helperText={errors[child.id]  ? errors[child.id]?.customer : ""}
+                                                                error={errors[child.id] ? errors[child.id]?.customer : ""}
+                                                                helperText={errors[child.id] ? errors[child.id]?.customer : ""}
                                                             />
                                                         )}
                                                     />}
-                                                    {child.id!=='todo_list'&& <Controller
+                                                    {child.id !== 'todo_list' && <Controller
                                                         name="agent"
                                                         defaultValue=""
                                                         control={control}
@@ -201,30 +202,31 @@ export default function ManageCashback(){
                                                                 value={form[child.id] ? form[child.id]?.agent : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.agent;
-                                                                    if(e.target.value<=100){
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id],agent: e.target.value  } })}
+                                                                    if (e.target.value <= 100) {
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], agent: e.target.value } })
+                                                                    }
                                                                 }}
                                                                 InputLabelProps={{
-                                                                    
+
                                                                     shrink: true,
-                                                                  }}
-                                                                  InputProps={{
+                                                                }}
+                                                                InputProps={{
                                                                     inputProps: {
-                                                                      min: 0,
-                                                                      inputMode: 'numeric',
+                                                                        min: 0,
+                                                                        inputMode: 'numeric',
                                                                     },
                                                                     onKeyPress: handleKeyPress,
-                                                                  }}
+                                                                }}
                                                                 variant="outlined"
+                                                                disabled={form[child.id] ? form[child.id]?.agent === 0 ? true : false : false}
                                                                 label="Promoters Cashback (In %)"
-                                                                error={errors[child.id]? errors[child.id]?.agent : ""}
-                                                                helperText={errors[child.id]  ? errors[child.id]?.agent : ""}
+                                                                error={errors[child.id] ? errors[child.id]?.agent : ""}
+                                                                helperText={errors[child.id] ? errors[child.id]?.agent : ""}
                                                             />
                                                         )}
                                                     />}
 
-
-                                                    {child.id!=='todo_list'&&child.id!=='ads_agent'&&<Controller
+                                                    {child.id !== 'todo_list' && child.id !== 'ads_agent' && <Controller
                                                         name="referral"
                                                         defaultValue=""
                                                         control={control}
@@ -236,109 +238,108 @@ export default function ManageCashback(){
                                                                 value={form[child.id] ? form[child.id]?.referral : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.referral;
-                                                                    if(e.target.value<=100){
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value  } })}
+                                                                    if (e.target.value <= 100) {
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value } })
+                                                                    }
                                                                 }}
                                                                 InputLabelProps={{
-                                                                     shrink: true,
-                                                                  }}
-                                                                  InputProps={{
+                                                                    shrink: true,
+                                                                }}
+                                                                InputProps={{
                                                                     inputProps: {
-                                                                      min: 0,
-                                                                      inputMode: 'numeric',
+                                                                        min: 0,
+                                                                        inputMode: 'numeric',
                                                                     },
                                                                     onKeyPress: handleKeyPress,
-                                                                  }}
+                                                                }}
                                                                 variant="outlined"
                                                                 label="Referral Cashback (In %)"
-                                                                error={errors[child.id]  ? errors[child.id]?.referral : ""}
-                                                                helperText={errors[child.id]  ? errors[child.id]?.referral : ""}
+                                                                error={errors[child.id] ? errors[child.id]?.referral : ""}
+                                                                helperText={errors[child.id] ? errors[child.id]?.referral : ""}
                                                             />
                                                         )}
                                                     />}
-                                                  {(child.id==="b2b_after_sale"||child.id==='after_review'||child.id=='after_sale')&&(
-                                                     <>
-                                                     <Controller
-                                                         name="customer_cashback_duration"
-                                                         defaultValue=""
-                                                         control={control}
-                                                         render={({ field }) => (
-                                                             <TextField
-                                                                 {...field}
-                                                                 className="mx-4 mt-8 mb-16"
-                                                                 type="number"
-                                                                 value={form[child.id] ? form[child.id]?.customer_cashback_duration : ""}
-                                                                 onChange={(e) => {
-                                                                     delete errors[child.id]?.customer_cashback_duration;
-                                                                         setForm({ ...form, [child.id]: { ...form[child.id], customer_cashback_duration: e.target.value  } })
-                                                                 }}
-                                                                 InputLabelProps={{
-                                                                     shrink: true,
-                                                                     
-                                                                   }}
-                                                                   InputProps={{
-                                                                    inputProps: {
-                                                                      min: 0,
-                                                                      inputMode: 'numeric',
-                                                                    },
-                                                                    onKeyPress: handleKeyPress,
-                                                                  }}
-                                                                 variant="outlined"
-                                                                 label="Customer Cashback Duration (In Days)"
-                                                                 error={errors[child.id]  ? errors[child.id]?.customer_cashback_duration : ""}
-                                                                 helperText={errors[child.id]  ? errors[child.id]?.customer_cashback_duration : ""}
-                                                             />
-                                                         )}
-                                                     />
-                                                    
-                                                    </>
-                                                  )}
+                                                    {(child.id === "b2b_after_sale" || child.id === 'after_review' || child.id == 'after_sale') && (
+                                                        <>
+                                                            <Controller
+                                                                name="customer_cashback_duration"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        className="mx-4 mt-8 mb-16"
+                                                                        type="number"
+                                                                        value={form[child.id] ? form[child.id]?.customer_cashback_duration : ""}
+                                                                        onChange={(e) => {
+                                                                            delete errors[child.id]?.customer_cashback_duration;
+                                                                            setForm({ ...form, [child.id]: { ...form[child.id], customer_cashback_duration: e.target.value } })
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
 
-                                                  {child.id==='ads_agent'&&(
-                                                    <Controller
-                                                    name="agent_cashback_duration"
-                                                    defaultValue=""
-                                                    control={control}
-                                                    render={({ field }) => (
-                                                        <TextField
-                                                            {...field}
-                                                            className="mx-4 mt-8 mb-16"
-                                                            type="number"
-                                                            value={form[child.id] ? form[child.id]?.agent_cashback_duration : ""}
-                                                            onChange={(e) => {
-                                                                delete errors[child.id]?.agent_cashback_duration;
-                                                                    setForm({ ...form, [child.id]: { ...form[child.id], agent_cashback_duration: e.target.value  } })
-                                                            }}
-                                                            InputLabelProps={{
-                                                                shrink: true,
-                                                              }}
-                                                              InputProps={{
-                                                                inputProps: {
-                                                                  min: 0,
-                                                                  inputMode: 'numeric',
-                                                                },
-                                                                onKeyPress: handleKeyPress,
-                                                              }}
-                                                            variant="outlined"
-                                                            label="Promoters Cashback Duration (In Days)"
-                                                            error={errors[child.id]  ? errors[child.id]?.agent_cashback_duration : ""}
-                                                            helperText={errors[child.id]  ? errors[child.id]?.agent_cashback_duration : ""}
+                                                                        }}
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        variant="outlined"
+                                                                        label="Customer Cashback Duration (In Days)"
+                                                                        error={errors[child.id] ? errors[child.id]?.customer_cashback_duration : ""}
+                                                                        helperText={errors[child.id] ? errors[child.id]?.customer_cashback_duration : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                        </>
+                                                    )}
+
+                                                    {child.id === 'ads_agent' && (
+                                                        <Controller
+                                                            name="agent_cashback_duration"
+                                                            defaultValue=""
+                                                            control={control}
+                                                            render={({ field }) => (
+                                                                <TextField
+                                                                    {...field}
+                                                                    className="mx-4 mt-8 mb-16"
+                                                                    type="number"
+                                                                    value={form[child.id] ? form[child.id]?.agent_cashback_duration : ""}
+                                                                    onChange={(e) => {
+                                                                        delete errors[child.id]?.agent_cashback_duration;
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], agent_cashback_duration: e.target.value } })
+                                                                    }}
+                                                                    InputLabelProps={{
+                                                                        shrink: true,
+                                                                    }}
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
+                                                                    variant="outlined"
+                                                                    label="Promoters Cashback Duration (In Days)"
+                                                                    error={errors[child.id] ? errors[child.id]?.agent_cashback_duration : ""}
+                                                                    helperText={errors[child.id] ? errors[child.id]?.agent_cashback_duration : ""}
+                                                                />
+                                                            )}
                                                         />
                                                     )}
-                                                />
-                                                  )}
 
                                                 </div>
-                                                <Button type="submit" disabled={selected!==''?child.id!==selected?true:loading:false} onClick={() => {setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id===selected?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
+                                                <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
                                             </CardContent>
                                         </Card>
-                                       
                                     </>
-                        </>))}
-                            </div>
-                </div>
-            }
-        />
+                                </>))}
+                        </div>
+                    </div>
+                }
+            />
         </React.Fragment>
     )
 }
