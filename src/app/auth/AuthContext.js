@@ -40,6 +40,13 @@ function AuthProvider({ children }) {
             dispatch(showMessage({ message: error.message }));
             resolve();
           });
+          
+        // set user configs -->
+        apiService.getUserConfig().then(res => {
+          if (res?.code == 200) {
+            dispatch(setUserConfig(res?.data))
+          }
+        }).catch(error => console.log('user config -> ', error))
       });
       JwtService.on('onLogin', (user) => {
         success(user, 'Signed in');
@@ -60,13 +67,6 @@ function AuthProvider({ children }) {
       JwtService.on('onNoAccessToken', () => {
         pass();
       });
-
-      // set user configs -->
-      apiService.getUserConfig().then(res => {
-        if (res?.code == 200) {
-          dispatch(setUserConfig(res?.data))
-        }
-      }).catch(error => console.log('user config -> ', error))
     });
 
     JwtService.init();

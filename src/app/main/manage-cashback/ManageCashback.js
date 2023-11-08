@@ -147,10 +147,9 @@ export default function ManageCashback() {
                                                                     delete errors[child.id]?.admin;
                                                                     let states = { ...form };
                                                                     if (e.target.value <= 100) {
-                                                                        console.log(child.id, form['after_review'].customer, Math.abs(parseInt(form['after_sale'].admin) - parseInt(form['after_sale']?.customer)))
                                                                         form[child.id].admin = e.target.value;
                                                                         if (child?.id === 'after_sale') {
-                                                                            states['after_review'].customer = Math.abs(100 - (parseInt(form['after_sale'].admin) + parseInt(form['after_sale']?.customer)))
+                                                                            states['after_review'].customer = Math.abs(100 - ((parseInt(form['after_sale'].admin) || 0) + (parseInt(form['after_sale']?.customer) || 0)))
                                                                         }
                                                                         else {
                                                                             form[child?.id].customer = 100 - e.target.value
@@ -161,12 +160,10 @@ export default function ManageCashback() {
                                                                             form[child.id].agent = '';
                                                                         }
                                                                     }
-                                                                    console.log(states)
                                                                     setForm(states)
                                                                 }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
-
                                                                 }}
                                                                 InputProps={{
                                                                     inputProps: {
@@ -183,7 +180,6 @@ export default function ManageCashback() {
                                                             />
                                                         )}
                                                     />}
-
 
                                                     {child.id !== 'ads_agent' && <Controller
                                                         name="customer"
@@ -205,7 +201,6 @@ export default function ManageCashback() {
                                                                 }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
-
                                                                 }}
                                                                 InputProps={{
                                                                     inputProps: {
@@ -241,7 +236,6 @@ export default function ManageCashback() {
                                                                     }
                                                                 }}
                                                                 InputLabelProps={{
-
                                                                     shrink: true,
                                                                 }}
                                                                 InputProps={{
@@ -311,7 +305,6 @@ export default function ManageCashback() {
                                                                         }}
                                                                         InputLabelProps={{
                                                                             shrink: true,
-
                                                                         }}
                                                                         InputProps={{
                                                                             inputProps: {
