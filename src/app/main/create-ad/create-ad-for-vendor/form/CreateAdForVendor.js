@@ -219,13 +219,9 @@ function CreateAdForVendor() {
               );
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/advertisement/list");
-              }
+              navigate("/apps/advertisement/partner/list");
             }
-          })
-          .catch((error) => console.log(error))
-          .finally(() => setLoading(false));
+          }).catch((error) => console.log(error)).finally(() => setLoading(false));
       } else {
         _form.append("_method", "PUT");
         apiService
@@ -237,7 +233,7 @@ function CreateAdForVendor() {
               );
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
-              navigate("/apps/advertisement/list");
+              navigate("/apps/advertisement/partner/list");
             }
           })
           .catch((error) => console.log(error))

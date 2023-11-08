@@ -277,24 +277,24 @@ const navigationConfig = [
             children: [
               {
                 id: "create-ad.admin",
-                title: "Create Ad For Admin",
-                translate: "CREATEADSFORADMIN",
+                title: "Admin Advertisement",
+                translate: "ADMINADVERTISEMENT",
                 type: "item",
-                url: "/apps/create-ad-for-admin/form",
+                url: "/apps/advertisement/admin/list"
               },
               {
                 id: "create-ad.vendor",
-                title: "Create Ad For Partner",
-                translate: "CREATEADFORPARTNER",
+                title: "Partner Advertisement",
+                translate: "PARTNERADVERTISEMENT",
                 type: "item",
-                url: "/apps/create-ad-for-partner/form",
+                url: "/apps/advertisement/partner/list"
               },
               {
                 id: "create-ad.flash",
-                title: "Flash Ads",
+                title: "Flash Advertisement",
                 translate: "FLASHADS",
                 type: "item",
-                url: "/apps/create-flash-ad/form",
+                url: "/apps/advertisement/flash/list",
               },
             ],
           },

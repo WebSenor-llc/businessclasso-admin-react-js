@@ -1,6 +1,7 @@
 
 function handleSetSubmit(data, event, banners, selectedGender) {
     const _form = new FormData()
+    _form.append("created_for", "admin")
 
     selectedGender?.map((item, index) => {
         if (item?.id && !item?.primary_key) {

@@ -1,0 +1,169 @@
+import { Button, IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
+import ListTable from "app/shared-components/table/ListTable"
+import React, { useState } from "react";
+import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import DialogForm from "./dialog-content/DialogForm";
+import { useNavigate } from "react-router-dom";
+
+const cols = [
+    {
+        id: "campaign_name",
+        align: "left",
+        disablePadding: false,
+        label: "Campaign Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "images.image_src",
+        align: "lef",
+        disablePadding: false,
+        label: "Banner",
+        sort: false,
+        showInFilter: true,
+        isImageSrc: true,
+    },
+    {
+        id: "remaining_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Prepaid Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "postpaid_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Postpaid Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "postpaid_remaining_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Postpaid Remaining Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "ad_type",
+        align: "left",
+        disablePadding: false,
+        label: "Ad Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
+];
+
+function PublishedAdList({ handleDuplicateAd, setTabValue }) {
+    const navigate = useNavigate()
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [tableData, setTableData] = useState(null);
+    const [showModal, setShowModal] = useState(false)
+    const [modalData, setModalData] = useState(false)
+    const [actionType, setActionType] = useState(null)
+    const [permission, setPermission] = useState(false);
+    const [refreshTable, setRefreshTable] = useState(false)
+    const openMenu = Boolean(anchorEl);
+    const popoverId = openMenu ? 'simple-popover' : undefined;
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    }
+
+    const handleOpenMenu = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleCloseMenu = () => {
+        setAnchorEl(null);
+    };
+
+    function pageEditProps(rowData) {
+        setModalData(rowData)
+    }
+
+    function handleShowModal(type) {
+        setActionType(type)
+        setShowModal(true)
+        handleCloseMenu()
+    }
+
+    function handleViewAnalytics() {
+        navigate('/apps/advertisement/analytics/' + modalData?.id)
+    }
+
+    return (
+        <>
+            <ListTable
+                propsFilter={true}
+                isCheckbox={false}
+                cols={cols}
+                onGetTableData={onGetTableData}
+                resource={"advertisement?status=Publish&advertisement_type=Flash"}
+                actionLength={2}
+                viewRowData={
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            onGetProps={handleDuplicateAd}
+                        >
+                            Repeat Ad
+                        </Button>
+                    </React.Fragment>
+                }
+                editRoleAction={
+                    <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>
+                        <MoreHorizIcon />
+                    </IconButton>
+                }
+            />
+            <Popover
+                id={popoverId}
+                open={openMenu}
+                anchorEl={anchorEl}
+                onClose={handleCloseMenu}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'left',
+                }}
+            >
+                <div className="p-5">
+                    <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
+                    <MenuItem onClick={() => handleShowModal('Backout')}> Stop </MenuItem>
+                    <MenuItem onClick={handleViewAnalytics}> View Analytics </MenuItem>
+                </div>
+            </Popover>
+
+            <CommonActionModal
+                open={showModal}
+                onClose={() => setShowModal(false)}
+                title={actionType == 'Pause'
+                    ? "Pause ads campaign temporarily"
+                    : "Stop ads campaign permanently"}
+                content={<DialogForm setTabValue={setTabValue} modalData={modalData} setRefreshTable={setRefreshTable} setShowModal={setShowModal} actionType={actionType} />}
+            />
+        </>
+    )
+}
+
+export default PublishedAdList

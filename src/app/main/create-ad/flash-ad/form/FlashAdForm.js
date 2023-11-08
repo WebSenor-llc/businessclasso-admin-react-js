@@ -281,7 +281,7 @@ function FlashAdForm() {
                             );
                             setAdStatus(res?.data?.status);
                             
-                                navigate("/apps/advertisement/list");
+                                navigate("/apps/advertisement/flash/list");
                             
                         }
                     })
@@ -298,7 +298,7 @@ function FlashAdForm() {
                             );
                             setAdStatus(res?.data?.status);
                             
-                                navigate("/apps/advertisement/list");
+                                navigate("/apps/advertisement/flash/list");
                             
                         }
                     })

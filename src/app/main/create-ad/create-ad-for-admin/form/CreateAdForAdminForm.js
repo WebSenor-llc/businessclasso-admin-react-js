@@ -198,9 +198,7 @@ function CreateAdForAdmin() {
               );
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft") {
-                navigate("/apps/advertisement/list");
-              }
+              navigate("/apps/advertisement/admin/list");
             }
           })
           .catch((error) => console.log(error))
@@ -216,7 +214,7 @@ function CreateAdForAdmin() {
               );
               setAdData(res?.data)
               setAdStatus(res?.data?.status);
-              navigate("/apps/advertisement/list");
+              navigate("/apps/advertisement/admin/list");
             }
           })
           .catch((error) => console.log(error))
