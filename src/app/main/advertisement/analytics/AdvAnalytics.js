@@ -63,7 +63,7 @@ function AdvertisementAnalytics() {
 
     return (
         <Root
-            header={<CommonListHeader title="Advertisement Analytics" redirectUrl={'/apps/advertisement/list'} hideSearch />}
+            header={<CommonListHeader title="Advertisement Analytics" navigateBack={() => navigate(-1)} hideSearch />}
             content={
                 loading ? (
                     <FuseLoading />

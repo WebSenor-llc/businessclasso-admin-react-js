@@ -347,7 +347,8 @@ function BasicInformation({
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
-                setValue("admin_fee", 0);
+                const admin_fee = parseInt(watch("commission")) - parseInt(e.target.value) || 0
+                setValue("admin_fee", admin_fee);
               }}
               value={value}
               InputProps={{
