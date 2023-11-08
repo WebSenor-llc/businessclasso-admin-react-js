@@ -298,13 +298,13 @@ const navigationConfig = [
               },
             ],
           },
-          {
-            id: "advertisement.adv",
-            title: "Advertisements",
-            type: "item",
-            translate: "ADVERTISEMENTS",
-            url: "/apps/advertisement/list",
-          },
+          // {
+          //   id: "advertisement.adv",
+          //   title: "Advertisements",
+          //   type: "item",
+          //   translate: "ADVERTISEMENTS",
+          //   url: "/apps/advertisement/list",
+          // },
           {
             id: "advertisement.ad-design",
             translate: "REQUESTEDADDESIGN",
