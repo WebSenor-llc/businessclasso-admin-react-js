@@ -32,22 +32,58 @@ export default function ManageCashback() {
         { id: "todo_list", label: "Manage Today List Cashback" },
         { id: "b2b_after_sale", label: "Manage B2B Sell Cashback" },
     ]
+
+    const getData = () => {
+        apiService.getCashbackData().then(res => {
+            if (res.code === 200) {
+                if (res.data?.data?.length > 0) {
+                    let option = {};
+                    res.data?.data.map((item) => {
+                        option[item.type] = item
+                    })
+                    setForm(option)
+                }
+            }
+        })
+    }
+    useEffect(() => {
+        getData();
+    }, [])
+
     const onSubmit = async (data, type) => {
         setLoading(true)
         const _form = new FormData()
-        _form.append('referral', data?.referral)
-        _form.append('customer', data?.customer)
-        _form.append('admin', data?.admin)
-        _form.append('agent', data?.agent)
+        _form.append('referral', data?.referral || 0)
+        _form.append('customer', data?.customer || 0)
+        _form.append('admin', data?.admin || 0)
+        _form.append('agent', data?.agent || 0)
         _form.append('type', type);
-        _form.append('customer_cashback_duration', data?.customer_cashback_duration)
-        _form.append('vendor_cashback_duration', data?.vendor_cashback_duration)
+        _form.append('customer_cashback_duration', data?.customer_cashback_duration || 0)
+        _form.append('vendor_cashback_duration', data?.vendor_cashback_duration || 0)
         _form.append('_method', 'PUT')
+
         apiService
             .updateMasterCashback(data?.id, _form)
             .then((res) => {
                 if (res?.code === 200) {
                     // navigate("/apps/manage-printing/list");
+                    if (type == 'after_sale') {
+                        const _payload = new FormData()
+                        _payload.append("customer", form['after_review'].customer)
+                        _payload.append("type", "after_review")
+                        _payload.append("_method", "PUT")
+                        apiService
+                            .updateMasterCashback(form['after_review'].id, _payload).then(_res => {
+                                dispatch(
+                                    showMessage({
+                                        message: "Master cashback updated successfully",
+                                        variant: "success",
+                                    })
+                                );
+                                setSelected('')
+                            }).catch(err => console.log(err))
+                    }
+                    getData()
                     dispatch(
                         showMessage({
                             message: "Master cashback updated successfully",
@@ -66,22 +102,6 @@ export default function ManageCashback() {
             .finally(() => setLoading(false));
     };
 
-    const getData = () => {
-        apiService.getCashbackData().then(res => {
-            if (res.code === 200) {
-                if (res.data?.data?.length > 0) {
-                    let option = {};
-                    res.data?.data.map((item) => {
-                        option[item.type] = item
-                    })
-                    setForm(option)
-                }
-            }
-        })
-    }
-    useEffect(() => {
-        getData();
-    }, [])
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
@@ -114,7 +134,7 @@ export default function ManageCashback() {
                                             </CardHeader>
                                             <CardContent>
                                                 <div className="grid md:grid-cols-2 grid-cols-1">
-                                                    {child.id !== 'ads_agent' && <Controller
+                                                    {child.id !== 'ads_agent' && child?.id != 'after_review' && <Controller
                                                         name="admin"
                                                         defaultValue=""
                                                         control={control}
@@ -127,14 +147,21 @@ export default function ManageCashback() {
                                                                     delete errors[child.id]?.admin;
                                                                     let states = { ...form };
                                                                     if (e.target.value <= 100) {
+                                                                        console.log(child.id, form['after_review'].customer, Math.abs(parseInt(form['after_sale'].admin) - parseInt(form['after_sale']?.customer)))
                                                                         form[child.id].admin = e.target.value;
-                                                                        form[child.id].customer = 100 - e.target.value;
+                                                                        if (child?.id === 'after_sale') {
+                                                                            states['after_review'].customer = Math.abs(100 - (parseInt(form['after_sale'].admin) + parseInt(form['after_sale']?.customer)))
+                                                                        }
+                                                                        else {
+                                                                            form[child?.id].customer = 100 - e.target.value
+                                                                        }
                                                                         if (e.target.value === "0" || !e.target.value) {
                                                                             form[child.id].agent = 0;
                                                                         } else {
                                                                             form[child.id].agent = '';
                                                                         }
                                                                     }
+                                                                    console.log(states)
                                                                     setForm(states)
                                                                 }}
                                                                 InputLabelProps={{
@@ -157,6 +184,7 @@ export default function ManageCashback() {
                                                         )}
                                                     />}
 
+
                                                     {child.id !== 'ads_agent' && <Controller
                                                         name="customer"
                                                         defaultValue=""
@@ -167,10 +195,14 @@ export default function ManageCashback() {
                                                                 className="mx-4 mt-8 mb-16"
                                                                 type="number"
                                                                 value={form[child.id] ? form[child.id]?.customer : ""}
-                                                                /* onChange={(e) => {
+                                                                onChange={(e) => {
                                                                     delete errors[child.id]?.customer;
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id],customer: e.target.value  } })
-                                                                }} */
+                                                                    let states = { ...form }
+                                                                    if (child?.id == 'after_sale') {
+                                                                        form['after_review'].customer = Math.abs(100 - ((parseInt(e.target.value) || 0) + (parseInt(form['after_sale']?.admin) || 0)))
+                                                                    }
+                                                                    setForm({ ...form, [child.id]: { ...form[child.id], customer: e.target.value } })
+                                                                }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
 
@@ -182,7 +214,9 @@ export default function ManageCashback() {
                                                                     },
                                                                     onKeyPress: handleKeyPress,
                                                                 }}
-                                                                disabled={true}
+                                                                disabled={
+                                                                    child?.id != 'after_sale' ? true : false
+                                                                }
                                                                 variant="outlined"
                                                                 label="Customer Cashback (In %)"
                                                                 error={errors[child.id] ? errors[child.id]?.customer : ""}
@@ -190,7 +224,7 @@ export default function ManageCashback() {
                                                             />
                                                         )}
                                                     />}
-                                                    {child.id !== 'todo_list' && <Controller
+                                                    {child.id !== 'todo_list' && child?.id != 'after_review' && <Controller
                                                         name="agent"
                                                         defaultValue=""
                                                         control={control}
@@ -226,7 +260,7 @@ export default function ManageCashback() {
                                                         )}
                                                     />}
 
-                                                    {child.id !== 'todo_list' && child.id !== 'ads_agent' && <Controller
+                                                    {child.id !== 'todo_list' && child?.id != 'after_review' && child.id !== 'ads_agent' && <Controller
                                                         name="referral"
                                                         defaultValue=""
                                                         control={control}
@@ -259,7 +293,7 @@ export default function ManageCashback() {
                                                             />
                                                         )}
                                                     />}
-                                                    {(child.id === "b2b_after_sale" || child.id === 'after_review' || child.id == 'after_sale') && (
+                                                    {(child.id === "b2b_after_sale" || child.id == 'after_sale') && (
                                                         <>
                                                             <Controller
                                                                 name="customer_cashback_duration"
@@ -296,7 +330,7 @@ export default function ManageCashback() {
                                                         </>
                                                     )}
 
-                                                    {child.id === 'ads_agent' && (
+                                                    {child.id === 'ads_agent' && child?.id != 'after_review' && (
                                                         <Controller
                                                             name="agent_cashback_duration"
                                                             defaultValue=""
@@ -331,7 +365,9 @@ export default function ManageCashback() {
                                                     )}
 
                                                 </div>
-                                                <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
+                                                {child?.id != 'after_review' && (
+                                                    <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
+                                                )}
                                             </CardContent>
                                         </Card>
                                     </>

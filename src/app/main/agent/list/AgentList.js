@@ -1,5 +1,4 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Create } from "@mui/icons-material"
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react"
@@ -30,14 +29,6 @@ const cols = [
         label: "Mobile",
         sort: false,
         showInFilter: true,
-    },
-    {
-        id: "whatsapp_mobile",
-        align: "left",
-        disablePadding: false,
-        label: "Whatsapp Mobile",
-        sort: false,
-        showInFilter: false,
     },
     {
         id:"promo_code",
