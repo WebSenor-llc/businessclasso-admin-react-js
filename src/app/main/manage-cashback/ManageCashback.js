@@ -32,7 +32,7 @@ export default function ManageCashback() {
     const type_opt = [
         { id: "after_sale", label: "Manage Sell Cashback" },
         { id: "after_review", label: "Manage Review Cashback" },
-        { id: "ads_agent", label: "Promoters Ads Cashback" },
+        { id: "ads_agent", label: "Ads Cashback" },
         { id: "todo_list", label: "Manage Today List Cashback" },
         { id: "b2b_after_sale", label: "Manage B2B Sell Cashback" },
     ]
@@ -138,7 +138,7 @@ export default function ManageCashback() {
                                             </CardHeader>
                                             <CardContent>
                                                 <div className="grid md:grid-cols-2 grid-cols-1">
-                                                    {child.id !== 'ads_agent' && child?.id != 'after_review' && <Controller
+                                                    {child?.id != 'after_review' && <Controller
                                                         name="admin"
                                                         defaultValue=""
                                                         control={control}
@@ -327,7 +327,7 @@ export default function ManageCashback() {
                                                         </>
                                                     )}
 
-                                                    {child?.id === 'after_sale' && (
+                                                    {(child?.id === 'after_sale' || child?.id == 'b2b_after_sale') && (
                                                         <Controller
                                                             name="vendor_cashback_duration"
                                                             defaultValue=""
