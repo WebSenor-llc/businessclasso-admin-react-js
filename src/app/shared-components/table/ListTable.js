@@ -1681,7 +1681,7 @@ const [filterData,setFilterData]=useState({
       <FuseScrollbars className="flex-grow overflow-x-auto">
         <Card>
           <FuseScrollbars className="flex-grow overflow-x-auto">
-            <CardContent className="p-5 ">
+            <CardContent className="p-5 h-[500px] md:h-full overflow-auto">
               {isShowFilter && (
                 <React.Fragment>
                 {props?.isQR?
