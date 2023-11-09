@@ -21,62 +21,63 @@ function CommonListHeader(props) {
   const theme = useTheme();
   // const dispatch = useDispatch();
   // const searchText = useSelector(selectProductsSearchText);
-  const [downloadData,setDownloadData]=useState([]);
-  const [excelData,setExcelData]=useState([]);
-  const [header,setHeader]=useState([])
-  const {t}=useTranslation('role');
-  useEffect(()=>{
-    if(props?.downloadData?.length>0){
-    setDownloadData(
-      [
-        ["id", "name", "type", "parent_id", "status"],
-        ...props?.downloadData.map(({ id, name, parent_id, type, status }) => [
-          id,
-          name,
-          type,
-          parent_id,
-          status,
-        ]),
-      ])}
-      if(props.downloadExcel&&props?.cols){
-        const column=[]
-        props?.cols?.forEach(element => {
-          if(element.showInExcel){
-            column.push({id:element.id,label:element.label});
-          }
-        })
-        setHeader(column)
-        const rows=[]
-        props.downloadData?.forEach((ele)=>{
-          let final=[];
-          column.map(child=>{
-            if(child.id.includes('.')){
-              let first=child.id.split('.');
-              if(first.length===2){
-                console.log(ele[first[0]])
-                if(ele[first[0]]&&ele[first[0]][first[1]])
-             { final.push(ele[first[0]][first[1]])
-            }else{
-              final.push('')
+  const [downloadData, setDownloadData] = useState([]);
+  const [excelData, setExcelData] = useState([]);
+  const [header, setHeader] = useState([])
+  const { t } = useTranslation('role');
+  useEffect(() => {
+    if (props?.downloadData?.length > 0) {
+      setDownloadData(
+        [
+          ["id", "name", "type", "parent_id", "status"],
+          ...props?.downloadData.map(({ id, name, parent_id, type, status }) => [
+            id,
+            name,
+            type,
+            parent_id,
+            status,
+          ]),
+        ])
+    }
+    if (props.downloadExcel && props?.cols) {
+      const column = []
+      props?.cols?.forEach(element => {
+        if (element.showInExcel) {
+          column.push({ id: element.id, label: element.label });
+        }
+      })
+      setHeader(column)
+      const rows = []
+      props.downloadData?.forEach((ele) => {
+        let final = [];
+        column.map(child => {
+          if (child.id.includes('.')) {
+            let first = child.id.split('.');
+            if (first.length === 2) {
+              console.log(ele[first[0]])
+              if (ele[first[0]] && ele[first[0]][first[1]]) {
+                final.push(ele[first[0]][first[1]])
+              } else {
+                final.push('')
+              }
             }
-          }
-            }else if(child.id.includes('created')){
-              final.push(moment(ele[child.id]).format('DD-MM-YYYY'))  
-            }else{
+          } else if (child.id.includes('created')) {
+            final.push(moment(ele[child.id]).format('DD-MM-YYYY'))
+          } else {
             final.push(ele[child.id])
-            }
-          })
-          rows.push(final)
+          }
         })
-        const header=column.map(({label,id})=> label)
-        const finalData=[header,...rows]
-        setExcelData(finalData)
-      }
-  },[props?.downloadData])
+        rows.push(final)
+      })
+      const header = column.map(({ label, id }) => label)
+      const finalData = [header, ...rows]
+      setExcelData(finalData)
+    }
+  }, [props?.downloadData])
   return (
     <div className="flex flex-col sm:flex-row space-y-16 sm:space-y-0 flex-1 w-full items-center justify-between py-32 px-24 md:px-32">
       <div>
-                {props?.redirectUrl || props?.navigateBack ? (
+        {props?.redirectUrl || props?.navigateBack ? (
           <FuseAnimate animation="transition.slideRightIn" delay={300}>
             <Typography
               className="flex items-center normal-case sm:mb-12"
@@ -93,20 +94,20 @@ function CommonListHeader(props) {
             </Typography>
           </FuseAnimate>
         ) : null}
-      <div>
-        
-        <Typography
-          component={motion.span}
-          initial={{ x: -20 }}
-          animate={{ x: 0, transition: { delay: 0.2 } }}
-          delay={300}
-          className="text-24 md:text-32 font-extrabold tracking-tight"
-        >
-          {props.title}
-        </Typography>
+        <div>
 
-      
-      </div>
+          <Typography
+            component={motion.span}
+            initial={{ x: -20 }}
+            animate={{ x: 0, transition: { delay: 0.2 } }}
+            delay={300}
+            className="text-24 md:text-32 font-extrabold tracking-tight"
+          >
+            {props.title}
+          </Typography>
+
+
+        </div>
       </div>
 
 
@@ -131,44 +132,46 @@ function CommonListHeader(props) {
           // onChange={(ev) => dispatch(setProductsSearchText(ev))}
           />
         </Paper> */}
-        {props.download&&(
-          
-           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
+        {props.download && (
+
+          <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
             <Button
-           className="text-white bg-[#006565]"
-           variant="contained"
-           >
-            {t('EXPORTCSV')}
-         </Button>
-         </CSVLink>
+              className="text-white bg-[#006565]"
+              variant="contained"
+            >
+              {t('EXPORTCSV')}
+            </Button>
+          </CSVLink>
         )}
-        {props.downloadExcel&&(
-          
+        {props.downloadExcel && (
+
           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={excelData}>
-           <Button
-          className="text-white bg-[#006565]"
-          variant="contained"
+            <Button
+              className="text-white bg-[#006565]"
+              variant="contained"
+            >
+              {t("DOWNLOADREPORT")}
+            </Button>
+          </CSVLink>
+        )}
+        {props.isMetaCategory && (
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
           >
-            {t("DOWNLOADREPORT")}
-        </Button>
-        </CSVLink>
-       )}
-        {props.isMetaCategory&&(
-           <motion.div
-           initial={{ opacity: 0, x: 20 }}
-           animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
-         >
-           <Button
-             className=""
-             variant="contained"
-             color="secondary"
-             onClick={()=>{
-              if(props.setOpenModal){
-              props.setOpenModal(true);}}}
-           >
-             {props.uploadButtonLabel}
-           </Button>
-         </motion.div>
+            <Button
+              className=""
+              variant="contained"
+              color="secondary"
+              onClick={() => {
+                if (props.setOpenModal) {
+                  props.setOpenModal(true);
+                }
+              }}
+            >
+              {props.uploadButtonLabel}
+            </Button>
+          </motion.div>
         )}
         {props?.action && (
           <motion.div
@@ -183,7 +186,7 @@ function CommonListHeader(props) {
               color="secondary"
               startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
             >
-              {props?.actionTitle ||props.title.includes('QR') ?"Generate":"Add"}
+              {props?.actionTitle || props.title.includes('QR') ? "Generate" : "Add"}
             </Button>
           </motion.div>
         )}

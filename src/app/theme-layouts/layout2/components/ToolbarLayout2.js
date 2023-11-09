@@ -52,9 +52,9 @@ function ToolbarLayout2(props) {
 
             <NavigationSearch />
 
-            <Hidden lgUp>
+            {/* <Hidden lgUp>
               <ChatPanelToggleButton />
-            </Hidden>
+            </Hidden> */}
 
             {/* <QuickPanelToggleButton /> */}
 

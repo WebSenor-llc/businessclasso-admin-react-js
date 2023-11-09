@@ -54,9 +54,9 @@ function ToolbarLayout3(props) {
               <NavigationSearch />
             </Hidden>
 
-            <Hidden lgUp>
+            {/* <Hidden lgUp>
               <ChatPanelToggleButton />
-            </Hidden>
+            </Hidden> */}
 
             <LanguageSwitcher />
 
