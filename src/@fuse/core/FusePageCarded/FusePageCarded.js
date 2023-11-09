@@ -211,7 +211,7 @@ const FusePageCarded = forwardRef((props, ref) => {
         {props.header && <FusePageCardedHeader header={props.header} />}
 
         <div className="flex flex-auto flex-col container z-10 h-full shadow-1 rounded-t-16 relative overflow-hidden">
-          <div className="FusePageCarded-wrapper mx-24">
+          {/* <div className="FusePageCarded-wrapper mx-24"> */}
             {props.leftSidebarContent && (
               <FusePageCardedSidebar
                 position="left"
@@ -244,7 +244,7 @@ const FusePageCarded = forwardRef((props, ref) => {
                 sidebarWidth={props.rightSidebarWidth}
               />
             )}
-          </div>
+          {/* </div> */}
         </div>
       </Root>
     </>

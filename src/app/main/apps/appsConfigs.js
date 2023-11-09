@@ -23,8 +23,10 @@ import ExpensesConfig from "./expenses/ExpensesConfig";
 import PaymentConfig from "./payment/PaymentConfig";
 import ActiveUserConfig from "./active-users/ActiveUserConfig";
 import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
+import ManageConfigConfig from "../manage-config/manageConfigConfig";
 
 const appsConfigs = [
+  ManageConfigConfig,
   ManagePrintingConfig,
   CreateEmptyQRConfig,
   RequestedAdDesignConfig,

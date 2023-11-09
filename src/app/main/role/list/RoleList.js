@@ -37,7 +37,7 @@ const cols = [
 
 function Role(props) {
   const navigate = useNavigate();
-  const {t}=useTranslation('role');
+  const { t } = useTranslation('role');
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
 
@@ -54,42 +54,38 @@ function Role(props) {
   };
 
   return (
-    <React.Fragment>
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-          <React.Fragment>
-            <CommonListHeader title={t("ROLES")} action={"/apps/role/form"} navigateBack={()=>{navigate(-1)}}/>
-          </React.Fragment>
-        }
-        content={
-          <ListTable
-            propsFilter={true}
-            // permissions={allPermissions}
-            cols={cols}
-            isCheckbox={false}
-            onGetTableData={onGetTableData}
-            resource={"role"}
-            editRoleAction={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                onGetProps={pageEditProps}
-              >
-                Edit
-              </Button>
-            }
-            actionLength={2}
-          />
-        }
-        innerScroll
-      />
-    </React.Fragment>
+    <FusePageCarded
+      classes={{
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+      }}
+      header={
+        <CommonListHeader title={t("ROLES")} action={"/apps/role/form"} navigateBack={() => { navigate(-1) }} />
+      }
+      content={
+        <ListTable
+          propsFilter={true}
+          // permissions={allPermissions}
+          cols={cols}
+          isCheckbox={false}
+          onGetTableData={onGetTableData}
+          resource={"role"}
+          editRoleAction={
+            <Button
+              size="small"
+              color="secondary"
+              variant="contained"
+              onGetProps={pageEditProps}
+            >
+              Edit
+            </Button>
+          }
+          actionLength={2}
+        />
+      }
+      innerScroll
+    />
   );
 }
 

@@ -415,6 +415,14 @@ const navigationConfig = [
         icon: "heroicons-outline:currency-rupee",
         url: "/apps/manage-cashback",
       },
+      {
+        id: "app-settings.config",
+        title: "Manage Config",
+        type: "item",
+        translate: "MANAGECONFIG",
+        icon: "heroicons-outline:cog",
+        url: "/apps/settings/config",
+      },
     ],
   },
   {

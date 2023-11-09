@@ -37,6 +37,7 @@ const locale = {
   VIEWMETACATEGORY:'View Meta Category',
   VIEWSUGGESTIONS:"View Suggestions",
   MANAGECASHBACK:"Manage Cashback",
+  MANAGECONFIG: "Manage Config",
   SIGNIN:"Sign in",
   REGISTER:"Register",
   SIGNOUT:"Sign out",

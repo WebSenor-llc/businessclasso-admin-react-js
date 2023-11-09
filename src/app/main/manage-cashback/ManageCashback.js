@@ -5,7 +5,11 @@ import { Controller, useForm } from "react-hook-form";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import SavingsIcon from '@mui/icons-material/Savings';
 import apiService from "src/app/services/apiService/apiService";
+import { useDispatch } from "react-redux";
+import { showMessage } from "app/store/fuse/messageSlice";
+
 export default function ManageCashback() {
+    const dispatch = useDispatch()
     const [form, setForm] = useState({
         after_sale: {},
         after_review: {},
@@ -314,13 +318,47 @@ export default function ManageCashback() {
                                                                             onKeyPress: handleKeyPress,
                                                                         }}
                                                                         variant="outlined"
-                                                                        label="Customer Cashback Duration (In Days)"
+                                                                        label="Promoter Cashback Duration (In Days)"
                                                                         error={errors[child.id] ? errors[child.id]?.customer_cashback_duration : ""}
                                                                         helperText={errors[child.id] ? errors[child.id]?.customer_cashback_duration : ""}
                                                                     />
                                                                 )}
                                                             />
                                                         </>
+                                                    )}
+
+                                                    {child?.id === 'after_sale' && (
+                                                        <Controller
+                                                            name="vendor_cashback_duration"
+                                                            defaultValue=""
+                                                            control={control}
+                                                            render={({ field }) => (
+                                                                <TextField
+                                                                    {...field}
+                                                                    className="mx-4 mt-8 mb-16"
+                                                                    type="number"
+                                                                    value={form[child.id] ? form[child.id]?.vendor_cashback_duration : ""}
+                                                                    onChange={(e) => {
+                                                                        delete errors[child.id]?.vendor_cashback_duration;
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], vendor_cashback_duration: e.target.value } })
+                                                                    }}
+                                                                    InputLabelProps={{
+                                                                        shrink: true,
+                                                                    }}
+                                                                    InputProps={{
+                                                                        inputProps: {
+                                                                            min: 0,
+                                                                            inputMode: 'numeric',
+                                                                        },
+                                                                        onKeyPress: handleKeyPress,
+                                                                    }}
+                                                                    variant="outlined"
+                                                                    label="Referral Cashback Duration (In Days)"
+                                                                    error={errors[child.id] ? errors[child.id]?.vendor_cashback_duration : ""}
+                                                                    helperText={errors[child.id] ? errors[child.id]?.vendor_cashback_duration : ""}
+                                                                />
+                                                            )}
+                                                        />
                                                     )}
 
                                                     {child.id === 'ads_agent' && child?.id != 'after_review' && (
