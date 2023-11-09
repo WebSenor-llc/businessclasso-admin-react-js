@@ -1930,9 +1930,9 @@ const [filterData,setFilterData]=useState({
                                               closeSelectedProductsMenu();
                                             }}
                                           >
-                                            <ListItemIcon className="min-w-40">
+                                            {/* <ListItemIcon className="min-w-40">
                                               <Icon>delete</Icon>
-                                            </ListItemIcon>
+                                            </ListItemIcon> */}
                                             <ListItemText
                                               onClick={downloadQR}
                                               primary="Download QR"
@@ -1943,12 +1943,26 @@ const [filterData,setFilterData]=useState({
                                               closeSelectedProductsMenu();
                                             }}
                                           >
-                                            <ListItemIcon className="min-w-40">
+                                            {/* <ListItemIcon className="min-w-40">
                                               <Icon>delete</Icon>
-                                            </ListItemIcon>
+                                            </ListItemIcon> */}
                                             <ListItemText
                                               onClick={onDeleteRow}
                                               primary="Add Promoter"
+                                            />
+                                          </MenuItem>
+                                          <MenuItem
+                                            onClick={() => {
+                                              setSelected([]);
+                                              closeSelectedProductsMenu();
+                                            }}
+                                          >
+                                            {/* <ListItemIcon className="min-w-40">
+                                              <Icon>delete</Icon>
+                                            </ListItemIcon> */}
+                                            <ListItemText
+                                              // onClick={onDeleteRow}
+                                              primary="Cancel"
                                             />
                                           </MenuItem>
                                         </MenuList>
