@@ -60,13 +60,13 @@ function ToolbarLayout3(props) {
 
             <LanguageSwitcher />
 
-            <AdjustFontSize />
+            {/* <AdjustFontSize /> */}
 
-            <FullScreenToggle />
+            {/* <FullScreenToggle /> */}
 
             {/* <QuickPanelToggleButton /> */}
 
-            <NotificationPanelToggleButton />
+            {/* <NotificationPanelToggleButton /> */}
 
             <SettingsPanel />
 

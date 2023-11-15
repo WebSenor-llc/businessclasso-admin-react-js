@@ -28,7 +28,7 @@ const i18nSlice = createSlice({
     language: i18n.options.lng,
     languages: [
       { id: 'en', title: 'English', flag: 'US' },
-      { id: 'tr', title: 'Hindi', flag: 'TR' },
+      { id: 'tr', title: 'Hindi', flag: 'IN' },
     ],
   },
   reducers: {

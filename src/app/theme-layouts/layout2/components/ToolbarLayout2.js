@@ -46,11 +46,11 @@ function ToolbarLayout2(props) {
           <div className="flex items-center px-8 h-full overflow-x-auto">
             <LanguageSwitcher />
 
-            <AdjustFontSize />
+            {/* <AdjustFontSize /> */}
 
-            <FullScreenToggle />
+            {/* <FullScreenToggle /> */}
 
-            <NavigationSearch />
+            {/* <NavigationSearch /> */}
 
             {/* <Hidden lgUp>
               <ChatPanelToggleButton />
@@ -58,7 +58,7 @@ function ToolbarLayout2(props) {
 
             {/* <QuickPanelToggleButton /> */}
 
-            <NotificationPanelToggleButton />
+            {/* <NotificationPanelToggleButton /> */}
 
             <SettingsPanel />
 

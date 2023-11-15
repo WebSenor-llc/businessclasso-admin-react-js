@@ -71,13 +71,13 @@ function ToolbarLayout1(props) {
           <div className="flex items-center px-8 h-full overflow-x-auto">
             <LanguageSwitcher />
 
-            <div className="hidden md:block">
+            {/* <div className="hidden md:block">
               <AdjustFontSize />
-            </div>
+            </div> */}
 
-            <div className='hidden md:block'>
+            {/* <div className='hidden md:block'>
               <FullScreenToggle />
-            </div>
+            </div> */}
 
             {/* <NavigationSearch /> */}
 
