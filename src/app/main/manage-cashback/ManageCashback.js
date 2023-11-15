@@ -138,7 +138,7 @@ export default function ManageCashback() {
                                             </CardHeader>
                                             <CardContent>
                                                 <div className="grid md:grid-cols-2 grid-cols-1">
-                                                    {child?.id != 'after_review' && <Controller
+                                                    {child?.id != 'after_review' && child?.id != 'ads_agent' && <Controller
                                                         name="admin"
                                                         defaultValue=""
                                                         control={control}

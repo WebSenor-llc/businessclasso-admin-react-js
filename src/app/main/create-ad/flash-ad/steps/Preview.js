@@ -11,14 +11,24 @@ function Preview({ watch }) {
                     banners?.map((item, index) => {
                         return (
                             <div className="rounded-full" key={index}>
-                                <img
-                                    src={
-                                        item?.banner_id ? item?.url : URL?.createObjectURL(item)
-                                    }
-                                    className="h-[200px] min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
+                                {watch("ad_type")?.id == 'Banner' ? (
+                                    <img
+                                        src={
+                                            item?.banner_id ? item?.url : URL?.createObjectURL(item)
+                                        }
+                                        className="h-[200px] min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
                                         md:w-[350px] rounded-md"
-                                    alt=""
-                                />
+                                        alt=""
+                                    />
+                                ) : (
+                                    <video
+                                        src={
+                                            item?.banner_id ? item?.url : URL?.createObjectURL(item)
+                                        }
+                                        className="min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
+                                        md:w-[350px] rounded-md"
+                                    />
+                                )}
                             </div>
                         );
                     })}

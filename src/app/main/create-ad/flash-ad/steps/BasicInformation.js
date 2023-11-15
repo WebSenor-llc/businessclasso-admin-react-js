@@ -12,14 +12,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService";
 import CancelIcon from "@mui/icons-material/Cancel";
 
-function BasicInformation({
-    control,
-    errors,
-    setValue,
-    watch,
-    banners,
-    setBanners,
-}) {
+function BasicInformation({ control, errors, setValue, watch, banners, setBanners }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [modalData, setModalData] = useState({ data: "", type: "" });
     const [loading, setLoading] = useState(false);
@@ -192,7 +185,7 @@ function BasicInformation({
                                 setBanners([]);
                             }}
                             value={value}
-                            options={[{ id: "Banner", label: "Banner" }]}
+                            options={[{ id: "Banner", label: "Banner" }, { id: "Video", label: "Video" }]}
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
@@ -384,7 +377,7 @@ function BasicInformation({
                         shadow hover:shadow-lg"
                     >
                         <input
-                            accept={"image/*"}
+                            accept={watch("ad_type")?.id == 'Banner' ? "image/*" : "video/*"}
                             className="hidden"
                             id="button-file"
                             type="file"
@@ -400,21 +393,23 @@ function BasicInformation({
                             banners?.map((item, index) => {
                                 return (
                                     <div key={index} className="relative">
-                                        <img
-                                            src={
-                                                item?.banner_id
-                                                    ? item?.url
-                                                    : URL.createObjectURL(item)
+                                        {watch("ad_type")?.id == 'Banner' ? (
+                                            <img
+                                                src={
+                                                    item?.banner_id ? item?.url : URL.createObjectURL(item)
+                                                }
+                                                className="h-[150px] w-[300px] rounded-md ml-4"
+                                            />
+                                        ) : (
+                                            <video src={
+                                                item?.banner_id ? item?.url : URL.createObjectURL(item)
                                             }
-                                            className="h-[120px] w-[120px] rounded-md ml-4"
-                                        />
+                                                className="w-[300px] rounded-md ml-4"
+                                            />
+                                        )}
                                         <div
-                                            className="absolute bg-red-500 text-white 
-                                            text-sm font-medium rounded-full p-2 cursor-pointer"
-                                            style={{
-                                                top: "-8px",
-                                                left: "110px",
-                                            }}
+                                            className="absolute bg-red-500 text-white text-sm 
+                                            font-medium rounded-full p-2 cursor-pointer -top-[10px] -right-[10px]"
                                             onClick={() => handleRemoveMedia(item, index)}
                                         >
                                             <CancelIcon />

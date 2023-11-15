@@ -68,7 +68,6 @@ function FlashAdForm() {
                 if (!res?.data) {
                     setNoDataFound(true)
                 }
-
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
                 setValue("campaign_name", res?.data?.campaign_name)
                 setValue("captions", res?.data?.captions)
@@ -129,7 +128,6 @@ function FlashAdForm() {
             handleNext();
         } else {
             setLoading(true)
-
             const other_platforms = []
             if (data?.isVote) {
                 const obj = {
@@ -172,50 +170,50 @@ function FlashAdForm() {
                 }
             });
             other_platforms?.map((item, index) => {
+                _form.append(
+                    `advertising_platforms[${index}][action]`,
+                    item?.action ? item?.action : item?.ads_type
+                );
+                _form.append(
+                    `advertising_platforms[${index}][platform_name]`,
+                    item?.action
+                );
+                _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
+                _form.append(
+                    `advertising_platforms[${index}][quantity]`,
+                    item?.qty || 0
+                );
+                _form.append(
+                    `advertising_platforms[${index}][amount]`,
+                    item?.amount || 0
+                );
+                _form.append(
+                    `advertising_platforms[${index}][ads_type]`,
+                    item?.ads_type || ""
+                );
+                _form.append(
+                    `advertising_platforms[${index}][commission_percentage]`,
+                    item?.commission_percentage || 0
+                );
+                if (item?.polling_title) {
                     _form.append(
-                        `advertising_platforms[${index}][action]`,
-                        item?.action ? item?.action : item?.ads_type
+                        `advertising_platforms[${index}][polling_title]`,
+                        item?.polling_title
                     );
+                }
+                const json_polling_options = JSON.stringify(item?.polling_options)
+                if (item?.polling_options) {
                     _form.append(
-                        `advertising_platforms[${index}][platform_name]`,
-                        item?.action
+                        `advertising_platforms[${index}][polling_options]`,
+                        json_polling_options
                     );
-                    _form.append(`advertising_platforms[${index}][link]`, item?.link || "");
+                }
+                if (item?.primary_key) {
                     _form.append(
-                        `advertising_platforms[${index}][quantity]`,
-                        item?.qty || 0
+                        `advertising_platforms[${index}][advertising_platforms_id]`,
+                        item?.primary_key
                     );
-                    _form.append(
-                        `advertising_platforms[${index}][amount]`,
-                        item?.amount || 0
-                    );
-                    _form.append(
-                        `advertising_platforms[${index}][ads_type]`,
-                        item?.ads_type || ""
-                    );
-                    _form.append(
-                        `advertising_platforms[${index}][commission_percentage]`,
-                        item?.commission_percentage || 0
-                    );
-                    if (item?.polling_title) {
-                        _form.append(
-                            `advertising_platforms[${index}][polling_title]`,
-                            item?.polling_title
-                        );
-                    }
-                    const json_polling_options = JSON.stringify(item?.polling_options)
-                    if (item?.polling_options) {
-                        _form.append(
-                            `advertising_platforms[${index}][polling_options]`,
-                            json_polling_options
-                        );
-                    }
-                    if (item?.primary_key) {
-                        _form.append(
-                            `advertising_platforms[${index}][advertising_platforms_id]`,
-                            item?.primary_key
-                        );
-                    }
+                }
             });
 
             for (let i = 0; i < data?.selected_locations?.length; i++) {
@@ -280,13 +278,9 @@ function FlashAdForm() {
                                 showMessage({ message: res?.message, variant: "success" })
                             );
                             setAdStatus(res?.data?.status);
-                            
-                                navigate("/apps/advertisement/flash/list");
-                            
+                            navigate("/apps/advertisement/flash/list");
                         }
-                    })
-                    .catch((error) => console.log(error))
-                    .finally(() => setLoading(false));
+                    }).catch((error) => console.log(error)).finally(() => setLoading(false));
             } else {
                 _form.append("_method", "PUT");
                 apiService
@@ -297,13 +291,9 @@ function FlashAdForm() {
                                 showMessage({ message: res?.message, variant: "success" })
                             );
                             setAdStatus(res?.data?.status);
-                            
-                                navigate("/apps/advertisement/flash/list");
-                            
+                            navigate("/apps/advertisement/flash/list");
                         }
-                    })
-                    .catch((error) => console.log(error))
-                    .finally(() => setLoading(false));
+                    }).catch((error) => console.log(error)).finally(() => setLoading(false));
             }
         }
     }
