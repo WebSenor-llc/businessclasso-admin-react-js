@@ -4,7 +4,8 @@ import jwtDecode from "jwt-decode";
 import jwtServiceConfig from "./jwtServiceConfig";
 import http from "src/utils/http";
 import AppConfig from "src/utils/appConfig";
-import { setPermissionsData } from "src/app/auth/store/permissionSlice";
+import { setPermissionsData } from "src/app/auth/store/permissionSlice"
+// import store from "app/store";
 
 /* eslint-disable camelcase */
 
@@ -144,7 +145,6 @@ class JwtService extends FuseUtils.EventEmitter {
           if (response.data) {
             this.setSession(response.data.access_token);
             // let _shortcuts = response.data?.user?.theme_shortcut;
-            // store.dispatch(setPermissionsData(response.data?.user?.role?.permissions));
             let user = {
               role: [response?.data?.user?.roles[0].name],
               data: {
@@ -157,6 +157,7 @@ class JwtService extends FuseUtils.EventEmitter {
               },
               theme_setting: response.data?.user?.theme_setting,
               wallet_balance: response?.data.user?.wallet_balance,
+              permissions: response?.data?.user?.role?.permissions
             };
             localStorage.setItem(
               AppConfig.localRoleKey,

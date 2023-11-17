@@ -91,25 +91,25 @@ export default function FuseCheckBoxGroup(props) {
 				</FormControl>
 
 				<div className="grid grid-cols-1 gap-9 lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2">
-
-					{typeof props.subTitle !== 'undefined' && props.subTitle.map((permission, key) => (
-						<React.Fragment key={key}>
-							<MenuItem
-								value={permission.name}
-							//  selected={item.value === value}
-							>
-								<FormControlLabel
-									control={
-										<Checkbox
-											checked={givenPermissions.includes(permission.name)}
-											onClick={() => toggleCheckboxValue(key, permission.name)}
-										/>
-									}
-									label={permission.name}
-								/>
-							</MenuItem>
-						</React.Fragment>
-					))}
+					{typeof props.subTitle !== 'undefined' && props.subTitle.map((permission, key) => {
+						return (
+							<React.Fragment key={key}>
+								<MenuItem
+									value={permission.name}
+								>
+									<FormControlLabel
+										control={
+											<Checkbox
+												checked={givenPermissions.includes(permission.name) ? true : false}
+												onClick={() => toggleCheckboxValue(key, permission.name)}
+											/>
+										}
+										label={permission.name}
+									/>
+								</MenuItem>
+							</React.Fragment>
+						)
+					})}
 				</div>
 			</div>
 		</div>

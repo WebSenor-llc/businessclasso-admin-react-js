@@ -255,18 +255,20 @@ export default function RoleForm(props) {
             </div>
             <div className="grid grid-cols-1 ">
               {element.length > 0 &&
-                element.map((element, key) => (
-                  <FuseCheckBoxGroup
-                    key={key}
-                    title={element.name}
-                    title_id={element.id}
-                    subTitle={element.permissions}
-                    isCheckedArray={element.isChecked}
-                    givenPermissions={props.match?.params?.role_id && idArray}
-                    caption={"(Select All )"}
-                    onCheckBoxCheck={onhandleChange}
-                  />
-                ))}
+                element.map((element, key) => {
+                  return (
+                    <FuseCheckBoxGroup
+                      key={key}
+                      title={element.name}
+                      title_id={element.id}
+                      subTitle={element.permissions}
+                      isCheckedArray={element.isChecked}
+                      givenPermissions={idArray}
+                      caption={"(Select All )"}
+                      onCheckBoxCheck={onhandleChange}
+                    />
+                  )
+                })}
             </div>
           </Formsy>
         </div>

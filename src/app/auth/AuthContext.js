@@ -10,6 +10,7 @@ import { submitSetState } from './store/loginSlice';
 import queryBuilder from 'src/utils/queryBuilder';
 import apiService from '../services/apiService/apiService';
 import { setUserConfig } from 'app/store/userConfigSlice';
+import { setPermissions, setPermissionsData } from './store/permissionSlice';
 const AuthContext = React.createContext();
 
 function AuthProvider({ children }) {
@@ -31,8 +32,7 @@ function AuthProvider({ children }) {
             dispatch(submitSetState(query));
             setWaitAuthCheck(false);
             setIsAuthenticated(true);
-            // store.dispatch(submitUserRoles(query));
-            // dispatch(setDefaultSettings(user.theme_setting));
+            dispatch(setPermissions(user?.permissions))
             resolve();
             dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
           })
@@ -40,7 +40,7 @@ function AuthProvider({ children }) {
             dispatch(showMessage({ message: error.message }));
             resolve();
           });
-          
+
         // set user configs -->
         apiService.getUserConfig().then(res => {
           if (res?.code == 200) {
