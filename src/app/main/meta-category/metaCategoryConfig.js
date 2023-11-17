@@ -8,6 +8,7 @@ const { default: MetaCategoryList } = require("./list/MetaCategoryList");
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from "src/app/auth";
 i18next.addResourceBundle('en', 'meta-category', en);
 i18next.addResourceBundle('tr', 'meta-category', tr);
 const MetaCategoryConfig = {
@@ -16,47 +17,57 @@ const MetaCategoryConfig = {
             config: {},
         },
     },
-
+    auth: authRoles.admin,
     routes: [
         {
             path: '/apps/meta-category/form',
-            element: <MetaCategoryForm />
+            element: <MetaCategoryForm />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/form/:id',
-            element: <MetaCategoryForm />
+            element: <MetaCategoryForm />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/list',
-            element: <MetaCategoryList />
+            element: <MetaCategoryList />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/:type/:id/list',
-            element: <SubCategoryList />
+            element: <SubCategoryList />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/:type/:parent_id/form',
-            element: <SubCategoryForm />
+            element: <SubCategoryForm />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_id/form',
-            element: <SubCategoryForm />
+            element: <SubCategoryForm />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_name/:child_id/list',
-            element: <GrandChildList />
+            element: <GrandChildList />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_name/:child_id/form',
-            element: <GrandChildForm />
+            element: <GrandChildForm />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_name/:child_id/form/:subchild_id',
-            element: <GrandChildForm />
+            element: <GrandChildForm />,
+            permission: ''
         },
         {
             path: '/apps/meta-category/suggestions/list',
-            element: <MetaSuggestionList />
+            element: <MetaSuggestionList />,
+            permission: ''
         }
     ],
 };

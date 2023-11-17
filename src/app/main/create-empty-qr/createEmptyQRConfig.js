@@ -3,6 +3,7 @@ import EmptyQRList from "./list/EmptyQRList"
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from "src/app/auth";
 i18next.addResourceBundle('en', 'create-empty-qr', en);
 i18next.addResourceBundle('tr', 'create-empty-qr', tr);
 const CreateEmptyQRConfig = {
@@ -11,14 +12,17 @@ const CreateEmptyQRConfig = {
             config: {}
         }
     },
+    auth: authRoles.admin,
     routes: [
         {
             path: '/apps/create-empty-qr/list',
-            element: <EmptyQRList />
+            element: <EmptyQRList />,
+            permission: ''
         },
         {
             path: '/apps/create-empty-qr/form',
-            element: <EmptyQRForm />
+            element: <EmptyQRForm />,
+            permission: ''
         },
     ]
 }

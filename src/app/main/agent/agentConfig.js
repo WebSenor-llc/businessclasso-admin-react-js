@@ -2,6 +2,7 @@ import AgentList from "./list/AgentList"
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from "src/app/auth";
 i18next.addResourceBundle('en', 'agent', en);
 i18next.addResourceBundle('tr', 'agent', tr);
 const AgentConfig = {
@@ -10,11 +11,12 @@ const AgentConfig = {
             config: {}
         }
     },
-
+    auth: authRoles.admin,
     routes: [
         {
             path: "/apps/promoters/list",
-            element: <AgentList />
+            element: <AgentList />,
+            permission: ''
         }
     ]
 }

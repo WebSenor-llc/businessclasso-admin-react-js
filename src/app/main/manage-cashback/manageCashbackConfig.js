@@ -1,3 +1,4 @@
+import { authRoles } from "src/app/auth";
 import ManageCashback from "./ManageCashback";
 
 const { default: ManageCashbackForm } = require("./form/ManageCashbackForm");
@@ -13,22 +14,27 @@ const ManageCashbackConfig = {
             config: {},
         },
     },
-    routes : [
+    auth: authRoles.admin,
+    routes: [
         {
             path: "/apps/manage-cashback/list",
             element: <ManageCashbackList />,
+            permission: ''
         },
         {
             path: "/apps/manage-cashback/form",
             element: <ManageCashbackForm />,
+            permission: ''
         },
         {
             path: "/apps/update-manage-cashback/:cashback_id",
             element: <ManageCashbackForm />,
+            permission: ''
         },
         {
-            path:'/apps/manage-cashback',
-            element:<ManageCashback/>
+            path: '/apps/manage-cashback',
+            element: <ManageCashback />,
+            permission: ''
         }
     ],
 };

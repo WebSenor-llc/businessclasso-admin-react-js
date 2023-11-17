@@ -21,15 +21,18 @@ const routeConfigs = [
 const routes = [
   ...FuseUtils.generateRoutesFromConfigs(routeConfigs, settingsConfig.defaultAuth),
   {
+    permission: '',
     path: '/',
     element: <Navigate to="/" />,
     auth: settingsConfig.defaultAuth,
   },
   {
+    permission: '',
     path: 'loading',
     element: <FuseLoading />,
   },
   {
+    permission: '',
     path: '*',
     element: <Navigate to="pages/error/404" />,
   },

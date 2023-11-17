@@ -4,6 +4,7 @@ import ManageCommissionList from "./list/ManageCommissionList";
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from "src/app/auth";
 i18next.addResourceBundle('en', 'manage-commission', en);
 i18next.addResourceBundle('tr', 'manage-commission', tr);
 const ManageCommissionConfig = {
@@ -12,20 +13,25 @@ const ManageCommissionConfig = {
       config: {},
     },
   },
+  auth: authRoles.admin,
   routes: [
     {
+      permission: '',
       path: "/apps/manage-commission/list",
       element: <ManageCommissionList />,
     },
     {
+      permission: '',
       path: "/apps/manage-commission/form",
       element: <ManageCommissionForm />,
     },
     {
+      permission: '',
       path: "/apps/update-manage-commission/:commission_id",
       element: <ManageCommissionForm />,
     },
     {
+      permission: '',
       path: "/apps/manage-commission",
       element: <ManageCommission />,
     }

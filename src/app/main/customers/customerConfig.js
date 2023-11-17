@@ -6,6 +6,7 @@ import CustomerDashboard from '../dashboards/dashboard/Customer/CustomerDashboar
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from 'src/app/auth';
 i18next.addResourceBundle('en', 'customer', en);
 i18next.addResourceBundle('tr', 'customer', tr);
 const CustomerConfig = {
@@ -14,24 +15,30 @@ const CustomerConfig = {
       config: {},
     },
   },
+  auth: authRoles.admin,
   routes: [
     {
+      permission: '',
       path: '/apps/customer/list',
       element: <CustomerList />,
     },
     {
+      permission: '',
       path: '/apps/customer/form',
       element: <CustomerForm />,
     },
     {
+      permission: '',
       path: '/apps/update-customer/:customer_id',
       element: <CustomerForm />,
     },
     {
+      permission: '',
       path: '/apps/customer-view/:customer_id',
       element: <CustomerView />,
     },
     {
+      permission: '',
       path: '/apps/customer/dashboard',
       element: <CustomerDashboard />,
     },

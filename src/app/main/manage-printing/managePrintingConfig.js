@@ -15,6 +15,7 @@ import PrintingSizeList from "./size/list/PrintingSizeList"
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from "src/app/auth"
 i18next.addResourceBundle('en', 'manage-printing', en);
 i18next.addResourceBundle('tr', 'manage-printing', tr);
 const ManagePrintingConfig = {
@@ -23,82 +24,102 @@ const ManagePrintingConfig = {
             config: {}
         }
     },
+    auth: authRoles.admin,
     routes: [
         {
             path: '/apps/manage-printing/category/list',
-            element: <PrintingCategoryList />
+            element: <PrintingCategoryList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/category/form',
-            element: <PrintingCategoryForm />
+            element: <PrintingCategoryForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/category/form/:category_id',
-            element: <PrintingCategoryForm />
+            element: <PrintingCategoryForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/size/list',
-            element: <PrintingSizeList />
+            element: <PrintingSizeList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/size/form',
-            element: <PrintingSizeForm />
+            element: <PrintingSizeForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/size/form/:size_id',
-            element: <PrintingSizeForm />
+            element: <PrintingSizeForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/feature/list',
-            element: <PrintingFeatureList />
+            element: <PrintingFeatureList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/feature/form',
-            element: <PrintingFeatureForm />
+            element: <PrintingFeatureForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/feature/form/:feature_id',
-            element: <PrintingFeatureForm />
+            element: <PrintingFeatureForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/product-quality/list',
-            element: <ProductQualityList />
+            element: <ProductQualityList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/product-quality/form',
-            element: <ProductQualityForm />
+            element: <ProductQualityForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/product-quality/form/:product_id',
-            element: <ProductQualityForm />
+            element: <ProductQualityForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/:product_id/material-quality/list',
-            element: <MaterialQualityList />
+            element: <MaterialQualityList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/:product_id/material-quality/form',
-            element: <MaterialQualityForm />
+            element: <MaterialQualityForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/:product_id/material-quality/form/:material_id',
-            element: <MaterialQualityForm />
+            element: <MaterialQualityForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/price/list',
-            element: <PrintingPriceList />
+            element: <PrintingPriceList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/:category_id/price/form',
-            element: <PrintingPriceForm />
+            element: <PrintingPriceForm />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/requests/list',
-            element: <PrintingRequestList />
+            element: <PrintingRequestList />,
+            permission: ''
         },
         {
             path: '/apps/manage-printing/requests/form/:request_id',
-            element: <PrintingRequestForm />
+            element: <PrintingRequestForm />,
+            permission: ''
         }
     ]
 }

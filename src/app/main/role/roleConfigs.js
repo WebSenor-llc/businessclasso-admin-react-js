@@ -5,6 +5,7 @@ import RoleForm from "./form/RoleForm";
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from "src/app/auth";
 i18next.addResourceBundle('en', 'role', en);
 i18next.addResourceBundle('tr', 'role', tr);
 const RoleConfig = {
@@ -13,27 +14,22 @@ const RoleConfig = {
       config: {},
     },
   },
+  auth: authRoles.admin,
   routes: [
     {
+      permission: '',
       path: "/apps/role/list",
-      // exact: true,
-      // permission: 'admin_roles_read',
       element: <Role />,
-      //   component: React.lazy(() => import("./list/RoleList")),
     },
 
     {
+      permission: '',
       path: "/apps/role/form",
-      // exact: true,
-      // permission: 'admin_roles_create',
-      //   component: React.lazy(() => import("./form/RoleForm")),
       element: <RoleForm />,
     },
     {
+      permission: '',
       path: "/apps/update-role/:role_id",
-      // exact: true,
-      // permission: 'admin_roles_update',
-      //   component: React.lazy(() => import("./form/RoleForm")),
       element: <RoleForm />,
     },
   ],

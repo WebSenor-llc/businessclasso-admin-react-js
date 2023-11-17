@@ -4,6 +4,7 @@ import ChatFirstScreen from './ChatFirstScreen';
 import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
+import { authRoles } from 'src/app/auth';
 i18next.addResourceBundle('en', 'chat', en);
 i18next.addResourceBundle('tr', 'chat', tr);
 const ChatApp = lazy(() => import('./ChatApp'));
@@ -14,16 +15,20 @@ const ChatAppConfig = {
       config: {},
     },
   },
+  auth: authRoles.admin,
   routes: [
     {
+      permission: '',
       path: 'apps/chat',
       element: <ChatApp />,
       children: [
         {
+          permission: '',
           path: '',
           element: <ChatFirstScreen />,
         },
         {
+          permission: '',
           path: ':id',
           element: <Chat />,
         },

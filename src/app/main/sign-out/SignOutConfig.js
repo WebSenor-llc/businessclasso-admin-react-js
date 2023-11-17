@@ -1,3 +1,4 @@
+import { authRoles } from 'src/app/auth';
 import SignOutPage from './SignOutPage';
 import en from './i18n/en';
 import tr from './i18n/tr';
@@ -26,9 +27,10 @@ const SignOutConfig = {
       },
     },
   },
-  auth: null,
+  auth: authRoles.admin,
   routes: [
     {
+      permission: '',
       path: 'sign-out',
       element: <SignOutPage />,
     },

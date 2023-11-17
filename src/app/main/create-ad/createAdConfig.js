@@ -1,3 +1,4 @@
+import { authRoles } from "src/app/auth";
 import CreateAdForAdminForm from "./create-ad-for-admin/form/CreateAdForAdminForm";
 import AdminAdList from "./create-ad-for-admin/list/AdminAdList";
 import CreateAdForVendorForm from "./create-ad-for-vendor/form/CreateAdForVendor";
@@ -15,40 +16,50 @@ const CreateAdConfig = {
       config: {},
     },
   },
+  auth: authRoles.admin,
   routes: [
     {
+      permission: '',
       path: "/apps/create-ad-for-admin/form",
       element: <CreateAdForAdminForm />,
     },
     {
+      permission: '',
       path: "/apps/advertisement/admin/list",
       element: <AdminAdList />
     },
     {
+      permission: '',
       path: "/apps/create-ad-for-admin/form/:admin_ad_id",
       element: <CreateAdForAdminForm />,
     },
     {
+      permission: '',
       path: "/apps/create-ad-for-partner/form",
       element: <CreateAdForVendorForm />,
     },
     {
+      permission: '',
       path: "/apps/advertisement/partner/list",
       element: <VendorAdList />,
     },
     {
+      permission: '',
       path: "/apps/create-ad-for-partner/form/:vendor_ad_id",
       element: <CreateAdForVendorForm />,
     },
     {
+      permission: '',
       path: "/apps/create-flash-ad/form",
       element: <FlashAdForm />
     },
     {
+      permission: '',
       path: "/apps/create-flash-ad/form/:flash_ad_id",
       element: <FlashAdForm />
     },
     {
+      permission: '',
       path: "/apps/advertisement/flash/list",
       element: <FlashAdList />
     }
