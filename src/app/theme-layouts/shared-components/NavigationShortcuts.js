@@ -5,7 +5,7 @@ import { selectUserShortcuts, updateUserShortcuts } from 'app/store/userSlice';
 import { selectFlatNavigation } from 'app/store/fuse/navigationSlice';
 
 function NavigationShortcuts(props) {
-  const { variant, className } = props;
+  const { variant, className, permissions } = props;
   const dispatch = useDispatch();
   const shortcuts = useSelector(selectUserShortcuts) || [];
   const navigation = useSelector(selectFlatNavigation);
@@ -16,6 +16,7 @@ function NavigationShortcuts(props) {
 
   return (
     <FuseShortcuts
+      permissions={permissions}
       className={className}
       variant={variant}
       navigation={navigation}

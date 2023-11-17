@@ -21,6 +21,13 @@ import SettingsPanel from 'app/theme-layouts/shared-components/SettingsPanel';
 function ToolbarLayout2(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
   const toolbarTheme = useSelector(selectToolbarTheme);
+  const _allPermissions = useSelector(({ auth }) => auth.permissions);
+  const permissions = [];
+  if (typeof _allPermissions !== 'undefined') {
+    _allPermissions.forEach(element => {
+      permissions.push(element.name);
+    });
+  }
 
   return (
     <ThemeProvider theme={toolbarTheme}>
@@ -39,7 +46,9 @@ function ToolbarLayout2(props) {
 
           <div className="flex flex-1">
             <Hidden lgDown>
-              <NavigationShortcuts />
+              {permissions.length > 0 && (
+                <NavigationShortcuts permissions={permissions} />
+              )}
             </Hidden>
           </div>
 

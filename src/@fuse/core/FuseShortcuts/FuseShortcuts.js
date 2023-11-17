@@ -13,6 +13,8 @@ import { motion } from 'framer-motion';
 import { memo, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import FuseSvgIcon from '../FuseSvgIcon';
+import { useSelector } from 'react-redux';
+import permissionUtils from 'src/utils/permissionUtils';
 
 function FuseShortcuts(props) {
   const { navigation, shortcuts, onChange } = props;
@@ -21,9 +23,8 @@ function FuseShortcuts(props) {
   const [addMenu, setAddMenu] = useState(null);
   const [searchText, setSearchText] = useState('');
   const [searchResults, setSearchResults] = useState(null);
-  const shortcutItems = shortcuts
-    ? shortcuts.map((id) => navigation?.find((item) => item.id === id))
-    : [];
+  const shortcutItems = shortcuts ? shortcuts.map((id) => navigation?.find((item) => item.id === id)) : [];
+  const userRole = useSelector(({ auth }) => auth.user.role)
 
   function addMenuClick(event) {
     setAddMenu(event.currentTarget);
@@ -196,13 +197,22 @@ function FuseShortcuts(props) {
 
         {searchText?.length !== 0 &&
           searchResults &&
-          searchResults?.map((_item) => (
-            <ShortcutMenuItem
-              key={_item.id}
-              item={_item}
-              onToggle={() => toggleInShortcuts(_item.id)}
-            />
-          ))}
+          searchResults?.map((_item) => {
+            if (typeof _item?.permission !== 'undefined' && _item?.permission[0] !== '') {
+              let _hasPermission = permissionUtils.hasPermission(_item?.permission?.[0], props?.permissions)
+              if (_item?.role?.[0] === userRole[0] || _item?.role?.[0] === 'All') {
+                if (_hasPermission) {
+                  return (
+                    <ShortcutMenuItem
+                      key={_item.id}
+                      item={_item}
+                      onToggle={() => toggleInShortcuts(_item.id)}
+                    />
+                  )
+                }
+              }
+            }
+          })}
 
         {searchText?.length !== 0 && searchResults?.length === 0 && (
           <Typography color="text.secondary" className="p-16 pb-8">

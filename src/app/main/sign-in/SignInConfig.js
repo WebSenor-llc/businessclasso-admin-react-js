@@ -30,6 +30,7 @@ const SignInConfig = {
   auth: authRoles.onlyGuest,
   routes: [
     {
+      permission: '',
       path: 'sign-in',
       element: <SignInPage />,
     },

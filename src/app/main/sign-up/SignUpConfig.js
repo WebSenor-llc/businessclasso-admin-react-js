@@ -30,6 +30,7 @@ const SignUpConfig = {
   auth: authRoles.onlyGuest,
   routes: [
     {
+      permission: '',
       path: 'sign-up',
       element: <SignUpPage />,
     },

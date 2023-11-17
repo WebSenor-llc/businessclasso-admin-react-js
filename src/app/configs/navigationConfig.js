@@ -4,6 +4,7 @@ import ar from "./navigation-i18n/ar";
 import en from "./navigation-i18n/en";
 import tr from "./navigation-i18n/tr";
 import authRoles from "../auth/authRoles";
+import AppConfig from "src/utils/appConfig";
 i18next.addResourceBundle('en', 'navigation', en);
 i18next.addResourceBundle('tr', 'navigation', tr);
 /* i18next.addResourceBundle('ar', 'navigation', ar); */
@@ -11,10 +12,13 @@ i18next.addResourceBundle('tr', 'navigation', tr);
 const navigationConfig = [
   {
     id: "dashboards",
+    permission: '',
     title: "Dashboards",
     subtitle: "Dashboard Details",
     subtitle_translate: "DASHBOARDDETAILS",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "heroicons-outline:home",
     translate: 'DASHBOARDS',
     children: [
@@ -23,6 +27,8 @@ const navigationConfig = [
         title: "Dashboard",
         translate: 'DASHBOARDS',
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:chart-bar",
         url: "/",
       },
@@ -38,6 +44,8 @@ const navigationConfig = [
     subtitle: "Manage Roles",
     subtitle_translate: "MANAGEROLES",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "heroicons-outline:home",
     translate: "ROLESANDPERMISSIONS",
     children: [
@@ -45,6 +53,8 @@ const navigationConfig = [
         id: "roles.roles",
         title: "Roles",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "ROLES",
         icon: "heroicons-outline:users",
         url: "/apps/role/list",
@@ -53,6 +63,8 @@ const navigationConfig = [
         id: "roles.admin",
         title: "Admin Users",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "ADMINUSERS",
         icon: "heroicons-outline:admin",
         url: "/apps/admin-role/list",
@@ -62,6 +74,8 @@ const navigationConfig = [
         title: "Promoters",
         translate: "PROMOTERS",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:agent",
         url: "/apps/promoters/list",
       },
@@ -77,6 +91,8 @@ const navigationConfig = [
     subtitle: "Users Management",
     subtitle_translate: "USERMANAGEMENT",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "",
     translate: "USERS",
     children: [
@@ -84,6 +100,8 @@ const navigationConfig = [
         id: "users.vendors",
         title: "Partners",
         type: "collapse",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "PARTNERS",
         icon: "heroicons-outline:users",
         children: [
@@ -91,6 +109,8 @@ const navigationConfig = [
             id: "users.vendors",
             title: "Dashboard",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "DASHBOARDS",
             // icon: "heroicons-outline:users",
             url: "/apps/seller/dashboard",
@@ -99,6 +119,8 @@ const navigationConfig = [
             id: "users.vendors",
             title: "Partners",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "PARTNERS",
             // icon: "heroicons-outline:users",
             url: "/apps/partner/list",
@@ -109,6 +131,8 @@ const navigationConfig = [
         id: "users.customers",
         title: "Customers",
         type: "collapse",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:user-group",
         translate: "CUSTOMERS",
         children: [
@@ -117,6 +141,8 @@ const navigationConfig = [
             title: "Dashboard",
             translate: "DASHBOARDS",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             // icon: "heroicons-outline:user-group",
             url: "/apps/customer/dashboard",
           },
@@ -125,6 +151,8 @@ const navigationConfig = [
             translate: "CUSTOMERS",
             title: "Customers",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             // icon: "heroicons-outline:user-group",
             url: "/apps/customer/list",
           }
@@ -142,6 +170,8 @@ const navigationConfig = [
     subtitle: "Cashback Report Management",
     subtitle_translate: "CASHBACKREPORTMANAGEMENT",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "",
     translate: "CASHBACK",
     children: [
@@ -149,6 +179,8 @@ const navigationConfig = [
         id: "cashback.dashboard",
         title: "Dashboard",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "DASHBOARDS",
         icon: "heroicons-outline:chart-bar",
         url: "/apps/cash-back/dashboard",
@@ -158,6 +190,8 @@ const navigationConfig = [
         title: "Cashback Report",
         translate: "CASHBACKREPORT",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/cashback/list",
       },
@@ -173,6 +207,8 @@ const navigationConfig = [
     subtitle: "Commission Report Management",
     subtitle_translate: "COMMISSIONREPORTMANAGEMENT",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "",
     translate: "COMMISSION",
     children: [
@@ -180,6 +216,8 @@ const navigationConfig = [
         id: "commission.dashboard",
         title: "Dashboard",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:chart-bar",
         translate: "DASHBOARDS",
         url: "/apps/commission/dashboard",
@@ -189,6 +227,8 @@ const navigationConfig = [
         title: "Commission Report",
         translate: "COMMISSIONREPORT",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/commission/list",
       },
@@ -204,6 +244,8 @@ const navigationConfig = [
     subtitle: "Expenses Report Management",
     subtitle_translate: "EXPENSESREPORTMANAGEMENT",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "",
     translate: "EXPENSES",
     children: [
@@ -212,6 +254,8 @@ const navigationConfig = [
         title: "Dashboard",
         translate: "DASHBOARDS",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:chart-bar",
         url: "/apps/expenses/dashboard",
       },
@@ -220,6 +264,8 @@ const navigationConfig = [
         title: "Expenses Report",
         translate: "EXPENSESREPORT",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:ticket",
         url: "/apps/expenses/list",
       },
@@ -235,6 +281,8 @@ const navigationConfig = [
     subtitle: "Manage Advertisements",
     subtitle_translate: "MANAGEADVERTISEMENTS",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "heroicons-outline:home",
     translate: "MANAGEADVERTISEMENT",
     children: [
@@ -242,6 +290,8 @@ const navigationConfig = [
         id: "advertisement.commission",
         title: "Manage Commission",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "MANAGECOMMISSION",
         icon: "heroicons-outline:currency-rupee",
         url: '/apps/manage-commission'
@@ -252,6 +302,8 @@ const navigationConfig = [
         title: "My Earnings",
         translate: "MYEARNING",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         icon: "heroicons-outline:currency-euro",
         url: "/apps/my-earnings/list",
       },
@@ -259,6 +311,8 @@ const navigationConfig = [
         id: "advertisement.adv",
         title: "Advertisement",
         type: "collapse",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "ADVERTISEMENT",
         icon: "heroicons-outline:advertisement",
         children: [
@@ -266,6 +320,8 @@ const navigationConfig = [
             id: "advertisement.dashboard",
             title: "Dashboard",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "DASHBOARDS",
             url: "/apps/advertisement/dashboard",
           },
@@ -273,6 +329,8 @@ const navigationConfig = [
             id: "advertisement.create",
             title: "Create Ads",
             type: "collapse",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "CREATEADS",
             children: [
               {
@@ -280,6 +338,8 @@ const navigationConfig = [
                 title: "Admin Advertisement",
                 translate: "ADMINADVERTISEMENT",
                 type: "item",
+                permission: [],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
                 url: "/apps/advertisement/admin/list"
               },
               {
@@ -287,6 +347,8 @@ const navigationConfig = [
                 title: "Partner Advertisement",
                 translate: "PARTNERADVERTISEMENT",
                 type: "item",
+                permission: [],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
                 url: "/apps/advertisement/partner/list"
               },
               {
@@ -294,6 +356,8 @@ const navigationConfig = [
                 title: "Flash Advertisement",
                 translate: "FLASHADS",
                 type: "item",
+                permission: [],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
                 url: "/apps/advertisement/flash/list",
               },
             ],
@@ -310,6 +374,8 @@ const navigationConfig = [
             translate: "REQUESTEDADDESIGN",
             title: "Requested Ad Design",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/requested-ad-design/list",
           },
         ],
@@ -326,6 +392,8 @@ const navigationConfig = [
     subtitle: "Other Services",
     subtitle_translate: "OTHERSERVICES",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "",
     translate: "SERVICES",
     children: [
@@ -335,11 +403,15 @@ const navigationConfig = [
         icon: "heroicons-outline:printer",
         translate: "PRINTINGSERVICE",
         type: "collapse",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         children: [
           {
             id: "other_services.manage_printing",
             title: "Printing Dasboard",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "PRINTINGDASHBOARD",
             // icon: "heroicons-outline:chart-bar",
             url: "/apps/printing-dashboard",
@@ -349,6 +421,8 @@ const navigationConfig = [
             translate: "PRINTINGMASTERS",
             title: "Printing Masters",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/manage-printing/category/list",
           },
           {
@@ -356,6 +430,8 @@ const navigationConfig = [
             translate: "PRINTINGREQUESTS",
             title: "Printing Requests",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/manage-printing/requests/list",
           }
         ]
@@ -364,6 +440,8 @@ const navigationConfig = [
         id: "other_services.create_empty",
         title: "Create Empty QR",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "CRAETEEMPTYQR",
         icon: "heroicons-outline:qr",
         url: "/apps/create-empty-qr/list",
@@ -380,6 +458,8 @@ const navigationConfig = [
     subtitle: "Manage App Settings",
     subtitle_translate: "MANAGEAPPSETTINGS",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "heroicons-outline:settings",
     translate: "APPSETTINGS",
     children: [
@@ -388,6 +468,8 @@ const navigationConfig = [
         title: "Meta Category",
         icon: "heroicons-outline:meta-category",
         type: "collapse",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "METACATEGORY",
         children: [
           {
@@ -395,6 +477,8 @@ const navigationConfig = [
             title: "View Meta Category",
             translate: "VIEWMETACATEGORY",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: '/apps/meta-category/list'
 
           },
@@ -403,6 +487,8 @@ const navigationConfig = [
             title: "View Suggestions",
             translate: "VIEWSUGGESTIONS",
             type: "item",
+            permission: [],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: '/apps/meta-category/suggestions/list'
           },
         ]
@@ -411,6 +497,8 @@ const navigationConfig = [
         id: "app-settings.cashback",
         title: "Manage Cashback",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "MANAGECASHBACK",
         icon: "heroicons-outline:currency-rupee",
         url: "/apps/manage-cashback",
@@ -419,6 +507,8 @@ const navigationConfig = [
         id: "app-settings.config",
         title: "Manage Config",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "MANAGECONFIG",
         icon: "heroicons-outline:cog",
         url: "/apps/settings/config",
@@ -433,6 +523,8 @@ const navigationConfig = [
     id: "my-chats",
     title: "My Chats",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "heroicons-outline:chat",
     translate: "MYCHATS",
     children: [
@@ -440,6 +532,8 @@ const navigationConfig = [
         id: "my-chats.chats",
         title: "My Chats",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "MYCHATS",
         icon: "heroicons-outline:chat",
         url: "/apps/chat",
@@ -454,6 +548,8 @@ const navigationConfig = [
     id: "auth",
     title: "Auth",
     type: "group",
+    permission: [],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
     translate: "AUTH",
     icon: "verified_user",
     children: [
@@ -461,6 +557,8 @@ const navigationConfig = [
         id: "sign-in",
         title: "Sign in",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "SIGNIN",
         url: "sign-in",
         auth: authRoles.onlyGuest,
@@ -471,6 +569,8 @@ const navigationConfig = [
         title: "Register",
         translate: "REGISTER",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         url: "register",
         auth: authRoles.onlyGuest,
         icon: "person_add",
@@ -480,6 +580,8 @@ const navigationConfig = [
         title: "Sign out",
         translate: "SIGNOUT",
         type: "item",
+        permission: [],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
         auth: authRoles.user,
         url: "sign-out",
         icon: "exit_to_app",

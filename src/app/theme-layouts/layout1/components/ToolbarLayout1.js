@@ -23,6 +23,14 @@ function ToolbarLayout1(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
   const navbar = useSelector(selectFuseNavbar);
   const toolbarTheme = useSelector(selectToolbarTheme);
+  const _allPermissions = useSelector(({ auth }) => auth.permissions);
+  const permissions = [];
+
+  if (typeof _allPermissions !== 'undefined' && _allPermissions.length > 0) {
+    _allPermissions.forEach(element => {
+      permissions.push(element.name);
+    });
+  }
 
   return (
     <ThemeProvider theme={toolbarTheme}>
@@ -60,12 +68,16 @@ function ToolbarLayout1(props) {
             )}
 
             <Hidden lgDown>
-              <NavigationShortcuts />
+              {permissions.length > 0 && (
+                <NavigationShortcuts permissions={permissions} />
+              )}
             </Hidden>
           </div>
 
           <div className="flex-1">
-            <NavigationSearch />
+            {permissions.length > 0 && (
+              <NavigationSearch permissions={permissions} />
+            )}
           </div>
 
           <div className="flex items-center px-8 h-full overflow-x-auto">

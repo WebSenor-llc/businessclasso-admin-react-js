@@ -22,6 +22,14 @@ function ToolbarLayout3(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
   const toolbarTheme = useSelector(selectToolbarTheme);
 
+  const _allPermissions = useSelector(({ auth }) => auth.permissions)
+  const permissions = []
+  if (typeof _allPermissions !== 'undefined') {
+    _allPermissions.forEach(element => {
+      permissions.push(element?.name)
+    })
+  }
+
   return (
     <ThemeProvider theme={toolbarTheme}>
       <AppBar
@@ -45,13 +53,17 @@ function ToolbarLayout3(props) {
 
           <div className="flex flex-1">
             <Hidden smDown>
-              <NavigationSearch className="mx-16 lg:mx-24" variant="basic" />
+              {permissions?.length > 0 && (
+                <NavigationSearch className="mx-16 lg:mx-24" variant="basic" permissions={permissions} />
+              )}
             </Hidden>
           </div>
 
           <div className="flex items-center px-8 md:px-0 h-full overflow-x-auto">
             <Hidden smUp>
-              <NavigationSearch />
+              {permissions?.length > 0 && (
+                <NavigationSearch permissions={permissions} />
+              )}
             </Hidden>
 
             {/* <Hidden lgUp>
