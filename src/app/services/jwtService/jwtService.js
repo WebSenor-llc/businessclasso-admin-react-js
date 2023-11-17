@@ -106,6 +106,10 @@ class JwtService extends FuseUtils.EventEmitter {
             },
           };
           localStorage.setItem(
+            AppConfig.userUuid,
+            response?.data?.user?.uuid
+          )
+          localStorage.setItem(
             AppConfig.localRoleKey,
             response?.data.user?.roles[0]?.name
           );

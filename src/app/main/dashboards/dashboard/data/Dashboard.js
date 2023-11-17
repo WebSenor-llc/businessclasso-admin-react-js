@@ -8,6 +8,9 @@ import { useEffect, useState } from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
 import apiService from 'src/app/services/apiService/apiService';
 import generateRandomColor from 'src/utils/generateRandomColor';
+import OneSignal from 'react-onesignal';
+import store from 'app/store/index';
+import AppConfig from 'src/utils/appConfig';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -17,6 +20,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 }));
 
 function DashboardApp() {
+  const { userConfig } = store.getState()
   const [loading, setLoading] = useState(false);
 
   const [dashboardData, setDashboardData] = useState([])
@@ -34,7 +38,20 @@ function DashboardApp() {
     }).catch(error => console.log(error)).finally(() => setLoading(false));
   }
 
+  const runOneSignal = async () => {
+    await OneSignal.init({
+      appId: userConfig?.data?.ONESIGNAL_APPID || AppConfig.oneSignalAppId,
+      allowLocalhostAsSecureOrigin: true
+    });
+    OneSignal.login(localStorage.getItem(AppConfig.userUuid))
+    OneSignal.Slidedown.promptPush()
+    OneSignal.Notifications.addEventListener('foregroundWillDisplay', (event) => {
+      console.log('notiifcation -> ', event)
+    })
+  }
+
   useEffect(() => {
+    runOneSignal()
     getDashboardData()
   }, [])
 

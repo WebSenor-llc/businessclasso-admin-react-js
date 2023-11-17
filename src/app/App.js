@@ -49,21 +49,8 @@ const emotionCacheOptions = {
 
 const App = () => {
   const user = useSelector(selectUser);
-  const { userConfig } = store.getState()
   const langDirection = useSelector(selectCurrentLanguageDirection);
   const mainTheme = useSelector(selectMainTheme);
-
-  const runOneSignal = async () => {
-    await OneSignal.init({
-      appId: userConfig?.data?.ONESIGNAL_APPID || AppConfig.oneSignalAppId,
-      allowLocalhostAsSecureOrigin: true
-    });
-    OneSignal.Slidedown.promptPush()
-  }
-
-  useEffect(() => {
-    runOneSignal()
-  }, [])
 
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>

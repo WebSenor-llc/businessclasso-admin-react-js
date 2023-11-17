@@ -55,7 +55,6 @@ function SignInPage() {
 
     JwtService.signInWithEmailAndPassword(email, password)
       .then((user) => {
-        OneSignal.login(user?.uuid)
         setTimeout(() => {
           window.location.reload()
         }, 1000)

@@ -16,6 +16,7 @@ const AppConfig = {
   localRoleKey: "role",
   localDomainName: "domain",
   localUserIdkey: "user_id",
+  userUuid: 'user_uuid',
   localContactIdKey: "contact_id",
   oneSignalAppId: '75a85933-2225-4fbf-b494-6971953b07be',
   razorPayKey: 'rzp_test_JkuOJRxnbzfYM6',
