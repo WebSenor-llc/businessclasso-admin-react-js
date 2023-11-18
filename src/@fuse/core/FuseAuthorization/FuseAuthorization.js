@@ -4,6 +4,7 @@ import { Component } from 'react';
 import { matchRoutes } from 'react-router-dom';
 import withRouter from '@fuse/core/withRouter';
 import history from '@history';
+import { connect } from 'react-redux';
 
 let loginRedirectUrl = null;
 
@@ -48,7 +49,7 @@ class FuseAuthorization extends Component {
     const { location, userRole } = this.props;
     const { pathname } = location;
     const redirectUrl = loginRedirectUrl || this.defaultLoginRedirectUrl;
-   console.log(pathname)
+    console.log(pathname)
     /*
         User is guest
         Redirect to Login Page
@@ -73,6 +74,12 @@ class FuseAuthorization extends Component {
   }
 }
 
+function mapStateToProps({ auth }) {
+  return {
+    userRole: auth.user.role
+  }
+}
+
 FuseAuthorization.contextType = AppContext;
 
-export default withRouter(FuseAuthorization);
+export default withRouter(connect(mapStateToProps)(FuseAuthorization));

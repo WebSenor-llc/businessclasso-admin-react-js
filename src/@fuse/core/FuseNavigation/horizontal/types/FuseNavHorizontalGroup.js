@@ -8,12 +8,14 @@ import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
 import clsx from 'clsx';
 import PropTypes from 'prop-types';
-import { memo, useMemo, useState } from 'react';
+import React, { memo, useMemo, useState } from 'react';
 import * as ReactDOM from 'react-dom';
 import { Manager, Popper, Reference } from 'react-popper';
 import withRouter from '@fuse/core/withRouter';
 import FuseNavItem from '../../FuseNavItem';
 import FuseSvgIcon from '../../../FuseSvgIcon';
+import { useSelector } from 'react-redux';
+import FuseUtils from '@fuse/utils/FuseUtils';
 
 const StyledListItem = styled(ListItem)(({ theme }) => ({
   color: theme.palette.text.primary,
@@ -63,6 +65,22 @@ function FuseNavHorizontalGroup(props) {
   const [opened, setOpened] = useState(false);
   const { item, nestedLevel, dense } = props;
   const theme = useTheme();
+
+  const userRole = useSelector(({ auth }) => auth.user.role);
+  const Permissions = useSelector(({ auth }) => auth.permissions);
+  const _allPermissions = []
+
+  if (typeof Permissions !== 'undefined') {
+    Permissions.forEach(element => {
+      _allPermissions.push(element.name)
+    })
+  }
+
+  const hasPermission = useMemo(() => FuseUtils.hasPermission(item?.auth, userRole), [item?.auth, userRole])
+
+  if (!hasPermission) {
+    return null
+  }
 
   const handleToggle = useDebounce((open) => {
     setOpened(open);
@@ -153,19 +171,52 @@ function FuseNavHorizontalGroup(props) {
                       onMouseEnter={() => handleToggle(true)}
                       onMouseLeave={() => handleToggle(false)}
                     >
-                      {item.children && (
-                        <ul className={clsx('popper-navigation-list', dense && 'dense', 'px-0')}>
-                          {item.children.map((_item) => (
-                            <FuseNavItem
-                              key={_item.id}
-                              type={`horizontal-${_item.type}`}
-                              item={_item}
-                              nestedLevel={nestedLevel}
-                              dense={dense}
-                            />
-                          ))}
-                        </ul>
-                      )}
+                      <ul className={clsx('popper-navigation-list', dense && 'dense', 'px-0')}>
+                        {item.children && (
+                          <React.Fragment>
+                            {item.children.map((_item) => {
+                              let _childrens = []
+                              let hasPermissionToMainNav = ''
+                              if (_allPermissions.length > 0) {
+                                _allPermissions.forEach(element => {
+                                  if (element === _item?.permission?.[0] || _item?.permission?.[0] === 'All') {
+                                    hasPermissionToMainNav = true
+                                  }
+                                })
+                              }
+
+                              if (typeof _item?.children !== 'undefined' && _item?.children?.length > 0) {
+                                _childrens = _item?.children
+                              }
+
+                              return (
+                                <React.Fragment key={_item?.id}>
+                                  {typeof _item?.role !== 'undefined' && (
+                                    <React.Fragment>
+                                      {_item?.role?.map(role => {
+                                        if (role === userRole?.[0] || role === 'All') {
+                                          if (hasPermissionToMainNav && typeof _item?.permission !== 'undefined') {
+                                            return (
+                                              <FuseNavItem
+                                                key={_item.id}
+                                                type={`horizontal-${_item.type}`}
+                                                item={_item}
+                                                nestedLevel={nestedLevel}
+                                                dense={dense}
+                                                children={_childrens}
+                                              />
+                                            )
+                                          }
+                                        }
+                                      })}
+                                    </React.Fragment>
+                                  )}
+                                </React.Fragment>
+                              )
+                            })}
+                          </React.Fragment>
+                        )}
+                      </ul>
                     </Paper>
                   </Grow>
                 </div>
