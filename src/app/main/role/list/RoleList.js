@@ -38,9 +38,9 @@ const cols = [
 function Role(props) {
   const navigate = useNavigate();
   const { t } = useTranslation('role');
-  const allPermissions = useSelector(({ auth }) => auth.permissions)
-  const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const [permission, setPermission] = useState(false);
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
 
   function pageEditProps(rowData) {
     navigate("/apps/update-role/" + rowData.id);

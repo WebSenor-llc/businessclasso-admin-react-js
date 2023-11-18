@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useNavigate } from "react-router-dom"
 import { Button } from "@mui/material";
+import { useSelector } from "react-redux";
 
 const cols = [
   {
@@ -58,12 +59,18 @@ const cols = [
 ];
 
 function AdminUsersList(props) {
-  const [tableData, setTableData] = useState(null);
   const navigate = useNavigate()
+  const [tableData, setTableData] = useState(null);
+  const [permission, setPermission] = useState(false);
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
 
   function pageEditProps(rowData) {
     navigate("/apps/update-admin-role/" + rowData.id);
   }
+
+  const checkPermission = (childData) => {
+    setPermission(childData);
+  };
 
   const onGetTableData = (childData) => {
     setTableData(childData);
@@ -82,7 +89,10 @@ function AdminUsersList(props) {
             <CommonListHeader
               title={"Admin Users"}
               action={"/apps/admin-role/form"}
-              navigateBack={()=>{navigate(-1)}}
+              navigateBack={() => { navigate(-1) }}
+              checkPermission={checkPermission}
+              visibleButton={permission}
+              permission={'admin_user_create'}
             />
           </React.Fragment>
         }
