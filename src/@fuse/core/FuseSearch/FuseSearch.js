@@ -17,6 +17,9 @@ import { memo, useEffect, useReducer, useRef } from 'react';
 import Autosuggest from 'react-autosuggest';
 import withRouter from '@fuse/core/withRouter';
 import FuseSvgIcon from '../FuseSvgIcon';
+import { useSelector } from 'react-redux';
+import permissionUtils from 'src/utils/permissionUtils';
+import FuseUtils from '@fuse/utils/FuseUtils';
 
 const Root = styled('div')(({ theme }) => ({
   '& .FuseSearch-container': {
@@ -53,7 +56,7 @@ const Root = styled('div')(({ theme }) => ({
 }));
 
 function renderInputComponent(inputProps) {
-  const { variant, inputRef = () => {}, ref, ...other } = inputProps;
+  const { variant, inputRef = () => { }, ref, ...other } = inputProps;
   return (
     <div className="w-full relative">
       {variant === 'basic' ? (
@@ -143,14 +146,14 @@ function getSuggestions(value, data) {
   return inputLength === 0
     ? []
     : data?.filter((suggestion) => {
-        const keep = count < 10 && match(suggestion.title, inputValue).length > 0;
+      const keep = count < 10 && match(suggestion.title, inputValue).length > 0;
 
-        if (keep) {
-          count += 1;
-        }
+      if (keep) {
+        count += 1;
+      }
 
-        return keep;
-      });
+      return keep;
+    });
 }
 
 function getSuggestionValue(suggestion) {
@@ -221,7 +224,7 @@ function reducer(state, action) {
 
 function FuseSearch(props) {
   const { navigation } = props;
-
+  const userRole = useSelector(({ auth }) => auth.user.role);
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const suggestionsNode = useRef(null);
@@ -229,10 +232,20 @@ function FuseSearch(props) {
   const buttonNode = useRef(null);
 
   useEffect(() => {
-    dispatch({
-      type: 'setNavigation',
-      value: navigation,
-    });
+    function itemAuthAllowed(item) {
+      if (typeof item?.permission !== 'undefined' && item?.permission?.[0] !== '' && props?.permissions?.length > 0) {
+        return permissionUtils.hasPermission(item?.permission?.[0], props?.permissions)
+      }
+    }
+
+    function setNavigation() {
+      dispatch({
+        type: 'setNavigation',
+        value: FuseUtils.getFlatNavigation(navigation).filter(item => itemAuthAllowed(item)),
+      });
+    }
+
+    setNavigation()
   }, [navigation]);
 
   function showSearch(ev) {

@@ -12,6 +12,8 @@ import List from '@mui/material/List';
 import FuseNavBadge from '../../FuseNavBadge';
 import FuseNavItem from '../../FuseNavItem';
 import FuseSvgIcon from '../../../FuseSvgIcon';
+import { useSelector } from 'react-redux';
+import FuseUtils from '@fuse/utils/FuseUtils';
 
 const Root = styled(List)(({ theme, ...props }) => ({
   padding: 0,
@@ -64,7 +66,13 @@ function FuseNavVerticalCollapse(props) {
   const [open, setOpen] = useState(() => needsToBeOpened(props.location, props.item));
   const { item, nestedLevel, onItemClick } = props;
   const itempadding = nestedLevel > 0 ? 38 + nestedLevel * 16 : 16;
+  const userRole = useSelector(({ auth }) => auth.user.role);
+  const hasPermission = useMemo(() => FuseUtils.hasPermission(item?.auth, userRole), [item?.auth, userRole]);
 
+	if (!hasPermission) {
+		return null;
+	}
+  
   const location = useLocation();
 
   useEffect(() => {

@@ -7,6 +7,8 @@ import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import FuseNavBadge from '../../FuseNavBadge';
 import FuseSvgIcon from '../../../FuseSvgIcon';
+import { useSelector } from 'react-redux';
+import FuseUtils from '@fuse/utils/FuseUtils';
 
 const Root = styled(ListItem)(({ theme, ...props }) => ({
   minHeight: 44,
@@ -40,6 +42,12 @@ const Root = styled(ListItem)(({ theme, ...props }) => ({
 function FuseNavVerticalLink(props) {
   const dispatch = useDispatch();
   const { item, nestedLevel, onItemClick } = props;
+  const userRole = useSelector(({ auth }) => auth.user.role);
+  const hasPermission = useMemo(() => FuseUtils.hasPermission(item?.auth, userRole), [item?.auth, userRole]);
+
+	if (!hasPermission) {
+		return null;
+	}
 
   const itempadding = nestedLevel > 0 ? 38 + nestedLevel * 16 : 16;
 

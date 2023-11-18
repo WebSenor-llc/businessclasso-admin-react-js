@@ -15,6 +15,8 @@ import withRouter from '@fuse/core/withRouter';
 import FuseNavBadge from '../../FuseNavBadge';
 import FuseNavItem from '../../FuseNavItem';
 import FuseSvgIcon from '../../../FuseSvgIcon';
+import { useSelector } from 'react-redux';
+import FuseUtils from '@fuse/utils/FuseUtils';
 
 const StyledListItem = styled(ListItem)(({ theme }) => ({
   color: theme.palette.text.primary,
@@ -61,6 +63,13 @@ function FuseNavHorizontalCollapse(props) {
   const [opened, setOpened] = useState(false);
   const { item, nestedLevel, dense } = props;
   const theme = useTheme();
+  const userRole = useSelector(({ auth }) => auth.user.role);
+
+  const hasPermission = useMemo(() => FuseUtils.hasPermission(item?.auth, userRole), [item?.auth, userRole]);
+
+  if (!hasPermission) {
+    return null;
+  }
 
   const handleToggle = useDebounce((open) => {
     setOpened(open);

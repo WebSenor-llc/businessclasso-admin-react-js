@@ -1,11 +1,11 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Button } from "@mui/material"
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 
 const cols = [
   {
@@ -38,6 +38,7 @@ const cols = [
 function Role(props) {
   const navigate = useNavigate();
   const { t } = useTranslation('role');
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
 
@@ -61,7 +62,14 @@ function Role(props) {
         header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
       }}
       header={
-        <CommonListHeader title={t("ROLES")} action={"/apps/role/form"} navigateBack={() => { navigate(-1) }} />
+        <CommonListHeader
+          title={t("ROLES")}
+          action={"/apps/role/form"}
+          navigateBack={() => { navigate(-1) }}
+          checkPermission={checkPermission}
+          visibleButton={permission}
+          permission={'admin_role_create'}
+        />
       }
       content={
         <ListTable

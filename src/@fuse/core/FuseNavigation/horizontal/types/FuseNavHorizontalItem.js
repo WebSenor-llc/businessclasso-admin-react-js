@@ -8,6 +8,8 @@ import { memo, useMemo } from 'react';
 import withRouter from '@fuse/core/withRouter';
 import FuseNavBadge from '../../FuseNavBadge';
 import FuseSvgIcon from '../../../FuseSvgIcon';
+import FuseUtils from '@fuse/utils/FuseUtils';
+import { useSelector } from 'react-redux';
 
 const StyledListItem = styled(ListItem)(({ theme }) => ({
   color: theme.palette.text.primary,
@@ -32,6 +34,12 @@ const StyledListItem = styled(ListItem)(({ theme }) => ({
 
 function FuseNavHorizontalItem(props) {
   const { item } = props;
+  const userRole = useSelector(({ auth }) => auth.user.role);
+  const hasPermission = useMemo(() => FuseUtils.hasPermission(item?.auth, userRole), [item?.auth, userRole]);
+
+	if (!hasPermission) {
+		return null;
+	}
 
   return useMemo(
     () => (

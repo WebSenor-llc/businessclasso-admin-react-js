@@ -12,19 +12,25 @@ import { CSVLink } from "react-csv";
 import { useEffect, useState } from "react";
 import moment from "moment";
 import { useTranslation } from "react-i18next";
-// import {
-//   selectProductsSearchText,
-//   setProductsSearchText,
-// } from "../store/productsSlice";
+import permissionUtils from "src/utils/permissionUtils";
 
 function CommonListHeader(props) {
   const theme = useTheme();
-  // const dispatch = useDispatch();
-  // const searchText = useSelector(selectProductsSearchText);
   const [downloadData, setDownloadData] = useState([]);
   const [excelData, setExcelData] = useState([]);
   const [header, setHeader] = useState([])
   const { t } = useTranslation('role');
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+  useEffect(() => {
+    if (props?.checkPermission) {
+      if (allPermissions?.length > 0) {
+        const hasPermission = permissionUtils.hasPermission(props?.permission, allPermissions)
+        props?.checkPermission(hasPermission)
+      }
+    }
+  }, [])
+
   useEffect(() => {
     if (props?.downloadData?.length > 0) {
       setDownloadData(
@@ -74,6 +80,7 @@ function CommonListHeader(props) {
       setExcelData(finalData)
     }
   }, [props?.downloadData])
+
   return (
     <div className="flex flex-col sm:flex-row space-y-16 sm:space-y-0 flex-1 w-full items-center justify-between py-32 px-24 md:px-32">
       <div>
@@ -110,30 +117,8 @@ function CommonListHeader(props) {
         </div>
       </div>
 
-
       <div className="flex flex-col w-full sm:w-auto sm:flex-row space-y-16 sm:space-y-0 flex-1 items-center justify-end space-x-8">
-        {/* <Paper
-          component={motion.div}
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1, transition: { delay: 0.2 } }}
-          className="flex items-center w-full sm:max-w-256 space-x-8 px-16 rounded-full border-1 shadow-0"
-        >
-          <FuseSvgIcon color="disabled">heroicons-solid:search</FuseSvgIcon>
-
-          <Input
-            placeholder="Search"
-            className="flex flex-1"
-            disableUnderline
-            fullWidth
-            // value={searchText}
-            inputProps={{
-              "aria-label": "Search",
-            }}
-          // onChange={(ev) => dispatch(setProductsSearchText(ev))}
-          />
-        </Paper> */}
         {props.download && (
-
           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
             <Button
               className="text-white bg-[#006565]"
@@ -143,8 +128,8 @@ function CommonListHeader(props) {
             </Button>
           </CSVLink>
         )}
-        {props.downloadExcel && (
 
+        {props.downloadExcel && (
           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={excelData}>
             <Button
               className="text-white bg-[#006565]"
@@ -154,6 +139,7 @@ function CommonListHeader(props) {
             </Button>
           </CSVLink>
         )}
+
         {props.isMetaCategory && (
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -173,22 +159,27 @@ function CommonListHeader(props) {
             </Button>
           </motion.div>
         )}
-        {props?.action && (
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
-          >
-            <Button
-              className=""
-              component={Link}
-              to={props?.action}
-              variant="contained"
-              color="secondary"
-              startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
-            >
-              {props?.actionTitle || props.title.includes('QR') ? "Generate" : "Add"}
-            </Button>
-          </motion.div>
+
+        {props?.visibleButton && (
+          <>
+            {props?.action && (
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
+              >
+                <Button
+                  className=""
+                  component={Link}
+                  to={props?.action}
+                  variant="contained"
+                  color="secondary"
+                  startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+                >
+                  {props?.actionTitle || props.title.includes('QR') ? "Generate" : "Add"}
+                </Button>
+              </motion.div>
+            )}
+          </>
         )}
       </div>
     </div>
