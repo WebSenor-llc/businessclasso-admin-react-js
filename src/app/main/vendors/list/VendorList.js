@@ -1,5 +1,3 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable react/jsx-fragments */
 import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
 import { Create } from '@mui/icons-material';
 import { Button, Tooltip } from '@mui/material';
@@ -8,6 +6,7 @@ import ListTable from 'app/shared-components/table/ListTable';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
+import { useSelector } from 'react-redux';
 
 const cols = [
   {
@@ -65,6 +64,7 @@ function VendorList(props) {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
 
   function pageEditProps(rowData) {
     navigate('/apps/update-partner/' + rowData?.id);
@@ -74,8 +74,8 @@ function VendorList(props) {
     navigate('/apps/partner-view/' + rowData?.id);
   }
 
-  function pageBusinessProps(rowData){
-    navigate('/apps/partner-business/'+rowData?.id)
+  function pageBusinessProps(rowData) {
+    navigate('/apps/partner-business/' + rowData?.id)
   }
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -95,7 +95,14 @@ function VendorList(props) {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title="Partners" action="/apps/partner/form" navigateBack={()=>{navigate(-1)}}/>
+            <CommonListHeader
+              title="Partners"
+              action="/apps/partner/form"
+              navigateBack={() => { navigate(-1) }}
+              checkPermission={checkPermission}
+              visibleButton={permission}
+              permission={'partner_user_create'}
+            />
           </React.Fragment>
         }
         content={
@@ -127,7 +134,7 @@ function VendorList(props) {
                 </Button>
               </React.Fragment>
             }
-            
+
             actionLength={2}
           />
         }

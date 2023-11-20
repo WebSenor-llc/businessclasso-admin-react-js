@@ -6,6 +6,7 @@ import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { useSelector } from "react-redux";
 
 const cols = [
   {
@@ -71,6 +72,7 @@ function CustomerList(props) {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
 
   function pageEditProps(rowData) {
     navigate("/apps/update-customer/" + rowData?.id);
@@ -101,7 +103,10 @@ function CustomerList(props) {
             <CommonListHeader
               title={"Customer"}
               action={"/apps/customer/form"}
-              navigateBack={()=>{navigate(-1)}}
+              navigateBack={() => { navigate(-1) }}
+              checkPermission={checkPermission}
+              visibleButton={permission}
+              permission={'customer_user_create'}
             />
           </React.Fragment>
         }

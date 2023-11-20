@@ -44,7 +44,7 @@ const navigationConfig = [
     subtitle: "Manage Roles",
     subtitle_translate: "MANAGEROLES",
     type: "group",
-    permission: ['All'],
+    permission: ['sidebar_role_management'],
     role: [localStorage.getItem(AppConfig.localRoleKey)],
     icon: "heroicons-outline:home",
     translate: "ROLESANDPERMISSIONS",

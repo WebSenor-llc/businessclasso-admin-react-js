@@ -12,6 +12,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import { useNavigate } from "react-router-dom";
 import PausedAdList from "./tabs/PausedAdList";
 import StoppedAdList from "./tabs/StoppedAdList";
+import { useSelector } from "react-redux";
 
 function AdminAdList() {
     const navigate = useNavigate()
@@ -19,6 +20,12 @@ function AdminAdList() {
     const [loading, setLoading] = useState(false)
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
+    const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
 
     function handleChangeTab(event, value) {
         setTabValue(value);
@@ -54,6 +61,9 @@ function AdminAdList() {
                     title={"Admin Advertisements"}
                     action="/apps/create-ad-for-admin/form"
                     navigateBack={() => navigate(-1)}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_advertisement_create'}
                 />
             }
             content={

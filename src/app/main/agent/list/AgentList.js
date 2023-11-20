@@ -2,6 +2,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded"
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react"
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 
@@ -31,7 +32,7 @@ const cols = [
         showInFilter: true,
     },
     {
-        id:"promo_code",
+        id: "promo_code",
         align: "left",
         disablePadding: false,
         label: "Referral Code",
@@ -53,6 +54,7 @@ function AgentList() {
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate("/apps/update-admin-role/" + rowData.id);
@@ -75,7 +77,14 @@ function AgentList() {
             }}
             header={
                 <React.Fragment>
-                    <CommonListHeader title={"Promoters"}   action={"/apps/admin-role/form"} navigateBack={()=>{navigate(-1)}}/>
+                    <CommonListHeader
+                        title={"Promoters"}
+                        action={"/apps/admin-role/form"}
+                        navigateBack={() => { navigate(-1) }}
+                        checkPermission={checkPermission}
+                        visibleButton={permission}
+                        permission={'promoter_user_create'}
+                    />
                 </React.Fragment>
             }
             content={
