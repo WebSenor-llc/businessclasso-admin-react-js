@@ -81,6 +81,7 @@ function PrintingFeatureList() {
                     title={"Printing Features"}
                     redirectUrl={`/apps/manage-printing/category/list`}
                     action={`/apps/manage-printing/${category_id}/feature/form`}
+                    visibleButton={true}
                 />
             }
             content={

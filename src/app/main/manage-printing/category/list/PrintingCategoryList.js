@@ -9,6 +9,7 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useSelector } from "react-redux";
 
 const cols = [
     {
@@ -53,6 +54,8 @@ function PrintingCategoryList() {
     const [permission, setPermission] = useState(false);
     const [singleRowData, setSingleRowData] = useState(null)
     const [isCreatingPrice, setIsCreatingPrice] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+    
     const openMenu = Boolean(anchorEl);
     const popoverId = openMenu ? 'simple-popover' : undefined;
 
@@ -113,7 +116,10 @@ function PrintingCategoryList() {
                 <CommonListHeader
                     title={"Printing Category"}
                     action={"/apps/manage-printing/category/form"}
-                    navigateBack={()=>{navigate(-1)}}
+                    navigateBack={() => { navigate(-1) }}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_master_printing_create'}
                 />
             }
             content={

@@ -72,6 +72,7 @@ function MaterialQualityList() {
                     title={"Material Qualities"}
                     redirectUrl={`/apps/manage-printing/${category_id}/product-quality/list`}
                     action={`/apps/manage-printing/${category_id}/${product_id}/material-quality/form`}
+                    visibleButton={true}
                 />
             }
             content={

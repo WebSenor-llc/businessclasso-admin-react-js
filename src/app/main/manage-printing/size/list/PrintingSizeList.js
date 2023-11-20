@@ -72,6 +72,7 @@ function PrintingSizeList() {
                     title={"Printing Sizes"}
                     redirectUrl="/apps/manage-printing/category/list"
                     action={`/apps/manage-printing/${category_id}/size/form`}
+                    visibleButton={true}
                 />
             }
             content={

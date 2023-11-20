@@ -2,6 +2,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button, TextField } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -57,6 +58,7 @@ function GrandChildList() {
     const [searchedValue, setSearchedValue] = useState('')
     const [refreshTable, setRefreshTable] = useState(false)
     const [debounceTimeout, setDebounceTimeout] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form/${rowData?.id}`);
@@ -94,6 +96,9 @@ function GrandChildList() {
                     title={child_name}
                     action={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form`}
                     redirectUrl={`/apps/meta-category/${type}/${parent_id}/list`}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={"admin_meta_category_create"}
                 />
             }
             content={

@@ -90,6 +90,7 @@ function ProductQualityList() {
                     title={"Product Qualities"}
                     redirectUrl={`/apps/manage-printing/category/list`}
                     action={`/apps/manage-printing/${category_id}/product-quality/form`}
+                    visibleButton={true}
                 />
             }
             content={

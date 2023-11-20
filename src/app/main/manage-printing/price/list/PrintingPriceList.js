@@ -74,6 +74,7 @@ function PrintingPriceList() {
                     redirectUrl="/apps/manage-printing/category/list"
                     actionTitle="Update Price"
                     action={`/apps/manage-printing/${category_id}/price/form`}
+                    visibleButton={true}
                 />
             }
             content={

@@ -9,6 +9,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import FuseUpload from "@fuse/core/formsy/FuseUpload";
 import Formsy from "formsy-react";
 import apiService from "src/app/services/apiService/apiService";
+import { useSelector } from "react-redux";
 
 const cols = [
     {
@@ -55,7 +56,8 @@ const cols = [
 ]
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
-  });
+});
+
 function SubCategoryList() {
     const navigate = useNavigate()
     const { id, type } = useParams()
@@ -64,8 +66,10 @@ function SubCategoryList() {
     const [searchedValue, setSearchedValue] = useState('')
     const [refreshTable, setRefreshTable] = useState(false)
     const [debounceTimeout, setDebounceTimeout] = useState(null);
-    const [openModal,setOpenModal]=useState(false);
-      const [excel,setExcel]=useState({link:"",file:""})
+    const [openModal, setOpenModal] = useState(false);
+    const [excel, setExcel] = useState({ link: "", file: "" })
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
     function pageEditProps(rowData) {
         navigate(`/apps/meta-category/${type}/${id}/${rowData?.id}/form`);
     }
@@ -106,126 +110,130 @@ function SubCategoryList() {
     }
 
 
-  const handleClose=()=>{
-    setExcel({link:"",file:""})
-    setOpenModal(false);
-  }
-  const handleFileUpload=()=>{
-    const _form=new FormData();
-    _form.append('file',excel?.file);
-    _form.append('type','excel_export')
-    apiService.uploadExcelData(_form).then(res=>{
-      if(res.code===200){
+    const handleClose = () => {
+        setExcel({ link: "", file: "" })
         setOpenModal(false);
-        setExcel({link:"",file:""})
-        setRefreshTable(true)
-      }
-    })
-  }
+    }
+    const handleFileUpload = () => {
+        const _form = new FormData();
+        _form.append('file', excel?.file);
+        _form.append('type', 'excel_export')
+        apiService.uploadExcelData(_form).then(res => {
+            if (res.code === 200) {
+                setOpenModal(false);
+                setExcel({ link: "", file: "" })
+                setRefreshTable(true)
+            }
+        })
+    }
 
     return (
         <>
-         <Dialog
-        open={openModal}
-        TransitionComponent={Transition}
-        keepMounted
-        fullWidth
-        onClose={handleClose}
-        maxWidth="sm"
-        aria-describedby="alert-dialog-slide-description"
-      >
-        <DialogTitle className='bg-[#006565] text-white'>
-            <Typography variant="subtitle1">
-             {"Upload Meta Category"}
-            </Typography>
-          </DialogTitle>
-        <DialogContent className="my-24">
-          <DialogContentText id="alert-dialog-slide-description" className="flex justify-center">
-            <Formsy>
-           <FuseUpload
-           label="Upload Meta Category"
-           inputType='doc'
-           name='upload_excel'
-           removeImg={(e,file,name)=>{setExcel({link:'',file:''});}}
-           src={excel.link}
-           onFileChange={(e,file,name)=>{setExcel({link:e,file:file});console.log(e,name)}}
-           accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-           />
-           </Formsy>
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}  className="rounded bg-grey-300">Cancel</Button>
-          <Button onClick={handleFileUpload} className='bg-[#006565] text-white rounded'>Upload</Button>
-        </DialogActions>
-      </Dialog>
-        <FusePageCarded
-            classes={{
-                content: "flex",
-                contentCard: "overflow-hidden",
-                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-            }}
-            header={
-                <CommonListHeader
-                isMetaCategory={true}
-                metaCategoryForm
-                setOpenModal={setOpenModal}
-                    title={formattedHeading()}
-                    action={`/apps/meta-category/${type}/${id}/form`}
-                    redirectUrl={'/apps/meta-category/list'}
-                    download={true}
-                    uploadButtonLabel="Upload Categrory"
-                    downloadData={tableData?.data?.data}
-                />
-            }
-            content={
-                <div className="px-6">
-                    <div className="flex items-center gap-10 p-10 justify-center">
-                        <TextField
-                            label="Search here"
-                            type="text"
-                            variant="outlined"
-                            className="w-full"
-                            onChange={handleSearchMetacategory}
-                        />
-                    </div>
+            <Dialog
+                open={openModal}
+                TransitionComponent={Transition}
+                keepMounted
+                fullWidth
+                onClose={handleClose}
+                maxWidth="sm"
+                aria-describedby="alert-dialog-slide-description"
+            >
+                <DialogTitle className='bg-[#006565] text-white'>
+                    <Typography variant="subtitle1">
+                        {"Upload Meta Category"}
+                    </Typography>
+                </DialogTitle>
+                <DialogContent className="my-24">
+                    <DialogContentText id="alert-dialog-slide-description" className="flex justify-center">
+                        <Formsy>
+                            <FuseUpload
+                                label="Upload Meta Category"
+                                inputType='doc'
+                                name='upload_excel'
+                                removeImg={(e, file, name) => { setExcel({ link: '', file: '' }); }}
+                                src={excel.link}
+                                onFileChange={(e, file, name) => { setExcel({ link: e, file: file }); console.log(e, name) }}
+                                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            />
+                        </Formsy>
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleClose} className="rounded bg-grey-300">Cancel</Button>
+                    <Button onClick={handleFileUpload} className='bg-[#006565] text-white rounded'>Upload</Button>
+                </DialogActions>
+            </Dialog>
 
-                    <ListTable
-                        propsFilter={true}
-                        cols={cols}
-                        isCategories={true}
-                        onGetTableData={onGetTableData}
-                        resource={`meta-category?metatype=${type}&parent_id=${id}`}
-                        advanceSearch={searchedValue}
-                        isRefresh={refreshTable}
-                        resetRefresh={setRefreshTable}
-                        editRoleAction={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={pageEditProps}
-                            >
-                                Edit
-                            </Button>
-                        }
-                        viewRowData={
-                            <React.Fragment>
+            <FusePageCarded
+                classes={{
+                    content: "flex",
+                    contentCard: "overflow-hidden",
+                    header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+                }}
+                header={
+                    <CommonListHeader
+                        isMetaCategory={true}
+                        metaCategoryForm
+                        setOpenModal={setOpenModal}
+                        title={formattedHeading()}
+                        action={`/apps/meta-category/${type}/${id}/form`}
+                        redirectUrl={'/apps/meta-category/list'}
+                        download={true}
+                        uploadButtonLabel="Upload Categrory"
+                        downloadData={tableData?.data?.data}
+                        checkPermission={checkPermission}
+                        visibleButton={permission}
+                        permission={'admin_meta_category_create'}
+                    />
+                }
+                content={
+                    <div className="px-6">
+                        <div className="flex items-center gap-10 p-10 justify-center">
+                            <TextField
+                                label="Search here"
+                                type="text"
+                                variant="outlined"
+                                className="w-full"
+                                onChange={handleSearchMetacategory}
+                            />
+                        </div>
+
+                        <ListTable
+                            propsFilter={true}
+                            cols={cols}
+                            isCategories={true}
+                            onGetTableData={onGetTableData}
+                            resource={`meta-category?metatype=${type}&parent_id=${id}`}
+                            advanceSearch={searchedValue}
+                            isRefresh={refreshTable}
+                            resetRefresh={setRefreshTable}
+                            editRoleAction={
                                 <Button
                                     size="small"
                                     color="secondary"
                                     variant="contained"
-                                    onGetProps={pageViewProps}
+                                    onGetProps={pageEditProps}
                                 >
-                                    View
+                                    Edit
                                 </Button>
-                            </React.Fragment>
-                        }
-                        actionLength={2}
-                    />
-                </div>
-            }
-        />
+                            }
+                            viewRowData={
+                                <React.Fragment>
+                                    <Button
+                                        size="small"
+                                        color="secondary"
+                                        variant="contained"
+                                        onGetProps={pageViewProps}
+                                    >
+                                        View
+                                    </Button>
+                                </React.Fragment>
+                            }
+                            actionLength={2}
+                        />
+                    </div>
+                }
+            />
         </>
     )
 }

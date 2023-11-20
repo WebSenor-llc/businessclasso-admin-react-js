@@ -1,8 +1,8 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -54,6 +54,7 @@ function EmptyQRList() {
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate("/apps/create-empty-qr/form/" + rowData?.id);
@@ -78,12 +79,15 @@ function EmptyQRList() {
                 <CommonListHeader
                     title={"Empty QR"}
                     action={"/apps/create-empty-qr/form"}
-                    navigateBack={()=>{navigate(-1)}}
+                    navigateBack={() => { navigate(-1) }}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_empty_qr_create'}
                 />
             }
             content={
                 <ListTable
-                isQR={true}
+                    isQR={true}
                     propsFilter={true}
                     isCheckbox={true}
                     cols={cols}
