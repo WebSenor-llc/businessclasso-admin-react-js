@@ -173,13 +173,13 @@ function SubCategoryList() {
                 }}
                 header={
                     <CommonListHeader
-                        isMetaCategory={true}
+                        isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
                         metaCategoryForm
                         setOpenModal={setOpenModal}
                         title={formattedHeading()}
                         action={`/apps/meta-category/${type}/${id}/form`}
                         redirectUrl={'/apps/meta-category/list'}
-                        download={true}
+                        download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
                         uploadButtonLabel="Upload Categrory"
                         downloadData={tableData?.data?.data}
                         checkPermission={checkPermission}

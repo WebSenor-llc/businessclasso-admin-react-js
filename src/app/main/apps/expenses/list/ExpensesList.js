@@ -6,6 +6,8 @@ import ListTable from 'app/shared-components/table/ListTable';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
+import { useSelector } from 'react-redux';
+import hasActionPermission from 'src/utils/hasActionPermission';
 
 const cols = [
   {
@@ -15,7 +17,7 @@ const cols = [
     label: 'Name',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'expenses.expense_type',
@@ -24,7 +26,7 @@ const cols = [
     label: 'Expense Type',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'amount',
@@ -33,7 +35,7 @@ const cols = [
     label: 'Amount',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   }, {
     id: 'created_at',
     align: 'left',
@@ -41,7 +43,7 @@ const cols = [
     label: 'Created On',
     sort: false,
     showInFilter: false,
-    showInExcel:true,
+    showInExcel: true,
   },
 ];
 
@@ -49,6 +51,7 @@ function ExpensesList(props) {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
 
   function pageEditProps(rowData) {
     navigate('/apps/update-customer/' + rowData?.id);
@@ -79,10 +82,10 @@ function ExpensesList(props) {
             <CommonListHeader
               title={'Expenses'}
               //   action={"/apps/customer/form"}
-              navigateBack={()=>{navigate(-1)}}
-              downloadExcel={true}
+              navigateBack={() => { navigate(-1) }}
+              downloadExcel={hasActionPermission("admin_expenses_report_download", allPermissions) ? true : false}
               cols={cols}
-              downloadData={tableData?.data?.data} 
+              downloadData={tableData?.data?.data}
             />
           </React.Fragment>
         }

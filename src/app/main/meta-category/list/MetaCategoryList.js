@@ -150,12 +150,12 @@ function MetaCategoryList() {
           <CommonListHeader
             title={"Meta Category"}
             /* action={"/apps/meta-category/form"} */
-            isMetaCategory={true}
+            isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
             metaCategoryForm
             setOpenModal={setOpenModal}
             uploadButtonLabel="Upload Categrory"
             navigateBack={() => { navigate(-1) }}
-            download={true}
+            download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
             downloadData={tableData?.data?.data}
           />
         }
