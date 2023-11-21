@@ -7,8 +7,12 @@ import SavingsIcon from '@mui/icons-material/Savings';
 import apiService from "src/app/services/apiService/apiService";
 import { useDispatch } from "react-redux";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 export default function ManageCashback() {
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+    const [hasPermission, setHasPermission] = useState(false)
     const dispatch = useDispatch()
     const [form, setForm] = useState({
         after_sale: {},
@@ -52,6 +56,9 @@ export default function ManageCashback() {
     }
     useEffect(() => {
         getData();
+        if (hasActionPermission("admin_cashback_update", allPermissions)) {
+            setHasPermission(true)
+        }
     }, [])
 
     const onSubmit = async (data, type) => {
@@ -396,8 +403,13 @@ export default function ManageCashback() {
                                                     )}
 
                                                 </div>
-                                                {child?.id != 'after_review' && (
-                                                    <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
+
+                                                {hasPermission && (
+                                                    <>
+                                                        {child?.id != 'after_review' && (
+                                                            <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
+                                                        )}
+                                                    </>
                                                 )}
                                             </CardContent>
                                         </Card>
