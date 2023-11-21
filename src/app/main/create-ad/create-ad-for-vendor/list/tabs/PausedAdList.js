@@ -1,5 +1,10 @@
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react";
+import { Button, Typography } from "@mui/material"
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import apiService from "src/app/services/apiService/apiService";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 const cols = [
     {
@@ -51,11 +56,24 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
 ]
 
-function PausedAdList() {
+function PausedAdList({ setTabValue }) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const [modalData, setModalData] = useState(null)
+    const [showModal, setShowModal] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [refreshTable, setRefreshTable] = useState(false)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -65,15 +83,83 @@ function PausedAdList() {
         setTableData(childData);
     };
 
+    function pageEditProps(rowData) {
+        setModalData(rowData)
+        setShowModal(true)
+    }
+
+    function handleResumeAd() {
+        setLoading(true)
+        const _payload = new FormData()
+        _payload.append('status', "Publish")
+        _payload.append('id', modalData?.id)
+        apiService.updateAdStatus(_payload).then(res => {
+            if (res?.code == 200) {
+                setRefreshTable(true)
+                setShowModal(false)
+                setModalData(null)
+                setTabValue(0)
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
     return (
-        <ListTable
-            propsFilter={true}
-            isCheckbox={false}
-            cols={cols}
-            onGetTableData={onGetTableData}
-            resource={"advertisement?status=Pause&created_for=vendor"}
-            actionLength={2}
-        />
+        <>
+            <ListTable
+                propsFilter={true}
+                isCheckbox={false}
+                cols={cols}
+                onGetTableData={onGetTableData}
+                resource={"advertisement?status=Pause&created_for=vendor"}
+                actionLength={2}
+                isRefresh={refreshTable}
+                resetRefresh={setRefreshTable}
+                editRoleAction={
+                    <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={pageEditProps}
+                    >
+                        Resume Ad
+                    </Button>
+                }
+            />
+
+            {showModal && (
+                <CommonActionModal
+                    open={showModal}
+                    handleClose={() => setShowModal(false)}
+                    title={"Resume Advertisement"}
+                    content={
+                        <div>
+                            <Typography>Are you sure you want to resume this advertisement?</Typography>
+                        </div>
+                    }
+                    actions={
+                        <>
+                            <Button
+                                size="small"
+                                variant="contained"
+                                onClick={() => setShowModal(false)}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                size="small"
+                                variant="contained"
+                                color="secondary"
+                                onClick={handleResumeAd}
+                                disabled={Boolean(loading)}
+                            >
+                                Yes
+                            </Button>
+                        </>
+                    }
+                />
+            )}
+        </>
     )
 }
 

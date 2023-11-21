@@ -134,7 +134,7 @@ function FlashAdList() {
                         )}
 
                         {tabValue == 2 && (
-                            <PausedAdList />
+                            <PausedAdList setTabValue={setTabValue} />
                         )}
 
                         {tabValue == 3 && (

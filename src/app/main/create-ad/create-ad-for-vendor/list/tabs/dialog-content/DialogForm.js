@@ -28,7 +28,7 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
         _form.append("status", actionType)
         _form.append("id", modalData?.id)
         if (actionType == 'Pause') {
-            _form.append('pause_date', dayjs(data?.date).format("YYYY-MM-DD"))
+            _form.append('pause_date', data?.date ? dayjs(data?.date).format("YYYY-MM-DD") : "")
         } else {
             _form.append("backout_reason", data?.reason)
         }
@@ -44,8 +44,7 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
                     showMessage({ message: res?.message, variant: 'success' })
                 )
             }
-        }).catch(error => console.log(error))
-            .finally(() => setLoading(false))
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
     return (
@@ -64,7 +63,7 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
                     variant="contained"
                     color="secondary"
                     type="submit"
-                    disabled={loading || (actionType == "Pause" && watch("date_type") == 'do_not_set') ? true : false}
+                    disabled={loading || (actionType == 'Pause' && watch("date_type") == 'resume_on' && !watch('date')) ? true : false}
                 >
                     {actionType == 'Pause' ? "Pause Ads Now" : "Terminate Now"}
                 </Button>

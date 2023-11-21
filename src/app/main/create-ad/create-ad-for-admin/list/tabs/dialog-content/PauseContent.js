@@ -20,14 +20,14 @@ function PauseContent({ control, errors, setValue, watch }) {
                         onChange={(e) => setValue("date_type", e.target.value)}
                     >
                         <FormControlLabel
-                            value="resume_on"
-                            control={<Radio />}
-                            label="Resume on"
-                        />
-                        <FormControlLabel
                             value="do_not_set"
                             control={<Radio />}
                             label="Do not set a date to resume"
+                        />
+                        <FormControlLabel
+                            value="resume_on"
+                            control={<Radio />}
+                            label="Resume on"
                         />
                     </RadioGroup>
                 </FormControl>

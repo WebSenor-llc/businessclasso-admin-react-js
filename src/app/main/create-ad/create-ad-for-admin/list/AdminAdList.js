@@ -4,7 +4,6 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import PublishedAdList from "./tabs/PublishedAdList";
 import { Button, Tab, Tabs } from "@mui/material";
 import DraftAdList from "./tabs/DrafAdList";
-import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -134,7 +133,7 @@ function AdminAdList() {
                         )}
 
                         {tabValue == 2 && (
-                            <PausedAdList />
+                            <PausedAdList setTabValue={setTabValue} />
                         )}
 
                         {tabValue == 3 && (
