@@ -15,35 +15,41 @@ import clsx from "clsx";
 import store from "app/store/index";
 import { id } from "date-fns/locale";
 import AdsClickIcon from '@mui/icons-material/AdsClick';
+import hasActionPermission from "src/utils/hasActionPermission";
+import { useSelector } from "react-redux";
 const defaultValues = {
     type: { id: "", label: "" },
     action_type: { id: "", label: "" },
     status: { id: "Active", label: "Active" },
 }
 function ManageCommission() {
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+    const [hasPermission, setHasPermission] = useState(false)
     const [currenType, setCurrentType] = useState('');
-    const [loading,setLoading]=useState(false)
+    const [loading, setLoading] = useState(false)
     const [actionType, setActionType] = useState({
         other_platform: false,
         multiple_banner: false,
         banner: true,
         video: false
     })
-    const [selected,setSelected]=useState('')
+    const [selected, setSelected] = useState('')
     const [form, setForm] = useState({
-        Other_platforms: {view:{},
-        share:{},
-        follow_twitter:{},
-        follow_insta:{},
-        follow_fb:{},
-        linkedin:{},
-        subscribe:{},
-        install_app:{},
-        buy_now:{},
-        visit_website:{},},
-        Banners: {view:{},share:{}},
-        Banner:{view:{},share:{}},
-        Video: {view:{},share:{}}
+        Other_platforms: {
+            view: {},
+            share: {},
+            follow_twitter: {},
+            follow_insta: {},
+            follow_fb: {},
+            linkedin: {},
+            subscribe: {},
+            install_app: {},
+            buy_now: {},
+            visit_website: {},
+        },
+        Banners: { view: {}, share: {} },
+        Banner: { view: {}, share: {} },
+        Video: { view: {}, share: {} }
     });
     const [errors, setErrors] = useState({
         Other_platforms: {},
@@ -57,51 +63,51 @@ function ManageCommission() {
             defaultValues,
             /*  resolver: yupResolver(ManageCommissionSchema) */
         })
-        const handleKeyPress = (event) => {
-            if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-              event.preventDefault();
-            }
-          };
-        
-        
+    const handleKeyPress = (event) => {
+        if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+            event.preventDefault();
+        }
+    };
+
+
     const onSubmit = async (data, action_type, type) => {
         setLoading(true)
         const _form = new FormData()
-        console.log(data,errors)
-        if(errors[type])
-        console.log((errors[type][action_type]&&Object.keys(errors[type][action_type]).length === 0)||(errors[type]&&Object.keys(errors[type]).length === 0))
+        console.log(data, errors)
+        if (errors[type])
+            console.log((errors[type][action_type] && Object.keys(errors[type][action_type]).length === 0) || (errors[type] && Object.keys(errors[type]).length === 0))
         if (data === undefined || data === "") {
             setLoading(false)
-            setErrors({ ...errors, [`${type}`]: { ...errors[`${type}`], [`${action_type}`]: { amount: 'Rate is required.',  admin_fee: 'Admin Commission is required.', status: 'Status is required.', customer_fee: "User Commission is required" } } })
-        }else if(data!==undefined&&(data?.customer_fee===undefined||data?.admin_fee===undefined||data?.amount===undefined||data?.status===undefined)){
+            setErrors({ ...errors, [`${type}`]: { ...errors[`${type}`], [`${action_type}`]: { amount: 'Rate is required.', admin_fee: 'Admin Commission is required.', status: 'Status is required.', customer_fee: "User Commission is required" } } })
+        } else if (data !== undefined && (data?.customer_fee === undefined || data?.admin_fee === undefined || data?.amount === undefined || data?.status === undefined)) {
             setLoading(false)
-            const err={...errors};
-            if(action_type=='share'&&data?.other_fee===undefined){
-                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],other_fee:'Other Fee is required.'}}
+            const err = { ...errors };
+            if (action_type == 'share' && data?.other_fee === undefined) {
+                err[`${type}`] = { ...err[`${type}`], [`${action_type}`]: { ...err[`${type}`][`${action_type}`], other_fee: 'Other Fee is required.' } }
             }
-            if(data?.amount===undefined){
-                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],amount:'Rate is required.'}}
+            if (data?.amount === undefined) {
+                err[`${type}`] = { ...err[`${type}`], [`${action_type}`]: { ...err[`${type}`][`${action_type}`], amount: 'Rate is required.' } }
             }
-            if(data?.admin_fee===undefined){
-                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],admin_fee:'Admin Commission is required.'}}
+            if (data?.admin_fee === undefined) {
+                err[`${type}`] = { ...err[`${type}`], [`${action_type}`]: { ...err[`${type}`][`${action_type}`], admin_fee: 'Admin Commission is required.' } }
             }
-            if(data?.customer_fee===undefined){
-                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],customer_fee:'User Commission is required.'}}
+            if (data?.customer_fee === undefined) {
+                err[`${type}`] = { ...err[`${type}`], [`${action_type}`]: { ...err[`${type}`][`${action_type}`], customer_fee: 'User Commission is required.' } }
             }
-            if(data?.status===undefined){
-                err[`${type}`]={...err[`${type}`],[`${action_type}`]:{...err[`${type}`][`${action_type}`],status:'Status is required.'}}
+            if (data?.status === undefined) {
+                err[`${type}`] = { ...err[`${type}`], [`${action_type}`]: { ...err[`${type}`][`${action_type}`], status: 'Status is required.' } }
             }
             setErrors(err)
 
-        } else if ((errors[type][action_type]&&Object.keys(errors[type][action_type]).length === 0)||(errors[type]&&Object.keys(errors[type]).length === 0)) {
-            
+        } else if ((errors[type][action_type] && Object.keys(errors[type][action_type]).length === 0) || (errors[type] && Object.keys(errors[type]).length === 0)) {
+
             _form.append('customer_fee', data?.customer_fee)
             _form.append('admin_fee', data?.admin_fee)
             _form.append('amount', data?.amount)
             _form.append('status', data?.status)
             _form.append('action_type', action_type)
             _form.append('type', type)
-            if(action_type=='share'){
+            if (action_type == 'share') {
                 _form.append('other_fee', data?.other_fee)
             }
             if (data.id) {
@@ -120,7 +126,7 @@ function ManageCommission() {
                             setSelected('')
                         }
                     })
-                    .catch((error) => {console.log(error);setSelected('')})
+                    .catch((error) => { console.log(error); setSelected('') })
                     .finally(() => setLoading(false)
                     );
             } else {
@@ -136,12 +142,12 @@ function ManageCommission() {
                             );
                             setSelected('')
 
-                        }else{
+                        } else {
                             setSelected('')
                             setLoading(false)
                         }
                     })
-                    .catch((error) => {console.log(error);setSelected('')})
+                    .catch((error) => { console.log(error); setSelected('') })
                     .finally(() => setLoading(false)
                     );
             }
@@ -152,7 +158,7 @@ function ManageCommission() {
         apiService.getCommissionData().then(res => {
             if (res.code === 200) {
                 if (res.data.length > 0) {
-                    let option = {...form};
+                    let option = { ...form };
                     res.data.map((item) => {
                         option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item } }
                     })
@@ -163,6 +169,9 @@ function ManageCommission() {
     }
     useEffect(() => {
         getData();
+        if (hasActionPermission("admin_master_commission_update", allPermissions)) {
+            setHasPermission(true)
+        }
     }, [])
 
     return (
@@ -185,7 +194,7 @@ function ManageCommission() {
                         {/* *************************Multiple Banner/Banner/Video******************************* */}
                         {type_opt.map((child, index) => (
                             <>
-                                <div  onClick={() => { setActionType({ ...actionType, [child.id.toLowerCase()]: !actionType[child.id.toLowerCase()] }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'   ><AdsClickIcon className='mx-4'/>{child.label}</div>
+                                <div onClick={() => { setActionType({ ...actionType, [child.id.toLowerCase()]: !actionType[child.id.toLowerCase()] }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'   ><AdsClickIcon className='mx-4' />{child.label}</div>
                                 <div className="grid md:grid-cols-2 gap-28 grid-cols-1 bg-grey-200 px-14 -mt-10">
                                     {actionType[child.id.toLowerCase()] === true &&
                                         <>
@@ -206,15 +215,15 @@ function ManageCommission() {
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['view']?.amount;
                                                                         delete errors[child.id]['view']?.customer_fee;
-                                                                        let tempValue={...form};
+                                                                        let tempValue = { ...form };
                                                                         console.log(tempValue)
-                                                                        tempValue[child.id]['view'].amount=e.target.value;
-                                                                        tempValue[child.id]['view'].customer_fee=Math.abs(e.target.value-tempValue[child.id]['view'].admin_fee);
+                                                                        tempValue[child.id]['view'].amount = e.target.value;
+                                                                        tempValue[child.id]['view'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['view'].admin_fee);
                                                                         setForm(tempValue)
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
+                                                                    }}
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     InputProps={{
@@ -244,13 +253,13 @@ function ManageCommission() {
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['view']?.admin_fee;
                                                                         delete errors[child.id]['view']?.customer_fee;
-                                                                            let tempValue={...form};
-                                                                            if(Number(e.target.value)<=Number(tempValue[child.id]['view'].amount)){
-                                                                            tempValue[child.id]['view'].admin_fee=e.target.value;
-                                                                            tempValue[child.id]['view'].customer_fee=Math.abs(tempValue[child.id]['view'].amount-e.target.value);
+                                                                        let tempValue = { ...form };
+                                                                        if (Number(e.target.value) <= Number(tempValue[child.id]['view'].amount)) {
+                                                                            tempValue[child.id]['view'].admin_fee = e.target.value;
+                                                                            tempValue[child.id]['view'].customer_fee = Math.abs(tempValue[child.id]['view'].amount - e.target.value);
                                                                             setForm(tempValue)
                                                                         }
-                                                                       
+
                                                                     }}
                                                                     InputProps={{
                                                                         inputProps: {
@@ -261,7 +270,7 @@ function ManageCommission() {
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
+                                                                    }}
                                                                     type="number"
                                                                     variant="outlined"
                                                                     label="Admin Commission (In Rs.)"
@@ -298,7 +307,7 @@ function ManageCommission() {
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
+                                                                    }}
                                                                     variant="outlined"
                                                                     disabled={true}
                                                                     label="User Commission (In Rs.)"
@@ -349,7 +358,8 @@ function ManageCommission() {
                                                         />
 
                                                     </div>
-                                                    <Button type="submit" disabled={selected!==''?child.id!==selected?true:loading:false} onClick={() => {setSelected(child.id+'view'); onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected===child.id+'view'?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
+                                                    
+                                                    {hasPermission && <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'view'); onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'view' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
                                                 </CardContent>
                                             </Card>
                                             <Card className="my-14">
@@ -369,16 +379,16 @@ function ManageCommission() {
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['share']?.amount;
                                                                         delete errors[child.id]['share']?.customer_fee;
-                                                                        let tempValue={...form};
-                                                                        tempValue[child.id]['share'].amount=e.target.value;
-                                                                        tempValue[child.id]['share'].customer_fee=Math.abs(e.target.value-tempValue[child.id]['share'].admin_fee);
+                                                                        let tempValue = { ...form };
+                                                                        tempValue[child.id]['share'].amount = e.target.value;
+                                                                        tempValue[child.id]['share'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['share'].admin_fee);
                                                                         setForm(tempValue)
 
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
-                                                                      InputProps={{
+                                                                    }}
+                                                                    InputProps={{
                                                                         inputProps: {
                                                                             min: 0,
                                                                             inputMode: 'numeric',
@@ -407,17 +417,17 @@ function ManageCommission() {
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]['share']?.admin_fee;
                                                                         delete errors[child.id]['share']?.customer_fee;
-                                                                        let tempValue={...form};
-                                                                        if(Number(e.target.value)<=Number(tempValue[child.id]['share'].amount)){
-                                                                        tempValue[child.id]['share'].admin_fee=e.target.value;
-                                                                        tempValue[child.id]['share'].customer_fee=Math.abs(tempValue[child.id]['share'].amount-e.target.value);
-                                                                        setForm(tempValue)
+                                                                        let tempValue = { ...form };
+                                                                        if (Number(e.target.value) <= Number(tempValue[child.id]['share'].amount)) {
+                                                                            tempValue[child.id]['share'].admin_fee = e.target.value;
+                                                                            tempValue[child.id]['share'].customer_fee = Math.abs(tempValue[child.id]['share'].amount - e.target.value);
+                                                                            setForm(tempValue)
                                                                         }
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
-                                                                      InputProps={{
+                                                                    }}
+                                                                    InputProps={{
                                                                         inputProps: {
                                                                             min: 0,
                                                                             inputMode: 'numeric',
@@ -443,14 +453,14 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     value={form[child.id] ? form[child.id]['share']?.customer_fee : ""}
-                                                                   /*  onChange={(e) => {
-                                                                        delete errors[child.id]['share']?.commission;
-                                                                        if (form[child.id] && form[child.id]['share']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], commission: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
-                                                                        }
-                                                                    }} */
+                                                                    /*  onChange={(e) => {
+                                                                         delete errors[child.id]['share']?.commission;
+                                                                         if (form[child.id] && form[child.id]['share']) {
+                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], commission: e.target.value } } })
+                                                                         } else {
+                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
+                                                                         }
+                                                                     }} */
                                                                     InputProps={{
                                                                         inputProps: {
                                                                             min: 0,
@@ -460,8 +470,8 @@ function ManageCommission() {
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
-                                                                      disabled={true}
+                                                                    }}
+                                                                    disabled={true}
                                                                     label="User Commission (In Rs.)"
                                                                     variant="outlined"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
@@ -490,7 +500,7 @@ function ManageCommission() {
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
-                                                                      }}
+                                                                    }}
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
@@ -524,7 +534,7 @@ function ManageCommission() {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { status: el.id } } })
                                                                         }
                                                                     }}
-                                                                    
+
                                                                     value={form[child.id] && form[child.id]['share'] && form[child.id]['share'].status ? { id: form[child.id] ? form[child.id]['share']?.status : "", label: form[child.id] ? form[child.id]['share']?.status : "" } : ""}
                                                                     variant="outlined"
                                                                     options={status_otp}
@@ -532,7 +542,7 @@ function ManageCommission() {
                                                                         <TextField
                                                                             {...params}
                                                                             label="Status"
-                                                                           
+
                                                                             error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.status : ""}
                                                                             helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.status : ""}
                                                                         />
@@ -541,7 +551,8 @@ function ManageCommission() {
                                                             )}
                                                         />
                                                     </div>
-                                                    <Button type="submit" disabled={selected!==''?child.id!==selected?true:loading:false} onClick={() => {setSelected(child.id+'share'); onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected===child.id+'share'?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
+                                                    
+                                                    {hasPermission && <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'share'); onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'share' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
                                                 </CardContent>
                                             </Card>
                                         </>
@@ -549,7 +560,7 @@ function ManageCommission() {
                                 </div>
                             </>))}
                         {/* *********************Other Platforms************************ */}
-                        <div  onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }}  className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4'/>Other Ads Actions</div>
+                        <div onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4' />Other Ads Actions</div>
                         <div className="grid md:grid-cols-2 gap-28 grid-cols-1  bg-grey-200 -mt-10 px-14">
                             {actionType.other_platform === true && other_platform_opt.map((item, index) => (
                                 <Card key={index} className='my-14 '>
@@ -569,11 +580,11 @@ function ManageCommission() {
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.amount;
                                                             delete errors?.Other_platforms[item.id]?.customer_fee;
-                                                            let tempValue={...form};
-                                                            tempValue.Other_platforms[item.id].amount=e.target.value;
-                                                            tempValue.Other_platforms[item.id].customer_fee=Math.abs(e.target.value-tempValue.Other_platforms[item.id].admin_fee);
+                                                            let tempValue = { ...form };
+                                                            tempValue.Other_platforms[item.id].amount = e.target.value;
+                                                            tempValue.Other_platforms[item.id].customer_fee = Math.abs(e.target.value - tempValue.Other_platforms[item.id].admin_fee);
                                                             setForm(tempValue)
-                                                            }}
+                                                        }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
                                                         InputProps={{
@@ -587,7 +598,7 @@ function ManageCommission() {
                                                         variant="outlined"
                                                         InputLabelProps={{
                                                             shrink: true,
-                                                          }}
+                                                        }}
                                                         error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.amount : ""}
                                                         helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.amount : ""}
                                                     />
@@ -606,11 +617,11 @@ function ManageCommission() {
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.admin_fee;
                                                             delete errors?.Other_platforms[item.id]?.customer_fee;
-                                                            let tempValue={...form};
-                                                            if(Number(e.target.value)<=Number(tempValue.Other_platforms[item.id].amount)){
-                                                            tempValue.Other_platforms[item.id].admin_fee=e.target.value;
-                                                            tempValue.Other_platforms[item.id].customer_fee=Math.abs(tempValue.Other_platforms[item.id].amount-e.target.value);
-                                                            setForm(tempValue)
+                                                            let tempValue = { ...form };
+                                                            if (Number(e.target.value) <= Number(tempValue.Other_platforms[item.id].amount)) {
+                                                                tempValue.Other_platforms[item.id].admin_fee = e.target.value;
+                                                                tempValue.Other_platforms[item.id].customer_fee = Math.abs(tempValue.Other_platforms[item.id].amount - e.target.value);
+                                                                setForm(tempValue)
                                                             }
                                                         }}
                                                         className="mx-4 mt-8 mb-16"
@@ -626,7 +637,7 @@ function ManageCommission() {
                                                         label="Admin Commission (In Rs.)"
                                                         InputLabelProps={{
                                                             shrink: true,
-                                                          }}
+                                                        }}
                                                         error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.admin_fee : ""}
                                                         helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.admin_fee : ""}
                                                     />
@@ -660,13 +671,13 @@ function ManageCommission() {
                                                         label="User Commission (In Rs.)"
                                                         InputLabelProps={{
                                                             shrink: true,
-                                                          }}
+                                                        }}
                                                         error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
                                                         helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
                                                     />
                                                 )}
                                             />
-                                            
+
                                             <Controller
                                                 name="status"
                                                 defaultValue=""
@@ -699,14 +710,14 @@ function ManageCommission() {
 
 
                                         </div>
-                                        <Button type="submit" disabled={selected!==''?item.id!==selected?true:loading:false} onClick={() => {setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id===selected?loading?<CircularProgress size={18} style={{height:18,width:18}}/>:"Submit":"Submit"}</Button>
-
+                                        
+                                         {hasPermission && <Button type="submit" disabled={selected !== '' ? item.id !== selected ? true : loading : false} onClick={() => { setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}                       
                                     </CardContent>
                                 </Card>
                             ))}
                         </div>
                         {/* ****************************************************************** */}
-                      
+
                     </div>
                 }
             />

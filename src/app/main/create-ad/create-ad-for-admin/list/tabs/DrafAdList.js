@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import ListTable from "app/shared-components/table/ListTable";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@mui/material";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -82,9 +84,9 @@ const cols = [
 
 function DraftAdList({ handleDuplicateAd }) {
     const navigate = useNavigate();
-    const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [tabValue, setTabValue] = useState(0);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function handleChangeTab(event, value) {
         setTabValue(value);
@@ -110,26 +112,30 @@ function DraftAdList({ handleDuplicateAd }) {
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Draft&created_for=admin"}
             editRoleAction={
-                <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    onGetProps={pageEditProps}
-                >
-                    Edit
-                </Button>
-            }
-            viewRowData={
-                <React.Fragment>
+                hasActionPermission("admin_advertisement_update", allPermissions) ? (
                     <Button
                         size="small"
                         color="secondary"
                         variant="contained"
-                        onGetProps={handleDuplicateAd}
+                        onGetProps={pageEditProps}
                     >
-                        Repeat Ad
+                        Edit
                     </Button>
-                </React.Fragment>
+                ) : ''
+            }
+            viewRowData={
+                hasActionPermission("admin_advertisement_update", allPermissions) ? (
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            onGetProps={handleDuplicateAd}
+                        >
+                            Repeat Ad
+                        </Button>
+                    </React.Fragment>
+                ) : ""
             }
             actionLength={2}
         />

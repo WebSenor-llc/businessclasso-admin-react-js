@@ -6,6 +6,8 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -51,6 +53,8 @@ function ProductQualityList() {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [singleRowData, setSingleRowData] = useState(null)
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
     const openMenu = Boolean(anchorEl);
     const popoverId = openMenu ? 'simple-popover' : undefined;
 
@@ -90,7 +94,9 @@ function ProductQualityList() {
                     title={"Product Qualities"}
                     redirectUrl={`/apps/manage-printing/category/list`}
                     action={`/apps/manage-printing/${category_id}/product-quality/form`}
-                    visibleButton={true}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_master_printing_create'}
                 />
             }
             content={
@@ -103,14 +109,16 @@ function ProductQualityList() {
                         onGetTableData={onGetTableData}
                         resource={"printing-material?id=" + category_id}
                         editRoleAction={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={pageEditProps}
-                            >
-                                Edit
-                            </Button>
+                            hasActionPermission("admin_master_printing_update", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={pageEditProps}
+                                >
+                                    Edit
+                                </Button>
+                            ) : ""
                         }
                         moreOptions={
                             <IconButton aria-describedby={popoverId} onGetProps={handleMoreOptions} onClick={handleOpenMenu}>

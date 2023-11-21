@@ -1,6 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -51,7 +52,9 @@ function PrintingPriceList() {
     const { category_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
-    const navigate=useNavigate();
+    const navigate = useNavigate();
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -70,11 +73,13 @@ function PrintingPriceList() {
             header={
                 <CommonListHeader
                     title={"Printing Price"}
-                    navigateBack={()=>{navigate(-1)}}
+                    navigateBack={() => { navigate(-1) }}
                     redirectUrl="/apps/manage-printing/category/list"
                     actionTitle="Update Price"
                     action={`/apps/manage-printing/${category_id}/price/form`}
-                    visibleButton={true}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_master_printing_create'}
                 />
             }
             content={

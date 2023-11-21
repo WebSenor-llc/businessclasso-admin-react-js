@@ -5,6 +5,7 @@ import React, { useState } from "react"
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -95,16 +96,18 @@ function AgentList() {
                     onGetTableData={onGetTableData}
                     resource={"promoter-list"}
                     editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
+                        hasActionPermission("promoter_user_update", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        ) : ""
                     }
-                    isDeletable={true}
+                    isDeletable={hasActionPermission('promoter_user_delete', allPermissions) ? true : false}
                     deleteResource="promoter-delete/"
                     deleteMethod="get"
                 />

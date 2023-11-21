@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -123,14 +124,16 @@ function GrandChildList() {
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         editRoleAction={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={pageEditProps}
-                            >
-                                Edit
-                            </Button>
+                            hasActionPermission("admin_meta_category_update", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={pageEditProps}
+                                >
+                                    Edit
+                                </Button>
+                            ) : ""
                         }
                     />
                 </div>

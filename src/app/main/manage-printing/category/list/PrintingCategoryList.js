@@ -10,6 +10,7 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -55,7 +56,7 @@ function PrintingCategoryList() {
     const [singleRowData, setSingleRowData] = useState(null)
     const [isCreatingPrice, setIsCreatingPrice] = useState(false)
     const allPermissions = useSelector(({ auth }) => auth.permissions)
-    
+
     const openMenu = Boolean(anchorEl);
     const popoverId = openMenu ? 'simple-popover' : undefined;
 
@@ -131,14 +132,16 @@ function PrintingCategoryList() {
                         onGetTableData={onGetTableData}
                         resource={"master-printing"}
                         editRoleAction={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={pageEditProps}
-                            >
-                                Edit
-                            </Button>
+                            hasActionPermission("admin_master_printing_update", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={pageEditProps}
+                                >
+                                    Edit
+                                </Button>
+                            ) : ""
                         }
                         moreOptions={
                             <IconButton aria-describedby={popoverId} onGetProps={handleMoreOptions} onClick={handleOpenMenu}>

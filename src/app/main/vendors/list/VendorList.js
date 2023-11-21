@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 import { useSelector } from 'react-redux';
+import hasActionPermission from 'src/utils/hasActionPermission';
 
 const cols = [
   {
@@ -113,28 +114,31 @@ function VendorList(props) {
             onGetTableData={onGetTableData}
             resource="vendor"
             editRoleAction={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                onGetProps={pageEditProps}
-              >
-                Edit
-              </Button>
-            }
-            viewRowData={
-              <React.Fragment>
+              hasActionPermission("partner_user_update", allPermissions) ? (
                 <Button
                   size="small"
                   color="secondary"
                   variant="contained"
-                  onGetProps={pageViewProps}
+                  onGetProps={pageEditProps}
                 >
-                  View
+                  Edit
                 </Button>
-              </React.Fragment>
+              ) : ""
             }
-
+            viewRowData={
+              hasActionPermission("partner_user_view", allPermissions) ? (
+                <React.Fragment>
+                  <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
+                    onGetProps={pageViewProps}
+                  >
+                    View
+                  </Button>
+                </React.Fragment>
+              ) : ""
+            }
             actionLength={2}
           />
         }

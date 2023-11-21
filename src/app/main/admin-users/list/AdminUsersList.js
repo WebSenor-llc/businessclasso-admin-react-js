@@ -5,6 +5,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import { useNavigate } from "react-router-dom"
 import { Button } from "@mui/material";
 import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
@@ -104,14 +105,16 @@ function AdminUsersList(props) {
             onGetTableData={onGetTableData}
             resource={"admin-user?user_type=admin"}
             editRoleAction={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                onGetProps={pageEditProps}
-              >
-                Edit
-              </Button>
+              hasActionPermission('admin_user_update', allPermissions) ? (
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
+                  onGetProps={pageEditProps}
+                >
+                  Edit
+                </Button>
+              ) : ""
             }
             actionLength={2}
           />

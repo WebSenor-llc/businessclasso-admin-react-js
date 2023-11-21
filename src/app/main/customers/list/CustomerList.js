@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
@@ -118,26 +119,30 @@ function CustomerList(props) {
             onGetTableData={onGetTableData}
             resource={"customer"}
             editRoleAction={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                onGetProps={pageEditProps}
-              >
-                Edit
-              </Button>
-            }
-            viewRowData={
-              <React.Fragment>
+              hasActionPermission("admin_customer_update", allPermissions) ? (
                 <Button
                   size="small"
                   color="secondary"
                   variant="contained"
-                  onGetProps={pageViewProps}
+                  onGetProps={pageEditProps}
                 >
-                  View
+                  Edit
                 </Button>
-              </React.Fragment>
+              ) : ""
+            }
+            viewRowData={
+              hasActionPermission("admin_customer_view", allPermissions) ? (
+                <React.Fragment>
+                  <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
+                    onGetProps={pageViewProps}
+                  >
+                    View
+                  </Button>
+                </React.Fragment>
+              ) : ""
             }
             actionLength={2}
           />

@@ -6,6 +6,8 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import DialogForm from "./dialog-content/DialogForm";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -75,14 +77,11 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
     const [showModal, setShowModal] = useState(false)
     const [modalData, setModalData] = useState(false)
     const [actionType, setActionType] = useState(null)
-    const [permission, setPermission] = useState(false);
     const [refreshTable, setRefreshTable] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
     const openMenu = Boolean(anchorEl);
     const popoverId = openMenu ? 'simple-popover' : undefined;
-
-    const checkPermission = (childData) => {
-        setPermission(childData);
-    };
 
     const onGetTableData = (childData) => {
         setTableData(childData);
@@ -120,21 +119,25 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
                 resource={"advertisement?status=Publish&advertisement_type=Flash"}
                 actionLength={2}
                 viewRowData={
-                    <React.Fragment>
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={handleDuplicateAd}
-                        >
-                            Repeat Ad
-                        </Button>
-                    </React.Fragment>
+                    hasActionPermission("flash_advertisement_update", allPermissions) ? (
+                        <React.Fragment>
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={handleDuplicateAd}
+                            >
+                                Repeat Ad
+                            </Button>
+                        </React.Fragment>
+                    ) : ""
                 }
                 editRoleAction={
-                    <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>
-                        <MoreHorizIcon />
-                    </IconButton>
+                    hasActionPermission("flash_advertisement_update", allPermissions) ? (
+                        <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>
+                            <MoreHorizIcon />
+                        </IconButton>
+                    ) : ""
                 }
             />
             <Popover

@@ -6,6 +6,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import { Button } from "@mui/material"
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
@@ -40,7 +41,7 @@ function Role(props) {
   const { t } = useTranslation('role');
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
-  const allPermissions = useSelector(({ auth }) => auth.permissions)
+  const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   function pageEditProps(rowData) {
     navigate("/apps/update-role/" + rowData.id);
@@ -74,20 +75,21 @@ function Role(props) {
       content={
         <ListTable
           propsFilter={true}
-          // permissions={allPermissions}
           cols={cols}
           isCheckbox={false}
           onGetTableData={onGetTableData}
           resource={"role"}
           editRoleAction={
-            <Button
-              size="small"
-              color="secondary"
-              variant="contained"
-              onGetProps={pageEditProps}
-            >
-              Edit
-            </Button>
+            hasActionPermission('admin_role_update', allPermissions) ? (
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={pageEditProps}
+              >
+                Edit
+              </Button>
+            ) : ""
           }
           actionLength={2}
         />

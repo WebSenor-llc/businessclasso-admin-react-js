@@ -10,6 +10,7 @@ import FuseUpload from "@fuse/core/formsy/FuseUpload";
 import Formsy from "formsy-react";
 import apiService from "src/app/services/apiService/apiService";
 import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -208,14 +209,16 @@ function SubCategoryList() {
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}
                             editRoleAction={
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={pageEditProps}
-                                >
-                                    Edit
-                                </Button>
+                                hasActionPermission("admin_meta_category_update", allPermissions) ? (
+                                    <Button
+                                        size="small"
+                                        color="secondary"
+                                        variant="contained"
+                                        onGetProps={pageEditProps}
+                                    >
+                                        Edit
+                                    </Button>
+                                ) : ""
                             }
                             viewRowData={
                                 <React.Fragment>

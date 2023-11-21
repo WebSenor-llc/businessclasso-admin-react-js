@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
 import { Button, IconButton } from "@mui/material"
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -53,16 +55,12 @@ const cols = [
 
 function RequestedAdDesignList() {
     const navigate = useNavigate();
-    const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate(`/apps/requested-ad-design/form/${rowData?.id}`);
     }
-
-    const checkPermission = (childData) => {
-        setPermission(childData);
-    };
 
     function handleChat(rowData) {
         navigate('/apps/chat')
@@ -94,21 +92,25 @@ function RequestedAdDesignList() {
                     onGetTableData={onGetTableData}
                     resource={"ad-design-request"}
                     editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
+                        hasActionPermission("admin_ads_design_request_update", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        ) : ""
                     }
                     isChat={
-                        <IconButton className="mx-4">
-                            <SmsOutlinedIcon
-                                onGetProps={handleChat}
-                            />
-                        </IconButton>
+                        hasActionPermission("admin_ads_design_request_update", allPermissions) ? (
+                            <IconButton className="mx-4">
+                                <SmsOutlinedIcon
+                                    onGetProps={handleChat}
+                                />
+                            </IconButton>
+                        ) : ""
                     }
                     actionLength={2}
                 />

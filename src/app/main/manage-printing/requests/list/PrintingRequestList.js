@@ -6,6 +6,8 @@ import ListTable from "app/shared-components/table/ListTable";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import AppConfig from "src/utils/appConfig";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -79,6 +81,7 @@ function PrintingRequestList() {
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate(`/apps/manage-printing/requests/form/${rowData?.id}`);
@@ -94,7 +97,7 @@ function PrintingRequestList() {
             id: rowData?.user?.id,
             name: rowData?.user?.name,
             profile: rowData?.user?.profile_src || "",
-            session:{
+            session: {
                 id: rowData?.session_id,
                 users: [
                     rowData?.user?.id,
@@ -119,7 +122,7 @@ function PrintingRequestList() {
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
             header={
-                <CommonListHeader title={"Printing Requests"} navigateBack={()=>{navigate(-1)}}/>
+                <CommonListHeader title={"Printing Requests"} navigateBack={() => { navigate(-1) }} />
             }
             content={
                 <ListTable
@@ -131,21 +134,25 @@ function PrintingRequestList() {
                     resource={"printing-request"}
                     isPringingRequest
                     editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
+                        hasActionPermission("admin_printing_request_update", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        ) : ""
                     }
                     isChat={
-                        <IconButton IconButton className="mx-4">
-                            <SmsOutlinedIcon
-                                onGetProps={handleChat}
-                            />
-                        </IconButton>
+                        hasActionPermission("admin_printing_request_update", allPermissions) ? (
+                            <IconButton IconButton className="mx-4">
+                                <SmsOutlinedIcon
+                                    onGetProps={handleChat}
+                                />
+                            </IconButton>
+                        ) : ""
                     }
                 />
             }

@@ -3,8 +3,10 @@ import { Create } from "@mui/icons-material"
 import { Button } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react"
+import { useSelector } from "react-redux"
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
+import hasActionPermission from "src/utils/hasActionPermission"
 
 const cols = [
     {
@@ -56,6 +58,7 @@ function PrintingFeatureList() {
     const { category_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate(`/apps/manage-printing/${category_id}/feature/form/${rowData?.id}`);
@@ -81,7 +84,9 @@ function PrintingFeatureList() {
                     title={"Printing Features"}
                     redirectUrl={`/apps/manage-printing/category/list`}
                     action={`/apps/manage-printing/${category_id}/feature/form`}
-                    visibleButton={true}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_master_printing_create'}
                 />
             }
             content={
@@ -91,14 +96,16 @@ function PrintingFeatureList() {
                     onGetTableData={onGetTableData}
                     resource={"printing-features?id=" + category_id}
                     editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
+                        hasActionPermission("admin_master_printing_update", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        ) : ""
                     }
                 />
             }

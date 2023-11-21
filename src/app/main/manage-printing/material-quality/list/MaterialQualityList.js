@@ -3,8 +3,10 @@ import { Create } from "@mui/icons-material"
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -47,6 +49,7 @@ function MaterialQualityList() {
     const { category_id, product_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate(`/apps/manage-printing/${category_id}/${product_id}/material-quality/form/${rowData?.id}`);
@@ -72,7 +75,9 @@ function MaterialQualityList() {
                     title={"Material Qualities"}
                     redirectUrl={`/apps/manage-printing/${category_id}/product-quality/list`}
                     action={`/apps/manage-printing/${category_id}/${product_id}/material-quality/form`}
-                    visibleButton={true}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'admin_master_printing_create'}
                 />
             }
             content={
@@ -83,14 +88,16 @@ function MaterialQualityList() {
                     onGetTableData={onGetTableData}
                     resource={"printing-material-qualities?id=" + product_id}
                     editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
+                        hasActionPermission("admin_master_printing_update", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        ) : ""
                     }
                 />
             }

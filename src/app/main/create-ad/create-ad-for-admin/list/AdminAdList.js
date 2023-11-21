@@ -20,8 +20,7 @@ function AdminAdList() {
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
     const [permission, setPermission] = useState(false);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
-
+    
     const checkPermission = (childData) => {
         setPermission(childData);
     };

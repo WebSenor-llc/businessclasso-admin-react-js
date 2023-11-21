@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { Create } from "@mui/icons-material";
 import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import { Button, Tooltip } from "@mui/material";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -84,17 +86,13 @@ const cols = [
 
 function DraftAdList({ handleDuplicateAd }) {
     const navigate = useNavigate();
-    const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [tabValue, setTabValue] = useState(0);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function handleChangeTab(event, value) {
         setTabValue(value);
     }
-
-    const checkPermission = (childData) => {
-        setPermission(childData);
-    };
 
     function pageEditProps(rowData) {
         navigate("/apps/create-ad-for-partner/form/" + rowData?.uuid);
@@ -112,26 +110,30 @@ function DraftAdList({ handleDuplicateAd }) {
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Draft&created_for=vendor"}
             editRoleAction={
-                <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    onGetProps={pageEditProps}
-                >
-                    Edit
-                </Button>
-            }
-            viewRowData={
-                <React.Fragment>
+                hasActionPermission("partner_advertisement_update", allPermissions) ? (
                     <Button
                         size="small"
                         color="secondary"
                         variant="contained"
-                        onGetProps={handleDuplicateAd}
+                        onGetProps={pageEditProps}
                     >
-                        Repeat Ad
+                        Edit
                     </Button>
-                </React.Fragment>
+                ) : ""
+            }
+            viewRowData={
+                hasActionPermission("partner_advertisement_update", allPermissions) ? (
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            onGetProps={handleDuplicateAd}
+                        >
+                            Repeat Ad
+                        </Button>
+                    </React.Fragment>
+                ) : ""
             }
             actionLength={2}
         />

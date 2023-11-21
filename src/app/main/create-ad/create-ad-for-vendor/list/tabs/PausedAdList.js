@@ -5,6 +5,8 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -69,15 +71,11 @@ const cols = [
 
 function PausedAdList({ setTabValue }) {
     const [tableData, setTableData] = useState(null);
-    const [permission, setPermission] = useState(false);
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
     const [loading, setLoading] = useState(false)
     const [refreshTable, setRefreshTable] = useState(false)
-
-    const checkPermission = (childData) => {
-        setPermission(childData);
-    };
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const onGetTableData = (childData) => {
         setTableData(childData);
@@ -116,14 +114,16 @@ function PausedAdList({ setTabValue }) {
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
                 editRoleAction={
-                    <Button
-                        size="small"
-                        color="secondary"
-                        variant="contained"
-                        onGetProps={pageEditProps}
-                    >
-                        Resume Ad
-                    </Button>
+                    hasActionPermission("partner_advertisement_update", allPermissions) ? (
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            onGetProps={pageEditProps}
+                        >
+                            Resume Ad
+                        </Button>
+                    ) : ""
                 }
             />
 
