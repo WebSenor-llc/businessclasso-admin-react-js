@@ -218,6 +218,7 @@ class JwtService extends FuseUtils.EventEmitter {
   logout = () => {
     this.setSession(null);
     this.emit("onLogout", "Logged out");
+    localStorage.clear()
   };
 
   isAuthTokenValid = (access_token) => {

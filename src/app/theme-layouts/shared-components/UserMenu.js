@@ -10,6 +10,7 @@ import { useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { selectUser } from 'app/store/userSlice';
+import JwtService from 'src/app/services/jwtService';
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
@@ -95,8 +96,9 @@ function UserMenu(props) {
             </MenuItem> */}
             <MenuItem
               component={NavLink}
-              to="/sign-out"
+              to="/"
               onClick={() => {
+                JwtService.logout();
                 userMenuClose();
               }}
             >
