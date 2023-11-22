@@ -24,6 +24,7 @@
         "@mui/utils": "5.11.13",
         "@mui/x-data-grid": "6.0.4",
         "@mui/x-date-pickers": "^6.0.4",
+        "@react-pdf/renderer": "^3.1.14",
         "@reduxjs/toolkit": "1.9.3",
         "apexcharts": "3.37.3",
         "autosuggest-highlight": "3.3.4",

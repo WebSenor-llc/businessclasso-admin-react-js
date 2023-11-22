@@ -1,0 +1,100 @@
+import { Page, Text, View, Document, StyleSheet, Image, Font } from "@react-pdf/renderer"
+import Hindi from "./images/Mangal.ttf"
+import Arial from "./images/Arial.ttf"
+import Logo from "./images/NewLogo.png"
+import Download from "./images/download.png"
+
+Font.register({ family: 'Arial', src: Arial, });
+Font.register({ family: 'Mangal', src: Hindi });
+
+const styles = StyleSheet.create({
+    container: {
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+    },
+    section: {
+        border: '2px solid #fff',
+        padding: 20,
+        width: 384,
+        height: 576,
+        backgroundColor: '#b00404'
+    },
+    card: {
+        backgroundColor: '#fff',
+        width: '100%',
+        height: '100%',
+        padding: 20,
+        borderRadius: 20,
+    },
+    logo: {
+        width: 200,
+        height: 200,
+        margin: '0 auto',
+    },
+    purchaseText: {
+        color: '#b00404',
+        fontWeight: 800,
+        textAlign: 'center',
+        fontSize: 18,
+        fontFamily: 'Arial',
+    },
+    qr: {
+        width: 200,
+        margin: '10px auto 0px',
+    },
+    downloadText: {
+        color: '#b00404',
+        fontWeight: 800,
+        textAlign: 'center',
+        fontSize: 13,
+        marginTop: '10px',
+        fontFamily: 'Arial'
+    },
+    downloadImg: {
+        width: 200,
+        margin: '10px auto',
+    },
+    hr: {
+        borderBottom: 2
+    },
+    hindiText: {
+        fontSize: 12,
+        fontFamily: 'Mangal',
+        textAlign: 'center',
+        marginTop: 15,
+        color: '#080898',
+        fontWeight: 'bold',
+    }
+})
+
+function GenerateQR({ selectedQr }) {
+    return (
+        <Document>
+            <Page size={{ height: '1728', width: '1152' }}>
+                <View style={styles.container}>
+                    {selectedQr?.map((_, index) => (
+                        <View style={styles.section} key={index}>
+                            <View style={styles.card}>
+                                <Image source={Logo} style={styles.logo} />
+                                <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>FOR PURCHASING</Text>
+                                <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>&</Text>
+                                <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>CASH BACK SCAN QR</Text>
+                                <Image
+                                    src={{ uri: 'https://cors-anywhere.herokuapp.com/upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png' }}
+                                    style={styles.qr} />
+                                <Text style={styles.downloadText}>DOWNLOAD NOW: BUSINESS CLASSO</Text>
+                                <Image src={Download} style={styles.downloadImg} />
+                                <View style={{ ...styles.hr, marginTop: 10 }}></View>
+                                <View style={{ ...styles.hr, marginTop: 30 }}></View>
+                                <Text style={styles.hindiText}>ऑनलाइन आर्डर के लिए सर्च करें</Text>
+                            </View>
+                        </View>
+                    ))}
+                </View>
+            </Page>
+        </Document>
+    )
+}
+
+export default GenerateQR

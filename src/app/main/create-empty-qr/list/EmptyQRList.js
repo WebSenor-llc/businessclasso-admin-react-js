@@ -1,7 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
@@ -51,6 +51,7 @@ const cols = [
 ];
 
 function EmptyQRList() {
+    const ref = useRef(null)
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
@@ -69,34 +70,7 @@ function EmptyQRList() {
     };
 
     function downloadQR(data) {
-        // const content = data?.map(elem => {
-        //     return `<div style="background-color: #b00404; height: 576px; width: 384px; padding: 20px;">
-        //         <div style="background-color: white; height: 100%; width: 100%; border-radius: 20px;">
-        //         <div style="height: 100px; width: 100px; margin: 0 auto;">
-        //             <img src="assets/images/logo.svg" alt="" style="height: 100%; width: 100%;">
-        //         </div>
-        //         <p style="text-align: center; color: #b00404; font-weight: bolder; font-family: sans-serif;">
-        //             FOR PURCHASING
-        //             <br> & <br> CASH BACK SCAN QR
-        //         </p>
-        //         <div style="height: 150px; width: 150px; margin: 0 auto;">
-        //             <img src=${elem?.image_src} alt="" style="height: 100%; width: 100%;">
-        //         </div>
-        //         <p style="font-weight: bolder; font-family: sans-serif; color: #950606; text-align: center;">
-        //             DOWNLOAD NOW: BUSINESS CLASSO
-        //         </p>
-        //         <div style="margin: 0 auto; width: 50%;">
-        //             <img src="assets/images/download.png" style="width: 100%;" alt="">
-        //         </div>
-        //         <div style="padding: 0 30px; margin-top: 30px; margin-bottom: 30px;">
-        //             <hr style="margin-bottom: 30px; border: 1px solid;">
-        //             <hr style="border: 1px solid;">
-        //         </div>
-        //         <p style="color: #080898; text-align: center; font-weight: 600;">
-        //             ऑनलाइन आर्डर के लिए सर्च करें
-        //         </p>
-        //     </div>
-        // </div>`}).join("")
+        
     }
 
     return (
@@ -117,26 +91,30 @@ function EmptyQRList() {
                 />
             }
             content={
-                <ListTable
-                    isQR={true}
-                    propsFilter={true}
-                    isCheckbox={true}
-                    cols={cols}
-                    onGetTableData={onGetTableData}
-                    resource={"empty_qr-list"}
-                    editRoleAction={
-                        <Button
-                            size="small"
-                            color="secondary"
-                            variant="contained"
-                            onGetProps={pageEditProps}
-                        >
-                            Edit
-                        </Button>
-                    }
-                    downloadQr={downloadQR}
-                    actionLength={2}
-                />
+                <>
+                   
+
+                    <ListTable
+                        isQR={true}
+                        propsFilter={true}
+                        isCheckbox={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"empty_qr-list"}
+                        editRoleAction={
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        }
+                        downloadQr={downloadQR}
+                        actionLength={2}
+                    />
+                </>
             }
         />
     )

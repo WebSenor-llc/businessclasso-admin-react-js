@@ -59,6 +59,9 @@ import http from 'src/utils/http';
 import apiService from 'src/app/services/apiService/apiService';
 import { Controller } from 'react-hook-form';
 import DropdownPagination from 'src/app/common/dropdown-pagination/DropdownPagination';
+import { PDFDownloadLink } from "@react-pdf/renderer"
+import GenerateQR from "../../main/create-empty-qr/list/GenerateQR"
+
 function ListTable(props) {
   // const dispatch = useDispatch();
 
@@ -127,6 +130,7 @@ const [filterData,setFilterData]=useState({
   const [selectedProductsMenu, setSelectedProductsMenu] = useState(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(25);
+  const [selectedQr, setSelectedQr] = useState([])
 
   const [order, setOrder] = useState({
     direction: 'asc',
@@ -621,6 +625,16 @@ const [filterData,setFilterData]=useState({
   let newSelected = [];
 
   function handleCheck(event, id) {
+      if(event.target.checked){
+        const tempQr = [...selectedQr]
+        const selected_qr = data?.data?.find(item=>item?.id == id)
+        tempQr.push(selected_qr)
+        setSelectedQr(tempQr)
+      } else {
+        const updated = selectedQr?.filter(item => item?.id != id)
+        setSelectedQr(updated)
+      }
+
     const selectedIndex = selected.indexOf(id);
 
     if (props.resource.includes('offer-list')) {
@@ -645,9 +659,11 @@ const [filterData,setFilterData]=useState({
   function onSelectAllClick(event) {
     if (event.target.checked) {
       setSelected(data?.data?.map((n) => n.id));
+      setSelectedQr(data?.data)
       return;
     }
     setSelected([]);
+    setSelectedQr([])
   }
 
   if (loadingMain) {
@@ -662,20 +678,19 @@ const [filterData,setFilterData]=useState({
     setDeleteModal(true);
   }
    function downloadQR(){
-    let _form=new FormData();
-    selected.forEach(item=>{
-      _form.append(`empty_qr_id[]`,item);
-    })
-    _form.append('promoter_id',promoterId?.id)
-    apiService.downloadQR(_form).then(res=>{
-      commonUtils.fileDownload(res?.data?.data?.pdf);
-      setDeleteModal(false)
-      setPromoterId({id:"",label:""})
-      setSelected([]);
-      handleApplyFilter();
-    })
+    // let _form=new FormData();
+    // selected.forEach(item=>{
+    //   _form.append(`empty_qr_id[]`,item);
+    // })
+    // _form.append('promoter_id',promoterId?.id)
+    // apiService.downloadQR(_form).then(res=>{
+    //   commonUtils.fileDownload(res?.data?.data?.pdf);
+    //   setDeleteModal(false)
+    //   setPromoterId({id:"",label:""})
+    //   setSelected([]);
+    //   handleApplyFilter();
+    // })
     const filteredData = data?.data?.filter(item => selected?.includes(item?.id))
-    // props?.downloadQr(filteredData)
   }
 
   const handleModalClose = () => {
@@ -1439,7 +1454,6 @@ const [filterData,setFilterData]=useState({
       }).finally(() =>{ setLoading(false);  setDeleteRowModal(false);})
     }
   }
-
  
   let allData = [];
   return (
@@ -1934,10 +1948,19 @@ const [filterData,setFilterData]=useState({
                                             {/* <ListItemIcon className="min-w-40">
                                               <Icon>delete</Icon>
                                             </ListItemIcon> */}
-                                            <ListItemText
+                                            {/* <ListItemText
                                               onClick={downloadQR}
                                               primary="Download QR"
-                                            />
+                                            /> */}
+                                             <PDFDownloadLink 
+                                              document={<GenerateQR selectedQr={selectedQr} />} 
+                                              fileName="qr_template.pdf"
+                                              style={{textDecoration:'none'}}
+                                             >
+                                                {({ blob, url, loading, error }) => (
+                                                    loading ? "Loading..." : "Download Now!"
+                                                )}
+                                            </PDFDownloadLink>
                                           </MenuItem>
                                           <MenuItem
                                             onClick={() => {
@@ -1955,6 +1978,7 @@ const [filterData,setFilterData]=useState({
                                           <MenuItem
                                             onClick={() => {
                                               setSelected([]);
+                                              setSelectedQr([])
                                               closeSelectedProductsMenu();
                                             }}
                                           >
