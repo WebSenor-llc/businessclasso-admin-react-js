@@ -678,19 +678,18 @@ const [filterData,setFilterData]=useState({
     setDeleteModal(true);
   }
    function downloadQR(){
-    // let _form=new FormData();
-    // selected.forEach(item=>{
-    //   _form.append(`empty_qr_id[]`,item);
-    // })
-    // _form.append('promoter_id',promoterId?.id)
-    // apiService.downloadQR(_form).then(res=>{
-    //   commonUtils.fileDownload(res?.data?.data?.pdf);
-    //   setDeleteModal(false)
-    //   setPromoterId({id:"",label:""})
-    //   setSelected([]);
-    //   handleApplyFilter();
-    // })
-    const filteredData = data?.data?.filter(item => selected?.includes(item?.id))
+    let _form=new FormData();
+    selected.forEach(item=>{
+      _form.append(`empty_qr_id[]`,item);
+    })
+    _form.append('promoter_id',promoterId?.id)
+    apiService.downloadQR(_form).then(res=>{
+      // commonUtils.fileDownload(res?.data?.data?.pdf);
+      setDeleteModal(false)
+      setPromoterId({id:"",label:""})
+      setSelected([]);
+      handleApplyFilter();
+    })
   }
 
   const handleModalClose = () => {
