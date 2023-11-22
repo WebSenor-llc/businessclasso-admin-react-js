@@ -28,9 +28,8 @@ const styles = StyleSheet.create({
         borderRadius: 20,
     },
     logo: {
-        width: 200,
-        height: 200,
-        margin: '0 auto',
+        width: 150,
+        margin: '10 auto',
     },
     purchaseText: {
         color: '#b00404',
@@ -40,7 +39,8 @@ const styles = StyleSheet.create({
         fontFamily: 'Arial',
     },
     qr: {
-        width: 200,
+        width: 150,
+        height: 150,
         margin: '10px auto 0px',
     },
     downloadText: {

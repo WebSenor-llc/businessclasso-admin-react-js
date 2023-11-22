@@ -1958,7 +1958,7 @@ const [filterData,setFilterData]=useState({
                                               style={{textDecoration:'none'}}
                                              >
                                                 {({ blob, url, loading, error }) => (
-                                                    loading ? "Loading..." : "Download Now!"
+                                                    loading ? "Please wait..." : "Download Now!"
                                                 )}
                                             </PDFDownloadLink>
                                           </MenuItem>
