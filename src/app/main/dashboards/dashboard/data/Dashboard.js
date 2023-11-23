@@ -22,7 +22,6 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function DashboardApp() {
   const { userConfig } = store.getState()
   const [loading, setLoading] = useState(false);
-
   const [dashboardData, setDashboardData] = useState([])
 
   const getDashboardData = () => {

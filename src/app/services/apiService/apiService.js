@@ -967,6 +967,19 @@ getCashbackData=()=>{
     })
   }
 
+  getAgentStatastics = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("promoter-statistics?id=" + id).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
   getSavingsStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('saving-dashboard-statistics').then((response) => {

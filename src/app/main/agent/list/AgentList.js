@@ -69,6 +69,10 @@ function AgentList() {
         setTableData(childData);
     };
 
+    const viewPromoterDetails = (rowData) => {
+        navigate('/apps/promoters/overview/' + rowData?.id)
+    }
+
     return (
         <FusePageCarded
             classes={{
@@ -105,6 +109,20 @@ function AgentList() {
                             >
                                 Edit
                             </Button>
+                        ) : ""
+                    }
+                    viewRowData={
+                        hasActionPermission("promoter_commission_read", allPermissions) ? (
+                            <React.Fragment>
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={viewPromoterDetails}
+                                >
+                                    View Details
+                                </Button>
+                            </React.Fragment>
                         ) : ""
                     }
                     isDeletable={hasActionPermission('promoter_user_delete', allPermissions) ? true : false}
