@@ -1,9 +1,4 @@
-import {
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
-  } from "@mui/material";
+import {Dialog,DialogActions,DialogContent,DialogTitle,AppBar,Toolbar,Typography} from "@mui/material";
   import useMediaQuery from "@mui/material/useMediaQuery";
   import { useTheme } from "@mui/material/styles";
   
@@ -23,7 +18,14 @@ import {
           },
         }}
       >
-        <DialogTitle id="responsive-dialog-title">{props.title}</DialogTitle>
+        <AppBar position="static" elevation={1}>
+          <Toolbar className="flex w-full">
+            <Typography variant="subtitle1" color="inherit">
+            {props.title}
+            </Typography>
+          </Toolbar>
+        </AppBar>
+        {/* <DialogTitle id="responsive-dialog-title">{props.title}</DialogTitle> */}
         <DialogContent>{props.content}</DialogContent>
         <DialogActions>{props.actions}</DialogActions>
       </Dialog>

@@ -954,6 +954,19 @@ getCashbackData=()=>{
     });
   };
 
+  updateAppConfigs = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("config-update", form).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
   getSavingsStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('saving-dashboard-statistics').then((response) => {
