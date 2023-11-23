@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import UpdateConfig from "../form/UpdateConfig";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -44,6 +46,7 @@ function ManageConfigList() {
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
     const [refreshTable, setRefreshTable] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -79,14 +82,16 @@ function ManageConfigList() {
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         editRoleAction={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={pageEditProps}
-                            >
-                                Edit
-                            </Button>
+                            hasActionPermission("admin_manage_config_update", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={pageEditProps}
+                                >
+                                    Edit
+                                </Button>
+                            ) : ""
                         }
                     />
                 }

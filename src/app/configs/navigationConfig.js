@@ -495,7 +495,7 @@ const navigationConfig = [
         id: "app-settings.config",
         title: "Manage Config",
         type: "item",
-        permission: ['admin_manage_config_update'],
+        permission: ['admin_manage_config_read'],
         role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "MANAGECONFIG",
         icon: "heroicons-outline:cog",
