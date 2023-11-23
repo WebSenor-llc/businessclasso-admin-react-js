@@ -208,6 +208,9 @@ function SubCategoryList() {
                             advanceSearch={searchedValue}
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}
+                            deleteMethod="DELETE"
+                            isDeletable={true}
+                            isMetaCategory={true}
                             editRoleAction={
                                 hasActionPermission("admin_meta_category_update", allPermissions) ? (
                                     <Button

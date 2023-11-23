@@ -180,9 +180,10 @@ function MetaCategoryList() {
               resource={`meta-category?parent_type=parent`}
               advanceSearch={searchedValue}
               isRefresh={refreshTable}
-              // deleteMethod="DELETE"
+              deleteMethod="DELETE"
               resetRefresh={setRefreshTable}
-              // isDeletable={true}
+              isDeletable={true}
+              isMetaCategory={true}
               editRoleAction={
                 hasActionPermission("admin_meta_category_update", allPermissions) ? (
                   <Button

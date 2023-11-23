@@ -1328,7 +1328,7 @@ const [filterData,setFilterData]=useState({
 
   const editRole = (data) => {
     // if (data?.length > 0) {
-    if (data?.is_default !== 1) {
+    if (props?.isMetaCategory || data?.is_default !== 1) {
       return (
         <React.Fragment>
           {props.editRoleAction && (
@@ -2553,7 +2553,7 @@ const [filterData,setFilterData]=useState({
                                                       <span className="ml-3">{viewRowData(n)}</span>
                                                     )} */}
 
-                                                    {props?.isDeletable && (
+                                                    {n?.is_default != 1 && props?.isDeletable && (
                                                       <span className="ml-3">
                                                       <Button
                                                           size="small"
