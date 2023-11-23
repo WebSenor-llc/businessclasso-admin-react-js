@@ -124,7 +124,7 @@ function GrandChildList() {
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         deleteMethod="DELETE"
-                        isDeletable={true}
+                        isDeletable={hasActionPermission("admin_meta_category_delete", allPermissions) ? true : false}
                         isMetaCategory={true}
                         editRoleAction={
                             hasActionPermission("admin_meta_category_update", allPermissions) ? (
