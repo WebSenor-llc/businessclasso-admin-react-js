@@ -63,6 +63,7 @@ export default function AdminUserForm(props) {
     country: '',
     city: '',
     is_admin: 0,
+    status: { id: "Active", name: "Active" }
   });
 
   const getRoles = () => {
@@ -142,6 +143,10 @@ export default function AdminUserForm(props) {
             area: res?.data?.area ? { id: res?.data?.area, name: res?.data?.area } : '',
             country: res?.data?.country || '',
             address: res?.data?.address || '',
+            status: {
+              id: res?.data?.status,
+              name: res?.data?.status
+            }
           });
           setlink(res.data.Imagesrc);
         }
@@ -161,7 +166,6 @@ export default function AdminUserForm(props) {
     setTabValue(value);
   }
 
-  console.log(form);
   const handleChange = (e) => {
     if (
       (e.target.name === 'password_confirmation' || e.target.name === 'password') &&
@@ -213,33 +217,6 @@ export default function AdminUserForm(props) {
     ) {
       setErrors({ ...errors, password_confirmation: 'Password and confirm password do not match' });
     }
-    // if (
-    //   form.password?.length >= 8 &&
-    //   form.password === form.password_confirmation &&
-    //   errors?.password_confirmation === 'Password and confirm password do not match'
-    // ) {
-    //   const updatedErrors = { ...errors };
-    //   delete updatedErrors.password_confirmation;
-    //   setErrors(updatedErrors);
-    // } else if (
-    //   form.password?.length >= 8 &&
-    //   form.password_confirmation?.length > 0 &&
-    //   form.password !== form.password_confirmation
-    // ) {
-    //   setErrors({ ...errors, password_confirmation: 'Password and confirm password do not match' });
-    // } else if (form.role.name) {
-    //   const updatedErrors = { ...errors };
-    //   delete updatedErrors.role;
-    //   setErrors(updatedErrors);
-    // } else if (form.email) {
-    //   const updatedErrors = { ...errors };
-    //   delete updatedErrors.email;
-    //   setErrors(updatedErrors);
-    // } else if (form.name) {
-    //   const updatedErrors = { ...errors };
-    //   delete updatedErrors.name;
-    //   setErrors(updatedErrors);
-    // }
   }, [errors, form]);
 
   const changeImage = (url, data) => {
@@ -317,9 +294,7 @@ export default function AdminUserForm(props) {
     }
   };
 
-
   async function handleSubmit() {
-    console.log(errors);
     const valid = checkError();
 
     setLoading(true);
@@ -328,7 +303,7 @@ export default function AdminUserForm(props) {
     for (const value in form) {
       if (value === 'area') {
         _form.append(value, form[value] ? form[value].id : '');
-      } else if (value === 'role') {
+      } else if (value === 'role' || value === 'status') {
         _form.append(value, form[value] ? form[value].id : '');
       } else if (value === 'profile_image') {
         if (isUpload) {
@@ -344,7 +319,6 @@ export default function AdminUserForm(props) {
     if (valid) {
       if (user_id && user_id !== undefined) {
         _form.append('_method', 'PUT');
-        _form.append('status', 'Active');
         await apiService
           .updateAdminUser(user_id, _form)
           .then((res) => {
@@ -530,13 +504,21 @@ export default function AdminUserForm(props) {
                           onSelectValueChange={onPropsReceiveChange}
                         />
                       )}
+
+                      <FuseAutoCompleteFormsy
+                        label="Status"
+                        className="mx-4 mt-8 mb-20"
+                        name="status"
+                        options={[{ id: "Active", name: "Active" }, { id: "Inactive", name: "Inactive" }]}
+                        variant="outlined"
+                        value={form?.status}
+                        serverError={errors?.status}
+                        required
+                        onSelectValueChange={onPropsReceiveChange}
+                      />
                     </div>
                   </div>
                 </div>
-
-
-
-
               </Formsy>
             </div>
           </>
