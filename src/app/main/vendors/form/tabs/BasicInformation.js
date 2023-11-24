@@ -96,7 +96,7 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                             <DatePicker
                                 className="w-full"
                                 {...field}
-                                format="YYYY-MM-DD"
+                                format="DD-MM-YYYY"
                                 label="Date of Birth"
                                 slotProps={{
                                     textField: {

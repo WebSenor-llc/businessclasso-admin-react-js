@@ -181,7 +181,7 @@ function CustomerForm() {
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])
       } else if (key == 'dob') {
-        _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
+        _form.append(key, dayjs(data?.dob).format("DD-MM-YYYY"))
       } else if (key === 'username') {
         if (!customer_id) {
           _form.append(key, data[key])

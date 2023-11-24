@@ -159,10 +159,10 @@ function FlashAdForm() {
                 _form.append("status", "Publish");
             }
             if (data?.start_date) {
-                _form.append('start_date', dayjs(data?.start_date).format("YYYY-MM-DD"))
+                _form.append('start_date', dayjs(data?.start_date).format("DD-MM-YYYY"))
             }
             if (data?.end_date) {
-                _form.append('end_date', dayjs(data?.end_date).format("YYYY-MM-DD"))
+                _form.append('end_date', dayjs(data?.end_date).format("DD-MM-YYYY"))
             }
             data?.banners?.map((item, index) => {
                 if (!item?.banner_id) {

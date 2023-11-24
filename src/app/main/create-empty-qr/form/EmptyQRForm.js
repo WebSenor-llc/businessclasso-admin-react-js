@@ -88,7 +88,6 @@ function EmptyQRForm() {
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
     
-    
     return noDataFound ? (
         <FuseNoDataFound title="Data" />
     ) : (

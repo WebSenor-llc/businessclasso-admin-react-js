@@ -43,7 +43,7 @@ function PauseContent({ control, errors, setValue, watch }) {
                                     {...field}
                                     className="w-full"
                                     disablePast
-                                    format="YYYY-MM-DD"
+                                    format="DD-MM-YYYY"
                                     label="Date"
                                     disabled={watch("date_type") == 'do_not_set' ? true : false}
                                     slotProps={{

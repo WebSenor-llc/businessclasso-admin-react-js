@@ -120,7 +120,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 <DatePicker
                   className="w-full"
                   {...field}
-                  format="YYYY-MM-DD"
+                  format="DD-MM-YYYY"
                   label="Start Date"
                   slotProps={{
                     textField: {
@@ -214,7 +214,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 <DemoContainer components={["DatePicker", "DatePicker"]}>
                   <DatePicker
                     className="w-full"
-                    format="YYYY-MM-DD"
+                    format="DD-MM-YYYY"
                     label="End Date"
                     disablePast
                     value={value}
