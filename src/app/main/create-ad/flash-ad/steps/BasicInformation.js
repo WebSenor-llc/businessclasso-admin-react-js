@@ -185,7 +185,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 setBanners([]);
                             }}
                             value={value}
-                            options={[{ id: "Banner", label: "Banner" }, { id: "Video", label: "Video" }]}
+                            options={[{ id: "Banner", label: "Banner" }]}
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
@@ -377,7 +377,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         shadow hover:shadow-lg"
                     >
                         <input
-                            accept={watch("ad_type")?.id == 'Banner' ? "image/*" : "video/*"}
+                            accept={"image/*"}
                             className="hidden"
                             id="button-file"
                             type="file"
@@ -393,20 +393,10 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                             banners?.map((item, index) => {
                                 return (
                                     <div key={index} className="relative">
-                                        {watch("ad_type")?.id == 'Banner' ? (
-                                            <img
-                                                src={
-                                                    item?.banner_id ? item?.url : URL.createObjectURL(item)
-                                                }
-                                                className="h-[150px] w-[300px] rounded-md ml-4"
-                                            />
-                                        ) : (
-                                            <video src={
-                                                item?.banner_id ? item?.url : URL.createObjectURL(item)
-                                            }
-                                                className="w-[300px] rounded-md ml-4"
-                                            />
-                                        )}
+                                        <img
+                                            src={item?.banner_id ? item?.url : URL.createObjectURL(item)}
+                                            className="h-[150px] w-[300px] rounded-md ml-4"
+                                        />
                                         <div
                                             className="absolute bg-red-500 text-white text-sm 
                                             font-medium rounded-full p-2 cursor-pointer -top-[10px] -right-[10px]"
