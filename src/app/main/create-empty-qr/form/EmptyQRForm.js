@@ -44,7 +44,6 @@ function EmptyQRForm() {
         
     const onSubmit = (data) => {
         setLoading(true)
-        
         const _payload=new FormData();
         _payload.append('total_qr',Number(data?.total_qr));
         if(data?.agent?.id!==""){
@@ -55,7 +54,7 @@ function EmptyQRForm() {
                 store.dispatch(
                     showMessage({ message: 'QR created successfully', variant: 'success' })
                 )
-                window.open(res?.data?.data?.pdf,'_blank')
+                // window.open(res?.data?.data?.pdf,'_blank')
                 /* fetch('https://cors-anywhere.herokuapp.com/' + res?.data?.data?.pdf, {
                     method: 'GET',
                     headers: {
@@ -86,9 +85,7 @@ function EmptyQRForm() {
                 link.click(); */
                  navigate('/apps/create-empty-qr/list')
             }
-        })
-            .catch(error => console.log(error))
-            .finally(() => setLoading(false))
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
     
     
@@ -107,7 +104,7 @@ function EmptyQRForm() {
                         redirectUrl={"/apps/create-empty-qr/list"}
                         title={"Empty QR"}
                         id={id}
-                        loading={loading}
+                        disabled={Boolean(loading)}
                     />
                 }
                 content={
