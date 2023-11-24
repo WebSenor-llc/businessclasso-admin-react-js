@@ -33,10 +33,10 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "store_id",
+        id: "store.business_name",
         align: "left",
         disablePadding: false,
-        label: "Business Id",
+        label: "Business Name",
         sort: false,
         showInFilter: true,
     },

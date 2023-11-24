@@ -35,6 +35,14 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
+    {
+        id: "created_at",
+        label: "Date",
+        align: "left",
+        disablePadding: false,
+        sort: false,
+        showInFilter: true,
+    },   
 ]
 
 function AgentReferralList({ promter_id }) {

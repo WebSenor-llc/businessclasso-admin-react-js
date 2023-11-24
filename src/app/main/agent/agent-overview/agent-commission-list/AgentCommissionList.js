@@ -20,8 +20,8 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "user.name",
-        label: "Promoter Name",
+        id: "reference_user.name",
+        label: "Reference User",
         align: "left",
         disablePadding: false,
         sort: false,
@@ -35,6 +35,14 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
+    {
+        id: "created_at",
+        label: "Date",
+        align: "left",
+        disablePadding: false,
+        sort: false,
+        showInFilter: true,
+    },    
 ]
 
 function AgentCommissionList({ promter_id }) {
@@ -64,7 +72,7 @@ function AgentCommissionList({ promter_id }) {
                     cols={cols}
                     isCheckbox={false}
                     onGetTableData={onGetTableData}
-                    resource={"promoter-commission/" + promter_id}
+                    resource={"promoter-commission?id=" + promter_id}
                 />
             </CardContent>
         </Card>

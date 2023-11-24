@@ -138,7 +138,7 @@ export default function AdminUserForm(props) {
             },
             is_admin: res?.data?.user_roles[0]?.is_admin || '',
             profile_image: res?.data?.profile_src,
-            pincode: res?.data?.pincode,
+            pincode: res?.data?.pincode || "",
             state: res?.data?.state || '',
             area: res?.data?.area ? { id: res?.data?.area, name: res?.data?.area } : '',
             country: res?.data?.country || '',
@@ -427,7 +427,7 @@ export default function AdminUserForm(props) {
                         variant="outlined"
                         onChange={handleChange}
                         serverError={errors?.email}
-                        disabled={form?.is_admin === 1 ? true : false}
+                        // disabled={form?.is_admin === 1 ? true : false}
                         required
                       />
                     </div>
