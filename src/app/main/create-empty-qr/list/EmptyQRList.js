@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import GenerateQR from "./GenerateQR";
+import { PDFViewer } from "@react-pdf/renderer"
 
 const cols = [
     {
@@ -70,7 +72,7 @@ function EmptyQRList() {
     };
 
     function downloadQR(data) {
-        
+
     }
 
     return (
@@ -92,8 +94,9 @@ function EmptyQRList() {
             }
             content={
                 <>
-                   
-
+                    {/* <PDFViewer style={{ height: '100%', width: '100%' }}>
+                        <GenerateQR selectedQr={[12, 123]} />
+                    </PDFViewer> */}
                     <ListTable
                         isQR={true}
                         propsFilter={true}

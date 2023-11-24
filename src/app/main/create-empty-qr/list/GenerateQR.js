@@ -73,24 +73,26 @@ function GenerateQR({ selectedQr }) {
         <Document>
             <Page size={{ height: '1728', width: '1152' }}>
                 <View style={styles.container}>
-                    {selectedQr?.map((_, index) => (
-                        <View style={styles.section} key={index}>
-                            <View style={styles.card}>
-                                <Image source={Logo} style={styles.logo} />
-                                <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>FOR PURCHASING</Text>
-                                <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>&</Text>
-                                <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>CASH BACK SCAN QR</Text>
-                                <Image
-                                    src={{ uri: 'https://cors-anywhere.herokuapp.com/upload.wikimedia.org/wikipedia/commons/d/d7/Commons_QR_code.png' }}
-                                    style={styles.qr} />
-                                <Text style={styles.downloadText}>DOWNLOAD NOW: BUSINESS CLASSO</Text>
-                                <Image src={Download} style={styles.downloadImg} />
-                                <View style={{ ...styles.hr, marginTop: 10 }}></View>
-                                <View style={{ ...styles.hr, marginTop: 30 }}></View>
-                                <Text style={styles.hindiText}>ऑनलाइन आर्डर के लिए सर्च करें</Text>
+                    {selectedQr?.map((item, index) => {
+                        console.log(item)
+                        let qr_src = 'https://cors-anywhere.herokuapp.com/' + item?.image_src?.split("https://")?.[1]
+                        return (
+                            <View style={styles.section} key={index}>
+                                <View style={styles.card}>
+                                    <Image source={Logo} style={styles.logo} />
+                                    <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>FOR PURCHASING</Text>
+                                    <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>&</Text>
+                                    <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>CASH BACK SCAN QR</Text>
+                                    <Image src={qr_src} style={styles.qr} />
+                                    <Text style={styles.downloadText}>DOWNLOAD NOW: BUSINESS CLASSO</Text>
+                                    <Image src={Download} style={styles.downloadImg} />
+                                    <View style={{ ...styles.hr, marginTop: 10 }}></View>
+                                    <View style={{ ...styles.hr, marginTop: 30 }}></View>
+                                    <Text style={styles.hindiText}>ऑनलाइन आर्डर के लिए सर्च करें</Text>
+                                </View>
                             </View>
-                        </View>
-                    ))}
+                        )
+                    })}
                 </View>
             </Page>
         </Document>
