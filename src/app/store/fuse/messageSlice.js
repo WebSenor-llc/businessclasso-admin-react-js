@@ -5,7 +5,7 @@ const initialState = {
   options: {
     anchorOrigin: {
       vertical: 'top',
-      horizontal: 'center',
+      horizontal: 'right',
     },
     autoHideDuration: 2000,
     message: 'Hi',

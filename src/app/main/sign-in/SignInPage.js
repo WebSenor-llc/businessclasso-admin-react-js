@@ -16,7 +16,6 @@ import { useDispatch } from "react-redux";
 import { CircularProgress } from "@mui/material";
 import JwtService from "src/app/services/jwtService";
 import { setUser } from "app/store/userSlice";
-import OneSignal from "react-onesignal";
 
 /**
  * Form Validation Schema

@@ -20,10 +20,6 @@ import FuseAuthorization from '@fuse/core/FuseAuthorization';
 import settingsConfig from 'app/configs/settingsConfig';
 import withAppProviders from './withAppProviders';
 import { AuthProvider } from './auth/AuthContext';
-import OneSignal from 'react-onesignal';
-import AppConfig from 'src/utils/appConfig';
-import { useEffect } from 'react';
-import store from './store';
 
 
 // import axios from 'axios';
