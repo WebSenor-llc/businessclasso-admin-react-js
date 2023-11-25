@@ -98,34 +98,28 @@ function BasicInformation({
       const sizeInMb = sizeInBytes / (1024 * 1024)
       setValue("isUpload", true)
 
-      if (sizeInMb > 50) {
-        store.dispatch(
-          showMessage({ message: 'Banner / Video size should not greater than 50 MB', variant: 'error' })
-        )
+      if (adType == 'Banner' || adType == 'Banners') {
+        let temp = { ...banners }
+        temp.url = file
+        setBanners(temp)
+        setValue("banners", temp)
       } else {
-        if (adType == 'Banner' || adType == 'Banners') {
-          let temp = { ...banners }
-          temp.url = file
-          setBanners(temp)
-          setValue("banners", temp)
-        } else {
-          const videoElement = document.createElement("video")
-          videoElement.src = URL.createObjectURL(file)
-          videoElement.onloadedmetadata = () => {
-            const videoDuration = Math.round(videoElement.duration)
-            setValue("video_duration", videoDuration)
-            if (videoDuration < watch('minimum_amount')) {
-              store.dispatch(
-                showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.`, variant: 'error' })
-              )
-            } else {
-              let temp = { ...banners }
-              temp.url = file
-              setBanners(temp)
-              setValue("banners", temp)
-            }
-            URL.revokeObjectURL(videoElement.src);
+        const videoElement = document.createElement("video")
+        videoElement.src = URL.createObjectURL(file)
+        videoElement.onloadedmetadata = () => {
+          const videoDuration = Math.round(videoElement.duration)
+          setValue("video_duration", videoDuration)
+          if (videoDuration < 150) {
+            store.dispatch(
+              showMessage({ message: `Vidoe should be greater than 150 seconds.`, variant: 'error' })
+            )
+          } else {
+            let temp = { ...banners }
+            temp.url = file
+            setBanners(temp)
+            setValue("banners", temp)
           }
+          URL.revokeObjectURL(videoElement.src);
         }
       }
     }
@@ -250,12 +244,6 @@ function BasicInformation({
       {watch("ad_type")?.id == 'Video' && (
         <div className="text-gray-800 mx-4">
           <Typography className="font-medium">
-            Video(size/type): 250mb/.mp4
-          </Typography>
-          <Typography className="font-medium mt-2">
-            Video Duration: {watch("video_duration")} seconds
-          </Typography>
-          <Typography className="font-medium mt-2">
             Rate: ₹{watch("commission") ? watch("video_duration") * watch("commission") : 0} per view @ ₹{watch("commission") ? watch("commission") : 0} per second.
           </Typography>
         </div>

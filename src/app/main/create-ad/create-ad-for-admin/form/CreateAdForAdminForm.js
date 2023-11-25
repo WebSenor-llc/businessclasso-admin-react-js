@@ -10,7 +10,6 @@ import apiService from "src/app/services/apiService/apiService";
 import { yupResolver } from "@hookform/resolvers/yup";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
-import PaymentDialog from "../steps/PaymentDialog";
 import BasicInformation from "../steps/BasicInformation";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
 import AddOns from "../steps/AddOns";

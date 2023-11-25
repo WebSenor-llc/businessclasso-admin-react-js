@@ -11,6 +11,7 @@ import { Controller } from "react-hook-form";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import apiService from "src/app/services/apiService/apiService";
 import CancelIcon from "@mui/icons-material/Cancel";
+import FuseInformation from "src/app/common/information/FuseInformation";
 
 function BasicInformation({ control, errors, setValue, watch, banners, setBanners }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -20,21 +21,39 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
     const [locationOptions, setLocationOptions] = useState([]);
     const [locationLoading, setLocationLoading] = useState(false);
     const [debounceTimeout, setDebounceTimeout] = useState(null);
-    const [selectedLocation, setSelectedLocations] = useState(
-        watch("selected_locations")
-    );
+    const [selectedLocation, setSelectedLocations] = useState(watch("selected_locations"));
 
     const handleFileChange = (e) => {
-        if (e.target.files[0]) {
-            if (watch("ad_type")?.id == "Banners") {
-                const temp = [...banners];
-                temp.push(e.target.files[0]);
-                setBanners(temp);
-                setValue("banners", temp);
-            } else {
-                setValue("banners", [e.target.files[0]]);
-                setBanners([e.target.files[0]]);
+        const ratio = '1:3'
+        const defaultDimention = 100
+        const requiredHieght = ratio?.split(":")?.[0] * defaultDimention
+        const requiredWidth = ratio?.split(":")?.[1] * defaultDimention
+        let file = e.target.files[0]
+        if (file) {
+            const reader = new FileReader()
+            reader.onload = (event) => {
+                const image = new Image()
+                image.onload = () => {
+                    const height = image.height
+                    const width = image.height
+                    if (height >= requiredHieght && width >= requiredWidth) {
+                        if (watch("ad_type")?.id == "Banners") {
+                            const temp = [...banners];
+                            temp.push(file);
+                            setBanners(temp);
+                            setValue("banners", temp);
+                        } else {
+                            setValue("banners", [file]);
+                            setBanners([file]);
+                        }
+                    } else {
+                        alert("Note: Banner minimun dimention is 100 x 300px")
+                        return
+                    }
+                }
+                image.src = event.target.result
             }
+            reader.readAsDataURL(file)
         }
     };
 
@@ -408,13 +427,13 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 );
                             })}
                     </div>
-
                     {errors?.banners &&
                         (banners?.length == 0 || banners?.length > 3) && (
                             <Typography className="mt-2 text-sm text-red-600">
                                 {errors?.banners?.message}
                             </Typography>
                         )}
+                    <FuseInformation content={"Banner minimum dinemtion is 100 x 300px."} />
                 </div>
             )}
 

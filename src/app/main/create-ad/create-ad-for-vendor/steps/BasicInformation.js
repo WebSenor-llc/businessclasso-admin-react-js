@@ -120,9 +120,9 @@ function BasicInformation({
       const sizeInMb = sizeInBytes / (1024 * 1024)
       setValue("isUpload", true)
 
-      if (sizeInMb > 50) {
+      if (sizeInMb > 250) {
         store.dispatch(
-          showMessage({ message: 'Banner / Video size should not greater than 50 MB', variant: 'error' })
+          showMessage({ message: 'Banner / Video size should not greater than 250 MB', variant: 'error' })
         )
       } else {
         if (adType == 'Banner' || adType == 'Banners') {
@@ -136,9 +136,9 @@ function BasicInformation({
           videoElement.onloadedmetadata = () => {
             const videoDuration = Math.round(videoElement.duration)
             setValue("video_duration", videoDuration)
-            if (videoDuration < watch('minimum_amount')) {
+            if (videoDuration < 150) {
               store.dispatch(
-                showMessage({ message: `Vidoe should be greater than ${watch("minimum_amount")} seconds.`, variant: 'error' })
+                showMessage({ message: `Vidoe should be greater than 150 seconds.`, variant: 'error' })
               )
             } else {
               let temp = { ...banners }
