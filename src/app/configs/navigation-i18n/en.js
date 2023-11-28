@@ -33,6 +33,7 @@ const locale = {
   PRINTINGMASTERS:"Printing Masters",
   PRINTINGREQUESTS:"Printing Requests",
   CRAETEEMPTYQR:'Create Empty QR',
+  ASSIGNEDQRLIST:'Assigned QR List',
   METACATEGORY:"Meta Category",
   VIEWMETACATEGORY:'View Meta Category',
   VIEWSUGGESTIONS:"View Suggestions",

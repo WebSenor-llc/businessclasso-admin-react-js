@@ -1,7 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
@@ -35,14 +35,6 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "store.business_name",
-        align: "left",
-        disablePadding: false,
-        label: "Business Name",
-        sort: false,
-        showInFilter: true,
-    },
-    {
         id: "created_at",
         align: "left",
         disablePadding: false,
@@ -53,7 +45,6 @@ const cols = [
 ];
 
 function EmptyQRList() {
-    const ref = useRef(null)
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
@@ -84,7 +75,7 @@ function EmptyQRList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Empty QR"}
+                    title={"Empty QR List"}
                     action={"/apps/create-empty-qr/form"}
                     navigateBack={() => { navigate(-1) }}
                     checkPermission={checkPermission}

@@ -434,6 +434,16 @@ const navigationConfig = [
         icon: "heroicons-outline:qr",
         url: "/apps/create-empty-qr/list",
       },
+      {
+        id: "other_services.assigned_qr",
+        title: "Assigned QR List",
+        type: "item",
+        permission: ['admin_empty_qr_read'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        translate: "ASSIGNEDQRLIST",
+        icon: "heroicons-outline:qr",
+        url: "/apps/assigned-qr/list",
+      },
     ],
   },
   {
