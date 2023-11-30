@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Slider from '@mui/material/Slider';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
@@ -20,9 +20,9 @@ function AdjustFontSize(props) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [fontSize, setFontSize] = useState(1);
 
-  function changeHtmlFontSize() {
+  function changeHtmlFontSize(size) {
     const html = document.getElementsByTagName('html')[0];
-    html.style.fontSize = `${fontSize * 62.5}%`;
+    html.style.fontSize = typeof size === "number" ? `${size * 62.5}%` : `${fontSize * 62.5}%`;
   }
 
   const handleClick = (event) => {
@@ -32,6 +32,13 @@ function AdjustFontSize(props) {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  useEffect(() => {
+    if (window.innerWidth >= 1024 && window.innerWidth < 1280) {
+      setFontSize(0.8);
+      changeHtmlFontSize(0.8)
+    }
+  }, [])
 
   return (
     <div>
