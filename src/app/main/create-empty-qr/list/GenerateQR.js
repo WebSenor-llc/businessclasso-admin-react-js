@@ -3,6 +3,7 @@ import Hindi from "./images/Mangal.ttf"
 import Arial from "./images/Arial.ttf"
 import Logo from "./images/NewLogo.png"
 import Download from "./images/download.png"
+import AppConfig from "src/utils/appConfig"
 
 Font.register({ family: 'Arial', src: Arial, });
 Font.register({ family: 'Mangal', src: Hindi });
@@ -69,21 +70,21 @@ const styles = StyleSheet.create({
 })
 
 function GenerateQR({ selectedQr }) {
+   
     return (
         <Document>
             <Page size={{ height: '1728', width: '1152' }}>
                 <View style={styles.container}>
                     {selectedQr?.map((item, index) => {
-                        console.log(item)
-                        let qr_src = 'https://cors-anywhere.herokuapp.com/' + item?.image_src?.split("https://")?.[1]
+                        let qr_src = item?.image_src;
                         return (
                             <View style={styles.section} key={index}>
                                 <View style={styles.card}>
-                                    <Image source={Logo} style={styles.logo} />
+                                    <Image source={Logo} style={styles.logo} cache="false" crossOrigin="anonymous" allowDangerousPaths="true" />
                                     <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>FOR PURCHASING</Text>
                                     <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>&</Text>
                                     <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>CASH BACK SCAN QR</Text>
-                                    <Image src={qr_src} style={styles.qr} />
+                                    <Image source={qr_src} style={styles.qr} />
                                     <Text style={styles.downloadText}>DOWNLOAD NOW: BUSINESS CLASSO</Text>
                                     <Image src={Download} style={styles.downloadImg} />
                                     <View style={{ ...styles.hr, marginTop: 10 }}></View>
