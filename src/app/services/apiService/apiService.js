@@ -967,6 +967,19 @@ getCashbackData=()=>{
     })
   }
 
+  deleteMessage = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("delete-message/" + id).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
   otpVerify = (form) => {
     return new Promise((resolve, reject) => {
       http.post("otp-verify", form).then(response => {

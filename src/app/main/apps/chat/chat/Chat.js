@@ -27,20 +27,20 @@ const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
       color: theme.palette.secondary.contrastText,
       borderTopLeftRadius: 5,
       borderBottomLeftRadius: 5,
-      borderTopRightRadius: 20,
-      borderBottomRightRadius: 20,
+      borderTopRightRadius: 5,
+      borderBottomRightRadius: 5,
       '& .time': {
         marginLeft: 12,
       },
     },
     '&.first-of-group': {
       '& .bubble': {
-        borderTopLeftRadius: 20,
+        borderTopLeftRadius: 5,
       },
     },
     '&.last-of-group': {
       '& .bubble': {
-        borderBottomLeftRadius: 20,
+        borderBottomLeftRadius: 5,
       },
     },
   },
@@ -51,8 +51,8 @@ const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
       marginLeft: 'auto',
       backgroundColor: contentType == 'text' ? theme.palette.primary.light : '',
       color: theme.palette.primary.contrastText,
-      borderTopLeftRadius: 20,
-      borderBottomLeftRadius: 20,
+      borderTopLeftRadius: 5,
+      borderBottomLeftRadius: 5,
       borderTopRightRadius: 5,
       borderBottomRightRadius: 5,
       '& .time': {
@@ -63,13 +63,13 @@ const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
     },
     '&.first-of-group': {
       '& .bubble': {
-        borderTopRightRadius: 20,
+        borderTopRightRadius: 5,
       },
     },
 
     '&.last-of-group': {
       '& .bubble': {
-        borderBottomRightRadius: 20,
+        borderBottomRightRadius: 5,
       },
     },
   },
@@ -108,6 +108,15 @@ function Chat(props) {
   const [showFileUploadDrawer, setShowFileUploadDrawer] = useState(false)
   const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
 
+  const getChatData = () => {
+    setLoading(true)
+    apiService.getChatsById(contactId).then(res => {
+      if (res?.data) {
+        setChats(res?.data)
+      }
+    }).catch(error => console.log(error)).finally(() => setLoading(false))
+  }
+
   const messageListner = (activeRoom) => {
     const channel1 = echo.channel(`Chat.${activeRoom?.session?.id}`)
     channel1.listen('ChatEvent', (data) => {
@@ -122,13 +131,16 @@ function Chat(props) {
     }
   }
 
-  const getChatData = () => {
-    setLoading(true)
-    apiService.getChatsById(contactId).then(res => {
-      if (res?.data) {
-        setChats(res?.data)
+  const deleteMessageListner = () => {
+    const channel = echo.channel("deleteChat")
+    channel.listen("deleteChatEvent", (data) => {
+      if (data) {
+        getChatData()
       }
-    }).catch(error => console.log(error)).finally(() => setLoading(false))
+    })
+    return () => {
+      channel.stopListening("deleteChatEvent")
+    }
   }
 
   useEffect(() => {
@@ -136,15 +148,15 @@ function Chat(props) {
       const parsed = JSON.parse(localStorage.getItem("activeContactData"))
       setActiveContactData(parsed)
       messageListner(parsed)
+      deleteMessageListner()
     }
-
     getChatData()
   }, [contactId])
 
   function focusOnLastMessage() {
-    const chatContainer = document.getElementById('chat-container'); // Get the chat container by its id
+    const chatContainer = document.getElementById('chat-container');
     if (chatContainer) {
-      chatContainer.scrollTop = chatContainer.scrollHeight; // Scroll to the bottom
+      chatContainer.scrollTop = chatContainer.scrollHeight;
     }
   }
 
@@ -255,7 +267,7 @@ function Chat(props) {
                       >
                         <div className="bubble flex relative items-center justify-center py-12 max-w-full">
                           {item?.content_type == 'text' && (
-                            <TextMessage data={item} />
+                            <TextMessage data={item} user={user} />
                           )}
 
                           {(item?.content_type == 'image' || item?.content_type == 'video')

@@ -39,6 +39,14 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontFamily: 'Arial',
     },
+    qr_container: {
+        margin: '0 auto',
+    },
+    qr_id: {
+        fontSize: 13,
+        fontWeight: 800,
+        marginTop: '5px'
+    },
     qr: {
         width: 150,
         height: 150,
@@ -70,7 +78,7 @@ const styles = StyleSheet.create({
 })
 
 function GenerateQR({ selectedQr }) {
-   
+
     return (
         <Document>
             <Page size={{ height: '1728', width: '1152' }}>
@@ -84,7 +92,10 @@ function GenerateQR({ selectedQr }) {
                                     <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>FOR PURCHASING</Text>
                                     <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>&</Text>
                                     <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>CASH BACK SCAN QR</Text>
-                                    <Image source={qr_src} style={styles.qr} />
+                                    <View style={styles.qr_container}>
+                                        <Image source={qr_src} style={styles.qr} />
+                                        <Text style={styles.qr_id}>{item?.id} </Text>
+                                    </View>
                                     <Text style={styles.downloadText}>DOWNLOAD NOW: BUSINESS CLASSO</Text>
                                     <Image src={Download} style={styles.downloadImg} />
                                     <View style={{ ...styles.hr, marginTop: 10 }}></View>
