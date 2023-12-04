@@ -8,6 +8,7 @@ import SignOutConfig from '../main/sign-out/SignOutConfig';
 import dashboardsConfigs from '../main/dashboards/dashboardsConfigs';
 import appsConfigs from '../main/apps/appsConfigs';
 import pagesConfigs from '../main/pages/pagesConfig';
+import OtpVertificationConfig from '../main/otp-verification/otpVertificationConfig';
 
 const routeConfigs = [
   ...appsConfigs,
@@ -16,6 +17,7 @@ const routeConfigs = [
   SignOutConfig,
   SignInConfig,
   SignUpConfig,
+  OtpVertificationConfig
 ];
 
 const routes = [

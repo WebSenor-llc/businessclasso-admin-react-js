@@ -150,7 +150,7 @@ function Chat(props) {
 
   useEffect(() => {
     if (chats) {
-      // setTimeout(scrollToBottom);
+      setTimeout(scrollToBottom);
       focusOnLastMessage()
     }
   }, [chats]);

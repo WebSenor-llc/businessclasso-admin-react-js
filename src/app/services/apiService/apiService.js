@@ -967,6 +967,19 @@ getCashbackData=()=>{
     })
   }
 
+  otpVerify = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("otp-verify", form).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
   getAgentStatastics = (id) => {
     return new Promise((resolve, reject) => {
       http.get("promoter-statistics?id=" + id).then(response => {

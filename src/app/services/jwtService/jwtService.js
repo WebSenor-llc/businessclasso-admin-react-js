@@ -92,35 +92,35 @@ class JwtService extends FuseUtils.EventEmitter {
       formData.append("password", password);
       http.post("login", formData).then((response) => {
         if (response.data?.status === 200) {
-          this.setSession(response.data.token);
-          let user = {
-            role: [response?.data?.user?.roles[0]?.name],
-            data: {
-              redirectUrl: "/",
-              displayName: response?.data?.user?.name,
-              photoURL: response?.data?.user?.profile_image,
-              email: response?.data?.user?.email,
-              id: response?.data?.user?.id,
-              mobile: response?.data?.user?.mobile ?? "",
-              shortcuts: [],
-              wallet_balance: response?.data.user?.wallet_balance,
-            },
-          };
-          localStorage.setItem(
-            AppConfig.userUuid,
-            response?.data?.user?.uuid
-          )
-          localStorage.setItem(
-            AppConfig.localRoleKey,
-            response?.data.user?.roles[0]?.name
-          );
-          localStorage.setItem(
-            AppConfig.localUserIdkey,
-            response?.data?.user?.id
-          );
-          response.data["user"] = user;
+          // this.setSession(response.data.token);
+          // let user = {
+          //   role: [response?.data?.user?.roles[0]?.name],
+          //   data: {
+          //     redirectUrl: "/",
+          //     displayName: response?.data?.user?.name,
+          //     photoURL: response?.data?.user?.profile_image,
+          //     email: response?.data?.user?.email,
+          //     id: response?.data?.user?.id,
+          //     mobile: response?.data?.user?.mobile ?? "",
+          //     shortcuts: [],
+          //     wallet_balance: response?.data.user?.wallet_balance,
+          //   },
+          // };
+          // localStorage.setItem(
+          //   AppConfig.userUuid,
+          //   response?.data?.user?.uuid
+          // )
+          // localStorage.setItem(
+          //   AppConfig.localRoleKey,
+          //   response?.data.user?.roles[0]?.name
+          // );
+          // localStorage.setItem(
+          //   AppConfig.localUserIdkey,
+          //   response?.data?.user?.id
+          // );
+          // response.data["user"] = user;
           // window.location.reload();
-          resolve(response?.data?.user);
+          resolve(response?.data);
         } else if (
           response?.data?.status === 404 ||
           response?.data?.status === 401

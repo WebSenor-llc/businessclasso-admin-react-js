@@ -6,7 +6,7 @@ import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import _ from "@lodash";
 import Box from "@mui/material/Box";
@@ -16,6 +16,7 @@ import { useDispatch } from "react-redux";
 import { CircularProgress } from "@mui/material";
 import JwtService from "src/app/services/jwtService";
 import { setUser } from "app/store/userSlice";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 /**
  * Form Validation Schema
@@ -38,6 +39,7 @@ const defaultValues = {
 };
 
 function SignInPage() {
+  const navigate = useNavigate()
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -53,26 +55,54 @@ function SignInPage() {
     setLoading(true);
 
     JwtService.signInWithEmailAndPassword(email, password)
-      .then((user) => {
-        setTimeout(() => {
-          window.location.reload()
-        }, 1000)
-        dispatch(setUser(user));
-        return dispatch(loginSuccess());
+      .then((res) => {
+        // let user = {
+        //   role: [response?.data?.user?.roles[0]?.name],
+        //   data: {
+        //     redirectUrl: "/",
+        //     displayName: response?.data?.user?.name,
+        //     photoURL: response?.data?.user?.profile_image,
+        //     email: response?.data?.user?.email,
+        //     id: response?.data?.user?.id,
+        //     mobile: response?.data?.user?.mobile ?? "",
+        //     shortcuts: [],
+        //     wallet_balance: response?.data.user?.wallet_balance,
+        //   },
+        // };
+        // localStorage.setItem(
+        //   AppConfig.userUuid,
+        //   response?.data?.user?.uuid
+        // )
+        // localStorage.setItem(
+        //   AppConfig.localRoleKey,
+        //   response?.data.user?.roles[0]?.name
+        // );
+        // localStorage.setItem(
+        //   AppConfig.localUserIdkey,
+        //   response?.data?.user?.id
+        // );
+        // response.data["user"] = user;
+        dispatch(showMessage({ message: "OTP sent successfully", variant: 'success' }))
+        navigate("/otp-verification", { state: { userData: res?.user } })
+
+        // setTimeout(() => {
+        //   window.location.reload()
+        // }, 1000)
+        // dispatch(setUser(user));
+        // return dispatch(loginSuccess());
       })
       .catch((error) => {
         setError(error?.message);
         setLoading(false)
         // return dispatch(loginError(error));
-      })
-      .finally(() => setLoading(false));
+      }).finally(() => setLoading(false));
   }
 
   return (
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
       <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
-         
+
 
           <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
             Sign in
@@ -217,7 +247,7 @@ function SignInPage() {
           <div className="text-7xl relative font-bold leading-none text-gray-100 ">
             <div className="absolute top-64 left-44">Welcome to</div>
             <div className="">
-            <img className="w-full" src="assets/images/logo/NewLogo.png" alt="logo" />
+              <img className="w-full" src="assets/images/logo/NewLogo.png" alt="logo" />
             </div>
           </div>
         </div>
