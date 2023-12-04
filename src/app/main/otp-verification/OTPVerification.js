@@ -85,7 +85,7 @@ function OTPVerification() {
                 setTimeout(() => {
                     window.location.reload()
                 }, 1000)
-                store.dispatch(showMessage({ message: res?.message, variant: 'error' }))
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
             }
         }).catch(error => {
             console.log(error)
