@@ -218,7 +218,7 @@ function ManageCommission() {
                                                                         let tempValue = { ...form };
                                                                         console.log(tempValue)
                                                                         tempValue[child.id]['view'].amount = e.target.value;
-                                                                        tempValue[child.id]['view'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['view'].admin_fee);
+                                                                        // tempValue[child.id]['view'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['view'].admin_fee);
                                                                         setForm(tempValue)
                                                                     }}
                                                                     InputLabelProps={{
@@ -241,81 +241,93 @@ function ManageCommission() {
                                                             )}
                                                         />
 
-                                                        <Controller
-                                                            name="admin_fee"
-                                                            defaultValue=""
-                                                            control={control}
-                                                            render={({ field }) => (
-                                                                <TextField
-                                                                    {...field}
-                                                                    className="mx-4 mt-8 mb-16"
-                                                                    value={form[child.id] ? form[child.id]['view']?.admin_fee : ""}
-                                                                    onChange={(e) => {
-                                                                        delete errors[child.id]['view']?.admin_fee;
-                                                                        delete errors[child.id]['view']?.customer_fee;
-                                                                        let tempValue = { ...form };
-                                                                        if (Number(e.target.value) <= Number(tempValue[child.id]['view'].amount)) {
-                                                                            tempValue[child.id]['view'].admin_fee = e.target.value;
-                                                                            tempValue[child.id]['view'].customer_fee = Math.abs(tempValue[child.id]['view'].amount - e.target.value);
-                                                                            setForm(tempValue)
-                                                                        }
+                                                        <div className="mx-4 mt-8 mb-16">
+                                                            <Controller
+                                                                name="admin_fee"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        className="w-full"
+                                                                        value={form[child.id] ? form[child.id]['view']?.admin_fee : ""}
+                                                                        onChange={(e) => {
+                                                                            delete errors[child.id]['view']?.admin_fee;
+                                                                            delete errors[child.id]['view']?.customer_fee;
+                                                                            let tempValue = { ...form };
+                                                                            if (Number(e.target.value) <= 100) {
+                                                                                tempValue[child.id]['view'].admin_fee = e.target.value;
+                                                                                tempValue[child.id]['view'].customer_fee = 100 - Number(e.target.value)
+                                                                                setForm(tempValue)
+                                                                            }
 
-                                                                    }}
-                                                                    InputProps={{
-                                                                        inputProps: {
-                                                                            min: 0,
-                                                                            inputMode: 'numeric',
-                                                                        },
-                                                                        onKeyPress: handleKeyPress,
-                                                                    }}
-                                                                    InputLabelProps={{
-                                                                        shrink: true,
-                                                                    }}
-                                                                    type="number"
-                                                                    variant="outlined"
-                                                                    label="Admin Commission (In Rs.)"
-                                                                    error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
-                                                                />
-                                                            )}
-                                                        />
+                                                                        }}
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
+                                                                        }}
+                                                                        type="number"
+                                                                        variant="outlined"
+                                                                        label="Admin Commission (In %)"
+                                                                        error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
+                                                                        helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            <Typography className="text-sm mt-2">
+                                                                {Number(form?.[child.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.admin_fee) / 100}&nbsp;
+                                                                Rs. ({form?.[child?.id]?.['view']?.admin_fee}% of {form?.[child.id]?.['view']?.amount} Rs.)
+                                                            </Typography>
+                                                        </div>
 
-                                                        <Controller
-                                                            name="customer_fee"
-                                                            defaultValue=""
-                                                            control={control}
-                                                            render={({ field }) => (
-                                                                <TextField
-                                                                    {...field}
-                                                                    className="mx-4 mt-8 mb-16"
-                                                                    type="number"
-                                                                    value={form[child.id] ? (form[child.id]['view']?.customer_fee) : ""}
-                                                                    /* onChange={(e) => {
-                                                                        delete errors[child.id]['view']?.customer_fee;
-                                                                        if (form[child.id] && form[child.id]['view']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], customer_fee: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { customer_fee: e.target.value } } })
-                                                                        }
-                                                                    }} */
-                                                                    InputProps={{
-                                                                        inputProps: {
-                                                                            min: 0,
-                                                                            inputMode: 'numeric',
-                                                                        },
-                                                                        onKeyPress: handleKeyPress,
-                                                                    }}
-                                                                    InputLabelProps={{
-                                                                        shrink: true,
-                                                                    }}
-                                                                    variant="outlined"
-                                                                    disabled={true}
-                                                                    label="User Commission (In Rs.)"
-                                                                    error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
-                                                                />
-                                                            )}
-                                                        />
+                                                        <div className="mx-4 mt-8 mb-16">
+                                                            <Controller
+                                                                name="customer_fee"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        type="number"
+                                                                        className="w-full"
+                                                                        value={form[child.id] ? (form[child.id]['view']?.customer_fee) : ""}
+                                                                        /* onChange={(e) => {
+                                                                            delete errors[child.id]['view']?.customer_fee;
+                                                                            if (form[child.id] && form[child.id]['view']) {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], customer_fee: e.target.value } } })
+                                                                            } else {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { customer_fee: e.target.value } } })
+                                                                            }
+                                                                        }} */
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
+                                                                        }}
+                                                                        variant="outlined"
+                                                                        disabled={true}
+                                                                        label="User Commission (In %)"
+                                                                        error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
+                                                                        helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            <Typography className="text-sm mt-2">
+                                                                {Number(form?.[child?.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.customer_fee) / 100}&nbsp;
+                                                                Rs. ({form?.[child?.id]?.['view']?.customer_fee}% of {form?.[child.id]?.['view']?.amount} Rs.)
+                                                            </Typography>
+                                                        </div>
 
 
                                                         <Controller
@@ -358,7 +370,7 @@ function ManageCommission() {
                                                         />
 
                                                     </div>
-                                                    
+
                                                     {hasPermission && <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'view'); onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'view' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
                                                 </CardContent>
                                             </Card>
@@ -381,7 +393,7 @@ function ManageCommission() {
                                                                         delete errors[child.id]['share']?.customer_fee;
                                                                         let tempValue = { ...form };
                                                                         tempValue[child.id]['share'].amount = e.target.value;
-                                                                        tempValue[child.id]['share'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['share'].admin_fee);
+                                                                        // tempValue[child.id]['share'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['share'].admin_fee);
                                                                         setForm(tempValue)
 
                                                                     }}
@@ -405,118 +417,138 @@ function ManageCommission() {
                                                             )}
                                                         />
 
-                                                        <Controller
-                                                            name="admin_fee"
-                                                            defaultValue=""
-                                                            control={control}
-                                                            render={({ field }) => (
-                                                                <TextField
-                                                                    {...field}
-                                                                    className="mx-4 mt-8 mb-16"
-                                                                    value={form[child.id] ? form[child.id]['share']?.admin_fee : ""}
-                                                                    onChange={(e) => {
-                                                                        delete errors[child.id]['share']?.admin_fee;
-                                                                        delete errors[child.id]['share']?.customer_fee;
-                                                                        let tempValue = { ...form };
-                                                                        if (Number(e.target.value) <= Number(tempValue[child.id]['share'].amount)) {
-                                                                            tempValue[child.id]['share'].admin_fee = e.target.value;
-                                                                            tempValue[child.id]['share'].customer_fee = Math.abs(tempValue[child.id]['share'].amount - e.target.value);
-                                                                            setForm(tempValue)
-                                                                        }
-                                                                    }}
-                                                                    InputLabelProps={{
-                                                                        shrink: true,
-                                                                    }}
-                                                                    InputProps={{
-                                                                        inputProps: {
-                                                                            min: 0,
-                                                                            inputMode: 'numeric',
-                                                                        },
-                                                                        onKeyPress: handleKeyPress,
-                                                                    }}
-                                                                    type="number"
-                                                                    variant="outlined"
-                                                                    label="Admin Commission (In Rs.)"
-                                                                    error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
-                                                                />
-                                                            )}
-                                                        />
+                                                        <div className="mx-4 mt-8 mb-16">
+                                                            <Controller
+                                                                name="admin_fee"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        className="w-full"
+                                                                        value={form[child.id] ? form[child.id]['share']?.admin_fee : ""}
+                                                                        onChange={(e) => {
+                                                                            delete errors[child.id]['share']?.admin_fee;
+                                                                            delete errors[child.id]['share']?.customer_fee;
+                                                                            let tempValue = { ...form };
+                                                                            if (Number(e.target.value) <= 100) {
+                                                                                tempValue[child.id]['share'].admin_fee = e.target.value;
+                                                                                tempValue[child.id]['share'].customer_fee = 100 - Number(e.target.value)
+                                                                                setForm(tempValue)
+                                                                            }
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
+                                                                        }}
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        type="number"
+                                                                        variant="outlined"
+                                                                        label="Admin Commission (In %)"
+                                                                        error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
+                                                                        helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            <Typography className="text-sm mt-2">
+                                                                {Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.admin_fee) / 100}&nbsp;
+                                                                Rs. ({form?.[child?.id]?.['share']?.admin_fee}% of {form?.[child?.id]?.['share']?.amount} Rs.)
+                                                            </Typography>
+                                                        </div>
 
-                                                        <Controller
-                                                            name="customer_fee"
-                                                            defaultValue=""
-                                                            control={control}
-                                                            render={({ field }) => (
-                                                                <TextField
-                                                                    {...field}
-                                                                    className="mx-4 mt-8 mb-16"
-                                                                    type="number"
-                                                                    value={form[child.id] ? form[child.id]['share']?.customer_fee : ""}
-                                                                    /*  onChange={(e) => {
-                                                                         delete errors[child.id]['share']?.commission;
-                                                                         if (form[child.id] && form[child.id]['share']) {
-                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], commission: e.target.value } } })
-                                                                         } else {
-                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
-                                                                         }
-                                                                     }} */
-                                                                    InputProps={{
-                                                                        inputProps: {
-                                                                            min: 0,
-                                                                            inputMode: 'numeric',
-                                                                        },
-                                                                        onKeyPress: handleKeyPress,
-                                                                    }}
-                                                                    InputLabelProps={{
-                                                                        shrink: true,
-                                                                    }}
-                                                                    disabled={true}
-                                                                    label="User Commission (In Rs.)"
-                                                                    variant="outlined"
-                                                                    error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
-                                                                />
-                                                            )}
-                                                        />
+                                                        <div className="mx-4 mt-8 mb-16">
+                                                            <Controller
+                                                                name="customer_fee"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        className="w-full"
+                                                                        type="number"
+                                                                        value={form[child.id] ? form[child.id]['share']?.customer_fee : ""}
+                                                                        /*  onChange={(e) => {
+                                                                             delete errors[child.id]['share']?.commission;
+                                                                             if (form[child.id] && form[child.id]['share']) {
+                                                                                 setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], commission: e.target.value } } })
+                                                                             } else {
+                                                                                 setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
+                                                                             }
+                                                                         }} */
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
+                                                                        }}
+                                                                        disabled={true}
+                                                                        label="User Commission (In %)"
+                                                                        variant="outlined"
+                                                                        error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
+                                                                        helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            <Typography className="text-sm mt-2">
+                                                                {Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.customer_fee) / 100}&nbsp;
+                                                                Rs. ({form?.[child?.id]?.['share']?.customer_fee}% of {form?.[child?.id]?.['share']?.amount} Rs.)
+                                                            </Typography>
+                                                        </div>
 
 
+                                                        <div className="mx-4 mt-8 mb-16">
+                                                            <Controller
+                                                                name="other_fee"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        value={form[child.id] ? form[child.id]['share']?.other_fee : ""}
+                                                                        onChange={(e) => {
+                                                                            delete errors[child.id]['share']?.other_fee;
+                                                                            if (Number(e.target.value <= 100)) {
+                                                                                if (form[child.id] && form[child.id]['share']) {
+                                                                                    setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], other_fee: e.target.value } } })
+                                                                                } else {
+                                                                                    setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { other_fee: e.target.value } } })
+                                                                                }
+                                                                            }
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
+                                                                        }}
+                                                                        className="w-full"
+                                                                        type="number"
+                                                                        variant="outlined"
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        label="Sharable Fee (In %)"
+                                                                        error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
+                                                                        helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            <Typography className="mt-2 text-sm">
+                                                                {Number(form?.[child?.id]?.['share']?.customer_fee * Number(form?.[child?.id]?.['share']?.other_fee) / 100)}&nbsp;
+                                                                Rs. ({form?.[child?.id]?.['share']?.other_fee}% of User commission.)
+                                                            </Typography>
+                                                        </div>
 
-                                                        <Controller
-                                                            name="other_fee"
-                                                            defaultValue=""
-                                                            control={control}
-                                                            render={({ field }) => (
-                                                                <TextField
-                                                                    {...field}
-                                                                    value={form[child.id] ? form[child.id]['share']?.other_fee : ""}
-                                                                    onChange={(e) => {
-                                                                        delete errors[child.id]['share']?.other_fee;
-                                                                        if (form[child.id] && form[child.id]['share']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], other_fee: e.target.value } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { other_fee: e.target.value } } })
-                                                                        }
-                                                                    }}
-                                                                    InputLabelProps={{
-                                                                        shrink: true,
-                                                                    }}
-                                                                    className="mx-4 mt-8 mb-16"
-                                                                    type="number"
-                                                                    variant="outlined"
-                                                                    InputProps={{
-                                                                        inputProps: {
-                                                                            min: 0,
-                                                                            inputMode: 'numeric',
-                                                                        },
-                                                                        onKeyPress: handleKeyPress,
-                                                                    }}
-                                                                    label="Sharable Fee (In Rs.)"
-                                                                    error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
-                                                                    helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
-                                                                />
-                                                            )}
-                                                        />
                                                         <Controller
                                                             name="status"
                                                             defaultValue=""
@@ -551,7 +583,7 @@ function ManageCommission() {
                                                             )}
                                                         />
                                                     </div>
-                                                    
+
                                                     {hasPermission && <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'share'); onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'share' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
                                                 </CardContent>
                                             </Card>
@@ -559,6 +591,7 @@ function ManageCommission() {
                                     }
                                 </div>
                             </>))}
+
                         {/* *********************Other Platforms************************ */}
                         <div onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4' />Other Ads Actions</div>
                         <div className="grid md:grid-cols-2 gap-28 grid-cols-1  bg-grey-200 -mt-10 px-14">
@@ -582,7 +615,7 @@ function ManageCommission() {
                                                             delete errors?.Other_platforms[item.id]?.customer_fee;
                                                             let tempValue = { ...form };
                                                             tempValue.Other_platforms[item.id].amount = e.target.value;
-                                                            tempValue.Other_platforms[item.id].customer_fee = Math.abs(e.target.value - tempValue.Other_platforms[item.id].admin_fee);
+                                                            // tempValue.Other_platforms[item.id].customer_fee = Math.abs(e.target.value - tempValue.Other_platforms[item.id].admin_fee);
                                                             setForm(tempValue)
                                                         }}
                                                         className="mx-4 mt-8 mb-16"
@@ -605,78 +638,90 @@ function ManageCommission() {
                                                 )}
                                             />
 
-                                            <Controller
-                                                name="admin_fee"
-                                                defaultValue=""
-                                                control={control}
-                                                render={({ field }) => (
-                                                    <TextField
-                                                        {...field}
+                                            <div className="mx-4 mt-8 mb-16">
+                                                <Controller
+                                                    name="admin_fee"
+                                                    defaultValue=""
+                                                    control={control}
+                                                    render={({ field }) => (
+                                                        <TextField
+                                                            {...field}
 
-                                                        value={form?.Other_platforms ? form?.Other_platforms[item.id]?.admin_fee : ""}
-                                                        onChange={(e) => {
-                                                            delete errors?.Other_platforms[item.id]?.admin_fee;
-                                                            delete errors?.Other_platforms[item.id]?.customer_fee;
-                                                            let tempValue = { ...form };
-                                                            if (Number(e.target.value) <= Number(tempValue.Other_platforms[item.id].amount)) {
-                                                                tempValue.Other_platforms[item.id].admin_fee = e.target.value;
-                                                                tempValue.Other_platforms[item.id].customer_fee = Math.abs(tempValue.Other_platforms[item.id].amount - e.target.value);
-                                                                setForm(tempValue)
-                                                            }
-                                                        }}
-                                                        className="mx-4 mt-8 mb-16"
-                                                        type="number"
-                                                        InputProps={{
-                                                            inputProps: {
-                                                                min: 0,
-                                                                inputMode: 'numeric',
-                                                            },
-                                                            onKeyPress: handleKeyPress,
-                                                        }}
-                                                        variant="outlined"
-                                                        label="Admin Commission (In Rs.)"
-                                                        InputLabelProps={{
-                                                            shrink: true,
-                                                        }}
-                                                        error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.admin_fee : ""}
-                                                        helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.admin_fee : ""}
-                                                    />
-                                                )}
-                                            />
+                                                            value={form?.Other_platforms ? form?.Other_platforms[item.id]?.admin_fee : ""}
+                                                            onChange={(e) => {
+                                                                delete errors?.Other_platforms[item.id]?.admin_fee;
+                                                                delete errors?.Other_platforms[item.id]?.customer_fee;
+                                                                let tempValue = { ...form };
+                                                                if (Number(e.target.value) <= 100) {
+                                                                    tempValue.Other_platforms[item.id].admin_fee = e.target.value;
+                                                                    tempValue.Other_platforms[item.id].customer_fee = 100 - Number(e.target.value)
+                                                                    setForm(tempValue)
+                                                                }
+                                                            }}
+                                                            className="w-full"
+                                                            type="number"
+                                                            InputProps={{
+                                                                inputProps: {
+                                                                    min: 0,
+                                                                    inputMode: 'numeric',
+                                                                },
+                                                                onKeyPress: handleKeyPress,
+                                                            }}
+                                                            variant="outlined"
+                                                            label="Admin Commission (In %)"
+                                                            InputLabelProps={{
+                                                                shrink: true,
+                                                            }}
+                                                            error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.admin_fee : ""}
+                                                            helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.admin_fee : ""}
+                                                        />
+                                                    )}
+                                                />
+                                                <Typography className="mt-2 text-sm">
+                                                    {Number(form?.Other_platforms[item.id]?.amount) * Number(form?.Other_platforms[item.id]?.admin_fee) / 100}&nbsp;
+                                                    Rs. ({form?.Other_platforms[item.id]?.admin_fee}% of {form?.Other_platforms[item.id]?.amount} Rs.)
+                                                </Typography>
+                                            </div>
 
-                                            <Controller
-                                                name="customer_fee"
-                                                defaultValue=""
-                                                control={control}
-                                                render={({ field }) => (
-                                                    <TextField
-                                                        {...field}
+                                            <div className="mx-4 mt-8 mb-16">
+                                                <Controller
+                                                    name="customer_fee"
+                                                    defaultValue=""
+                                                    control={control}
+                                                    render={({ field }) => (
+                                                        <TextField
+                                                            {...field}
 
-                                                        value={form?.Other_platforms ? form?.Other_platforms[item.id]?.customer_fee : ""}
-                                                        /* onChange={(e) => {
-                                                            delete errors?.Other_platforms[item.id]?.commission;
-                                                            setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], commission: e.target.value } } })
-                                                        }} */
-                                                        disabled={true}
-                                                        className="mx-4 mt-8 mb-16"
-                                                        type="number"
-                                                        variant="outlined"
-                                                        InputProps={{
-                                                            inputProps: {
-                                                                min: 0,
-                                                                inputMode: 'numeric',
-                                                            },
-                                                            onKeyPress: handleKeyPress,
-                                                        }}
-                                                        label="User Commission (In Rs.)"
-                                                        InputLabelProps={{
-                                                            shrink: true,
-                                                        }}
-                                                        error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
-                                                        helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
-                                                    />
-                                                )}
-                                            />
+                                                            value={form?.Other_platforms ? form?.Other_platforms[item.id]?.customer_fee : ""}
+                                                            /* onChange={(e) => {
+                                                                delete errors?.Other_platforms[item.id]?.commission;
+                                                                setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], commission: e.target.value } } })
+                                                            }} */
+                                                            disabled={true}
+                                                            className="w-full"
+                                                            type="number"
+                                                            variant="outlined"
+                                                            InputProps={{
+                                                                inputProps: {
+                                                                    min: 0,
+                                                                    inputMode: 'numeric',
+                                                                },
+                                                                onKeyPress: handleKeyPress,
+                                                            }}
+                                                            label="User Commission (In %)"
+                                                            InputLabelProps={{
+                                                                shrink: true,
+                                                            }}
+                                                            error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
+                                                            helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.customer_fee : ""}
+                                                        />
+                                                    )}
+                                                />
+                                                <Typography className="mt-2 text-sm">
+                                                    {Number(form?.Other_platforms?.[item?.id]?.amount) * Number(form?.Other_platforms?.[item?.id]?.customer_fee) / 100}&nbsp;
+                                                    Rs. ({form?.Other_platforms?.[item?.id]?.customer_fee}% of {form?.Other_platforms?.[item?.id]?.amount} Rs.)
+                                                </Typography>
+                                            </div>
 
                                             <Controller
                                                 name="status"
@@ -710,8 +755,8 @@ function ManageCommission() {
 
 
                                         </div>
-                                        
-                                         {hasPermission && <Button type="submit" disabled={selected !== '' ? item.id !== selected ? true : loading : false} onClick={() => { setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}                       
+
+                                        {hasPermission && <Button type="submit" disabled={selected !== '' ? item.id !== selected ? true : loading : false} onClick={() => { setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
                                     </CardContent>
                                 </Card>
                             ))}
