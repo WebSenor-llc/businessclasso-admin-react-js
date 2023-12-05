@@ -1027,7 +1027,7 @@ getCashbackData=()=>{
 
   getProductById = (id) => {
     return new Promise((resolve, reject) => {
-      http.get("product/" + id).then((response) => {
+      http.get("products/" + id).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
@@ -1044,7 +1044,7 @@ getCashbackData=()=>{
 
   createProduct = (form) => {
     return new Promise((resolve, reject) => {
-      http.post("product", form).then((response) => {
+      http.post("products", form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
@@ -1061,7 +1061,7 @@ getCashbackData=()=>{
 
   updateProduct = (id, form) => {
     return new Promise((resolve, reject) => {
-      http.post("product/" + id, form).then((response) => {
+      http.post("products/" + id, form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);

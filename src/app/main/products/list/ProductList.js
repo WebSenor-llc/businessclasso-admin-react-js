@@ -54,7 +54,6 @@ const cols = [
 
 function ProductList() {
     const navigate = useNavigate();
-    const { user } = store.getState()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [refreshTable, setRefreshTable] = useState(false)
@@ -117,10 +116,10 @@ function ProductList() {
 
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={true}
+                        isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"product"}
+                        resource={"products"}
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}

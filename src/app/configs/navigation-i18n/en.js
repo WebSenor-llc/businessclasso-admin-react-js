@@ -56,6 +56,8 @@ const locale = {
   ACCOUNTINGSETTINGS:"Accounting Settings",
   UNITS: "Units",
   TAX: "Tax",
+  TRENDINGPRODUCTS: "Trending Products",
+  OUTOFSTOCKPRODUCTS: "Out of Stock Products",
   "PRODUCTSCATEGORY": 'Products Category',
   OTHERSERVICES:"Other Services",
   MANAGEAPPSETTINGS:"Manage App Settings",

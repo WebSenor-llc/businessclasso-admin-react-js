@@ -1,6 +1,8 @@
 import { authRoles } from "src/app/auth";
 import ProductList from "./list/ProductList";
 import ProductForm from "./form/ProductForm";
+import TrendingProductsList from "./list/TrendingProductsList";
+import OutOfStockProductList from "./list/OutOfStockProductList";
 
 const ProductsConfig = {
     settings: {
@@ -25,6 +27,16 @@ const ProductsConfig = {
             path: "/apps/product/form",
             element: <ProductForm />,
         },
+        {
+            permission: '',
+            path: "/apps/trending-products/list",
+            element: <TrendingProductsList />
+          },
+          {
+            permission: '',
+            path: '/apps/out-of-stock-products/list',
+            element: <OutOfStockProductList />
+          }
     ],
 };
 
