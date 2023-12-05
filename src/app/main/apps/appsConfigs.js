@@ -28,8 +28,12 @@ import AccountingDashboardConfig from "../accounting-dashboard/accountingDashboa
 import OpeningBalanceConfig from "../opening-balance/openingBalanceConfig";
 import ProductCategoryConfig from "../products-category/productCategoryConfig";
 import ProductsConfig from "../products/productsConfig";
+import UnitsConfig from "../units/unitsConfig";
+import TaxConfig from "../tax/taxConfig";
 
 const appsConfigs = [
+  TaxConfig,
+  UnitsConfig,
   ProductCategoryConfig,
   ProductsConfig,  
   OpeningBalanceConfig,

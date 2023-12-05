@@ -1107,6 +1107,102 @@ getCashbackData=()=>{
     });
   };
 
+  getUnitById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("unit/" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
+  createUnits = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("unit", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updateUnits = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("unit/" + id, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
+  createTax = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("tax", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
+  getTaxById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("tax/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
+  updateTax = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("tax/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
   getProductCategoryById = (id) => {
     return new Promise((resolve, reject) => {
       http.get("category/" + id).then((response) => {
