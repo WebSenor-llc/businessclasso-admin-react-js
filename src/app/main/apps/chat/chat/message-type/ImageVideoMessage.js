@@ -1,10 +1,12 @@
-import { Button, Typography } from "@mui/material"
+import { Button, Typography, IconButton } from "@mui/material"
 import { showMessage } from "app/store/fuse/messageSlice"
 import store from "app/store/index"
 import { useEffect, useState } from "react"
 import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
 import apiService from "src/app/services/apiService/apiService"
 import FilePresentOutlinedIcon from '@mui/icons-material/FilePresentOutlined';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
 
 const imageExtensions = ['JPEG', 'JPG', 'PNG', 'GIF', 'SVG', 'ICON', '']
 const videoExtensions = ['WMV', 'AVI', 'AVCHD', 'FLV', 'MKV', 'MP4']
@@ -17,6 +19,7 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
     const [loading, setLoading] = useState(false)
     const [showPreview, setShowPreview] = useState(false)
     const [previewData, setPreviewData] = useState({ type: '', url: '' })
+    const [isDeleting, setIsDeleting] = useState(false)
 
     useEffect(() => {
         if (data) {
@@ -53,6 +56,15 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
+    function handleDeleteChat() {
+        setIsDeleting(true)
+        apiService.deleteMessage(data?.message_id).then(res => {
+            if (res?.code == 200) {
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
+        }).catch(error => console.log(error)).finally(() => setIsDeleting(false))
+    }
+
     return (
         <div>
             <SingleBannerPreview
@@ -62,32 +74,62 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
             />
 
             {image && (
-                <div className="h-[300px] cursor-pointer leading-tight whitespace-pre-wrap my-10"
-                    onClick={() => {
-                        setPreviewData({ type: "Image", url: image })
-                        setShowPreview(true)
-                    }}
-                >
+                <div className="h-[300px] leading-tight whitespace-pre-wrap my-10 group image-filter-brightness relative">
                     <img
                         src={image}
                         alt=""
                         className="w-full h-full object-cover rounded-md"
                     />
+                    <div
+                        className="absolute hidden group-hover:block top-[50%] w-full"
+                    >
+                        <div className="flex items-center justify-center gap-10">
+                            <IconButton
+                                disabled={Boolean(isDeleting)}
+                                onClick={handleDeleteChat}
+                            >
+                                <DeleteOutlineOutlinedIcon sx={{ color: "white" }} />
+                            </IconButton>
+                            <IconButton
+                                onClick={() => {
+                                    setPreviewData({ type: "Image", url: image })
+                                    setShowPreview(true)
+                                }}
+                            >
+                                <RemoveRedEyeOutlinedIcon sx={{ color: "white" }} />
+                            </IconButton>
+                        </div>
+                    </div>
                 </div>
             )}
 
             {video && (
-                <div className="h-[300px] cursor-pointer leading-tight whitespace-pre-wrap my-10"
-                    onClick={() => {
-                        setPreviewData({ type: "Video", url: video })
-                        setShowPreview(true)
-                    }}
-                >
+                <div className="h-[300px] leading-tight whitespace-pre-wrap my-10 group image-filter-brightness relative">
                     <video
                         src={video}
                         controls={false}
                         className="h-full w-full rounded-md"
                     ></video>
+                    <div
+                        className="absolute hidden group-hover:block top-[50%] w-full"
+                    >
+                        <div className="flex items-center justify-center gap-10">
+                            <IconButton
+                                disabled={Boolean(isDeleting)}
+                                onClick={handleDeleteChat}
+                            >
+                                <DeleteOutlineOutlinedIcon sx={{ color: "white" }} />
+                            </IconButton>
+                            <IconButton
+                                onClick={() => {
+                                    setPreviewData({ type: "Video", url: video })
+                                    setShowPreview(true)
+                                }}
+                            >
+                                <RemoveRedEyeOutlinedIcon sx={{ color: "white" }} />
+                            </IconButton>
+                        </div>
+                    </div>
                 </div>
             )}
 

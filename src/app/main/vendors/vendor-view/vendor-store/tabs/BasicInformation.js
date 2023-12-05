@@ -411,6 +411,7 @@ function BasicInformation(props) {
                         name="pincode"
                         label="Pincode"
                         onChange={(e) => {
+                            field.onChange(e)
                             getPincodes(e.target.value);
                             // handleChange(e);
                           }}

@@ -19,11 +19,12 @@ import ImageVideoMessage from './message-type/ImageVideoMessage';
 import { echo } from 'src/app/services/pusher/pusher';
 import ChatSpeedDial from './actions/speed-dial/ChatSpeedDial';
 import ChatFileUpload from './actions/file-upload/ChatFileUpload';
+import OrderFormMessage from './message-type/OrderFormMessage';
 
-const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
+const StyledMessageRow = styled('div')(({ theme, contentType, messageType }) => ({
   '&.contact': {
     '& .bubble': {
-      backgroundColor: contentType == 'text' ? theme.palette.secondary.light : '',
+      backgroundColor: (contentType == 'text' && messageType != 'order_form' && messageType != 'enquiry_form') ? theme.palette.secondary.light : '',
       color: theme.palette.secondary.contrastText,
       borderTopLeftRadius: 5,
       borderBottomLeftRadius: 5,
@@ -49,7 +50,7 @@ const StyledMessageRow = styled('div')(({ theme, contentType }) => ({
 
     '& .bubble': {
       marginLeft: 'auto',
-      backgroundColor: contentType == 'text' ? theme.palette.primary.light : '',
+      backgroundColor: (contentType == 'text' && messageType != 'order_form' && messageType != 'enquiry_form') ? theme.palette.primary.light : '',
       color: theme.palette.primary.contrastText,
       borderTopLeftRadius: 5,
       borderBottomLeftRadius: 5,
@@ -260,20 +261,23 @@ function Chat(props) {
                       <StyledMessageRow
                         key={i}
                         contentType={item?.content_type}
+                        messageType={item?.message_type}
                         className={clsx(
                           'flex flex-col grow-0 shrink-0 items-start justify-end relative px-16 pb-4',
                           item?.user?._id == user?.data?.id ? "me" : "contact"
                         )}
                       >
                         <div className="bubble flex relative items-center justify-center py-12 max-w-full">
-                          {item?.content_type == 'text' && (
+                          {(item?.content_type == 'text' && item?.message_type != 'order_form' && item?.message_type != 'enquiry_form') && (
                             <TextMessage data={item} user={user} />
                           )}
 
-                          {(item?.content_type == 'image' || item?.content_type == 'video')
-                            && (
-                              <ImageVideoMessage data={item} />
-                            )}
+                          {(item?.content_type == 'image' || item?.content_type == 'video') && (
+                            <ImageVideoMessage data={item} />
+                          )}
+                          {item?.content_type == 'text' && (item?.message_type == 'order_form' || item?.message_type == 'enquiry_form') && (
+                            <OrderFormMessage data={item} user={user} />
+                          )}
                         </div>
                         <Typography
                           className={clsx('w-full text-sm mb-5', item?.user?._id == user?.data?.id ? "flex justify-end" : "")}

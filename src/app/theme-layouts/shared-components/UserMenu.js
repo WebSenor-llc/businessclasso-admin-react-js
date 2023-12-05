@@ -42,11 +42,7 @@ function UserMenu(props) {
           </Typography>
         </div>
 
-        {user.data.photoURL ? (
-          <Avatar className="md:mx-4" alt="user photo" src={user.data.photoURL} />
-        ) : (
-          <Avatar className="md:mx-4 uppercase">{user.data.displayName[0]}</Avatar>
-        )}
+        <Avatar className="md:mx-4" src={user?.data?.photoURL} />
       </div>
 
       <Popover

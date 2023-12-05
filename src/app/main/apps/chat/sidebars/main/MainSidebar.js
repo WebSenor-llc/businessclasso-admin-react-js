@@ -17,6 +17,7 @@ import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import { Tab, Tabs } from '@mui/material';
 import FuseUtils from '@fuse/utils/FuseUtils';
+import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
 
 const container = {
   show: {
@@ -174,31 +175,31 @@ function MainSidebar() {
               animate="show"
             >
               {tabValue == 0 && (
-                filteredAdDesignList?.map((contact, index) => (
+                filteredAdDesignList?.length ? filteredAdDesignList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
                     <div className={clsx(filteredAdDesignList?.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                ))
+                )) : <FuseNoDataFound title="Chats" />
               )}
               {tabValue == 1 && (
-                filteredPrintRequestList?.map((contact, index) => (
+                filteredPrintRequestList?.length > 0 ? filteredPrintRequestList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
                     <div className={clsx(filteredPrintRequestList?.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                ))
+                )) : <FuseNoDataFound title="Chats" />
               )}
               {tabValue == 1 && (
-                filteredSupportChatList?.map((contact, index) => (
+                filteredSupportChatList?.length > 0 ? filteredSupportChatList?.map((contact, index) => (
                   <motion.div variants={item} key={index}>
                     <div className={clsx(filteredSupportChatList?.length !== index + 1 && 'border-b-1')}>
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                ))
+                )) : <FuseNoDataFound title="Chats" />
               )}
             </motion.div>
           </List>

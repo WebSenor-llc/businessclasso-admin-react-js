@@ -189,7 +189,7 @@ class JwtService extends FuseUtils.EventEmitter {
           );
 
           this.logout();
-          this.removeUserData();
+          // this.removeUserData();
 
           // commonUtils.redirectionPage(`${process.env.PUBLIC_URL}/logout`);
 

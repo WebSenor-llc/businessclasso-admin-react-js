@@ -39,7 +39,6 @@ function ContactAvatar({ contact, className, myself }) {
       statuscolor={(contact?.online || myself) ? 'rgb(76, 175, 80)' : 'rgb(162,162,162)'}
     >
       <Avatar src={contact?.data?.photoURL || contact?.profile} alt={contact?.data?.displayName} className="w-full h-full">
-        {(contact?.data?.photoURL || contact?.profile) || (contact?.data?.displayName[0] || contact?.name[0])}
       </Avatar>
     </StyledBadge>
   );
