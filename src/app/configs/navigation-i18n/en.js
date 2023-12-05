@@ -49,6 +49,10 @@ const locale = {
   COMMISSIONREPORTMANAGEMENT:"Commission Report Management",
   EXPENSESREPORTMANAGEMENT:"Expenses Report Management",
   MANAGEADVERTISEMENTS:"Manage Advertisements",
+  ACCOUNTSINVENTORY: 'Accounts & Inventory',
+  OPENINGBALANCE: 'Opening Balance',
+  MANAGEPRODUCTS: 'Manage Products',
+  PRODUCTS:'Products',
   OTHERSERVICES:"Other Services",
   MANAGEAPPSETTINGS:"Manage App Settings",
   MYCHATS: 'My Chats'

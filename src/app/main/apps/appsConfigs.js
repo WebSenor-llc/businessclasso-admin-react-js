@@ -24,8 +24,14 @@ import PaymentConfig from "./payment/PaymentConfig";
 import ActiveUserConfig from "./active-users/ActiveUserConfig";
 import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import ManageConfigConfig from "../manage-config/manageConfigConfig";
+import AccountingDashboardConfig from "../accounting-dashboard/accountingDashboardConfig";
+import OpeningBalanceConfig from "../opening-balance/openingBalanceConfig";
+import ProductsConfig from "../products/productsConfig";
 
 const appsConfigs = [
+  ProductsConfig,
+  OpeningBalanceConfig,
+  AccountingDashboardConfig,
   ManageConfigConfig,
   ManagePrintingConfig,
   CreateEmptyQRConfig,

@@ -1,0 +1,147 @@
+import React, { useEffect, useState } from "react";
+import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import ListTable from "app/shared-components/table/ListTable";
+import { useNavigate } from "react-router-dom";
+import { Button, TextField } from "@mui/material";
+import store from "app/store/index";
+import hasActionPermission from "src/utils/hasActionPermission";
+import { useSelector } from "react-redux";
+
+const cols = [
+    {
+        id: "hsn_code",
+        align: "left",
+        disablePadding: false,
+        label: "HSN Code",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "name",
+        align: "left",
+        disablePadding: false,
+        label: "Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "category.name",
+        align: "left",
+        disablePadding: false,
+        label: "Product Category",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "status",
+        align: "left",
+        disablePadding: false,
+        label: "Status",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
+];
+
+function ProductList() {
+    const navigate = useNavigate();
+    const { user } = store.getState()
+    const [permission, setPermission] = useState(false);
+    const [tableData, setTableData] = useState(null);
+    const [refreshTable, setRefreshTable] = useState(false)
+    const [searchedValue, setSearchedValue] = useState('')
+    const [debounceTimeout, setDebounceTimeout] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    function pageEditProps(rowData) {
+        navigate("/apps/product/form/" + rowData?.uuid);
+    }
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    const handleSearchProduct = (e) => {
+        if (debounceTimeout) {
+            clearTimeout(debounceTimeout)
+        }
+        setDebounceTimeout(
+            setTimeout(() => {
+                setSearchedValue(e.target.value)
+                setRefreshTable(true)
+            }, 1000)
+        )
+    }
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Products"}
+                    action={"/apps/product/form"}
+                    navigateBack={() => navigate(-1)}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'accounting_products_create'}
+                />
+            }
+            content={
+                <div className="px-6">
+                    <div className="flex items-center gap-10 p-10 justify-center">
+                        <TextField
+                            label="Search Product"
+                            type="text"
+                            variant="outlined"
+                            className="w-full"
+                            onChange={handleSearchProduct}
+                        />
+                    </div>
+
+                    <ListTable
+                        propsFilter={true}
+                        isCheckbox={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"product"}
+                        advanceSearch={searchedValue}
+                        isRefresh={refreshTable}
+                        resetRefresh={setRefreshTable}
+                        barcodePrint
+                        editRoleAction={
+                            hasActionPermission("accounting_products_update", allPermissions) ? (
+                                <Button
+                                    color="secondary"
+                                    variant="contained"
+                                    size="small"
+                                    onGetProps={pageEditProps}
+                                >
+                                    Edit
+                                </Button>
+                            ) : ""
+                        }
+                    />
+                </div>
+            }
+        />
+    )
+}
+
+export default ProductList

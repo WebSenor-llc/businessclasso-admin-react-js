@@ -967,6 +967,49 @@ getCashbackData=()=>{
     })
   }
 
+  getDashboardData = (url, store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get(url+"?store_id=" + store_id).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
+  getOpeningBalance = (store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get("opening-balance?store_id=" + store_id).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
+  updateOpeningBalance = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post('opening-balance/' + id, form).then((response) => {
+        if (response) {
+          if (response.code == 200) {
+            resolve(response.data)
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      })
+    })
+  }
+
   deleteMessage = (id) => {
     return new Promise((resolve, reject) => {
       http.get("delete-message/" + id).then(response => {

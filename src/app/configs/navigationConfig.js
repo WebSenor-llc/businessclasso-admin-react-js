@@ -372,6 +372,67 @@ const navigationConfig = [
     ],
   },
   {
+    id: "accounts",
+    title: "Accounts & Inventory",
+    subtitle: "Accounts & Inventory",
+    subtitle_translate: "ACCOUNTSINVENTORY",
+    type: "group",
+    permission: ['All'],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
+    icon: "heroicons-outline:home",
+    translate: "ACCOUNTSINVENTORY",
+    children: [
+      {
+        id: "accounts.invt",
+        title: "Accounts & Inventory",
+        type: "collapse",
+        icon: "heroicons-outline:accounts",
+        translate: "ACCOUNTSINVENTORY",
+        permission: ['admin_accounting_dashboard_read'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        children: [
+          {
+            id: "accounts.dashboard",
+            title: "Dashboard",
+            type: "item",
+            permission: ['admin_accounting_dashboard_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "DASHBOARD",
+            url: "/apps/accountings-inventory/dashboard",
+          },
+          {
+            id: "accounts.opening",
+            title: "Opening Balance",
+            type: "item",
+            permission: ['accounting_opening_balance_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "OPENINGBALANCE",
+            url: "/apps/opening-balance/form",
+          },
+          {
+            id: "accounts.products-manage",
+            title: "Manage Products",
+            type: "collapse",
+            permission: ['accounting_products_management'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "MANAGEPRODUCTS",
+            children: [
+              {
+                id: "products.list",
+                title: "Products",
+                type: "item",
+                permission: ['accounting_products_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                translate: "PRODUCTS",
+                url: "/apps/products/list",
+              },
+            ]
+          },
+        ]
+      }
+    ]
+  },
+  {
     id: "divider-4",
     type: "divider",
   },

@@ -21,8 +21,8 @@ import JwtService from 'src/app/services/jwtService';
 const schema = yup.object().shape({
     otp: yup.string().required("Please enter mobile otp.")
         .min(6, "OTP must be 6 digits only.").max(6, "OTP must be 6 digits only."),
-    // email_otp: yup.string().required("Please enter email otp.")
-    //     .min(6, "OTP must be 6 digits only.").max(6, "OTP must be 6 digits only."),
+    email_otp: yup.string().required("Please enter email otp.")
+        .min(6, "OTP must be 6 digits only.").max(6, "OTP must be 6 digits only."),
 });
 
 function OTPVerification() {
@@ -65,6 +65,7 @@ function OTPVerification() {
                         mobile: res?.user?.mobile ?? "",
                         shortcuts: [],
                         wallet_balance: res.user?.wallet_balance,
+                        selected_store_id: res?.user?.store_id
                     }
                 }
                 localStorage.setItem(
