@@ -426,6 +426,43 @@ const navigationConfig = [
                 translate: "PRODUCTS",
                 url: "/apps/products/list",
               },
+              {
+                id: "products.category",
+                title: "Products Category",
+                type: "item",
+                permission: ['accounting_products_category_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                translate: "PRODUCTSCATEGORY",
+                url: "/apps/product-category/list",
+              },
+            ]
+          },
+          {
+            id: "acoounting.account-setting",
+            title: "Accounting Settings",
+            type: "collapse",
+            translate: 'ACCOUNTINGSETTINGS',
+            permission: ['accounting_units_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            children: [
+              {
+                id: "accounts.unit",
+                title: "Units",
+                type: "item",
+                translate: "UNITS",
+                url: "/apps/units/list",
+                permission: ['accounting_units_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+              },
+              {
+                id: "accounts.tax",
+                title: "Tax",
+                type: "item",
+                translate: "TAX",
+                url: "/apps/tax/list",
+                permission: ['accounting_tax_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+              },
             ]
           },
         ]

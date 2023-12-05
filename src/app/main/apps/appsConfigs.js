@@ -26,10 +26,12 @@ import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import ManageConfigConfig from "../manage-config/manageConfigConfig";
 import AccountingDashboardConfig from "../accounting-dashboard/accountingDashboardConfig";
 import OpeningBalanceConfig from "../opening-balance/openingBalanceConfig";
+import ProductCategoryConfig from "../products-category/productCategoryConfig";
 import ProductsConfig from "../products/productsConfig";
 
 const appsConfigs = [
-  ProductsConfig,
+  ProductCategoryConfig,
+  ProductsConfig,  
   OpeningBalanceConfig,
   AccountingDashboardConfig,
   ManageConfigConfig,

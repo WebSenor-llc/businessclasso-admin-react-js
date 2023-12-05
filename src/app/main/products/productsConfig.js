@@ -17,9 +17,14 @@ const ProductsConfig = {
         },
         {
             permission: '',
-            path: '/apps/product/form',
-            element: <ProductForm />
-        }
+            path: "/apps/product/form/:product_id",
+            element: <ProductForm />,
+        },
+        {
+            permission: '',
+            path: "/apps/product/form",
+            element: <ProductForm />,
+        },
     ],
 };
 

@@ -1010,6 +1010,117 @@ getCashbackData=()=>{
     })
   }
 
+  deleteProductImage = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('delete-product-image/' + id).then(response => {
+        if(response.code == 200) {
+          resolve(response.data)
+        }else{
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
+
+  getProductById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("product/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  createProduct = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("product", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updateProduct = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("product/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  createProductCategory = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("category", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updateProductCategory = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("category/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  getProductCategoryById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("category/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
   deleteMessage = (id) => {
     return new Promise((resolve, reject) => {
       http.get("delete-message/" + id).then(response => {

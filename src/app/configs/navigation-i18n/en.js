@@ -53,6 +53,10 @@ const locale = {
   OPENINGBALANCE: 'Opening Balance',
   MANAGEPRODUCTS: 'Manage Products',
   PRODUCTS:'Products',
+  ACCOUNTINGSETTINGS:"Accounting Settings",
+  UNITS: "Units",
+  TAX: "Tax",
+  "PRODUCTSCATEGORY": 'Products Category',
   OTHERSERVICES:"Other Services",
   MANAGEAPPSETTINGS:"Manage App Settings",
   MYCHATS: 'My Chats'
