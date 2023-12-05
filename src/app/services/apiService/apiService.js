@@ -1076,6 +1076,57 @@ getCashbackData=()=>{
     });
   };
 
+  createSupplier = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("supplier", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  getSupplierById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("supplier/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updateSupplier = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("supplier/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
   createProductCategory = (form) => {
     return new Promise((resolve, reject) => {
       http.post("category", form).then((response) => {

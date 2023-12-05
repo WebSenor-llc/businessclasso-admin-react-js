@@ -456,6 +456,15 @@ const navigationConfig = [
             ]
           },
           {
+            id: "products.supplier",
+            title: "My Supplier",
+            type: "item",
+            permission: ['accounting_supplier_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "MYSUPPLIER",
+            url: "/apps/my-supplier/list",
+          },
+          {
             id: "acoounting.account-setting",
             title: "Accounting Settings",
             type: "collapse",
