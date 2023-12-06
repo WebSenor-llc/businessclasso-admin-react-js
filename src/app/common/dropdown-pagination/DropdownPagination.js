@@ -18,6 +18,8 @@ function DropdownPagination(props) {
                     res?.data?.data?.map(item => {
                         if (props?.resource == 'master-printing') {
                             temp.push({ id: item?.id, label: item?.title })
+                        } else if (props?.resource == 'get-all-expenses') {
+                            temp.push({ id: item?.id, label: item?.expense_name })
                         } else {
                             temp.push({ id: item?.id, label: item?.name })
                         }

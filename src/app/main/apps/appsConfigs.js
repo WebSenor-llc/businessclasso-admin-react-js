@@ -35,8 +35,12 @@ import MyCustomerConfigs from "../my-customer/myCustomerConfig";
 import MyAssetsConfig from "../my-assets/myAssetsConfig";
 import AllTransactionConfig from "../all-transactions/allTransactionConfig"
 import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
+import CreditManagementConfig from "../credit-management/creditManagementConfig";
+import ManageExpensesConfig from "../manage-expenses/manageExpensesConfig"
 
 const appsConfigs = [
+  ManageExpensesConfig,
+  CreditManagementConfig,
   FinancialStatementConfig,
   AllTransactionConfig,
   MyAssetsConfig,

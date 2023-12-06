@@ -1158,6 +1158,89 @@ class ApiService extends FuseUtils.EventEmitter {
       })
     })
   }
+
+  getCreditAnalytics = (type, store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`get-credit-statical?type=${type}&store_id=${store_id}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    })
+  }
+
+  getAllExpensesHead = () => {
+    return new Promise((resolve, reject) => {
+      http.get("get-all-expenses").then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  createExpenses = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("fill-expenses", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updateExpensesHead = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("update-expenses", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  createExpensesHead = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("expenses", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
   
   getProfitAndLoss = (store_id) => {
     return new Promise((resolve, reject) => {
@@ -1390,6 +1473,24 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getManageExpensesStatistics = (month, year) => {
+    return new Promise((resolve, reject) => {
+      http
+        .get(`expenses-statistics?month=${month}&year=${year}`)
+        .then((response) => {
+          if (response) {
+            if (response.code === 200) {
+              resolve(response.data);
+            } else {
+              store.dispatch(
+                showMessage({ message: response.message, variant: "error" })
+              );
+              reject(response);
+            }
+          }
+        });
+    });
+  };
 
   getCashbackStatistics = () => {
     return new Promise((resolve, reject) => {
