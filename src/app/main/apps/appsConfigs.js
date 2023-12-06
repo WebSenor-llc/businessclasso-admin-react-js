@@ -33,8 +33,12 @@ import TaxConfig from "../tax/taxConfig";
 import MySupplierConfig from "../my-supplier/mySupplierConfig";
 import MyCustomerConfigs from "../my-customer/myCustomerConfig";
 import MyAssetsConfig from "../my-assets/myAssetsConfig";
+import AllTransactionConfig from "../all-transactions/allTransactionConfig"
+import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
 
 const appsConfigs = [
+  FinancialStatementConfig,
+  AllTransactionConfig,
   MyAssetsConfig,
   MyCustomerConfigs,
   MySupplierConfig,

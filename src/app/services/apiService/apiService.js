@@ -1144,6 +1144,36 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getBalanceSheet = (store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`balance-sheet?store_id=${store_id}`).then(response => {
+        if(response.code == 200){
+          resolve(response.data)
+        }else{
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+  
+  getProfitAndLoss = (store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`profit-and-loss-account?store_id=${store_id}`).then(response => {
+        if(response.code == 200){
+          resolve(response.data)
+        }else{
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
   createProductCategory = (form) => {
     return new Promise((resolve, reject) => {
       http.post("category", form).then((response) => {

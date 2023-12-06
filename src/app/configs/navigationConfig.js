@@ -483,6 +483,43 @@ const navigationConfig = [
             url: "/apps/my-assets/list",
           },
           {
+            id: "accounts.financial",
+            title: "Financial Statements",
+            type: "collapse",
+            permission: ['accounting_balance_sheet_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "FINANCIALSTATEMENT",
+            children: [
+              {
+                id: "financial.balance",
+                title: "Balance Sheet",
+                type: "item",
+                permission: ['accounting_balance_sheet_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                translate: "BALANCESHEET",
+                url: "/apps/financial-statements/balance-sheet",
+              },
+              {
+                id: "financial.profit",
+                title: "Profit & Loss A/C",
+                type: "item",
+                permission: ['accounting_profit_and_loss_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                translate: "PROFITANDLOSS",
+                url: "/apps/financial-statements/profit-and-loss",
+              },
+            ]
+          },
+          {
+            id: "accounts.transactions",
+            title: "All Transactions",
+            type: "item",
+            permission: ['accounting_all_transactions_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "ALLTRANSACTIONS",
+            url: "/apps/all-transactions/list",
+          },
+          {
             id: "acoounting.account-setting",
             title: "Accounting Settings",
             type: "collapse",

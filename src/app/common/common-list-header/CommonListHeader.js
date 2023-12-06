@@ -181,6 +181,24 @@ function CommonListHeader(props) {
             )}
           </>
         )}
+
+        {props?.popupAction && (
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
+          >
+            <Button
+              className=""
+              variant="contained"
+              color="secondary"
+              onClick={props?.popupAction}
+              disabled={props?.disabled}
+              startIcon={!props?.hideActionIcon && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+            >
+              {props?.popupActionTitle || "Add"}
+            </Button>
+          </motion.div>
+        )}
       </div>
     </div>
   );
