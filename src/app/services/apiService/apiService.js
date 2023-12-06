@@ -94,7 +94,7 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getCommissionData=()=>{
+  getCommissionData = () => {
     return new Promise((resolve, reject) => {
       http.get('master-commission').then((response) => {
         if (response.code === 200) {
@@ -108,21 +108,21 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   }
-getCashbackData=()=>{
-  
-  return new Promise((resolve, reject) => {
-    http.get('cashback').then((response) => {
-      if (response.code === 200) {
-        resolve(response.data);
-      } else if (response.code === 504) {
-        store.dispatch(showMessage({ message: response.message, variant: 'error' }));
-      } else {
-        store.dispatch(showMessage({ message: response.message, variant: 'error' }));
-        reject(response);
-      }
+  getCashbackData = () => {
+
+    return new Promise((resolve, reject) => {
+      http.get('cashback').then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
     });
-  });
-}
+  }
   getEnachDetails = (id) => {
     return new Promise((resolve, reject) => {
       http.post('enach-registration-status/' + id).then((response) => {
@@ -137,9 +137,9 @@ getCashbackData=()=>{
     });
   };
 
-  uploadExcelData=(data)=>{
+  uploadExcelData = (data) => {
     return new Promise((resolve, reject) => {
-      http.post('meta-category',data).then((response) => {
+      http.post('meta-category', data).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
@@ -761,9 +761,9 @@ getCashbackData=()=>{
       })
     })
   }
-  createProductMaterial = (form,id) => {
+  createProductMaterial = (form, id) => {
     return new Promise((resolve, reject) => {
-      http.post(id!==''?`printing-material/${id}`:'printing-material', form).then(response => {
+      http.post(id !== '' ? `printing-material/${id}` : 'printing-material', form).then(response => {
         if (response.code === 200) {
           resolve(response.data);
         } else {
@@ -865,7 +865,7 @@ getCashbackData=()=>{
       });
     });
   };
-  getSoftwareImprovementStatistics= () => {
+  getSoftwareImprovementStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('software-improvement-dashboard-statistics').then((response) => {
         if (response.code === 200) {
@@ -880,7 +880,7 @@ getCashbackData=()=>{
   getPaymentConfig = () => {
     return new Promise((resolve, reject) => {
       http.get('payment-config').then(response => {
-        if(response.code ==200){
+        if (response.code == 200) {
           resolve(response.data)
         } else {
           store.dispatch(
@@ -907,7 +907,7 @@ getCashbackData=()=>{
     })
   }
 
-  getActiveUserStatistics= () => {
+  getActiveUserStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('active-user-dashboard-statistics').then((response) => {
         if (response.code === 200) {
@@ -918,7 +918,7 @@ getCashbackData=()=>{
       });
     });
   };
-  getAdsDesignStatistics= () => {
+  getAdsDesignStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('ads-design-statistics').then((response) => {
         if (response.code === 200) {
@@ -969,7 +969,7 @@ getCashbackData=()=>{
 
   getDashboardData = (url, store_id) => {
     return new Promise((resolve, reject) => {
-      http.get(url+"?store_id=" + store_id).then(response => {
+      http.get(url + "?store_id=" + store_id).then(response => {
         if (response.code == 200) {
           resolve(response.data)
         } else {
@@ -1013,9 +1013,9 @@ getCashbackData=()=>{
   deleteProductImage = (id) => {
     return new Promise((resolve, reject) => {
       http.get('delete-product-image/' + id).then(response => {
-        if(response.code == 200) {
+        if (response.code == 200) {
           resolve(response.data)
-        }else{
+        } else {
           store.dispatch(
             showMessage({ message: response.message, variant: "error" })
           );
@@ -1113,6 +1113,23 @@ getCashbackData=()=>{
   updateSupplier = (id, form) => {
     return new Promise((resolve, reject) => {
       http.post("supplier/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  ceateAssets = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("asset", form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
@@ -1330,7 +1347,7 @@ getCashbackData=()=>{
       });
     });
   };
-  
+
   getExpensesStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('expenses-statical-report').then((response) => {
@@ -1342,8 +1359,8 @@ getCashbackData=()=>{
       });
     });
   };
-  
-  
+
+
   getCashbackStatistics = () => {
     return new Promise((resolve, reject) => {
       http.get('cashback-statical-report').then((response) => {
@@ -1354,7 +1371,7 @@ getCashbackData=()=>{
         }
       });
     });
-  }; 
+  };
 
   getPincodeData = (pincode) => {
     return new Promise((resolve, reject) => {
@@ -1367,9 +1384,9 @@ getCashbackData=()=>{
       });
     });
   };
-  
-  
-  getPrintingData= () => {
+
+
+  getPrintingData = () => {
     return new Promise((resolve, reject) => {
       http.get('printing-statistics').then((response) => {
         if (response.code === 200) {
@@ -1391,7 +1408,7 @@ getCashbackData=()=>{
       });
     });
   }
-  
+
 
   getRefundStatistics = () => {
     return new Promise((resolve, reject) => {
@@ -1415,7 +1432,7 @@ getCashbackData=()=>{
       });
     });
   }
-  
+
   updateCustomer = (id, form) => {
     return new Promise((resolve, reject) => {
       http.post('customer/' + id, form).then((response) => {
@@ -1723,7 +1740,7 @@ getCashbackData=()=>{
 
   getMetaCategory = (type) => {
     return new Promise((resolve, reject) => {
-      http.get(type==='custom'?`get-meta-category?custom=allConfigData`:`get-meta-category?type=${type}`).then((response) => {
+      http.get(type === 'custom' ? `get-meta-category?custom=allConfigData` : `get-meta-category?type=${type}`).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
@@ -1854,19 +1871,19 @@ getCashbackData=()=>{
     });
   }
 
-createMaterialQuality = (id, form) => {
-  const url = id ? 'printing-material-qualities/' + id : 'printing-material-qualities'
-  return new Promise((resolve, reject) => {
-    http.post(url, form).then((response) => {
-      if (response.code === 200) {
-        resolve(response.data);
-      } else {
-        store.dispatch(showMessage({ message: response.message, variant: 'error' }));
-        reject(response);
-      }
-    });
-  })
-}
+  createMaterialQuality = (id, form) => {
+    const url = id ? 'printing-material-qualities/' + id : 'printing-material-qualities'
+    return new Promise((resolve, reject) => {
+      http.post(url, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    })
+  }
 
   getPrinitngPriceById = (id) => {
     return new Promise((resolve, reject) => {
@@ -2309,7 +2326,7 @@ createMaterialQuality = (id, form) => {
 
   unsubscribeFirebaseUser = (form) => {
     return new Promise((resolve, reject) => {
-      http.post('unsubscribe', form).then((response) => {});
+      http.post('unsubscribe', form).then((response) => { });
     });
   };
 

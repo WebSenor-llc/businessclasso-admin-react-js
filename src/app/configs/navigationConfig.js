@@ -456,13 +456,31 @@ const navigationConfig = [
             ]
           },
           {
-            id: "products.supplier",
+            id: "accounts.supplier",
             title: "My Supplier",
             type: "item",
             permission: ['accounting_supplier_read'],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "MYSUPPLIER",
             url: "/apps/my-supplier/list",
+          },
+          {
+            id: "accounts.customers",
+            title: "My Customers",
+            type: "item",
+            permission: ['accounting_customer_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "MYCUSTOMERS",
+            url: "/apps/my-customers/list",
+          },
+          {
+            id: "accounts.assets",
+            title: "Assets",
+            type: "item",
+            permission: ['accounting_assets_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "ASSETS",
+            url: "/apps/my-assets/list",
           },
           {
             id: "acoounting.account-setting",

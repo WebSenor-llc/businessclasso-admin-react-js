@@ -31,8 +31,12 @@ import ProductsConfig from "../products/productsConfig";
 import UnitsConfig from "../units/unitsConfig";
 import TaxConfig from "../tax/taxConfig";
 import MySupplierConfig from "../my-supplier/mySupplierConfig";
+import MyCustomerConfigs from "../my-customer/myCustomerConfig";
+import MyAssetsConfig from "../my-assets/myAssetsConfig";
 
 const appsConfigs = [
+  MyAssetsConfig,
+  MyCustomerConfigs,
   MySupplierConfig,
   TaxConfig,
   UnitsConfig,
