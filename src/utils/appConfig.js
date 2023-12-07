@@ -17,6 +17,8 @@ const AppConfig = {
   razorPayKey: 'rzp_test_JkuOJRxnbzfYM6',
   pusherKey: '2c0c5f0117102ac018b2',
   pusherAppUrl: 'api.businessclasso.com',
+  e_waybill_url: 'https://ewaybillgst.gov.in/login.aspx',
+  e_invoice_url: 'https://einvoice1.gst.gov.in/'
 };
 
 export default AppConfig;

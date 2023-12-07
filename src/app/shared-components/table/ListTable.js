@@ -1039,6 +1039,10 @@ const [filterData,setFilterData]=useState({
       props.downloadInvoiceAction.props.children.props.onGetProps(rowData);
     } else if (type == 'download-invoice'){
       props?.downloadInvoice?.props?.onGetProps(rowData)
+    } else if (type == 'e-way-bill') {
+      props?.generateEWayBill.props.onGetProps(rowData)
+    } else if (type == 'e-invoice') {
+      props?.generateEInvoice.props.onGetProps(rowData)
     } else if (type === 'purchase-return') {
       props?.purchaseReturnAction?.props?.children?.props?.onGetProps(rowData)
     } else if (type === 'success-pay-term') {
@@ -1439,6 +1443,34 @@ const [filterData,setFilterData]=useState({
         <React.Fragment>
           <slot onClick={() => onProps(data, "download-invoice")}>
             {props.downloadInvoice}
+          </slot>
+        </React.Fragment>
+      )}
+    </React.Fragment>
+    )
+  }
+
+  const generateEWayBill = (data) => {
+    return (
+      <React.Fragment>
+      {props.generateEWayBill && (
+        <React.Fragment>
+          <slot onClick={() => onProps(data, "e-way-bill")}>
+            {props.generateEWayBill}
+          </slot>
+        </React.Fragment>
+      )}
+    </React.Fragment>
+    )
+  }
+
+  const generateEInvoice = (data) => {
+    return (
+      <React.Fragment>
+      {props.generateEInvoice && (
+        <React.Fragment>
+          <slot onClick={() => onProps(data, "e-invoice")}>
+            {props.generateEInvoice}
           </slot>
         </React.Fragment>
       )}
@@ -2522,7 +2554,7 @@ const [filterData,setFilterData]=useState({
                                                 <React.Fragment>
                                                   <TableCell
                                                     key={key}
-                                                    className="p-4 md:p-4"
+                                                    className="p-4 md:p-4 flex items-center gap-10 flex-wrap"
                                                     component="th"
                                                     scope="row"
                                                   >
@@ -2568,6 +2600,10 @@ const [filterData,setFilterData]=useState({
                                                     {chatInitiate(n)}
 
                                                     {downloadInvoice(n)}
+
+                                                    {generateEWayBill(n)}
+
+                                                    {generateEInvoice(n)}
 
                                                     <span className="ml-3">
                                                       {purchaseReturnAction(n)}

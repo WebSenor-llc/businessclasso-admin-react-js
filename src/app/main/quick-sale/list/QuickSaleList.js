@@ -123,6 +123,14 @@ function QuickSaleList() {
         window.open(AppConfig.apiUrl + 'sale-invoice/' + rowData?.id)
     }
 
+    function generateEWayBill(rowData) {
+        window.open(AppConfig.e_waybill_url)
+    }
+
+    function generateEInvoice(rowData) {
+        window.open(AppConfig.e_invoice_url)
+    }
+
     return (
         <FusePageCarded
             classes={{
@@ -183,6 +191,30 @@ function QuickSaleList() {
                                     onGetProps={handleDownloadInvoice}
                                 >
                                     Download Invoice
+                                </Button>
+                            ) : ""
+                        }
+                        generateEWayBill={
+                            hasActionPermission("accounting_quick_sell_generate_e_invoice", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={generateEWayBill}
+                                >
+                                    Generate E Way Bill
+                                </Button>
+                            ) : ""
+                        }
+                        generateEInvoice={
+                            hasActionPermission("accounting_quick_sell_generate_e_waybill", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={generateEInvoice}
+                                >
+                                    Generate E Invoice
                                 </Button>
                             ) : ""
                         }
