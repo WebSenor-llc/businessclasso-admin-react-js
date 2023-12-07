@@ -474,6 +474,34 @@ const navigationConfig = [
             url: "/apps/my-customers/list",
           },
           {
+            id: "accounts.purchase",
+            titile: "Purchase Management",
+            type: "collapse",
+            permission: ['accounting_purchase_list_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "PURCHASEMANAGEMENT",
+            children: [
+              {
+                id: "accounts.purchase-list",
+                title: "Purchase",
+                type: "item",
+                translate: "PURCHASE",
+                permission: ['accounting_purchase_list_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                url: "/apps/manage-purchase/list",
+              },
+              {
+                id: "accounts.purchase-return",
+                title: "Purchase Return",
+                type: "item",
+                translate: "PURCHASERETURN",
+                permission: ['accounting_purchase_return_list_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                url: "/apps/purchase-return/list",
+              },
+            ]
+          },
+          {
             id: "accounts.expenses",
             title: "Manage Expenses",
             type: "item",

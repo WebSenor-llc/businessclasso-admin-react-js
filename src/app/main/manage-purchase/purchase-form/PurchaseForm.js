@@ -1,0 +1,500 @@
+import FuseLoading from "@fuse/core/FuseLoading"
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
+import FusePageCarded from "@fuse/core/FusePageCarded"
+import React, { useEffect, useState } from "react"
+import { useForm, Controller } from "react-hook-form"
+import { useNavigate, useParams } from "react-router-dom"
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
+import { defaultValues, delivery_status, schema } from "./options"
+import { Autocomplete, TextField, Typography, Button, Box, lighten } from "@mui/material"
+import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
+import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton"
+import dayjs from "dayjs"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import store from "app/store/index"
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
+import clsx from "clsx"
+import ProductModal from "./ProductModal"
+import { yupResolver } from "@hookform/resolvers/yup"
+import Products from "./Products"
+import { showMessage } from "app/store/fuse/messageSlice"
+import apiService from "src/app/services/apiService/apiService"
+
+function PurchaseForm() {
+    const navigate = useNavigate()
+    const { purchase_id } = useParams()
+    const { user, userConfig } = store.getState()
+    const [loading, setLoading] = useState(false)
+    const [noDataFound, setNoDataFound] = useState(false)
+    const [paymentMethods, setPaymentMethods] = useState([])
+    const [cheque, setCheque] = useState(null)
+    const [products, setProducts] = useState([])
+    const [showModal, setShowModal] = useState(false)
+    const { handleSubmit, control, setValue, watch, clearErrors, formState: { errors } }
+        = useForm({ mode: 'onChange', defaultValues, resolver: yupResolver(schema) })
+
+    function getPurchaseDetails() {
+        setLoading(true);
+        apiService.getPuchaseById(purchase_id).then((res) => {
+            if (res?.status === 200) {
+                if (!res?.data) {
+                    setNoDataFound(true);
+                }
+                setValue("supplier_id", {
+                    id: res?.data?.supplier?.id,
+                    label: res?.data?.supplier?.name,
+                });
+                setValue("delivery_status", { id: res?.data?.delivery_status || "", label: res?.data?.delivery_status || '' })
+                setValue("remark", res?.data?.remark)
+                setValue("purchase_paid", res?.data?.purchase_paid);
+                setValue("date", dayjs(res?.data?.date));
+                setValue("due_date", dayjs(res?.data?.due_date));
+                setValue("invoice_no", res?.data?.invoice_no)
+                setValue("payment_method", { id: res?.data?.payment_method || "", label: res?.data?.payment_method || "" })
+                const tempDynamicFields = [];
+                let total = 0
+                res?.data?.purchaseitem?.map((item) => {
+                    tempDynamicFields.push({
+                        unit_id: { id: item?.units?.id, label: item?.units?.name },
+                        product_id: { id: item?.product?.id, label: item?.product?.name },
+                        qty: item?.qty,
+                        amount: item?.per_product_price,
+                        per_product_price: parseInt(item?.per_product_price) * parseInt(item?.qty),
+                        alert_stock: item?.alert_stock,
+                        selling_price: item?.selling_price,
+                        mfg_date: dayjs(item?.mfg_date),
+                        expiry_date: dayjs(item?.expiry_date),
+                        fix_cashback_amount: item?.fix_cashback_amount,
+                        tax_type: item?.tax_type,
+                        rack_no: item?.rack_no,
+                        hsn_code: item?.hsn_code,
+                        cashback_type: item?.cashback_type,
+                        batch_no: item?.batch_no,
+                        barcode_no: item?.barcode_no,
+                        row_no: item?.row_no,
+                        box_no: item?.box_no,
+                        floor_no: item?.floor_no
+                    });
+                    total += parseInt(item?.per_product_price) * parseInt(item?.qty)
+                });
+                setValue('total', res?.data?.purchase_total)
+                setProducts(tempDynamicFields);
+            }
+        }).catch((error) => console.log(error)).finally(() => setLoading(false));
+    }
+
+    useEffect(() => {
+        if (!user?.data?.selected_store?.kyc_status) {
+            navigate('/')
+        }
+        if (purchase_id) {
+            getPurchaseDetails();
+            setValue("purchase_id", true);
+        }
+        const payment_methods = []
+        userConfig?.data?.payment_method?.forEach(item => {
+            payment_methods.push({ id: item, label: item })
+        })
+        setPaymentMethods(payment_methods)
+    }, [userConfig]);
+
+    function handleChequeUpload(e) {
+        const file = e.target.files[0]
+        if (file) {
+            setCheque(file)
+            setValue('cheque', 'uploaded')
+            clearErrors('cheque')
+        }
+    }
+
+    function onSubmit(data) {
+        setLoading(true)
+        const _payload = new FormData()
+        _payload.append('date', dayjs(data?.date).format('DD-MM-YYYY'))
+        _payload.append('supplier_id', data?.supplier_id?.id)
+        _payload.append('store_id', user?.data?.selected_store?.id)
+        _payload.append('purchase_paid', data?.purchase_paid || 0)
+        _payload.append('purchase_total', data?.total)
+        _payload.append("payment_method", data?.payment_method?.id)
+        _payload.append('ledger_type', data?.payment_method?.id == 'Cash' ? "Cash" : "Bank")
+        _payload.append("remark", data?.remark)
+        _payload.append('delivery_status', data?.delivery_status?.id)
+        if (data?.payment_method?.id == 'Credit') {
+            _payload.append('due_date', dayjs(data?.due_date).format('DD-MM-YYYY'))
+        }
+        if (data?.invoice_no) {
+            _payload.append('invoice_no', data?.invoice_no)
+        }
+        if (data?.purchase_paid == data?.total) {
+            _payload.append('payment_status', "Paid")
+        } else if (!data?.purchase_paid) {
+            _payload.append('payment_status', "Unpaid")
+        } else {
+            _payload.append('payment_status', "Partially")
+        }
+        if (!purchase_id) {
+            products?.map((item, index) => {
+                _payload.append(`product[${index}][id]`, item?.product_id?.id)
+                _payload.append(`product[${index}][qty]`, item?.qty)
+                _payload.append(`product[${index}][purchase_price]`, item?.amount || 0)
+                _payload.append(`product[${index}][per_product_price]`, item?.amount || 0)
+                _payload.append(`product[${index}][unit_id]`, item?.unit_id?.id)
+                _payload.append(`product[${index}][alert_stock]`, item?.alert_stock || 0)
+                _payload.append(`product[${index}][selling_price]`, item?.selling_price || 0)
+                _payload.append(`product[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
+                _payload.append(`product[${index}][tax]`, item?.tax?.id || 0)
+                _payload.append(`product[${index}][hsn_code]`, item?.hsn_code)
+                _payload.append(`product[${index}][batch_no]`, item?.batch_no)
+                _payload.append(`product[${index}][rack_no]`, item?.rack_no)
+                _payload.append(`product[${index}][tax_type]`, item?.tax_type)
+                _payload.append(`product[${index}][cashback_type]`, item?.cashback_type)
+                _payload.append(`product[${index}][barcode_no]`, item?.barcode_no)
+                _payload.append(`product[${index}][floor_no]`, item?.floor_no)
+                _payload.append(`product[${index}][box_no]`, item?.box_no)
+                _payload.append(`product[${index}][row_no]`, item?.row_no)
+                if (item?.expiry_date) {
+                    _payload.append(`product[${index}][expiry_date]`, dayjs(item?.expiry_date).format("YYYY-MM-DD"))
+                }
+            })
+        }
+        if (!purchase_id) {
+            apiService.createPurchase(_payload).then((res) => {
+                if (res?.code == 200) {
+                    navigate(-1);
+                    store.dispatch(
+                        showMessage({ message: res?.message, variant: "success" })
+                    );
+                }
+            }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        } else {
+            _payload.append("purchase_id", purchase_id);
+            _payload.append("_method", "PUT");
+            apiService.updatePurchase(purchase_id, _payload).then((res) => {
+                if (res?.code == 200) {
+                    navigate(-1);
+                    store.dispatch(
+                        showMessage({ message: res?.message, variant: "success" })
+                    );
+                }
+            }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        }
+    }
+
+    return noDataFound ? (
+        <FuseNoDataFound title={"Data"} />
+    ) : (
+        <React.Fragment>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <FusePageCarded
+                    header={
+                        <CommonFormHeader
+                            navigateBack={() => navigate(-1)}
+                            title={"Purchase"}
+                            loading={loading}
+                            id={purchase_id}
+                        />
+                    }
+                    content={
+                        loading ? (
+                            <FuseLoading />
+                        ) : (
+                            <div className="p-16 sm:p-24 min-h-[60vh]">
+                                <div className="grid lg:grid-cols-3 gap-10 mt-10">
+                                    <div className="mx-4 mt-8 mb-16">
+                                        <Controller
+                                            name="supplier_id"
+                                            defaultValue=""
+                                            control={control}
+                                            render={({ field: { onChange, value } }) => (
+                                                <DropdownPagination
+                                                    label={"Supplier"}
+                                                    onChange={(event, item) => {
+                                                        onChange(item);
+                                                        setValue("supplier_id", item);
+                                                    }}
+                                                    value={value}
+                                                    resource="supplier"
+                                                    errors={errors?.supplier_id || ""}
+                                                    helperText={errors?.supplier_id?.id?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                        <FuseCreateButton title={"Create Supplier"} url={"/apps/my-supplier/form"} />
+                                    </div>
+
+                                    {products?.length > 0 && (
+                                        <React.Fragment>
+                                            <Controller
+                                                name="date"
+                                                control={control}
+                                                defaultValue={dayjs()}
+                                                render={({ field }) => (
+                                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                        <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                                            <DatePicker
+                                                                className="w-full"
+                                                                {...field}
+                                                                format="DD-MM-YYYY"
+                                                                label="Purchase Date"
+                                                                slotProps={{
+                                                                    textField: {
+                                                                        helperText: errors?.date?.message || "",
+                                                                        error: errors?.date?.message || "",
+                                                                    },
+                                                                }}
+                                                            />
+                                                        </DemoContainer>
+                                                    </LocalizationProvider>
+                                                )}
+                                            />
+
+                                            <Controller
+                                                name="payment_method"
+                                                defaultValue=""
+                                                control={control}
+                                                render={({ field: { onChange, value } }) => (
+                                                    <Autocomplete
+                                                        onChange={(event, item) => {
+                                                            onChange(item);
+                                                            setValue("payment_method", item)
+                                                        }}
+                                                        value={value}
+                                                        className="mx-4 mt-8 mb-16"
+                                                        disablePortal
+                                                        options={paymentMethods}
+                                                        renderInput={(params) => (
+                                                            <TextField
+                                                                {...params}
+                                                                label="Payment Method"
+                                                                error={errors?.payment_method?.id?.message || ""}
+                                                                helperText={errors?.payment_method?.id?.message || ""}
+                                                            />
+                                                        )}
+                                                    />
+                                                )}
+                                            />
+
+                                            <Controller
+                                                name="delivery_status"
+                                                defaultValue=""
+                                                control={control}
+                                                render={({ field: { onChange, value } }) => (
+                                                    <Autocomplete
+                                                        onChange={(event, item) => {
+                                                            onChange(item);
+                                                        }}
+                                                        value={value}
+                                                        className="mx-4 mt-8 mb-16"
+                                                        disablePortal
+                                                        options={delivery_status}
+                                                        renderInput={(params) => (
+                                                            <TextField
+                                                                {...params}
+                                                                label="Delivery Status"
+                                                                error={errors?.delivery_status?.id?.message || ""}
+                                                                helperText={errors?.delivery_status?.id?.message || ""}
+                                                            />
+                                                        )}
+                                                    />
+                                                )}
+                                            />
+
+                                            {watch("payment_method")?.id == 'Credit' && (
+                                                <Controller
+                                                    name="due_date"
+                                                    control={control}
+                                                    defaultValue={dayjs()}
+                                                    render={({ field }) => (
+                                                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                            <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                                                <DatePicker
+                                                                    className="w-full"
+                                                                    {...field}
+                                                                    format="DD-MM-YYYY"
+                                                                    label="Due Date"
+                                                                    minDate={dayjs()}
+                                                                    slotProps={{
+                                                                        textField: {
+                                                                            helperText: errors?.due_date?.message || "",
+                                                                            error: errors?.due_date?.message || "",
+                                                                        },
+                                                                    }}
+                                                                />
+                                                            </DemoContainer>
+                                                        </LocalizationProvider>
+                                                    )}
+                                                />
+                                            )}
+
+                                            <Controller
+                                                name="remark"
+                                                defaultValue=""
+                                                control={control}
+                                                render={({ field }) => (
+                                                    <TextField
+                                                        {...field}
+                                                        className="mx-4 mt-8 mb-16"
+                                                        label="Purchase Note"
+                                                        type="text"
+                                                        variant="outlined"
+                                                        error={errors?.remark || ""}
+                                                        helperText={errors?.remark?.message || ""}
+                                                    />
+                                                )}
+                                            />
+
+                                            <Controller
+                                                name="invoice_no"
+                                                defaultValue=""
+                                                control={control}
+                                                render={({ field }) => (
+                                                    <TextField
+                                                        {...field}
+                                                        className="mx-4 mt-8 mb-16"
+                                                        label="Invoice Number"
+                                                        type="text"
+                                                        variant="outlined"
+                                                    />
+                                                )}
+                                            />
+
+                                            <Controller
+                                                name="purchase_paid"
+                                                defaultValue=""
+                                                control={control}
+                                                render={({ field }) => (
+                                                    <TextField
+                                                        {...field}
+                                                        className="mx-4 mt-8 mb-16"
+                                                        label="Purchase Paid Amount"
+                                                        type="number"
+                                                        variant="outlined"
+                                                        error={errors?.purchase_paid || ""}
+                                                        helperText={errors?.purchase_paid?.message || ""}
+                                                    />
+                                                )}
+                                            />
+                                        </React.Fragment>
+                                    )}
+                                </div>
+
+                                {watch("payment_method")?.id == 'Cheque' && !cheque && (
+                                    <div className="mt-10">
+                                        <Box
+                                            sx={{
+                                                backgroundColor: (theme) =>
+                                                    theme.palette.mode === "light"
+                                                        ? lighten(theme.palette.background.default, 0.4)
+                                                        : lighten(theme.palette.background.default, 0.02),
+                                            }}
+                                            component="label"
+                                            htmlFor="button-file"
+                                            className={clsx("productImageUpload flex items-center justify-center relative w-128 h-128 rounded-md mx-12 overflow-hidden cursor-pointer shadow hover:shadow-lg", errors?.cheque ? "border-red-600" : "")}
+                                        >
+                                            <input
+                                                accept="image/*"
+                                                className="hidden"
+                                                id="button-file"
+                                                type="file"
+                                                onChange={handleChequeUpload}
+                                            />
+                                            <div className={clsx("grid gap-3", errors?.cheque ? "text-red-600" : "")}>
+                                                <FuseSvgIcon className="mx-auto my-0">heroicons-outline:cloud-upload</FuseSvgIcon>
+                                                <Typography>Upload Cheque</Typography>
+                                            </div>
+                                        </Box>
+                                        {errors?.cheque && <Typography className="text-red-600"> {errors?.cheque?.message} </Typography>}
+                                    </div>
+                                )}
+
+                                {cheque && (
+                                    <div className="mt-10">
+                                        <img
+                                            alt=""
+                                            src={cheque && URL.createObjectURL(cheque)}
+                                            className="w-[400px] h-[250px]"
+                                        />
+                                        <Button onClick={() => setCheque(null)}>Remove</Button>
+                                    </div>
+                                )}
+
+                                {!purchase_id && (
+                                    <div className="mt-20">
+                                        <Button
+                                            className="whitespace-nowrap mx-4"
+                                            variant={errors?.products ? "outlined" : "contained"}
+                                            color={errors?.products ? "error" : "secondary"}
+                                            onClick={() => setShowModal(true)}
+                                        >
+                                            + Add Products
+                                        </Button>
+                                        {errors?.products?.message && (<Typography className="mt-5 text-red-600 text-sm"> {errors?.products?.message} </Typography>)}
+                                    </div>
+                                )}
+
+                                {products?.length > 0 && (
+                                    <Products
+                                        purchase_id={purchase_id}
+                                        products={products}
+                                        errors={errors}
+                                        setProducts={setProducts}
+                                        control={control}
+                                        setValue={setValue}
+                                    />
+                                )}
+
+                                {watch("total") > 0 && (
+                                    <div className="mt-20 mx-4">
+                                        <Typography className="text-lg mb-10 font-medium">Invoice Details</Typography>
+                                        <table className="w-full">
+                                            <thead style={{ background: 'aliceblue' }}>
+                                                <tr>
+                                                    <th className="p-10 border"><Typography className="font-medium">Sell Total</Typography></th>
+                                                    <th className="p-10 border"><Typography className="font-medium">Paid Amount</Typography></th>
+                                                    <th className="p-10 border"><Typography className="font-medium">Due Amount</Typography></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td className="p-[10px] border" align="center">
+                                                        <Typography>{user?.data?.selected_store?.currency_data?.symbol} {watch("total")}</Typography>
+                                                    </td>
+                                                    <td className="p-[10px] border" align="center">
+                                                        <Typography>{user?.data?.selected_store?.currency_data?.symbol} {watch("purchase_paid") || 0}</Typography>
+                                                    </td>
+                                                    <td className="p-[10px] border" align="center">
+                                                        <Typography>
+                                                            {user?.data?.selected_store?.currency_data?.symbol}
+                                                            {(parseInt(watch("total")) || 0) - (parseInt(watch("purchase_paid")) || 0)}
+                                                        </Typography>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    }
+                />
+            </form>
+
+            {showModal && (
+                <ProductModal
+                    user={user}
+                    show={showModal}
+                    setShow={setShowModal}
+                    products={products}
+                    setProducts={setProducts}
+                    setPrevValue={setValue}
+                    clearPrevErrors={clearErrors}
+                    purchase_id={purchase_id}
+                />
+            )}
+        </React.Fragment>
+    )
+}
+
+export default PurchaseForm

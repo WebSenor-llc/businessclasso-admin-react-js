@@ -60,6 +60,7 @@ const locale = {
   OUTOFSTOCKPRODUCTS: "Out of Stock Products",
   MYSUPPLIER: "My Supplier",
   MYCUSTOMERS: "My Customers",
+  PURCHASEMANAGEMENT: "Purchase Management",
   ASSETS: "Assets",
   ALLTRANSACTIONS: "All Transactions",
   FINANCIALSTATEMENT: "Financial Statement",
