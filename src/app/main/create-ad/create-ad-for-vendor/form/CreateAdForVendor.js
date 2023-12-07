@@ -31,7 +31,7 @@ const steps = [
   "Preview",
 ];
 
-const meta_options = ['occupation', 'income_group', 'religion', 'gender', 'interests']
+const meta_options = ['occupation', 'income_group', 'religion', 'gender', 'interests', 'type_of_ownership', "business_nature", "business_work_category", "type_of_registered_ownership"]
 
 function CreateAdForVendor() {
   const navigate = useNavigate();
@@ -44,12 +44,17 @@ function CreateAdForVendor() {
   const [banners, setBanners] = useState({ url: '', primary_key: '' });
   const [selectedGender, setSelectedGender] = useState([]);
   const [adData, setAdData] = useState(null);
+  const [isPartnerFilters, setIsPartnerFilters] = useState(false)
   const [metaData, setMetaData] = useState({
     interests: [],
     religion: [],
     gender: [],
     occupation: [],
     income_group: [],
+    type_of_ownership: [],
+    business_nature: [],
+    business_work_category: [],
+    type_of_registered_ownership: []
   })
   const {
     handleSubmit,
@@ -188,7 +193,11 @@ function CreateAdForVendor() {
       watch("occupation") ||
       watch("income_group") ||
       watch("religion") ||
-      watch("interest")
+      watch("interest") ||
+      watch("type_of_ownership") ||
+      watch("business_work_category") ||
+      watch("business_nature") ||
+      watch("type_of_registered_ownership")
     ) {
       getAudience();
     }
@@ -201,6 +210,10 @@ function CreateAdForVendor() {
     watch("income_group"),
     watch("religion"),
     watch("interest"),
+    watch("type_of_ownership"),
+    watch("business_work_category"),
+    watch("business_nature"),
+    watch("type_of_registered_ownership")
   ]);
 
   const onSubmit = (data, event) => {
@@ -331,6 +344,8 @@ function CreateAdForVendor() {
                         selectedGender={selectedGender}
                         vendor_ad_id={vendor_ad_id}
                         metaData={metaData}
+                        setIsPartnerFilters={setIsPartnerFilters}
+                        isPartnerFilters={isPartnerFilters}
                       />
                     )}
 

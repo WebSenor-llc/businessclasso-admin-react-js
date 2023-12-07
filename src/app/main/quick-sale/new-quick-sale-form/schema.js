@@ -5,6 +5,8 @@ export const schema = yup.object().shape({
     customer: yup.object({
         label: yup.string().required("Please select customer")
     }),
+    phone: yup.string("Phone is required.").typeError("Phone is required.")
+        .min(10, "Phone must be 10 digits.").max(10, "Phone must be 10 digits"),
     products: yup.array().min(1, "Please select atleast one product."),
     payable_amount: yup.number().transform((value, originalValue) => {
         if (originalValue === "") {

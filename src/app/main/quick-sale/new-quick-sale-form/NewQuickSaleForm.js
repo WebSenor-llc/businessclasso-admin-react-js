@@ -165,7 +165,7 @@ function NewQuickSaleForm() {
                                             <TextField
                                                 {...field}
                                                 type="number"
-                                                label="Customer Mobile Number (Optional)"
+                                                label="Customer Mobile Number"
                                                 error={errors?.phone?.message || ""}
                                                 helperText={errors?.phone?.message || ""}
                                             />
