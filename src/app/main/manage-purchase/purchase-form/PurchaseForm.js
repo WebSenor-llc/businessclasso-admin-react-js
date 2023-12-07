@@ -86,9 +86,6 @@ function PurchaseForm() {
     }
 
     useEffect(() => {
-        if (!user?.data?.selected_store?.kyc_status) {
-            navigate('/')
-        }
         if (purchase_id) {
             getPurchaseDetails();
             setValue("purchase_id", true);
@@ -114,7 +111,7 @@ function PurchaseForm() {
         const _payload = new FormData()
         _payload.append('date', dayjs(data?.date).format('DD-MM-YYYY'))
         _payload.append('supplier_id', data?.supplier_id?.id)
-        _payload.append('store_id', user?.data?.selected_store?.id)
+        _payload.append('store_id', user?.data?.selected_store_id)
         _payload.append('purchase_paid', data?.purchase_paid || 0)
         _payload.append('purchase_total', data?.total)
         _payload.append("payment_method", data?.payment_method?.id)
@@ -336,7 +333,7 @@ function PurchaseForm() {
                                                     <TextField
                                                         {...field}
                                                         className="mx-4 mt-8 mb-16"
-                                                        label="Purchase Note"
+                                                        label="Purchase Note (Optional)"
                                                         type="text"
                                                         variant="outlined"
                                                         error={errors?.remark || ""}

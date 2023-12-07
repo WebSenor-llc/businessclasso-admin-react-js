@@ -43,11 +43,13 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
     }
 
     function handleProductSelect(item) {
-        setValue("amount", item?.price)
-        setValue("selling_price", item?.selling_price)
-        setValue("hsn_code", item?.hsn_code || '')
-        setValue("barcode_no", item?.product_master?.barcode_no)
-        setValue("unit_id", { id: item?.unit?.id, label: item?.unit?.name })
+        if (item) {
+            setValue("amount", item?.price)
+            setValue("selling_price", item?.selling_price)
+            setValue("hsn_code", item?.hsn_code || '')
+            setValue("barcode_no", item?.product_master?.barcode_no || "")
+            setValue("unit_id", { id: item?.unit?.id || "", label: item?.unit?.name || "" })
+        }
     }
 
     function calculatePerProductPrice() {
@@ -117,7 +119,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     }}
                                     value={value}
                                     onSearch={handleSearchOption}
-                                    resource="product"
+                                    resource="products"
                                     disabled={purchase_id ? true : false}
                                     errors={Boolean(errors?.product_id)}
                                     helperText={errors?.product_id?.id?.message}
@@ -170,30 +172,30 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                         )}
                     />
 
-                    {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && (
-                        <div>
-                            <Controller
-                                name={"tax"}
-                                defaultValue=""
-                                control={control}
-                                render={({ field: { onChange, value } }) => (
-                                    <DropdownPagination
-                                        label={"Tax in %"}
-                                        onChange={(event, item) => {
-                                            onChange(item);
-                                            calculatePerProductPrice();
-                                        }}
-                                        value={value}
-                                        resource={`tax?store_id=${user?.data?.selected_store?.id}`}
-                                        disabled={purchase_id ? true : false}
-                                        errors={Boolean(errors?.tax)}
-                                        helperText={errors?.tax?.id?.message}
-                                    />
-                                )}
-                            />
-                            <FuseCreateButton title={"Create Tax"} url={"/apps/tax/form"} />
-                        </div>
-                    )}
+                    {/* {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && ( */}
+                    <div>
+                        <Controller
+                            name={"tax"}
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <DropdownPagination
+                                    label={"Tax in %"}
+                                    onChange={(event, item) => {
+                                        onChange(item);
+                                        calculatePerProductPrice();
+                                    }}
+                                    value={value}
+                                    resource={`tax?store_id=${user?.data?.selected_store_id}`}
+                                    disabled={purchase_id ? true : false}
+                                    errors={Boolean(errors?.tax)}
+                                    helperText={errors?.tax?.id?.message}
+                                />
+                            )}
+                        />
+                        <FuseCreateButton title={"Create Tax"} url={"/apps/tax/form"} />
+                    </div>
+                    {/* )} */}
 
                     <Controller
                         name={"qty"}
@@ -239,24 +241,24 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                             )}
                         />
 
-                        {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && (
-                            <FormControl disabled={purchase_id ? true : false}>
-                                <RadioGroup
-                                    row
-                                    aria-labelledby="demo-row-radio-buttons-group-label"
-                                    name="row-radio-buttons-group"
-                                    defaultValue="inclusive"
-                                    onChange={(e) => setValue("tax_type", e.target.value)}
-                                >
-                                    <FormControlLabel value="inclusive" control={<Radio />} label={
-                                        <div className="text-sm">Inclusive GST</div>
-                                    } />
-                                    <FormControlLabel value="exclusive" control={<Radio />} label={
-                                        <div className="text-sm">Exclusive GST</div>
-                                    } />
-                                </RadioGroup>
-                            </FormControl>
-                        )}
+                        {/* {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && ( */}
+                        <FormControl disabled={purchase_id ? true : false}>
+                            <RadioGroup
+                                row
+                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                name="row-radio-buttons-group"
+                                defaultValue="inclusive"
+                                onChange={(e) => setValue("tax_type", e.target.value)}
+                            >
+                                <FormControlLabel value="inclusive" control={<Radio />} label={
+                                    <div className="text-sm">Inclusive GST</div>
+                                } />
+                                <FormControlLabel value="exclusive" control={<Radio />} label={
+                                    <div className="text-sm">Exclusive GST</div>
+                                } />
+                            </RadioGroup>
+                        </FormControl>
+                        {/* )} */}
                     </div>
 
                     <Controller

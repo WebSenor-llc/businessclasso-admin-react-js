@@ -7,7 +7,6 @@ export const schema = yup.object().shape({
         id: yup.string().required("Supplier is required."),
         label: yup.string("Supplier is required."),
     }),
-    remark: yup.string().required("Purchase note is required."),
     delivery_status: yup.object({
         id: yup.string().required("Delivery status is required."),
         label: yup.string("Delivery status is required."),

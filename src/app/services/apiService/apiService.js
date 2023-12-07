@@ -2330,6 +2330,57 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getPuchaseById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("purchase/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  createPurchase = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("purchase", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  updatePurchase = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("purchase/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
   duplicateAdvertisement = (form) => {
     return new Promise((resolve, reject) => {
       http.post('advertisement-duplicate', form).then((response) => {

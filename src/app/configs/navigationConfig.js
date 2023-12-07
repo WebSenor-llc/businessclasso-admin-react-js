@@ -475,7 +475,7 @@ const navigationConfig = [
           },
           {
             id: "accounts.purchase",
-            titile: "Purchase Management",
+            title: "Purchase Management",
             type: "collapse",
             permission: ['accounting_purchase_list_read'],
             role: [localStorage.getItem(AppConfig.localRoleKey)],

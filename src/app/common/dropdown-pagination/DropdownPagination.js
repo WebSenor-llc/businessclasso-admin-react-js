@@ -10,16 +10,20 @@ function DropdownPagination(props) {
 
     const getOptions = () => {
         setLoading(true)
-        apiService.getDropdownDataWithPagination(props?.resource)
+        apiService.getDropdownDataWithPagination(props?.resource + `?page=${page}`)
             .then(res => {
                 if (res?.code == 200 || res?.status == 200) {
                     setTotalPage(res?.data?.total)
                     const temp = []
                     res?.data?.data?.map(item => {
-                        if (props?.resource == 'master-printing') {
+                        if (props?.resource == 'products') {
+                            temp.push({ id: item?.id, label: item?.name, price: item?.price, selling_price: item?.selling_price, tax: item?.tax, stock: item?.product_stock?.total_qty || 0, purchase_item_id: item?.purchase_item_id, hsn_code: item?.hsn_code || '', barcode_no: item?.master_product?.barcode_no, product_master: item?.master_product, unit: item?.unit })
+                        } else if (props?.resource == 'master-printing') {
                             temp.push({ id: item?.id, label: item?.title })
                         } else if (props?.resource == 'get-all-expenses') {
                             temp.push({ id: item?.id, label: item?.expense_name })
+                        } else if (props?.resource?.includes('tax')) {
+                            temp.push({ id: item?.slab, label: item?.slab })
                         } else {
                             temp.push({ id: item?.id, label: item?.name })
                         }

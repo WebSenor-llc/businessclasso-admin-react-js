@@ -61,6 +61,8 @@ const locale = {
   MYSUPPLIER: "My Supplier",
   MYCUSTOMERS: "My Customers",
   PURCHASEMANAGEMENT: "Purchase Management",
+  PURCHASE: "Purchase",
+  PURCHASERETURN: "Purchase Return",
   ASSETS: "Assets",
   ALLTRANSACTIONS: "All Transactions",
   FINANCIALSTATEMENT: "Financial Statement",

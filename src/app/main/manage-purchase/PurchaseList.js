@@ -6,6 +6,8 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import { Button, TextField } from "@mui/material";
 import AppConfig from "src/utils/appConfig";
 import store from "app/store/index";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
@@ -83,6 +85,7 @@ function PurchaseList() {
   const [refreshTable, setRefreshTable] = useState(false)
   const [searchedValue, setSearchedValue] = useState('')
   const [debounceTimeout, setDebounceTimeout] = useState(null);
+  const allPermissions = useSelector(({ auth }) => auth.permissions)
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -136,6 +139,9 @@ function PurchaseList() {
           title={"Purchase"}
           action={"/apps/manage-purchase/form"}
           navigateBack={() => navigate(-1)}
+          checkPermission={checkPermission}
+          visibleButton={permission}
+          permission={'accounting_purchase_create'}
         />
       }
       content={
@@ -152,7 +158,7 @@ function PurchaseList() {
 
           <ListTable
             propsFilter={true}
-            isCheckbox={true}
+            isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
             resource={"purchase?status=Complete&store_id=" + user?.data?.selected_store_id}
@@ -160,37 +166,43 @@ function PurchaseList() {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
-              <Button
-                size="small"
-                variant="contained"
-                color="secondary"
-                onGetProps={pageEditProps}
-              >
-                Edit
-              </Button>
-            }
-            downloadInvoice={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                className="ml-3"
-                onGetProps={handleDownloadInvoice}
-              >
-                Download Invoice
-              </Button>
-            }
-            purchaseReturnAction={
-              <React.Fragment>
+              hasActionPermission("accounting_purchase_update", allPermissions) ? (
                 <Button
                   size="small"
                   variant="contained"
                   color="secondary"
-                  onGetProps={handlePurchaseReturn}
+                  onGetProps={pageEditProps}
                 >
-                  Return
+                  Edit
                 </Button>
-              </React.Fragment>
+              ) : ""
+            }
+            downloadInvoice={
+              hasActionPermission("accounting_purchase_download_invoice", allPermissions) ? (
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
+                  className="ml-3"
+                  onGetProps={handleDownloadInvoice}
+                >
+                  Download Invoice
+                </Button>
+              ) : ""
+            }
+            purchaseReturnAction={
+              hasActionPermission("accounting_purchase_return", allPermissions) ? (
+                <React.Fragment>
+                  <Button
+                    size="small"
+                    variant="contained"
+                    color="secondary"
+                    onGetProps={handlePurchaseReturn}
+                  >
+                    Return
+                  </Button>
+                </React.Fragment>
+              ) : ""
             }
           // paymentAndReceipts={
           //   <React.Fragment>

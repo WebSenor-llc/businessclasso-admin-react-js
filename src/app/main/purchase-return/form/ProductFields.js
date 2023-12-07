@@ -1,0 +1,146 @@
+import { Autocomplete, TextField, Tooltip } from "@mui/material"
+import { Controller, useFieldArray } from "react-hook-form"
+
+function ProductFields({ control, errors, setValue, getValues, productOptions, watch }) {
+    const { fields, } = useFieldArray({
+        control,
+        name: "dynamicFields"
+    })
+
+    const calculateAmount = () => {
+        const dynamicFields = getValues('dynamicFields')
+        let total = 0
+        dynamicFields?.map((item, index) => {
+            const { price, quantity } = item
+            const parsedPrice = parseInt(price)
+            const parsedQuantity = parseInt(quantity)
+            const amount = isNaN(price) || isNaN(quantity) ? 0 : parsedPrice * parsedQuantity
+            setValue(`dynamicFields[${index}].amount`, amount)
+            total += amount
+            setValue("payable_amount", total)
+            setValue("total", total)
+        })
+    }
+
+    return fields?.map((field, index) => {
+        return (
+            <div key={field.id} className="mt-20">
+                <div className="grid lg:grid-cols-3 gap-20 mt-10">
+                    <Controller
+                        name={`dynamicFields[${index}].product_id`}
+                        defaultValue=""
+                        control={control}
+                        render={({ field: { onChange, value } }) => (
+                            <Autocomplete
+                                options={productOptions}
+                                onChange={(event, item) => {
+                                    onChange(item);
+                                    setValue(`dynamicFields[${index}].stock`, item?.stock || 0)
+                                }}
+                                value={value}
+                                disabled
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label="Product"
+                                        error={Boolean(
+                                            errors?.dynamicFields?.[index]?.product_id
+                                        )}
+                                        helperText={errors?.dynamicFields?.[index]?.product_id?.id?.message}
+                                    />
+                                )}
+                            />
+                        )}
+                    />
+
+                    <Controller
+                        name={`dynamicFields[${index}].price`}
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label="Price"
+                                type="number"
+                                variant="outlined"
+                                disabled
+                                onChange={(e) => {
+                                    field.onChange(e);
+                                    calculateAmount(index)
+                                }}
+                                error={Boolean(errors?.dynamicFields?.[index]?.price)}
+                                helperText={errors?.dynamicFields?.[index]?.price?.message}
+                            />
+                        )}
+                    />
+
+                    <Controller
+                        name={`dynamicFields[${index}].quantity`}
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label="Purchased Quantity"
+                                type="number"
+                                variant="outlined"
+                                disabled
+                                onChange={(e) => {
+                                    field.onChange(e);
+                                    calculateAmount(index)
+                                }}
+                                error={Boolean(errors?.dynamicFields?.[index]?.quantity)}
+                                helperText={errors?.dynamicFields?.[index]?.quantity?.message}
+                            />
+                        )}
+                    />
+
+                    {watch("purchase_type")?.id != 'Overall' && (
+                        <Controller
+                            name={`dynamicFields[${index}].return_qty`}
+                            defaultValue={''}
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Return Quantity"
+                                    type="number"
+                                    variant="outlined"
+                                    error={Boolean(
+                                        errors?.dynamicFields?.[index]?.return_qty
+                                    )}
+                                    helperText={
+                                        errors?.dynamicFields?.[index]?.return_qty?.message
+                                    }
+                                />
+                            )}
+                        />
+                    )}
+
+                    <Controller
+                        name={`dynamicFields[${index}].amount`}
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label="Amount"
+                                disabled
+                                type="number"
+                                variant="outlined"
+                                error={Boolean(
+                                    errors?.dynamicFields?.[index]?.amount
+                                )}
+                                helperText={
+                                    errors?.dynamicFields?.[index]?.amount?.message
+                                }
+                            />
+                        )}
+                    />
+                </div>
+            </div>
+        )
+    })
+}
+
+export default ProductFields

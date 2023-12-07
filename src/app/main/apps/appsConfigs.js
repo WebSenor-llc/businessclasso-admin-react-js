@@ -38,8 +38,10 @@ import FinancialStatementConfig from "../financial-statements/financialStatement
 import CreditManagementConfig from "../credit-management/creditManagementConfig";
 import ManageExpensesConfig from "../manage-expenses/manageExpensesConfig"
 import PurchaseConfig from "../manage-purchase/purchaseConfig";
+import PurchaseReturnConfig from "../purchase-return/purchaseReturnConfig";
 
 const appsConfigs = [
+  PurchaseReturnConfig,
   PurchaseConfig,
   ManageExpensesConfig,
   CreditManagementConfig,
