@@ -515,7 +515,7 @@ const navigationConfig = [
                 type: "item",
                 permission: ['accounting_add_quick_sell'],
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
-                translate: "SELLMANAGEMENT",
+                translate: "ADDQUICKSELL",
                 url: "/apps/quick-sale/form",
               },
               {

@@ -39,8 +39,12 @@ import CreditManagementConfig from "../credit-management/creditManagementConfig"
 import ManageExpensesConfig from "../manage-expenses/manageExpensesConfig"
 import PurchaseConfig from "../manage-purchase/purchaseConfig";
 import PurchaseReturnConfig from "../purchase-return/purchaseReturnConfig";
+import QuickSaleConfig from "../quick-sale/quickSaleConfig";
+import SaleReturnConfig from "../sale-return/saleReturnConfig";
 
 const appsConfigs = [
+  SaleReturnConfig,
+  QuickSaleConfig,
   PurchaseReturnConfig,
   PurchaseConfig,
   ManageExpensesConfig,
