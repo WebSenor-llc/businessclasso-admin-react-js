@@ -1,0 +1,166 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import store from "app/store/index";
+import AppConfig from "src/utils/appConfig";
+import { useSelector } from "react-redux";
+import ListTable from "app/shared-components/table/ListTable";
+import { Button } from "@mui/material"
+import hasActionPermission from "src/utils/hasActionPermission";
+
+const cols = [
+    {
+        id: "buyer.name",
+        align: "left",
+        disablePadding: false,
+        label: "Customer Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "invoice_no",
+        align: "left",
+        disablePadding: false,
+        label: "Invoice Number",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "payment_method",
+        align: "left",
+        disablePadding: false,
+        label: "Payment Method",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "payment_status",
+        align: "left",
+        disablePadding: false,
+        label: "Payment Status",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "sale_total",
+        align: "left",
+        disablePadding: false,
+        label: "Sell Total",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "sale_paid",
+        align: "left",
+        disablePadding: false,
+        label: "Sell Paid",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "sale_due",
+        align: "left",
+        disablePadding: false,
+        label: "Sell Due",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Date",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
+];
+
+function TotalSaleList() {
+    const navigate = useNavigate();
+    const { user } = store.getState()
+    const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    }
+
+    function pageEditProps(rowData) {
+        navigate("/apps/sale-return/form/" + rowData?.id);
+    }
+
+    function handleDownloadInvoice(rowData) {
+        window.open(AppConfig.apiUrl + 'sale-invoice/' + rowData?.id)
+    }
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Accounting Sell"}
+                    navigateBack={() => navigate(-1)}
+                    action="/apps/vendor-to-vendor-sale/form"
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'accounting_add_accounting_sell'}
+                />
+            }
+            content={
+                <ListTable
+                    propsFilter={true}
+                    isCheckbox={false}
+                    cols={cols}
+                    onGetTableData={onGetTableData}
+                    resource={"sale?status=Complete&store_id=" + user?.data?.selected_store_id}
+                    editRoleAction={
+                        hasActionPermission("accounting_sell_return", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Return
+                            </Button>
+                        ) : ""
+                    }
+                    downloadInvoice={
+                        hasActionPermission("accounting_sell_download_invoice", allPermissions) ? (
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                className="ml-3"
+                                onGetProps={handleDownloadInvoice}
+                            >
+                                Download Invoice
+                            </Button>
+                        ) : ""
+                    }
+                />
+            }
+        />
+    )
+}
+
+export default TotalSaleList

@@ -86,7 +86,7 @@ function SaleReturnItemList() {
                             isCheckbox={true}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"vendor/sale-return-list?sale_id=" + id}
+                            resource={"sale-return-list?sale_id=" + id}
                             actionLength={2}
                         />
                     </div>

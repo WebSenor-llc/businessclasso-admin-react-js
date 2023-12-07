@@ -41,8 +41,12 @@ import PurchaseConfig from "../manage-purchase/purchaseConfig";
 import PurchaseReturnConfig from "../purchase-return/purchaseReturnConfig";
 import QuickSaleConfig from "../quick-sale/quickSaleConfig";
 import SaleReturnConfig from "../sale-return/saleReturnConfig";
+import TotalSaleConfig from "../total-sale/totalSaleConfig";
+import VendorToVendorSaleConfig from "../vendor-to-vendor-sale/vendorToVendorConfig";
 
 const appsConfigs = [
+  VendorToVendorSaleConfig,
+  TotalSaleConfig,
   SaleReturnConfig,
   QuickSaleConfig,
   PurchaseReturnConfig,
