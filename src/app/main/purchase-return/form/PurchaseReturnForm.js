@@ -80,9 +80,6 @@ function PurchaseReturnForm() {
     }
 
     useEffect(() => {
-        if (!user?.data?.selected_store?.kyc_status) {
-            navigate('/')
-        }
         getPurchaseDetails()
     }, [])
 
@@ -114,11 +111,11 @@ function PurchaseReturnForm() {
         const _form = new FormData()
         _form.append("purchase_id", id)
         _form.append("invoice_no", purchaseData?.invoice_no)
-        _form.append('return_date', dayjs(data?.return_date).format("DD-MM-YYYY"))
+        _form.append('return_date', dayjs(data?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
         _form.append("overallreturn", data?.purchase_type?.id == 'Overall' ? 1 : 0)
         _form.append('remark', data?.remark)
-        _form.append('store_id', user?.data?.selected_store?.id)
+        _form.append('store_id', user?.data?.selected_store_id)
         if (data?.purchase_type?.id == 'Overall') {
             _form.append('total_return', data?.total)
         }

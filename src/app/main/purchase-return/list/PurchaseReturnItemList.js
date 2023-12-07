@@ -86,7 +86,7 @@ function PurchaseReturnItemList() {
                             isCheckbox={true}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"vendor/purchase-return-list?purchase_id=" + id}
+                            resource={"purchase-return-list?purchase_id=" + id}
                             actionLength={2}
                         />
                     </div>

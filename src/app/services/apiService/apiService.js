@@ -2347,6 +2347,23 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  purchaseReturn = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("purchase-return", form).then((response) => {
+        if (response) {
+          if (response.code == 200) {
+            resolve(response.data)
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      })
+    })
+  }
+
   createPurchase = (form) => {
     return new Promise((resolve, reject) => {
       http.post("purchase", form).then((response) => {

@@ -1037,6 +1037,10 @@ const [filterData,setFilterData]=useState({
       props.reactivatePlotAction.props.onGetProps(rowData);
     } else if (type === 'download-invoice-src') {
       props.downloadInvoiceAction.props.children.props.onGetProps(rowData);
+    } else if (type == 'download-invoice'){
+      props?.downloadInvoice?.props?.onGetProps(rowData)
+    } else if (type === 'purchase-return') {
+      props?.purchaseReturnAction?.props?.children?.props?.onGetProps(rowData)
     } else if (type === 'success-pay-term') {
       props.successTermAction.props.children.props.onGetProps(rowData, type);
     } else if (type === 'successed-pay-term') {
@@ -1427,6 +1431,34 @@ const [filterData,setFilterData]=useState({
       </React.Fragment>
     );
   };
+
+  const downloadInvoice = (data) => {
+    return (
+      <React.Fragment>
+      {props.downloadInvoice && (
+        <React.Fragment>
+          <slot onClick={() => onProps(data, "download-invoice")}>
+            {props.downloadInvoice}
+          </slot>
+        </React.Fragment>
+      )}
+    </React.Fragment>
+    )
+  }
+
+  const purchaseReturnAction = (data) => {
+    return (
+      <React.Fragment>
+      {props.purchaseReturnAction && (
+        <React.Fragment>
+          <slot onClick={() => onProps(data, "purchase-return")}>
+            {props.purchaseReturnAction}
+          </slot>
+        </React.Fragment>
+      )}
+    </React.Fragment>
+    )
+  }
 
   const deleteRowData = async () => {
     setLoading(true);
@@ -2534,6 +2566,12 @@ const [filterData,setFilterData]=useState({
                                                     && (editRole(n))}
 
                                                     {chatInitiate(n)}
+
+                                                    {downloadInvoice(n)}
+
+                                                    <span className="ml-3">
+                                                      {purchaseReturnAction(n)}
+                                                    </span>
 
                                                     {moreOptions(n)}
 

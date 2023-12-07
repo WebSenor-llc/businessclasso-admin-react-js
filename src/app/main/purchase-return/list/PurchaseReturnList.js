@@ -8,6 +8,8 @@ import HistoryIcon from '@mui/icons-material/History';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import { Button, TextField, Tooltip } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -27,10 +29,10 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "purchase_status",
+        id: "return_status",
         align: "left",
         disablePadding: false,
-        label: "Purchase Status",
+        label: "Return Status",
         sort: false,
         showInFilter: true,
     },
@@ -70,6 +72,7 @@ function PurchaseReturnList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [searchedValue, setSearchedValue] = useState('')
     const [debounceTimeout, setDebounceTimeout] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -129,10 +132,10 @@ function PurchaseReturnList() {
 
                         <ListTable
                             propsFilter={true}
-                            isCheckbox={true}
+                            isCheckbox={false}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"vendor/purchase-return-list?store_id=" + user?.data?.selected_store_id}
+                            resource={"purchase-return-list?store_id=" + user?.data?.selected_store_id}
                             advanceSearch={searchedValue}
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}
@@ -150,16 +153,18 @@ function PurchaseReturnList() {
                             //     </React.Fragment>
                             // }
                             purchaseReturnAction={
-                                <React.Fragment>
-                                    <Button
-                                        size="small"
-                                        color="secondary"
-                                        variant="contained"
-                                        onGetProps={viewReturnItems}
-                                    >
-                                        Return Items
-                                    </Button>
-                                </React.Fragment>
+                                hasActionPermission("accounting_purchase_return_items_read", allPermissions) ? (
+                                    <React.Fragment>
+                                        <Button
+                                            size="small"
+                                            color="secondary"
+                                            variant="contained"
+                                            onGetProps={viewReturnItems}
+                                        >
+                                            Return Items
+                                        </Button>
+                                    </React.Fragment>
+                                ) : ""
                             }
                         />
                     </div>
