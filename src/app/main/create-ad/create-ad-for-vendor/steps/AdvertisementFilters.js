@@ -247,13 +247,6 @@ function AdvertisementFilters({
         });
         setValue("interest", temp);
       }
-      if (type == 'type_of_ownership') {
-        const temp = []
-        metaData?.type_of_ownership?.map((item) => {
-          temp.push({ id: item?.id?.toString(), isSelect: false })
-        })
-        setValue("type_of_ownership", temp)
-      }
       if (type == 'business_nature') {
         const temp = []
         metaData?.business_nature?.map((item) => {
@@ -261,19 +254,19 @@ function AdvertisementFilters({
         })
         setValue("business_nature", temp)
       }
-      if (type == 'business_work_category') {
+      if (type == 'business_category') {
+        const temp = []
+        metaData?.business_category?.map((item) => {
+          temp.push({ id: item?.id?.toString(), isSelect: false })
+        })
+        setValue("business_category", temp)
+      }
+      if (type == 'business_category') {
         const temp = []
         metaData?.business_work_category?.map((item) => {
           temp.push({ id: item?.id?.toString(), isSelect: false })
         })
         setValue("business_work_category", temp)
-      }
-      if (type == 'type_of_registration') {
-        const temp = []
-        metaData?.type_of_registration?.map((item) => {
-          temp.push({ id: item?.id?.toString(), isSelect: false })
-        })
-        setValue("type_of_registration", temp)
       }
     } else {
       if (type == "occupation") {
@@ -288,17 +281,14 @@ function AdvertisementFilters({
       if (type == "interest") {
         setValue("interest", []);
       }
-      if (type == "type_of_ownership") {
-        setValue("type_of_ownership", []);
-      }
       if (type == "business_nature") {
         setValue("business_nature", []);
       }
+      if (type == "business_category") {
+        setValue("business_category", []);
+      }
       if (type == "business_work_category") {
         setValue("business_work_category", []);
-      }
-      if (type == "type_of_registration") {
-        setValue("type_of_registration", []);
       }
     }
   };
@@ -472,44 +462,6 @@ function AdvertisementFilters({
           />
           {isPartnerFilters && (
             <div>
-              {!vendor_ad_id && metaData?.type_of_ownership?.length > 0 && (
-                <>
-                  <Typography className="font-semibold">Type of Ownership</Typography>
-                  <div className="mt-5">
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          value={"All"}
-                          onChange={(e) => handleSelectAll("type_of_ownership", e)}
-                        />
-                      }
-                      label={"Select All"}
-                    />
-                  </div>
-                </>
-              )}
-              <div className="grid lg:grid-cols-4 md:grid-cols-3 gap-5">
-                {metaData?.type_of_ownership?.map((item, index) => {
-                  const isChecked = watch("type_of_ownership")?.find(
-                    (elem) => elem?.id == item?.id
-                  );
-
-                  return (
-                    <FormControlLabel
-                      key={index}
-                      control={
-                        <Checkbox
-                          value={item?.id}
-                          checked={isChecked?.id == item?.id ? true : false}
-                          onChange={(e) => handleSelectCheckbox("type_of_ownership", e)}
-                        />
-                      }
-                      label={item?.label}
-                    />
-                  )
-                })}
-              </div>
-
               {!vendor_ad_id && metaData?.business_nature?.length > 0 && (
                 <>
                   <Typography className="font-semibold">Business Nature</Typography>
@@ -548,6 +500,44 @@ function AdvertisementFilters({
                 })}
               </div>
 
+              {!vendor_ad_id && metaData?.business_category?.length > 0 && (
+                <>
+                  <Typography className="font-semibold">Business Category</Typography>
+                  <div className="mt-5">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          value={"All"}
+                          onChange={(e) => handleSelectAll("business_category", e)}
+                        />
+                      }
+                      label={"Select All"}
+                    />
+                  </div>
+                </>
+              )}
+              <div className="grid lg:grid-cols-4 md:grid-cols-3 gap-5 mt-5">
+                {metaData?.business_category?.map((item, index) => {
+                  const isChecked = watch("business_category")?.find(
+                    (elem) => elem?.id == item?.id
+                  );
+
+                  return (
+                    <FormControlLabel
+                      key={index}
+                      control={
+                        <Checkbox
+                          value={item?.id}
+                          checked={isChecked?.id == item?.id ? true : false}
+                          onChange={(e) => handleSelectCheckbox("business_category", e)}
+                        />
+                      }
+                      label={item?.label}
+                    />
+                  )
+                })}
+              </div>
+
               {!vendor_ad_id && metaData?.business_work_category?.length > 0 && (
                 <>
                   <Typography className="font-semibold">Business Work Category</Typography>
@@ -578,44 +568,6 @@ function AdvertisementFilters({
                           value={item?.id}
                           checked={isChecked?.id == item?.id ? true : false}
                           onChange={(e) => handleSelectCheckbox("business_work_category", e)}
-                        />
-                      }
-                      label={item?.label}
-                    />
-                  )
-                })}
-              </div>
-
-              {!vendor_ad_id && metaData?.type_of_registration?.length > 0 && (
-                <>
-                  <Typography className="font-semibold">Type of Registration</Typography>
-                  <div className="mt-5">
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          value={"All"}
-                          onChange={(e) => handleSelectAll("type_of_registration", e)}
-                        />
-                      }
-                      label={"Select All"}
-                    />
-                  </div>
-                </>
-              )}
-              <div className="grid lg:grid-cols-4 md:grid-cols-3 gap-5 mt-5">
-                {metaData?.type_of_registration?.map((item, index) => {
-                  const isChecked = watch("type_of_registration")?.find(
-                    (elem) => elem?.id == item?.id
-                  );
-
-                  return (
-                    <FormControlLabel
-                      key={index}
-                      control={
-                        <Checkbox
-                          value={item?.id}
-                          checked={isChecked?.id == item?.id ? true : false}
-                          onChange={(e) => handleSelectCheckbox("type_of_registration", e)}
                         />
                       }
                       label={item?.label}

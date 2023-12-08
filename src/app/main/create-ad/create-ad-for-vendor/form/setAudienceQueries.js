@@ -54,10 +54,10 @@ function setAudienceQueries(watch, selectedGender) {
         interestQry += `interests[${index}]=${item?.id}&`;
     });
 
-    const selectedTypeOfRegistration = watch("type_of_registration");
-    let typeOfRegistrationQuery = "";
-    selectedTypeOfRegistration?.map((item, index) => {
-        typeOfRegistrationQuery += `type_of_registration[${index}]=${item?.id}&`;
+    const selectedBusinessCategory = watch("business_category");
+    let businessCategoryQuery = "";
+    selectedBusinessCategory?.map((item, index) => {
+        businessCategoryQuery += `business_category[${index}]=${item?.id}&`;
     });
 
     const selectedBusinessWorkCategory = watch("business_work_category");
@@ -72,12 +72,6 @@ function setAudienceQueries(watch, selectedGender) {
         businessNatureQuery += `business_nature[${index}]=${item?.id}&`;
     });
 
-    const selectedTypeOfRegistered = watch("type_of_registered_ownership");
-    let typeOfRegisteredQuery = "";
-    selectedTypeOfRegistered?.map((item, index) => {
-        typeOfRegisteredQuery += `type_of_registered_ownership[${index}]=${item?.id}&`;
-    });
-
     let ageQuery = ''
     if (watch("min_age") > 0 && watch("max_age") < 100) {
         ageQuery = `start_age=${watch('min_age')}&end_age=${watch("max_age")}&`
@@ -90,10 +84,9 @@ function setAudienceQueries(watch, selectedGender) {
         incomeQry +
         religionQry +
         interestQry +
-        typeOfRegistrationQuery +
+        businessCategoryQuery +
         businessWorkCategoryQuery +
         businessNatureQuery +
-        typeOfRegisteredQuery +
         ageQuery;
 
     return query
