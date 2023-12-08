@@ -427,7 +427,7 @@ function AccountingSell() {
                                                 render={({ field }) => (
                                                     <TextField
                                                         {...field}
-                                                        label="Sell Note"
+                                                        label="Sell Note (Optional)"
                                                         type="text"
                                                         variant="outlined"
                                                         error={errors?.remark || ""}
