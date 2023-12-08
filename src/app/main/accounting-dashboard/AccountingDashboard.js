@@ -8,6 +8,7 @@ import store from "app/store/index"
 import { useEffect, useState } from "react"
 import apiService from "src/app/services/apiService/apiService"
 import generateRandomColor from "src/utils/generateRandomColor"
+import AccountingQuickPanel from "./AccountingQuickPanel";
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
     '& .FusePageSimple-header': {
@@ -100,6 +101,8 @@ function AccountingDashboard() {
                                 )
                             })}
                         </motion.div>
+
+                        <AccountingQuickPanel />
                     </div>
                 )
             }
