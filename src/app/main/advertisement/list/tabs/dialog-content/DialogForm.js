@@ -28,7 +28,7 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
         _form.append("status", actionType)
         _form.append("id", modalData?.id)
         if (actionType == 'Pause') {
-            _form.append('pause_date', dayjs(data?.date).format("DD-MM-YYYY"))
+            _form.append('pause_date', dayjs(data?.date).format("YYYY-MM-DD"))
         } else {
             _form.append("backout_reason", data?.reason)
         }

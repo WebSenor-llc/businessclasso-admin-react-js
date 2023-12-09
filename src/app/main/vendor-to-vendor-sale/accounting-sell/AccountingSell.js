@@ -131,7 +131,7 @@ function AccountingSell() {
         _payload.append("remark", data?.remark)
         _payload.append('delivery_status', data?.delivery_status?.id)
         if (data?.payment_method?.id == 'Credit') {
-            _payload.append('cheque_date', dayjs(data?.due_date).format('DD-MM-YYYY'))
+            _payload.append('cheque_date', dayjs(data?.due_date).format('YYYY-MM-DD'))
         }
         if (data?.payable_amount == total) {
             _payload.append('payment_status', "Paid")
@@ -142,7 +142,7 @@ function AccountingSell() {
         }
         if (data?.payment_method?.id == 'Cheque') {
             _payload.append("cheque_image", cheque)
-            _payload.append("cheque_date", dayjs(data?.cheque_date).format("DD-MM-YYYY"))
+            _payload.append("cheque_date", dayjs(data?.cheque_date).format("YYYY-MM-DD"))
         }
         apiService.createSale(_payload).then(res => {
             if (res?.code == 200) {

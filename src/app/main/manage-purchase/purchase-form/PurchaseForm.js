@@ -109,7 +109,7 @@ function PurchaseForm() {
     function onSubmit(data) {
         setLoading(true)
         const _payload = new FormData()
-        _payload.append('date', dayjs(data?.date).format('DD-MM-YYYY'))
+        _payload.append('date', dayjs(data?.date).format('YYYY-MM-DD'))
         _payload.append('supplier_id', data?.supplier_id?.id)
         _payload.append('store_id', user?.data?.selected_store_id)
         _payload.append('purchase_paid', data?.purchase_paid || 0)
@@ -119,7 +119,7 @@ function PurchaseForm() {
         _payload.append("remark", data?.remark)
         _payload.append('delivery_status', data?.delivery_status?.id)
         if (data?.payment_method?.id == 'Credit') {
-            _payload.append('due_date', dayjs(data?.due_date).format('DD-MM-YYYY'))
+            _payload.append('due_date', dayjs(data?.due_date).format('YYYY-MM-DD'))
         }
         if (data?.invoice_no) {
             _payload.append('invoice_no', data?.invoice_no)

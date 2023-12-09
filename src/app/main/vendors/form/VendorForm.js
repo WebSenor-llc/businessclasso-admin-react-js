@@ -181,7 +181,7 @@ function VendorForm() {
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])
       } else if (key == 'dob') {
-        _form.append(key, dayjs(data?.dob).format("DD-MM-YYYY"))
+        _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
       } else if (key === 'username') {
         if (!vendor_id) {
           _form.append(key, data[key])

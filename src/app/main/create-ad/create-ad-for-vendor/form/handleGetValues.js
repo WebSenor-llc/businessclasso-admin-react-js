@@ -90,6 +90,33 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("interest", tempInterest);
     setValue("postpaid_budget", data?.postpaid_budget);
 
+    const tempBusinessCategory = [];
+    data?.interests?.map((item) => {
+        tempBusinessCategory.push({
+            id: item?.meta_category?.id?.toString(),
+            primary_key: item?.id,
+        });
+    });
+    setValue("business_category", tempBusinessCategory);
+
+    const tempBusinessWorkCategory = [];
+    data?.interests?.map((item) => {
+        tempBusinessWorkCategory.push({
+            id: item?.meta_category?.id?.toString(),
+            primary_key: item?.id,
+        });
+    });
+    setValue("business_work_category", tempBusinessWorkCategory);
+
+    const tempBusinessNature = [];
+    data?.interests?.map((item) => {
+        tempBusinessNature.push({
+            id: item?.meta_category?.id?.toString(),
+            primary_key: item?.id,
+        });
+    });
+    setValue("business_nature", tempBusinessNature);
+
     const prepaid_commission_per = data?.ads_commission?.find(
         (item) => item?.ads_type == "Prepaid"
     );

@@ -223,6 +223,21 @@ function handleSetSubmit(data, event, banners, selectedGender) {
             _form.append(`interests[${index}]`, item?.id);
         }
     });
+    data?.business_category?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`business_category[${index}]`, item?.id);
+        }
+    });
+    data?.business_work_category?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`business_work_category[${index}]`, item?.id);
+        }
+    });
+    data?.business_nature?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`business_nature[${index}]`, item?.id);
+        }
+    });
 
     for (let i = 0; i < data?.selected_locations?.length; i++) {
         if (!data?.selected_locations[i]?.values?.advertisement_id) {

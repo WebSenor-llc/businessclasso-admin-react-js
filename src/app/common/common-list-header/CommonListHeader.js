@@ -67,7 +67,7 @@ function CommonListHeader(props) {
               }
             }
           } else if (child?.id.includes('created')) {
-            final.push(moment(ele?.[child?.id]).format('DD-MM-YYYY'))
+            final.push(moment(ele?.[child?.id]).format('YYYY-MM-DD'))
           } else {
             final.push(ele?.[child?.id])
           }
