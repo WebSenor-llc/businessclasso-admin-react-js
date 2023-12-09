@@ -120,7 +120,7 @@ function CreateAdForVendor() {
         setAdData(res?.data);
         setAdStatus(res?.data?.status);
         getAdvertisementType(res?.data?.ad_type)
-        handleGetValues(res?.data, setValue, setBanners, setSelectedGender)
+        handleGetValues(res?.data, setValue, setBanners, setSelectedGender, setIsPartnerFilters)
       })
       .catch((error) => console.log(error))
       .finally(() => setLoading(false));

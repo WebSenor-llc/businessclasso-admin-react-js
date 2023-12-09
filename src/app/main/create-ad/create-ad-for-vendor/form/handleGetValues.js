@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-function handleGetValues(data, setValue, setBanners, setSelectedGender) {
+function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPartnerFilters) {
     setValue("store_id", {
         id: data?.store?.id,
         label: data?.store?.business_name,
@@ -19,7 +19,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("ads_size", data?.ads_size)
     setBanners({ url: data?.images?.image_src, primary_key: data?.images?.id, })
     setValue("banners", { url: data?.images?.image_src, primary_key: data?.images?.id, })
-    
+
     setValue("total_budget", data?.total_budget);
     const tempLocations = [];
     data?.location?.map((item) => {
@@ -91,7 +91,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("postpaid_budget", data?.postpaid_budget);
 
     const tempBusinessCategory = [];
-    data?.interests?.map((item) => {
+    data?.business_category?.map((item) => {
         tempBusinessCategory.push({
             id: item?.meta_category?.id?.toString(),
             primary_key: item?.id,
@@ -100,7 +100,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("business_category", tempBusinessCategory);
 
     const tempBusinessWorkCategory = [];
-    data?.interests?.map((item) => {
+    data?.business_work_category?.map((item) => {
         tempBusinessWorkCategory.push({
             id: item?.meta_category?.id?.toString(),
             primary_key: item?.id,
@@ -109,13 +109,17 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     setValue("business_work_category", tempBusinessWorkCategory);
 
     const tempBusinessNature = [];
-    data?.interests?.map((item) => {
+    data?.business_nature?.map((item) => {
         tempBusinessNature.push({
             id: item?.meta_category?.id?.toString(),
             primary_key: item?.id,
         });
     });
     setValue("business_nature", tempBusinessNature);
+
+    if (data?.business_nature?.length || data?.business_category?.length || data?.business_work_category?.length) {
+        setIsPartnerFilters(true)
+    }
 
     const prepaid_commission_per = data?.ads_commission?.find(
         (item) => item?.ads_type == "Prepaid"
