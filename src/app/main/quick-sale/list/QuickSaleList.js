@@ -120,7 +120,7 @@ function QuickSaleList() {
     }
 
     function handleDownloadInvoice(rowData) {
-        window.open(AppConfig.apiUrl + '/sale-invoice/' + rowData?.id)
+        window.open(AppConfig.apiUrl + '/quick-sell-invoice/' + rowData?.id)
     }
 
     function generateEWayBill(rowData) {
@@ -169,18 +169,18 @@ function QuickSaleList() {
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
-                        editRoleAction={
-                            hasActionPermission("accounting_quick_sell_return", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={pageEditProps}
-                                >
-                                    Return
-                                </Button>
-                            ) : ""
-                        }
+                        // editRoleAction={
+                        //     hasActionPermission("accounting_quick_sell_return", allPermissions) ? (
+                        //         <Button
+                        //             size="small"
+                        //             color="secondary"
+                        //             variant="contained"
+                        //             onGetProps={pageEditProps}
+                        //         >
+                        //             Return
+                        //         </Button>
+                        //     ) : ""
+                        // }
                         downloadInvoice={
                             hasActionPermission("accounting_quick_sell_download_invoice", allPermissions) ? (
                                 <Button

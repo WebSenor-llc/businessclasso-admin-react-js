@@ -38,7 +38,8 @@ function FlashAdList() {
 
     function handleDuplicateAd() {
         setLoading(true)
-        const payload = { advertisement_id: modalData?.id }
+        const payload = new FormData()
+        payload.append("advertisement_id", modalData?.id)
         apiService.duplicateAdvertisement(payload).then(res => {
             if (res?.code == 200) {
                 navigate(`/apps/create-ad-for-admin/form/${res?.data}`)
