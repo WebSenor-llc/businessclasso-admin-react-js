@@ -287,6 +287,7 @@ function VendorStoreForm() {
             temp[item.type] = child
           }
         })
+        temp.sort((a, b) => a?.label?.localeCompare(b?.label))
         setOptions(temp);
       }
       /* } */

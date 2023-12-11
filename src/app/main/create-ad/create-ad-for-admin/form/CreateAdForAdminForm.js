@@ -110,6 +110,7 @@ function CreateAdForAdmin() {
           res?.data?.data[0]?.childrens?.map(item => {
             temp.push({ id: item?.id, parent_id: item?.parent_id, label: item?.name, childrens: item?.childrens })
           })
+          temp.sort((a, b) => a?.label?.localeCompare(b?.label))
           setMetaData(prevData => ({
             ...prevData,
             [option]: temp
