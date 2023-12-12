@@ -1,49 +1,20 @@
 import { Button, TextField, Typography } from "@mui/material"
-import { Controller, useForm } from "react-hook-form"
+import { Controller } from "react-hook-form"
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import * as yup from "yup"
-import { yupResolver } from "@hookform/resolvers/yup";
-import dayjs from "dayjs";
-import apiService from "src/app/services/apiService/apiService";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
-import { useEffect } from "react";
+import { useState } from "react";
+import UpdateBalance from "../update-balance/UpdateBalance";
 
-const schema = yup.object().shape({
-    balance: yup.string().required('Balance is required.')
-})
+function Ledger({ item, index, setLoading, control, errors, getOpeningBalanceDetails }) {
+    const [modal, setModal] = useState({ show: false, data: null })
 
-function Ledger({ item, index, setLoading, setData }) {
-    const { handleSubmit, control, setValue, formState: { errors } } = useForm({
-        mode: 'onChange',
-        resolver: yupResolver(schema)
-    })
-
-    useEffect(() => {
-        setValue("balance", item?.balance || '')
-        setValue('migration_date', item?.migration_date ? dayjs(item?.migration_date) : dayjs())
-    }, [item])
-
-    const onSubmit = (data) => {
-        setLoading(true)
-        const _form = new FormData()
-        _form.append("_method", "PUT")
-        _form.append("balance", data?.balance)
-        _form.append('migration_date', dayjs(data?.migration_date).format('YYYY-MM-DD'))
-        apiService.updateOpeningBalance(item?.id, _form).then(res => {
-            if (res?.code == 200) {
-                setData(res?.data)
-                store.dispatch(
-                    showMessage({ message: res?.message, variant: "success" })
-                )
-            }
-        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    function handleModalOpen() {
+        setModal({ show: true, data: item })
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} key={index}>
+        <div key={index}>
             <div className="flex items-center gap-5 px-5">
                 <Typography className="font-semibold text-lg">
                     {item?.ledger_type}
@@ -51,9 +22,9 @@ function Ledger({ item, index, setLoading, setData }) {
             </div>
 
             <div className="flex items-center gap-5">
-                <div className="grid gap-10 lg:grid-cols-2 mt-6">
+                <div className="grid gap-10 lg:grid-cols-2 mt-6 w-full">
                     <Controller
-                        name={`balance`}
+                        name={`opening_balance[${index}].balance`}
                         defaultValue=""
                         control={control}
                         render={({ field }) => (
@@ -63,17 +34,15 @@ function Ledger({ item, index, setLoading, setData }) {
                                 label="Balance"
                                 type="number"
                                 variant="outlined"
-                                disabled={item?.balance != 0 ? true : false}
-                                error={Boolean(errors?.balance)}
+                                error={Boolean(errors?.openeing_balance?.[index]?.balance)}
                                 helperText={
-                                    errors?.balance?.message
+                                    errors?.openeing_balance?.[index]?.balance?.message
                                 }
                             />
                         )}
                     />
-
                     <Controller
-                        name={`migration_date`}
+                        name={`opening_balance[${index}].migration_date`}
                         control={control}
                         defaultValue=""
                         render={({ field }) => (
@@ -84,16 +53,13 @@ function Ledger({ item, index, setLoading, setData }) {
                                         {...field}
                                         format="DD-MM-YYYY"
                                         label="Migration Date"
-                                        disabled={item?.balance != 0 ? true : false}
                                         disableFuture
                                         slotProps={{
                                             textField: {
                                                 helperText:
-                                                    errors?.migration_date
-                                                        ?.message || "",
+                                                    errors?.openeing_balance?.[index]?.migration_date?.message || "",
                                                 error:
-                                                    errors?.migration_date
-                                                        ?.message || "",
+                                                    errors?.openeing_balance?.[index]?.migration_date?.message || "",
                                             },
                                         }}
                                     />
@@ -103,20 +69,29 @@ function Ledger({ item, index, setLoading, setData }) {
                     />
                 </div>
 
-                {item?.balance == 0 && (
+                {item?.balance != 0 && (
                     <div>
                         <Button
                             className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
                             variant="contained"
                             color="secondary"
-                            type="submit"
+                            onClick={handleModalOpen}
                         >
-                            Save
+                            Edit
                         </Button>
                     </div>
                 )}
             </div>
-        </form>
+
+            {modal.show && (
+                <UpdateBalance
+                    item={item}
+                    modal={modal}
+                    setLoading={setLoading} setModal={setModal}
+                    getOpeningBalanceDetails={getOpeningBalanceDetails}
+                />
+            )}
+        </div>
     )
 }
 

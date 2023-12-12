@@ -117,7 +117,25 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     });
     setValue("business_nature", tempBusinessNature);
 
-    if (data?.business_nature?.length || data?.business_category?.length || data?.business_work_category?.length) {
+    const tempTypeOfOwnership = [];
+    data?.type_of_ownership?.map((item) => {
+        tempTypeOfOwnership.push({
+            id: item?.meta_category?.id?.toString(),
+            primary_key: item?.id,
+        });
+    });
+    setValue("type_of_ownership", tempTypeOfOwnership);
+
+    const tempTypeOfRegisteredOwnership = [];
+    data?.type_of_registered_ownership?.map((item) => {
+        tempTypeOfRegisteredOwnership.push({
+            id: item?.meta_category?.id?.toString(),
+            primary_key: item?.id,
+        });
+    });
+    setValue("type_of_registered_ownership", tempTypeOfRegisteredOwnership);
+
+    if (data?.type_of_registered_ownership?.length || data?.type_of_ownership?.length || data?.business_nature?.length || data?.business_category?.length || data?.business_work_category?.length) {
         setIsPartnerFilters(true)
     }
 

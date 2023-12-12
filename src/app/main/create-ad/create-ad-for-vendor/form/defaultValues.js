@@ -24,6 +24,8 @@ export const defaultValues = {
     business_nature: [],
     business_category: [],
     business_work_category: [],
+    type_of_ownership: [],
+    type_of_registered_ownership: [],
     viewers: "0",
     commission: '',
     admin_fee: '',

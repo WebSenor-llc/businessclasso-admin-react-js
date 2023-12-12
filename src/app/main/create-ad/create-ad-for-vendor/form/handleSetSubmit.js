@@ -238,6 +238,16 @@ function handleSetSubmit(data, event, banners, selectedGender) {
             _form.append(`business_nature[${index}]`, item?.id);
         }
     });
+    data?.type_of_ownership?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`type_of_ownership[${index}]`, item?.id);
+        }
+    });
+    data?.type_of_registered_ownership?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`type_of_registered_ownership[${index}]`, item?.id);
+        }
+    });
 
     for (let i = 0; i < data?.selected_locations?.length; i++) {
         if (!data?.selected_locations[i]?.values?.advertisement_id) {

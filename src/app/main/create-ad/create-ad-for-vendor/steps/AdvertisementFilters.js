@@ -268,6 +268,20 @@ function AdvertisementFilters({
         })
         setValue("business_work_category", temp)
       }
+      if (type == 'type_of_ownership') {
+        const temp = []
+        metaData?.type_of_ownership?.map((item) => {
+          temp.push({ id: item?.id?.toString(), isSelect: false })
+        })
+        setValue("type_of_ownership", temp)
+      }
+      if (type == 'type_of_registered_ownership') {
+        const temp = []
+        metaData?.type_of_registered_ownership?.map((item) => {
+          temp.push({ id: item?.id?.toString(), isSelect: false })
+        })
+        setValue("type_of_registered_ownership", temp)
+      }
     } else {
       if (type == "occupation") {
         setValue("occupation", []);
@@ -289,6 +303,12 @@ function AdvertisementFilters({
       }
       if (type == "business_work_category") {
         setValue("business_work_category", []);
+      }
+      if (type == "type_of_ownership") {
+        setValue("type_of_ownership", []);
+      }
+      if (type == "type_of_registered_ownership") {
+        setValue("type_of_registered_ownership", []);
       }
     }
   };
@@ -568,6 +588,82 @@ function AdvertisementFilters({
                           value={item?.id}
                           checked={isChecked?.id == item?.id ? true : false}
                           onChange={(e) => handleSelectCheckbox("business_work_category", e)}
+                        />
+                      }
+                      label={item?.label}
+                    />
+                  )
+                })}
+              </div>
+
+              {!adv_id && metaData?.type_of_ownership?.length > 0 && (
+                <>
+                  <Typography className="font-semibold">Type of Ownership</Typography>
+                  <div className="mt-5">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          value={"All"}
+                          onChange={(e) => handleSelectAll("type_of_ownership", e)}
+                        />
+                      }
+                      label={"Select All"}
+                    />
+                  </div>
+                </>
+              )}
+              <div className="grid lg:grid-cols-4 md:grid-cols-3 gap-5 mt-5">
+                {metaData?.type_of_ownership?.map((item, index) => {
+                  const isChecked = watch("type_of_ownership")?.find(
+                    (elem) => elem?.id == item?.id
+                  );
+
+                  return (
+                    <FormControlLabel
+                      key={index}
+                      control={
+                        <Checkbox
+                          value={item?.id}
+                          checked={isChecked?.id == item?.id ? true : false}
+                          onChange={(e) => handleSelectCheckbox("type_of_ownership", e)}
+                        />
+                      }
+                      label={item?.label}
+                    />
+                  )
+                })}
+              </div>
+
+              {!adv_id && metaData?.type_of_registered_ownership?.length > 0 && (
+                <>
+                  <Typography className="font-semibold">Type of Registered Ownership</Typography>
+                  <div className="mt-5">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          value={"All"}
+                          onChange={(e) => handleSelectAll("type_of_registered_ownership", e)}
+                        />
+                      }
+                      label={"Select All"}
+                    />
+                  </div>
+                </>
+              )}
+              <div className="grid lg:grid-cols-4 md:grid-cols-3 gap-5 mt-5">
+                {metaData?.type_of_registered_ownership?.map((item, index) => {
+                  const isChecked = watch("type_of_registered_ownership")?.find(
+                    (elem) => elem?.id == item?.id
+                  );
+
+                  return (
+                    <FormControlLabel
+                      key={index}
+                      control={
+                        <Checkbox
+                          value={item?.id}
+                          checked={isChecked?.id == item?.id ? true : false}
+                          onChange={(e) => handleSelectCheckbox("type_of_registered_ownership", e)}
                         />
                       }
                       label={item?.label}

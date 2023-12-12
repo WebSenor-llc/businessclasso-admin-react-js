@@ -72,6 +72,18 @@ function setAudienceQueries(watch, selectedGender) {
         businessNatureQuery += `business_nature[${index}]=${item?.id}&`;
     });
 
+    const selectedTypeOfOwnership = watch("type_of_ownership");
+    let typeOfOwnershipQuery = "";
+    selectedTypeOfOwnership?.map((item, index) => {
+        typeOfOwnershipQuery += `type_of_ownership[${index}]=${item?.id}&`;
+    });
+
+    const selectedTypeRegisteredOfOwnership = watch("type_of_registered_ownership");
+    let typeOfRegisteredOwnershipQuery = "";
+    selectedTypeRegisteredOfOwnership?.map((item, index) => {
+        typeOfRegisteredOwnershipQuery += `type_of_registered_ownership[${index}]=${item?.id}&`;
+    });
+
     let ageQuery = ''
     if (watch("min_age") > 0 && watch("max_age") < 100) {
         ageQuery = `start_age=${watch('min_age')}&end_age=${watch("max_age")}&`
@@ -87,6 +99,8 @@ function setAudienceQueries(watch, selectedGender) {
         businessCategoryQuery +
         businessWorkCategoryQuery +
         businessNatureQuery +
+        typeOfOwnershipQuery +
+        typeOfRegisteredOwnershipQuery +
         ageQuery;
 
     return query

@@ -31,7 +31,7 @@ const steps = [
   "Preview",
 ];
 
-const meta_options = ['occupation', 'income_group', 'religion', 'gender', 'interests', "business_nature", "business_category", "business_work_category"]
+const meta_options = ['occupation', 'income_group', 'religion', 'gender', 'interests', "business_nature", "business_category", "business_work_category", "type_of_ownership", "type_of_registered_ownership"]
 
 function CreateAdForVendor() {
   const navigate = useNavigate();
@@ -46,14 +46,9 @@ function CreateAdForVendor() {
   const [adData, setAdData] = useState(null);
   const [isPartnerFilters, setIsPartnerFilters] = useState(false)
   const [metaData, setMetaData] = useState({
-    interests: [],
-    religion: [],
-    gender: [],
-    occupation: [],
-    income_group: [],
-    business_nature: [],
-    business_category: [],
-    business_work_category: [],
+    interests: [], religion: [], gender: [],
+    occupation: [], income_group: [], business_nature: [], business_category: [],
+    business_work_category: [], type_of_ownership: [], type_of_registered_ownership: []
   })
   const {
     handleSubmit,
@@ -196,7 +191,9 @@ function CreateAdForVendor() {
       watch("interest") ||
       watch("business_category") ||
       watch("business_work_category") ||
-      watch("business_nature")
+      watch("business_nature") ||
+      watch("type_of_ownership") ||
+      watch("type_of_registered_ownership")
     ) {
       getAudience();
     }
@@ -212,6 +209,8 @@ function CreateAdForVendor() {
     watch("business_category"),
     watch("business_work_category"),
     watch("business_nature"),
+    watch("type_of_ownership"),
+    watch("type_of_registered_ownership")
   ]);
 
   const onSubmit = (data, event) => {

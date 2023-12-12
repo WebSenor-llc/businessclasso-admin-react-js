@@ -444,7 +444,7 @@ function PurchaseForm() {
 
                                 {watch("total") > 0 && (
                                     <div className="mt-20 mx-4">
-                                        <Typography className="text-lg mb-10 font-medium">Invoice Details</Typography>
+                                        <Typography className="text-lg mb-10 font-medium">Summary</Typography>
                                         <table className="w-full">
                                             <thead style={{ background: 'aliceblue' }}>
                                                 <tr>
