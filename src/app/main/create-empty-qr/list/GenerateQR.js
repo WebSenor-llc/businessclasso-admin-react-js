@@ -3,7 +3,6 @@ import Hindi from "./images/Mangal.ttf"
 import Arial from "./images/Arial.ttf"
 import Logo from "./images/NewLogo.png"
 import Download from "./images/download.png"
-import AppConfig from "src/utils/appConfig"
 
 Font.register({ family: 'Arial', src: Arial, });
 Font.register({ family: 'Mangal', src: Hindi });
@@ -17,58 +16,58 @@ const styles = StyleSheet.create({
     section: {
         border: '2px solid #fff',
         padding: 20,
-        width: 384,
-        height: 576,
+        width: 4 * 72, // 4 inches width
+        height: 6 * 72, // 6 inches height
         backgroundColor: '#b00404'
     },
     card: {
         backgroundColor: '#fff',
         width: '100%',
         height: '100%',
-        padding: 20,
+        padding: 10,
         borderRadius: 20,
     },
     logo: {
-        width: 150,
+        width: 100,
         margin: '10 auto',
     },
     purchaseText: {
         color: '#b00404',
         fontWeight: 800,
         textAlign: 'center',
-        fontSize: 18,
+        fontSize: 14,
         fontFamily: 'Arial',
     },
     qr_container: {
         margin: '0 auto',
     },
     qr_id: {
-        fontSize: 13,
+        fontSize: 10,
         fontWeight: 800,
         marginTop: '5px'
     },
     qr: {
-        width: 150,
-        height: 150,
+        width: 100,
+        height: 100,
         margin: '10px auto 0px',
     },
     downloadText: {
         color: '#b00404',
         fontWeight: 800,
         textAlign: 'center',
-        fontSize: 13,
+        fontSize: 10,
         marginTop: '10px',
         fontFamily: 'Arial'
     },
     downloadImg: {
-        width: 200,
+        width: 150,
         margin: '10px auto',
     },
     hr: {
         borderBottom: 2
     },
     hindiText: {
-        fontSize: 12,
+        fontSize: 9,
         fontFamily: 'Mangal',
         textAlign: 'center',
         marginTop: 15,
@@ -81,7 +80,7 @@ function GenerateQR({ selectedQr }) {
 
     return (
         <Document>
-            <Page size={{ height: '1728', width: '1152' }}>
+            <Page size={{ width: 12 * 72, height: 18 * 72 }}>
                 <View style={styles.container}>
                     {selectedQr?.map((item, index) => {
                         let qr_src = item?.image_src;
