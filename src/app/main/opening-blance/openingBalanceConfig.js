@@ -1,7 +1,5 @@
-import AccountsInventoryDashboard from "../dashboard/AccountsInventoryDashboard"
+import AccountingDashboard from "../accounting-dashboard/AccountingDashboard"
 import OpeningBalanceForm from "./form/OpeningBalanceForm"
-
-const kyc_status = localStorage.getItem("kyc_status")
 
 const OpeningBalanceConfing = {
     settings: {
@@ -11,12 +9,12 @@ const OpeningBalanceConfing = {
     },
     routes: [
         {
-            kyc_need: true,
+            permission: '',
             path: '/apps/accounts-inventory/dashboard',
-            element: <AccountsInventoryDashboard />
+            element: <AccountingDashboard />
         },
         {
-            kyc_need: true,
+            permission: '',
             path: '/apps/opening-balance/form',
             element: <OpeningBalanceForm />
         }

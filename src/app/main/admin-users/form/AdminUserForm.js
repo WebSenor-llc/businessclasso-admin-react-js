@@ -74,7 +74,9 @@ export default function AdminUserForm(props) {
       .then((res) => {
         const pages = [];
         res?.data?.data?.forEach((element) => {
-          pages.push({ id: element?.name, name: element?.title });
+          if (element?.name != 'super-admin') {
+            pages.push({ id: element?.name, name: element?.title });
+          }
         });
         setRole(pages);
       })

@@ -25,7 +25,7 @@ import ActiveUserConfig from "./active-users/ActiveUserConfig";
 import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import ManageConfigConfig from "../manage-config/manageConfigConfig";
 import AccountingDashboardConfig from "../accounting-dashboard/accountingDashboardConfig";
-import OpeningBalanceConfig from "../opening-balance/openingBalanceConfig";
+import OpeningBalanceConfig from "../opening-blance/openingBalanceConfig";
 import ProductCategoryConfig from "../products-category/productCategoryConfig";
 import ProductsConfig from "../products/productsConfig";
 import UnitsConfig from "../units/unitsConfig";
