@@ -117,15 +117,19 @@ function CommonListHeader(props) {
       </div>
 
       <div className="flex flex-col w-full sm:w-auto sm:flex-row space-y-16 sm:space-y-0 flex-1 items-center justify-end space-x-8">
-        {props.download && (
-          <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
-            <Button
-              className="text-white bg-[#006565]"
-              variant="contained"
-            >
-              {t('EXPORTCSV')}
-            </Button>
-          </CSVLink>
+        {props?.downloadData?.length > 0 && (
+          <>
+            {props.download && (
+              <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
+                <Button
+                  className="text-white bg-[#006565]"
+                  variant="contained"
+                >
+                  {t('EXPORTCSV')}
+                </Button>
+              </CSVLink>
+            )}
+          </>
         )}
 
         {props.downloadExcel && (
@@ -139,7 +143,7 @@ function CommonListHeader(props) {
           </CSVLink>
         )}
 
-        {props.isMetaCategory && (
+        {props?.downloadData?.length > 0 && props.isMetaCategory && (
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}

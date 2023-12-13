@@ -10,6 +10,7 @@ import Formsy from "formsy-react";
 import apiService from "src/app/services/apiService/apiService";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+
 const cols = [
   {
     id: "name",

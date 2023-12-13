@@ -2718,7 +2718,7 @@ const [filterData,setFilterData]=useState({
             nextIconButtonProps={{
               'aria-label': 'Next Page',
             }}
-            rowsPerPageOptions={[5, 10, 15, 25, 50, 100]}
+            rowsPerPageOptions={[5, 10, 15, 25, 50, 100, 250]}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />

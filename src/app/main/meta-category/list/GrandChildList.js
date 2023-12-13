@@ -1,11 +1,14 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button, TextField } from "@mui/material";
+import { Button, Dialog, Slide, DialogActions, DialogContent, DialogContentText, DialogTitle, TextField, Typography } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
 import hasActionPermission from "src/utils/hasActionPermission";
+import FuseUpload from "@fuse/core/formsy/FuseUpload";
+import Formsy from "formsy-react";
 
 const cols = [
     {
@@ -51,6 +54,10 @@ const cols = [
     },
 ]
 
+const Transition = React.forwardRef(function Transition(props, ref) {
+    return <Slide direction="up" ref={ref} {...props} />;
+  });
+
 function GrandChildList() {
     const navigate = useNavigate()
     const { parent_id, type, child_name, child_id } = useParams()
@@ -59,6 +66,8 @@ function GrandChildList() {
     const [searchedValue, setSearchedValue] = useState('')
     const [refreshTable, setRefreshTable] = useState(false)
     const [debounceTimeout, setDebounceTimeout] = useState(null);
+    const [excel, setExcel] = useState({ link: "", file: "" })
+    const [openModal, setOpenModal] = useState(false);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
@@ -85,63 +94,121 @@ function GrandChildList() {
         )
     }
 
-    return (
-        <FusePageCarded
-            classes={{
-                content: "flex",
-                contentCard: "overflow-hidden",
-                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-            }}
-            header={
-                <CommonListHeader
-                    title={child_name}
-                    action={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form`}
-                    redirectUrl={`/apps/meta-category/${type}/${parent_id}/list`}
-                    checkPermission={checkPermission}
-                    visibleButton={permission}
-                    permission={"admin_meta_category_create"}
-                />
+    const handleClose = () => {
+        setExcel({ link: "", file: "" })
+        setOpenModal(false);
+    }
+    const handleFileUpload = () => {
+        const _form = new FormData();
+        _form.append('file', excel?.file);
+        _form.append('type', 'excel_export')
+        apiService.uploadExcelData(_form).then(res => {
+            if (res.code === 200) {
+                setOpenModal(false);
+                setExcel({ link: "", file: "" })
+                setRefreshTable(true)
             }
-            content={
-                <div className="px-6">
-                    <div className="flex items-center gap-10 p-10 justify-center">
-                        <TextField
-                            label="Search here"
-                            type="text"
-                            variant="outlined"
-                            className="w-full"
-                            onChange={handleSearchMetacategory}
+        })
+    }
+
+    return (
+        <>
+            <Dialog
+                open={openModal}
+                TransitionComponent={Transition}
+                keepMounted
+                fullWidth
+                onClose={handleClose}
+                maxWidth="sm"
+                aria-describedby="alert-dialog-slide-description"
+            >
+                <DialogTitle className='bg-[#006565] text-white'>
+                    <Typography variant="subtitle1">
+                        {"Upload Meta Category"}
+                    </Typography>
+                </DialogTitle>
+                <DialogContent className="my-24">
+                    <DialogContentText id="alert-dialog-slide-description" className="flex justify-center">
+                        <Formsy>
+                            <FuseUpload
+                                label="Upload Meta Category"
+                                inputType='doc'
+                                name='upload_excel'
+                                removeImg={(e, file, name) => { setExcel({ link: '', file: '' }); }}
+                                src={excel.link}
+                                onFileChange={(e, file, name) => { setExcel({ link: e, file: file }); console.log(e, name) }}
+                                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            />
+                        </Formsy>
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleClose} className="rounded bg-grey-300">Cancel</Button>
+                    <Button onClick={handleFileUpload} className='bg-[#006565] text-white rounded'>Upload</Button>
+                </DialogActions>
+            </Dialog>
+            <FusePageCarded
+                classes={{
+                    content: "flex",
+                    contentCard: "overflow-hidden",
+                    header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+                }}
+                header={
+                    <CommonListHeader
+                        title={child_name}
+                        isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
+                        download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+                        downloadData={tableData?.data?.data}
+                        uploadButtonLabel="Upload Categrory"
+                        setOpenModal={setOpenModal}
+                        action={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form`}
+                        redirectUrl={`/apps/meta-category/${type}/${parent_id}/list`}
+                        checkPermission={checkPermission}
+                        visibleButton={permission}
+                        permission={"admin_meta_category_create"}
+                    />
+                }
+                content={
+                    <div className="px-6">
+                        <div className="flex items-center gap-10 p-10 justify-center">
+                            <TextField
+                                label="Search here"
+                                type="text"
+                                variant="outlined"
+                                className="w-full"
+                                onChange={handleSearchMetacategory}
+                            />
+                        </div>
+
+                        <ListTable
+                            propsFilter={true}
+                            cols={cols}
+                            isCategories={true}
+                            onGetTableData={onGetTableData}
+                            resource={`meta-category?metatype=${type}&parent_id=${child_id}`}
+                            advanceSearch={searchedValue}
+                            isRefresh={refreshTable}
+                            resetRefresh={setRefreshTable}
+                            deleteMethod="DELETE"
+                            isDeletable={hasActionPermission("admin_meta_category_delete", allPermissions) ? true : false}
+                            isMetaCategory={true}
+                            editRoleAction={
+                                hasActionPermission("admin_meta_category_update", allPermissions) ? (
+                                    <Button
+                                        size="small"
+                                        color="secondary"
+                                        variant="contained"
+                                        onGetProps={pageEditProps}
+                                    >
+                                        Edit
+                                    </Button>
+                                ) : ""
+                            }
                         />
                     </div>
-
-                    <ListTable
-                        propsFilter={true}
-                        cols={cols}
-                        isCategories={true}
-                        onGetTableData={onGetTableData}
-                        resource={`meta-category?metatype=${type}&parent_id=${child_id}`}
-                        advanceSearch={searchedValue}
-                        isRefresh={refreshTable}
-                        resetRefresh={setRefreshTable}
-                        deleteMethod="DELETE"
-                        isDeletable={hasActionPermission("admin_meta_category_delete", allPermissions) ? true : false}
-                        isMetaCategory={true}
-                        editRoleAction={
-                            hasActionPermission("admin_meta_category_update", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={pageEditProps}
-                                >
-                                    Edit
-                                </Button>
-                            ) : ""
-                        }
-                    />
-                </div>
-            }
-        />
+                }
+            />
+        </>
     )
 }
 
