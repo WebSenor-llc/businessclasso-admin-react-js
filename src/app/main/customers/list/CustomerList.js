@@ -26,14 +26,14 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "email",
-    align: "left",
-    disablePadding: false,
-    label: "Email",
-    sort: false,
-    showInFilter: true,
-  },
+  // {
+  //   id: "email",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Email",
+  //   sort: false,
+  //   showInFilter: true,
+  // },
   {
     id: "mobile",
     align: "left",
@@ -108,6 +108,9 @@ function CustomerList(props) {
               checkPermission={checkPermission}
               visibleButton={permission}
               permission={'customer_user_create'}
+              download={hasActionPermission("customer_user_data_export", allPermissions) ? true : false}
+              downloadData={tableData?.data?.data}
+              columns={["username", "promo_code", "mobile", "created_at","status"]}
             />
           </React.Fragment>
         }

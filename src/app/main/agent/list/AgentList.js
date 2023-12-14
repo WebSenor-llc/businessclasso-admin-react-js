@@ -16,14 +16,14 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
-    {
-        id: "email",
-        align: "left",
-        disablePadding: false,
-        label: "Email",
-        sort: false,
-        showInFilter: true,
-    },
+    // {
+    //     id: "email",
+    //     align: "left",
+    //     disablePadding: false,
+    //     label: "Email",
+    //     sort: false,
+    //     showInFilter: true,
+    // },
     {
         id: "mobile",
         align: "left",
@@ -89,6 +89,9 @@ function AgentList() {
                         checkPermission={checkPermission}
                         visibleButton={permission}
                         permission={'promoter_user_create'}
+                        download={hasActionPermission("promoter_user_export_data", allPermissions) ? true : false}
+                        downloadData={tableData?.data?.data}
+                        columns={["username", "mobile", "promo_code"]}
                     />
                 </React.Fragment>
             }

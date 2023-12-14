@@ -18,14 +18,14 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: 'email',
-    align: 'left',
-    disablePadding: false,
-    label: 'Email',
-    sort: false,
-    showInFilter: true,
-  },
+  // {
+  //   id: 'email',
+  //   align: 'left',
+  //   disablePadding: false,
+  //   label: 'Email',
+  //   sort: false,
+  //   showInFilter: true,
+  // },
   {
     id: 'mobile',
     align: 'left',
@@ -103,6 +103,9 @@ function VendorList(props) {
               checkPermission={checkPermission}
               visibleButton={permission}
               permission={'partner_user_create'}
+              download={hasActionPermission("partner_user_data_export", allPermissions) ? true : false}
+              downloadData={tableData?.data?.data}
+              columns={["username", "mobile", "created_at","status"]}
             />
           </React.Fragment>
         }

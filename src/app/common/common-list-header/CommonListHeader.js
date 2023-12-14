@@ -32,18 +32,12 @@ function CommonListHeader(props) {
   }, [])
 
   useEffect(() => {
-    if (props?.downloadData?.length > 0) {
-      setDownloadData(
-        [
-          ["id", "name", "type", "parent_id", "status"],
-          ...props?.downloadData.map(({ id, name, parent_id, type, status }) => [
-            id,
-            name,
-            type,
-            parent_id,
-            status,
-          ]),
-        ])
+    if (props?.columns?.length > 0 && props?.downloadData?.length > 0) {
+      const headerRow = props?.columns
+      const dataRows = props?.downloadData?.map(dataItem => {
+        return headerRow?.map((columName) => dataItem?.[columName])
+      })
+      setDownloadData(dataRows);
     }
     if (props.downloadExcel && props?.cols) {
       const column = []

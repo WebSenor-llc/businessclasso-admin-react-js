@@ -1,8 +1,10 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -51,6 +53,7 @@ function MyEarningsList() {
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth?.permissions)
 
     function pageEditProps(rowData) {
         navigate("/apps/update-admin-role/" + rowData.id);
@@ -72,7 +75,10 @@ function MyEarningsList() {
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
             header={
-                <CommonListHeader title={"My Earnings"} navigateBack={()=>{navigate(-1)}}/>
+                <CommonListHeader
+                    title={"My Earnings"}
+                    navigateBack={() => { navigate(-1) }}
+                />
             }
             content={
                 <ListTable

@@ -70,6 +70,9 @@ function Role(props) {
           checkPermission={checkPermission}
           visibleButton={permission}
           permission={'admin_role_create'}
+          download={hasActionPermission("admin_role_export_data", allPermissions) ? true : false}
+          downloadData={tableData?.data?.data}
+          columns={["title", "name"]}
         />
       }
       content={

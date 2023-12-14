@@ -16,14 +16,14 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "email",
-    align: "left",
-    disablePadding: false,
-    label: "Email",
-    sort: false,
-    showInFilter: true,
-  },
+  // {
+  //   id: "email",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Email",
+  //   sort: false,
+  //   showInFilter: true,
+  // },
   {
     id: "mobile",
     align: "left",
@@ -94,6 +94,9 @@ function AdminUsersList(props) {
               checkPermission={checkPermission}
               visibleButton={permission}
               permission={'admin_user_create'}
+              download={hasActionPermission("admin_users_export_data", allPermissions) ? true : false}
+              downloadData={tableData?.data?.data}
+              columns={["name", "mobile", "created_at", "status"]}
             />
           </React.Fragment>
         }

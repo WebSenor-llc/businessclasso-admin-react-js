@@ -1,7 +1,4 @@
 import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
-import { Create } from '@mui/icons-material';
-import { Tooltip } from '@mui/material';
-import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
 import ListTable from 'app/shared-components/table/ListTable';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +12,7 @@ const cols = [
     label: 'Name',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
 
   {
@@ -25,7 +22,7 @@ const cols = [
     label: 'Campaign Name',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
 
   {
@@ -35,7 +32,7 @@ const cols = [
     label: 'Action Aype',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'remark',
@@ -44,7 +41,7 @@ const cols = [
     label: 'Remark',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'advertisement.total_view',
@@ -53,7 +50,7 @@ const cols = [
     label: 'View On Campaign',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'amount',
@@ -62,7 +59,7 @@ const cols = [
     label: 'Amount',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'status',
@@ -71,7 +68,7 @@ const cols = [
     label: 'Status',
     sort: false,
     showInFilter: true,
-    showInExcel:true,
+    showInExcel: true,
   },
   {
     id: 'created_at',
@@ -80,12 +77,11 @@ const cols = [
     label: 'Created At',
     sort: false,
     showInFilter: false,
-    showInExcel:true,
+    showInExcel: true,
   },
 ];
 
 function CashbackList(props) {
-  console.log('props', props)
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
@@ -119,10 +115,10 @@ function CashbackList(props) {
           <CommonListHeader
             title="Cashback"
             //   action={"/apps/customer/form"}
-            navigateBack={()=>{navigate(-1)}}
+            navigateBack={() => { navigate(-1) }}
             downloadExcel={true}
-              cols={cols}
-              downloadData={tableData?.data?.data} 
+            cols={cols}
+            downloadData={tableData?.data?.data}
           />
         </>
       }
