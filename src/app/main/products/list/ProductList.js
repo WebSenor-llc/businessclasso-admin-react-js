@@ -100,6 +100,10 @@ function ProductList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'accounting_products_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["hsn_code", "name", "category.name", "status"]}
+                    downloadPdf={true}
                 />
             }
             content={

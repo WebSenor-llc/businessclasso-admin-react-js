@@ -106,6 +106,7 @@ function VendorList(props) {
               download={hasActionPermission("partner_user_data_export", allPermissions) ? true : false}
               downloadData={tableData?.data?.data}
               columns={["username", "mobile", "created_at","status"]}
+              downloadPdf={true}
             />
           </React.Fragment>
         }

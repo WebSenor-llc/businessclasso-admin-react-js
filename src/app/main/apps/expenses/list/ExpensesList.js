@@ -86,6 +86,7 @@ function ExpensesList(props) {
               downloadExcel={hasActionPermission("admin_expenses_report_download", allPermissions) ? true : false}
               cols={cols}
               downloadData={tableData?.data?.data}
+              downloadPdf={true}
             />
           </React.Fragment>
         }

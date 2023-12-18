@@ -1,5 +1,5 @@
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const cols = [
     {
@@ -53,7 +53,7 @@ const cols = [
     },
 ];
 
-function StoppedAdList() {
+function StoppedAdList({setDownloadData, setColumns}) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
 
@@ -63,7 +63,12 @@ function StoppedAdList() {
 
     const onGetTableData = (childData) => {
         setTableData(childData);
+        setDownloadData(childData);
     };
+
+    useEffect(()=>{
+        setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     return (
         <ListTable

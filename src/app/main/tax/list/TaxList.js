@@ -86,6 +86,10 @@ function TaxList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'accounting_tax_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["title", "slab", "status", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

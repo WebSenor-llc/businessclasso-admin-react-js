@@ -97,6 +97,10 @@ function ProductQualityList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'admin_master_printing_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["material", "image_src", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

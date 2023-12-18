@@ -81,6 +81,10 @@ function RequestedAdDesignList() {
                 <CommonListHeader
                     title={"Requested Ad Design"}
                     navigateBack={() => { navigate(-1) }}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["ad_type", "final_cost", "status", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

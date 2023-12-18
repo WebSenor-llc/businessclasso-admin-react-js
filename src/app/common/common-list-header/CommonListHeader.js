@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import moment from "moment";
 import { useTranslation } from "react-i18next";
 import permissionUtils from "src/utils/permissionUtils";
+import jsPDF from "jspdf";
 
 function CommonListHeader(props) {
   const theme = useTheme();
@@ -74,6 +75,60 @@ function CommonListHeader(props) {
     }
   }, [props?.downloadData])
 
+  const handleDownloadPDF = () => {
+    let rows;
+    let columns = [];
+    if(props?.columns){
+      columns = props?.columns;
+      rows = props?.downloadData?.map((ele)=>{
+        let data = [];
+        props?.columns?.map((item)=>{
+          if(item.includes('.')){
+            let splitedItem = item.split('.');
+            data.push(ele[splitedItem[0]][splitedItem[1]]);
+          } else {
+            data.push(ele[item]);
+          }
+        });
+        return data;
+      })
+    } else if(props?.cols){
+      let colNames = [];
+      props?.cols?.map((col)=>colNames.push(col?.id));
+      columns = colNames;
+      rows = props?.downloadData?.map((ele)=>{
+        let data = [];
+        colNames?.map((item)=>{
+          if(item.includes('.')){
+            let splitedItem = item.split('.');
+            data.push(ele[splitedItem[0]][splitedItem[1]])
+          } else {
+            data.push(ele[item] || "")
+          }
+        });
+        return data;
+      })
+    }
+
+    const pdfDoc = new jsPDF("l");
+    pdfDoc.setFontSize(20);
+    pdfDoc.text(props?.title, 15, 20);
+    pdfDoc.autoTable({
+      head: [columns],
+      body: rows,
+      startY: 40,
+      margin: { top: 40 },
+      theme: "grid",
+      pageBreak: "auto",
+      rowPageBreak: "avoid",
+      headStyles: {
+          fillColor: "#ffffff",
+          textColor: "#333333",
+      },
+    });
+    pdfDoc.save(props?.title + ".pdf")
+  }
+
   return (
     <div className="flex flex-col sm:flex-row space-y-16 sm:space-y-0 flex-1 w-full items-center justify-between py-32 px-24 md:px-32">
       <div>
@@ -111,6 +166,19 @@ function CommonListHeader(props) {
       </div>
 
       <div className="flex flex-col w-full sm:w-auto sm:flex-row space-y-16 sm:space-y-0 flex-1 items-center justify-end space-x-8">
+      {props?.downloadData?.length > 0 && (
+          <>
+            {props.downloadPdf && (
+              <Button
+                className="text-white bg-[#006565]"
+                variant="contained"
+                onClick={()=>handleDownloadPDF()}
+              >
+                {t('EXPORTPDF')}
+              </Button>
+            )}
+          </>
+        )}
         {props?.downloadData?.length > 0 && (
           <>
             {props.download && (

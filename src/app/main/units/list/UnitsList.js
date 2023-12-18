@@ -84,6 +84,10 @@ function UnitsList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'accounting_units_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["name", "short_name", "status", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

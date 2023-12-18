@@ -119,6 +119,7 @@ function CashbackList(props) {
             downloadExcel={true}
             cols={cols}
             downloadData={tableData?.data?.data}
+            downloadPdf={true}
           />
         </>
       }

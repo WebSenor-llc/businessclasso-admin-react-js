@@ -1,5 +1,5 @@
 import ListTable from "app/shared-components/table/ListTable"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import apiService from "src/app/services/apiService/apiService";
@@ -69,7 +69,7 @@ const cols = [
     },
 ]
 
-function PausedAdList({ setTabValue }) {
+function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
     const [tableData, setTableData] = useState(null);
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
@@ -79,6 +79,7 @@ function PausedAdList({ setTabValue }) {
 
     const onGetTableData = (childData) => {
         setTableData(childData);
+        setDownloadData(childData);
     };
 
     function pageEditProps(rowData) {
@@ -101,6 +102,10 @@ function PausedAdList({ setTabValue }) {
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
+
+    useEffect(()=>{
+        setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     return (
         <>

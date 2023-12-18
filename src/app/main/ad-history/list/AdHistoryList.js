@@ -50,7 +50,7 @@ const cols = [
 function AdHistoryList() {
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -70,7 +70,16 @@ function AdHistoryList() {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title={"Advertisement History"} navigateBack={()=>{navigate(-1)}}/>
+            <CommonListHeader
+              title={"Advertisement History"}
+              navigateBack={() => {
+                navigate(-1);
+              }}
+              download={true}
+              downloadData={tableData?.data?.data}
+              columns={["campaign_name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"]}
+              downloadPdf={true}
+            />
           </React.Fragment>
         }
         content={

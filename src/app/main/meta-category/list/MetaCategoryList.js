@@ -159,6 +159,7 @@ function MetaCategoryList() {
             download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
             downloadData={tableData?.data?.data}
             columns={["id", "name", "type", "parent_id", "status"]}
+            downloadPdf={true}
           />
         }
         content={

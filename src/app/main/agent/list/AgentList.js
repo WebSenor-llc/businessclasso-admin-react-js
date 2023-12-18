@@ -92,6 +92,7 @@ function AgentList() {
                         download={hasActionPermission("promoter_user_export_data", allPermissions) ? true : false}
                         downloadData={tableData?.data?.data}
                         columns={["username", "mobile", "promo_code"]}
+                        downloadPdf={true}
                     />
                 </React.Fragment>
             }

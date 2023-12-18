@@ -110,6 +110,10 @@ function MySupplierList() {
           checkPermission={checkPermission}
           visibleButton={permission}
           permission={'accounting_supplier_create'}
+          download={true}
+          downloadData={tableData?.data?.data}
+          columns={["name", "email", "gst_no", "address", "created_at"]}
+          downloadPdf={true}
         />
       }
       content={

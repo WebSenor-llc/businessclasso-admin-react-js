@@ -1,6 +1,6 @@
 import { Button, IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
@@ -70,7 +70,7 @@ const cols = [
     },
 ];
 
-function PublishedAdList({ handleDuplicateAd, setTabValue }) {
+function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setColumns }) {
     const navigate = useNavigate()
     const [anchorEl, setAnchorEl] = useState(null);
     const [tableData, setTableData] = useState(null);
@@ -89,6 +89,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
 
     const onGetTableData = (childData) => {
         setTableData(childData);
+        setDownloadData(childData);
     }
 
     const handleOpenMenu = (event) => {
@@ -112,6 +113,10 @@ function PublishedAdList({ handleDuplicateAd, setTabValue }) {
     function handleViewAnalytics() {
         navigate('/apps/advertisement/analytics/' + modalData?.id)
     }
+
+    useEffect(()=>{
+        setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     return (
         <>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import hasActionPermission from "src/utils/hasActionPermission";
+//import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -78,6 +78,10 @@ function MyEarningsList() {
                 <CommonListHeader
                     title={"My Earnings"}
                     navigateBack={() => { navigate(-1) }}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["action_type", "amount", "remark", "status", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

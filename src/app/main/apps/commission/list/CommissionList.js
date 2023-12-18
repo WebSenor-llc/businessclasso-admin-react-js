@@ -114,6 +114,7 @@ function CommissionList(props) {
               downloadExcel={hasActionPermission("admin_commission_report_download", allPermissions) ? true : false}
               cols={cols}
               downloadData={tableData?.data?.data}
+              downloadPdf={true}
             />
           </React.Fragment>
         }

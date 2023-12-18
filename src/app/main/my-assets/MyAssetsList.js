@@ -87,6 +87,10 @@ function MyAssetsList() {
           checkPermission={checkPermission}
           visibleButton={permission}
           permission={'accounting_assets_create'}
+          download={true}
+          downloadData={tableData?.data?.data}
+          columns={["assets_name", "amount", "type", "ledger_type", "created_at"]}
+          downloadPdf={true}
         />
       }
       content={

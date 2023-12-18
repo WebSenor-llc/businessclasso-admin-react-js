@@ -57,6 +57,10 @@ function MetaSuggestionList() {
                     action={"/apps/meta-category/form"}
                     metaCategoryForm
                     navigateBack={()=>{navigate(-1)}}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["name", "type", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

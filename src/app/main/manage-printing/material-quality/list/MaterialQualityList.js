@@ -78,6 +78,10 @@ function MaterialQualityList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'admin_master_printing_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["id", "qualitie", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

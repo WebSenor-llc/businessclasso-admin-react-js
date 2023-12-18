@@ -125,6 +125,10 @@ function SaleReturnList() {
                 <CommonListHeader
                     title={"Sell Return"}
                     navigateBack={() => navigate(-1)}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["invoice_no", "payment_status", "per_product_price", "qty", "return_status", "return_date"]}
+                    downloadPdf={true}
                 />
             }
             content={

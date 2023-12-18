@@ -87,6 +87,10 @@ function PrintingFeatureList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'admin_master_printing_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["id", "features", "image_src", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

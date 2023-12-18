@@ -70,6 +70,10 @@ function AssignedQRList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'admin_empty_qr_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["id", "image_src", "store.business_name", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

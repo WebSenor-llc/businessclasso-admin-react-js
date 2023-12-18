@@ -74,6 +74,10 @@ function PurchaseReturnItemList() {
                 <CommonListHeader
                     navigateBack={() => navigate(-1)}
                     title={"Purchase Return Items"}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["invoice_no", "payment_status", "per_product_price", "return_date", "return_status"]}
+                    downloadPdf={true}
                 />
             }
             content={

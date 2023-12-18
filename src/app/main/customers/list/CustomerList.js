@@ -111,6 +111,7 @@ function CustomerList(props) {
               download={hasActionPermission("customer_user_data_export", allPermissions) ? true : false}
               downloadData={tableData?.data?.data}
               columns={["username", "promo_code", "mobile", "created_at","status"]}
+              downloadPdf={true}
             />
           </React.Fragment>
         }

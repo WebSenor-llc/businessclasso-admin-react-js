@@ -97,6 +97,7 @@ function AdminUsersList(props) {
               download={hasActionPermission("admin_users_export_data", allPermissions) ? true : false}
               downloadData={tableData?.data?.data}
               columns={["name", "mobile", "created_at", "status"]}
+              downloadPdf={true}
             />
           </React.Fragment>
         }

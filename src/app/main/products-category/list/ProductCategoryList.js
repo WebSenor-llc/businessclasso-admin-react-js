@@ -93,6 +93,10 @@ function ProductCategoryList() {
           checkPermission={checkPermission}
           visibleButton={permission}
           permission={'accounting_products_category_create'}
+          download={true}
+          downloadData={tableData?.data?.data}
+          columns={["name", "description", "created_at"]}
+          downloadPdf={true}
         />
       }
       content={

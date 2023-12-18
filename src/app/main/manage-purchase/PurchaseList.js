@@ -142,6 +142,10 @@ function PurchaseList() {
           checkPermission={checkPermission}
           visibleButton={permission}
           permission={'accounting_purchase_create'}
+          download={true}
+          downloadData={tableData?.data?.data}
+          columns={["supplier.name", "invoice_no", "purchase_paid", "purchase_status", "payment_status", "delivery_status", "created_at"]}
+          downloadPdf={true}
         />
       }
       content={

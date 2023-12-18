@@ -81,6 +81,10 @@ function EmptyQRList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'admin_empty_qr_create'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["id", "image_src", "promoter.name", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

@@ -1,6 +1,6 @@
 import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import { Button, Tooltip } from "@mui/material";
@@ -66,7 +66,7 @@ const cols = [
     },
 ];
 
-function UnpublishedAdList({ handleDuplicateAd }) {
+function UnpublishedAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
     const navigate = useNavigate()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -77,6 +77,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
 
     const onGetTableData = (childData) => {
         setTableData(childData);
+        setDownloadData(childData);
     };
 
     function pageEditProps(rowData) {
@@ -88,6 +89,10 @@ function UnpublishedAdList({ handleDuplicateAd }) {
             navigate("/apps/create-ad-for-admin/form/" + rowData?.uuid);
         }
     }
+
+    useEffect(()=>{
+        setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     return (
         <ListTable

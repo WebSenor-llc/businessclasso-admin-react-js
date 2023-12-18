@@ -73,6 +73,7 @@ function Role(props) {
           download={hasActionPermission("admin_role_export_data", allPermissions) ? true : false}
           downloadData={tableData?.data?.data}
           columns={["title", "name"]}
+          downloadPdf={true}
         />
       }
       content={

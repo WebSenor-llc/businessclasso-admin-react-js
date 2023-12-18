@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ListTable from "app/shared-components/table/ListTable";
 import { useNavigate } from "react-router-dom";
 import { Create } from "@mui/icons-material";
@@ -82,7 +82,7 @@ const cols = [
     },
 ];
 
-function DraftAdList({ handleDuplicateAd }) {
+function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -108,7 +108,12 @@ function DraftAdList({ handleDuplicateAd }) {
 
     const onGetTableData = (childData) => {
         setTableData(childData);
+        setDownloadData(childData);
     };
+
+    useEffect(()=>{
+        setColumns(["campaign_name", "advertisement_type", "ads_create_for", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     return (
         <ListTable

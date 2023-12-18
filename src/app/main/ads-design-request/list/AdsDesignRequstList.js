@@ -86,6 +86,10 @@ const AdsDesignRequestList = () => {
                         <CommonListHeader
                             title={"Ads Design Request"}
                             //action={"/apps/manage-printing/form"}
+                            download={true}
+                            downloadData={tableData?.data?.data}
+                            columns={["name", "email", "mobile", "shop_id", "status"]}
+                            downloadPdf={true}
                         />
                     </React.Fragment>
                 }

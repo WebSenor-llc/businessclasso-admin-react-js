@@ -131,6 +131,10 @@ function TotalSaleList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'accounting_add_accounting_sell'}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["buyer.name", "invoice_no", "payment_method", "payment_status", "sale_total", "sale_paid", "sale_due", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

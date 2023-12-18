@@ -1,12 +1,12 @@
 const AppConfig = {
   // serverpratham url -> 
-  // apiUrl: "https://business-class.servepratham.com/api/admin",
+  apiUrl: "https://business-class.servepratham.com/api/admin",
 
   // live url --> 
   // apiUrl : 'https://api.businessclasso.com/api/admin',
 
   // uat url --> 
-  apiUrl: "https://uat-api.businessclasso.com/api/admin",
+  // apiUrl: "https://uat-api.businessclasso.com/api/admin",
 
   appName: 'Business Classo',
   firebaseUrl: "https://fcm.googleapis.com/fcm/",
