@@ -11,6 +11,7 @@ import generateRandomColor from 'src/utils/generateRandomColor';
 import OneSignal from 'react-onesignal';
 import store from 'app/store/index';
 import AppConfig from 'src/utils/appConfig';
+import DashboardQuickPanel from './DashboardQuickPanel';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -63,6 +64,7 @@ function DashboardApp() {
         ) : (
           <div className="w-full p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
             <DashboardStatistics dashboardData={dashboardData} />
+            <DashboardQuickPanel />
           </div>
         )
       }

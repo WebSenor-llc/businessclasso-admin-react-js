@@ -1,26 +1,26 @@
 import FuseLoading from "@fuse/core/FuseLoading";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import FusePageCarded from "@fuse/core/FusePageCarded";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Step, StepLabel, Stepper } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
 import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { useForm } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
-import { yupResolver } from "@hookform/resolvers/yup";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
-import BasicInformation from "../steps/BasicInformation";
-import AdvertisementFilters from "../steps/AdvertisementFilters";
+import { CreateAdForAdminSchema } from "../schema";
 import AddOns from "../steps/AddOns";
+import AdvertisementFilters from "../steps/AdvertisementFilters";
+import BasicInformation from "../steps/BasicInformation";
 import Preview from "../steps/Preview";
 import RepeatAds from "../steps/RepeatAds";
-import { defaultValues } from "./defaultValues";
-import { CreateAdForAdminSchema } from "../schema";
-import handleSetSubmit from "./handleSetSubmit";
-import handleGetValues from "./handleGetValues";
-import setAudienceQueries from "./setAudienceQueries";
 import SubmitButtons from "./SubmitButtons";
+import { defaultValues } from "./defaultValues";
+import handleGetValues from "./handleGetValues";
+import handleSetSubmit from "./handleSetSubmit";
+import setAudienceQueries from "./setAudienceQueries";
 
 const steps = [
   "Basic Information",
@@ -40,7 +40,8 @@ function CreateAdForAdmin() {
   const [adStatus, setAdStatus] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
   const [selectedGender, setSelectedGender] = useState([]);
-  const [banners, setBanners] = useState({ url: '', primary_key: '' });
+  const [banners, setBanners] = useState([]);
+    // banners { url: '', primary_key: '' }
   const [adData, setAdData] = useState(null);
   const [metaData, setMetaData] = useState({
     interests: [],

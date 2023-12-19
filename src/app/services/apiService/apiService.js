@@ -3,9 +3,9 @@ import store from 'app/store';
 import { showMessage } from 'app/store/fuse/messageSlice';
 import axios from 'axios';
 import { withRouter } from 'react-router';
-import http from '../../../utils/http';
-import AppConfig from '../../../utils/appConfig';
 import firebaseHttp from 'src/utils/firebaseHttp';
+import AppConfig from '../../../utils/appConfig';
+import http from '../../../utils/http';
 /* eslint-disable camelcase */
 
 class ApiService extends FuseUtils.EventEmitter {
@@ -2608,6 +2608,19 @@ class ApiService extends FuseUtils.EventEmitter {
           resolve(response);
         } else if (response.code === 504) {
           store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  getPartnerPromoter = (search) => {
+    console.log(search)
+    return new Promise((resolve, reject) => {
+      http.get(`promoter-partner-search?search=${search}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
         } else {
           reject(response);
         }

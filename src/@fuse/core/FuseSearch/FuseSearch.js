@@ -95,7 +95,7 @@ function renderInputComponent(inputProps) {
               inputRef(node);
             },
             classes: {
-              input: 'FuseSearch-input py-0 px-16 h-48 md:h-64',
+              input: 'FuseSearch-input py-0 px-16 h-48 md:h-auto',
             },
           }}
           variant="standard"

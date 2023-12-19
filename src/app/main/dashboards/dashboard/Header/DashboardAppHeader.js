@@ -1,76 +1,108 @@
-import Avatar from '@mui/material/Avatar';
-import Typography from '@mui/material/Typography';
-import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import _ from '@lodash';
-import Button from '@mui/material/Button';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { selectUser } from 'app/store/userSlice';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import hasActionPermission from 'src/utils/hasActionPermission';
+import { Autocomplete, TextField } from "@mui/material";
+import Avatar from "@mui/material/Avatar";
+import Typography from "@mui/material/Typography";
+import { selectUser } from "app/store/userSlice";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import ApiService from "src/app/services/apiService";
 
 function DashboardAppHeader(props) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const user = useSelector(selectUser);
-  const { t } = useTranslation('dashboard');
-  const allPermissions = useSelector(({ auth }) => auth?.permissions)
-  const [selectedProject, setSelectedProject] = useState({
-    id: 1,
-    menuEl: null,
-  });
+  const { t } = useTranslation("dashboard");
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [searchOptions, setSearchOptions] = useState([]);
+  const [debounceTime, setDebounceTime] = useState(null);
+  const allPermissions = useSelector(({ auth }) => auth?.permissions);
 
-
-  function handleChangeProject(id) {
-    setSelectedProject({
-      id,
-      menuEl: null,
-    });
+  function searchUsers(searchedText) {
+    if (debounceTime) {
+      clearTimeout(debounceTime);
+    }
+    const timer = setTimeout(() => {
+      if (!searchedText) {
+        setSearchOptions([]);
+        setUsersLoading(false);
+        return;
+      } else {
+        ApiService.getPartnerPromoter(searchedText)
+          .then((response) => {
+            const temp = [];
+            response?.data?.data?.map((item) => {
+              let user_type = "";
+              if (item?.is_vendor == 1) {
+                user_type = "vendor";
+              } else if (item?.is_agent == 1) {
+                user_type = "agent";
+              }
+              temp.push({ id: item?.id, label: item?.name, user_type });
+            });
+            setSearchOptions(temp);
+          })
+          .catch((error) => {
+            console.log(error);
+          })
+          .finally(() => {
+            setUsersLoading(false);
+          });
+        return;
+      }
+    }, 1000);
+    setDebounceTime(timer);
   }
 
-  function handleOpenProjectMenu(event) {
-    setSelectedProject({
-      id: selectedProject.id,
-      menuEl: event.currentTarget,
-    });
+  function handleUserNavigation(value) {
+    if (value?.user_type == "agent") {
+      navigate("/apps/promoters/overview/" + value?.id);
+    } else if (value?.user_type == "vendor") {
+      navigate("/apps/partner-view/" + value?.id);
+    }
   }
-
-  function handleCloseProjectMenu() {
-    setSelectedProject({
-      id: selectedProject.id,
-      menuEl: null,
-    });
-  }
-
-
 
   return (
     <div className="flex flex-col w-full px-24 sm:px-32">
       <div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 my-32 sm:my-48">
         <div className="flex flex-auto items-center min-w-0">
-          <Avatar className="flex-0 w-64 h-64 uppercase" alt="user photo" src={user?.data?.photoURL}>
+          <Avatar
+            className="flex-0 w-64 h-64 uppercase"
+            alt="user photo"
+            src={user?.data?.photoURL}
+          >
             {user?.data?.displayName[0]}
           </Avatar>
           <div className="flex flex-col min-w-0 mx-16">
             <Typography className="text-2xl md:text-5xl font-semibold tracking-tight leading-7 md:leading-snug truncate capitalize">
-              {`${t('WELCOMEBACK')}, ${user.data.displayName}!`}
+              {`${t("WELCOMEBACK")}, ${user.data.displayName}!`}
             </Typography>
           </div>
         </div>
-        {hasActionPermission("admin_chats_read", allPermissions) ? (
-          <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
-            <Button
-              className="whitespace-nowrap"
-              variant="contained"
-              color="primary"
-              onClick={() => { navigate('apps/chat') }}
-              startIcon={<FuseSvgIcon size={20}>heroicons-solid:mail</FuseSvgIcon>}
-            >
-              My Chats
-            </Button>
-          </div>
-        ) : ""}
+        <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
+          <Autocomplete
+            id="dashboard-search"
+            className="w-[250px]"
+            loading={usersLoading}
+            options={searchOptions}
+            onChange={(event, item) => handleUserNavigation(item)}
+            onInputChange={(event, inputValue) => {
+              setUsersLoading(true);
+              searchUsers(inputValue);
+            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Search Partner/Promoter"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "50px",
+                  },
+                }}
+              />
+            )}
+          />
+        </div>
       </div>
     </div>
   );

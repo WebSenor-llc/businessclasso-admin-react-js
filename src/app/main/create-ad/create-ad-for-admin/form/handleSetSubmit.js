@@ -1,5 +1,5 @@
 
-function handleSetSubmit(data, event, banners, selectedGender) {
+function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     const _form = new FormData()
     _form.append("created_for", "admin")
 
@@ -167,7 +167,10 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("postpaid_budget", data?.postpaid_budget);
     _form.append("start_date", data?.start_date);
     if (data?.isUpload) {
-        _form.append('ad_file', banners?.url)
+        banners?.map((item, index)=>{
+            _form.append(`ad_file[${index}]`, item)
+        })
+        _form.append('ads_style', JSON.stringify(data?.ads_img_details));
     }
 
     if (data?.ad_type?.id == 'Banners') {

@@ -14,10 +14,12 @@ import {
 } from "@mui/material";
 import { Controller } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import { Cropper } from "react-cropper";
+import "cropperjs/dist/cropper.css";
 
 const ad_for_options = [
   { id: "Customer", label: "Customer" },
@@ -39,6 +41,8 @@ function BasicInformation({
   const [filterLoading, setFilterLoading] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
+  const [croppedImg, setCroppedImg] = useState('');
+  const cropperRef = useRef(null);
 
   const getAdvertisementType = () => {
     apiService.getAdvertisementType().then(res => {
@@ -85,8 +89,8 @@ function BasicInformation({
   const handleChangeAdType = (item) => {
     setValue('minimum_amount', item?.minimum_amount)
     setValue("ad_type", item);
-    setValue("banners", { url: '' });
-    setBanners({ url: '' });
+    setValue("banners", []);
+    setBanners([]);
     getAdRate(item?.id);
   }
 
@@ -99,8 +103,9 @@ function BasicInformation({
       setValue("isUpload", true)
 
       if (adType == 'Banner' || adType == 'Banners') {
-        let temp = { ...banners }
-        temp.url = file
+        // let temp = { ...banners }
+        // temp.url = file
+        let temp = [file]
         setBanners(temp)
         setValue("banners", temp)
       } else {
@@ -114,11 +119,18 @@ function BasicInformation({
               showMessage({ message: `Vidoe should be greater than 150 seconds.`, variant: 'error' })
             )
           } else {
-            let temp = { ...banners }
-            temp.url = file
+            // let temp = { ...banners }
+            // temp.url = file
+            let temp = [file]
             setBanners(temp)
             setValue("banners", temp)
+            let videoRes = { 
+              width: Math.ceil(videoElement.videoWidth),
+              height: Math.ceil(videoElement.videoHeight)
+            }
+            setValue('ads_img_details', videoRes);
           }
+
           URL.revokeObjectURL(videoElement.src);
         }
       }
@@ -137,7 +149,7 @@ function BasicInformation({
       setShowDeleteModal(true);
       setModalData({ data: banners, type: "media" });
     } else {
-      setBanners(null)
+      setBanners([])
       setValue("banners", null)
     }
   };
@@ -163,6 +175,20 @@ function BasicInformation({
       .catch((error) => console.log(error))
       .finally(() => setFilterLoading(false));
   };
+
+  const crop = (e) => {
+    const { detail } = e;
+    const imgRes = {
+      width: Math.ceil(detail?.width),
+      height: Math.ceil(detail?.height)
+    }
+    setValue('ads_img_details', imgRes);
+  }
+
+  const onCrop = () => {
+    const cropper = cropperRef.current?.cropper;
+    setCroppedImg(cropper?.getCroppedCanvas()?.toDataURL());
+  }
 
   return (
     <React.Fragment>
@@ -406,7 +432,7 @@ function BasicInformation({
         </div>
       )}
 
-      {watch("ad_type")?.id && !banners?.url && (
+      {watch("ad_type")?.id && banners?.length == 0 && (
         <Box
           sx={{
             backgroundColor: (theme) =>
@@ -438,22 +464,50 @@ function BasicInformation({
       )}
 
       <div>
-        {banners?.url && (
+        {banners?.length > 0 && (
           watch("ad_type")?.id == 'Video' ? (
             <video
-              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
+              //src={URL.createObjectURL(banners[0])}
               controls={false}
               className="h-[250px] rounded-md ml-4"
-            ></video>
+            >
+              <source src={URL.createObjectURL(banners[0])} type={banners[0]?.type} />
+            </video>
           ) : (
-            <img
-              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
-              className="h-[250px] w-[250px] rounded-md ml-4"
-            />
+            <>
+              {croppedImg != '' ? (
+                <img
+                  src={croppedImg}
+                  className="h-auto  w-auto rounded-md ml-4"
+                /> ) : (
+                  <>
+                    <Cropper 
+                      ref={cropperRef}
+                      src={URL.createObjectURL(banners[0])} 
+                      style={{ height: 400, width: '100%' }}
+                      aspectRatio={16 / 9}
+                      preview=".img-preview"
+                      minCropBoxHeight={10}
+                      minCropBoxWidth={10}
+                      guides={true}
+                      scale={1}
+                      viewMode={1}
+                      crop={crop}
+                    />
+                    <Button
+                      color="secondary"
+                      onClick={() => onCrop()}
+                    >
+                      Crop
+                    </Button>
+                  </>
+                  )
+                }
+            </>
           )
         )}
 
-        {banners?.url && (
+        {banners?.length > 0 && (
           <Button
             color="secondary"
             onClick={() => handleRemoveMedia(banners)}
