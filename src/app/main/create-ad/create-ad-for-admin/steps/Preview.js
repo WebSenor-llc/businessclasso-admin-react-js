@@ -36,12 +36,23 @@ function Preview({ watch }) {
               controls
               className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
             ></video>
-          ) : (
+          ) : watch("ad_type")?.id == 'Banner' ? (
             <img
               src={URL.createObjectURL(banners[0])}
               className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
               alt=""
             />
+          ) : (
+            banners?.map((item, index)=>{
+              return (
+                <img
+                  key={index}
+                  src={URL.createObjectURL(item)}
+                  className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
+                  alt=""
+                />
+              )
+            })
           )}
         </div>
       </div>

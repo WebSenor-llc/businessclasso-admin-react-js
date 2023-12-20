@@ -6,12 +6,14 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import dayjs from "dayjs";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Controller } from "react-hook-form";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import apiService from "src/app/services/apiService/apiService";
 import CancelIcon from "@mui/icons-material/Cancel";
 import FuseInformation from "src/app/common/information/FuseInformation";
+import { Cropper } from "react-cropper";
+import "cropperjs/dist/cropper.css";
 
 function BasicInformation({ control, errors, setValue, watch, banners, setBanners }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -22,7 +24,13 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
     const [locationLoading, setLocationLoading] = useState(false);
     const [debounceTimeout, setDebounceTimeout] = useState(null);
     const [selectedLocation, setSelectedLocations] = useState(watch("selected_locations"));
+    const [croppedImg, setCroppedImg] = useState([]);
+    const [singleBanner, setSingleBanner] = useState([]);
+    const [bannerStyles, setBannerStyles] = useState([]);
+    const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
+    const cropperRef = useRef(null);
 
+    console.log(croppedImg?.length > 0)
     const handleFileChange = (e) => {
         const ratio = '1:3'
         const defaultDimention = 100
@@ -166,6 +174,40 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             .catch((error) => console.log(error))
             .finally(() => setLoading(false));
     };
+
+    const aspectRatios = [
+        { width: 1, height: 1, name: "1:1" },
+        { width: 2, height: 3, name: "2:3" },
+        { width: 3, height: 2, name: "3:2" },
+        { width: 4, height: 3, name: "4:3" },
+        { width: 3, height: 4, name: "3:4" },
+        { width: 16, height: 9, name: "16:9" },
+        { width: 9, height: 16, name: "9:16" },
+      ];
+    
+      const selectAspectRatio = (ratio) => {
+        let aspectRatio = ratio?.width / ratio?.height;
+        setSelectedAspectRatio(aspectRatio);
+      };
+    
+      let imgRes;
+      const crop = (e) => {
+        const { detail } = e;
+        imgRes = {
+          width: Math.ceil(detail?.width),
+          height: Math.ceil(detail?.height),
+        };
+      };
+    
+      const onCrop = () => {
+        const cropper = cropperRef?.current?.cropper;
+        setCroppedImg([...croppedImg, cropper?.getCroppedCanvas()?.toDataURL()]);
+        let temp = [...bannerStyles];
+        temp.push(imgRes);
+        setBannerStyles([...bannerStyles, imgRes])
+        setValue("ads_img_details", temp);
+        setSingleBanner([]);
+      };
 
     return (
         <React.Fragment>
@@ -407,13 +449,14 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         </FuseSvgIcon>
                     </Box>
 
-                    <div className="grid lg:grid-cols-3">
-                        {banners?.length > 0 &&
-                            banners?.map((item, index) => {
+                    <div className="grid ">
+                        {banners?.length > 0 && (
+                            croppedImg?.length > 0 ? (
+                            croppedImg?.map((item, index) => {
                                 return (
-                                    <div key={index} className="relative">
+                                    <div key={index} className="relative w-max">
                                         <img
-                                            src={item?.banner_id ? item?.url : URL.createObjectURL(item)}
+                                            src={item}
                                             className="h-[150px] w-[300px] rounded-md ml-4"
                                         />
                                         <div
@@ -425,7 +468,41 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                         </div>
                                     </div>
                                 );
-                            })}
+                            }) 
+                            ): (
+                                <>
+                                  <Cropper
+                                    ref={cropperRef}
+                                    src={URL.createObjectURL(banners?.[0])}
+                                    style={{ height: 400, width: "100%" }}
+                                    aspectRatio={selectedAspectRatio}
+                                    guides={true}
+                                    scale={1}
+                                    viewMode={2}
+                                    crop={crop}
+                                  />
+                                  <div className="mt-4">
+                                    <Typography>Select Aspect Ratio:</Typography>
+                                      <div className="flex gap-3 my-4">
+                                        {aspectRatios?.map((ratio, index) => (
+                                          <Typography
+                                            className={clsx("mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                                              selectedAspectRatio == ratio?.width / ratio?.height ? "bg-[#595959] text-white" : ""
+                                            )}
+                                            key={index}
+                                            onClick={() => selectAspectRatio(ratio)}
+                                          >
+                                            {ratio?.name}
+                                          </Typography>
+                                        ))}
+                                      </div>
+                                    </div>
+                                    <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop()}>
+                                      Crop
+                                    </Button>
+                                </>
+                            )
+                        )}
                     </div>
                     {errors?.banners &&
                         (banners?.length == 0 || banners?.length > 3) && (

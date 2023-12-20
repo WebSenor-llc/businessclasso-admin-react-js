@@ -14,10 +14,13 @@ import {
 } from "@mui/material";
 import { Controller } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import { Cropper } from "react-cropper";
+import "cropperjs/dist/cropper.css";
+import VideoThumbnail from 'react-video-thumbnail';
 
 function BasicInformation({
   control,
@@ -34,6 +37,12 @@ function BasicInformation({
   const [modalData, setModalData] = useState({ data: "", type: "" });
   const [storeOptions, setStoreOptions] = useState([]);
   const [filterLoading, setFilterLoading] = useState(false);
+  const [croppedImg, setCroppedImg] = useState([]);
+  const [singleBanner, setSingleBanner] = useState([]);
+  const [bannerStyles, setBannerStyles] = useState([]);
+  const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
+  const cropperRef = useRef(null);
+  const cropperRef1 = useRef(null);
 
   const getStoreData = (id) => {
     apiService
@@ -107,8 +116,8 @@ function BasicInformation({
   const handleChangeAdType = (item) => {
     setValue('minimum_amount', item?.minimum_amount)
     setValue("ad_type", item);
-    setValue("banners", { url: '' });
-    setBanners({ url: '' });
+    setValue("banners", []);
+    setBanners([]);
     getAdRate(item?.id);
   }
 
@@ -125,11 +134,19 @@ function BasicInformation({
           showMessage({ message: 'Banner / Video size should not greater than 250 MB', variant: 'error' })
         )
       } else {
-        if (adType == 'Banner' || adType == 'Banners') {
-          let temp = { ...banners }
-          temp.url = file
+        if (adType == 'Banner') {
+          // let temp = { ...banners }
+          // temp.url = file
+          let temp = [file]
           setBanners(temp)
           setValue("banners", temp)
+        } else if (adType == "Banners") {
+          let temp = [...banners];
+          temp.push(file);
+          let tempData = [file];
+          setBanners(temp);
+          setSingleBanner(tempData);
+          setValue("banners", temp);
         } else {
           const videoElement = document.createElement("video")
           videoElement.src = URL.createObjectURL(file)
@@ -141,10 +158,16 @@ function BasicInformation({
                 showMessage({ message: `Vidoe should be greater than 150 seconds.`, variant: 'error' })
               )
             } else {
-              let temp = { ...banners }
-              temp.url = file
+              // let temp = { ...banners }
+              // temp.url = file
+              let temp = [file]
               setBanners(temp)
               setValue("banners", temp)
+              let videoRes = [{
+                width: Math.ceil(videoElement.videoWidth),
+                height: Math.ceil(videoElement.videoHeight),
+              }];
+              setValue("ads_img_details", videoRes);
             }
             URL.revokeObjectURL(videoElement.src);
           }
@@ -158,8 +181,11 @@ function BasicInformation({
       setShowDeleteModal(true);
       setModalData({ data: banners, type: "media" });
     } else {
-      setBanners(null)
-      setValue("banners", null)
+      setBanners([]);
+      setCroppedImg([]);
+      setSingleBanner([]);
+      setBannerStyles([]);
+      setValue("banners", [])
     }
   };
 
@@ -182,6 +208,40 @@ function BasicInformation({
       })
       .catch((error) => console.log(error))
       .finally(() => setFilterLoading(false));
+  };
+
+  const aspectRatios = [
+    { width: 1, height: 1, name: "1:1" },
+    { width: 2, height: 3, name: "2:3" },
+    { width: 3, height: 2, name: "3:2" },
+    { width: 4, height: 3, name: "4:3" },
+    { width: 3, height: 4, name: "3:4" },
+    { width: 16, height: 9, name: "16:9" },
+    { width: 9, height: 16, name: "9:16" },
+  ];
+
+  const selectAspectRatio = (ratio) => {
+    let aspectRatio = ratio?.width / ratio?.height;
+    setSelectedAspectRatio(aspectRatio);
+  };
+
+  let imgRes;
+  const crop = (e) => {
+    const { detail } = e;
+    imgRes = {
+      width: Math.ceil(detail?.width),
+      height: Math.ceil(detail?.height),
+    };
+  };
+
+  const onCrop = () => {
+    const cropper = cropperRef1?.current?.cropper;
+    setCroppedImg([...croppedImg, cropper?.getCroppedCanvas()?.toDataURL()]);
+    let temp = [...bannerStyles];
+    temp.push(imgRes);
+    setBannerStyles([...bannerStyles, imgRes])
+    setValue("ads_img_details", temp);
+    setSingleBanner([]);
   };
 
   return (
@@ -295,13 +355,13 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               label="Ad Rate (Cost per view)"
               type="number"
-              InputProps={{
-                inputProps: {
-                  min: 0,
-                  inputMode: 'numeric',
-                },
-                onKeyPress: handleKeyPress,
-              }}
+              // InputProps={{
+              //   inputProps: {
+              //     min: 0,
+              //     inputMode: 'decimal',
+              //   },
+              //   onKeyPress: handleKeyPress,
+              // }}
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
@@ -459,7 +519,10 @@ function BasicInformation({
         </div>
       )}
 
-      {watch("ad_type")?.id && !banners?.url && (
+      {watch("ad_type")?.id &&
+        (watch("ad_type")?.id == "Banners"
+          ? banners?.length >= 0
+          : banners?.length == 0) && (
         <Box
           sx={{
             backgroundColor: (theme) =>
@@ -491,23 +554,121 @@ function BasicInformation({
       )}
 
       <div>
-        {banners?.url && (
+        {banners?.length > 0 && (
           watch("ad_type")?.id == 'Video' ? (
-            <video
-              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
-              controls={false}
-              className="h-[250px] rounded-md ml-4"
-            ></video>
-          ) : (
-            <img
-              src={banners?.primary_key ? banners?.url : URL.createObjectURL(banners?.url)}
-              className="h-[250px] w-[250px] rounded-md ml-4"
+            <div className="w-[400px] h-[250px]">
+            <VideoThumbnail
+              videoUrl={URL.createObjectURL(banners?.[0])}
+              thumbnailHandler={thumbnail => {
+                fetch(thumbnail)
+                  .then(res => res.blob())
+                  .then(blob => {
+                    const file = new File([blob], "File name",{ type: "image/png" })
+                    setValue('ad_video_thumbnail', file);
+                  })
+              }}
+              snapshotAtTime={6}
             />
+            </div>
+          ) : watch("ad_type")?.id == "Banner" ? (
+            <>
+              {croppedImg?.length > 0 ? (
+                croppedImg?.map((item, index) => {
+                  return (
+                    <img
+                      key={index}
+                      src={item}
+                      className="h-auto  w-auto rounded-md ml-4"
+                    />
+                  );
+                })
+              ) : (
+                <>
+                  <Cropper
+                    ref={cropperRef}
+                    src={URL.createObjectURL(banners?.[0])}
+                    style={{ height: 400, width: "100%" }}
+                    aspectRatio={selectedAspectRatio}
+                    guides={true}
+                    scale={1}
+                    viewMode={2}
+                    crop={crop}
+                  />
+                  <div className="mt-4">
+                    <Typography>Select Aspect Ratio:</Typography>
+                    <div className="flex gap-3 my-4">
+                      {aspectRatios?.map((ratio, index) => (
+                        <Typography
+                          className={clsx("mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                            selectedAspectRatio == ratio?.width / ratio?.height ? "bg-[#595959] text-white" : ""
+                          )}
+                          key={index}
+                          onClick={() => selectAspectRatio(ratio)}
+                        >
+                          {ratio?.name}
+                        </Typography>
+                      ))}
+                    </div>
+                  </div>
+                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop()}>
+                    Crop
+                  </Button>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              {croppedImg?.length > 0 &&
+                croppedImg?.map((item, index) => {
+                  return (
+                    <img
+                      key={index}
+                      src={item}
+                      className="h-auto  w-auto rounded-md ml-4"
+                    />
+                  );
+                })}
+              {singleBanner?.length > 0 && (
+                <>
+                  <Cropper
+                    ref={cropperRef1}
+                    src={URL.createObjectURL(singleBanner?.[0])}
+                    style={{ height: 400, width: "100%" }}
+                    aspectRatio={selectedAspectRatio}
+                    guides={true}
+                    scale={1}
+                    viewMode={2}
+                    crop={crop}
+                  />
+                  <div className="mt-4">
+                    <Typography>Select Aspect Ratio:</Typography>
+                    <div className="flex gap-3 my-4">
+                      {aspectRatios?.map((ratio, index) => (
+                        <Typography
+                          className={clsx("mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                            selectedAspectRatio == ratio?.width / ratio?.height ? "bg-[#595959] text-white" : ""
+                          )}
+                          key={index}
+                          onClick={() => selectAspectRatio(ratio)}
+                        >
+                          {ratio?.name}
+                        </Typography>
+                      ))}
+                    </div>
+                  </div>
+                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop()}>
+                    Crop
+                  </Button>
+                </>
+              )}
+            </>
           )
         )}
 
-        {banners?.url && (
+        {banners?.length > 0 && (
           <Button
+            variant="contained"
+            className="mt-8"
             color="secondary"
             onClick={() => handleRemoveMedia(banners)}
           >

@@ -170,7 +170,10 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         banners?.map((item, index)=>{
             _form.append(`ad_file[${index}]`, item)
         })
-        _form.append('ads_style', JSON.stringify(data?.ads_img_details));
+        data?.ads_img_details?.map((item, index)=>{
+            _form.append(`ads_style[${index}]`, JSON.stringify(item));
+        })
+        _form.append('thumbnail', data.ad_video_thumbnail);
     }
 
     if (data?.ad_type?.id == 'Banners') {

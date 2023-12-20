@@ -29,7 +29,7 @@ const cols = [
     id: 'action_type',
     align: 'left',
     disablePadding: false,
-    label: 'Action Aype',
+    label: 'Action Type',
     sort: false,
     showInFilter: true,
     showInExcel: true,

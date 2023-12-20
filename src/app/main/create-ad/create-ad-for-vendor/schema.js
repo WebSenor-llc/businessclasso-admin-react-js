@@ -15,7 +15,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
     id: yup.string().required("Ad Type is required."),
     label: yup.string().required("Ad Type is required."),
   }),
-  commission: yup.number().min(1, "Commission is required."),
+  commission: yup.number().min(0, "Commission is required."),
   admin_fee: yup
     .mixed()
     .test(
@@ -24,7 +24,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
       (value) => value === null || value === '' || value >= 0
     ),
   campaign_name: yup.string().required("Capmaign name is required."),
-  banners: yup.object({ url: yup.string().required('Banners is required.') }),
+  banners: yup.array().min(1,'Banners is required.'),
   selected_locations: yup
     .array()
     .test("location", "Location is required.", function (value) {

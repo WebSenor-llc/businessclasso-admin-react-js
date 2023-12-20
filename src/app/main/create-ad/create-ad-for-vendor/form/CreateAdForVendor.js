@@ -41,7 +41,7 @@ function CreateAdForVendor() {
   const [adStatus, setAdStatus] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
   const [vendorOptions, setVendorOptions] = useState([]);
-  const [banners, setBanners] = useState({ url: '', primary_key: '' });
+  const [banners, setBanners] = useState([]);
   const [selectedGender, setSelectedGender] = useState([]);
   const [adData, setAdData] = useState(null);
   const [isPartnerFilters, setIsPartnerFilters] = useState(false)

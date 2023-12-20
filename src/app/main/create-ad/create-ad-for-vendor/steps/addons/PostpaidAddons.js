@@ -77,13 +77,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
                             type="number"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             variant="outlined"
                             value={value}
                             onChange={(e) => {

@@ -165,10 +165,13 @@ function FlashAdForm() {
                 _form.append('end_date', dayjs(data?.end_date).format("YYYY-MM-DD"))
             }
             data?.banners?.map((item, index) => {
-                if (!item?.banner_id) {
-                    _form.append(`ad_file`, item);
-                }
+                // if (!item?.banner_id) {
+                    _form.append(`ad_file[${index}]`, item);
+                // }
             });
+            data?.ads_img_details?.map((item, index)=>{
+                _form.append(`ads_style[${index}]`, JSON.stringify(item));
+            })
             other_platforms?.map((item, index) => {
                 _form.append(
                     `advertising_platforms[${index}][action]`,
