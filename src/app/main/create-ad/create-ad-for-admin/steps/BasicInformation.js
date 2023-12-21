@@ -246,7 +246,9 @@ function BasicInformation({
     setCroppedImg([...croppedImg, newImg]);
     // let temp = [...bannerStyles];
     // temp.push(imgRes);
-    setBannerStyles(imgRes);
+    if(croppedImg?.length == 0){
+      setBannerStyles(imgRes);
+    }
     // setValue("ads_img_details", temp);
     setSingleBanner([]);
   };

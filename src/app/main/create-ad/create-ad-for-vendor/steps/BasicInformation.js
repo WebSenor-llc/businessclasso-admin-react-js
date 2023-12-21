@@ -164,10 +164,10 @@ function BasicInformation({
               let temp = [file]
               setBanners(temp)
               setValue("banners", temp)
-              let videoRes = [{
+              let videoRes = {
                 width: Math.ceil(videoElement.videoWidth),
                 height: Math.ceil(videoElement.videoHeight),
-              }];
+              };
               setValue("ads_img_details", videoRes);
             }
             URL.revokeObjectURL(videoElement.src);
@@ -255,7 +255,9 @@ function BasicInformation({
     setCroppedImg([...croppedImg, newImg]);
     // let temp = [...bannerStyles];
     // temp.push(imgRes);
-    setBannerStyles(imgRes);
+    if(croppedImg?.length == 0){
+      setBannerStyles(imgRes);
+    }
     // setValue("ads_img_details", temp);
     setSingleBanner([]);
   };
