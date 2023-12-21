@@ -367,6 +367,24 @@ const navigationConfig = [
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/requested-ad-design/list",
           },
+          {
+            id: "advertisement.reported-ad",
+            translate: "REPORTEDADVERTISEMENTS",
+            title: "Reported Advertisements",
+            type: "item",
+            permission: ['admin_ads_design_request_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/reported-ad/list",
+          },
+          {
+            id: "advertisement.polls-report",
+            translate: "POLLSREPORT",
+            title: "Polls Report",
+            type: "item",
+            permission: ['admin_ads_design_request_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/polls-report/list",
+          },
         ],
       },
     ],
@@ -666,6 +684,15 @@ const navigationConfig = [
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
               },
             ]
+          },
+          {
+            id: "accounts.rating-review",
+            title: "Rating Review",
+            type: "item",
+            permission: ['accounting_all_transactions_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "RATINGREVIEW",
+            url: "/apps/rating-review/list",
           },
         ]
       }
