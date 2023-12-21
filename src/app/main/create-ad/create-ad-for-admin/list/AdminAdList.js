@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import PausedAdList from "./tabs/PausedAdList";
 import StoppedAdList from "./tabs/StoppedAdList";
 import { useSelector } from "react-redux";
+import UnapprovedAdList from "./tabs/UnapprovedAdList";
 
 function AdminAdList() {
   const navigate = useNavigate();
@@ -112,6 +113,7 @@ function AdminAdList() {
             <Tab className="h-64" label="Draft Ad" />
             <Tab className="h-64" label="Paused Ad" />
             <Tab className="h-64" label="Stopped Ad" />
+            <Tab className="h-64" label="Unapproved Ad" />
           </Tabs>
           <div className="px-6">
             {tabValue == 0 && (
@@ -144,6 +146,10 @@ function AdminAdList() {
                 setDownloadData={setTableData}
                 setColumns={setColumns}
               />
+            )}
+
+            {tabValue == 4 && (
+              <UnapprovedAdList />
             )}
           </div>
         </div>

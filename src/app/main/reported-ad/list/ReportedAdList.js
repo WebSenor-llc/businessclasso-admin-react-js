@@ -51,15 +51,15 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "action",
-    align: "left",
-    disablePadding: false,
-    label: "Action",
-    sort: false,
-    isAction: true,
-    showInFilter: false,
-  },
+  // {
+  //   id: "action",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Action",
+  //   sort: false,
+  //   isAction: true,
+  //   showInFilter: false,
+  // },
 ];
 
 function ReportedAdList() {
@@ -109,7 +109,7 @@ function ReportedAdList() {
 
   return (
     <React.Fragment>
-      <Dialog
+      {/* <Dialog
         open={openStatusModal}
         onClose={() => setOpenStatusModal(false)}
         fullWidth
@@ -147,7 +147,7 @@ function ReportedAdList() {
             Approve
           </Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
 
       <FusePageCarded
         classes={{

@@ -43,6 +43,8 @@ import QuickSaleConfig from "../quick-sale/quickSaleConfig";
 import SaleReturnConfig from "../sale-return/saleReturnConfig";
 import TotalSaleConfig from "../total-sale/totalSaleConfig";
 import VendorToVendorSaleConfig from "../vendor-to-vendor-sale/vendorToVendorConfig";
+import pollsReportConfig from "../polls-report/pollsReportConfig";
+import ratingReviewConfig from "../rating-review/ratingReviewConfig";
 
 const appsConfigs = [
   VendorToVendorSaleConfig,
@@ -77,6 +79,8 @@ const appsConfigs = [
   CreateAdConfig,
   AdHistoryConfig,
   ReportedAdConfig,
+  pollsReportConfig,
+  ratingReviewConfig,
   AdvertisementConfig,
   ManageCommissionConfig,
   CustomerConfig,

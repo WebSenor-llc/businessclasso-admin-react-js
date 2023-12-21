@@ -1,0 +1,104 @@
+import FuseLoading from '@fuse/core/FuseLoading'
+import FusePageCarded from '@fuse/core/FusePageCarded'
+import { Create } from '@mui/icons-material'
+import ListTable from 'app/shared-components/table/ListTable'
+import React, { useState } from 'react'
+import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader'
+
+const cols = [
+    {
+        id: "campaign_name",
+        align: "left",
+        disablePadding: false,
+        label: "Campaign Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "name",
+        align: "left",
+        disablePadding: false,
+        label: "User Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "polling_title",
+        align: "left",
+        disablePadding: false,
+        label: "Poll Title",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action_type",
+        align: "left",
+        disablePadding: false,
+        label: "Response",
+        sort: false,
+        showInFilter: true,
+    },
+];
+
+function PollsReportList() {
+    const [permission, setPermission] = useState(false);
+    const [tableData, setTableData] = useState(null);
+    const [openStatusModal, setOpenStatusModal] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [modalData, setModalData] = useState(null);
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    function pageEditProps(rowData) {
+        setModalData(rowData);
+        setOpenStatusModal(true);
+    }
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    return (
+        <React.Fragment>
+            <FusePageCarded
+                classes={{
+                    content: "flex",
+                    contentCard: "overflow-hidden",
+                    header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+                }}
+                header={
+                    <React.Fragment>
+                        <CommonListHeader title={"Polls Report"} />
+                    </React.Fragment>
+                }
+                content={
+                    loading ? (
+                        <FuseLoading />
+                    ) : (
+                        <div className="px-6">
+                            <ListTable
+                                propsFilter={true}
+                                isCheckbox={false}
+                                cols={cols}
+                                onGetTableData={onGetTableData}
+                                resource={"polls-report"}
+                                editRoleAction={
+                                    <Create
+                                        id="edit"
+                                        className="cursor-pointer text-gray-800"
+                                        onGetProps={pageEditProps}
+                                    />
+                                }
+                                actionLength={2}
+                            />
+                        </div>
+                    )
+                }
+            />
+        </React.Fragment>
+    )
+}
+
+export default PollsReportList
