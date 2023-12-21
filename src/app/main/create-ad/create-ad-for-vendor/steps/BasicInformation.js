@@ -21,6 +21,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import { Cropper } from "react-cropper";
 import "cropperjs/dist/cropper.css";
 import VideoThumbnail from 'react-video-thumbnail';
+import clsx from "clsx";
 
 function BasicInformation({
   control,
@@ -39,7 +40,7 @@ function BasicInformation({
   const [filterLoading, setFilterLoading] = useState(false);
   const [croppedImg, setCroppedImg] = useState([]);
   const [singleBanner, setSingleBanner] = useState([]);
-  const [bannerStyles, setBannerStyles] = useState([]);
+  const [bannerStyles, setBannerStyles] = useState();
   const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
   const cropperRef = useRef(null);
   const cropperRef1 = useRef(null);
@@ -184,7 +185,7 @@ function BasicInformation({
       setBanners([]);
       setCroppedImg([]);
       setSingleBanner([]);
-      setBannerStyles([]);
+      setBannerStyles(null);
       setValue("banners", [])
     }
   };
@@ -232,15 +233,30 @@ function BasicInformation({
       width: Math.ceil(detail?.width),
       height: Math.ceil(detail?.height),
     };
+    setValue("ads_img_details", imgRes);
   };
 
-  const onCrop = () => {
-    const cropper = cropperRef1?.current?.cropper;
-    setCroppedImg([...croppedImg, cropper?.getCroppedCanvas()?.toDataURL()]);
-    let temp = [...bannerStyles];
-    temp.push(imgRes);
-    setBannerStyles([...bannerStyles, imgRes])
-    setValue("ads_img_details", temp);
+  const onCrop = (type) => {
+    let cropper = '';
+    if(type == "single"){
+      cropper =  cropperRef?.current?.cropper;
+    } else if (type == "multi"){
+      cropper =  cropperRef1?.current?.cropper;
+    }
+    let newImg = '';
+    if(bannerStyles?.width &&  bannerStyles?.height){
+      newImg = cropper?.getCroppedCanvas({
+        width: bannerStyles?.width,
+        height: bannerStyles?.height
+      })?.toDataURL();
+    } else {
+      newImg = cropper?.getCroppedCanvas()?.toDataURL();
+    }
+    setCroppedImg([...croppedImg, newImg]);
+    // let temp = [...bannerStyles];
+    // temp.push(imgRes);
+    setBannerStyles(imgRes);
+    // setValue("ads_img_details", temp);
     setSingleBanner([]);
   };
 
@@ -610,7 +626,7 @@ function BasicInformation({
                       ))}
                     </div>
                   </div>
-                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop()}>
+                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop("single")}>
                     Crop
                   </Button>
                 </>
@@ -624,7 +640,7 @@ function BasicInformation({
                     <img
                       key={index}
                       src={item}
-                      className="h-auto  w-auto rounded-md ml-4"
+                      className="h-auto  w-auto rounded-md ml-4 my-4"
                     />
                   );
                 })}
@@ -639,6 +655,7 @@ function BasicInformation({
                     scale={1}
                     viewMode={2}
                     crop={crop}
+                    disabled={true}
                   />
                   <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
@@ -656,7 +673,7 @@ function BasicInformation({
                       ))}
                     </div>
                   </div>
-                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop()}>
+                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop("multi")}>
                     Crop
                   </Button>
                 </>

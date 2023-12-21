@@ -37,7 +37,7 @@ function AdQuickPanel() {
               >
                 <Typography className="my-0 mx-auto text-gray-700">{item?.icon}</Typography>
                 <Tooltip title={item.title} className="text-center mt-7">
-                  <Typography className="text-base font-bold tracking-tight leading-none text-gray-700 truncate">
+                  <Typography className="text-base font-bold tracking-tight leading-none text-gray-700">
                     {/* {item?.title.length >= 20 ? `${item?.title.slice(0, 20)}...` : item?.title} */}
                   {item?.title}
                   </Typography>

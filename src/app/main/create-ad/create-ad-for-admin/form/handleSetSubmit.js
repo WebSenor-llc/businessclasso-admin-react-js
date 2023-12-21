@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 
 function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     const _form = new FormData()
@@ -165,15 +166,20 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     _form.append("captions", data?.captions);
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
-    _form.append("start_date", data?.start_date);
+    _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
+    _form.append("store_id", 1);
+    _form.append("vendor_id", 1);
     if (data?.isUpload) {
         banners?.map((item, index)=>{
             _form.append(`ad_file[${index}]`, item)
         })
-        data?.ads_img_details?.map((item, index)=>{
-            _form.append(`ads_style[${index}]`, JSON.stringify(item));
-        })
-        _form.append('thumbnail', data.ad_video_thumbnail);
+        // data?.ads_img_details?.map((item, index)=>{
+        //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
+        // })
+        _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
+        if(data?.ad_type?.id == 'Video'){
+            _form.append('thumbnail', data.ad_video_thumbnail);
+        }
     }
 
     if (data?.ad_type?.id == 'Banners') {

@@ -17,6 +17,7 @@ import { CircularProgress } from "@mui/material";
 import JwtService from "src/app/services/jwtService";
 import { setUser } from "app/store/userSlice";
 import { showMessage } from "app/store/fuse/messageSlice";
+import SignInAuthModal from "./SignInAuthModal";
 
 /**
  * Form Validation Schema
@@ -42,6 +43,7 @@ function SignInPage() {
   const navigate = useNavigate()
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
+  const [loginAuth, setLoginAuth] = useState(true);
   const [error, setError] = useState("");
   const { control, formState, handleSubmit, setValue } = useForm({
     mode: "onChange",
@@ -97,6 +99,15 @@ function SignInPage() {
         // return dispatch(loginError(error));
       }).finally(() => setLoading(false));
   }
+
+  // if(loginAuth){
+  //   return (
+  //     <SignInAuthModal
+  //       loginAuth={loginAuth}        
+  //       setLoginAuth={setLoginAuth}
+  //     />
+  //   )
+  // }
 
   return (
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">

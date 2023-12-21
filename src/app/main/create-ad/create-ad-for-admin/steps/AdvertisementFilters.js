@@ -294,13 +294,13 @@ function AdvertisementFilters({
               className="mx-4 mt-8 mb-16"
               label="Total Budget"
               type="number"
-              InputProps={{
-                inputProps: {
-                  min: 0,
-                  inputMode: 'numeric',
-                },
-                onKeyPress: handleKeyPress,
-              }}
+              // InputProps={{
+              //   inputProps: {
+              //     min: 0,
+              //     inputMode: 'numeric',
+              //   },
+              //   onKeyPress: handleKeyPress,
+              // }}
               variant="outlined"
               disabled
               error={errors?.total_budget?.message || ""}
@@ -647,13 +647,13 @@ function AdvertisementFilters({
                 className="mx-4 mt-8 mb-16"
                 label="Limit Viewers"
                 type="number"
-                InputProps={{
-                  inputProps: {
-                    min: 0,
-                    inputMode: 'numeric',
-                  },
-                  onKeyPress: handleKeyPress,
-                }}
+                // InputProps={{
+                //   inputProps: {
+                //     min: 0,
+                //     inputMode: 'numeric',
+                //   },
+                //   onKeyPress: handleKeyPress,
+                // }}
                 onChange={(e) => {
                   onChange(e)
                   if (e.target.value) {

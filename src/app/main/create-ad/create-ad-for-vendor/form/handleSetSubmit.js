@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 
 function handleSetSubmit(data, event, banners, selectedGender) {
     const _form = new FormData()
@@ -166,7 +167,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("captions", data?.captions);
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
-    _form.append("start_date", data?.start_date);
+    _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
     if (data?.isUpload) {
         banners?.map((item, index)=>{
             _form.append(`ad_file[${index}]`, item)

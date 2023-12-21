@@ -1,20 +1,20 @@
+import FuseLoading from "@fuse/core/FuseLoading";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Button, Step, StepLabel, Stepper } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
+import dayjs from "dayjs";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
-import { CreateFlashAdSchema } from "../schema";
-import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
-import FusePageCarded from "@fuse/core/FusePageCarded";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import FuseLoading from "@fuse/core/FuseLoading";
-import { Button, Step, StepLabel, Stepper } from "@mui/material";
-import BasicInformation from "../steps/BasicInformation";
-import Preview from "../steps/Preview";
-import dayjs from "dayjs";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
 import apiService from "src/app/services/apiService/apiService";
+import { CreateFlashAdSchema } from "../schema";
+import BasicInformation from "../steps/BasicInformation";
 import PollQuestions from "../steps/PollQuestions";
+import Preview from "../steps/Preview";
 
 const steps = [
     "Basic Information",
@@ -73,7 +73,7 @@ function FlashAdForm() {
                 setValue("captions", res?.data?.captions)
                 setValue("campaign_description", res?.data?.campaign_description)
                 if (res?.data?.start_date) {
-                    setValue("start_date", dayjs(res?.data?.start_date))
+                    setValue("start_date", dayjs(res?.data?.start_date).format("YYYY-MM-DD"))
                 }
                 if (res?.data?.end_date) {
                     setValue("end_date", dayjs(res?.data?.end_date))

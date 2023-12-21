@@ -89,13 +89,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Quantity"
                                     type="number"
                                     variant="outlined"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     onChange={(e) => {
                                         field.onChange(e);
                                         const newAmount =
@@ -128,13 +128,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                             Number(watch("action_one.qty"));
                                         setValue("action_one.amount", total_amount);
                                     }}
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     value={value}
                                     error={errors?.action_one?.rate || ""}
                                     helperText={errors?.action_one?.rate?.message || ""}
@@ -152,13 +152,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Customer Commission"
                                     type="number"
                                     variant="outlined"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -181,13 +181,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Admin Fee"
                                     type="number"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -208,13 +208,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Amount"
                                     type="number"
                                     variant="outlined"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     disabled
                                     error={errors?.action_one?.amount || ""}
                                     helperText={errors?.action_one?.amount?.message || ""}

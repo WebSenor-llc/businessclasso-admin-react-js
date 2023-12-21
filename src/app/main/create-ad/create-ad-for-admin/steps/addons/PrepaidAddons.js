@@ -46,13 +46,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
                             type="number"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             variant="outlined"
                             onChange={(e) => {
                                 field.onChange(e);
@@ -75,13 +75,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
                             type="number"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             variant="outlined"
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -107,13 +107,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Customer Commission"
                             type="number"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             variant="outlined"
                             value={value}
                             onChange={(e) => {
@@ -137,13 +137,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Admin Fee"
                             type="number"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             variant="outlined"
                             disabled
                             value={value}
@@ -161,13 +161,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             type="number"
                             variant="outlined"
                             disabled

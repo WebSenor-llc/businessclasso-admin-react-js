@@ -46,13 +46,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
                             type="number"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             variant="outlined"
                             onChange={(e) => {
                                 field.onChange(e);
@@ -78,13 +78,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Rate"
                             type="number"
                             variant="outlined"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -111,13 +111,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Customer Commission"
                             type="number"
                             variant="outlined"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
@@ -140,13 +140,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             type="number"
                             variant="outlined"
                             disabled
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             value={value}
                             error={errors?.view_ad?.admin_fee || ""}
                             helperText={errors?.view_ad?.admin_fee?.message || ""}
@@ -162,13 +162,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
-                            InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
-                                onKeyPress: handleKeyPress,
-                            }}
+                            // InputProps={{
+                            //     inputProps: {
+                            //         min: 0,
+                            //         inputMode: 'numeric',
+                            //     },
+                            //     onKeyPress: handleKeyPress,
+                            // }}
                             type="number"
                             variant="outlined"
                             disabled

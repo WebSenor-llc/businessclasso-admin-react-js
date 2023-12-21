@@ -61,6 +61,8 @@ import { Controller } from 'react-hook-form';
 import DropdownPagination from 'src/app/common/dropdown-pagination/DropdownPagination';
 import { PDFDownloadLink } from "@react-pdf/renderer"
 import GenerateQR from "../../main/create-empty-qr/list/GenerateQR"
+import { Box, lighten } from '@mui/system';
+import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 
 function ListTable(props) {
   // const dispatch = useDispatch();
@@ -105,6 +107,7 @@ const [filterData,setFilterData]=useState({
   let myTabelRef = useRef();
   const { form, handleChange, setForm } = useForm({});
   const [data, setData] = useState([]);
+  const [notificationImg, setNotificationImg] = useState(null);
   const [query, setQuery] = useState({
     rowsPerPage: 25,
     sortBy: '',
@@ -820,32 +823,23 @@ const [filterData,setFilterData]=useState({
   };
 
   const handleNotificationModalSuccess = async () => {
-    setLoading(true);
+    // setLoading(true);
     let _form = new FormData();
+    _form.append('title', form?.title ?? "");
+    _form.append('message', form?.message ?? "");
+    selected?.map((item, index)=>{
+      _form.append(`ids[${index}]`, item);
+    })
+    _form.append('image_url', notificationImg ?? "");
 
-    for (const [key, value] of Object.entries(form)) {
-      _form.append(key, value);
-    }
-    _form.append('role', role);
-    if (selected) {
-      for (let i = 0; i < selected.length; i++) {
-        if (AppConfig.apiUrl.search('staging') > 0) {
-          _form.append(`topics[${i}]`, 'T_User_ID_' + selected[i]);
-        } else {
-          _form.append(`topics[${i}]`, 'L_User_ID_' + selected[i]);
-        }
-      }
-    }
-    await ApiService.pushNotifications(_form).then((res) => {
-      if (res.code === 200) {
-        setNotificationModal(false);
-        setLoading(false);
-        setForm('');
-      } else if (res.code === 422) {
-        setLoading(false);
-        setNotificationModal(false);
-      }
-    });
+    await ApiService.sendNotifications(_form).then((response)=>{
+      store.dispatch(showMessage({message: response?.data?.message, variant: "success"}));
+    }).catch((error)=>{
+      
+      store.dispatch(showMessage({message: "Notification not sent.", variant: "error"}));
+    }).finally(()=>{
+      setNotificationModal(false);
+    })
   };
 
   function hasActionPermission(permission, permissions) {
@@ -1517,6 +1511,13 @@ const [filterData,setFilterData]=useState({
       }).finally(() =>{ setLoading(false);  setDeleteRowModal(false);})
     }
   }
+
+  const handleFileChange = (e) => {
+    if(e?.target?.files[0]){
+      const file = e?.target?.files[0];
+      setNotificationImg(file)
+    }
+  }
  
   let allData = [];
   return (
@@ -1559,6 +1560,32 @@ const [filterData,setFilterData]=useState({
                 multiline
                 rows={4}
               />
+              {notificationImg == null ? 
+              <Box
+                sx={{
+                  backgroundColor: (theme) =>
+                    theme.palette.mode === "light"
+                      ? lighten(theme.palette.background.default, 0.4)
+                      : lighten(theme.palette.background.default, 0.02),
+                }}
+                component="label"
+                htmlFor="button-file"
+                className="mt-5 productImageUpload flex items-center justify-center relative 
+                 min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
+                 shadow hover:shadow-lg"
+              >
+                <input
+                  accept={"image/*"}
+                  className="hidden"
+                  id="button-file"
+                  type="file"
+                  onChange={handleFileChange}
+                />
+                <FuseSvgIcon size={32} color="action">
+                  heroicons-outline:upload
+                </FuseSvgIcon>
+              </Box> : 
+              <img src={URL.createObjectURL(notificationImg)} alt="notification Image" className='w-auto h-[150px]' />}
             </div>
           </Formsy>
         </DialogContent>
@@ -2038,6 +2065,12 @@ const [filterData,setFilterData]=useState({
                                               primary="Add Promoter"
                                             />
                                           </MenuItem>
+                                          {props?.sendNotification && <MenuItem>
+                                            <ListItemText
+                                              onClick={pushNotification}
+                                              primary="Send Notification"
+                                            />
+                                          </MenuItem>}
                                           <MenuItem
                                             onClick={() => {
                                               setSelected([]);

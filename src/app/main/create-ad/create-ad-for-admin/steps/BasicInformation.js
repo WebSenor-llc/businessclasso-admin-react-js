@@ -45,12 +45,10 @@ function BasicInformation({
   const [modalData, setModalData] = useState({ data: "", type: "" });
   const [croppedImg, setCroppedImg] = useState([]);
   const [singleBanner, setSingleBanner] = useState([]);
-  const [bannerStyles, setBannerStyles] = useState([]);
+  const [bannerStyles, setBannerStyles] = useState();
   const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
   const cropperRef = useRef(null);
   const cropperRef1 = useRef(null);
-
-  console.log(selectedAspectRatio)
 
   const getAdvertisementType = () => {
     apiService
@@ -177,6 +175,7 @@ function BasicInformation({
       setBanners([]);
       setCroppedImg([]);
       setSingleBanner([]);
+      setBannerStyles(null);
       setValue("banners", []);
     }
   };
@@ -217,11 +216,7 @@ function BasicInformation({
     let aspectRatio = ratio?.width / ratio?.height;
     setSelectedAspectRatio(aspectRatio);
   };
-
-  const selectAspectRatio1 = () => {
-
-  }
-
+  
   let imgRes;
   const crop = (e) => {
     const { detail } = e;
@@ -229,25 +224,30 @@ function BasicInformation({
       width: Math.ceil(detail?.width),
       height: Math.ceil(detail?.height),
     };
+    setValue("ads_img_details", imgRes);
   };
 
-  const onCrop = () => {
-    const cropper = cropperRef?.current?.cropper;
-    setCroppedImg([...croppedImg, cropper?.getCroppedCanvas()?.toDataURL()]);
-    let temp = [...bannerStyles];
-    temp.push(imgRes);
-    setBannerStyles([...bannerStyles, imgRes]);
-    setValue("ads_img_details", temp);
-    setSingleBanner([]);
-  };
-
-  const onCrop1 = () => {
-    const cropper = cropperRef1?.current?.cropper;
-    setCroppedImg([...croppedImg, cropper?.getCroppedCanvas()?.toDataURL()]);
-    let temp = [...bannerStyles];
-    temp.push(imgRes);
-    setBannerStyles([...bannerStyles, imgRes]);
-    setValue("ads_img_details", temp);
+  const onCrop = (type) => {
+    let cropper = '';
+    if(type == "single"){
+      cropper =  cropperRef?.current?.cropper;
+    } else if (type == "multi"){
+      cropper =  cropperRef1?.current?.cropper;
+    }
+    let newImg = '';
+    if(bannerStyles?.width &&  bannerStyles?.height){
+      newImg = cropper?.getCroppedCanvas({
+        width: bannerStyles?.width,
+        height: bannerStyles?.height
+      })?.toDataURL();
+    } else {
+      newImg = cropper?.getCroppedCanvas()?.toDataURL();
+    }
+    setCroppedImg([...croppedImg, newImg]);
+    // let temp = [...bannerStyles];
+    // temp.push(imgRes);
+    setBannerStyles(imgRes);
+    // setValue("ads_img_details", temp);
     setSingleBanner([]);
   };
 
@@ -345,17 +345,17 @@ function BasicInformation({
           control={control}
           render={({ field: { onChange, value } }) => (
             <TextField
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 mt-8 mb-16 hidden"
               label="Ad Rate (Cost per view)"
               type="number"
               variant="outlined"
-              InputProps={{
-                inputProps: {
-                  min: 0,
-                  inputMode: "numeric",
-                },
-                onKeyPress: handleKeyPress,
-              }}
+              //InputProps={{
+              //  inputProps: {
+              //    min: 0,
+              //    inputMode: "numeric",
+              //  },
+              //  onKeyPress: handleKeyPress,
+              //}}
               onChange={(e) => {
                 onChange(e.target.value);
                 setValue("customer_commission", 0);
@@ -377,16 +377,16 @@ function BasicInformation({
           control={control}
           render={({ field: { onChange, value } }) => (
             <TextField
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 mt-8 mb-16 hidden"
               label="Customer Commission"
               type="number"
-              InputProps={{
-                inputProps: {
-                  min: 0,
-                  inputMode: "numeric",
-                },
-                onKeyPress: handleKeyPress,
-              }}
+              // InputProps={{
+              //   inputProps: {
+              //     min: 0,
+              //     inputMode: "numeric",
+              //   },
+              //   onKeyPress: handleKeyPress,
+              // }}
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
@@ -408,16 +408,16 @@ function BasicInformation({
           render={({ field }) => (
             <TextField
               {...field}
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 mt-8 mb-16 hidden"
               label="Admin Fee"
               type="number"
-              InputProps={{
-                inputProps: {
-                  min: 0,
-                  inputMode: "numeric",
-                },
-                onKeyPress: handleKeyPress,
-              }}
+              // InputProps={{
+              //   inputProps: {
+              //     min: 0,
+              //     inputMode: "numeric",
+              //   },
+              //   onKeyPress: handleKeyPress,
+              // }}
               disabled
               variant="outlined"
               error={errors?.admin_fee || ""}
@@ -607,7 +607,7 @@ function BasicInformation({
                     variant="contained"
                     className="mr-4 mt-8"
                     color="secondary"
-                    onClick={() => onCrop()}
+                    onClick={() => onCrop("single")}
                   >
                     Crop
                   </Button>
@@ -622,7 +622,7 @@ function BasicInformation({
                     <img
                       key={index}
                       src={item}
-                      className="h-auto  w-auto rounded-md ml-4"
+                      className="h-auto w-auto rounded-md ml-4 my-4"
                     />
                   );
                 })}
@@ -637,6 +637,7 @@ function BasicInformation({
                     scale={1}
                     viewMode={2}
                     crop={crop}
+                    disabled={true}
                   />
                   <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
@@ -650,7 +651,7 @@ function BasicInformation({
                               : ""
                           )}
                           key={index}
-                          onClick={() => selectAspectRatio1(ratio)}
+                          onClick={() => selectAspectRatio(ratio)}
                         >
                           {ratio?.name}
                         </Typography>
@@ -661,7 +662,7 @@ function BasicInformation({
                     variant="contained"
                     className="mr-4 mt-8"
                     color="secondary"
-                    onClick={() => onCrop1()}
+                    onClick={() => onCrop("multi")}
                   >
                     Crop
                   </Button>

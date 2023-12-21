@@ -93,13 +93,13 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 className="mx-4 mt-8 mb-16"
                 label="View Limit"
                 type="number"
-                InputProps={{
-                  inputProps: {
-                    min: 0,
-                    inputMode: 'numeric',
-                  },
-                  onKeyPress: handleKeyPress,
-                }}
+                // InputProps={{
+                //   inputProps: {
+                //     min: 0,
+                //     inputMode: 'numeric',
+                //   },
+                //   onKeyPress: handleKeyPress,
+                // }}
                 variant="outlined"
                 error={errors?.view_limit || ""}
                 helperText={errors?.view_limit?.message || ""}
@@ -180,13 +180,13 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 className="mx-4 mt-8 mb-16"
                 label="Maximum number of View Per Day limit"
                 type="number"
-                InputProps={{
-                  inputProps: {
-                    min: 0,
-                    inputMode: 'numeric',
-                  },
-                  onKeyPress: handleKeyPress,
-                }}
+                // InputProps={{
+                //   inputProps: {
+                //     min: 0,
+                //     inputMode: 'numeric',
+                //   },
+                //   onKeyPress: handleKeyPress,
+                // }}
                 variant="outlined"
                 value={value}
                 onChange={(e) => {
@@ -255,9 +255,9 @@ function RepeatAds({ control, errors, setValue, watch }) {
                 }`}
               type="number"
               variant="outlined"
-              InputProps={{
-                inputProps: { min: 0 }
-              }}
+              // InputProps={{
+              //   inputProps: { min: 0 }
+              // }}
               disabled
               error={errors?.total_days || ""}
               helperText={errors?.total_days?.message || ""}
