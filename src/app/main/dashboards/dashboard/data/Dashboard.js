@@ -1,17 +1,16 @@
 import FusePageSimple from '@fuse/core/FusePageSimple';
-import withReducer from 'app/store/withReducer';
 import { styled } from '@mui/material/styles';
 
-import DashboardStatistics from './DashboardStatistics';
-import DashboardAppHeader from '../Header/DashboardAppHeader';
-import { useEffect, useState } from 'react';
 import FuseLoading from '@fuse/core/FuseLoading';
-import apiService from 'src/app/services/apiService/apiService';
-import generateRandomColor from 'src/utils/generateRandomColor';
-import OneSignal from 'react-onesignal';
 import store from 'app/store/index';
+import { useEffect, useState } from 'react';
+import OneSignal from 'react-onesignal';
+import apiService from 'src/app/services/apiService/apiService';
 import AppConfig from 'src/utils/appConfig';
+import generateRandomColor from 'src/utils/generateRandomColor';
+import DashboardAppHeader from '../Header/DashboardAppHeader';
 import DashboardQuickPanel from './DashboardQuickPanel';
+import DashboardStatistics from './DashboardStatistics';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -29,9 +28,19 @@ function DashboardApp() {
     setLoading(true)
     apiService.getDashboardStatistics().then(res => {
       if (res?.code == 200) {
-        const tempData = []
-        for (let i = 0; i < res?.data?.length; i++) {
-          tempData.push({ ...res?.data[i], color: generateRandomColor() })
+        const tempData = {
+          top: [],
+          middle: [],
+          last: []
+        }
+        for (let i = 0; i < res?.data?.top?.length; i++) {
+          tempData['top'].push({ ...res?.data?.top[i], color: generateRandomColor() })
+        }
+        for (let i = 0; i < res?.data?.middle?.length; i++) {
+          tempData['middle'].push({ ...res?.data?.middle[i], color: generateRandomColor() })
+        }
+        for (let i = 0; i < res?.data?.last?.length; i++) {
+          tempData['last'].push({ ...res?.data?.last[i], color: generateRandomColor() })
         }
         setDashboardData(tempData)
       }

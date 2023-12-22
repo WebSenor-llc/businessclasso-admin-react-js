@@ -100,14 +100,14 @@ function SignInPage() {
       }).finally(() => setLoading(false));
   }
 
-  // if(loginAuth){
-  //   return (
-  //     <SignInAuthModal
-  //       loginAuth={loginAuth}        
-  //       setLoginAuth={setLoginAuth}
-  //     />
-  //   )
-  // }
+  if(loginAuth){
+    return (
+      <SignInAuthModal
+        loginAuth={loginAuth}        
+        setLoginAuth={setLoginAuth}
+      />
+    )
+  }
 
   return (
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">

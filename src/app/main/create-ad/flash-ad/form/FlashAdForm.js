@@ -39,6 +39,7 @@ function FlashAdForm() {
     const [adStatus, setAdStatus] = useState(null);
     const [activeStep, setActiveStep] = useState(0);
     const [banners, setBanners] = useState([]);
+    const [croppedImg, setCroppedImg] = useState([]);
     const {
         handleSubmit,
         setValue,
@@ -73,7 +74,7 @@ function FlashAdForm() {
                 setValue("captions", res?.data?.captions)
                 setValue("campaign_description", res?.data?.campaign_description)
                 if (res?.data?.start_date) {
-                    setValue("start_date", dayjs(res?.data?.start_date).format("YYYY-MM-DD"))
+                    setValue("start_date", dayjs(res?.data?.start_date))
                 }
                 if (res?.data?.end_date) {
                     setValue("end_date", dayjs(res?.data?.end_date))
@@ -169,9 +170,10 @@ function FlashAdForm() {
                     _form.append(`ad_file[${index}]`, item);
                 // }
             });
-            data?.ads_img_details?.map((item, index)=>{
-                _form.append(`ads_style[${index}]`, JSON.stringify(item));
-            })
+            // data?.ads_img_details?.map((item, index)=>{
+            //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
+            // })
+            _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
             other_platforms?.map((item, index) => {
                 _form.append(
                     `advertising_platforms[${index}][action]`,
@@ -372,6 +374,8 @@ function FlashAdForm() {
                                             banners={banners}
                                             setBanners={setBanners}
                                             watch={watch}
+                                            croppedImg={croppedImg}
+                                            setCroppedImg={setCroppedImg}
                                         />
                                     )}
 

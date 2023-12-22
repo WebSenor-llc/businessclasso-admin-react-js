@@ -1,27 +1,26 @@
 import FuseLoading from "@fuse/core/FuseLoading";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import FusePageCarded from "@fuse/core/FusePageCarded";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Step, StepLabel, Stepper } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
 import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { useForm } from "react-hook-form";
 import apiService from "src/app/services/apiService/apiService";
-import { yupResolver } from "@hookform/resolvers/yup";
 import { CreateAdForVendorSchema } from "../schema";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
-import PaymentDialog from "../steps/PaymentDialog";
-import BasicInformation from "../steps/BasicInformation";
-import AdvertisementFilters from "../steps/AdvertisementFilters";
 import AddOns from "../steps/AddOns";
+import AdvertisementFilters from "../steps/AdvertisementFilters";
+import BasicInformation from "../steps/BasicInformation";
 import Preview from "../steps/Preview";
 import RepeatAds from "../steps/RepeatAds";
-import { defaultValues } from "./defaultValues";
-import handleSetSubmit from "./handleSetSubmit";
-import handleGetValues from "./handleGetValues";
-import setAudienceQueries from "./setAudienceQueries";
 import SubmitButtons from "./SubmitButtons";
+import { defaultValues } from "./defaultValues";
+import handleGetValues from "./handleGetValues";
+import handleSetSubmit from "./handleSetSubmit";
+import setAudienceQueries from "./setAudienceQueries";
 
 const steps = [
   "Basic Information",
@@ -31,7 +30,18 @@ const steps = [
   "Preview",
 ];
 
-const meta_options = ['occupation', 'income_group', 'religion', 'gender', 'interests', "business_nature", "business_category", "business_work_category", "type_of_ownership", "type_of_registered_ownership"]
+const meta_options = [
+  "occupation",
+  "income_group",
+  "religion",
+  "gender",
+  "interests",
+  "business_nature",
+  "business_category",
+  "business_work_category",
+  "type_of_ownership",
+  "type_of_registered_ownership",
+];
 
 function CreateAdForVendor() {
   const navigate = useNavigate();
@@ -42,14 +52,22 @@ function CreateAdForVendor() {
   const [activeStep, setActiveStep] = useState(0);
   const [vendorOptions, setVendorOptions] = useState([]);
   const [banners, setBanners] = useState([]);
+  const [croppedImg, setCroppedImg] = useState([]);
   const [selectedGender, setSelectedGender] = useState([]);
   const [adData, setAdData] = useState(null);
-  const [isPartnerFilters, setIsPartnerFilters] = useState(false)
+  const [isPartnerFilters, setIsPartnerFilters] = useState(false);
   const [metaData, setMetaData] = useState({
-    interests: [], religion: [], gender: [],
-    occupation: [], income_group: [], business_nature: [], business_category: [],
-    business_work_category: [], type_of_ownership: [], type_of_registered_ownership: []
-  })
+    interests: [],
+    religion: [],
+    gender: [],
+    occupation: [],
+    income_group: [],
+    business_nature: [],
+    business_category: [],
+    business_work_category: [],
+    type_of_ownership: [],
+    type_of_registered_ownership: [],
+  });
   const {
     handleSubmit,
     setValue,
@@ -74,14 +92,18 @@ function CreateAdForVendor() {
   };
 
   const getAdvertisementType = (type) => {
-    apiService.getAdvertisementType().then(res => {
-      if (res?.code == 200) {
-        const adTypeData = res?.data?.find(item => item?.name == type && item?.minimum_amount)
-        setValue('minimum_amount', parseInt(adTypeData?.minimum_amount))
-      }
-    })
-      .catch(error => console.log(error))
-  }
+    apiService
+      .getAdvertisementType()
+      .then((res) => {
+        if (res?.code == 200) {
+          const adTypeData = res?.data?.find(
+            (item) => item?.name == type && item?.minimum_amount
+          );
+          setValue("minimum_amount", parseInt(adTypeData?.minimum_amount));
+        }
+      })
+      .catch((error) => console.log(error));
+  };
 
   const getVendorData = () => {
     setLoading(true);
@@ -114,34 +136,59 @@ function CreateAdForVendor() {
         }
         setAdData(res?.data);
         setAdStatus(res?.data?.status);
-        getAdvertisementType(res?.data?.ad_type)
-        handleGetValues(res?.data, setValue, setBanners, setSelectedGender, setIsPartnerFilters)
+        getAdvertisementType(res?.data?.ad_type);
+        handleGetValues(
+          res?.data,
+          setValue,
+          setBanners,
+          setSelectedGender,
+          setIsPartnerFilters
+        );
+        const video_thumbnail = res?.data?.thumbnail_src;
+        const tempImgArr = [];
+        res?.data?.images?.map((item) => {
+          if (item?.image_src?.includes(".mp4")) {
+            tempImgArr.push({
+              url: item?.image_src,
+              primary_key: item?.id,
+              thumbnail: video_thumbnail,
+            });
+          } else {
+            tempImgArr.push({ url: item?.image_src, primary_key: item?.id });
+          }
+        });
+        setCroppedImg(tempImgArr);
       })
       .catch((error) => console.log(error))
       .finally(() => setLoading(false));
   };
 
   const getMetaCategoryData = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
       for (const option of meta_options) {
         const res = await apiService.getMetaCategory(option);
         if (res?.data?.status === 200) {
-          const temp = []
-          res?.data?.data[0]?.childrens?.map(item => {
-            temp.push({ id: item?.id, parent_id: item?.parent_id, label: item?.name, childrens: item?.childrens })
-          })
-          temp.sort((a, b) => a?.label?.localeCompare(b?.label))
-          setMetaData(prevData => ({
+          const temp = [];
+          res?.data?.data[0]?.childrens?.map((item) => {
+            temp.push({
+              id: item?.id,
+              parent_id: item?.parent_id,
+              label: item?.name,
+              childrens: item?.childrens,
+            });
+          });
+          temp.sort((a, b) => a?.label?.localeCompare(b?.label));
+          setMetaData((prevData) => ({
             ...prevData,
-            [option]: temp
+            [option]: temp,
           }));
         }
       }
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   };
 
@@ -150,11 +197,11 @@ function CreateAdForVendor() {
     if (vendor_ad_id) {
       getAdvertisementDetails();
     }
-    getMetaCategoryData()
+    getMetaCategoryData();
   }, []);
 
   const getAudience = () => {
-    const query = setAudienceQueries(watch, selectedGender)
+    const query = setAudienceQueries(watch, selectedGender);
     apiService
       .audienceFilter(query)
       .then((res) => {
@@ -171,10 +218,14 @@ function CreateAdForVendor() {
           const total_budget =
             parseFloat(watch("commission")) * res?.data?.data;
           setValue("total_budget", total_budget);
-          setValue("user_budget", total_budget)
-          setValue("user_view_limit", res?.data?.data)
-          if (activeStep == 1 && total_budget < watch('minimum_amount')) {
-            setError('total_budget', { message: `Budget should be greater than ${watch("minimum_amount")}` })
+          setValue("user_budget", total_budget);
+          setValue("user_view_limit", res?.data?.data);
+          if (activeStep == 1 && total_budget < watch("minimum_amount")) {
+            setError("total_budget", {
+              message: `Budget should be greater than ${watch(
+                "minimum_amount"
+              )}`,
+            });
           }
         }
       })
@@ -210,7 +261,7 @@ function CreateAdForVendor() {
     watch("business_work_category"),
     watch("business_nature"),
     watch("type_of_ownership"),
-    watch("type_of_registered_ownership")
+    watch("type_of_registered_ownership"),
   ]);
 
   const onSubmit = (data, event) => {
@@ -218,7 +269,7 @@ function CreateAdForVendor() {
       handleNext();
     } else {
       setLoading(true);
-      const _form = handleSetSubmit(data, event, banners, selectedGender)
+      const _form = handleSetSubmit(data, event, banners, selectedGender);
       if (!vendor_ad_id) {
         apiService
           .createAdvertisement(_form)
@@ -227,11 +278,13 @@ function CreateAdForVendor() {
               store.dispatch(
                 showMessage({ message: res?.message, variant: "success" })
               );
-              setAdData(res?.data)
+              setAdData(res?.data);
               setAdStatus(res?.data?.status);
               navigate("/apps/advertisement/partner/list");
             }
-          }).catch((error) => console.log(error)).finally(() => setLoading(false));
+          })
+          .catch((error) => console.log(error))
+          .finally(() => setLoading(false));
       } else {
         _form.append("_method", "PUT");
         apiService
@@ -241,7 +294,7 @@ function CreateAdForVendor() {
               store.dispatch(
                 showMessage({ message: res?.message, variant: "success" })
               );
-              setAdData(res?.data)
+              setAdData(res?.data);
               setAdStatus(res?.data?.status);
               navigate("/apps/advertisement/partner/list");
             }
@@ -328,6 +381,8 @@ function CreateAdForVendor() {
                         setBanners={setBanners}
                         watch={watch}
                         getAudience={getAudience}
+                        croppedImg={croppedImg}
+                        setCroppedImg={setCroppedImg}
                       />
                     )}
 

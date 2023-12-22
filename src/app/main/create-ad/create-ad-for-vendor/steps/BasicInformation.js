@@ -3,25 +3,24 @@ import {
   Autocomplete,
   Box,
   Button,
-  TextField,
-  Typography,
-  lighten,
   FormControl,
   FormControlLabel,
   FormLabel,
   Radio,
   RadioGroup,
+  TextField,
+  Typography,
+  lighten,
 } from "@mui/material";
-import { Controller } from "react-hook-form";
-import apiService from "src/app/services/apiService/apiService";
-import React, { useEffect, useRef, useState } from "react";
-import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import { Cropper } from "react-cropper";
+import store from "app/store/index";
 import "cropperjs/dist/cropper.css";
-import VideoThumbnail from 'react-video-thumbnail';
-import clsx from "clsx";
+import React, { useEffect, useRef, useState } from "react";
+import { Cropper } from "react-cropper";
+import { Controller } from "react-hook-form";
+import VideoThumbnail from "react-video-thumbnail";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import apiService from "src/app/services/apiService/apiService";
 
 function BasicInformation({
   control,
@@ -31,14 +30,15 @@ function BasicInformation({
   watch,
   banners,
   setBanners,
-  getAudience
+  setCroppedImg,
+  croppedImg,
+  getAudience,
 }) {
-  const [adTypeOptions, setAdTypeOptions] = useState([])
+  const [adTypeOptions, setAdTypeOptions] = useState([]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
   const [storeOptions, setStoreOptions] = useState([]);
   const [filterLoading, setFilterLoading] = useState(false);
-  const [croppedImg, setCroppedImg] = useState([]);
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState();
   const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
@@ -52,7 +52,10 @@ function BasicInformation({
         if (res?.code == 200) {
           const temp = [];
           res?.data?.map((item) => {
-            temp.push({ id: item?.store[0]?.id, label: item?.store[0]?.business_name });
+            temp.push({
+              id: item?.store[0]?.id,
+              label: item?.store[0]?.business_name,
+            });
           });
           setStoreOptions(temp);
         }
@@ -61,32 +64,37 @@ function BasicInformation({
   };
 
   const getAdvertisementType = () => {
-    apiService.getAdvertisementType().then(res => {
-      if (res?.code == 200) {
-        const temp = []
-        res?.data?.map(item => {
-          temp.push({ id: item?.name, label: item?.name == "Banners" ? "Double Banners" : item?.name, minimum_amount: item?.minimum_amount })
-        })
-        setAdTypeOptions(temp)
-      }
-    })
-      .catch(error => console.log(error))
-  }
+    apiService
+      .getAdvertisementType()
+      .then((res) => {
+        if (res?.code == 200) {
+          const temp = [];
+          res?.data?.map((item) => {
+            temp.push({
+              id: item?.name,
+              label: item?.name == "Banners" ? "Double Banners" : item?.name,
+              minimum_amount: item?.minimum_amount,
+            });
+          });
+          setAdTypeOptions(temp);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
 
   const handleVendorChange = (data) => {
     getStoreData(data?.id);
   };
 
   useEffect(() => {
-    getAdvertisementType()
-  }, [])
+    getAdvertisementType();
+  }, []);
 
   const handleKeyPress = (event) => {
-    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+    if (event.key === "-" || event.key === "e" || event.key === "E") {
       event.preventDefault();
     }
   };
-
 
   const getAdRate = async (adType) => {
     await apiService
@@ -97,7 +105,7 @@ function BasicInformation({
             (item) => item?.action_type == "view"
           );
           setValue("commission", view_ad_rate?.amount);
-          setValue("view_ad.rate", view_ad_rate?.amount)
+          setValue("view_ad.rate", view_ad_rate?.amount);
 
           const share_ad_rate = res?.data?.data?.find(
             (item) => item?.action_type == "share"
@@ -115,55 +123,61 @@ function BasicInformation({
   };
 
   const handleChangeAdType = (item) => {
-    setValue('minimum_amount', item?.minimum_amount)
+    setValue("minimum_amount", item?.minimum_amount);
     setValue("ad_type", item);
     setValue("banners", []);
     setBanners([]);
     getAdRate(item?.id);
-  }
+  };
 
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
-      const adType = watch("ad_type")?.id
-      const file = e.target.files[0]
-      const sizeInBytes = file.size
-      const sizeInMb = sizeInBytes / (1024 * 1024)
-      setValue("isUpload", true)
+      const adType = watch("ad_type")?.id;
+      const file = e.target.files[0];
+      const sizeInBytes = file.size;
+      const sizeInMb = sizeInBytes / (1024 * 1024);
+      setValue("isUpload", true);
 
       if (sizeInMb > 250) {
         store.dispatch(
-          showMessage({ message: 'Banner / Video size should not greater than 250 MB', variant: 'error' })
-        )
+          showMessage({
+            message: "Banner / Video size should not greater than 250 MB",
+            variant: "error",
+          })
+        );
       } else {
-        if (adType == 'Banner') {
+        if (adType == "Banner") {
           // let temp = { ...banners }
           // temp.url = file
-          let temp = [file]
-          setBanners(temp)
-          setValue("banners", temp)
+          let temp = [{ url: file }];
+          setBanners(temp);
+          setValue("banners", temp);
         } else if (adType == "Banners") {
           let temp = [...banners];
-          temp.push(file);
-          let tempData = [file];
+          temp.push({ url: file });
+          let tempData = [{ url: file }];
           setBanners(temp);
           setSingleBanner(tempData);
           setValue("banners", temp);
         } else {
-          const videoElement = document.createElement("video")
-          videoElement.src = URL.createObjectURL(file)
+          const videoElement = document.createElement("video");
+          videoElement.src = URL.createObjectURL(file);
           videoElement.onloadedmetadata = () => {
-            const videoDuration = Math.round(videoElement.duration)
-            setValue("video_duration", videoDuration)
+            const videoDuration = Math.round(videoElement.duration);
+            setValue("video_duration", videoDuration);
             if (videoDuration < 150) {
               store.dispatch(
-                showMessage({ message: `Vidoe should be greater than 150 seconds.`, variant: 'error' })
-              )
+                showMessage({
+                  message: `Vidoe should be greater than 150 seconds.`,
+                  variant: "error",
+                })
+              );
             } else {
               // let temp = { ...banners }
               // temp.url = file
-              let temp = [file]
-              setBanners(temp)
-              setValue("banners", temp)
+              let temp = [{ url: file }];
+              setBanners(temp);
+              setValue("banners", temp);
               let videoRes = {
                 width: Math.ceil(videoElement.videoWidth),
                 height: Math.ceil(videoElement.videoHeight),
@@ -171,22 +185,23 @@ function BasicInformation({
               setValue("ads_img_details", videoRes);
             }
             URL.revokeObjectURL(videoElement.src);
-          }
+          };
         }
       }
     }
   };
 
-  const handleRemoveMedia = (banners) => {
-    if (banners?.primary_key) {
+  const handleRemoveMedia = (item, key) => {
+    if (item?.primary_key) {
       setShowDeleteModal(true);
-      setModalData({ data: banners, type: "media" });
+      setModalData({ data: item, type: "media" });
     } else {
-      setBanners([]);
-      setCroppedImg([]);
+      const updated = croppedImg?.filter((el, index) => index != key);
+      setBanners(updated);
+      setCroppedImg(updated);
       setSingleBanner([]);
       setBannerStyles(null);
-      setValue("banners", [])
+      setValue("banners", updated);
     }
   };
 
@@ -200,8 +215,12 @@ function BasicInformation({
       .deleteAdvertisementData(_form)
       .then((res) => {
         if (res?.code == 200) {
-          setBanners(null);
-          setValue("banners", { url: '', primary_key: '' })
+          const updated = watch("banners")?.filter(
+            (el) => el?.primary_key != modalData?.data?.primary_key
+          );
+          setBanners(updated);
+          setValue("banners", updated);
+          setShowDeleteModal(false);
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
           );
@@ -237,28 +256,37 @@ function BasicInformation({
   };
 
   const onCrop = (type) => {
-    let cropper = '';
-    if(type == "single"){
-      cropper =  cropperRef?.current?.cropper;
-    } else if (type == "multi"){
-      cropper =  cropperRef1?.current?.cropper;
+    let cropper = "";
+    if (type == "single") {
+      cropper = cropperRef?.current?.cropper;
+    } else if (type == "multi") {
+      cropper = cropperRef1?.current?.cropper;
     }
-    let newImg = '';
-    if(bannerStyles?.width &&  bannerStyles?.height){
-      newImg = cropper?.getCroppedCanvas({
-        width: bannerStyles?.width,
-        height: bannerStyles?.height
-      })?.toDataURL();
+    let newImg = "";
+    if (bannerStyles?.width && bannerStyles?.height) {
+      newImg = cropper
+        ?.getCroppedCanvas({
+          width: bannerStyles?.width,
+          height: bannerStyles?.height,
+        })
+        ?.toDataURL();
     } else {
       newImg = cropper?.getCroppedCanvas()?.toDataURL();
     }
-    setCroppedImg([...croppedImg, newImg]);
-    // let temp = [...bannerStyles];
-    // temp.push(imgRes);
-    if(croppedImg?.length == 0){
+
+    fetch(newImg)
+      .then((res) => res.blob())
+      .then((blob) => {
+        newImg = new File([blob], "File name", {
+          type: "image/png",
+        });
+        setCroppedImg([...croppedImg, { url: newImg }]);
+        setBanners([...croppedImg, { url: newImg }]);
+        setValue("banners", [...croppedImg, { url: newImg }]);
+      });
+    if (croppedImg?.length == 0) {
       setBannerStyles(imgRes);
     }
-    // setValue("ads_img_details", temp);
     setSingleBanner([]);
   };
 
@@ -271,9 +299,7 @@ function BasicInformation({
         content={"Are you sure you want to delete this?"}
         actions={
           <>
-            <Button onClick={() => setShowDeleteModal(false)}>
-              No
-            </Button>
+            <Button onClick={() => setShowDeleteModal(false)}>No</Button>
             <Button
               disabled={filterLoading ? true : false}
               onClick={handleDeleteFilters}
@@ -345,8 +371,8 @@ function BasicInformation({
               <Autocomplete
                 onChange={(event, item) => {
                   onChange(item);
-                  handleChangeAdType(item)
-                  getAudience()
+                  handleChangeAdType(item);
+                  getAudience();
                 }}
                 value={value}
                 options={adTypeOptions}
@@ -361,7 +387,6 @@ function BasicInformation({
               />
             )}
           />
-
         </div>
 
         <Controller
@@ -397,7 +422,7 @@ function BasicInformation({
         />
       </div>
 
-      {watch("ad_type")?.id == 'Video' && (
+      {watch("ad_type")?.id == "Video" && (
         <div className="text-gray-800 mx-4">
           <Typography className="font-medium">
             Video(size/type): 250mb/.mp4
@@ -406,7 +431,12 @@ function BasicInformation({
             Video Duration: {watch("video_duration")} seconds
           </Typography>
           <Typography className="font-medium mt-2">
-            Rate: ₹{watch("commission") ? watch("video_duration") * watch("commission") : ""} per view @ ₹{watch("commission") ? watch("commission") : 0} per second.
+            Rate: ₹
+            {watch("commission")
+              ? watch("video_duration") * watch("commission")
+              : ""}{" "}
+            per view @ ₹{watch("commission") ? watch("commission") : 0} per
+            second.
           </Typography>
         </div>
       )}
@@ -421,18 +451,18 @@ function BasicInformation({
               className="mx-4 mt-8 mb-16"
               label="Customer Commission"
               type="number"
-
               variant="outlined"
               onChange={(e) => {
                 onChange(e.target.value);
-                const admin_fee = parseInt(watch("commission")) - parseInt(e.target.value) || 0
+                const admin_fee =
+                  parseInt(watch("commission")) - parseInt(e.target.value) || 0;
                 setValue("admin_fee", admin_fee);
               }}
               value={value}
               InputProps={{
                 inputProps: {
                   min: 0,
-                  inputMode: 'numeric',
+                  inputMode: "numeric",
                 },
                 onKeyPress: handleKeyPress,
               }}
@@ -455,7 +485,7 @@ function BasicInformation({
               InputProps={{
                 inputProps: {
                   min: 0,
-                  inputMode: 'numeric',
+                  inputMode: "numeric",
                 },
                 onKeyPress: handleKeyPress,
               }}
@@ -519,10 +549,12 @@ function BasicInformation({
         />
       </div>
 
-      {watch("ad_type")?.id == 'Banners' && (
+      {watch("ad_type")?.id == "Banners" && (
         <div className="mt-5">
           <FormControl>
-            <FormLabel id="demo-row-radio-buttons-group-label">Select your banner dimension</FormLabel>
+            <FormLabel id="demo-row-radio-buttons-group-label">
+              Select your banner dimension
+            </FormLabel>
             <RadioGroup
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
@@ -530,8 +562,16 @@ function BasicInformation({
               onChange={(e) => setValue("ads_size", e.target.value)}
               value={watch("ads_size")}
             >
-              <FormControlLabel value="Horizontal" control={<Radio />} label="Horizontal" />
-              <FormControlLabel value="Vertical" control={<Radio />} label="Vertical" />
+              <FormControlLabel
+                value="Horizontal"
+                control={<Radio />}
+                label="Horizontal"
+              />
+              <FormControlLabel
+                value="Vertical"
+                control={<Radio />}
+                label="Vertical"
+              />
             </RadioGroup>
           </FormControl>
         </div>
@@ -539,86 +579,118 @@ function BasicInformation({
 
       {watch("ad_type")?.id &&
         (watch("ad_type")?.id == "Banners"
-          ? banners?.length >= 0
+          ? banners?.length < 2
           : banners?.length == 0) && (
-        <Box
-          sx={{
-            backgroundColor: (theme) =>
-              theme.palette.mode === "light"
-                ? lighten(theme.palette.background.default, 0.4)
-                : lighten(theme.palette.background.default, 0.02),
-          }}
-          component="label"
-          htmlFor="button-file"
-          className="mt-5 productImageUpload flex items-center justify-center relative 
+          <Box
+            sx={{
+              backgroundColor: (theme) =>
+                theme.palette.mode === "light"
+                  ? lighten(theme.palette.background.default, 0.4)
+                  : lighten(theme.palette.background.default, 0.02),
+            }}
+            component="label"
+            htmlFor="button-file"
+            className="mt-5 productImageUpload flex items-center justify-center relative 
              min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
              shadow hover:shadow-lg"
-        >
-          <input
-            accept={
-              watch("ad_type")?.id !== "Video"
-                ? "image/*"
-                : "video/mp4,video/x-m4v,video/*"
-            }
-            className="hidden"
-            id="button-file"
-            type="file"
-            onChange={handleFileChange}
-          />
-          <FuseSvgIcon size={32} color="action">
-            heroicons-outline:upload
-          </FuseSvgIcon>
-        </Box>
-      )}
+          >
+            <input
+              accept={
+                watch("ad_type")?.id !== "Video"
+                  ? "image/*"
+                  : "video/mp4,video/x-m4v,video/*"
+              }
+              className="hidden"
+              id="button-file"
+              type="file"
+              onChange={handleFileChange}
+            />
+            <FuseSvgIcon size={32} color="action">
+              heroicons-outline:upload
+            </FuseSvgIcon>
+          </Box>
+        )}
 
       <div>
-        {banners?.length > 0 && (
-          watch("ad_type")?.id == 'Video' ? (
+        {banners?.length > 0 &&
+          (watch("ad_type")?.id == "Video" ? (
             <div className="w-[400px] h-[250px]">
-            <VideoThumbnail
-              videoUrl={URL.createObjectURL(banners?.[0])}
-              thumbnailHandler={thumbnail => {
-                fetch(thumbnail)
-                  .then(res => res.blob())
-                  .then(blob => {
-                    const file = new File([blob], "File name",{ type: "image/png" })
-                    setValue('ad_video_thumbnail', file);
-                  })
-              }}
-              snapshotAtTime={6}
-            />
+              {croppedImg?.[0]?.primary_key ? (
+                <img
+                  src={croppedImg?.[0]?.thumbnail}
+                  className="h-auto  w-auto rounded-md ml-4"
+                  alt="video thumbnail"
+                />
+              ) : (
+                <VideoThumbnail
+                  videoUrl={URL.createObjectURL(banners?.[0]?.url)}
+                  thumbnailHandler={(thumbnail) => {
+                    fetch(thumbnail)
+                      .then((res) => res.blob())
+                      .then((blob) => {
+                        const file = new File([blob], "File name", {
+                          type: "image/png",
+                        });
+                        setValue("ad_video_thumbnail", file);
+                      });
+                  }}
+                  snapshotAtTime={6}
+                />
+              )}
             </div>
           ) : watch("ad_type")?.id == "Banner" ? (
             <>
               {croppedImg?.length > 0 ? (
                 croppedImg?.map((item, index) => {
                   return (
-                    <img
-                      key={index}
-                      src={item}
-                      className="h-auto  w-auto rounded-md ml-4"
-                    />
+                    <div>
+                      <img
+                        key={index}
+                        src={
+                          item?.primary_key
+                            ? item?.url
+                            : URL.createObjectURL(item?.url)
+                        }
+                        className="h-auto  w-auto rounded-md ml-4"
+                      />
+                      <Button
+                        variant="contained"
+                        className="mr-4 mt-8"
+                        color="secondary"
+                        onClick={() => handleRemoveMedia(item, index)}
+                      >
+                        Remove
+                      </Button>
+                    </div>
                   );
                 })
               ) : (
                 <>
                   <Cropper
                     ref={cropperRef}
-                    src={URL.createObjectURL(banners?.[0])}
+                    src={
+                      banners?.[0]?.primary_key
+                        ? banners?.[0]?.url
+                        : URL.createObjectURL(banners?.[0]?.url)
+                    }
                     style={{ height: 400, width: "100%" }}
-                    aspectRatio={selectedAspectRatio}
+                    //aspectRatio={selectedAspectRatio}
+                    initialAspectRatio={selectedAspectRatio}
                     guides={true}
                     scale={1}
                     viewMode={2}
                     crop={crop}
                   />
-                  <div className="mt-4">
+                  {/* <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
                     <div className="flex gap-3 my-4">
                       {aspectRatios?.map((ratio, index) => (
                         <Typography
-                          className={clsx("mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
-                            selectedAspectRatio == ratio?.width / ratio?.height ? "bg-[#595959] text-white" : ""
+                          className={clsx(
+                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                            selectedAspectRatio == ratio?.width / ratio?.height
+                              ? "bg-[#595959] text-white"
+                              : ""
                           )}
                           key={index}
                           onClick={() => selectAspectRatio(ratio)}
@@ -627,8 +699,13 @@ function BasicInformation({
                         </Typography>
                       ))}
                     </div>
-                  </div>
-                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop("single")}>
+                  </div> */}
+                  <Button
+                    variant="contained"
+                    className="mr-4 mt-8"
+                    color="secondary"
+                    onClick={() => onCrop("single")}
+                  >
                     Crop
                   </Button>
                 </>
@@ -639,33 +716,54 @@ function BasicInformation({
               {croppedImg?.length > 0 &&
                 croppedImg?.map((item, index) => {
                   return (
-                    <img
-                      key={index}
-                      src={item}
-                      className="h-auto  w-auto rounded-md ml-4 my-4"
-                    />
+                    <div>
+                      <img
+                        key={index}
+                        src={
+                          item?.primary_key
+                            ? item?.url
+                            : URL.createObjectURL(item?.url)
+                        }
+                        className="h-auto w-auto rounded-md ml-4 my-4"
+                      />
+                      <Button
+                        variant="contained"
+                        className="mr-4 mt-8"
+                        color="secondary"
+                        onClick={() => handleRemoveMedia(item, index)}
+                      >
+                        Remove
+                      </Button>
+                    </div>
                   );
                 })}
               {singleBanner?.length > 0 && (
                 <>
                   <Cropper
                     ref={cropperRef1}
-                    src={URL.createObjectURL(singleBanner?.[0])}
+                    src={
+                      singleBanner?.[0]?.url &&
+                      URL.createObjectURL(singleBanner?.[0]?.url)
+                    }
                     style={{ height: 400, width: "100%" }}
-                    aspectRatio={selectedAspectRatio}
+                    //aspectRatio={selectedAspectRatio}
                     guides={true}
                     scale={1}
                     viewMode={2}
                     crop={crop}
                     disabled={true}
+                    cropBoxResizable={croppedImg?.length > 0 ? false : true}
                   />
-                  <div className="mt-4">
+                  {/* <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
                     <div className="flex gap-3 my-4">
                       {aspectRatios?.map((ratio, index) => (
                         <Typography
-                          className={clsx("mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
-                            selectedAspectRatio == ratio?.width / ratio?.height ? "bg-[#595959] text-white" : ""
+                          className={clsx(
+                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                            selectedAspectRatio == ratio?.width / ratio?.height
+                              ? "bg-[#595959] text-white"
+                              : ""
                           )}
                           key={index}
                           onClick={() => selectAspectRatio(ratio)}
@@ -674,31 +772,24 @@ function BasicInformation({
                         </Typography>
                       ))}
                     </div>
-                  </div>
-                  <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop("multi")}>
+                  </div> */}
+                  <Button
+                    variant="contained"
+                    className="mr-4 mt-8"
+                    color="secondary"
+                    onClick={() => onCrop("multi")}
+                  >
                     Crop
                   </Button>
                 </>
               )}
             </>
-          )
-        )}
-
-        {banners?.length > 0 && (
-          <Button
-            variant="contained"
-            className="mt-8"
-            color="secondary"
-            onClick={() => handleRemoveMedia(banners)}
-          >
-            Remove
-          </Button>
-        )}
+          ))}
       </div>
 
-      {errors?.banners?.url && !banners?.url && (
+      {errors?.banners && !banners?.length && (
         <Typography className="mt-2 text-sm text-red-600">
-          {errors?.banners?.url?.message}
+          {errors?.banners?.message}
         </Typography>
       )}
     </React.Fragment>

@@ -2628,6 +2628,18 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  verifySecretKey = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post(`secret-code`, data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   sendNotifications = (data) => {
     return new Promise((resolve, reject) => {
       http.post(`send-notifications`, data).then((response) => {

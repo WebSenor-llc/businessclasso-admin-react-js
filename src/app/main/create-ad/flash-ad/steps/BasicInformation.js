@@ -1,21 +1,21 @@
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
+import CancelIcon from "@mui/icons-material/Cancel";
 import { Autocomplete, Box, Button, Checkbox, CircularProgress, FormControlLabel, FormGroup, TextField, Typography, lighten } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
+import "cropperjs/dist/cropper.css";
 import dayjs from "dayjs";
 import React, { useRef, useState } from "react";
+import { Cropper } from "react-cropper";
 import { Controller } from "react-hook-form";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import apiService from "src/app/services/apiService/apiService";
-import CancelIcon from "@mui/icons-material/Cancel";
 import FuseInformation from "src/app/common/information/FuseInformation";
-import { Cropper } from "react-cropper";
-import "cropperjs/dist/cropper.css";
+import apiService from "src/app/services/apiService/apiService";
 
-function BasicInformation({ control, errors, setValue, watch, banners, setBanners }) {
+function BasicInformation({ control, errors, setValue, watch, banners, setBanners, croppedImg, setCroppedImg }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [modalData, setModalData] = useState({ data: "", type: "" });
     const [loading, setLoading] = useState(false);
@@ -24,13 +24,11 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
     const [locationLoading, setLocationLoading] = useState(false);
     const [debounceTimeout, setDebounceTimeout] = useState(null);
     const [selectedLocation, setSelectedLocations] = useState(watch("selected_locations"));
-    const [croppedImg, setCroppedImg] = useState([]);
     const [singleBanner, setSingleBanner] = useState([]);
     const [bannerStyles, setBannerStyles] = useState([]);
     const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
     const cropperRef = useRef(null);
 
-    console.log(croppedImg?.length > 0)
     const handleFileChange = (e) => {
         const ratio = '1:3'
         const defaultDimention = 100
@@ -47,12 +45,12 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                     if (height >= requiredHieght && width >= requiredWidth) {
                         if (watch("ad_type")?.id == "Banners") {
                             const temp = [...banners];
-                            temp.push(file);
+                            temp.push({url: file});
                             setBanners(temp);
                             setValue("banners", temp);
                         } else {
-                            setValue("banners", [file]);
-                            setBanners([file]);
+                            setValue("banners", [{url: file}]);
+                            setBanners([{url: file}]);
                         }
                     } else {
                         alert("Note: Banner minimun dimention is 100 x 300px")
@@ -197,15 +195,25 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
           width: Math.ceil(detail?.width),
           height: Math.ceil(detail?.height),
         };
+        setValue("ads_img_details", imgRes);
       };
     
       const onCrop = () => {
         const cropper = cropperRef?.current?.cropper;
-        setCroppedImg([...croppedImg, cropper?.getCroppedCanvas()?.toDataURL()]);
-        let temp = [...bannerStyles];
-        temp.push(imgRes);
-        setBannerStyles([...bannerStyles, imgRes])
-        setValue("ads_img_details", temp);
+        const newImg = cropper?.getCroppedCanvas()?.toDataURL();
+        fetch(newImg)
+        .then((res) => res.blob())
+        .then((blob) => {
+          newImg = new File([blob], "File name", {
+            type: "image/png",
+          });
+          setCroppedImg([...croppedImg, { url: newImg }]);
+          setBanners([...croppedImg, { url: newImg }]);
+          setValue("banners", [...croppedImg, { url: newImg }]);
+        });
+        if(croppedImg?.length == 0){
+          setBannerStyles(imgRes);
+        }
         setSingleBanner([]);
       };
 
@@ -473,15 +481,15 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 <>
                                   <Cropper
                                     ref={cropperRef}
-                                    src={URL.createObjectURL(banners?.[0])}
+                                    src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
                                     style={{ height: 400, width: "100%" }}
-                                    aspectRatio={selectedAspectRatio}
+                                    //aspectRatio={selectedAspectRatio}
                                     guides={true}
                                     scale={1}
                                     viewMode={2}
                                     crop={crop}
                                   />
-                                  <div className="mt-4">
+                                  {/* <div className="mt-4">
                                     <Typography>Select Aspect Ratio:</Typography>
                                       <div className="flex gap-3 my-4">
                                         {aspectRatios?.map((ratio, index) => (
@@ -496,8 +504,8 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                           </Typography>
                                         ))}
                                       </div>
-                                    </div>
-                                    <Button variant="contained" className="mr-4 mt-8" color="secondary" onClick={() => onCrop()}>
+                                    </div> */}
+                                    <Button variant="contained" className="mr-4 mt-8 w-max" color="secondary" onClick={() => onCrop()}>
                                       Crop
                                     </Button>
                                 </>

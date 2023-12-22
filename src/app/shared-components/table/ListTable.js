@@ -2453,16 +2453,19 @@ const [filterData,setFilterData]=useState({
                                       }
                                       if (col?.vendorStore) {
                                         if (name.indexOf('[0]') < 0) {
-                                          value = n[name];
+                                          value = n?.[name];
                                         } else {
-                                          let fields = name.split('[0]');
+                                          let fields = name?.split('[0]');
 
                                           if (fields?.length === 2) {
-                                            value = n[fields[0]] ? n[fields[0]][0][fields[1]] : '';
+                                            value = n?.[fields?.[0]] ? n?.[fields?.[0]]?.[0]?.[fields?.[1]] : '';
+                                            if(value?.includes('.mp4')){
+                                              value = n?.['thumbnail_src'];
+                                            }
                                           } else if (fields?.length === 3) {
-                                            if (n[fields[0]]) {
-                                              value = n[fields[0]][fields[1]]
-                                                ? n[fields[0]][fields[1]][fields[2]]
+                                            if (n?.[fields?.[0]]) {
+                                              value = n?.[fields?.[0]]?.[fields?.[1]]
+                                                ? n?.[fields?.[0]]?.[fields?.[1]]?.[fields?.[2]]
                                                 : '';
                                             }
                                           }

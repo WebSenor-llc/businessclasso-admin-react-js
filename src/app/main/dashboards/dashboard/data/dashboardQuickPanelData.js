@@ -49,7 +49,7 @@ export const dashboard_quick_panel_data = [
   {
     title: 'Wallet Dashboard',
     path: '',
-    icon: <WalletOutlined sx={{ fontSize: 30 }} />
+    icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
     title: 'Balance Dashboard',

@@ -15,7 +15,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
       (value) => value === null || value === '' || value >= 0
     ),
   campaign_name: yup.string().required("Capmaign name is required."),
-  banners: yup.array().min(1,'Banners is required.'),
+  banners: yup.array().min(1,"Banners is required."),
   selected_locations: yup
     .array()
     .test("location", "Location is required.", function (value) {

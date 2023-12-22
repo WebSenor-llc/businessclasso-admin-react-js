@@ -14,7 +14,6 @@ import {
 } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
-import clsx from "clsx";
 import "cropperjs/dist/cropper.css";
 import React, { useEffect, useRef, useState } from "react";
 import { Cropper } from "react-cropper";
@@ -37,13 +36,14 @@ function BasicInformation({
   banners,
   setBanners,
   getValues,
+  setCroppedImg,
+  croppedImg,
   getAudience,
 }) {
   const [adTypeOptions, setAdTypeOptions] = useState([]);
   const [filterLoading, setFilterLoading] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
-  const [croppedImg, setCroppedImg] = useState([]);
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState();
   const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
@@ -117,13 +117,13 @@ function BasicInformation({
       if (adType == "Banner") {
         // let temp = { ...banners }
         // temp.url = file
-        let temp = [file];
+        let temp = [{ url: file }];
         setBanners(temp);
         setValue("banners", temp);
       } else if (adType == "Banners") {
         let temp = [...banners];
-        temp.push(file);
-        let tempData = [file];
+        temp.push({ url: file });
+        let tempData = [{ url: file }];
         setBanners(temp);
         setSingleBanner(tempData);
         setValue("banners", temp);
@@ -143,7 +143,7 @@ function BasicInformation({
           } else {
             // let temp = { ...banners }
             // temp.url = file
-            let temp = [file];
+            let temp = [{url: file}];
             setBanners(temp);
             setValue("banners", temp);
             let videoRes = [
@@ -167,16 +167,17 @@ function BasicInformation({
     }
   };
 
-  const handleRemoveMedia = (banners) => {
-    if (banners?.primary_key) {
+  const handleRemoveMedia = (item, key) => {
+    if (item?.primary_key) {
       setShowDeleteModal(true);
-      setModalData({ data: banners, type: "media" });
+      setModalData({ data: item, type: "media" });
     } else {
-      setBanners([]);
-      setCroppedImg([]);
+      const updated = croppedImg?.filter( (el,index) => index != key);
+      setBanners(updated);
+      setCroppedImg(updated);
       setSingleBanner([]);
       setBannerStyles(null);
-      setValue("banners", []);
+      setValue("banners", updated);
     }
   };
 
@@ -190,8 +191,9 @@ function BasicInformation({
       .deleteAdvertisementData(_form)
       .then((res) => {
         if (res?.code == 200) {
-          setBanners(null);
-          setValue("banners", { url: "", primary_key: "" });
+          const updated = watch("banners")?.filter((el) => el?.primary_key != modalData?.data?.primary_key)
+          setBanners(updated);
+          setValue("banners", updated);
           setShowDeleteModal(false);
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
@@ -216,7 +218,7 @@ function BasicInformation({
     let aspectRatio = ratio?.width / ratio?.height;
     setSelectedAspectRatio(aspectRatio);
   };
-  
+
   let imgRes;
   const crop = (e) => {
     const { detail } = e;
@@ -228,28 +230,35 @@ function BasicInformation({
   };
 
   const onCrop = (type) => {
-    let cropper = '';
-    if(type == "single"){
-      cropper =  cropperRef?.current?.cropper;
-    } else if (type == "multi"){
-      cropper =  cropperRef1?.current?.cropper;
+    let cropper = "";
+    if (type == "single") {
+      cropper = cropperRef?.current?.cropper;
+    } else if (type == "multi") {
+      cropper = cropperRef1?.current?.cropper;
     }
-    let newImg = '';
-    if(bannerStyles?.width &&  bannerStyles?.height){
-      newImg = cropper?.getCroppedCanvas({
-        width: bannerStyles?.width,
-        height: bannerStyles?.height
-      })?.toDataURL();
+    let newImg = "";
+    if (bannerStyles?.width && bannerStyles?.height) {
+      newImg = cropper
+        ?.getCroppedCanvas({
+          width: bannerStyles?.width,
+          height: bannerStyles?.height,
+        })
+        ?.toDataURL();
     } else {
       newImg = cropper?.getCroppedCanvas()?.toDataURL();
     }
-    setCroppedImg([...croppedImg, newImg]);
-    // let temp = [...bannerStyles];
-    // temp.push(imgRes);
-    if(croppedImg?.length == 0){
+    
+    fetch(newImg).then((res)=> res.blob()).then((blob) => {
+      newImg = new File([blob], "File name", {
+        type: "image/png",
+      });
+      setCroppedImg([...croppedImg, {url: newImg}]);
+      setBanners([...croppedImg, {url: newImg}]);
+      setValue('banners', [...croppedImg, {url: newImg}]);
+    });
+    if (croppedImg?.length == 0) {
       setBannerStyles(imgRes);
     }
-    // setValue("ads_img_details", temp);
     setSingleBanner([]);
   };
 
@@ -510,7 +519,7 @@ function BasicInformation({
 
       {watch("ad_type")?.id &&
         (watch("ad_type")?.id == "Banners"
-          ? banners?.length >= 0
+          ? (banners?.length < 2)
           : banners?.length == 0) && (
           <Box
             sx={{
@@ -546,8 +555,10 @@ function BasicInformation({
         {banners?.length > 0 &&
           (watch("ad_type")?.id == "Video" ? (
             <div className="w-[400px] h-[250px]">
+            {croppedImg?.[0]?.primary_key ? 
+              <img src={croppedImg?.[0]?.thumbnail} className="h-auto  w-auto rounded-md ml-4" alt="video thumbnail" /> :
               <VideoThumbnail
-                videoUrl={URL.createObjectURL(banners?.[0])}
+                videoUrl={URL.createObjectURL(banners?.[0]?.url)}
                 thumbnailHandler={(thumbnail) => {
                   fetch(thumbnail)
                     .then((res) => res.blob())
@@ -559,34 +570,48 @@ function BasicInformation({
                     });
                 }}
                 snapshotAtTime={6}
-              />
+              />}
             </div>
           ) : watch("ad_type")?.id == "Banner" ? (
             <>
               {croppedImg?.length > 0 ? (
                 croppedImg?.map((item, index) => {
                   return (
-                    <img
-                      key={index}
-                      src={item}
-                      className="h-auto  w-auto rounded-md ml-4"
-                    />
+                    <div>
+                      <img
+                        key={index}
+                        src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
+                        className="h-auto  w-auto rounded-md ml-4"
+                      />
+                      <Button
+                        variant="contained"
+                        className="mr-4 mt-8"
+                        color="secondary"
+                        onClick={() => handleRemoveMedia(item, index)}
+                      >
+                        Remove
+                      </Button>
+                    </div>
                   );
                 })
               ) : (
                 <>
                   <Cropper
                     ref={cropperRef}
-                    src={URL.createObjectURL(banners?.[0])}
+                    src={
+                      banners?.[0]?.primary_key
+                        ? banners?.[0]?.url
+                        : URL.createObjectURL(banners?.[0]?.url)
+                    }
                     style={{ height: 400, width: "100%" }}
-                    aspectRatio={selectedAspectRatio}
+                    //aspectRatio={selectedAspectRatio}
                     initialAspectRatio={selectedAspectRatio}
                     guides={true}
                     scale={1}
                     viewMode={2}
                     crop={crop}
                   />
-                  <div className="mt-4">
+                  {/* <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
                     <div className="flex gap-3 my-4">
                       {aspectRatios?.map((ratio, index) => (
@@ -604,7 +629,7 @@ function BasicInformation({
                         </Typography>
                       ))}
                     </div>
-                  </div>
+                  </div> */}
                   <Button
                     variant="contained"
                     className="mr-4 mt-8"
@@ -621,27 +646,38 @@ function BasicInformation({
               {croppedImg?.length > 0 &&
                 croppedImg?.map((item, index) => {
                   return (
-                    <img
-                      key={index}
-                      src={item}
-                      className="h-auto w-auto rounded-md ml-4 my-4"
-                    />
+                    <div>
+                      <img
+                        key={index}
+                        src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
+                        className="h-auto w-auto rounded-md ml-4 my-4"
+                      />
+                      <Button
+                        variant="contained"
+                        className="mr-4 mt-8"
+                        color="secondary"
+                        onClick={() => handleRemoveMedia(item, index)}
+                      >
+                        Remove
+                      </Button>
+                    </div>
                   );
                 })}
               {singleBanner?.length > 0 && (
                 <>
                   <Cropper
                     ref={cropperRef1}
-                    src={URL.createObjectURL(singleBanner?.[0])}
+                    src={singleBanner?.[0]?.url&& URL.createObjectURL(singleBanner?.[0]?.url)}
                     style={{ height: 400, width: "100%" }}
-                    aspectRatio={selectedAspectRatio}
+                    //aspectRatio={selectedAspectRatio}
                     guides={true}
                     scale={1}
                     viewMode={2}
                     crop={crop}
                     disabled={true}
+                    cropBoxResizable={croppedImg?.length > 0 ? false : true}
                   />
-                  <div className="mt-4">
+                  {/* <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
                     <div className="flex gap-3 my-4">
                       {aspectRatios?.map((ratio, index) => (
@@ -659,7 +695,7 @@ function BasicInformation({
                         </Typography>
                       ))}
                     </div>
-                  </div>
+                  </div> */}
                   <Button
                     variant="contained"
                     className="mr-4 mt-8"
@@ -672,22 +708,11 @@ function BasicInformation({
               )}
             </>
           ))}
-
-        {banners?.length > 0 && (
-          <Button
-            variant="contained"
-            color="secondary"
-            className="mt-8"
-            onClick={() => handleRemoveMedia(banners)}
-          >
-            Remove
-          </Button>
-        )}
       </div>
 
-      {errors?.banners?.url && !banners?.url && (
+      {errors?.banners && !banners?.length && (
         <Typography className="mt-2 text-sm text-red-600">
-          {errors?.banners?.url?.message}
+          {errors?.banners?.message}
         </Typography>
       )}
     </React.Fragment>

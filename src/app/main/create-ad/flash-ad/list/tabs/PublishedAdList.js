@@ -1,13 +1,12 @@
-import { Button, IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
-import ListTable from "app/shared-components/table/ListTable"
-import React, { useEffect, useState } from "react";
-import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import DialogForm from "./dialog-content/DialogForm";
-import { useNavigate } from "react-router-dom";
+import { IconButton, MenuItem, Popover } from "@mui/material";
+import ListTable from "app/shared-components/table/ListTable";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import hasActionPermission from "src/utils/hasActionPermission";
+import DialogForm from "./dialog-content/DialogForm";
 
 const cols = [
     {
@@ -19,10 +18,11 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "images.image_src",
-        align: "lef",
+        id: "images[0]image_src",
+        align: "left",
         disablePadding: false,
         label: "Banner",
+        vendorStore: true,
         sort: false,
         showInFilter: true,
         isImageSrc: true,
@@ -123,20 +123,20 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 onGetTableData={onGetTableData}
                 resource={"advertisement?status=Publish&advertisement_type=Flash"}
                 actionLength={2}
-                viewRowData={
-                    hasActionPermission("flash_advertisement_update", allPermissions) ? (
-                        <React.Fragment>
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={handleDuplicateAd}
-                            >
-                                Repeat Ad
-                            </Button>
-                        </React.Fragment>
-                    ) : ""
-                }
+                // viewRowData={
+                //     hasActionPermission("flash_advertisement_update", allPermissions) ? (
+                //         <React.Fragment>
+                //             <Button
+                //                 size="small"
+                //                 color="secondary"
+                //                 variant="contained"
+                //                 onGetProps={handleDuplicateAd}
+                //             >
+                //                 Repeat Ad
+                //             </Button>
+                //         </React.Fragment>
+                //     ) : ""
+                // }
                 editRoleAction={
                     hasActionPermission("flash_advertisement_update", allPermissions) ? (
                         <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>

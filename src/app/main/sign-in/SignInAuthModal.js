@@ -1,12 +1,45 @@
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, TextField } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
 import React, { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { useDispatch } from "react-redux";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import ApiService from "src/app/services/apiService";
+import * as yup from "yup";
+
+
+const schema = yup.object().shape({
+  secretKey: yup
+    .string()
+    .required("Secret Key is required."),
+})
+
+const defaultValues = {
+  secretKey: ""
+}
 
 const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
-  const [secretKey, setSecretKey] = useState("");
+  const dispatch = useDispatch();
+  const { control, formState, handleSubmit } = useForm({
+    mode: "onChange",
+    defaultValues,
+    resolver: yupResolver(schema),
+  });
 
-  const handleVerifySecretKey = () => {
-    setLoginAuth(false);
+  const { errors } = formState;
+
+  const handleVerifySecretKey = ({ secretKey }) => {
+    const _form = new FormData();
+    _form.append('code', secretKey);
+    ApiService.verifySecretKey(_form).then((res)=>{
+      dispatch(showMessage({message: res?.data?.message, variant: "success"}));
+      setLoginAuth(false);
+    })
+    .catch((error)=>{
+      dispatch(showMessage({message: error.message, variant: "error"}));
+      setLoginAuth(true);
+    })
   };
 
   return (
@@ -17,19 +50,32 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
         <>
           <form
             noValidate
-            className="flex flex-col justify-end w-full mt-32"
+            className="flex flex-col items-end justify-end w-full mt-32"
+            onSubmit={handleSubmit(handleVerifySecretKey)}
           >
-            <TextField
-              className="w-full"
-              type="password"
-              value={secretKey}
-              onChange={(e) => setSecretKey(e?.target?.value)}
+            <Controller
+              name="secretKey"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  className="mb-24"
+                  label="Enter Secret Key"
+                  autoFocus
+                  type="password"
+                  error={!!errors.secretKey}
+                  helperText={errors?.secretKey?.message}
+                  variant="outlined"
+                  required
+                  fullWidth
+                />
+              )}
             />
             <Button
               variant="contained"
               color="secondary"
-              disabled={secretKey == "" ? true : false}
-              onClick={handleVerifySecretKey}
+              className="w-max mt-10"
+              type="submit"
             >
               Verify
             </Button>

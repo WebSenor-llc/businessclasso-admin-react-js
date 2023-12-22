@@ -170,11 +170,15 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
     if (data?.isUpload) {
         banners?.map((item, index)=>{
-            _form.append(`ad_file[${index}]`, item)
+            _form.append(`ad_file[${index}]`, item?.url)
         })
-        data?.ads_img_details?.map((item, index)=>{
-            _form.append(`ads_style[${index}]`, JSON.stringify(item));
-        })
+        // data?.ads_img_details?.map((item, index)=>{
+        //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
+        // })
+        _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
+        if(data?.ad_type?.id == 'Video'){
+            _form.append('thumbnail', data.ad_video_thumbnail);
+        }
     }
 
     if (data?.ad_type?.id == 'Banners') {

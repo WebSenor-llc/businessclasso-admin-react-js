@@ -18,14 +18,14 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "email",
-    align: "left",
-    disablePadding: false,
-    label: "Email",
-    sort: false,
-    showInFilter: true,
-  },
+  // {
+  //   id: "email",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Email",
+  //   sort: false,
+  //   showInFilter: true,
+  // },
   {
     id: "gst_no",
     align: "left",

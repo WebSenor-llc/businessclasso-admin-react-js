@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import ListTable from "app/shared-components/table/ListTable";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@mui/material";
+import ListTable from "app/shared-components/table/ListTable";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
@@ -31,10 +31,11 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "images.image_src",
+        id: "images[0]image_src",
         align: "lef",
         disablePadding: false,
         label: "Banner",
+        vendorStore: true,
         sort: false,
         showInFilter: true,
         isImageSrc: true,

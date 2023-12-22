@@ -32,13 +32,13 @@ function Preview({ watch }) {
         <div className="rounded-md">
           {watch("ad_type")?.id == 'Video' ? (
             <video
-              src={URL.createObjectURL(banners[0])}
+              src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
               controls
               className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
             ></video>
           ) : watch("ad_type")?.id == 'Banner' ? (
             <img
-              src={URL.createObjectURL(banners[0])}
+              src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
               className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
               alt=""
             />
@@ -47,7 +47,7 @@ function Preview({ watch }) {
               return (
                 <img
                   key={index}
-                  src={URL.createObjectURL(item)}
+                  src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
                   className="h-auto max-h-[300px] md:max-h-[500px] rounded-md"
                   alt=""
                 />

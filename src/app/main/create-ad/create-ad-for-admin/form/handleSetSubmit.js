@@ -171,7 +171,7 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     _form.append("vendor_id", 1);
     if (data?.isUpload) {
         banners?.map((item, index)=>{
-            _form.append(`ad_file[${index}]`, item)
+            _form.append(`ad_file[${index}]`, item?.url)
         })
         // data?.ads_img_details?.map((item, index)=>{
         //     _form.append(`ads_style[${index}]`, JSON.stringify(item));

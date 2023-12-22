@@ -148,7 +148,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                 name="radio-buttons-group"
                                 onChange={(e) => {
                                     setValue("max_day_type", e.target.value)
-                                    setValue("total_days", "")
+                                    setValue("total_days", 0)
                                     setValue("ads_view_per_day", "")
                                     setValue("end_date", "")
                                 }}
