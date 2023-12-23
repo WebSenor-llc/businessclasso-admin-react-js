@@ -1,0 +1,107 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import ListTable from "app/shared-components/table/ListTable";
+import store from "app/store/index";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom"
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { Button } from "@mui/material"
+import { useSelector } from "react-redux";
+
+const cols = [
+    {
+        id: "name",
+        align: "left",
+        disablePadding: false,
+        label: "Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "description",
+        align: "left",
+        disablePadding: false,
+        label: "Description",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Created At",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
+];
+
+function ServiceCategoryList() {
+    const navigate = useNavigate();
+    const { user } = store.getState()
+    const [permission, setPermission] = useState(false);
+    const [tableData, setTableData] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    function pageEditProps(rowData) {
+        navigate("/apps/service-category/form/" + rowData?.id);
+    }
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Service Category"}
+                    action={"/apps/service-category/form"}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={'accounting_products_category_create'}
+                    navigateBack={() => navigate(-1)}
+                />
+            }
+            content={
+                <div className="px-6">
+                    <ListTable
+                        propsFilter={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"category?item_type=Service&store_id=" + user?.data?.selected_store_id}
+                        editRoleAction={
+                            <Button
+                                color="secondary"
+                                variant="contained"
+                                size="small"
+                                onGetProps={pageEditProps}
+                            >
+                                Edit
+                            </Button>
+                        }
+                        actionLength={2}
+                    />
+                </div>
+            }
+        />
+    )
+}
+
+export default ServiceCategoryList

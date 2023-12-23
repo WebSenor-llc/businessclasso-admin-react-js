@@ -61,6 +61,7 @@ function ProductCategoryForm() {
     const onSubmit = (data) => {
         setLoading(true);
         const _form = new FormData();
+        _form.append(`type`, "Product")
         data?.dynamicFields?.map((item, index) => {
             if (!category_id) {
                 _form.append(`category[${index}][name]`, item?.name)

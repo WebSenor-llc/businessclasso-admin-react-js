@@ -45,6 +45,8 @@ import TotalSaleConfig from "../total-sale/totalSaleConfig";
 import VendorToVendorSaleConfig from "../vendor-to-vendor-sale/vendorToVendorConfig";
 import pollsReportConfig from "../polls-report/pollsReportConfig";
 import ratingReviewConfig from "../rating-review/ratingReviewConfig";
+import ServiceCategoryConfig from "../service-category/serviceCategoryConfig";
+import ServicesConfig from "../services/servicesConfig";
 
 const appsConfigs = [
   VendorToVendorSaleConfig,
@@ -78,6 +80,8 @@ const appsConfigs = [
   MetaCategoryConfig,
   CreateAdConfig,
   AdHistoryConfig,
+  ServiceCategoryConfig,
+  ServicesConfig,
   ReportedAdConfig,
   pollsReportConfig,
   ratingReviewConfig,

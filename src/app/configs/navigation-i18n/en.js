@@ -82,6 +82,8 @@ const locale = {
   SELLCREDIT: 'Sell Credit',
   MANAGEEXPENSES: "Manage Expenses",
   "PRODUCTSCATEGORY": 'Products Category',
+  SERVICECATEGORY: "Service Category",
+  SERVICES: 'Services',
   OTHERSERVICES: "Other Services",
   MANAGEAPPSETTINGS: "Manage App Settings",
   MYCHATS: 'My Chats'

@@ -116,7 +116,7 @@ function ProductCategoryList() {
             isCheckbox={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"category?store_id=" + user?.data?.selected_store_id}
+            resource={"category?item_type=Product&store_id=" + user?.data?.selected_store_id}
             advanceSearch={searchedValue}
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
