@@ -9,6 +9,7 @@ import AssetsAnalytics from "./AssetsAnalytics";
 import { Button } from "@mui/material";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import SettleAssetsModal from "./SettleAssetsModal";
 
 const cols = [
   {
@@ -51,6 +52,15 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
+  {
+    id: "action",
+    align: "left",
+    disablePadding: false,
+    label: "Action",
+    sort: false,
+    isAction: true,
+    showInFilter: false,
+  },
 ];
 
 function MyAssetsList() {
@@ -58,14 +68,18 @@ function MyAssetsList() {
   const { user } = store.getState()
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
+  const [modalData, setModalData] = useState(null)
+  const [showModal, setShowModal] = useState(false)
   const allPermissions = useSelector(({ auth }) => auth.permissions)
+  const [isRefresh, setIsRefresh] = useState(false)
 
   const checkPermission = (childData) => {
     setPermission(childData);
   };
 
   function pageEditProps(rowData) {
-    navigate("/apps/my-assets/form/" + rowData?.id);
+    setModalData(rowData)
+    setShowModal(true)
   }
 
   const onGetTableData = (childData) => {
@@ -94,7 +108,7 @@ function MyAssetsList() {
         />
       }
       content={
-        < div className="px-6" >
+        <div className="px-6">
           <AssetsAnalytics />
 
           <ListTable
@@ -102,22 +116,30 @@ function MyAssetsList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
+            isRefresh={isRefresh}
+            resetRefresh={setIsRefresh}
             resource={"asset?store_id=" + user?.data?.selected_store_id}
-            editRoleAction={
-              hasActionPermission("accounting_assets_update", allPermissions) ? (
-                <Button
-                  size="small"
-                  variant="contained"
-                  color="secondary"
-                  onGetProps={pageEditProps}
-                >
-                  Edit
-                </Button>
-              ) : ""
+            settleLiability={
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={pageEditProps}
+              >
+                Settle Assets
+              </Button>
             }
-            actionLength={2}
           />
-        </div >
+
+          {showModal && (
+            <SettleAssetsModal
+              data={modalData}
+              showModal={showModal}
+              setShowModal={setShowModal}
+              setIsRefresh={setIsRefresh}
+            />
+          )}
+        </div>
       }
     />
   );

@@ -4,16 +4,8 @@ import { useState } from "react";
 
 const cols = [
     {
-        id: "action_type",
-        label: "Action Type",
-        align: "left",
-        disablePadding: false,
-        sort: false,
-        showInFilter: true,
-    },
-    {
-        id: "remark",
-        label: "Remark",
+        id: "created_at",
+        label: "Date",
         align: "left",
         disablePadding: false,
         sort: false,
@@ -28,6 +20,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "advertisement.campaign_name",
+        label: "Campaign Name",
+        align: "left",
+        disablePadding: false,
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "amount",
         label: "Amount",
         align: "left",
@@ -36,13 +36,13 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "created_at",
-        label: "Date",
+        id: "remark",
+        label: "Remark",
         align: "left",
         disablePadding: false,
         sort: false,
         showInFilter: true,
-    },    
+    },
 ]
 
 function AgentCommissionList({ promter_id }) {

@@ -8,6 +8,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import { useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import dayjs from "dayjs"
+import { showMessage } from "app/store/fuse/messageSlice"
 
 function OpeningBalanceForm() {
     const navigate = useNavigate()
@@ -18,7 +19,7 @@ function OpeningBalanceForm() {
 
     const getOpeningBalanceDetails = () => {
         setLoading(true)
-        apiService.getOpeningBalance(user?.data?.selected_store?.id).then(res => {
+        apiService.getOpeningBalance(user?.data?.selected_store_id).then(res => {
             if (res?.code == 200) {
                 const filteredData = res?.data?.filter(item => {
                     if (item?.ledger_type != 'Income' && item?.ledger_type != 'Expenses') {
@@ -32,9 +33,6 @@ function OpeningBalanceForm() {
     }
 
     useEffect(() => {
-        if (!user?.data?.selected_store?.kyc_status) {
-            navigate('/')
-        }
         getOpeningBalanceDetails()
     }, [])
 
@@ -49,7 +47,9 @@ function OpeningBalanceForm() {
             _payload.append(`opening_balance[${index}][migration_date]`, dayjs(item?.migration_date).format('YYYY-MM-DD'))
         })
         apiService.updateOpeningBalance(1, _payload).then(res => {
-            console.log(res)
+            if (res?.code == 200) {
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 

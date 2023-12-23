@@ -1,8 +1,8 @@
 import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Autocomplete, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
+import { Autocomplete, TextField, Typography, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio } from "@mui/material";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
@@ -15,9 +15,32 @@ import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 
+const assetsTypeOptions = [
+  { id: 'current_assets', label: 'Current assets' },
+  { id: 'non_current_assets', label: 'Non-current assets', },
+]
+
+const nonCurrentAssetsTypeOptions = [
+  { id: 'fixed_assets', label: 'Fixed assets' },
+  { id: 'non_current_investments', label: 'Non-current investments', },
+  { id: 'deferred_tax_assets_net', label: 'Deferred tax assets (Net)', },
+  { id: 'long_term_loans_and_advances', label: 'Long-term loans and advances', },
+  { id: 'other_non_current_assets', label: 'Other non-current assets', },
+]
+
+const currentAssetsTypeOptions = [
+  { id: 'current_investments', label: 'Current investments' },
+  { id: 'inventories', label: 'Inventories', },
+  { id: 'trade_receivables', label: 'Trade receivables', },
+  { id: 'cash_and_cash_equivalents', label: 'Cash and cash equivalents', },
+  { id: 'short_term_loans_and_advances', label: 'Short-term loans and advances', },
+  { id: 'other_current_assets', label: 'Other current assets', },
+]
+
 const defaultValues = {
   type: { id: "Fixed", label: "Fixed" },
-  ledger_type: { id: "", label: "" }
+  assets_type: { id: '', label: '' },
+  assets_sub_type: { id: '', label: '' }
 };
 
 function MyAssetsForm() {
@@ -25,19 +48,17 @@ function MyAssetsForm() {
   const { user } = store.getState()
   const { assets_id } = useParams();
   const [loading, setLoading] = useState(false);
-  const { handleSubmit, control, setValue, formState: { errors } } =
+  const { handleSubmit, control, setValue, clearErrors, watch, formState: { errors } } =
     useForm({
-      mode: "onChange",
-      resolver: yupResolver(AssetsSchema),
-      defaultValues,
+      mode: "onChange", resolver: yupResolver(AssetsSchema), defaultValues,
     });
 
-  const onSubmit = (data) => {
+    const onSubmit = (data) => {
     setLoading(true)
     const _form = new FormData()
     _form.append("store_id", user?.data?.selected_store_id)
     for (const key in data) {
-      if (key == 'type' || key == 'ledger_type') {
+      if (key == 'type' || key == 'assets_type' || key == 'assets_sub_type') {
         _form.append(key, data[key]?.id)
       } else if (key == 'date') {
         _form.append(key, dayjs(data[key]).format("YYYY-MM-DD"))
@@ -73,6 +94,55 @@ function MyAssetsForm() {
             <div className="p-16 sm:p-24 min-h-[80vh]">
               <div className="grid gap-10 lg:grid-cols-3 mt-6">
                 <Controller
+                  name="assets_type"
+                  defaultValue=""
+                  control={control}
+                  render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                      className="mx-4 mt-8 mb-16"
+                      onChange={(event, item) => {
+                        onChange(item || "");
+                        setValue("assets_sub_type", { id: '', label: '' })
+                      }}
+                      value={value}
+                      options={assetsTypeOptions}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Select Assets Type"
+                          error={errors?.assets_type?.id?.message || ""}
+                          helperText={errors?.assets_type?.id?.message || ""}
+                        />
+                      )}
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="assets_sub_type"
+                  defaultValue=""
+                  control={control}
+                  render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                      className="mx-4 mt-8 mb-16"
+                      onChange={(event, item) => {
+                        onChange(item || "");
+                      }}
+                      value={value}
+                      options={watch("assets_type")?.id == 'current_assets' ? currentAssetsTypeOptions : nonCurrentAssetsTypeOptions}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Select Assets Sub Type"
+                          error={errors?.assets_sub_type?.id?.message || ""}
+                          helperText={errors?.assets_sub_type?.id?.message || ""}
+                        />
+                      )}
+                    />
+                  )}
+                />
+
+                <Controller
                   name="type"
                   defaultValue=""
                   control={control}
@@ -94,35 +164,6 @@ function MyAssetsForm() {
                           label="Select Type"
                           error={errors?.type?.id?.message || ""}
                           helperText={errors?.type?.id?.message || ""}
-                        />
-                      )}
-                    />
-                  )}
-                />
-
-                <Controller
-                  name="ledger_type"
-                  defaultValue=""
-                  control={control}
-                  render={({ field: { onChange, value } }) => (
-                    <Autocomplete
-                      className="mx-4 mt-8 mb-16"
-                      onChange={(event, item) => {
-                        onChange(item || "");
-                        setValue("ledger_type", item);
-                      }}
-                      value={value}
-                      options={[
-                        { id: "Cash", label: "Cash" },
-                        { id: "Credit", label: "Credit" },
-                        { id: "Bank", label: "Bank" },
-                      ]}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          label="Ledger Type"
-                          error={errors?.ledger_type?.id?.message || ""}
-                          helperText={errors?.ledger_type?.id?.message || ""}
                         />
                       )}
                     />
@@ -220,6 +261,32 @@ function MyAssetsForm() {
                     </LocalizationProvider>
                   )}
                 />
+              </div>
+              <div>
+                <FormControl>
+                  <FormLabel component="legend">Choose Ledger Type</FormLabel>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name="row-radio-buttons-group"
+                    onChange={(e) => {
+                      clearErrors("ledger_type")
+                      setValue("ledger_type", e.target.value)
+                    }}
+                  >
+                    <FormControlLabel
+                      value={"Cash"}
+                      control={<Radio />}
+                      label={"Cash"}
+                    />
+                    <FormControlLabel
+                      value={"Bank"}
+                      control={<Radio />}
+                      label={"Bank"}
+                    />
+                  </RadioGroup>
+                </FormControl>
+                {errors?.ledger_type?.message && <Typography className="text-red-600 text-sm mt-2"> {errors?.ledger_type?.message} </Typography>}
               </div>
             </div>
           )

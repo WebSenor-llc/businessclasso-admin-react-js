@@ -879,8 +879,9 @@ const [filterData,setFilterData]=useState({
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
-    }
-    else if (type === 'edit-business') {
+    } else if (type == 'settle-liability') {
+      props?.settleLiability?.props?.onGetProps(rowData)
+    } else if (type === 'edit-business') {
       props.editBusinessAction.props.onGetProps(rowData);
     }
     else if (type === 'download-business') {
@@ -1327,6 +1328,20 @@ const [filterData,setFilterData]=useState({
 
     setTableCols(customCols);
   };
+
+  const settleLiability = (data) => {
+    return (
+      <React.Fragment>
+        {props?.settleLiability && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'settle-liability')}>
+              {props?.settleLiability}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    )
+  }
 
   const editRole = (data) => {
     // if (data?.length > 0) {
@@ -2598,6 +2613,9 @@ const [filterData,setFilterData]=useState({
                                                       <slot onClick={() => onProps(n, 'edit')}>
                                                         {props.editAction}
                                                       </slot>
+                                                    )}
+                                                    {n?.amount > 0 && (
+                                                      settleLiability(n)
                                                     )}
                                                     {props.viewAction && (
                                                       <slot onClick={() => onProps(n, 'view')}>

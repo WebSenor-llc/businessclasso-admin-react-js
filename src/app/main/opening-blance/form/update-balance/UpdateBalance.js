@@ -22,6 +22,7 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
         setLoading(true)
         const _form = new FormData()
         _form.append("_method", "PUT")
+        _form.append("type", "edit")
         _form.append("balance", newBalance)
         _form.append('migration_date', dayjs(item?.migration_date).format('YYYY-MM-DD'))
         _form.append("updated_balance", data?.new_balance)
@@ -52,8 +53,8 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                             value={editType}
                             onChange={(e) => setEditType(e.target.value)}
                         >
-                            <FormControlLabel value="incr" control={<Radio />} label="Increase" />
-                            <FormControlLabel value="dcr" control={<Radio />} label="Decrease" />
+                            <FormControlLabel value="incr" control={<Radio />} label="Add" />
+                            <FormControlLabel value="dcr" control={<Radio />} label="Less" />
                         </RadioGroup>
                     </FormControl>
 
@@ -65,7 +66,7 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                             <TextField
                                 {...field}
                                 className="my-8"
-                                label={editType == 'incr' ? "Increase By" : "Decrease by"}
+                                label={editType == 'incr' ? "Add" : "Less"}
                                 type="number"
                                 variant="outlined"
                                 error={Boolean(errors?.new_balance)}
