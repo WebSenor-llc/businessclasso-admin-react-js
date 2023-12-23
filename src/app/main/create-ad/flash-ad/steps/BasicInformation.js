@@ -200,7 +200,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
     
       const onCrop = () => {
         const cropper = cropperRef?.current?.cropper;
-        const newImg = cropper?.getCroppedCanvas()?.toDataURL();
+        let newImg = cropper?.getCroppedCanvas()?.toDataURL();
         fetch(newImg)
         .then((res) => res.blob())
         .then((blob) => {
@@ -464,7 +464,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 return (
                                     <div key={index} className="relative w-max">
                                         <img
-                                            src={item}
+                                            src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
                                             className="h-[150px] w-[300px] rounded-md ml-4"
                                         />
                                         <div

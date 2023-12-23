@@ -17,8 +17,12 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     setValue("campaign_description", data?.campaign_description || "");
     setValue("captions", data?.captions || "");
     setValue("ads_size", data?.ads_size)
-    setBanners({ url: data?.images?.image_src, primary_key: data?.images?.id, })
-    setValue("banners", { url: data?.images?.image_src, primary_key: data?.images?.id, })
+    const tempBanners = [];
+    data?.images?.map((item) => {
+      tempBanners.push({ url: item?.image_src, primary_key: item?.id });
+    });
+    setBanners(tempBanners)
+    setValue("banners", tempBanners)
 
     setValue("total_budget", data?.total_budget);
     const tempLocations = [];

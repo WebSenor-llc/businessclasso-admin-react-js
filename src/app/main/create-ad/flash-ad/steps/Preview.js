@@ -14,7 +14,7 @@ function Preview({ watch }) {
                                 {watch("ad_type")?.id == 'Banner' ? (
                                     <img
                                         src={
-                                            item?.banner_id ? item?.url : URL?.createObjectURL(item)
+                                            banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)
                                         }
                                         className="h-[200px] min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
                                         md:w-[350px] rounded-md"
@@ -23,7 +23,7 @@ function Preview({ watch }) {
                                 ) : (
                                     <video
                                         src={
-                                            item?.banner_id ? item?.url : URL?.createObjectURL(item)
+                                            banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)
                                         }
                                         className="min-w-[250px] w-[250px] md:h-[300px] md:min-[350px] 
                                         md:w-[350px] rounded-md"
