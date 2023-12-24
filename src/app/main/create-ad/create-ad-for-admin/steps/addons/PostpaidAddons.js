@@ -18,7 +18,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                     <div>
                         <Button
                             variant="contained"
-                            color="secondary"
+                           className="primary-color"
                             onClick={() => {
                                 setModalData({ data: watch("view_ad"), type: "add-on" });
                                 setShowDeleteModal(true);

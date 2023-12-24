@@ -18,7 +18,7 @@ import {Dialog,DialogActions,DialogContent,DialogTitle,AppBar,Toolbar,Typography
           },
         }}
       >
-        <AppBar position="static" elevation={1}>
+        <AppBar position="static" className="bg-primary-color" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
             {props.title}

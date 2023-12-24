@@ -199,7 +199,7 @@ function ManageCommission() {
                                     {actionType[child.id.toLowerCase()] === true &&
                                         <>
                                             <Card className="my-14">
-                                                <CardHeader title={'View'} color="primary" sx={{ fontSize: "18px" }} className="bg-[#006565] text-white text-md">
+                                                <CardHeader title={'View'} color="primary" sx={{ fontSize: "18px" }} className="primary-color  text-white text-md">
                                                 </CardHeader>
                                                 <CardContent>
                                                     <div className="grid md:grid-cols-2 grid-cols-1">
@@ -375,7 +375,7 @@ function ManageCommission() {
                                                 </CardContent>
                                             </Card>
                                             <Card className="my-14">
-                                                <CardHeader title={'Share'} color="primary" sx={{ fontSize: "18px" }} className="bg-[#006565] text-white text-md">
+                                                <CardHeader title={'Share'} color="primary" sx={{ fontSize: "18px" }} className="primary-color  text-white text-md">
                                                 </CardHeader>
                                                 <CardContent>
                                                     <div className="grid md:grid-cols-2 grid-cols-1">
@@ -597,7 +597,7 @@ function ManageCommission() {
                         <div className="grid md:grid-cols-2 gap-28 grid-cols-1  bg-grey-200 -mt-10 px-14">
                             {actionType.other_platform === true && other_platform_opt.map((item, index) => (
                                 <Card key={index} className='my-14 '>
-                                    <CardHeader title={item.label} color="primary" sx={{ fontSize: "18px" }} className="bg-[#006565] text-white text-md">
+                                    <CardHeader title={item.label} color="primary" sx={{ fontSize: "18px" }} className="primary-color  text-white text-md">
                                     </CardHeader>
                                     <CardContent>
                                         <div className="grid md:grid-cols-2 grid-cols-1">

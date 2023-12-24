@@ -17,7 +17,7 @@ function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
                     <div>
                         <Button
                             variant="contained"
-                            color="secondary"
+                            className="primary-color"
                             onClick={() => {
                                 setModalData({ data: watch("support_type"), type: "add-on" });
                                 setShowDeleteModal(true);

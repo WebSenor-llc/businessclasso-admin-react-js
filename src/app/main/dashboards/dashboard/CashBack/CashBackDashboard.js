@@ -47,7 +47,7 @@ const {t}=useTranslation('dashboard')
         loading ? (
           <FuseLoading />
         ) : (
-          <div className="w-full p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
+          <div className="w-full p-12 pt-16 bg-white h-full sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
             <CashBackAnalytics analytics={analytics} />
           </div>
         )

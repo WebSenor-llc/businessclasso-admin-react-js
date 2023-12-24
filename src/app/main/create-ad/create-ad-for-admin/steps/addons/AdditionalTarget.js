@@ -63,7 +63,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                             <div>
                                 <Button
                                     variant="contained"
-                                    color="secondary"
+                                    className="primary-color"
                                     onClick={() => {
                                         setModalData({
                                             data: watch("action_one"),

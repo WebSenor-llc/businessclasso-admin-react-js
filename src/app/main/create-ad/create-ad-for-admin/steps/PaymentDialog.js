@@ -198,7 +198,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
           </Button>
           <Button
             variant="contained"
-            color="secondary"
+          className="primary-color" 
             disabled={
               loading ||
                 parseFloat(amount) >

@@ -12,12 +12,14 @@ import _ from "@lodash";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useState } from "react";
+import EmailIcon from '@mui/icons-material/Email';
 import { useDispatch } from "react-redux";
-import { CircularProgress } from "@mui/material";
+import { CircularProgress, IconButton, InputAdornment } from "@mui/material";
 import JwtService from "src/app/services/jwtService";
 import { setUser } from "app/store/userSlice";
 import { showMessage } from "app/store/fuse/messageSlice";
 import SignInAuthModal from "./SignInAuthModal";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 /**
  * Form Validation Schema
@@ -45,6 +47,13 @@ function SignInPage() {
   const [loading, setLoading] = useState(false);
   const [loginAuth, setLoginAuth] = useState(true);
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
   const { control, formState, handleSubmit, setValue } = useForm({
     mode: "onChange",
     defaultValues,
@@ -140,6 +149,17 @@ function SignInPage() {
                   variant="outlined"
                   required
                   fullWidth
+                  InputProps={{
+                    endAdornment:(
+                      <InputAdornment position="end">
+                        <IconButton
+                          edge="end"
+                        >
+                          <EmailIcon className="text-20"/>
+                        </IconButton>
+                      </InputAdornment>
+                    )
+                  }}
                 />
               )}
             />
@@ -152,12 +172,27 @@ function SignInPage() {
                   {...field}
                   className="mb-24"
                   label="Password"
-                  type="password"
+                 
                   error={!!errors.password}
                   helperText={errors?.password?.message}
                   variant="outlined"
                   required
                   fullWidth
+                  type={showPassword?"text":"password"}
+                  InputProps={{
+                    endAdornment:(
+                      <InputAdornment position="end">
+                        <IconButton
+                          aria-label="toggle password visibility"
+                          onClick={handleClickShowPassword}
+                          onMouseDown={handleMouseDownPassword}
+                          edge="end"
+                        >
+                         {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
+                        </IconButton>
+                      </InputAdornment>
+                    )
+                  }}
                 />
               )}
             />

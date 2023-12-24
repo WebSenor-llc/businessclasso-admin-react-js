@@ -34,9 +34,9 @@ function AdjustFontSize(props) {
   };
 
   useEffect(() => {
-    if (window.innerWidth >= 1024 && window.innerWidth < 1280) {
-      setFontSize(0.8);
-      changeHtmlFontSize(0.8)
+    if (window.innerWidth >= 1024 && window.innerWidth < 1750) {
+      setFontSize(1);
+      changeHtmlFontSize(1)
     }
   }, [])
 

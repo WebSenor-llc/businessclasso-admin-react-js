@@ -18,7 +18,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                     <div>
                         <Button
                             variant="contained"
-                            color="secondary"
+                            className="primary-color"
                             onClick={() => {
                                 setModalData({ data: watch("share_ad"), type: "add-on" });
                                 setShowDeleteModal(true);

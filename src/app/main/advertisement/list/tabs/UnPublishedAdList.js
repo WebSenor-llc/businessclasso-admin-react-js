@@ -104,7 +104,7 @@ function UnpublishedAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
             editRoleAction={
                 <Button
                     size="small"
-                    color="secondary"
+                    className="primary-color"
                     variant="contained"
                     onGetProps={pageEditProps}
                 >
@@ -115,7 +115,7 @@ function UnpublishedAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                 <React.Fragment>
                     <Button
                         size="small"
-                        color="secondary"
+                        className="primary-color"
                         variant="contained"
                         onGetProps={handleDuplicateAd}
                     >

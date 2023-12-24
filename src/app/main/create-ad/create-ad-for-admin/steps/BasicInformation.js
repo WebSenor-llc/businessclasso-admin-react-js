@@ -586,7 +586,7 @@ function BasicInformation({
                       <Button
                         variant="contained"
                         className="mr-4 mt-8"
-                        color="secondary"
+                        className="primary-color"
                         onClick={() => handleRemoveMedia(item, index)}
                       >
                         Remove
@@ -633,7 +633,7 @@ function BasicInformation({
                   <Button
                     variant="contained"
                     className="mr-4 mt-8"
-                    color="secondary"
+                    className="primary-color"
                     onClick={() => onCrop("single")}
                   >
                     Crop
@@ -655,7 +655,7 @@ function BasicInformation({
                       <Button
                         variant="contained"
                         className="mr-4 mt-8"
-                        color="secondary"
+                        className="primary-color"
                         onClick={() => handleRemoveMedia(item, index)}
                       >
                         Remove
@@ -699,7 +699,7 @@ function BasicInformation({
                   <Button
                     variant="contained"
                     className="mr-4 mt-8"
-                    color="secondary"
+                    className="primary-color"
                     onClick={() => onCrop("multi")}
                   >
                     Crop

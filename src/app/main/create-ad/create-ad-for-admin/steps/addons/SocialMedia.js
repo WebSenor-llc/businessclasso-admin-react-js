@@ -104,7 +104,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             <div>
                                 <Button
                                     variant="contained"
-                                    color="secondary"
+                                    className="primary-color"
                                     onClick={() => {
                                         setModalData({
                                             data: watch("action_two"),
@@ -294,7 +294,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             <div>
                                 <Button
                                     variant="contained"
-                                    color="secondary"
+                                    className="primary-color"
                                     onClick={() => {
                                         setModalData({
                                             data: watch("action_three"),

@@ -129,7 +129,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                         <React.Fragment>
                             <Button
                                 size="small"
-                                color="secondary"
+                                className="primary-color"
                                 variant="contained"
                                 onGetProps={handleDuplicateAd}
                             >

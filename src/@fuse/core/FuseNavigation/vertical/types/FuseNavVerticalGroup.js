@@ -61,12 +61,12 @@ function FuseNavVerticalGroup(props) {
           disabled={item.disabled}
         >
           <ListItemText
-            className="fuse-list-subheader-text"
+            className="fuse-list-subheader-text text-title"
             sx={{
               margin: 0,
               '& > .MuiListItemText-primary': {
                 fontSize: 12,
-                color: 'secondary.light',
+                // color:'red',
                 fontWeight: 600,
                 textTransform: 'uppercase',
                 letterSpacing: '.05em',

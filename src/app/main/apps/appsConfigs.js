@@ -49,6 +49,7 @@ import ServiceCategoryConfig from "../service-category/serviceCategoryConfig";
 import ServicesConfig from "../services/servicesConfig";
 import LiabilityManagementConfig from "../liability-management/liabilityManagementConfig";
 import IncomeManagementConfig from "../income-management/incomeManagementConfig";
+import CMSConfig from "./cms/CmsConfig";
 
 const appsConfigs = [
   VendorToVendorSaleConfig,
@@ -101,7 +102,8 @@ const appsConfigs = [
   CommissionConfig,
   ExpensesConfig,
   PaymentConfig,
-  ActiveUserConfig
+  ActiveUserConfig,
+  CMSConfig
 ];
 
 export default appsConfigs;

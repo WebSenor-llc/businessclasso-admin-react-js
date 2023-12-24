@@ -52,9 +52,9 @@ function CommonFormHeader(props) {
       {!props?.hideSaveButton && (
         <div>
           <Button
-            className="whitespace-nowrap mx-4"
+            className="whitespace-nowrap mx-4 primary-color"
             variant="contained"
-            color="secondary"
+           
             onClick={props?.handleSubmit}
             type="submit"
             disabled={props?.disabled ? true : false}

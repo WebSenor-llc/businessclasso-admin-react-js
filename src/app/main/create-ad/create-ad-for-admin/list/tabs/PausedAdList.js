@@ -127,7 +127,7 @@ function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
                     hasActionPermission("admin_advertisement_update", allPermissions) ? (
                         <Button
                             size="small"
-                            color="secondary"
+                            className="primary-color"
                             variant="contained"
                             onGetProps={pageEditProps}
                         >
@@ -157,7 +157,7 @@ function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
                             </Button>
                             <Button
                                 size="small"
-                                color="secondary"
+                                className="primary-color"
                                 variant="contained"
                                 onClick={handleResumeAd}
                                 disabled={Boolean(loading)}

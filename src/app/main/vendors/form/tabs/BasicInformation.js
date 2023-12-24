@@ -1,10 +1,17 @@
-import { Autocomplete, TextField } from "@mui/material";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { Autocomplete, IconButton, InputAdornment, TextField } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { useState } from "react";
 import { Controller } from "react-hook-form";
 
 function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
+    const [showPassword, setShowPassword] = useState(false);
+    const [cshowPassword, setCShowPassword] = useState(false);
+    const handleClickShowPassword = () => setShowPassword((show) => !show);
+  
+    
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
           event.preventDefault();
@@ -119,10 +126,24 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            type="password"
                             label="Password"
                             error={errors?.password?.message || ""}
                             helperText={errors?.password?.message || ""}
+                            type={showPassword?"text":"password"}
+                            InputProps={{
+                              endAdornment:(
+                                <InputAdornment position="end">
+                                  <IconButton
+                                    aria-label="toggle password visibility"
+                                    onClick={handleClickShowPassword}
+                                    onMouseDown={(e)=>e.preventDefault()}
+                                    edge="end"
+                                  >
+                                   {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
+                                  </IconButton>
+                                </InputAdornment>
+                              )
+                            }}
                         />
                     )}
                 />
@@ -137,10 +158,24 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            type="password"
                             label="Password Confirmation"
                             error={errors?.password_confirmation?.message || ""}
                             helperText={errors?.password_confirmation?.message || ""}
+                            type={cshowPassword?"text":"password"}
+                            InputProps={{
+                              endAdornment:(
+                                <InputAdornment position="end">
+                                  <IconButton
+                                    aria-label="toggle password visibility"
+                                    onClick={()=>{setCShowPassword(!cshowPassword)}}
+                                    onMouseDown={(e)=>e.preventDefault()}
+                                    edge="end"
+                                  >
+                                   {cshowPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
+                                  </IconButton>
+                                </InputAdornment>
+                              )
+                            }}
                         />
                     )}
                 />

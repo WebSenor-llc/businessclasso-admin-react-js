@@ -2,7 +2,7 @@ import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
-import { Tab, Tabs, } from "@mui/material";
+import { Tab, Tabs } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import Formsy from "formsy-react";
@@ -25,7 +25,7 @@ import clsx from "clsx";
 const defaultValues = {
   status: { id: "Active", label: "Active" },
   area: { id: "", label: "" },
-}
+};
 
 function CustomerForm() {
   const navigate = useNavigate();
@@ -39,16 +39,20 @@ function CustomerForm() {
   const [tabValue, setTabValue] = useState(0);
   const [link, setlink] = useState();
   const [imageFile, setImageFile] = useState();
-  const [areaOptions, setAreaOptions] = useState([])
+  const [areaOptions, setAreaOptions] = useState([]);
   const [isUpload, setIsUpload] = useState(false);
   const [debounceTimeout, setDebounceTimeout] = useState(null);
   const {
-    control, handleSubmit, setValue,
-    watch, formState: { errors } } = useForm({
-      mode: "onChange",
-      defaultValues,
-      resolver: yupResolver(CustomerSchema)
-    })
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm({
+    mode: "onChange",
+    defaultValues,
+    resolver: yupResolver(CustomerSchema),
+  });
 
   const getCustomerDetails = (id) => {
     setLoading(true);
@@ -56,17 +60,22 @@ function CustomerForm() {
       .getCustomerByID(id)
       .then((res) => {
         if (!res) {
-          setNoDataFound(true)
+          setNoDataFound(true);
         }
         if (res?.address?.pincode) {
           fetchLocations(res?.address?.pincode);
         }
-        setValue("name", res?.name)
-        setValue("username", res?.username)
-        setValue("email", res?.email)
-        setValue("mobile", res?.mobile)
-        setValue('area', res?.address !== null && res?.address?.area !== null ? { id: res?.address?.area, label: res?.address?.area } : "")
-        setValue("status", { id: res?.status, label: res?.status })
+        setValue("name", res?.name);
+        setValue("username", res?.username);
+        setValue("email", res?.email);
+        setValue("mobile", res?.mobile);
+        setValue(
+          "area",
+          res?.address !== null && res?.address?.area !== null
+            ? { id: res?.address?.area, label: res?.address?.area }
+            : ""
+        );
+        setValue("status", { id: res?.status, label: res?.status });
         setValue("pincode", res?.address?.pincode || "");
         setValue("country", res?.address?.country || "");
         setValue("state", res?.address?.state || "");
@@ -76,29 +85,39 @@ function CustomerForm() {
         setValue("ward_no", res?.address?.ward_no || "");
         setValue("sector", res?.address?.sector || "");
         setValue("shop_no", res?.address?.shop_no || "");
-        setValue('street_name', res?.address?.street_name || "");
+        setValue("street_name", res?.address?.street_name || "");
         setValue("street_no", res?.address?.street_no || "");
-        setValue("bank_name", res?.bank_detail?.bank_name)
-        setValue("account_number", res?.bank_detail?.account_number)
-        setValue('occupation', res?.occupation !== null ? { id: res?.occupation, label: res?.occupation } : "")
-        setValue('religion', res?.religion !== null ? { id: res?.religion, label: res?.religion } : "")
-        setValue("account_holder_name", res?.bank_detail?.account_holder_name)
-        setValue("ifsc_code", res?.bank_detail?.ifsc_code)
-        setValue("pancard_no", res?.pancard_no)
-        setValue("aadhar_no", res?.aadhar_no)
+        setValue("bank_name", res?.bank_detail?.bank_name);
+        setValue("account_number", res?.bank_detail?.account_number);
+        setValue(
+          "occupation",
+          res?.occupation !== null
+            ? { id: res?.occupation, label: res?.occupation }
+            : ""
+        );
+        setValue(
+          "religion",
+          res?.religion !== null
+            ? { id: res?.religion, label: res?.religion }
+            : ""
+        );
+        setValue("account_holder_name", res?.bank_detail?.account_holder_name);
+        setValue("ifsc_code", res?.bank_detail?.ifsc_code);
+        setValue("pancard_no", res?.pancard_no);
+        setValue("aadhar_no", res?.aadhar_no);
         if (res?.dob) {
-          setValue("dob", dayjs(res?.dob))
+          setValue("dob", dayjs(res?.dob));
         }
         setlink(res.profile_src);
       })
-      .catch(error => console.log(error))
+      .catch((error) => console.log(error))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     if (customer_id) {
       getCustomerDetails(customer_id);
-      setValue("customer_id", customer_id)
+      setValue("customer_id", customer_id);
     }
     getMetadata();
   }, []);
@@ -133,85 +152,104 @@ function CustomerForm() {
   };
 
   const fetchLocations = (query) => {
-    apiService.getAddressByPincode(query).then(res => {
-      if (res?.code == 200) {
-        const temp = []
-        res?.data[0]?.PostOffice?.map(item => {
-          temp.push({ id: item?.Name, label: item?.Name, data: item })
-        })
+    apiService
+      .getAddressByPincode(query)
+      .then((res) => {
+        if (res?.code == 200) {
+          const temp = [];
+          res?.data[0]?.PostOffice?.map((item) => {
+            temp.push({ id: item?.Name, label: item?.Name, data: item });
+          });
 
-        setAreaOptions(temp)
-      }
-    }).catch(error => console.log(error))
-  }
+          setAreaOptions(temp);
+        }
+      })
+      .catch((error) => console.log(error));
+  };
 
   const getMetadata = async () => {
     try {
-      for (const option of ['religion', 'occupation']) {
+      for (const option of ["religion", "occupation"]) {
         const res = await apiService.getMetaCategory(option);
         if (res?.data?.status === 200) {
-          const temp = []
-          res?.data?.data[0]?.childrens?.map(item => {
-            temp.push({ id: item?.id, parent_id: item?.parent_id, label: item?.name, childrens: item?.childrens })
-          })
-          temp.sort((a, b) => a?.label?.localeCompare(b?.label))
-          setMetaData(prevData => ({
+          const temp = [];
+          res?.data?.data[0]?.childrens?.map((item) => {
+            temp.push({
+              id: item?.id,
+              parent_id: item?.parent_id,
+              label: item?.name,
+              childrens: item?.childrens,
+            });
+          });
+          temp.sort((a, b) => a?.label?.localeCompare(b?.label));
+          setMetaData((prevData) => ({
             ...prevData,
-            [option]: temp
+            [option]: temp,
           }));
         }
       }
     } catch (error) {
       console.log(error);
     }
-  }
+  };
   const handleSelectArea = (data) => {
-    setValue("state", data?.data?.State)
-    setValue("city", data?.data?.District)
-    setValue("country", data?.data?.Country)
-  }
+    setValue("state", data?.data?.State);
+    setValue("city", data?.data?.District);
+    setValue("country", data?.data?.Country);
+  };
 
   function onSubmit(data) {
-    setLoading(true)
-    const _form = new FormData()
+    setLoading(true);
+    const _form = new FormData();
     _form.append("whatsapp_mobile", data?.mobile);
 
     for (const key in data) {
-      if (key == 'status' || key == 'area' || key === 'religion' || key === 'occupation') {
-        _form.append(key, data[key]?.id)
-      } else if (key == 'profile_image' && isUpload) {
-        _form.append(key, data[key])
-      } else if (key == 'dob') {
-        _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"))
-      } else if (key === 'username') {
+      if (
+        key == "status" ||
+        key == "area" ||
+        key === "religion" ||
+        key === "occupation"
+      ) {
+        _form.append(key, data[key]?.id);
+      } else if (key == "profile_image" && isUpload) {
+        _form.append(key, data[key]);
+      } else if (key == "dob") {
+        _form.append(key, dayjs(data?.dob).format("YYYY-MM-DD"));
+      } else if (key === "username") {
         if (!customer_id) {
-          _form.append(key, data[key])
+          _form.append(key, data[key]);
         }
       } else {
-        _form.append(key, data[key])
+        _form.append(key, data[key]);
       }
     }
 
     if (!customer_id) {
-      apiService.addCustomer(_form)
+      apiService
+        .addCustomer(_form)
         .then((res) => {
           if (res?.data?.code === 200) {
-            store.dispatch(showMessage({ message: res?.data?.message, variant: "success" }))
+            store.dispatch(
+              showMessage({ message: res?.data?.message, variant: "success" })
+            );
             navigate("/apps/customer/list");
           }
         })
-        .catch(error => console.log(error))
+        .catch((error) => console.log(error))
         .finally(() => setLoading(false));
     } else {
-      _form.append("_method", "PUT")
-      apiService.updateCustomer(customer_id, _form)
+      _form.append("_method", "PUT");
+      apiService
+        .updateCustomer(customer_id, _form)
         .then((res) => {
           if (res?.data?.code === 200) {
-            store.dispatch(showMessage({ message: res?.data?.message, variant: "success" }))
+            store.dispatch(
+              showMessage({ message: res?.data?.message, variant: "success" })
+            );
             navigate("/apps/customer/list");
           }
         })
-        .catch(error => console.log(error))
+        .catch((error) => console.log(error))
         .finally(() => setLoading(false));
     }
   }
@@ -234,7 +272,6 @@ function CustomerForm() {
             id={customer_id}
           />
         }
-
         content={
           loading ? (
             <FuseLoading />
@@ -249,13 +286,30 @@ function CustomerForm() {
                 scrollButtons="auto"
                 classes={{ root: "w-full h-64 border-b-1" }}
               >
-                <Tab className={clsx(
-                  "h-64", (errors?.name || errors?.email || errors?.mobile || errors?.password
-                    || errors?.password_confirmation || errors?.dob) && "text-red-600"
-                )} label="Basic Information" />
-                <Tab className={clsx(
-                  "h-64", (errors?.pincode || errors?.area?.id || errors?.tehsil || errors?.ward_no) && "text-red-600"
-                )} label="Address Information" />
+                <Tab
+                  className={clsx(
+                    "h-64",
+                    (errors?.name ||
+                      errors?.email ||
+                      errors?.mobile ||
+                      errors?.password ||
+                      errors?.password_confirmation ||
+                      errors?.dob) &&
+                      "text-red-600"
+                  )}
+                  label="Basic Information"
+                />
+                <Tab
+                  className={clsx(
+                    "h-64",
+                    (errors?.pincode ||
+                      errors?.area?.id ||
+                      errors?.tehsil ||
+                      errors?.ward_no) &&
+                      "text-red-600"
+                  )}
+                  label="Address Information"
+                />
                 <Tab className="h-64" label="Avatar" />
                 <Tab className="h-64" label="Bank Information" />
                 <Tab className="h-64" label="KYC Information" />
@@ -263,11 +317,24 @@ function CustomerForm() {
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy className="flex flex-col justify-center w-full">
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <BasicInformation metaData={metaData} errors={errors} control={control} customer_id={customer_id} setValue={setValue} />
+                    <BasicInformation
+                      metaData={metaData}
+                      errors={errors}
+                      control={control}
+                      customer_id={customer_id}
+                      setValue={setValue}
+                    />
                   </div>
 
                   <div className={tabValue !== 1 ? "hidden" : ""}>
-                    <AddressInformation setValue={setValue} errors={errors} control={control} areaOptions={areaOptions} handleSearchLocation={handleSearchLocation} handleSelectArea={handleSelectArea} />
+                    <AddressInformation
+                      setValue={setValue}
+                      errors={errors}
+                      control={control}
+                      areaOptions={areaOptions}
+                      handleSearchLocation={handleSearchLocation}
+                      handleSelectArea={handleSelectArea}
+                    />
                   </div>
 
                   <div className={tabValue !== 2 ? "hidden" : ""}>
@@ -277,8 +344,8 @@ function CustomerForm() {
                     <div className="grid grid-cols-1">
                       <FuseUploadAvatar
                         name="profile_image"
-                        value={link || watch('profile_image')}
-                        src={link || watch('profile_image')}
+                        value={link || watch("profile_image")}
+                        src={link || watch("profile_image")}
                         onFileChange={changeImage}
                         required
                         serverError={errors?.link}

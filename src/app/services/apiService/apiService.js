@@ -79,6 +79,38 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+
+  getCMSById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('cms/'+id).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          // store.dispatch(showMessage({ message: 'Successfully Retrived', variant: 'success' }));
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+  updateCMSById = (data,id) => {
+    return new Promise((resolve, reject) => {
+      http.post('cms/'+id,data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+          // store.dispatch(showMessage({ message: 'Successfully Retrived', variant: 'success' }));
+        } else if (response.code === 504) {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
+
   getProjects = (resource, query, resourceId) => {
     return new Promise((resolve, reject) => {
       http.get(resourceId ? resource + '/' + resourceId : resource, query).then((response) => {

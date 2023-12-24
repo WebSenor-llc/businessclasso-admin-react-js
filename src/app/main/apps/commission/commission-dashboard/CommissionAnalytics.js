@@ -36,12 +36,14 @@ function CommissionAnalytics({ analytics }) {
               <Paper
                 key={index}
                 onClick={() => navigate(item?.herf)}
-                className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
+                className={`cursor-pointer flex flex-col flex-auto shadow bg-primary-new min-h-144 ${item.herf!==null&&"hover:border"} hover-border rounded-2xl overflow-hidden`}>
                 <div className="text-center mt-8">
-                <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
-                    {item?.value}
+                <Typography className="text-4xl mt-20 font-medium text-icon-primary">
+                {item?.value.toString().includes(".")
+                      ? Number(item?.value).toFixed(2)
+                      : item?.value}
                   </Typography>
-                  <Typography className="text-15 mt-20 font-300 tracking-tight text-black leading-none"
+                  <Typography className="text-15 mt-20 font-600 tracking-tight text-primary-new  "
                     
                   >
                     {item?.title}
@@ -49,8 +51,8 @@ function CommissionAnalytics({ analytics }) {
                  
                 </div>
                 <Typography
-                  className="flex flex-col items-baseline justify-center w-full mt-20 mb-20"
-                  color="text.secondary"
+                  className="flex flex-col font-600 items-baseline justify-center w-full mt-20 mb-20 text-primary-new "
+                 
                 >
                   {item?.sub?.length > 0 && item?.sub?.map((sub, key) => (
                     <span className="truncate my-2 mx-auto" key={key}>

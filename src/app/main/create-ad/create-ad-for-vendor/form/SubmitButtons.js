@@ -6,7 +6,7 @@ function SubmitButtons({ activeStep, handleBack }) {
             {activeStep !== 0 ? (
                 <Button
                     variant="contained"
-                    color="secondary"
+                    className="primary-color"
                     onClick={handleBack}
                 >
                     Back
@@ -15,7 +15,7 @@ function SubmitButtons({ activeStep, handleBack }) {
             {activeStep !== 4 ? (
                 <Button
                     variant="contained"
-                    color="secondary"
+                    className="primary-color"
                     type="submit"
                 >
                     Next
@@ -25,7 +25,7 @@ function SubmitButtons({ activeStep, handleBack }) {
             {activeStep == 4 ? (
                 <Button
                     variant="contained"
-                    color="secondary"
+                    className="primary-color"
                     type="submit"
                     name="draft"
                 >
@@ -36,7 +36,7 @@ function SubmitButtons({ activeStep, handleBack }) {
             {activeStep == 4 ? (
                 <Button
                     variant="contained"
-                    color="secondary"
+                    className="primary-color"
                     type="submit"
                     name="upload"
                 >

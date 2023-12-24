@@ -31,7 +31,7 @@ const themesConfig = {
       },
       secondary: {
         light: '#818cf8',
-        main: '#006565',
+        main: '#F96438',
         dark: '#3730a3',
         contrastText: darkPaletteText.primary,
       },
@@ -66,7 +66,7 @@ const themesConfig = {
       },
       secondary: {
         light: '#818cf8',
-        main: '#006565',
+        main: '#F96438',
         dark: '#3730a3',
         contrastText: darkPaletteText.primary,
       },
@@ -126,7 +126,7 @@ const themesConfig = {
       text: lightPaletteText,
       primary: {
         light: '#b3d1d1',
-        main: '#006565',
+        main: '#F96438',
         dark: '#003737',
         contrastText: darkPaletteText.primary,
       },

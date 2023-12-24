@@ -1,9 +1,16 @@
-import { Paper, Typography, Card, CardContent, Tooltip, IconButton } from '@mui/material';
-import { minHeight } from '@mui/system';
-import { motion } from 'framer-motion';
-import generateRandomColor from 'src/utils/generateRandomColor';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { useNavigate } from 'react-router-dom';
+import {
+  Paper,
+  Typography,
+  Card,
+  CardContent,
+  Tooltip,
+  IconButton,
+} from "@mui/material";
+import { minHeight } from "@mui/system";
+import { motion } from "framer-motion";
+import generateRandomColor from "src/utils/generateRandomColor";
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
+import { useNavigate } from "react-router-dom";
 const container = {
   show: {
     transition: {
@@ -18,7 +25,7 @@ const animate = {
 };
 
 function Analytics({ analytics }) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   return (
     <div className="w-full p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
@@ -30,38 +37,39 @@ function Analytics({ analytics }) {
       >
         {analytics?.map((item, index) => {
           return (
-            <motion.div
-              variants={animate}
-              initial="hidden"
-              animate="show">
+            <motion.div variants={animate} initial="hidden" animate="show">
               <Paper
                 key={index}
                 onClick={() => navigate(item?.herf)}
-                className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
-                  <Typography className="text-15 mt-20 font-300 ml-24 tracking-tight text-black leading-none"
+                className={`cursor-pointer flex flex-col flex-auto shadow bg-primary-new min-h-144 ${item.herf!==null&&"hover:border"} hover-border  rounded-2xl overflow-hidden`}
+              >
+                <Typography className="text-15 mt-20 font-600 ml-24 tracking-tight text-primary-new ">
+                  {item?.title}
+                </Typography>
+                <div className="text-center mt-8">
+                  <Typography
+                    className="text-4xl mt-20 font-medium text-icon-primary"
                     
                   >
-                    {item?.title}
+                    {item?.value.toString().includes(".")
+                      ? Number(item?.value).toFixed(2)
+                      : item?.value}
                   </Typography>
-                <div className="text-center mt-8">
-                <Typography className="text-4xl mt-20 font-medium" style={{ color: item?.color }}>
-                    {item?.value}
-                  </Typography>
-                 
                 </div>
                 <Typography
-                  className="flex flex-col items-baseline justify-center w-full mt-20 mb-20"
-                  color="text.secondary"
+                  className="flex flex-col text-primary-new font-600 items-baseline justify-center w-full mt-20 mb-20"
+                  
                 >
-                  {item?.sub?.length > 0 && item?.sub?.map((sub, key) => (
-                    <span className="truncate my-2 mx-auto" key={key}>
-                      {sub?.title}: <span className="ml-3">{sub?.value}</span>
-                    </span>
-                  ))}
+                  {item?.sub?.length > 0 &&
+                    item?.sub?.map((sub, key) => (
+                      <span className="truncate my-2 mx-auto" key={key}>
+                        {sub?.title}: <span className="ml-3">{sub?.value}</span>
+                      </span>
+                    ))}
                 </Typography>
               </Paper>
             </motion.div>
-          )
+          );
         })}
       </motion.div>
     </div>

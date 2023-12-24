@@ -3,30 +3,31 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable react/jsx-fragments */
 /* eslint-disable no-unused-expressions */
-import debounce from 'lodash/debounce';
-import { FuseAutoCompleteFormsy, TextFieldFormsy } from '@fuse/core/formsy';
-import FuseUploadAvatar from '@fuse/core/formsy/FuseUploadAvatar';
-import FuseLoading from '@fuse/core/FuseLoading';
-import FusePageCarded from '@fuse/core/FusePageCarded';
-import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
-import FuseWebCam from '@fuse/core/FuseWebcam/FuseWebcam';
-import { useForm } from '@fuse/hooks';
-import { Tab, Tabs } from '@mui/material';
-import store from 'app/store/index';
-import Formsy from 'formsy-react';
+import debounce from "lodash/debounce";
+import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
+import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
+import FuseLoading from "@fuse/core/FuseLoading";
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
+import { useForm } from "@fuse/hooks";
+import { IconButton, InputAdornment, Tab, Tabs } from "@mui/material";
+import store from "app/store/index";
+import Formsy from "formsy-react";
 
-import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useNavigate, useParams } from 'react-router-dom';
-import { submitSetCity } from 'src/app/auth/store/loginSlice';
-import CommonFormHeader from 'src/app/common/common-form-header/CommonFormHeader';
-import apiService from 'src/app/services/apiService/apiService';
-import commonUtils from 'src/utils/commonUtils';
-import queryBuilder from 'src/utils/queryBuilder';
-import { set, update } from 'lodash';
-import { use } from 'i18next';
-import { func, object } from 'prop-types';
-import { showMessage } from 'app/store/fuse/messageSlice';
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
+import { submitSetCity } from "src/app/auth/store/loginSlice";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
+import apiService from "src/app/services/apiService/apiService";
+import commonUtils from "src/utils/commonUtils";
+import queryBuilder from "src/utils/queryBuilder";
+import { set, update } from "lodash";
+import { use } from "i18next";
+import { func, object } from "prop-types";
+import { showMessage } from "app/store/fuse/messageSlice";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 export default function AdminUserForm(props) {
   const value = store.getState().auth.states || [];
@@ -43,29 +44,36 @@ export default function AdminUserForm(props) {
   const [tabValue, setTabValue] = useState(0);
   const [link, setlink] = useState();
   const [imageFile, setImageFile] = useState();
-  const [cities, setCities] = useState(['']);
+  const [cities, setCities] = useState([""]);
   const [isUpload, setIsUpload] = useState(false);
   const [addressData, setAddressData] = useState([]);
-  const [area, setArea] = useState('');
+  const [area, setArea] = useState("");
   const { form, setForm } = useForm({
-    name: '',
-    username: '',
-    email: '',
-    mobile: '',
-    address: '',
-    password: '',
-    password_confirmation: '',
-    role: { id: '', name: '' },
-    pincode: '',
-    profile_image: '',
-    state: '',
-    area: { id: '', name: '' },
-    country: '',
-    city: '',
+    name: "",
+    username: "",
+    email: "",
+    mobile: "",
+    address: "",
+    password: "",
+    password_confirmation: "",
+    role: { id: "", name: "" },
+    pincode: "",
+    profile_image: "",
+    state: "",
+    area: { id: "", name: "" },
+    country: "",
+    city: "",
     is_admin: 0,
-    status: { id: "Active", name: "Active" }
+    status: { id: "Active", name: "Active" },
   });
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [cshowPassword, setCShowPassword] = React.useState(false);
 
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
   const getRoles = () => {
     setLoading(true);
 
@@ -74,7 +82,7 @@ export default function AdminUserForm(props) {
       .then((res) => {
         const pages = [];
         res?.data?.data?.forEach((element) => {
-          if (element?.name != 'super-admin') {
+          if (element?.name != "super-admin") {
             pages.push({ id: element?.name, name: element?.title });
           }
         });
@@ -82,7 +90,6 @@ export default function AdminUserForm(props) {
       })
       .finally(() => setLoading(false));
   };
-
 
   const getPincodes = debounce((e) => {
     const pincode = e.target.value;
@@ -135,20 +142,22 @@ export default function AdminUserForm(props) {
             email: res?.data?.email,
             mobile: res?.data?.mobile,
             role: {
-              id: res?.data?.user_roles[0]?.name || '',
-              name: res?.data?.user_roles[0]?.title || '',
+              id: res?.data?.user_roles[0]?.name || "",
+              name: res?.data?.user_roles[0]?.title || "",
             },
-            is_admin: res?.data?.user_roles[0]?.is_admin || '',
+            is_admin: res?.data?.user_roles[0]?.is_admin || "",
             profile_image: res?.data?.profile_src,
             pincode: res?.data?.pincode || "",
-            state: res?.data?.state || '',
-            area: res?.data?.area ? { id: res?.data?.area, name: res?.data?.area } : '',
-            country: res?.data?.country || '',
-            address: res?.data?.address || '',
+            state: res?.data?.state || "",
+            area: res?.data?.area
+              ? { id: res?.data?.area, name: res?.data?.area }
+              : "",
+            country: res?.data?.country || "",
+            address: res?.data?.address || "",
             status: {
               id: res?.data?.status,
-              name: res?.data?.status
-            }
+              name: res?.data?.status,
+            },
           });
           setlink(res.data.Imagesrc);
         }
@@ -170,25 +179,32 @@ export default function AdminUserForm(props) {
 
   const handleChange = (e) => {
     if (
-      (e.target.name === 'password_confirmation' || e.target.name === 'password') &&
+      (e.target.name === "password_confirmation" ||
+        e.target.name === "password") &&
       e.target.value.length <= 7 &&
       e.target.value.length > 0
     ) {
-
-      setErrors({ ...errors, [e.target.name]: 'Password must be 8 characters long.' });
+      setErrors({
+        ...errors,
+        [e.target.name]: "Password must be 8 characters long.",
+      });
     } else if (
-      (e.target.name === 'password' || e.target.name === 'password_confirmation') &&
-      (e.target.value === '' || e.target.value.length >= 8)
+      (e.target.name === "password" ||
+        e.target.name === "password_confirmation") &&
+      (e.target.value === "" || e.target.value.length >= 8)
     ) {
       const updateError = { ...errors };
 
       delete updateError[e.target.name];
       setErrors(updateError);
       setForm({ ...form, [e.target.name]: e.target.value });
-    } else if (e.target.name === 'mobile') {
+    } else if (e.target.name === "mobile") {
       if (e.target.value.length !== 10 && e.target.value.length > 0) {
-        setErrors({ ...errors, [e.target.name]: 'Mobile number must be 10 digits long.' });
-      } else if (e.target.value === '' || e.target.value.length === 10) {
+        setErrors({
+          ...errors,
+          [e.target.name]: "Mobile number must be 10 digits long.",
+        });
+      } else if (e.target.value === "" || e.target.value.length === 10) {
         const updateError = { ...errors };
         delete updateError[e.target.name];
         setErrors(updateError);
@@ -207,7 +223,8 @@ export default function AdminUserForm(props) {
     if (
       form.password?.length >= 8 &&
       form.password === form.password_confirmation &&
-      errors?.password_confirmation === 'Password and confirm password do not match'
+      errors?.password_confirmation ===
+        "Password and confirm password do not match"
     ) {
       const updatedErrors = { ...errors };
       delete updatedErrors.password_confirmation;
@@ -217,38 +234,45 @@ export default function AdminUserForm(props) {
       form.password_confirmation?.length > 0 &&
       form.password !== form.password_confirmation
     ) {
-      setErrors({ ...errors, password_confirmation: 'Password and confirm password do not match' });
+      setErrors({
+        ...errors,
+        password_confirmation: "Password and confirm password do not match",
+      });
     }
   }, [errors, form]);
 
   const changeImage = (url, data) => {
     setlink(url);
-    setForm({ ...form, ['profile_image']: data });
+    setForm({ ...form, ["profile_image"]: data });
     setIsUpload(true);
   };
 
   const onCaptureImage = (childData) => {
-    var file = commonUtils.dataURLtoFile(childData, 'img.png');
+    var file = commonUtils.dataURLtoFile(childData, "img.png");
     setImageFile(file);
     setlink(URL.createObjectURL(file));
   };
 
-
   async function onPropsReceiveChange(name, data) {
-    if (name === 'state') {
-      setCities('');
-      const query = queryBuilder.createQuery('state_id', '=', data ? data.id : '', 100);
+    if (name === "state") {
+      setCities("");
+      const query = queryBuilder.createQuery(
+        "state_id",
+        "=",
+        data ? data.id : "",
+        100
+      );
       dispatch(submitSetCity(query));
       const cities = await store.getState().auth.cities;
       setCities(cities);
     }
-    if (name === 'area') {
+    if (name === "area") {
       setForm({
         ...form,
         country: data?.country,
         state: data?.state,
         city: data?.city,
-        area: data
+        area: data,
       });
     } else {
       const updateError = { ...errors };
@@ -261,7 +285,7 @@ export default function AdminUserForm(props) {
 
   function checkError() {
     let hasErrors = false;
-    console.log('errrrorr check', form)
+    console.log("errrrorr check", form);
     if (form.role.name) {
       const updatedErrors = { ...errors };
       delete updatedErrors.role;
@@ -291,7 +315,7 @@ export default function AdminUserForm(props) {
   }
 
   const handleKeyPress = (event) => {
-    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+    if (event.key === "-" || event.key === "e" || event.key === "E") {
       event.preventDefault();
     }
   };
@@ -303,13 +327,13 @@ export default function AdminUserForm(props) {
     const _form = new FormData();
 
     for (const value in form) {
-      if (value === 'area') {
-        _form.append(value, form[value] ? form[value].id : '');
-      } else if (value === 'role' || value === 'status') {
-        _form.append(value, form[value] ? form[value].id : '');
-      } else if (value === 'profile_image') {
+      if (value === "area") {
+        _form.append(value, form[value] ? form[value].id : "");
+      } else if (value === "role" || value === "status") {
+        _form.append(value, form[value] ? form[value].id : "");
+      } else if (value === "profile_image") {
         if (isUpload) {
-          _form.append('profile_image', form.profile_image);
+          _form.append("profile_image", form.profile_image);
         } else {
         }
       } else {
@@ -320,15 +344,15 @@ export default function AdminUserForm(props) {
 
     if (valid) {
       if (user_id && user_id !== undefined) {
-        _form.append('_method', 'PUT');
+        _form.append("_method", "PUT");
         await apiService
           .updateAdminUser(user_id, _form)
           .then((res) => {
             if (res.code === 200) {
               // eslint-disable-next-line no-unused-expressions
-              form?.role?.id === 'agent'
-                ? navigate('/apps/promoters/list')
-                : navigate('/apps/admin-role/list');
+              form?.role?.id === "agent"
+                ? navigate("/apps/promoters/list")
+                : navigate("/apps/admin-role/list");
             } else if (res.code === 422) {
               setErrors(res.errors);
             }
@@ -339,9 +363,9 @@ export default function AdminUserForm(props) {
           .addAdminUser(_form)
           .then((res) => {
             if (res.code === 200) {
-              form?.role?.id === 'Agent'
-                ? navigate('/apps/promoters/list')
-                : navigate('/apps/admin-role/list');
+              form?.role?.id === "Agent"
+                ? navigate("/apps/promoters/list")
+                : navigate("/apps/admin-role/list");
             } else if (res.code === 422) {
               setErrors(res.errors);
             }
@@ -350,24 +374,26 @@ export default function AdminUserForm(props) {
       }
     } else {
       setLoading(false);
-      store.dispatch(showMessage({ message: 'Please fill all the required fields' }));
+      store.dispatch(
+        showMessage({ message: "Please fill all the required fields" })
+      );
     }
   }
 
   return noDataFound ? (
-    <FuseNoDataFound title={'Data'} />
+    <FuseNoDataFound title={"Data"} />
   ) : (
     <FusePageCarded
       classes={{
-        content: 'flex',
-        contentCard: 'overflow-hidden',
-        header: 'min-h-45 h-45 sm:h-72 sm:min-h-72',
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
       }}
       header={
         <CommonFormHeader
           handleSubmit={handleSubmit}
-          redirectUrl={'/apps/admin-role/list'}
-          title={'User'}
+          redirectUrl={"/apps/admin-role/list"}
+          title={"User"}
           id={user_id}
         />
       }
@@ -383,14 +409,14 @@ export default function AdminUserForm(props) {
               textColor="secondary"
               variant="scrollable"
               scrollButtons="auto"
-              classes={{ root: 'w-full h-64 border-b-1' }}
+              classes={{ root: "w-full h-64 border-b-1" }}
             >
               <Tab className="h-64" label="Basic Information" />
             </Tabs>
             <div className="p-16 sm:p-24 ">
               <Formsy onValidSubmit={handleSubmit} className=" w-full">
-                <div className={'grid gap-24 grid-cols-3'}>
-                  <div className='px-10'>
+                <div className={"grid gap-24 grid-cols-3"}>
+                  <div className="px-10">
                     <div className="m-10">
                       <FuseWebCam onCaptureImage={onCaptureImage} />
                     </div>
@@ -406,7 +432,7 @@ export default function AdminUserForm(props) {
                     </div>
                   </div>
 
-                  <div className='col-span-2 mt-48'>
+                  <div className="col-span-2 mt-48">
                     <div className="grid gap-10 lg:grid-cols-2">
                       <TextFieldFormsy
                         className="mx-4 mt-8 mb-16"
@@ -455,7 +481,7 @@ export default function AdminUserForm(props) {
                         InputProps={{
                           inputProps: {
                             min: 0,
-                            inputMode: 'numeric',
+                            inputMode: "numeric",
                           },
                           onKeyPress: handleKeyPress,
                         }}
@@ -473,29 +499,67 @@ export default function AdminUserForm(props) {
                         // required={user_id ? false : true}
                         label="Password"
                         id="password"
-                        type="password"
                         name="password"
                         value={form?.password}
                         onChange={handleChange}
                         variant="outlined"
+                        type={showPassword ? "text" : "password"}
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                aria-label="toggle password visibility"
+                                onClick={handleClickShowPassword}
+                                onMouseDown={handleMouseDownPassword}
+                                edge="end"
+                              >
+                                {showPassword ? (
+                                  <VisibilityOff className="text-20" />
+                                ) : (
+                                  <Visibility className="text-20" />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          ),
+                        }}
                       />
                       <TextFieldFormsy
                         className="mx-4 mt-8 mb-16"
                         label="Confirm Password"
                         // required={user_id ? false : true}
                         name="password_confirmation"
-                        type="password"
                         value={form?.password_confirmation}
                         onChange={handleChange}
                         variant="outlined"
                         serverError={errors?.password_confirmation}
+                        type={cshowPassword ? "text" : "password"}
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                aria-label="toggle password visibility"
+                                onClick={()=>{setCShowPassword(!cshowPassword)}}
+                                onMouseDown={(e)=>e.preventDefault()}
+                                edge="end"
+                              >
+                                {cshowPassword ? (
+                                  <VisibilityOff className="text-20" />
+                                ) : (
+                                  <Visibility className="text-20" />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          ),
+                        }}
                       />
                     </div>
                     <div className="grid gap-10 lg:grid-cols-2">
                       {roles?.length > 0 && (
                         <FuseAutoCompleteFormsy
                           label="Role Type"
-                          disabled={form.role.name === 'Agent' || form?.is_admin === 1}
+                          disabled={
+                            form.role.name === "Agent" || form?.is_admin === 1
+                          }
                           className="mx-4 mt-8 mb-20"
                           name="role"
                           options={roles}
@@ -511,7 +575,10 @@ export default function AdminUserForm(props) {
                         label="Status"
                         className="mx-4 mt-8 mb-20"
                         name="status"
-                        options={[{ id: "Active", name: "Active" }, { id: "Inactive", name: "Inactive" }]}
+                        options={[
+                          { id: "Active", name: "Active" },
+                          { id: "Inactive", name: "Inactive" },
+                        ]}
                         variant="outlined"
                         value={form?.status}
                         serverError={errors?.status}

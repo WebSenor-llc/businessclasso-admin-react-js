@@ -112,7 +112,7 @@ function AdminUsersList(props) {
               hasActionPermission('admin_user_update', allPermissions) ? (
                 <Button
                   size="small"
-                  color="secondary"
+                 className="primary-color"
                   variant="contained"
                   onGetProps={pageEditProps}
                 >

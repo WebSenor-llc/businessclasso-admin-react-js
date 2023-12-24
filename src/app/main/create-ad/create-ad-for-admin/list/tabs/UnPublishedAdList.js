@@ -100,7 +100,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
             editRoleAction={
                 <Button
                     size="small"
-                    color="secondary"
+                    className="primary-color"
                     variant="contained"
                     onGetProps={pageEditProps}
                 >
@@ -111,7 +111,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
                 <React.Fragment>
                     <Button
                         size="small"
-                        color="secondary"
+                        className="primary-color"
                         variant="contained"
                         onGetProps={handleDuplicateAd}
                     >

@@ -457,7 +457,7 @@ function AdvertisementFilters({
           {clearAgeFilter && (
             <Button
               variant="contained"
-              color="secondary"
+              className="primary-color"
               onClick={() => {
                 setRangeValue([0, 100])
                 setValue("min_age", 0)

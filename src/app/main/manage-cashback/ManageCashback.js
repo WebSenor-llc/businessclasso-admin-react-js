@@ -141,7 +141,7 @@ export default function ManageCashback() {
                                 <>
                                     <>
                                         <Card className="my-14">
-                                            <CardHeader title={<div><SavingsIcon className='mx-4 text-32 -mt-4' />{child.label}</div>} color="primary" sx={{ fontSize: "18px" }} className="bg-[#006565] text-white text-md">
+                                            <CardHeader title={<div><SavingsIcon className='mx-4 text-32 -mt-4' />{child.label}</div>} color="primary" sx={{ fontSize: "18px" }} className="primary-color  text-white text-md">
                                             </CardHeader>
                                             <CardContent>
                                                 <div className="grid md:grid-cols-2 grid-cols-1">

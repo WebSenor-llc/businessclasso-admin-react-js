@@ -15,6 +15,8 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import FormHelperText from "@mui/material/FormHelperText";
 import JwtService from "src/app/services/jwtService";
+import { IconButton, InputAdornment } from "@mui/material";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 /**
  * Form Validation Schema
@@ -53,7 +55,13 @@ function SignUpPage() {
   });
 
   const { isValid, dirtyFields, errors, setError } = formState;
+  const [showPassword, setShowPassword] = React.useState(false);
 
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
   function onSubmit({ displayName, password, email }) {
     JwtService.createUser({
       displayName,
@@ -157,12 +165,27 @@ function SignUpPage() {
                   {...field}
                   className="mb-24"
                   label="Password (Confirm)"
-                  type="password"
+                
                   error={!!errors.passwordConfirm}
                   helperText={errors?.passwordConfirm?.message}
                   variant="outlined"
                   required
                   fullWidth
+                  type={showPassword?"text":"password"}
+                  InputProps={{
+                    endAdornment:(
+                      <InputAdornment position="end">
+                        <IconButton
+                          aria-label="toggle password visibility"
+                          onClick={handleClickShowPassword}
+                          onMouseDown={handleMouseDownPassword}
+                          edge="end"
+                        >
+                         {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
+                        </IconButton>
+                      </InputAdornment>
+                    )
+                  }}
                 />
               )}
             />

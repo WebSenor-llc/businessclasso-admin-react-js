@@ -154,7 +154,7 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
             {data?.item_data?.status == 'Upload' &&
                 user?.role[0] == 'vendor' && (
                     <div className="flex items-center gap-5">
-                        <Button className="whitespace-nowrap mt-8 mb-16 font-semibold"
+                        <Button className="whitespace-nowrap  mt-8 mb-16 font-semibold"
                             color="error"
                             onClick={() => handleUpdateAdRequest(data?.item_data, "Design_Rejected")}
                             disabled={loading ? true : false}
@@ -162,8 +162,8 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
                             Reject
                         </Button>
                         <Button
-                            className="whitespace-nowrap mt-8 mb-16 font-semibold"
-                            color="secondary"
+                            className="whitespace-nowrap primary-color mt-8 mb-16 font-semibold"
+                            
                             disabled={loading ? true : false}
                             onClick={() => handleUpdateAdRequest(data?.item_data, "Design_Accept")}
                         >

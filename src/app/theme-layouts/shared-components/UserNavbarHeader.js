@@ -29,8 +29,16 @@ function UserNavbarHeader(props) {
   const user = useSelector(selectUser);
 
   return (
-    <Root className="user relative flex flex-col items-center justify-center p-16 pb-14 shadow-0">
-      <div className="flex items-center justify-center mb-24">
+    <Root className="user bg-white relative flex flex-col items-center justify-center p-16 pb-[3rem] shadow-0">
+      <div className="flex flex-0 items-center justify-center ">
+       <img
+        className="logo-icon h-120"
+        src="assets/images/logo/Logo.svg"
+        alt="logo"
+      />
+      </div>
+   
+      {/* <div className="flex items-center justify-center mb-24">
         <Avatar
           sx={{
             backgroundColor: "white",
@@ -45,13 +53,13 @@ function UserNavbarHeader(props) {
       </div>
       <Typography className="username text-14 whitespace-nowrap font-medium capitalize"  color="text.secondary">
         {user.data.displayName}
-      </Typography>
-      <Typography
+      </Typography> */}
+      {/* <Typography
         className="email text-13 whitespace-nowrap font-medium"
         color="text.secondary"
       >
         {user.data.email}
-      </Typography>
+      </Typography> */}
     </Root>
   );
 }

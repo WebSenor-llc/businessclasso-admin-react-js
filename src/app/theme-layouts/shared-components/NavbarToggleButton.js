@@ -38,7 +38,7 @@ function NavbarToggleButton(props) {
 
 NavbarToggleButton.defaultProps = {
   children: (
-    <FuseSvgIcon size={20} color="action">
+    <FuseSvgIcon size={20} className='text-black'>
       heroicons-outline:view-list
     </FuseSvgIcon>
   ),

@@ -83,7 +83,7 @@ function FuseNavVerticalItem(props) {
         )}
 
         <ListItemText
-          className="fuse-list-item-text"
+          className="fuse-list-item-text "
           primary={item.title}
           secondary={item.subtitle}
           classes={{

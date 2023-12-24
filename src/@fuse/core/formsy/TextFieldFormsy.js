@@ -83,7 +83,7 @@ function TextFieldFormsy(props) {
 			// onKeyPress={e => {
 			// 	changekey(e.key);
 			// }}
-			InputProps={{
+			InputProps={{...props.InputProps,
 				// readOnly: props.name === 'mobile' ? dis === true && true : props.readOnly,
 				// inputProps: { min: props.type === 'number' ? 1 : '' }
 				// autoComplete: {props.autoComplete}

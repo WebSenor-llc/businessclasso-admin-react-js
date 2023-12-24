@@ -119,7 +119,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                 hasActionPermission("partner_advertisement_update", allPermissions) ? (
                     <Button
                         size="small"
-                        color="secondary"
+                        className="primary-color"
                         variant="contained"
                         onGetProps={pageEditProps}
                     >
@@ -132,7 +132,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                     <React.Fragment>
                         <Button
                             size="small"
-                            color="secondary"
+                            className="primary-color"
                             variant="contained"
                             onGetProps={handleDuplicateAd}
                         >

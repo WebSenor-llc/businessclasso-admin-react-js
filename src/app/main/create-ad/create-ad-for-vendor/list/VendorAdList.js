@@ -91,7 +91,7 @@ function VendorAdList() {
                 </Button>
                 <Button
                   variant="contained"
-                  color="secondary"
+                  className="primary-color"
                   onClick={handleDuplicateAd}
                   disabled={loading ? true : false}
                 >

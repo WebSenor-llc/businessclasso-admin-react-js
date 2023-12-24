@@ -118,7 +118,7 @@ function UnapprovedAdList() {
                 editRoleAction={
                     <Button
                         size="small"
-                        color="secondary"
+                        className="primary-color"
                         variant="contained"
                         onGetProps={handleEditAd}
                     >
@@ -149,7 +149,7 @@ function UnapprovedAdList() {
                             <Button
                                 size="small"
                                 variant="contained"
-                                color="secondary"
+                                className="primary-color"
                                 onClick={handlSubmit}
                                 disabled={Boolean(loading)}
                             >

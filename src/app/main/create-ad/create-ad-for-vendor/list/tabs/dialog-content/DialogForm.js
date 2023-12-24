@@ -61,7 +61,7 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
                 </Button>
                 <Button
                     variant="contained"
-                    color="secondary"
+                    className="primary-color"
                     type="submit"
                     disabled={loading || (actionType == 'Pause' && watch("date_type") == 'resume_on' && !watch('date')) ? true : false}
                 >

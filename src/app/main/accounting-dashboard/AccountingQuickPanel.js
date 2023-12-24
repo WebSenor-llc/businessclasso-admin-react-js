@@ -21,16 +21,16 @@ function AccountingQuickPanel() {
                 return (
                     <motion.div variants={animate} key={index}>
                         <Paper
-                            className="flex flex-col p-20 flex-auto shadow-xl rounded-2xl overflow-hidden cursor-pointer"
+                            className="flex flex-col p-20 flex-auto shadow-xl bg-primary-new py-28 min-h-144 rounded-2xl overflow-hidden cursor-pointer"
                             onClick={() => navigate(item?.path)}
                             style={{ textDecoration: 'none' }}
                         >
-                            <div className="my-0 mx-auto">
+                            <div className="my-0 mb-10 mx-auto text-gray-400">
                                 {item?.icon}
                             </div>
                             <div className="text-center mt-7">
                                 <Typography
-                                    className={`text-xl font-bold tracking-tight leading-none`}
+                                    className={`text-xl font-600 text-primary-new tracking-tight `}
                                 >
                                     {item?.title}
                                 </Typography>

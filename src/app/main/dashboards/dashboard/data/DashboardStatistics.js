@@ -20,29 +20,33 @@ function DashboardStatistics({ dashboardData }) {
 
   return (
     dashboardData && (
-      <div>
+      <div className="p-24">
+         <Typography variant="h5" className="mb-10">
+            Statistics
+          </Typography>
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-24 w-full min-w-0 p-24"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-24 w-full min-w-0 "
           variants={container}
           initial="hidden"
           animate="show"
         >
+         
           {dashboardData?.top?.map((item, index) => {
             return (
               <motion.div variants={animate} initial="hidden" animate="show">
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden"
+                  className={`cursor-pointer flex flex-col bg-primary-new  ${item.herf!==null&&"hover:border"} hover-border flex-auto shadow rounded-2xl overflow-hidden`}
                 >
                   <div className="text-center mt-8">
                     <Typography
-                      className="text-4xl mt-20 font-medium"
-                      style={{ color: item?.color }}
+                      className={`text-4xl mt-20 font-medium text-icon-secondary-new`}
+                      
                     >
                       {item?.value}
                     </Typography>
-                    <Typography className="text-lg mt-20 font-300 tracking-tight leading-none text-black">
+                    <Typography className={`text-lg mt-20 font-600 tracking-tight  text-primary-new`}>
                       {item?.title}
                     </Typography>
                   </div>
@@ -62,9 +66,11 @@ function DashboardStatistics({ dashboardData }) {
               </motion.div>
             );
           })}
+        
+         
         </motion.div>
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-24 w-full min-w-0 p-24"
+          className="grid grid-cols-1 sm:grid-cols-4 gap-24 w-full min-w-0 p-24"
           variants={container}
           initial="hidden"
           animate="show"
@@ -75,16 +81,16 @@ function DashboardStatistics({ dashboardData }) {
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden"
+                  className={`cursor-pointer flex flex-col bg-primary-new flex-auto   ${item.herf!==null&&"hover:border"} hover-border shadow rounded-2xl overflow-hidden`}
                 >
                   <div className="text-center mt-8">
                     <Typography
-                      className="text-4xl mt-20 font-medium"
-                      style={{ color: item?.color }}
+                      className="text-4xl mt-20 font-medium text-icon-secondary-new"
+                      
                     >
                       {item?.value}
                     </Typography>
-                    <Typography className="text-lg mt-20 font-300 tracking-tight leading-none text-black">
+                    <Typography className="text-lg mt-20 font-600 tracking-tight  text-primary-new">
                       {item?.title}
                     </Typography>
                   </div>
@@ -103,7 +109,7 @@ function DashboardStatistics({ dashboardData }) {
                 </Paper>
               </motion.div>
             );
-          })}
+          })}  
         </motion.div>
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-24 w-full min-w-0 p-24"
@@ -111,22 +117,22 @@ function DashboardStatistics({ dashboardData }) {
           initial="hidden"
           animate="show"
         >
-          {dashboardData?.last?.map((item, index) => {
+           {dashboardData?.last?.map((item, index) => {
             return (
               <motion.div variants={animate} initial="hidden" animate="show">
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden"
+                  className={`cursor-pointer flex flex-col bg-primary-new min-h-144 after:flex-auto ${item.herf!==null&&"hover:border"} hover-border shadow rounded-2xl overflow-hidden`}
                 >
                   <div className="text-center mt-8">
                     <Typography
-                      className="text-4xl mt-20 font-medium"
-                      style={{ color: item?.color }}
+                      className="text-4xl mt-20 font-medium text-icon-secondary-new"
+                      
                     >
                       {item?.value}
                     </Typography>
-                    <Typography className="text-lg mt-20 font-300 tracking-tight leading-none text-black">
+                    <Typography className="text-lg mt-20 font-600 tracking-tight  text-primary-new">
                       {item?.title}
                     </Typography>
                   </div>

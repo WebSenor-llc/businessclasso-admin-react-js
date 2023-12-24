@@ -108,7 +108,7 @@ function AgentList() {
                         hasActionPermission("promoter_user_update", allPermissions) ? (
                             <Button
                                 size="small"
-                                color="secondary"
+                                className="primary-color"
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
@@ -121,7 +121,7 @@ function AgentList() {
                             <React.Fragment>
                                 <Button
                                     size="small"
-                                    color="secondary"
+                                    className="primary-color"
                                     variant="contained"
                                     onGetProps={viewPromoterDetails}
                                 >

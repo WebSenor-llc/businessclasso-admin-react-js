@@ -1606,18 +1606,18 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className="normal-case whitespace-no-wrap"
+            className=" primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handleNotificationModalClose}
-            color="primary"
+           
           >
             Close
           </Button>
           <Button
             onClick={handleNotificationModalSuccess}
-            className="normal-case whitespace-no-wrap"
+            className="primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            color="secondary"
+            
           >
             Send
           </Button>
@@ -1648,18 +1648,18 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className="normal-case whitespace-no-wrap"
+            className=" primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handleModalClose}
-            color="primary"
+           
           >
             Close
           </Button>
           <Button
             onClick={()=>{ if(promoterId?.id!==''){downloadQR()}}}
-            className="normal-case whitespace-no-wrap"
+            className="primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            color="secondary"
+            
             disabled={loading}
           >
             Assign
@@ -1683,18 +1683,18 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className="normal-case whitespace-no-wrap"
+            className=" primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={()=>setDeleteRowModal(false)}
-            color="primary"
+           
           >
             Close
           </Button>
           <Button
             onClick={()=>{ deleteRowData()}}
-            className="normal-case whitespace-no-wrap"
+            className="primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            color="secondary"
+            
             disabled={loading}
           >
             Delete
@@ -1780,19 +1780,19 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className="normal-case whitespace-no-wrap"
+            className=" primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handlePdfModalClose}
-            color="primary"
+           
           >
             Close
           </Button>
           <Button
             disabled={hideExport}
             onClick={() => generatePdf(pdfCols, pdfData)}
-            className="normal-case whitespace-no-wrap"
+            className="primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            color="secondary"
+            
           >
             Export
           </Button>
@@ -1831,9 +1831,9 @@ const [filterData,setFilterData]=useState({
                   </Formsy>
                   <div className='flex gap-14 ml-14 mt-10'>
                   <Button
-                        className="h-32 mx-4  normal-case whitespace-no-wrap"
+                        className="primary-color h-32 mx-4  normal-case whitespace-no-wrap"
                         variant="contained"
-                        color="secondary"
+                        
                         onClick={() => handleApplyFilter('apply')}
                         value="legacy"
                       >
@@ -1869,9 +1869,9 @@ const [filterData,setFilterData]=useState({
                       {!isShowFilter && (
                         <React.Fragment>
                           <Button
-                            className="float-left h-32 mx-4 bg-[#006565] mt-16 mb-16 text-white normal-case whitespace-no-wrap"
+                            className="primary-color float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
-                            color="secondary"
+                            
                             onClick={() => showFilter(true)}
                             value="legacy"
                           >
@@ -1882,9 +1882,9 @@ const [filterData,setFilterData]=useState({
                       {isShowFilter && (
                         <React.Fragment>
                           <Button
-                            className="float-left h-32 mx-4 bg-[#006565] mt-16 mb-16 text-white normal-case whitespace-no-wrap"
+                            className="primary-color float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
-                            color="secondary"
+                            
                             onClick={() => showFilter(false)}
                             value="legacy"
                           >
@@ -1901,9 +1901,9 @@ const [filterData,setFilterData]=useState({
                   {!isShowCharges && (
                     <React.Fragment>
                       <Button
-                        className="float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="outlined"
-                        color="secondary"
+                        
                         onClick={() => showCharges(true)}
                         value="legacy"
                       >
@@ -1914,9 +1914,9 @@ const [filterData,setFilterData]=useState({
                   {isShowCharges && (
                     <React.Fragment>
                       <Button
-                        className="float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="outlined"
-                        color="secondary"
+                        
                         onClick={() => showCharges(false)}
                         value="legacy"
                       >
@@ -1937,9 +1937,9 @@ const [filterData,setFilterData]=useState({
                   {data?.data?.length > 0 && (
                     <React.Fragment>
                       <Button
-                        className="float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="contained"
-                        color="secondary"
+                        
                         disabled={showProgressBar}
                         onClick={() => openPdfConfirmModal(tableCols, data.data)}
                         value="legacy"
@@ -1967,9 +1967,9 @@ const [filterData,setFilterData]=useState({
                   {data?.data?.length > 0 && (
                     <React.Fragment>
                       <Button
-                        className="float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="contained"
-                        color="primary"
+                       
                         disabled={showProgressBar}
                         onClick={pushNotification}
                         value="legacy"

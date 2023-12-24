@@ -90,18 +90,18 @@ function ListHeader(props) {
         animate={{ opacity: 1, x: 0, transition: { delay: 0.3 } }}
       >
         <Button
-          className="whitespace-nowrap mx-4"
+          className="whitespace-nowrap mx-4 primary-color"
           variant="contained"
-          color="secondary"
+          
           onClick={handleRemoveProduct}
           startIcon={<FuseSvgIcon className="hidden sm:flex">heroicons-outline:trash</FuseSvgIcon>}
         >
           Remove
         </Button>
         <Button
-          className="whitespace-nowrap mx-4"
+          className="whitespace-nowrap mx-4 primary-color"
           variant="contained"
-          color="secondary"
+     
           // disabled={_.isEmpty(dirtyFields) || !isValid}
           onClick={handleSaveProduct}
         >

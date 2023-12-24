@@ -80,12 +80,12 @@ function AdvertisementList() {
             content={"Are you sure you want to repeat this Advertisement?"}
             actions={
               <>
-                <Button variant="contained" onClick={() => setShowModal(false)}>
+                <Button variant="contained" className="primary-color" onClick={() => setShowModal(false)}>
                   Cancel
                 </Button>
                 <Button
                   variant="contained"
-                  color="secondary"
+                  className="primary-color"
                   onClick={handleDuplicateAd}
                   disabled={loading ? true : false}
                 >

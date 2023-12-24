@@ -59,6 +59,7 @@ body {
     flex: 1 1 auto;
     width: 100%;
     height: 100%;
+    zoom: 75%;
 }
 
 h1,
@@ -176,4 +177,93 @@ input:-webkit-autofill:active {
 
 .video-filter-brightness:hover>video {
     filter: brightness(0.5);
+}
+
+
+@media(min-width:1750px){
+    #root{
+        zoom: 100%;
+    }
+}
+
+
+ /* old color bg-[#186565] */
+/* sidebar card color */
+.sider-color{
+    background-color:  #134697;
+}
+
+/* for appbar color */
+.bg-primary-color{
+    background-color:  #134697;
+}
+
+/* button primary color In Themes config also need to change button color*/
+.primary-color{
+    background-color:  #F96438;
+    border:none;
+    align-items: center;
+    color:white !important;
+}
+
+
+/* button hover for not contained type */
+.MuiButton-containedInherit:hover{
+    background-color: #e0e0e0 !important;
+    
+}
+
+
+/* button hover color */
+.MuiButton-root:hover{
+    background-color:  #F96438 !important;
+    color: white !important;
+}
+.MuiButton-root{
+    background-color:  #F96438 !important;
+    color: white !important;
+}
+
+
+
+
+
+/* sider-title color */
+.text-title{
+    color:#F96438 ;
+}
+
+
+/* Dashboard card bg color */
+.bg-primary-new{
+    background-color: rgb(240, 247, 247);
+}
+/* Dashboard card text color */
+.text-primary-new{
+    /* color:#186565 */
+    color:#134697
+}
+
+.text-secondary-new{
+    color:#F96438
+}
+
+.text-icon-primary-new{
+    /* color:#186565 */
+    color:#134697
+}
+
+.text-icon-secondary-new{
+    color:#F96438
+}
+
+/* Dashboard card icon color */
+
+.text-icon-primary{
+    /* color:#FFBE2C; */
+    color:#F96438
+}
+.hover-border{
+    /* border-color: #FFBE2C !important; */
+    border-color: #134697 !important;
 }

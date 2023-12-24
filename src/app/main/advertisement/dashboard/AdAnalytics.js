@@ -36,19 +36,21 @@ function AdAnalytics({ analytics }) {
               <Paper
                 key={index}
                 onClick={() => navigate(item?.herf)}
-                className="cursor-pointer flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
+                className={`cursor-pointer flex flex-col justify-center flex-auto bg-primary-new min-h-[17.4rem] ${item.herf!==null&&"hover:border"} hover-border shadow rounded-2xl overflow-hidden`}>
                 <div className="text-center mt-8">
-                  <Typography className="text-3xl mt-20 font-500" style={{ color: item?.color }}>
-                    {item?.value}
+                  <Typography className="text-3xl mt-20 font-500 min-h-[3.4rem] text-icon-primary">
+                  {item?.value?.toString().includes(".")
+                      ? Number(item?.value).toFixed(2)
+                      : item?.value===null?'N/A':item?.value}
                   </Typography>
-                  <Typography className="text-lg mt-20 font-300 tracking-tight leading-none text-black min-h-24"
+                  <Typography className="text-lg mt-20 font-600 tracking-tight  text-primary-new min-h-24"
                   >
                     {item?.title}
                   </Typography>
                 </div>
                 <Typography
-                  className="flex flex-col items-baseline justify-center w-full mt-20 mb-20"
-                  color="text.secondary"
+                  className="flex flex-col font-600 items-baseline justify-center text-primary-new w-full mt-10 mb-20"
+               
                 >
                   {item?.sub?.length > 0 && item?.sub?.map((sub, key) => (
                     <span className="truncate my-2 mx-auto" key={key}>

@@ -8,8 +8,6 @@ import UserNavbarHeader from '../../../../shared-components/UserNavbarHeader';
 import Navigation from '../../../../shared-components/Navigation';
 
 const Root = styled('div')(({ theme }) => ({
-  backgroundColor: '#006565',
-
   '& ::-webkit-scrollbar-thumb': {
     boxShadow: `inset 0 0 0 20px ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.24)' : 'rgba(255, 255, 255, 0.24)'
       }`,
@@ -32,10 +30,10 @@ const StyledContent = styled(FuseScrollbars)(({ theme }) => ({
 
 function NavbarStyle1Content(props) {
   return (
-    <Root className={clsx('flex flex-auto flex-col overflow-hidden h-full', props.className)}>
-      <div className="flex flex-row items-center shrink-0 h-48 md:h-72 px-20">
+    <Root className={clsx('flex flex-auto flex-col overflow-hidden h-full sider-color', props.className)}>
+      <div className="flex bg-white flex-row items-center shrink-0 h-48 md:h-44 px-20">
         <div className="flex flex-1 mx-4">
-          <Logo />
+          {/* <Logo /> */}
         </div>
 
         <NavbarToggleButton className="w-40 h-40 p-0" />

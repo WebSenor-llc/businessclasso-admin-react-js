@@ -20,8 +20,8 @@ const ChatFirstScreen = () => {
       </Typography>
       <Button
         variant="contained"
-        color="secondary"
-        className="flex md:hidden"
+        
+        className="flex md:hidden primary-color"
         onClick={() => setMainSidebarOpen(true)}
       >
         Select a conversation or start a new chat

@@ -170,7 +170,7 @@ function CommonListHeader(props) {
           <>
             {props.downloadPdf && (
               <Button
-                className="text-white bg-[#006565]"
+                className="text-white primary-color "
                 variant="contained"
                 onClick={()=>handleDownloadPDF()}
               >
@@ -184,7 +184,7 @@ function CommonListHeader(props) {
             {props.download && (
               <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
                 <Button
-                  className="text-white bg-[#006565]"
+                  className="text-white primary-color "
                   variant="contained"
                 >
                   {t('EXPORTCSV')}
@@ -197,7 +197,7 @@ function CommonListHeader(props) {
         {props.downloadExcel && (
           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={excelData}>
             <Button
-              className="text-white bg-[#006565]"
+              className="text-white primary-color "
               variant="contained"
             >
               {t("DOWNLOADREPORT")}
@@ -211,9 +211,8 @@ function CommonListHeader(props) {
             animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
           >
             <Button
-              className=""
+              className="primary-color"
               variant="contained"
-              color="secondary"
               onClick={() => {
                 if (props.setOpenModal) {
                   props.setOpenModal(true);
@@ -233,11 +232,11 @@ function CommonListHeader(props) {
                 animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
               >
                 <Button
-                  className=""
+                  className="primary-color"
                   component={Link}
                   to={props?.action}
                   variant="contained"
-                  color="secondary"
+                  
                   startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
                 >
                   {props?.actionTitle || props.title.includes('QR') ? "Generate" : "Add"}
@@ -253,9 +252,9 @@ function CommonListHeader(props) {
             animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
           >
             <Button
-              className=""
+              className="primary-color"
               variant="contained"
-              color="secondary"
+              
               onClick={props?.popupAction}
               disabled={props?.disabled}
               startIcon={!props?.hideActionIcon && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}

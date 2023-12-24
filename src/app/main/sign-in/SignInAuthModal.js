@@ -1,5 +1,6 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button, TextField } from "@mui/material";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { Button, IconButton, InputAdornment, TextField } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -21,6 +22,13 @@ const defaultValues = {
 
 const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
   const dispatch = useDispatch();
+  const [showPassword, setShowPassword] = React.useState(false);
+
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
   const { control, formState, handleSubmit } = useForm({
     mode: "onChange",
     defaultValues,
@@ -45,7 +53,7 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
   return (
     <CommonActionModal
       open={loginAuth}
-      title={"Please Enter Secret Key"}
+      title={"Secret Key Verification"}
       content={
         <>
           <form
@@ -62,12 +70,27 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
                   className="mb-24"
                   label="Enter Secret Key"
                   autoFocus
-                  type="password"
+                 
                   error={!!errors.secretKey}
                   helperText={errors?.secretKey?.message}
                   variant="outlined"
                   required
                   fullWidth
+                  type={showPassword?"text":"password"}
+                  InputProps={{
+                  endAdornment:(
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label="toggle password visibility"
+                        onClick={handleClickShowPassword}
+                        onMouseDown={handleMouseDownPassword}
+                        edge="end"
+                      >
+                        {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
+                      </IconButton>
+                    </InputAdornment>
+                  )
+                }}
                 />
               )}
             />

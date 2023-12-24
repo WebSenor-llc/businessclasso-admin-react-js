@@ -116,7 +116,7 @@ function MetaCategoryList() {
         maxWidth="sm"
         aria-describedby="alert-dialog-slide-description"
       >
-        <DialogTitle className='bg-[#006565] text-white'>
+        <DialogTitle className='primary-color  text-white'>
           <Typography variant="subtitle1">
             {"Upload Meta Category"}
           </Typography>
@@ -138,7 +138,7 @@ function MetaCategoryList() {
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose} className="rounded bg-grey-300">Cancel</Button>
-          <Button onClick={handleFileUpload} className='bg-[#006565] text-white rounded'>Upload</Button>
+          <Button onClick={handleFileUpload} className='primary-color  text-white rounded'>Upload</Button>
         </DialogActions>
       </Dialog>
       <FusePageCarded

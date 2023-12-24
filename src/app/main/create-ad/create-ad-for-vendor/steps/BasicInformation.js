@@ -655,8 +655,8 @@ function BasicInformation({
                       />
                       <Button
                         variant="contained"
-                        className="mr-4 mt-8"
-                        color="secondary"
+                        className="mr-4 mt-8 primary-color"
+                        
                         onClick={() => handleRemoveMedia(item, index)}
                       >
                         Remove
