@@ -70,38 +70,38 @@ function ProfitAndLoss() {
         getProfitAndLossData()
     }
 
-    function downloadPDF(){
+    function downloadPDF() {
         const input = document.getElementById('pdf-content');
         html2canvas(input)
-        .then((canvas) => {
-          const pdf = new jsPDF('p', 'pt', 'a4');
-          const imgData = canvas.toDataURL('image/png');
-    
-          const contentWidth = canvas.width;
-          const contentHeight = canvas.height;
-    
-          const pageHeight = (contentWidth / 592.28) * 841.89;
-          let leftHeight = contentHeight;
-          let position = 0;
-    
-          const imgWidth = 595.28;
-          const imgHeight = (contentHeight / contentWidth) * imgWidth;
-    
-          pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-          leftHeight -= pageHeight;
-    
-          while (leftHeight > 0) {
-            position = leftHeight - contentHeight;
-            pdf.addPage();
-            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-            leftHeight -= pageHeight;
-          }
-    
-          pdf.save('profit_loss_statement.pdf');
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+            .then((canvas) => {
+                const pdf = new jsPDF('p', 'pt', 'a4');
+                const imgData = canvas.toDataURL('image/png');
+
+                const contentWidth = canvas.width;
+                const contentHeight = canvas.height;
+
+                const pageHeight = (contentWidth / 592.28) * 841.89;
+                let leftHeight = contentHeight;
+                let position = 0;
+
+                const imgWidth = 595.28;
+                const imgHeight = (contentHeight / contentWidth) * imgWidth;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                leftHeight -= pageHeight;
+
+                while (leftHeight > 0) {
+                    position = leftHeight - contentHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    leftHeight -= pageHeight;
+                }
+
+                pdf.save('profit_loss_statement.pdf');
+            })
+            .catch((error) => {
+                console.log(error);
+            });
     }
 
     return (

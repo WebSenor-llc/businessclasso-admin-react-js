@@ -1,5 +1,6 @@
 import BalanceSheet from "./balance-sheet/BalanceSheet"
 import ProfitAndLoss from "./profit-and-loss/ProfitAndLoss"
+import ProfitAndLossDetails from "./profit-and-loss/details/ProfitAndLossDetails"
 
 const FinancialStatementConfig = {
     settings: {
@@ -18,6 +19,11 @@ const FinancialStatementConfig = {
             path: '/apps/financial-statements/profit-and-loss',
             element: <ProfitAndLoss />
         },
+        {
+            permission: '',
+            path: '/apps/financial-statements/profit-and-loss/:ledger_type',
+            element: <ProfitAndLossDetails />
+        }
     ]
 }
 
