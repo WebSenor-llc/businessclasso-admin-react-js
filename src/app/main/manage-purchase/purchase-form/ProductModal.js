@@ -1,7 +1,6 @@
 import { useForm, Controller } from "react-hook-form";
 import { Dialog, DialogContent, AppBar, Toolbar, FormControl, FormControlLabel, Typography, Radio, RadioGroup, DialogActions, TextField, Button, Slide } from "@mui/material"
-import * as yup from "yup"
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { yupResolver } from "@hookform/resolvers/yup";
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
@@ -19,7 +18,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
 });
 
-function ProductModal({ user, show, setShow, products, setProducts, setPrevValue, clearPrevErrors, purchase_id }) {
+function ProductModal({ user, show, setShow, products, setProducts, setPrevValue, clearPrevErrors, purchase_id, editProduct, setEditProduct, }) {
     const [searchedText, setSearchedText] = useState('')
     const [barcodeUpdating, setBarcodeUpdating] = useState(false)
     const { handleSubmit, control, setValue, getValues, watch, formState: { errors } }
@@ -43,13 +42,11 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
     }
 
     function handleProductSelect(item) {
-        if (item) {
-            setValue("amount", item?.price)
-            setValue("selling_price", item?.selling_price)
-            setValue("hsn_code", item?.hsn_code || '')
-            setValue("barcode_no", item?.product_master?.barcode_no || "")
-            setValue("unit_id", { id: item?.unit?.id || "", label: item?.unit?.name || "" })
-        }
+        setValue("amount", item?.price)
+        setValue("selling_price", item?.selling_price)
+        setValue("hsn_code", item?.hsn_code || '')
+        setValue("barcode_no", item?.product_master?.barcode_no)
+        setValue("unit_id", { id: item?.unit?.id || '', label: item?.unit?.name || '' })
     }
 
     function calculatePerProductPrice() {
@@ -70,25 +67,77 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
 
     function onSubmit(data) {
         const temp = [...products]
-        temp.push(data)
-        let total = 0
-        temp.map(item => {
-            total += parseInt(item?.per_product_price)
-        })
-        setPrevValue("total", total)
-        setPrevValue("purchase_paid", total)
-        setPrevValue("products", temp)
-        setProducts(temp)
-        clearPrevErrors("products")
-        setShow(false)
+        if (editProduct?.product) {
+            const updatedProducts = temp?.map(pro => {
+                if (pro?.product_id?.id == Number(data?.product_id?.id)) {
+                    return {
+                        ...pro,
+                        ...data,
+                    }
+                }
+                return pro
+            })
+            let total = 0
+            updatedProducts?.map(item => total += Number(item?.per_product_price))
+            setPrevValue("total", total)
+            setPrevValue("purchase_paid", total)
+            setPrevValue("products", updatedProducts)
+            setProducts(updatedProducts)
+            clearPrevErrors("products")
+            setEditProduct({ product: null, show: false })
+        } else {
+            temp.push(data)
+            let total = 0
+            temp.map(item => {
+                total += parseInt(item?.per_product_price)
+            })
+            setPrevValue("total", total)
+            setPrevValue("purchase_paid", total)
+            setPrevValue("products", temp)
+            setProducts(temp)
+            clearPrevErrors("products")
+            setShow(false)
+        }
     }
+
+    useEffect(() => {
+        if (editProduct?.product) {
+            setValue("isEdit", true)
+            setValue("product_id", editProduct?.product?.product_id)
+            setValue("hsn_code", editProduct?.product?.hsn_code)
+            setValue("amount", editProduct?.product?.amount)
+            setValue("selling_price", editProduct?.product?.amount)
+            setValue("profit", 0)
+            setValue("tax", editProduct?.product?.tax)
+            setValue("unit_id", editProduct?.product?.unit_id)
+            setValue("cashback_type", editProduct?.product?.cashback_type)
+            setValue("fix_cashback_amount", editProduct?.product?.fix_cashback_amount)
+            setValue("per_product_price", editProduct?.product?.per_product_price)
+            setValue("qty", editProduct?.product?.qty)
+            setValue("tax_type", editProduct?.product?.tax_type)
+            setValue("barcode_no", editProduct?.product?.barcode_no)
+            setValue("batch_no", editProduct?.product?.batch_no || '')
+            setValue("rack_no", editProduct?.product?.rack_no || '')
+            setValue("floor_no", editProduct?.product?.floor_no || '')
+            setValue("box_no", editProduct?.product?.box_no || '')
+            setValue("row_no", editProduct?.product?.row_no || '')
+            setValue("alert_stock", editProduct?.product?.alert_stock || 0)
+            setValue("expiry_date", dayjs(editProduct?.product?.expiry_date))
+            }
+    }, [])
 
     return (
         <Dialog
             open={show}
             TransitionComponent={Transition}
             keepMounted
-            onClose={() => setShow(false)}
+            onClose={() => {
+                if (editProduct) {
+                    setEditProduct({ product: null, show: false })
+                } else {
+                    setShow(false)
+                }
+            }}
             aria-describedby="alert-dialog-slide-description"
             PaperProps={{
                 style: {
@@ -117,10 +166,10 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         onChange(item);
                                         handleProductSelect(item)
                                     }}
+                                    readOnly={(purchase_id) ? true : false}
                                     value={value}
                                     onSearch={handleSearchOption}
-                                    resource="products"
-                                    disabled={purchase_id ? true : false}
+                                    resource="product"
                                     errors={Boolean(errors?.product_id)}
                                     helperText={errors?.product_id?.id?.message}
                                 />
@@ -142,7 +191,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     }}
                                     value={value}
                                     resource="unit"
-                                    disabled={purchase_id ? true : false}
+                                    readOnly={purchase_id ? true : false}
                                     errors={Boolean(errors?.unit_id)}
                                     helperText={errors?.unit_id?.id?.message}
                                 />
@@ -158,44 +207,46 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                         render={({ field }) => (
                             <TextField
                                 {...field}
-                                label="Price"
+                                label="Purchase Price"
                                 type="number"
                                 variant="outlined"
                                 onChange={(e) => {
                                     field.onChange(e);
                                     calculatePerProductPrice();
                                 }}
-                                disabled={purchase_id ? true : false}
+                                InputProps={{
+                                    readOnly: purchase_id ? true : false
+                                }}
                                 error={Boolean(errors?.amount)}
                                 helperText={errors?.amount?.message}
                             />
                         )}
                     />
 
-                    {/* {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && ( */}
-                    <div>
-                        <Controller
-                            name={"tax"}
-                            defaultValue=""
-                            control={control}
-                            render={({ field: { onChange, value } }) => (
-                                <DropdownPagination
-                                    label={"Tax in %"}
-                                    onChange={(event, item) => {
-                                        onChange(item);
-                                        calculatePerProductPrice();
-                                    }}
-                                    value={value}
-                                    resource={`tax?store_id=${user?.data?.selected_store?.id}`}
-                                    disabled={purchase_id ? true : false}
-                                    errors={Boolean(errors?.tax)}
-                                    helperText={errors?.tax?.id?.message}
-                                />
-                            )}
-                        />
-                        <FuseCreateButton title={"Create Tax"} url={"/apps/tax/form"} />
-                    </div>
-                    {/* )} */}
+                    {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && (
+                        <div>
+                            <Controller
+                                name={"tax"}
+                                defaultValue=""
+                                control={control}
+                                render={({ field: { onChange, value } }) => (
+                                    <DropdownPagination
+                                        label={"Tax in %"}
+                                        onChange={(event, item) => {
+                                            onChange(item);
+                                            calculatePerProductPrice();
+                                        }}
+                                        value={value}
+                                        readOnly={purchase_id ? true : false}
+                                        resource={`tax?store_id=${user?.data?.selected_store?.id}`}
+                                        errors={Boolean(errors?.tax)}
+                                        helperText={errors?.tax?.id?.message}
+                                    />
+                                )}
+                            />
+                            <FuseCreateButton title={"Create Tax"} url={"/apps/tax/form"} />
+                        </div>
+                    )}
 
                     <Controller
                         name={"qty"}
@@ -211,7 +262,9 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     field.onChange(e);
                                     calculatePerProductPrice();
                                 }}
-                                disabled={purchase_id ? true : false}
+                                InputProps={{
+                                    readOnly: purchase_id ? true : false
+                                }}
                                 error={Boolean(errors?.qty)}
                                 helperText={errors?.qty?.message}
                             />
@@ -230,10 +283,12 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     type="number"
                                     variant="outlined"
                                     className="w-full"
-                                    disabled={purchase_id ? true : false}
                                     onChange={(e) => {
                                         field.onChange(e)
                                         calculatePerProductPrice()
+                                    }}
+                                    InputProps={{
+                                        readOnly: (purchase_id) ? true : false
                                     }}
                                     error={Boolean(errors?.selling_price)}
                                     helperText={errors?.selling_price?.message}
@@ -241,24 +296,24 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                             )}
                         />
 
-                        {/* {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && ( */}
-                        <FormControl disabled={purchase_id ? true : false}>
-                            <RadioGroup
-                                row
-                                aria-labelledby="demo-row-radio-buttons-group-label"
-                                name="row-radio-buttons-group"
-                                defaultValue="inclusive"
-                                onChange={(e) => setValue("tax_type", e.target.value)}
-                            >
-                                <FormControlLabel value="inclusive" control={<Radio />} label={
-                                    <div className="text-sm">Inclusive GST</div>
-                                } />
-                                <FormControlLabel value="exclusive" control={<Radio />} label={
-                                    <div className="text-sm">Exclusive GST</div>
-                                } />
-                            </RadioGroup>
-                        </FormControl>
-                        {/* )} */}
+                        {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && (
+                            <FormControl disabled={(purchase_id) ? true : false}>
+                                <RadioGroup
+                                    row
+                                    aria-labelledby="demo-row-radio-buttons-group-label"
+                                    name="row-radio-buttons-group"
+                                    defaultValue="inclusive"
+                                    onChange={(e) => setValue("tax_type", e.target.value)}
+                                >
+                                    <FormControlLabel value="inclusive" control={<Radio />} label={
+                                        <div className="text-sm">Inclusive GST</div>
+                                    } />
+                                    <FormControlLabel value="exclusive" control={<Radio />} label={
+                                        <div className="text-sm">Exclusive GST</div>
+                                    } />
+                                </RadioGroup>
+                            </FormControl>
+                        )}
                     </div>
 
                     <Controller
@@ -307,14 +362,13 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     type="number"
                                     variant="outlined"
                                     className="w-full"
-                                    disabled={purchase_id ? true : false}
                                     error={Boolean(errors?.fix_cashback_amount)}
                                     helperText={errors?.fix_cashback_amount?.message}
                                 />
                             )}
                         />
 
-                        <FormControl disabled={purchase_id ? true : false}>
+                        <FormControl>
                             <RadioGroup
                                 row
                                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -326,10 +380,10 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 }}
                             >
                                 <FormControlLabel value="Fixed" control={<Radio />} label={
-                                    <div className="text-sm">Fixed</div>
+                                    <Typography className="text-sm">Fixed</Typography>
                                 } />
                                 <FormControlLabel value="Percent" control={<Radio />} label={
-                                    <div className="text-sm">In Percent</div>
+                                    <Typography className="text-sm">In Percent</Typography>
                                 } />
                             </RadioGroup>
                         </FormControl>
@@ -345,7 +399,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="Alert Stock (Optional)"
                                 type="number"
                                 variant="outlined"
-                                disabled={purchase_id ? true : false}
                                 error={Boolean(errors?.alert_stock)}
                                 helperText={errors?.alert_stock?.message}
                             />
@@ -353,19 +406,27 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                     />
 
                     <Controller
-                        name={"batch_no"}
-                        defaultValue=""
+                        name={`expiry_date`}
                         control={control}
+                        defaultValue=""
                         render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label="Batch Number (Optional)"
-                                type="text"
-                                variant="outlined"
-                                disabled={purchase_id ? true : false}
-                                error={Boolean(errors?.batch_no)}
-                                helperText={errors?.batch_no?.message}
-                            />
+                            <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                    <DatePicker
+                                        {...field}
+                                        className="w-full"
+                                        format="DD-MM-YYYY"
+                                        label="Expiry Date (Optional)"
+                                        minDate={dayjs()}
+                                        slotProps={{
+                                            textField: {
+                                                error: errors?.expiry_date || "",
+                                                helperText: errors?.expiry_date?.message || "",
+                                            },
+                                        }}
+                                    />
+                                </DemoContainer>
+                            </LocalizationProvider>
                         )}
                     />
 
@@ -396,10 +457,8 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         label="Barcode Number"
                                         type="text"
                                         variant="outlined"
-                                        disabled={purchase_id ? true : false}
                                         onChange={(e) => {
                                             field.onChange(e)
-
                                         }}
                                         error={Boolean(errors?.new_barcode_no)}
                                         helperText={errors?.new_barcode_no?.message}
@@ -424,6 +483,22 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 </Typography>
                 <div className="grid md:grid-cols-3 gap-10 py-10">
                     <Controller
+                        name={"batch_no"}
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label="Batch Number (Optional)"
+                                type="text"
+                                variant="outlined"
+                                error={Boolean(errors?.batch_no)}
+                                helperText={errors?.batch_no?.message}
+                            />
+                        )}
+                    />
+
+                    <Controller
                         name={`floor_no`}
                         defaultValue=""
                         control={control}
@@ -433,7 +508,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="Floor Number (Optional)"
                                 type="text"
                                 variant="outlined"
-                                disabled={purchase_id ? true : false}
                                 error={Boolean(errors?.floor_no)}
                                 helperText={errors?.floor_no?.message}
                             />
@@ -450,7 +524,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="Rack Number (Optional)"
                                 type="text"
                                 variant="outlined"
-                                disabled={purchase_id ? true : false}
                                 error={Boolean(errors?.rack_no)}
                                 helperText={errors?.rack_no?.message}
                             />
@@ -467,7 +540,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="Row Number (Optional)"
                                 type="text"
                                 variant="outlined"
-                                disabled={purchase_id ? true : false}
                                 error={Boolean(errors?.row_no)}
                                 helperText={errors?.row_no?.message}
                             />
@@ -484,7 +556,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="Box Number (Optional)"
                                 type="text"
                                 variant="outlined"
-                                disabled={purchase_id ? true : false}
                                 error={Boolean(errors?.box_no)}
                                 helperText={errors?.box_no?.message}
                             />
@@ -501,42 +572,23 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="HSN Code (Optional)"
                                 type="text"
                                 variant="outlined"
-                                disabled={purchase_id ? true : false}
                                 error={Boolean(errors?.hsn_code)}
                                 helperText={errors?.hsn_code?.message}
                             />
                         )}
                     />
-
-                    <Controller
-                        name={`expiry_date`}
-                        control={control}
-                        defaultValue=""
-                        render={({ field }) => (
-                            <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                    <DatePicker
-                                        {...field}
-                                        className="w-full"
-                                        format="DD-MM-YYYY"
-                                        label="Expiry Date (Optional)"
-                                        minDate={dayjs()}
-                                        disabled={purchase_id ? true : false}
-                                        slotProps={{
-                                            textField: {
-                                                error: errors?.expiry_date || "",
-                                                helperText: errors?.expiry_date?.message || "",
-                                            },
-                                        }}
-                                    />
-                                </DemoContainer>
-                            </LocalizationProvider>
-                        )}
-                    />
                 </div>
             </DialogContent>
             <DialogActions>
-                <Button onClick={() => setShow(false)}>Cancel</Button>
+                <Button onClick={() => {
+                    if (editProduct.product) {
+                        setEditProduct({ product: null, show: false })
+                    } else {
+                        setShow(false)
+                    }
+                }}>
+                    Cancel
+                </Button>
                 <Button
                     variant="contained"
                     color="secondary"

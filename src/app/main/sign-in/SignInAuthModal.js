@@ -1,6 +1,6 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { Button, IconButton, InputAdornment, TextField } from "@mui/material";
+import { Button, CircularProgress,IconButton, InputAdornment, TextField } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -29,6 +29,7 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
   };
+  const [loading, setLoading] = useState(false);
   const { control, formState, handleSubmit } = useForm({
     mode: "onChange",
     defaultValues,
@@ -38,6 +39,7 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
   const { errors } = formState;
 
   const handleVerifySecretKey = ({ secretKey }) => {
+    setLoading(true);
     const _form = new FormData();
     _form.append('code', secretKey);
     ApiService.verifySecretKey(_form).then((res)=>{
@@ -47,6 +49,9 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
     .catch((error)=>{
       dispatch(showMessage({message: error.message, variant: "error"}));
       setLoginAuth(true);
+    })
+    .finally(()=>{
+      setLoading(false);
     })
   };
 
@@ -94,6 +99,15 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
                 />
               )}
             />
+            {loading ?
+              <Button
+              variant="disabled"
+              color="secondary"
+              className="w-max mt-10"
+            >
+              <CircularProgress size={20} color="inherit" /> 
+            </Button>
+            :
             <Button
               variant="contained"
               color="secondary"
@@ -101,7 +115,7 @@ const SignInAuthModal = ({ loginAuth, setLoginAuth }) => {
               type="submit"
             >
               Verify
-            </Button>
+            </Button>}
           </form>
         </>
       }

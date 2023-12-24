@@ -18,6 +18,8 @@ function DropdownPagination(props) {
             query += 'item_type=Product'
         } else if (props?.resource == 'get-all-expenses') {
             query += `item_type=${props?.item_type}`
+        } else if (props?.resource == 'products'){
+            query += `item_type=Product`
         }
         apiService.getDropdownDataWithPagination(props?.resource + query, searchQuery)
             .then(res => {

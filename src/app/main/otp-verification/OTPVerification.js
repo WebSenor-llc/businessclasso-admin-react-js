@@ -120,7 +120,7 @@ function OTPVerification() {
                                         className="mb-24"
                                         label="Mobile OTP"
                                         autoFocus
-                                        type={"number"}
+                                        type={"password"}
                                         error={!!errors.otp}
                                         helperText={errors?.otp?.message}
                                         variant="outlined"
@@ -145,7 +145,7 @@ function OTPVerification() {
                                         {...field}
                                         className="mb-24"
                                         label="Email OTP"
-                                        type={"number"}
+                                        type={"password"}
                                         error={!!errors.email_otp}
                                         helperText={errors?.email_otp?.message}
                                         variant="outlined"

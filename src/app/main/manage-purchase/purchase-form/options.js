@@ -37,6 +37,7 @@ export const schema = yup.object().shape({
 })
 
 export const productSchema = yup.object().shape({
+    isEdit: yup.boolean(),
     cashback_type: yup.string(),
     product_id: yup.object({
         id: yup.string().required("Product is required"),
@@ -60,8 +61,11 @@ export const productSchema = yup.object().shape({
         }),
     amount: yup.number().required("Price is required.").typeError("Price is required.")
         .min(1, "Price can not less than 1."),
-    qty: yup.number().typeError("Quantity is required.")
-        .required("Quantity is required.").min(1, "Quantity can not less than 1."),
+    qty: yup.number().when("isEdit", {
+        is: false,
+        then: () => yup.number().typeError("Quantity is required.")
+            .required("Quantity is required.").min(1, "Quantity can not less than 1.")
+    }),
     selling_price: yup.number().typeError("Selling Price is required.")
         .required("Selling Price is required.")
         .min(1, "Selling Price can not less than 1."),

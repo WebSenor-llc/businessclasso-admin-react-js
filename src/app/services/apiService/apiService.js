@@ -2395,6 +2395,51 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  accountingSellCustomer = (search) => {
+    return new Promise((resolve, reject) => {
+      http.get("user-business-list?search=" + search).then((response) => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+        }
+      });
+    });
+  }
+
+  getStates = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("state-list?country_id=" + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    })
+  }
+
+  updateBarcode = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post('update-barcode', form).then(response => {
+        if(response.code ==200){
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response)
+        }
+      })
+    })
+  }
+
   getDropdownDataWithPagination = (resource, search) => {
     return new Promise((resolve, reject) => {
       const url = search ? resource + `&search=${search}` : resource
@@ -2498,10 +2543,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getProductsByStore = (id, barcode_id) => {
+  getProductsByStore = (store_id, search) => {
     return new Promise((resolve, reject) => {
-      const query = barcode_id ? `?store_id=${id}&barcode_no=${barcode_id}` : `?store_id=${id}`
-      http.get(`vendor-product${query}`).then(response => {
+      http.get(`vendor-product-service?store_id=${store_id}&search=${search}`).then(response => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
