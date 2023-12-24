@@ -58,18 +58,16 @@ function BalanceSheet() {
         }
     }, [])
 
-    function handleNavigate(data) {
-        if (data?.ledger_type?.includes("liabilities")) {
-            navigate("/apps/financial-statements/profit-and-loss/liabilities")
-        } else {
-            navigate("/apps/financial-statements/profit-and-loss/assets")
-        }
-    }
-
     function handleClearFilters() {
         setFromDate(null)
         setToDate(null)
         getBalanceSheetData()
+    }
+
+    function handleNavigate(data) {
+        let ledger_type
+        ledger_type = data?.title.replace(/[\s-()]/g, '_')
+        navigate("/apps/all-transactions/list/" + ledger_type?.toLowerCase())
     }
 
     return (

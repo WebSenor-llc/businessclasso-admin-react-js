@@ -11,6 +11,11 @@ const AllTransactionConfig = {
             permission: '',
             path: '/apps/all-transactions/list',
             element: <AllTransactionsList />
+        },
+        {
+            permission: '',
+            path: '/apps/all-transactions/list/:ledger_type',
+            element: <AllTransactionsList />
         }
     ]
 }

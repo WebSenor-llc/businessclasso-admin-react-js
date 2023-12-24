@@ -59,7 +59,7 @@ function ProfitAndLoss() {
             return
         } else {
             if (item?.ledger_type) {
-                navigate("/apps/financial-statements/profit-and-loss/" + item?.ledger_type)
+                navigate("/apps/all-transactions/list/" + item?.ledger_type)
             }
         }
     }

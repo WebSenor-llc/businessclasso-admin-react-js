@@ -2,7 +2,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
 const cols = [
@@ -50,6 +50,7 @@ const cols = [
 
 function AllTransactionsList() {
   const navigate = useNavigate();
+  const { ledger_type } = useParams()
   const { user } = store.getState();
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
@@ -86,10 +87,7 @@ function AllTransactionsList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={
-              "accounting-transaction-history?store_id=" +
-              user?.data?.selected_store?.id
-            }
+            resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}${ledger_type ? `&transaction=${ledger_type}` : ""}`}
             actionLength={2}
           />
         </div>
