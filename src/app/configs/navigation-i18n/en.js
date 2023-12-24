@@ -84,6 +84,7 @@ const locale = {
   "PRODUCTSCATEGORY": 'Products Category',
   SERVICECATEGORY: "Service Category",
   SERVICES: 'Services',
+  LIABILITYMANAGEMENT: 'Liability Management',
   OTHERSERVICES: "Other Services",
   MANAGEAPPSETTINGS: "Manage App Settings",
   MYCHATS: 'My Chats'

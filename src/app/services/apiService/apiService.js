@@ -303,6 +303,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  createLiability = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("liability", form).then((response) => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+      });
+    });
+  }
+
   settleAssets = (form) => {
     return new Promise((resolve, reject) => {
       http.post("settled-assets", form).then((response) => {

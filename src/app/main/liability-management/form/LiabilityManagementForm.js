@@ -1,0 +1,236 @@
+import FuseLoading from "@fuse/core/FuseLoading";
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import store from "app/store/index";
+import { useEffect, useState } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
+import { TextField, Autocomplete, Typography, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio } from "@mui/material"
+import { yupResolver } from "@hookform/resolvers/yup";
+import apiService from "src/app/services/apiService/apiService";
+import { schema, defaultValues } from "./options";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import dayjs from "dayjs";
+import { showMessage } from "app/store/fuse/messageSlice";
+
+const liabilityTypeOptions = [
+    { id: 'current_liabilities', label: 'Current liabilities' },
+    { id: 'non_current_liabilities', label: 'Non-current liabilities' },
+]
+
+const nonCurrentLiabilityOptions = [
+    { id: 'current_liabilities', label: 'Long-term borrowings' },
+    { id: 'deferred_tax_liabilities_net', label: 'Deferred tax liabilities (Net)' },
+    { id: 'other_long_term_liabilities', label: 'Other long term liabilities' },
+]
+
+const currentLiabilityOptions = [
+    { id: 'short_term_borrowings', label: 'Short-term borrowings' },
+    { id: 'trade_payables', label: 'Trade payables' },
+    { id: 'other_current_liabilities', label: 'Other current liabilities' },
+]
+
+function LiabilityManagementForm() {
+    const navigate = useNavigate();
+    const { user } = store.getState()
+    const [loading, setLoading] = useState(false);
+    const [liabilityTypes, setLiabilityTypes] = useState([])
+    const { handleSubmit, control, setValue, watch, clearErrors, formState: { errors } }
+        = useForm({ mode: 'onChange', defaultValues, resolver: yupResolver(schema) })
+
+    function getMetaCategoryData() {
+        setLoading(true)
+        apiService.getMetaCategory('liabilities').then(res => {
+            if (res?.code == 200) {
+                const temp = []
+                res?.data?.data?.[0]?.childrens?.map(item => {
+                    temp.push({ id: item?.id, label: item?.name })
+                })
+                setLiabilityTypes(temp)
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
+    useEffect(() => {
+        getMetaCategoryData()
+    }, [])
+
+    function onSubmit(data) {
+        setLoading(true)
+        const _payload = new FormData()
+        _payload.append("store_id", user?.data?.selected_store_id)
+        _payload.append("liability_type", data?.liability_type?.id)
+        _payload.append("liability_sub_type", data?.liability_sub_type?.id)
+        _payload.append("date", dayjs(data?.date).format("YYYY-MM-DD"))
+        _payload.append("type", data?.type?.label)
+        _payload.append("amount", data?.amount)
+        _payload.append("ledger_types", data?.ledger_type)
+        apiService.createLiability(_payload).then(res => {
+            if (res?.code == 200) {
+                navigate('/apps/liability-management/list')
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
+    return (
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <FusePageCarded
+                header={
+                    <CommonFormHeader
+                        navigateBack={() => navigate(-1)}
+                        title={"Liability"}
+                        disabled={loading}
+                    />
+                }
+                content={
+                    loading ? <FuseLoading /> : (
+                        <div className="p-16 sm:p-24 min-h-[80vh]">
+                            <div className="grid md:grid-cols-3 gap-20">
+                                <Controller
+                                    name="liability_type"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            className="mx-4 mt-8 mb-16"
+                                            onChange={(event, item) => {
+                                                onChange(item || "");
+                                                setValue("liability_sub_type", { id: '', label: '' })
+                                            }}
+                                            value={value}
+                                            options={liabilityTypeOptions}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label="Select Liability Type"
+                                                    error={errors?.liability_type?.id?.message || ""}
+                                                    helperText={errors?.liability_type?.id?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    name="liability_sub_type"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            className="mx-4 mt-8 mb-16"
+                                            onChange={(event, item) => {
+                                                onChange(item || "");
+                                            }}
+                                            value={value}
+                                            options={watch("liability_type")?.id == 'current_liabilities' ? currentLiabilityOptions : nonCurrentLiabilityOptions}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label="Select Liability Sub Type"
+                                                    error={errors?.liability_sub_type?.id?.message || ""}
+                                                    helperText={errors?.liability_sub_type?.id?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    name="type"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            className="mx-4 mt-8 mb-16"
+                                            onChange={(event, item) => onChange(item)}
+                                            value={value}
+                                            options={liabilityTypes}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label="Select Liability Name"
+                                                    error={errors?.type?.id?.message || ""}
+                                                    helperText={errors?.type?.id?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                    )}
+                                />
+                                <Controller
+                                    name={"amount"}
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            className="mx-4 mt-8 mb-16"
+                                            label="Amount"
+                                            type="number"
+                                            variant="outlined"
+                                            error={errors?.amount || ""}
+                                            helperText={errors?.amount?.message || ""}
+                                        />
+                                    )}
+                                />
+                                <Controller
+                                    name="date"
+                                    control={control}
+                                    defaultValue=""
+                                    render={({ field }) => (
+                                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                            <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                                <DatePicker
+                                                    className="w-full"
+                                                    {...field}
+                                                    format="DD-MM-YYYY"
+                                                    label="Date"
+                                                    slotProps={{
+                                                        textField: {
+                                                            helperText: errors?.date?.message || "",
+                                                            error: errors?.date?.message || "",
+                                                        },
+                                                    }}
+                                                />
+                                            </DemoContainer>
+                                        </LocalizationProvider>
+                                    )}
+                                />
+                            </div>
+                            <div>
+                                <FormControl>
+                                    <FormLabel component="legend">Choose Ledger Type</FormLabel>
+                                    <RadioGroup
+                                        row
+                                        aria-labelledby="demo-row-radio-buttons-group-label"
+                                        name="row-radio-buttons-group"
+                                        onChange={(e) => {
+                                            clearErrors("ledger_type")
+                                            setValue("ledger_type", e.target.value)
+                                        }}
+                                    >
+                                        <FormControlLabel
+                                            value={"Cash"}
+                                            control={<Radio />}
+                                            label={"Cash"}
+                                        />
+                                        <FormControlLabel
+                                            value={"Bank"}
+                                            control={<Radio />}
+                                            label={"Bank"}
+                                        />
+                                    </RadioGroup>
+                                </FormControl>
+                                {errors?.ledger_type?.message && <Typography className="text-red-600 text-sm mt-2"> {errors?.ledger_type?.message} </Typography>}
+                            </div>
+                        </div>
+                    )
+                }
+            />
+        </form >
+    )
+}
+
+export default LiabilityManagementForm

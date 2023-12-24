@@ -676,6 +676,15 @@ const navigationConfig = [
             url: "/apps/all-transactions/list",
           },
           {
+            id: "accounts.liability-management",
+            title: "Liability Management",
+            type: "item",
+            permission: ['accounting_liability_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "LIABILITYMANAGEMENT",
+            url: "/apps/liability-management/list",
+          },
+          {
             id: "acoounting.account-setting",
             title: "Accounting Settings",
             type: "collapse",
