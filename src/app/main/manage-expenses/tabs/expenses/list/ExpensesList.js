@@ -85,7 +85,7 @@ function ExpensesList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"fill-expenses-list?expense_type=transactions"}
+                        resource={"fill-expenses-list?expense_type=transactions&item_type=Expenses"}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}

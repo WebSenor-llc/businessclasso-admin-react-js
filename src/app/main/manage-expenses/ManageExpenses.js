@@ -51,11 +51,6 @@ function ManageExpenses() {
             <Tab
               className="text-14 font-semibold min-h-40 min-w-64 mx-4 px-12"
               disableRipple
-              label="Home"
-            />
-            <Tab
-              className="text-14 font-semibold min-h-40 min-w-64 mx-4 px-12"
-              disableRipple
               label="All Expenses"
             />
             <Tab
@@ -66,9 +61,8 @@ function ManageExpenses() {
           </Tabs>
 
           <div className="p-24">
-            {tabValue === 0 && <HomeTab />}
-            {tabValue == 1 && <ExpensesList />}
-            {tabValue == 2 && <ExpensesCategoryList />}
+            {tabValue == 0 && <ExpensesList />}
+            {tabValue == 1 && <ExpensesCategoryList />}
           </div>
         </div>
       }

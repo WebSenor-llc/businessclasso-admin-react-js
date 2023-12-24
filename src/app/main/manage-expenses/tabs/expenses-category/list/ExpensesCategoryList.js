@@ -85,7 +85,7 @@ function ExpensesCategoryList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"get-all-expenses"}
+                        resource={"get-all-expenses?item_type=Expenses"}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}

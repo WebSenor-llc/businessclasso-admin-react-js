@@ -30,13 +30,13 @@ function HomeTab() {
 
   const getStatistics = () => {
     apiService
-      .getManageExpensesStatistics(selectedMonth, selectedYear)
+      .getExpensesStatistics(selectedMonth, selectedYear)
       .then((res) => {
         if (res?.code == 200) {
           setMonthlyData(res?.data?.monthly);
 
           const last_year =
-            res?.data?.annually[res?.data?.annually?.length - 1]["year"];
+            res?.data?.annually?.[res?.data?.annually?.length - 1]?.["year"];
 
           const temp = [...res?.data?.annually];
 
@@ -61,35 +61,33 @@ function HomeTab() {
   }, [selectedMonth, selectedYear]);
 
   return (
-    <div>
-      <motion.div
-        className="grid gap-32 w-full p-24"
-        variants={container}
-        initial="hidden"
-        animate="show"
-      >
-        <motion.div variants={item}>
-          <div className="grid lg:grid-cols-2 gap-10">
-            <TotalMonthlyExpenses
-              totalMonthlyData={totalMonthlyData}
-              selectedMonth={selectedMonth}
-              setSelectedMonth={setSelectedMonth}
-            />
-            <TotalAnnuallyExpenses
-              totalAnnuallyData={totalAnnuallyData}
-              selectedYear={selectedYear}
-              setSelectedYear={setSelectedYear}
-            />
-          </div>
-        </motion.div>
-        <motion.div variants={item}>
-          <MonthwiseExpenses monthlyData={monthlyData} />
-        </motion.div>
-        <motion.div variants={item}>
-          <AnnuallyExpenses annuallyData={annuallyData} />
-        </motion.div>
+    <motion.div
+      className="grid gap-32 w-full p-24"
+      variants={container}
+      initial="hidden"
+      animate="show"
+    >
+      <motion.div variants={item}>
+        <div className="grid lg:grid-cols-2 gap-10">
+          <TotalMonthlyExpenses
+            totalMonthlyData={totalMonthlyData}
+            selectedMonth={selectedMonth}
+            setSelectedMonth={setSelectedMonth}
+          />
+          <TotalAnnuallyExpenses
+            totalAnnuallyData={totalAnnuallyData}
+            selectedYear={selectedYear}
+            setSelectedYear={setSelectedYear}
+          />
+        </div>
       </motion.div>
-    </div>
+      <motion.div variants={item}>
+        <MonthwiseExpenses monthlyData={monthlyData} />
+      </motion.div>
+      <motion.div variants={item}>
+        <AnnuallyExpenses annuallyData={annuallyData} />
+      </motion.div>
+    </motion.div>
   );
 }
 

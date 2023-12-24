@@ -15,6 +15,7 @@ export const AddExpensesHeadSchema = yup.object().shape({
 });
 
 function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
+    const { user } = store.getState()
     const [loading, setLoading] = useState(false);
     const { handleSubmit, watch, control, reset, setValue, formState: { errors } }
         = useForm({
@@ -26,21 +27,21 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData();
+        _form.append("store_id", user?.data?.selected_store?.id)
+        _form.append("type", "Expenses")
         for (const key in data) {
             _form.append(key, data[key]);
         }
-        apiService
-            .createExpensesHead(_form)
-            .then((res) => {
-                if (res?.status == 200) {
-                    reset();
-                    setRefreshTable(true)
-                    setExpanded(false)
-                    store.dispatch(
-                        showMessage({ message: res?.message, variant: "success" })
-                    );
-                }
-            }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        apiService.createExpensesHead(_form).then((res) => {
+            if (res?.status == 200) {
+                reset();
+                setRefreshTable(true)
+                setExpanded(false)
+                store.dispatch(
+                    showMessage({ message: res?.message, variant: "success" })
+                );
+            }
+        }).catch((error) => console.log(error)).finally(() => setLoading(false));
     }
 
     return (
@@ -108,7 +109,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label={`${watch("expense_type") == "monthly"
+                            label={`${watch("expense_type") == "Monthly"
                                 ? "Monthly Expenses"
                                 : "Annually Expenses"
                                 }`}

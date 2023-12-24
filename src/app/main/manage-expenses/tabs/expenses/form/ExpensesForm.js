@@ -38,6 +38,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
         _form.append("amount", data?.amount);
         _form.append('credit_amount', data?.credit_amount)
         _form.append('store_id', user?.data?.selected_store?.id)
+        _form.append("type", "Expenses")
         apiService.createExpenses(_form).then((res) => {
             if (res?.code === 200) {
                 reset()
@@ -63,6 +64,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
                             }}
                             value={value}
                             resource="get-all-expenses"
+                            item_type="Expenses"
                             errors={errors?.expenses_id?.id?.message}
                             helperText={errors?.expenses_id?.id?.message}
                         />

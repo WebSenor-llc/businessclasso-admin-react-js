@@ -33,7 +33,7 @@ function HomeTab() {
             if (res?.code == 200) {
                 setMonthlyData(res?.data?.monthly);
                 const last_year =
-                    res?.data?.annually[res?.data?.annually?.length - 1]["year"];
+                    res?.data?.annually?.[res?.data?.annually?.length - 1]?.["year"];
                 const temp = [...res?.data?.annually];
                 Array.from({ length: 4 }, (_, index) =>
                     temp.push({
