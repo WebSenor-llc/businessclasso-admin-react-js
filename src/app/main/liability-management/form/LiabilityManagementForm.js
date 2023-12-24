@@ -60,7 +60,7 @@ function LiabilityManagementForm() {
     function onSubmit(data) {
         setLoading(true)
         const _payload = new FormData()
-        _payload.append("store_id", user?.data?.selected_store_id)
+        _payload.append("store_id", user?.data?.selected_store?.id)
         _payload.append("liability_type", data?.liability_type?.id)
         _payload.append("liability_sub_type", data?.liability_sub_type?.id)
         _payload.append("date", dayjs(data?.date).format("YYYY-MM-DD"))

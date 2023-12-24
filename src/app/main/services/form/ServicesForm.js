@@ -97,7 +97,7 @@ function ServicesForm() {
                 _payload.append(`image[${index}]`, image?.url)
             }
         })
-        _payload.append('store_id', user?.data?.selected_store_id)
+        _payload.append('store_id', user?.data?.selected_store?.id)
         _payload.append("type", "Service")
         _payload.append("status", "Active")
         for (const key in data) {

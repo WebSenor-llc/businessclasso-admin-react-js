@@ -59,7 +59,7 @@ function UnitsForm() {
   const onSubmit = (data) => {
     setLoading(true);
     const _form = new FormData();
-    _form.append("store_id", user?.data?.selected_store_id);
+    _form.append("store_id", user?.data?.selected_store?.id);
     data?.fields?.map((item, index) => {
       _form.append(`unit[${index}][name]`, item?.name);
       _form.append(`unit[${index}][short_name]`, item?.short_name);

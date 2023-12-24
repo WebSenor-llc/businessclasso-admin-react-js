@@ -111,7 +111,7 @@ function PurchaseForm() {
         const _payload = new FormData()
         _payload.append('date', dayjs(data?.date).format('YYYY-MM-DD'))
         _payload.append('supplier_id', data?.supplier_id?.id)
-        _payload.append('store_id', user?.data?.selected_store_id)
+        _payload.append('store_id', user?.data?.selected_store?.id)
         _payload.append('purchase_paid', data?.purchase_paid || 0)
         _payload.append('purchase_total', data?.total)
         _payload.append("payment_method", data?.payment_method?.id)

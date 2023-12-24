@@ -139,7 +139,7 @@ function PurchaseReturnList() {
                             isCheckbox={false}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"purchase-return-list?store_id=" + user?.data?.selected_store_id}
+                            resource={"purchase-return-list?store_id=" + user?.data?.selected_store?.id}
                             advanceSearch={searchedValue}
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}

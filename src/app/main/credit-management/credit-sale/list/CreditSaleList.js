@@ -121,7 +121,7 @@ function CreditSaleList() {
               isRefresh={isRefresh}
               setIsRefresh={setIsRefresh}
               type={"sale"}
-              store_id={user?.data?.selected_store_id}
+              store_id={user?.data?.selected_store?.id}
             />
 
             <ListTable
@@ -136,7 +136,7 @@ function CreditSaleList() {
               resetRefresh={setIsRefresh}
               resource={
                 "credit-list?credit_type=sale&store_id=" +
-                user?.data?.selected_store_id
+                user?.data?.selected_store?.id
               }
             />
           </div>

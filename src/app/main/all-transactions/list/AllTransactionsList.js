@@ -88,7 +88,7 @@ function AllTransactionsList() {
             onGetTableData={onGetTableData}
             resource={
               "accounting-transaction-history?store_id=" +
-              user?.data?.selected_store_id
+              user?.data?.selected_store?.id
             }
             actionLength={2}
           />

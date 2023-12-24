@@ -165,7 +165,7 @@ function PurchaseList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"purchase?status=Complete&store_id=" + user?.data?.selected_store_id}
+            resource={"purchase?status=Complete&store_id=" + user?.data?.selected_store?.id}
             advanceSearch={searchedValue}
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}

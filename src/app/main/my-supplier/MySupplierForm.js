@@ -84,7 +84,7 @@ function MySupplierForm() {
   const onSubmit = (data) => {
     setLoading(true);
     const _form = new FormData();
-    _form.append("store_id", user?.data?.selected_store_id)
+    _form.append("store_id", user?.data?.selected_store?.id)
     _form.append('address', 'address')
     for (const key of Object.keys(data)) {
       if (key == 'area') {

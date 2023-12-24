@@ -151,7 +151,7 @@ function SaleReturnList() {
                             isCheckbox={false}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"sale-return-list?store_id=" + user?.data?.selected_store_id}
+                            resource={"sale-return-list?store_id=" + user?.data?.selected_store?.id}
                             advanceSearch={searchedValue}
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}

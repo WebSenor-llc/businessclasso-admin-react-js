@@ -48,7 +48,7 @@ function AccountingSell() {
 
     function fetchProducts() {
         setLoading(true)
-        apiService.getProductsByStore(user?.data?.selected_store_id).then(res => {
+        apiService.getProductsByStore(user?.data?.selected_store?.id).then(res => {
             if (res?.code == 200) {
                 const temp = []
                 res?.data?.map(item => {
@@ -95,7 +95,7 @@ function AccountingSell() {
         setDebounceTime(
             setTimeout(() => {
                 setProductsLoading(true)
-                apiService.getProductsByStore(user?.data?.selected_store_id, barcode).then(res => {
+                apiService.getProductsByStore(user?.data?.selected_store?.id, barcode).then(res => {
                     if (res?.code == 200) {
                         const temp = []
                         res?.data?.map(item => {
@@ -173,7 +173,7 @@ function AccountingSell() {
         const _payload = new FormData()
         _payload.append("title", "Vendor Sale")
         _payload.append("description", data?.remark)
-        _payload.append("store_id", user?.data?.selected_store_id)
+        _payload.append("store_id", user?.data?.selected_store?.id)
         _payload.append("payable_amount", data?.payable_amount)
         _payload.append('payment_method[0]', data?.payment_method?.id)
         _payload.append("total", data?.total)
@@ -216,7 +216,7 @@ function AccountingSell() {
         _payload.append('vendor_id', user?.data?.id)
         _payload.append("user_info", 1)
         _payload.append("accounting_sell", 1)
-        _payload.append("from_store_id", user?.data?.selected_store_id)
+        _payload.append("from_store_id", user?.data?.selected_store?.id)
         createQuotation(data, event)
     }
 

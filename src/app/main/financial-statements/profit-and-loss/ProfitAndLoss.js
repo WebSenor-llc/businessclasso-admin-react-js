@@ -41,7 +41,7 @@ function ProfitAndLoss() {
             query = ''
         }
         apiService.getProfitAndLoss(
-            user?.data?.selected_store_id, query).then(res => {
+            user?.data?.selected_store?.id, query).then(res => {
                 if (res?.code == 200) {
                     setProfitAndLoss(res?.data)
                 }

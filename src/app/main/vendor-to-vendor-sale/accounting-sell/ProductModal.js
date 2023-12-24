@@ -224,7 +224,7 @@ function ProductModal({
                                     calculateAmount()
                                 }}
                                 value={value}
-                                resource={`tax?store_id=${user?.data?.selected_store_id}`}
+                                resource={`tax?store_id=${user?.data?.selected_store?.id}`}
                                 errors={Boolean(errors?.tax)}
                                 helperText={errors?.tax?.id?.message}
                             />

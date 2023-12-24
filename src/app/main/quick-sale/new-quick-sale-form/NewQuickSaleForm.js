@@ -63,7 +63,7 @@ function NewQuickSaleForm() {
     function onSubmit(data) {
         setLoading(true)
         const _payload = new FormData()
-        _payload.append("store_id", user?.data?.selected_store_id)
+        _payload.append("store_id", user?.data?.selected_store?.id)
         _payload.append("sale_total", data?.sale_total)
         _payload.append("payable_amount", data?.payable_amount || 0)
         _payload.append("payment_method", "Cash")

@@ -38,7 +38,7 @@ function AccountingDashboard() {
 
     function getAnalyticsData() {
         setLoading(true)
-        apiService.getDashboardData("accounting-statical-report", user?.data?.selected_store_id).then(res => {
+        apiService.getDashboardData("accounting-statical-report", user?.data?.selected_store?.id).then(res => {
             if (res?.code == 200) {
                 const temp = []
                 for (let i = 0; i < res?.data?.length; i++) {

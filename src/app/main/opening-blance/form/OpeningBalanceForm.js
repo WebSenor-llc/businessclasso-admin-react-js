@@ -19,7 +19,7 @@ function OpeningBalanceForm() {
 
     const getOpeningBalanceDetails = () => {
         setLoading(true)
-        apiService.getOpeningBalance(user?.data?.selected_store_id).then(res => {
+        apiService.getOpeningBalance(user?.data?.selected_store?.id).then(res => {
             if (res?.code == 200) {
                 const filteredData = res?.data?.filter(item => {
                     if (item?.ledger_type != 'Income' && item?.ledger_type != 'Expenses') {

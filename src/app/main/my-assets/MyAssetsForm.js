@@ -56,7 +56,7 @@ function MyAssetsForm() {
     const onSubmit = (data) => {
     setLoading(true)
     const _form = new FormData()
-    _form.append("store_id", user?.data?.selected_store_id)
+    _form.append("store_id", user?.data?.selected_store?.id)
     for (const key in data) {
       if (key == 'type' || key == 'assets_type' || key == 'assets_sub_type') {
         _form.append(key, data[key]?.id)

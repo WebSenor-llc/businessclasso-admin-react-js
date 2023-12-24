@@ -99,7 +99,7 @@ function TaxList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"tax?store_id=" + user?.data?.selected_store_id}
+                        resource={"tax?store_id=" + user?.data?.selected_store?.id}
                         editRoleAction={
                             hasActionPermission("accounting_tax_update", allPermissions) ? (
                                 <Button

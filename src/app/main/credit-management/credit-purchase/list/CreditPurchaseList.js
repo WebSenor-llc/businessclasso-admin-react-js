@@ -105,7 +105,7 @@ function CreditPurchaseList() {
               isRefresh={isRefresh}
               setIsRefresh={setIsRefresh}
               type={"purchase"}
-              store_id={user?.data?.selected_store_id}
+              store_id={user?.data?.selected_store?.id}
             />
             <ListTable
               propsFilter={true}
@@ -119,7 +119,7 @@ function CreditPurchaseList() {
               resetRefresh={setIsRefresh}
               resource={
                 "credit-list?credit_type=purchase&store_id=" +
-                user?.data?.selected_store_id
+                user?.data?.selected_store?.id
               }
             />
           </div>

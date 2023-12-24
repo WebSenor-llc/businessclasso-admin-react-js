@@ -97,7 +97,7 @@ function LiabilityManagementList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"liability?store_id=" + user?.data?.selected_store_id}
+                        resource={"liability?store_id=" + user?.data?.selected_store?.id}
                         actionLength={2}
                         isRefresh={isRefresh}
                         resetRefresh={setIsRefresh}

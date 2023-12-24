@@ -154,7 +154,7 @@ class JwtService extends FuseUtils.EventEmitter {
                 email: response.data.user.email,
                 id: response.data.user.id,
                 mobile: response.data?.user?.mobile ?? "",
-                selected_store_id: response.data?.user?.store_id
+                selected_store: response.data?.user?.selected_store
               },
               theme_setting: response.data?.user?.theme_setting,
               wallet_balance: response?.data.user?.wallet_balance,

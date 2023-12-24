@@ -79,7 +79,7 @@ function OutOfStockProductList() {
             cols={cols}
             onGetTableData={onGetTableData}
             resource={
-              "admin-product-outofstock/" + user?.data?.selected_store_id
+              "admin-product-outofstock/" + user?.data?.selected_store?.id
             }
           />
         </div>

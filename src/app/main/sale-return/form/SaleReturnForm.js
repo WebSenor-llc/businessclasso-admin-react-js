@@ -121,7 +121,7 @@ function SaleReturnForm() {
         _form.append("overallreturn", data?.sale_type?.id == 'Overall' ? 1 : 0)
         _form.append("invoice_no", saleData?.invoice_no)
         _form.append('remark', data?.remark)
-        _form.append('store_id', user?.data?.selected_store_id)
+        _form.append('store_id', user?.data?.selected_store?.id)
         if (data?.sale_type?.id != 'Overall') {
             data?.dynamicFields?.map((item, index) => {
                 if (item?.return_qty > 0) {

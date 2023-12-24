@@ -118,7 +118,7 @@ function MyAssetsList() {
             onGetTableData={onGetTableData}
             isRefresh={isRefresh}
             resetRefresh={setIsRefresh}
-            resource={"asset?store_id=" + user?.data?.selected_store_id}
+            resource={"asset?store_id=" + user?.data?.selected_store?.id}
             settleLiability={
               <Button
                 size="small"

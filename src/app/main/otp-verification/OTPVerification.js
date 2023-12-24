@@ -65,7 +65,7 @@ function OTPVerification() {
                         mobile: res?.user?.mobile ?? "",
                         shortcuts: [],
                         wallet_balance: res.user?.wallet_balance,
-                        selected_store_id: res?.user?.store_id
+                        selected_store: res?.user?.selected_store
                     }
                 }
                 localStorage.setItem(

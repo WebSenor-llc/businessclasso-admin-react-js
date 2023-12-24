@@ -25,7 +25,7 @@ function AssetsAnalytics() {
     const [analytics, setAnalytics] = useState([])
 
     const getAnalyticsData = () => {
-        apiService.getDashboardData("get-asset-statical", user?.data?.selected_store_id).then(res => {
+        apiService.getDashboardData("get-asset-statical", user?.data?.selected_store?.id).then(res => {
             if (res?.code == 200) {
                 const temp = []
                 for (let i = 0; i < res?.data?.length; i++) {

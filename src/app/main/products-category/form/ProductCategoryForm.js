@@ -66,13 +66,13 @@ function ProductCategoryForm() {
             if (!category_id) {
                 _form.append(`category[${index}][name]`, item?.name)
                 _form.append(`category[${index}][description]`, item?.description)
-                _form.append(`category[${index}][store_id]`, user?.data?.selected_store_id)
+                _form.append(`category[${index}][store_id]`, user?.data?.selected_store?.id)
             } else {
                 _form.append(`name`, item?.name)
                 if (item?.description) {
                     _form.append(`description`, item?.description)
                 }
-                _form.append(`store_id`, user?.data?.selected_store_id)
+                _form.append(`store_id`, user?.data?.selected_store?.id)
             }
         })
         if (!category_id) {

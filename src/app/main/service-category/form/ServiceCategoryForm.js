@@ -57,14 +57,14 @@ function ServiceCategoryForm() {
             if (!category_id) {
                 _payload.append(`category[${index}][name]`, item?.name)
                 _payload.append(`category[${index}][description]`, item?.description)
-                _payload.append(`category[${index}][store_id]`, user?.data?.selected_store_id)
+                _payload.append(`category[${index}][store_id]`, user?.data?.selected_store?.id)
                 _payload.append(`category[${index}][type]`, "Service")
             } else {
                 _payload.append(`name`, item?.name)
                 if (item?.description) {
                     _payload.append(`description`, item?.description)
                 }
-                _payload.append(`store_id`, user?.data?.selected_store_id)
+                _payload.append(`store_id`, user?.data?.selected_store?.id)
                 _payload.append(`type`, "Service")
             }
         })

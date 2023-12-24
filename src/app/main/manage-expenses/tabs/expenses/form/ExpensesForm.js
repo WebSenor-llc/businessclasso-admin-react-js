@@ -37,7 +37,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
         _form.append("expenses_id", data?.expenses_id?.id);
         _form.append("amount", data?.amount);
         _form.append('credit_amount', data?.credit_amount)
-        _form.append('store_id', user?.data?.selected_store_id)
+        _form.append('store_id', user?.data?.selected_store?.id)
         apiService.createExpenses(_form).then((res) => {
             if (res?.code === 200) {
                 reset()

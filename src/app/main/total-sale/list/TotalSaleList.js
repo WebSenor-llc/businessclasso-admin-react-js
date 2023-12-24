@@ -143,7 +143,7 @@ function TotalSaleList() {
                     isCheckbox={false}
                     cols={cols}
                     onGetTableData={onGetTableData}
-                    resource={"sale?status=Complete&store_id=" + user?.data?.selected_store_id}
+                    resource={"sale?status=Complete&store_id=" + user?.data?.selected_store?.id}
                     editRoleAction={
                         hasActionPermission("accounting_sell_return", allPermissions) ? (
                             <Button

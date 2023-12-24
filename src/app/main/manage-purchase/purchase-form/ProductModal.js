@@ -186,7 +186,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         calculatePerProductPrice();
                                     }}
                                     value={value}
-                                    resource={`tax?store_id=${user?.data?.selected_store_id}`}
+                                    resource={`tax?store_id=${user?.data?.selected_store?.id}`}
                                     disabled={purchase_id ? true : false}
                                     errors={Boolean(errors?.tax)}
                                     helperText={errors?.tax?.id?.message}

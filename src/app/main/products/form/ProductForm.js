@@ -118,7 +118,7 @@ function ProductForm() {
   const onSubmit = (data) => {
     setLoading(true);
     const _form = new FormData();
-    _form.append('store_id', user?.data?.selected_store_id)
+    _form.append('store_id', user?.data?.selected_store?.id)
     _form.append('is_barcode', isBarcode ? 1 : 0)
     _form.append("type", "Product")
     productImages?.map((item, index) => {

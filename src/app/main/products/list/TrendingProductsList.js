@@ -78,7 +78,7 @@ function TrendingProductsList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"admin-product-trending/" + user?.data?.selected_store_id}
+            resource={"admin-product-trending/" + user?.data?.selected_store?.id}
           />
         </div>
       }

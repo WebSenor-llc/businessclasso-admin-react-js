@@ -65,7 +65,7 @@ function TaxForm() {
         const _form = new FormData()
         _form.append('slab', data?.slab)
         _form.append("status", data?.status?.id)
-        _form.append("store_id", user?.data?.selected_store_id)
+        _form.append("store_id", user?.data?.selected_store?.id)
         _form.append("title", data?.title)
 
         if (!id) {

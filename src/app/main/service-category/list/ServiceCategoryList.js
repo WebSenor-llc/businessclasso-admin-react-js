@@ -85,7 +85,7 @@ function ServiceCategoryList() {
                         propsFilter={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"category?item_type=Service&store_id=" + user?.data?.selected_store_id}
+                        resource={"category?item_type=Service&store_id=" + user?.data?.selected_store?.id}
                         editRoleAction={
                             <Button
                                 color="secondary"

@@ -21,7 +21,7 @@ function BalanceSheet() {
 
     const getBalanceSheetData = () => {
         setLoading(true)
-        apiService.getBalanceSheet(user?.data?.selected_store_id).then(res => {
+        apiService.getBalanceSheet(user?.data?.selected_store?.id).then(res => {
             if (res?.code == 200) {
                 const assets = []
                 const liabilities = []

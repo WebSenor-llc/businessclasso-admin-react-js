@@ -133,7 +133,7 @@ function MySupplierList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"supplier?store_id=" + user?.data?.selected_store_id}
+            resource={"supplier?store_id=" + user?.data?.selected_store?.id}
             advanceSearch={searchedValue}
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
