@@ -1,13 +1,15 @@
 import { IconButton, Typography, Button, Dialog, DialogContent, DialogActions, AppBar, Toolbar } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
-import { useState } from "react";
+import React, { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 
-function Products({ setProducts, products, setValue, requested_sell_id }) {
+function Products({ user, setProducts, products, setValue, isSameState, isGstRequired }) {
     const [isDeleting, setIsDeleting] = useState(false)
     const [deleteModal, setDeleteModal] = useState({ show: false, quotation_product_id: null })
+    const [priceErrors, setPriceErrors] = useState(Array(products?.length).fill(''));
+    const [cashbackErrors, setCashbackErrors] = useState(Array(products?.length).fill(''))
 
     function removeProduct(selected, index) {
         if (!selected?.quotation_product_id) {
@@ -44,74 +46,160 @@ function Products({ setProducts, products, setValue, requested_sell_id }) {
         }).catch(error => console.log(error)).finally(() => setIsDeleting(false))
     }
 
-    function handleDecrementQuantity(index) {
-        const updatedProducts = [...products]
-        const productToUpdate = updatedProducts?.[index]
-        if (productToUpdate?.quantity > 1) {
-            productToUpdate.quantity -= 1
-            productToUpdate.amount = Number(productToUpdate?.price) * Number(productToUpdate?.quantity)
-            let total = 0
-            updatedProducts?.map(item => {
-                total += Number(item?.amount)
-            })
-            setValue("total", total)
-            setValue("payable_amount", total)
-            setValue("products", updatedProducts)
-            setProducts(updatedProducts)
-        } else {
-            setDeleteModal({ quotation_product_id: productToUpdate?.quotation_product_id, show: true })
-        }
+    function handleChange(value, field, index) {
+        const modifiedProducts = products?.map((product, idx) => {
+            if (index === idx) {
+                const updatedProduct = {
+                    ...product,
+                    [field]: value
+                };
+                const price = parseFloat(updatedProduct.price) || 0;
+                if (isNaN(price) || price <= 0) {
+                    const newErrors = [...priceErrors];
+                    newErrors[index] = 'Price must be a valid positive number';
+                    setPriceErrors(newErrors);
+                    setValue("priceErrors", newErrors)
+                } else {
+                    const newErrors = [...priceErrors];
+                    newErrors[index] = '';
+                    setPriceErrors(newErrors);
+                    setValue("priceErrors", newErrors)
+                }
+
+                if (updatedProduct?.cashback_type == 'Fixed') {
+                    const cashback = parseFloat(updatedProduct.cashback) || 0;
+                    if (cashback > price) {
+                        const newErrors = [...cashbackErrors];
+                        newErrors[index] = 'Cashback cannot be greater than selling price';
+                        setCashbackErrors(newErrors);
+                        setValue("cashbackErrors", newErrors);
+                    } else {
+                        const newErrors = [...cashbackErrors];
+                        newErrors[index] = '';
+                        setCashbackErrors(newErrors);
+                        setValue("cashbackErrors", newErrors);
+                    }
+                } else if (updatedProduct?.cashback_type == 'Percent') {
+                    const cashback = parseFloat(updatedProduct?.cashback) || 0
+                    if (cashback > 100) {
+                        const newErrors = [...cashbackErrors]
+                        newErrors[index] = 'Cashback cannot be greater than 100'
+                        setCashbackErrors(newErrors)
+                        setValue("cashbackErrors", newErrors)
+                    } else {
+                        const newErrors = [...cashbackErrors];
+                        newErrors[index] = '';
+                        setCashbackErrors(newErrors);
+                        setValue("cashbackErrors", newErrors);
+                    }
+                }
+
+                const tax = parseFloat(updatedProduct.tax) || 0;
+                const qty = parseInt(updatedProduct.qty);
+                const amount = price * qty;
+                const taxAmount = (price * qty * tax) / 100;
+                updatedProduct.amount = amount + taxAmount;
+                return updatedProduct;
+            }
+            return product;
+        });
+        let total = 0
+        modifiedProducts?.map(item => total += Number(item?.amount))
+        setValue("total", total)
+        setValue("payable_amount", total)
+        setProducts(modifiedProducts);
     }
 
-    function handleIncrementQuantity(index) {
+    function handleChangeQty(type, index) {
+        const updatedProducts = [...products]
+        const productToUpdate = updatedProducts[index]
+        if (type == 'increment') {
+            productToUpdate.qty += 1
+        } else {
+            productToUpdate.qty -= 1
+        }
+        const amount = parseInt(productToUpdate.price) * parseInt(productToUpdate.qty)
+        const taxAmount = (productToUpdate.price * productToUpdate.qty * (productToUpdate.tax || 0)) / 100
+        productToUpdate.amount = amount + taxAmount
+        let total = 0
+        updatedProducts?.map(item => {
+            total += parseInt(item?.amount)
+        })
+        setValue("total", total)
+        setValue('payable_amount', total)
+        setProducts(updatedProducts)
+        setValue("products", updatedProducts)
+    }
+
+    function handleChangeCashbackType(value, index) {
         const updatedProducts = [...products]
         const productToUpdate = updatedProducts?.[index]
-        if (Number(productToUpdate?.quantity) <= Number(productToUpdate?.purchase_available_qty)) {
-            productToUpdate.quantity = Number(productToUpdate?.quantity) + 1
-            productToUpdate.amount = Number(productToUpdate?.price) * Number(productToUpdate?.quantity)
-            let total = 0
-            updatedProducts?.map(item => {
-                total += Number(item?.amount)
-            })
-            setValue("total", total)
-            setValue("payable_amount", total)
-            setValue("products", updatedProducts)
-            setProducts(updatedProducts)
-        } else {
-            alert('Quantity not available.')
-        }
+        productToUpdate.cashback_type = value
+        setProducts(updatedProducts)
+        setValue("products", updatedProducts)
     }
 
     return (
         <div className="mt-20 grid gap-10">
             <Typography className="text-lg font-medium">Added Items</Typography>
-            <table>
-                <thead style={{ background: 'aliceblue' }}>
-                    <tr>
-                        <th className="p-10 border"><Typography className="font-medium">Sr. No.</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Product Name</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Quantity</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Price</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Amount</Typography></th>
-                        <th className="p-10 border"><DeleteOutlinedIcon /></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {products?.map((product, index) => {
-                        return (
-                            <tr key={index}>
-                                <td className="border" align="center">
-                                    <Typography>{index + 1}</Typography>
-                                </td>
-                                <td className="border" align="center">
-                                    <Typography>{product?.product_id?.label}</Typography>
-                                </td>
-                                <td className="border p-[10px]" align="center">
-                                    {requested_sell_id ? (
-                                        <div className="flex justify-center items-center gap-20">
+            <div className="overflow-scroll w-full">
+                <table className="w-full">
+                    <thead style={{ background: 'aliceblue' }}>
+                        <tr>
+                            <th className="p-10 border"><Typography className="font-medium">Sr. No.</Typography></th>
+                            <th className="p-10 border min-w-[300px]"><Typography className="font-medium">Product Name</Typography></th>
+                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Quantity</Typography></th>
+                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Available Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
+                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Unit</Typography></th>
+                            {isGstRequired && (
+                                <React.Fragment>
+                                    <th className="p-10 border w-[150px]"><Typography className="font-medium">Tax (%)</Typography></th>
+                                    {isSameState ? (
+                                        <React.Fragment>
+                                            <th className="p-10 border">
+                                                <Typography className="font-medium">
+                                                    CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                </Typography>
+                                            </th>
+                                            <th className="p-10 border">
+                                                <Typography className="font-medium">
+                                                    SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                </Typography>
+                                            </th>
+                                        </React.Fragment>
+                                    ) : (
+                                        <th className="p-10 border">
+                                            <Typography className="font-medium">
+                                                IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                            </Typography>
+                                        </th>
+                                    )}
+                                </React.Fragment>
+                            )}
+                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Cashback</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
+                            <th className="p-10 border"><DeleteOutlinedIcon /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {products?.map((product, index) => {
+                            const igst = Number(product?.qty) * Number(product?.price) * Number(product?.tax) / 100
+                            const cgst = Number(igst) / 2
+
+                            return (
+                                <tr key={index}>
+                                    <td className="border" align="center">
+                                        <Typography>{index + 1}</Typography>
+                                    </td>
+                                    <td className="border" align="center">
+                                        <Typography>{product?.product?.label}</Typography>
+                                    </td>
+                                    <td className="border p-[10px] w-[300px]" align="center">
+                                        <div className="flex justify-center items-center w-[300px]">
                                             <Button
-                                                onClick={() => handleDecrementQuantity(index)}
+                                                disabled={product?.qty == 1}
+                                                onClick={() => handleChangeQty("decrement", index)}
                                             >
                                                 -
                                             </Button>
@@ -119,41 +207,119 @@ function Products({ setProducts, products, setValue, requested_sell_id }) {
                                                 type="number"
                                                 id="number-input"
                                                 aria-describedby="helper-text-explanation"
-                                                className="bg-gray-50 text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-fit p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                                 placeholder="Quantity"
                                                 disabled
-                                                value={product?.quantity}
+                                                value={product?.qty}
                                             />
                                             <Button
-                                                disabled={Number(product?.quantity) >= Number(product?.purchase_available_qty)}
-                                                onClick={() => handleIncrementQuantity(index)}
+                                                disabled={'available_qty' in product && product?.qty == product?.available_qty}
+                                                onClick={() => handleChangeQty("increment", index)}
                                             >
                                                 +
                                             </Button>
                                         </div>
-                                    ) : (
-                                        <Typography>{product?.quantity}</Typography>
+                                    </td>
+                                    <td className="border" align="center">
+                                        <Typography>{product?.available_qty || '--'}</Typography>
+                                    </td>
+                                    <td className="border p-10" align="center">
+                                        <input
+                                            type="number"
+                                            className="bg-gray-50 text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[200px] p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            placeholder="Selling Price"
+                                            value={product?.price}
+                                            onChange={(e) => handleChange(e.target.value, 'price', index)}
+                                        />
+                                        {priceErrors?.[index] && (
+                                            <Typography className="text-sm text-red-600 mt-2">
+                                                {priceErrors?.[index]}
+                                            </Typography>
+                                        )}
+                                    </td>
+                                    <td className="border p-10" align="center">
+                                        <Typography>
+                                            {product?.item_type == 'Product' ? (
+                                                product?.unit?.label
+                                            ) : (
+                                                '--'
+                                            )}
+                                        </Typography>
+                                    </td>
+                                    {isGstRequired && (
+                                        <React.Fragment>
+                                            <td className="border" align="center">
+                                                <Typography>{product?.tax || 0}</Typography>
+                                            </td>
+                                            {isSameState ? (
+                                                <React.Fragment>
+                                                    <td className="border" align="center">
+                                                        <Typography className="min-w-[100px]">{cgst || 0}</Typography>
+                                                    </td>
+                                                    <td className="border" align="center">
+                                                        <Typography className="min-w-[100px]">{cgst || 0}</Typography>
+                                                    </td>
+                                                </React.Fragment>
+                                            ) : (
+                                                <td className="border" align="center">
+                                                    <Typography className="min-w-[100px]">{igst || 0}</Typography>
+                                                </td>
+                                            )}
+                                        </React.Fragment>
                                     )}
-                                </td>
-                                <td className="border" align="center">
-                                    <Typography>{product?.price}</Typography>
-                                </td>
-                                <td className="border" align="center">
-                                    <Typography>{product?.tax?.id || 0}</Typography>
-                                </td>
-                                <td className="border" align="center">
-                                    <Typography>{product?.amount}</Typography>
-                                </td>
-                                <td className="border" align="center">
-                                    <IconButton disabled={Boolean(isDeleting)} onClick={() => removeProduct(product, index)}>
-                                        <DeleteOutlinedIcon sx={{ color: 'red' }} />
-                                    </IconButton>
-                                </td>
-                            </tr>
-                        )
-                    })}
-                </tbody>
-            </table>
+                                    <td className="border p-10" align="center">
+                                        <input
+                                            type="number"
+                                            className="bg-gray-50 text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] w-[150px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            placeholder="Cashback"
+                                            value={product?.cashback || 0}
+                                            onChange={(e) => handleChange(e.target.value, 'cashback', index)}
+                                        />
+
+                                        <div className="flex items-center gap-5 mt-5">
+                                            <input
+                                                type="radio"
+                                                id="fixed"
+                                                name="cashback_type"
+                                                value="Fixed"
+                                                defaultChecked={Boolean(product?.cashback_type == 'Fixed')}
+                                                onChange={(e) => handleChangeCashbackType(e.target.value, index)}
+                                            />
+                                            <label for="fixed">
+                                                <Typography className="text-sm">Fixed</Typography>
+                                            </label>
+                                            <input
+                                                type="radio"
+                                                id="percent"
+                                                name="cashback_type"
+                                                value="Percent"
+                                                defaultChecked={Boolean(product?.cashback_type == 'Percent')}
+                                                onChange={(e) => handleChangeCashbackType(e.target.value, index)}
+                                            />
+                                            <label for="percent">
+                                                <Typography className="text-sm">Percent</Typography>
+                                            </label>
+                                        </div>
+                                        {cashbackErrors?.[index] && (
+                                            <Typography className="text-sm text-red-600 mt-2">
+                                                {cashbackErrors?.[index]}
+                                            </Typography>
+                                        )}
+                                    </td>
+                                    <td className="border" align="center">
+                                        <Typography>{product?.amount}</Typography>
+                                    </td>
+                                    <td className="border" align="center">
+                                        <IconButton disabled={Boolean(isDeleting)} onClick={() => removeProduct(product, index)}>
+                                            <DeleteOutlinedIcon sx={{ color: 'red' }} />
+                                        </IconButton>
+                                    </td>
+                                </tr>
+                            )
+                        })}
+                    </tbody>
+                </table>
+            </div>
 
             <Dialog
                 open={deleteModal.show}

@@ -3,7 +3,7 @@ import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import React, { useEffect, useState } from "react"
 import { useForm, Controller } from "react-hook-form"
-import { useNavigate, useParams } from "react-router-dom"
+import { useNavigate, useLocation, useParams } from "react-router-dom"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import { defaultValues, delivery_status, schema } from "./options"
 import { Autocomplete, TextField, Typography, Button, Box, lighten } from "@mui/material"
@@ -24,6 +24,8 @@ import apiService from "src/app/services/apiService/apiService"
 
 function PurchaseForm() {
     const navigate = useNavigate()
+    const location = useLocation()
+    const queryParams = new URLSearchParams(location?.search)
     const { purchase_id } = useParams()
     const { user, userConfig } = store.getState()
     const [loading, setLoading] = useState(false)
@@ -32,6 +34,7 @@ function PurchaseForm() {
     const [cheque, setCheque] = useState(null)
     const [products, setProducts] = useState([])
     const [showModal, setShowModal] = useState(false)
+    const [editProduct, setEditProduct] = useState({ show: false, product: null })
     const { handleSubmit, control, setValue, watch, clearErrors, formState: { errors } }
         = useForm({ mode: 'onChange', defaultValues, resolver: yupResolver(schema) })
 
@@ -49,7 +52,9 @@ function PurchaseForm() {
                 setValue("delivery_status", { id: res?.data?.delivery_status || "", label: res?.data?.delivery_status || '' })
                 setValue("remark", res?.data?.remark)
                 setValue("purchase_paid", res?.data?.purchase_paid);
-                setValue("date", dayjs(res?.data?.date));
+                if (res?.data?.date) {
+                    setValue("date", dayjs(res?.data?.date));
+                }
                 setValue("due_date", dayjs(res?.data?.due_date));
                 setValue("invoice_no", res?.data?.invoice_no)
                 setValue("payment_method", { id: res?.data?.payment_method || "", label: res?.data?.payment_method || "" })
@@ -57,15 +62,17 @@ function PurchaseForm() {
                 let total = 0
                 res?.data?.purchaseitem?.map((item) => {
                     tempDynamicFields.push({
-                        unit_id: { id: item?.units?.id, label: item?.units?.name },
-                        product_id: { id: item?.product?.id, label: item?.product?.name },
+                        purchase_item_id: item?.id,
+                        unit_id: { id: item?.units?.id || '', label: item?.units?.name || '' },
+                        tax: { id: item?.tax || '', label: item?.tax || '' },
+                        product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
                         qty: item?.qty,
                         amount: item?.per_product_price,
                         per_product_price: parseInt(item?.per_product_price) * parseInt(item?.qty),
                         alert_stock: item?.alert_stock,
                         selling_price: item?.selling_price,
                         mfg_date: dayjs(item?.mfg_date),
-                        expiry_date: dayjs(item?.expiry_date),
+                        expiry_date: item?.expiry_date ? dayjs(item?.expiry_date) : '',
                         fix_cashback_amount: item?.fix_cashback_amount,
                         tax_type: item?.tax_type,
                         rack_no: item?.rack_no,
@@ -109,7 +116,7 @@ function PurchaseForm() {
     function onSubmit(data) {
         setLoading(true)
         const _payload = new FormData()
-        _payload.append('date', dayjs(data?.date).format('YYYY-MM-DD'))
+        _payload.append('date', dayjs(data?.date).format('YYYY-MM-DD') || '')
         _payload.append('supplier_id', data?.supplier_id?.id)
         _payload.append('store_id', user?.data?.selected_store?.id)
         _payload.append('purchase_paid', data?.purchase_paid || 0)
@@ -119,7 +126,7 @@ function PurchaseForm() {
         _payload.append("remark", data?.remark)
         _payload.append('delivery_status', data?.delivery_status?.id)
         if (data?.payment_method?.id == 'Credit') {
-            _payload.append('due_date', dayjs(data?.due_date).format('YYYY-MM-DD'))
+            _payload.append('due_date', dayjs(data?.due_date).format('YYYY-MM-DD') || '')
         }
         if (data?.invoice_no) {
             _payload.append('invoice_no', data?.invoice_no)
@@ -131,35 +138,37 @@ function PurchaseForm() {
         } else {
             _payload.append('payment_status', "Partially")
         }
-        if (!purchase_id) {
-            products?.map((item, index) => {
-                _payload.append(`product[${index}][id]`, item?.product_id?.id)
-                _payload.append(`product[${index}][qty]`, item?.qty)
-                _payload.append(`product[${index}][purchase_price]`, item?.amount || 0)
-                _payload.append(`product[${index}][per_product_price]`, item?.amount || 0)
-                _payload.append(`product[${index}][unit_id]`, item?.unit_id?.id)
-                _payload.append(`product[${index}][alert_stock]`, item?.alert_stock || 0)
-                _payload.append(`product[${index}][selling_price]`, item?.selling_price || 0)
-                _payload.append(`product[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
-                _payload.append(`product[${index}][tax]`, item?.tax?.id || 0)
-                _payload.append(`product[${index}][hsn_code]`, item?.hsn_code)
-                _payload.append(`product[${index}][batch_no]`, item?.batch_no)
-                _payload.append(`product[${index}][rack_no]`, item?.rack_no)
-                _payload.append(`product[${index}][tax_type]`, item?.tax_type)
-                _payload.append(`product[${index}][cashback_type]`, item?.cashback_type)
-                _payload.append(`product[${index}][barcode_no]`, item?.barcode_no)
-                _payload.append(`product[${index}][floor_no]`, item?.floor_no)
-                _payload.append(`product[${index}][box_no]`, item?.box_no)
-                _payload.append(`product[${index}][row_no]`, item?.row_no)
-                if (item?.expiry_date) {
-                    _payload.append(`product[${index}][expiry_date]`, dayjs(item?.expiry_date).format("YYYY-MM-DD"))
-                }
-            })
-        }
+        const key = purchase_id ? "purchase_items" : "product"
+        products?.map((item, index) => {
+            if (purchase_id) {
+                _payload.append(`${key}[${index}][purchase_item_id]`, item?.purchase_item_id)
+            }
+            _payload.append(`${key}[${index}][qty]`, item?.qty)
+            _payload.append(`${key}[${index}][id]`, item?.product_id?.id)
+            _payload.append(`${key}[${index}][purchase_price]`, item?.amount || 0)
+            _payload.append(`${key}[${index}][per_product_price]`, item?.amount || 0)
+            _payload.append(`${key}[${index}][unit_id]`, item?.unit_id?.id)
+            _payload.append(`${key}[${index}][alert_stock]`, item?.alert_stock || 0)
+            _payload.append(`${key}[${index}][selling_price]`, item?.selling_price || 0)
+            _payload.append(`${key}[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
+            _payload.append(`${key}[${index}][tax]`, item?.tax?.id || 0)
+            _payload.append(`${key}[${index}][hsn_code]`, item?.hsn_code || '')
+            _payload.append(`${key}[${index}][batch_no]`, item?.batch_no || '')
+            _payload.append(`${key}[${index}][rack_no]`, item?.rack_no || '')
+            _payload.append(`${key}[${index}][tax_type]`, item?.tax_type || '')
+            _payload.append(`${key}[${index}][cashback_type]`, item?.cashback_type || '')
+            _payload.append(`${key}[${index}][barcode_no]`, item?.barcode_no || '')
+            _payload.append(`${key}[${index}][floor_no]`, item?.floor_no || '')
+            _payload.append(`${key}[${index}][box_no]`, item?.box_no || '')
+            _payload.append(`${key}[${index}][row_no]`, item?.row_no || '')
+            if (item?.expiry_date) {
+                _payload.append(`${key}[${index}][expiry_date]`, dayjs(item?.expiry_date).format("YYYY-MM-DD") || '')
+            }
+        })
         if (!purchase_id) {
             apiService.createPurchase(_payload).then((res) => {
                 if (res?.code == 200) {
-                    navigate(-1);
+                    navigate("/apps/manage-purchase/list");
                     store.dispatch(
                         showMessage({ message: res?.message, variant: "success" })
                     );
@@ -170,7 +179,7 @@ function PurchaseForm() {
             _payload.append("_method", "PUT");
             apiService.updatePurchase(purchase_id, _payload).then((res) => {
                 if (res?.code == 200) {
-                    navigate(-1);
+                    navigate("/apps/manage-purchase/list");
                     store.dispatch(
                         showMessage({ message: res?.message, variant: "success" })
                     );
@@ -189,7 +198,7 @@ function PurchaseForm() {
                         <CommonFormHeader
                             navigateBack={() => navigate(-1)}
                             title={"Purchase"}
-                            loading={loading}
+                            disabled={loading}
                             id={purchase_id}
                         />
                     }
@@ -439,6 +448,7 @@ function PurchaseForm() {
                                         setProducts={setProducts}
                                         control={control}
                                         setValue={setValue}
+                                        setEditProduct={setEditProduct}
                                     />
                                 )}
 
@@ -478,16 +488,18 @@ function PurchaseForm() {
                 />
             </form>
 
-            {showModal && (
+            {(showModal || editProduct?.show) && (
                 <ProductModal
                     user={user}
-                    show={showModal}
+                    show={showModal || editProduct?.show}
                     setShow={setShowModal}
                     products={products}
                     setProducts={setProducts}
                     setPrevValue={setValue}
                     clearPrevErrors={clearErrors}
                     purchase_id={purchase_id}
+                    editProduct={editProduct}
+                    setEditProduct={setEditProduct}
                 />
             )}
         </React.Fragment>
