@@ -602,6 +602,15 @@ const navigationConfig = [
             url: "/apps/manage-expenses",
           },
           {
+            id: "accounts.income",
+            title: "Income Management",
+            type: "item",
+            permission: ['accounting_income_management'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "INCOMEMANAGEMENT",
+            url: "/apps/manage-income",
+          },
+          {
             id: "accounts.assets",
             title: "Assets",
             type: "item",

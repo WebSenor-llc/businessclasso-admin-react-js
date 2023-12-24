@@ -48,6 +48,7 @@ import ratingReviewConfig from "../rating-review/ratingReviewConfig";
 import ServiceCategoryConfig from "../service-category/serviceCategoryConfig";
 import ServicesConfig from "../services/servicesConfig";
 import LiabilityManagementConfig from "../liability-management/liabilityManagementConfig";
+import IncomeManagementConfig from "../income-management/incomeManagementConfig";
 
 const appsConfigs = [
   VendorToVendorSaleConfig,
@@ -84,6 +85,7 @@ const appsConfigs = [
   ServiceCategoryConfig,
   ServicesConfig,
   LiabilityManagementConfig,
+  IncomeManagementConfig,
   ReportedAdConfig,
   pollsReportConfig,
   ratingReviewConfig,
