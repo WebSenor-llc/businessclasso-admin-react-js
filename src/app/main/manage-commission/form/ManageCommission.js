@@ -71,6 +71,9 @@ function ManageCommission() {
 
 
     const onSubmit = async (data, action_type, type) => {
+        const adminCommission = Number(data?.amount) * Number(data?.admin_fee) / 100;
+        const userCommission = Number(data?.amount) * Number(data?.customer_fee) / 100;
+        const otherCommission = Number((data?.amount * data?.customer_fee / 100) * data?.other_fee /100)
         setLoading(true)
         const _form = new FormData()
         console.log(data, errors)
@@ -101,14 +104,14 @@ function ManageCommission() {
 
         } else if ((errors[type][action_type] && Object.keys(errors[type][action_type]).length === 0) || (errors[type] && Object.keys(errors[type]).length === 0)) {
 
-            _form.append('customer_fee', data?.customer_fee)
-            _form.append('admin_fee', data?.admin_fee)
+            _form.append('customer_fee', userCommission)
+            _form.append('admin_fee', adminCommission)
             _form.append('amount', data?.amount)
             _form.append('status', data?.status)
             _form.append('action_type', action_type)
             _form.append('type', type)
             if (action_type == 'share') {
-                _form.append('other_fee', data?.other_fee)
+                _form.append('other_fee', otherCommission)
             }
             if (data.id) {
                 _form.append("_method", "PUT");
@@ -160,7 +163,7 @@ function ManageCommission() {
                 if (res.data.length > 0) {
                     let option = { ...form };
                     res.data.map((item) => {
-                        option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item } }
+                        option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item, admin_fee: (Number(item?.admin_fee)*100)/Number(item?.amount), customer_fee: (Number(item?.customer_fee)*100)/Number(item?.amount), other_fee: Number(item?.other_fee / item?.customer_fee * 100) } }
                     })
                     setForm(option)
                 }
@@ -234,7 +237,7 @@ function ManageCommission() {
                                                                         onKeyPress: handleKeyPress,
                                                                     }}
                                                                     variant="outlined"
-                                                                    label="Rate(To be seen to be Partners) (In Rs.)"
+                                                                    label="Rate(For the Partners) (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
                                                                 />
@@ -410,7 +413,7 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Rate(To be seen to be Partners) (In Rs.)"
+                                                                    label="Rate(For the Partners) (In Rs.)"
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.amount : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.amount : ''}
                                                                 />
@@ -544,7 +547,7 @@ function ManageCommission() {
                                                                 )}
                                                             />
                                                             <Typography className="mt-2 text-sm">
-                                                                {Number(form?.[child?.id]?.['share']?.customer_fee * Number(form?.[child?.id]?.['share']?.other_fee) / 100)}&nbsp;
+                                                                {Number((form?.[child?.id]?.['share']?.amount * form?.[child?.id]?.['share']?.customer_fee / 100) * Number(form?.[child?.id]?.['share']?.other_fee) / 100)}&nbsp;
                                                                 Rs. ({form?.[child?.id]?.['share']?.other_fee}% of User commission.)
                                                             </Typography>
                                                         </div>
@@ -627,7 +630,7 @@ function ManageCommission() {
                                                             },
                                                             onKeyPress: handleKeyPress,
                                                         }}
-                                                        label="Rate(To be seen to be Partners) (In Rs.)"
+                                                        label="Rate(For the Partners) (In Rs.)"
                                                         variant="outlined"
                                                         InputLabelProps={{
                                                             shrink: true,

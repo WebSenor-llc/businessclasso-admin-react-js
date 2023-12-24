@@ -116,6 +116,7 @@ function CreateAdForAdmin() {
           }
         })
         setCroppedImg(tempImgArr);
+        setValue('ads_img_details', res?.data?.ads_style);
       })
       .catch((error) => console.log(error))
       .finally(() => setLoading(false));

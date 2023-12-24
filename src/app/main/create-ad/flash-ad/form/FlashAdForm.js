@@ -114,6 +114,7 @@ function FlashAdForm() {
                 })
                 setBanners(tempBanners);
                 setValue("banners", tempBanners)
+                setValue('ads_img_details', res?.data?.ads_style);
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
