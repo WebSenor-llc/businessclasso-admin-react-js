@@ -42,7 +42,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                 image.onload = () => {
                     const height = image.height
                     const width = image.height
-                    if (height >= requiredHieght && width >= requiredWidth) {
+                    // if (height >= requiredHieght && width >= requiredWidth) {
                         if (watch("ad_type")?.id == "Banners") {
                             const temp = [...banners];
                             temp.push({url: file});
@@ -52,10 +52,10 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                             setValue("banners", [{url: file}]);
                             setBanners([{url: file}]);
                         }
-                    } else {
-                        alert("Note: Banner minimun dimention is 100 x 300px")
-                        return
-                    }
+                    // } else {
+                    //     alert("Note: Banner minimun dimention is 100 x 300px")
+                    //     return
+                    // }
                 }
                 image.src = event.target.result
             }
