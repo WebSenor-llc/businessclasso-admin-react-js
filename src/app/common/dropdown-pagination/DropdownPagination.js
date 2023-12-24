@@ -7,10 +7,19 @@ function DropdownPagination(props) {
     const [totalPage, setTotalPage] = useState(0)
     const [options, setOptions] = useState([]);
     const [loading, setLoading] = useState(false)
+    const [searchQuery, setSearchQuery] = useState('');
 
     const getOptions = () => {
         setLoading(true)
-        apiService.getDropdownDataWithPagination(props?.resource + `?page=${page}`)
+        let query = `?page=${page}&`
+        if (props?.serviceCategory) {
+            query += 'item_type=Service'
+        } else if (props?.productCategory) {
+            query += 'item_type=Product'
+        } else if (props?.resource == 'get-all-expenses') {
+            query += `item_type=${props?.item_type}`
+        }
+        apiService.getDropdownDataWithPagination(props?.resource + query, searchQuery)
             .then(res => {
                 if (res?.code == 200 || res?.status == 200) {
                     setTotalPage(res?.data?.total)
@@ -30,14 +39,19 @@ function DropdownPagination(props) {
                     })
                     setOptions(temp)
                 }
-            })
-            .catch((error) => console.log(error))
-            .finally(() => setLoading(false))
+            }).catch((error) => console.log(error)).finally(() => setLoading(false))
     };
 
     useEffect(() => {
         getOptions();
     }, [page]);
+
+    useEffect(() => {
+        if (props?.isRefresh) {
+            getOptions()
+            props?.resetRefresh(false)
+        }
+    }, [props?.isRefresh])
 
     const loadMoreOptions = (event) => {
         const listboxNode = event.currentTarget;
@@ -45,12 +59,19 @@ function DropdownPagination(props) {
             if (page < totalPage) {
                 setPage(page + 1)
             }
-        } else if (listboxNode.scrollTop + listboxNode.clientHeight === listboxNode.clientHeight) {
-            if (page > 1) {
-                setPage(page - 1)
-            }
         }
     }
+
+    useEffect(() => {
+        let timer;
+        const delay = 1000
+        timer = setTimeout(() => {
+            getOptions()
+        }, delay)
+        return () => {
+            clearTimeout(timer)
+        }
+    }, [searchQuery])
 
     return (
         <Autocomplete
@@ -65,6 +86,16 @@ function DropdownPagination(props) {
             onChange={props?.onChange}
             value={props?.value}
             disabled={props?.disabled}
+            readOnly={props?.readOnly}
+            onInputChange={(event, searchText) => {
+                if (props?.onSearch) {
+                    props?.onSearch(searchText)
+                    setSearchQuery(searchText)
+                }
+                if (props?.onInputChange) {
+                    props?.onInputChange(searchText)
+                }
+            }}
             renderInput={(params) => (
                 <TextField
                     {...params}

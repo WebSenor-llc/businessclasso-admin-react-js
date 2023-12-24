@@ -2363,21 +2363,23 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getDropdownDataWithPagination = (resource) => {
+  getDropdownDataWithPagination = (resource, search) => {
     return new Promise((resolve, reject) => {
-      http.get('/' + resource).then((response) => {
+      const url = search ? resource + `&search=${search}` : resource
+      http.get("/" + url).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
-          } else if (response.code === 504) {
-            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
             reject(response);
           }
         }
       });
     });
-  };
+  }
 
   getPuchaseById = (id) => {
     return new Promise((resolve, reject) => {
