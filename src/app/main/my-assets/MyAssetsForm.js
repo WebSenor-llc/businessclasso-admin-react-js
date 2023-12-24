@@ -229,7 +229,7 @@ function MyAssetsForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Depriciation %"
+                      label="Depriciation % (Optional)"
                       type="number"
                       variant="outlined"
                       error={Boolean(errors?.depreciation)}
