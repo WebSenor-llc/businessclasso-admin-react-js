@@ -24,7 +24,11 @@ export const CreateAdForVendorSchema = yup.object().shape({
       (value) => value === null || value === '' || value >= 0
     ),
   campaign_name: yup.string().required("Capmaign name is required."),
-  banners: yup.array().min(1,'Banners is required.'),
+  banners: yup.array().when(['ad_type'], (ad_type, schema) => {
+    return ad_type[0]?.id === 'Banners'
+      ? schema.min(2, 'At least 2 Banners are required.')
+      : schema.min(1, 'At least 1 Banner is required.');
+  }),
   selected_locations: yup
     .array()
     .test("location", "Location is required.", function (value) {

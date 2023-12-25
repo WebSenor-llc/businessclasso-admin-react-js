@@ -17,9 +17,10 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "images.image_src",
+        id: "images[0]image_src",
         align: "lef",
         disablePadding: false,
+        vendorStore: true,
         label: "Banner",
         sort: false,
         showInFilter: true,

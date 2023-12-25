@@ -157,7 +157,13 @@ function ReportedAdList() {
         }}
         header={
           <React.Fragment>
-            <CommonListHeader title={"Reported Advertisements"} />
+            <CommonListHeader 
+              title={"Reported Advertisements"} 
+              download={true}
+              downloadData={tableData?.data?.data}
+              columns={["ads.campaign_name", "user.name", "comment", "status"]}
+              downloadPdf={true}
+            />
           </React.Fragment>
         }
         content={

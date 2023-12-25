@@ -103,7 +103,7 @@ function VendorList(props) {
               checkPermission={checkPermission}
               visibleButton={permission}
               permission={'partner_user_create'}
-              download={hasActionPermission("partner_user_data_export", allPermissions) ? true : false}
+              download={true}
               downloadData={tableData?.data?.data}
               columns={["username", "mobile", "created_at","status"]}
               downloadPdf={true}

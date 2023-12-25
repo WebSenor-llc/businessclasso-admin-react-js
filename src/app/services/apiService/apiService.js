@@ -2395,6 +2395,23 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  deleteAdvertisement = (id) => {
+    return new Promise((resolve, reject) => {
+      http.delete('advertisement/'+ id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else if (response.code === 504) {
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          } else {
+            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
   accountingSellCustomer = (search) => {
     return new Promise((resolve, reject) => {
       http.get("user-business-list?search=" + search).then((response) => {

@@ -83,7 +83,7 @@ function ExpensesList(props) {
               title={'Expenses'}
               //   action={"/apps/customer/form"}
               navigateBack={() => { navigate(-1) }}
-              downloadExcel={hasActionPermission("admin_expenses_report_download", allPermissions) ? true : false}
+              downloadExcel={true}
               cols={cols}
               downloadData={tableData?.data?.data}
               downloadPdf={true}

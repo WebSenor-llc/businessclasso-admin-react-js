@@ -108,7 +108,7 @@ function CustomerList(props) {
               checkPermission={checkPermission}
               visibleButton={permission}
               permission={'customer_user_create'}
-              download={hasActionPermission("customer_user_data_export", allPermissions) ? true : false}
+              download={true}
               downloadData={tableData?.data?.data}
               columns={["username", "promo_code", "mobile", "created_at","status"]}
               downloadPdf={true}

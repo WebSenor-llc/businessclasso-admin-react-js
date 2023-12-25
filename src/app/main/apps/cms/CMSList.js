@@ -74,7 +74,7 @@ function CMSList(props) {
               checkPermission={checkPermission}
               visibleButton={false}
               permission={'customer_user_create'}
-              download={hasActionPermission("customer_user_data_export", allPermissions) ? true : false}
+              download={true}
               downloadData={tableData?.data?.data}
               columns={["username", "promo_code", "mobile", "created_at","status"]}
               downloadPdf={false}

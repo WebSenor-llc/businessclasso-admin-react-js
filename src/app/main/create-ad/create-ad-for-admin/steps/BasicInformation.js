@@ -489,7 +489,7 @@ function BasicInformation({
         />
       </div>
 
-      {watch("ad_type")?.id == "Banners" && (
+      {/* {watch("ad_type")?.id == "Banners" && (
         <div className="mt-5">
           <FormControl>
             <FormLabel id="demo-row-radio-buttons-group-label">
@@ -515,7 +515,7 @@ function BasicInformation({
             </RadioGroup>
           </FormControl>
         </div>
-      )}
+      )} */}
 
       {watch("ad_type")?.id &&
         (watch("ad_type")?.id == "Banners"
@@ -585,8 +585,7 @@ function BasicInformation({
                       />
                       <Button
                         variant="contained"
-                        className="mr-4 mt-8"
-                        className="primary-color"
+                        className="mr-4 mt-8 primary-color"
                         onClick={() => handleRemoveMedia(item, index)}
                       >
                         Remove
@@ -632,8 +631,7 @@ function BasicInformation({
                   </div> */}
                   <Button
                     variant="contained"
-                    className="mr-4 mt-8"
-                    className="primary-color"
+                    className="mr-4 mt-8 primary-color"
                     onClick={() => onCrop("single")}
                   >
                     Crop
@@ -654,8 +652,7 @@ function BasicInformation({
                       />
                       <Button
                         variant="contained"
-                        className="mr-4 mt-8"
-                        className="primary-color"
+                        className="mr-4 mt-8 primary-color"
                         onClick={() => handleRemoveMedia(item, index)}
                       >
                         Remove
@@ -698,8 +695,7 @@ function BasicInformation({
                   </div> */}
                   <Button
                     variant="contained"
-                    className="mr-4 mt-8"
-                    className="primary-color"
+                    className="mr-4 mt-8 primary-color"
                     onClick={() => onCrop("multi")}
                   >
                     Crop
@@ -710,7 +706,7 @@ function BasicInformation({
           ))}
       </div>
 
-      {errors?.banners && !banners?.length && (
+      {errors?.banners && (
         <Typography className="mt-2 text-sm text-red-600">
           {errors?.banners?.message}
         </Typography>

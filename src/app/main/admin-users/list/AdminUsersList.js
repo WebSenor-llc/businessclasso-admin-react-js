@@ -94,7 +94,7 @@ function AdminUsersList(props) {
               checkPermission={checkPermission}
               visibleButton={permission}
               permission={'admin_user_create'}
-              download={hasActionPermission("admin_users_export_data", allPermissions) ? true : false}
+              download={true}
               downloadData={tableData?.data?.data}
               columns={["name", "mobile", "created_at", "status"]}
               downloadPdf={true}

@@ -70,7 +70,13 @@ function PollsReportList() {
                 }}
                 header={
                     <React.Fragment>
-                        <CommonListHeader title={"Polls Report"} />
+                        <CommonListHeader 
+                            title={"Polls Report"} 
+                            download={true}
+                            downloadData={tableData?.data?.data}
+                            columns={["campaign_name", "name", "polling_title"]}
+                            downloadPdf={true}
+                        />
                     </React.Fragment>
                 }
                 content={

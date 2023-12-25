@@ -89,7 +89,7 @@ function AgentList() {
                         checkPermission={checkPermission}
                         visibleButton={permission}
                         permission={'promoter_user_create'}
-                        download={hasActionPermission("promoter_user_export_data", allPermissions) ? true : false}
+                        download={true}
                         downloadData={tableData?.data?.data}
                         columns={["username", "mobile", "promo_code"]}
                         downloadPdf={true}
@@ -101,6 +101,7 @@ function AgentList() {
                     propsFilter={true}
                     cols={cols}
                     isCheckbox={true}
+                    isAddPromoter={true}
                     sendNotification={true}
                     onGetTableData={onGetTableData}
                     resource={"promoter-list"}

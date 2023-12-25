@@ -77,6 +77,10 @@ function ServiceCategoryList() {
                     visibleButton={permission}
                     permission={'accounting_products_category_create'}
                     navigateBack={() => navigate(-1)}
+                    download={true}
+                    downloadData={tableData?.data?.data}
+                    columns={["name", "description", "created_at"]}
+                    downloadPdf={true}
                 />
             }
             content={

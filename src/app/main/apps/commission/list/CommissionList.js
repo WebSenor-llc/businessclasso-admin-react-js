@@ -111,7 +111,7 @@ function CommissionList(props) {
               title={'Commission'}
               //   action={"/apps/customer/form"}
               navigateBack={() => { navigate(-1) }}
-              downloadExcel={hasActionPermission("admin_commission_report_download", allPermissions) ? true : false}
+              downloadExcel={true}
               cols={cols}
               downloadData={tableData?.data?.data}
               downloadPdf={true}

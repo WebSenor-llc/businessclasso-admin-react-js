@@ -156,7 +156,7 @@ function MetaCategoryList() {
             setOpenModal={setOpenModal}
             uploadButtonLabel="Upload Categrory"
             navigateBack={() => { navigate(-1) }}
-            download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+            download={true}
             downloadData={tableData?.data?.data}
             columns={["id", "name", "type", "parent_id", "status"]}
             downloadPdf={true}

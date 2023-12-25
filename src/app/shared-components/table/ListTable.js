@@ -879,6 +879,8 @@ const [filterData,setFilterData]=useState({
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type === 'delete-table-row-data') {
+      props.deleteTableRowDataAction.props.onGetProps(rowData);
     } else if (type == 'settle-liability') {
       props?.settleLiability?.props?.onGetProps(rowData)
     } else if (type === 'edit-business') {
@@ -1374,6 +1376,23 @@ const [filterData,setFilterData]=useState({
     // 		);
     // 	}
     // }
+  };
+
+  const deleteTableRow = (data) => {
+    // if (data?.length > 0) {
+    if (props?.isMetaCategory || data?.is_default !== 1) {
+      return (
+        <React.Fragment>
+          {props.deleteTableRowDataAction && (
+            <React.Fragment>
+              {/* {hasActionPermission('admin_users_update', props.permissions) && ( */}
+              <slot onClick={() => onProps(data, 'delete-table-row-data')}>{props.deleteTableRowDataAction}</slot>
+              {/* )} */}
+            </React.Fragment>
+          )}
+        </React.Fragment>
+      );
+    }
   };
 
   const editBusinessAction=(data)=>{
@@ -2045,7 +2064,7 @@ const [filterData,setFilterData]=useState({
                                         onClose={closeSelectedProductsMenu}
                                       >
                                         <MenuList>
-                                          <MenuItem
+                                          {props?.isQRDownload && <MenuItem
                                             onClick={() => {
                                               closeSelectedProductsMenu();
                                             }}
@@ -2066,8 +2085,8 @@ const [filterData,setFilterData]=useState({
                                                     loading ? "Please wait..." : "Download Now!"
                                                 )}
                                             </PDFDownloadLink>
-                                          </MenuItem>
-                                          <MenuItem
+                                          </MenuItem>}
+                                          {props?.isAddPromoter && <MenuItem
                                             onClick={() => {
                                               closeSelectedProductsMenu();
                                             }}
@@ -2079,7 +2098,7 @@ const [filterData,setFilterData]=useState({
                                               onClick={onDeleteRow}
                                               primary="Add Promoter"
                                             />
-                                          </MenuItem>
+                                          </MenuItem>}
                                           {props?.sendNotification && <MenuItem>
                                             <ListItemText
                                               onClick={pushNotification}
@@ -2651,6 +2670,8 @@ const [filterData,setFilterData]=useState({
                                                     {props?.isPringingRequest && n?.status != 'Cancel'
                                                     && (editRole(n))}
 
+                                                    {deleteTableRow(n)}
+                                                    
                                                     {chatInitiate(n)}
 
                                                     {downloadInvoice(n)}
