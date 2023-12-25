@@ -8,6 +8,7 @@ import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -19,6 +20,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function AdvertisementDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
+  const navigate=useNavigate();
   const {t}=useTranslation('dashboard');
   const GetStatisticsData = () => {
     setLoading(true);
@@ -43,7 +45,7 @@ function AdvertisementDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title={t("ADVERTISEMENTDASHBOARD")} hideSearch />}
+      header={<CommonListHeader title={t("ADVERTISEMENTDASHBOARD")} hideSearch  navigateBack={() => { navigate(-1) }}/>}
       content={
         loading ? (
           <FuseLoading />

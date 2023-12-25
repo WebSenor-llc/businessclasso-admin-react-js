@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import generateRandomColor from "src/utils/generateRandomColor";
 import AccountingQuickPanel from "./AccountingQuickPanel";
+import { useNavigate } from "react-router-dom";
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   "& .FusePageSimple-header": {
@@ -32,6 +33,7 @@ const animate = {
 
 function AccountingDashboard() {
   const { user } = store.getState();
+  const navigate=useNavigate();
   const [loading, setLoading] = useState(false);
   const [analyticsData, setAnalyticsData] = useState([]);
 
@@ -62,7 +64,7 @@ function AccountingDashboard() {
   return (
     <Root
       header={
-        <CommonListHeader title={"Accounts & Inventory Analytics"} hideSearch />
+        <CommonListHeader title={"Accounts & Inventory Analytics"} hideSearch  navigateBack={() => { navigate(-1) }}/>
       }
       content={
         loading ? (

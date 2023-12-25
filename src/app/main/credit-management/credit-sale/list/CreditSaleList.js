@@ -107,7 +107,7 @@ function CreditSaleList() {
         }}
         header={
           <CommonListHeader
-            title={"Credit Sale"}
+            title={"Credit Sell"}
             navigateBack={() => navigate(-1)}
             download={true}
             downloadData={tableData?.data?.data}

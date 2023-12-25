@@ -7,6 +7,7 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import AccountingAnalytics from '../Accounting/AccountingAnalytics';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -19,6 +20,7 @@ function PrintingDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
   const {t}=useTranslation('dashboard');
+  const navigate=useNavigate();
   const GetStatisticsData = () => {
     setLoading(true);
     apiService
@@ -42,7 +44,7 @@ function PrintingDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title={t("PRINTINGDASHBOARD")} hideSearch />}
+      header={<CommonListHeader title={t("PRINTINGDASHBOARD")} hideSearch  navigateBack={() => { navigate(-1) }}/>}
       content={
         loading ? (
           <FuseLoading />

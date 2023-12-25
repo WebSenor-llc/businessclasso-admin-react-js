@@ -3,6 +3,7 @@ import FusePageCarded from '@fuse/core/FusePageCarded'
 import { Create } from '@mui/icons-material'
 import ListTable from 'app/shared-components/table/ListTable'
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader'
 
 const cols = [
@@ -46,7 +47,7 @@ function PollsReportList() {
     const [openStatusModal, setOpenStatusModal] = useState(false);
     const [loading, setLoading] = useState(false);
     const [modalData, setModalData] = useState(null);
-
+    const navigate=useNavigate();
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -70,7 +71,7 @@ function PollsReportList() {
                 }}
                 header={
                     <React.Fragment>
-                        <CommonListHeader title={"Polls Report"} />
+                        <CommonListHeader title={"Polls Report"}  navigateBack={() => { navigate(-1) }}/>
                     </React.Fragment>
                 }
                 content={

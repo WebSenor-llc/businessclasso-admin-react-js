@@ -9,11 +9,13 @@ import { useDispatch } from "react-redux";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useNavigate } from "react-router-dom";
 
 export default function ManageCashback() {
     const allPermissions = useSelector(({ auth }) => auth.permissions)
     const [hasPermission, setHasPermission] = useState(false)
     const dispatch = useDispatch()
+    const navigate=useNavigate();
     const [form, setForm] = useState({
         after_sale: {},
         after_review: {},
@@ -130,6 +132,7 @@ export default function ManageCashback() {
                     <React.Fragment>
                         <CommonListHeader
                             title={"Cashback Management"}
+                            navigateBack={() => { navigate(-1) }}
                         />
                     </React.Fragment>
                 }
