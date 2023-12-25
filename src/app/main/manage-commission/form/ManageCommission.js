@@ -27,6 +27,7 @@ function ManageCommission() {
     const [hasPermission, setHasPermission] = useState(false)
     const [currenType, setCurrentType] = useState('');
     const [loading, setLoading] = useState(false)
+    const navigate=useNavigate();
     const [actionType, setActionType] = useState({
         other_platform: false,
         multiple_banner: false,
@@ -188,6 +189,7 @@ function ManageCommission() {
                 header={
                     <React.Fragment>
                         <CommonListHeader
+                         navigateBack={() => { navigate(-1) }}
                             title={"Commission Management"}
                         />
                     </React.Fragment>

@@ -17,6 +17,7 @@ import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
+import { useNavigate } from "react-router-dom";
 
 const cols = [
   {
@@ -68,7 +69,7 @@ function ReportedAdList() {
   const [openStatusModal, setOpenStatusModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [modalData, setModalData] = useState(null);
-
+const navigate=useNavigate();
   const checkPermission = (childData) => {
     setPermission(childData);
   };
@@ -159,6 +160,7 @@ function ReportedAdList() {
           <React.Fragment>
             <CommonListHeader 
               title={"Reported Advertisements"} 
+              navigateBack={() => { navigate(-1) }}
               download={true}
               downloadData={tableData?.data?.data}
               columns={["ads.campaign_name", "user.name", "comment", "status"]}

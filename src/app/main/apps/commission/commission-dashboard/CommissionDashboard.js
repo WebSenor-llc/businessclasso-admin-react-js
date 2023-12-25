@@ -7,6 +7,7 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import CommissionAnalytics from './CommissionAnalytics';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -16,6 +17,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 }));
 
 function CommissionDashboard() {
+  const navigate=useNavigate();
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
   const {t}=useTranslation('dashboard');
@@ -42,7 +44,7 @@ function CommissionDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title={t("COMMISSIONDASHBOARD")} hideSearch />}
+      header={<CommonListHeader title={t("COMMISSIONDASHBOARD")} hideSearch  navigateBack={() => { navigate(-1) }}/>}
       content={
         loading ? (
           <FuseLoading />

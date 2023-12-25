@@ -7,6 +7,7 @@ import FuseLoading from '@fuse/core/FuseLoading';
 import generateRandomColor from 'src/utils/generateRandomColor';
 import VendorAnalytics from './VendorAnalytics';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
@@ -16,6 +17,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 }));
 
 function VendorDashboard() {
+  const navigate=useNavigate();
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
   const { t } = useTranslation('dashboard');
@@ -42,7 +44,7 @@ function VendorDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title={t("PARTNERDASHBOARD")} hideSearch />}
+      header={<CommonListHeader title={t("PARTNERDASHBOARD")} hideSearch  navigateBack={() => { navigate(-1) }}/>}
       content={
         loading ? (
           <FuseLoading />
