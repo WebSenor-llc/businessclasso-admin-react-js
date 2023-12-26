@@ -2796,6 +2796,18 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getPendingCashback = (data) => {
+    return new Promise((resolve, reject) => {
+      http.get(`pending-cashback-list`, data).then((response) => {
+        if (response.code === 200) {
+          resolve(response);
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   sendFirebasePushNotification = (form) => {
     return new Promise((resolve, reject) => {
       firebaseHttp.post('send', { data: form }).then((response) => {

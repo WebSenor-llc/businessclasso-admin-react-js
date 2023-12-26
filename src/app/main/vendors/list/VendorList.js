@@ -27,6 +27,14 @@ const cols = [
   //   showInFilter: true,
   // },
   {
+    id: 'business_name',
+    align: 'left',
+    disablePadding: false,
+    label: 'Business Name',
+    sort: false,
+    showInFilter: true,
+  },
+  {
     id: 'mobile',
     align: 'left',
     disablePadding: false,

@@ -43,7 +43,7 @@ function VendorStoreStatistics() {
   }
   return (
     <motion.div
-      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-24 w-full min-w-0 p-24"
+      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-24 w-full min-w-0 p-24"
       variants={container}
       initial="hidden"
       animate="show"

@@ -77,7 +77,7 @@ function VendorView() {
           <FuseLoading />
         ) : (
           <div className="bg-[#f1f5f9]">
-            <VendorStatistics />
+            {/* <VendorStatistics /> */}
 
             <div className="p-16 sm:p-24 bg-white">
               <VendorInfo vendorData={vendorData} />

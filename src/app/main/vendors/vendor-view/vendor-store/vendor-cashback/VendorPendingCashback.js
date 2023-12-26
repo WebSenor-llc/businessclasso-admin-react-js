@@ -1,0 +1,89 @@
+import ListTable from "app/shared-components/table/ListTable";
+import store from "app/store/index";
+import { useState } from "react";
+
+const cols = [
+  {
+    id: "campaign_name",
+    align: "left",
+    disablePadding: false,
+    label: "Campaign Name",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "images[0]image_src",
+    align: "lef",
+    disablePadding: false,
+    label: "Banner",
+    vendorStore: true,
+    sort: false,
+    showInFilter: true,
+    isImageSrc: true,
+  },
+  {
+    id: "remaining_budget",
+    align: "left",
+    disablePadding: false,
+    label: "Prepaid Budget",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "postpaid_budget",
+    align: "left",
+    disablePadding: false,
+    label: "Postpaid Budget",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "postpaid_remaining_budget",
+    align: "left",
+    disablePadding: false,
+    label: "Postpaid Remaining Budget",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "ad_type",
+    align: "left",
+    disablePadding: false,
+    label: "Ad Type",
+    sort: false,
+    showInFilter: true,
+  },
+  // {
+  //   id: "action",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Action",
+  //   sort: false,
+  //   isAction: true,
+  //   showInFilter: false,
+  // },
+];
+
+const VendorPendingCashback = () => {
+  const [tableData, setTableData] = useState(null);
+  const {user} = store.getState();
+
+  const onGetTableData = (childData) => {
+    setTableData(childData);
+  };
+
+  return (
+    <div className="p-10">
+      <ListTable
+        propsFilter={true}
+        isCheckbox={false}
+        cols={cols}
+        onGetTableData={onGetTableData}
+        resource={"pending-cashback-list?store_id=" + user?.data?.selected_store?.id}
+        actionLength={2}
+      />
+    </div>
+  );
+};
+
+export default VendorPendingCashback;
