@@ -1,9 +1,9 @@
-import * as yup from "yup"
+import * as yup from "yup";
 
 export const schema = yup.object().shape({
     is_gst_required: yup.boolean(),
     name: yup.string().required("Name is required."),
-    email: yup.string().required("Email is required."),
+    // email: yup.string().required("Email is required."),
     city: yup.string().required("City is required."),
     state: yup.string().required("State is required."),
     pincode: yup.string().required("Pincode is required.")

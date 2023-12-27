@@ -7,6 +7,8 @@ import en from './i18n/en';
 import tr from './i18n/tr';
 import i18next from 'i18next';
 import { authRoles } from 'src/app/auth';
+import CustomerCommission from './customer-view/customer-cashback/CustomerCommission';
+import CustomerCashback from './customer-view/customer-cashback/CustomerCashback';
 i18next.addResourceBundle('en', 'customer', en);
 i18next.addResourceBundle('tr', 'customer', tr);
 const CustomerConfig = {
@@ -41,6 +43,16 @@ const CustomerConfig = {
       permission: '',
       path: '/apps/customer/dashboard',
       element: <CustomerDashboard />,
+    },
+    {
+      permission: '',
+      path: '/apps/customer-cashback-list/:customer_id',
+      element: <CustomerCashback />,
+    },
+    {
+      permission: '',
+      path: '/apps/customer-commission-list/:customer_id',
+      element: <CustomerCommission />,
     },
   ],
 };

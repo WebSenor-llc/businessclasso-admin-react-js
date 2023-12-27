@@ -1,17 +1,16 @@
-import React from "react";
-import VendorList from "./list/VendorList";
-import VendorForm from "./form/VendorForm";
-import VendorView from "./vendor-view/VendorView";
-import VendorStoreView from "./vendor-view/vendor-store/VendorStoreView";
-import VendorStoreForm from "./vendor-view/vendor-store/VendorStoreForm";
-import VendorStoreList from "./list/VendorStoreList";
-import en from './i18n/en';
-import tr from './i18n/tr';
 import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
+import VendorForm from "./form/VendorForm";
+import en from './i18n/en';
+import tr from './i18n/tr';
+import VendorList from "./list/VendorList";
+import VendorStoreList from "./list/VendorStoreList";
+import VendorView from "./vendor-view/VendorView";
+import VendorStoreForm from "./vendor-view/vendor-store/VendorStoreForm";
+import VendorStoreView from "./vendor-view/vendor-store/VendorStoreView";
+import PartnerReview from "./vendor-view/vendor-store/vendor-cashback/PartnerReview";
 import VendorAllCashback from "./vendor-view/vendor-store/vendor-cashback/VendorAllCashback";
 import VendorPendingCashback from "./vendor-view/vendor-store/vendor-cashback/VendorPendingCashback";
-import ReportedReview from "./vendor-view/vendor-store/vendor-cashback/ReportedReview";
 i18next.addResourceBundle('en', 'vendor', en);
 i18next.addResourceBundle('tr', 'vendor', tr);
 const VendorConfig = {
@@ -64,18 +63,18 @@ const VendorConfig = {
     },
     {
       permission: '',
-      path: "/apps/partner-all-cashback/list",
+      path: "/apps/partner-all-cashback-list/:store_id",
       element: <VendorAllCashback />,
     },
     {
       permission: '',
-      path: "/apps/partner-pending-cashback/list",
+      path: "/apps/partner-pending-cashback-list/:store_id",
       element: <VendorPendingCashback />,
     },
     {
       permission: '',
-      path: "/apps/partner-reported-review/list",
-      element: <ReportedReview />,
+      path: "/apps/partner-reviews-list/:store_id",
+      element: <PartnerReview />,
     },
   ],
 };

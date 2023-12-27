@@ -10,8 +10,8 @@ const MaskInfo = ({data}) => {
       <Typography>
         {showInfo
           ? data
-          : data.slice(0, data.length - 4).replace(/[0-9]/g, "x") +
-            data.slice(-4)}
+          : data?.slice(0, data.length - 4)?.replace(/[0-9a-zA-z]/g, "x") +
+            data?.slice(-4)}
         {/* {storeData?.vendor?.aadhar_no} */}
       </Typography>
       <IconButton onClick={() => setShowInfo(!showInfo)}>

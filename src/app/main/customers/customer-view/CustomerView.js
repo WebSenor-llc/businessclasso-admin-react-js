@@ -1,21 +1,21 @@
-import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import FuseAnimate from "@fuse/core/FuseAnimate/FuseAnimate";
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
+import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
+import { Create } from "@mui/icons-material";
 import {
-  Icon,
-  Typography,
-  useTheme,
-  Avatar,
+  Button,
   Card,
   CardContent,
   CardHeader,
+  Icon,
   IconButton,
+  Typography,
+  useTheme,
 } from "@mui/material";
-import { Link, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { Create } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
 import moment from "moment";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import MaskInfo from "src/app/common/mask-info/MaskInfo";
 import apiService from "src/app/services/apiService/apiService";
 
 function CustomerView(props) {
@@ -89,12 +89,135 @@ function CustomerView(props) {
           <FuseLoading />
         ) : (
           <div>
-            <Card>
-              <CardContent>
-                <div className="grid gap-10 lg:grid-cols-1">
+            <div className="flex items-center gap-10 px-20">
+              <Button
+                className="primary-color"
+                variant="contained"
+                onClick={() =>
+                  navigate("/apps/customer-cashback-list/" + customer_id)
+                }
+              >
+                CashBack
+              </Button>
+              <Button
+                className="primary-color"
+                variant="contained"
+                onClick={() =>
+                  navigate("/apps/customer-commission-list/" + customer_id)
+                }
+              >
+                Commission
+              </Button>
+            </div>
+            {/* <Card>
+              <CardContent> */}
+            <div className="flex gap-20 mt-20">
+              <div className="w-[60%] grid gap-10 lg:grid-cols-1">
+                <Card>
+                  <CardHeader
+                    title="Customer Information"
+                    className="bg-[#f1f5f9] text-gray-800 font-medium"
+                    action={
+                      <IconButton
+                        onClick={() => handleNavigate(customerData?.id)}
+                      >
+                        <Create
+                          id="edit"
+                          className="cursor-pointer text-gray-800"
+                        />
+                      </IconButton>
+                    }
+                  />
+                  <CardContent>
+                    <div className="">
+                      {/* <div className="grid grid-cols-1">
+                          {customerData?.profile_src ? (
+                            <img
+                              src={customerData?.profile_src}
+                              alt=""
+                              className="w-full h-full"
+                            />
+                          ) : (
+                            <Avatar
+                              variant="rounded"
+                              className={"mx-auto h-full w-full"}
+                            />
+                          )}
+                        </div> */}
+
+                      <div className="col-span-2 grid lg:grid-cols-3 md:grid-cols-3 px-10">
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Customer Name
+                          </Typography>
+                          <Typography className="font-bold text-[20px]">{customerData?.name}</Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">DOB</Typography>
+                          <Typography>
+                            {customerData?.dob
+                              ? moment(customerData?.dob).format("DD-MM-YYYY")
+                              : ""}
+                          </Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Registration Date
+                          </Typography>
+                          <Typography>
+                            {customerData?.created_at
+                              ? moment(customerData?.created_at).format(
+                                  "DD-MM-YYYY"
+                                )
+                              : ""}
+                          </Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">Email</Typography>
+                          <Typography>{customerData?.email}</Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Mobile
+                          </Typography>
+                          <Typography>{customerData?.mobile}</Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Address
+                          </Typography>
+                          <Typography>{customerData?.address?.city}</Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Religion
+                          </Typography>
+                          <Typography>{customerData?.religion}</Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Occupation
+                          </Typography>
+                          <Typography>{customerData?.occupation}</Typography>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="w-[40%] grid gap-16">
+                <div>
                   <Card>
                     <CardHeader
-                      title="Basic Information"
+                      title="KYC Information"
                       className="bg-[#f1f5f9] text-gray-800 font-medium"
                       action={
                         <IconButton
@@ -108,201 +231,110 @@ function CustomerView(props) {
                       }
                     />
                     <CardContent>
-                      <div className="grid md:grid-cols-3 gap-10">
-                        <div className="grid grid-cols-1">
-                          {customerData?.profile_src ? (
-                            <img
-                              src={customerData?.profile_src}
-                              alt=""
-                              className="w-full h-full"
-                            />
-                          ) : (
-                            <Avatar
-                              variant="rounded"
-                              className={"mx-auto h-full w-full"}
-                            />
+                      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Aadhar Number{" "}
+                            {customerData?.aadhar_verification_status ? (
+                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                                verified
+                              </span>
+                            ) : (
+                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                                Not verified
+                              </span>
+                            )}
+                          </Typography>
+                          {customerData?.aadhar_no && (
+                            <MaskInfo data={customerData?.aadhar_no} />
                           )}
                         </div>
 
-                        <div className="col-span-2 grid lg:grid-cols-2 md:grid-cols-2 px-10">
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Customer ID
-                            </Typography>
-                            <Typography>{customerData?.id}</Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Customer Name
-                            </Typography>
-                            <Typography>{customerData?.name}</Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">DOB</Typography>
-                            <Typography>
-                              {customerData?.dob
-                                ? moment(customerData?.dob).format("DD-MM-YYYY")
-                                : ""}
-                            </Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Registration Date
-                            </Typography>
-                            <Typography>
-                              {customerData?.created_at
-                                ? moment(customerData?.created_at).format(
-                                    "DD-MM-YYYY"
-                                  )
-                                : ""}
-                            </Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Email
-                            </Typography>
-                            <Typography>{customerData?.email}</Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Mobile
-                            </Typography>
-                            <Typography>{customerData?.mobile}</Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Address
-                            </Typography>
-                            <Typography>
-                              {customerData?.address?.city}
-                            </Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Religion
-                            </Typography>
-                            <Typography>{customerData?.religion}</Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Occupation
-                            </Typography>
-                            <Typography>{customerData?.occupation}</Typography>
-                          </div>
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            PAN Number{" "}
+                            {customerData?.pancard_verification_status ? (
+                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                                verified
+                              </span>
+                            ) : (
+                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                                Not verified
+                              </span>
+                            )}
+                          </Typography>
+                          <Typography>
+                            {customerData?.pancard_no && (
+                              <MaskInfo data={customerData?.pancard_no} />
+                            )}
+                          </Typography>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
                 </div>
 
-                <div
-                  className="grid grid-cols-1 gap-16 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 
-                  mt-20"
-                >
-                  <div>
-                    <Card>
-                      <CardHeader
-                        title="KYC Information"
-                        className="bg-[#f1f5f9] text-gray-800 font-medium"
-                        action={
-                          <IconButton
-                            onClick={() => handleNavigate(customerData?.id)}
-                          >
-                            <Create
-                              id="edit"
-                              className="cursor-pointer text-gray-800"
-                            />
-                          </IconButton>
-                        }
-                      />
-                      <CardContent>
-                        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Aadhar Number
-                            </Typography>
-                            <Typography>{customerData?.aadhar_no}</Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              PAN Number
-                            </Typography>
-                            <Typography>{customerData?.pancard_no}</Typography>
-                          </div>
+                <div>
+                  <Card>
+                    <CardHeader
+                      title="Bank Information"
+                      className="bg-[#f1f5f9] text-gray-800 font-medium"
+                      action={
+                        <IconButton
+                          onClick={() => handleNavigate(customerData?.id)}
+                        >
+                          <Create
+                            id="edit"
+                            className="cursor-pointer text-gray-800"
+                          />
+                        </IconButton>
+                      }
+                    />
+                    <CardContent>
+                      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Bank Name
+                          </Typography>
+                          <Typography>
+                            {customerData?.bank_detail?.bank_name}
+                          </Typography>
                         </div>
-                      </CardContent>
-                    </Card>
-                  </div>
 
-                  <div>
-                    <Card>
-                      <CardHeader
-                        title="Bank Information"
-                        className="bg-[#f1f5f9] text-gray-800 font-medium"
-                        action={
-                          <IconButton
-                            onClick={() => handleNavigate(customerData?.id)}
-                          >
-                            <Create
-                              id="edit"
-                              className="cursor-pointer text-gray-800"
-                            />
-                          </IconButton>
-                        }
-                      />
-                      <CardContent>
-                        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Bank Name
-                            </Typography>
-                            <Typography>
-                              {customerData?.bank_detail?.bank_name}
-                            </Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Bank Account
-                            </Typography>
-                            <Typography>
-                              {customerData?.bank_detail?.account_number}
-                            </Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              IFSC Code
-                            </Typography>
-                            <Typography>
-                              {customerData?.bank_detail?.ifsc_code}
-                            </Typography>
-                          </div>
-
-                          <div className="mb-16">
-                            <Typography className="font-medium">
-                              Account Holder Name
-                            </Typography>
-                            <Typography>
-                              {customerData?.bank_detail?.account_holder_name}
-                            </Typography>
-                          </div>
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Bank Account
+                          </Typography>
+                          <Typography>
+                            {customerData?.bank_detail?.account_number}
+                          </Typography>
                         </div>
-                      </CardContent>
-                    </Card>
-                  </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            IFSC Code
+                          </Typography>
+                          <Typography>
+                            {customerData?.bank_detail?.ifsc_code}
+                          </Typography>
+                        </div>
+
+                        <div className="mb-16">
+                          <Typography className="font-medium">
+                            Account Holder Name
+                          </Typography>
+                          <Typography>
+                            {customerData?.bank_detail?.account_holder_name}
+                          </Typography>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
+            {/* </CardContent>
+            </Card> */}
           </div>
         )
       }

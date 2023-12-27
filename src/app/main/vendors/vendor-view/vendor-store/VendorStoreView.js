@@ -50,7 +50,7 @@ function VendorStoreView() {
   useEffect(() => {
     getStoreDetails();
   }, []);
-  console.log(storeData);
+
   return (
     <FusePageCarded
       classes={{
@@ -242,7 +242,7 @@ function VendorStoreView() {
                             </Typography>
                             <Typography>
                               {storeData?.type_of_ownership
-                                ? storeData?.type_of_ownership
+                                ? storeData?.type_of_ownership?.name
                                 : ""}
                             </Typography>
                           </div>
@@ -253,7 +253,7 @@ function VendorStoreView() {
                             </Typography>
                             <Typography>
                               {storeData?.type_of_registered_ownership
-                                ? storeData?.type_of_registered_ownership
+                                ? storeData?.type_of_registered_ownership?.name
                                 : ""}
                             </Typography>
                           </div>
@@ -264,7 +264,7 @@ function VendorStoreView() {
                             </Typography>
                             <Typography>
                               {storeData?.business_nature
-                                ? storeData?.business_nature
+                                ? storeData?.business_nature?.name
                                 : ""}
                             </Typography>
                           </div>
@@ -275,7 +275,7 @@ function VendorStoreView() {
                             </Typography>
                             <Typography>
                               {storeData?.business_category
-                                ? storeData?.business_category
+                                ? storeData?.business_category?.name
                                 : ""}
                             </Typography>
                           </div>
@@ -286,7 +286,7 @@ function VendorStoreView() {
                             </Typography>
                             <Typography>
                               {storeData?.business_work_category
-                                ? storeData?.business_work_category
+                                ? storeData?.business_work_category?.name
                                 : ""}
                             </Typography>
                           </div>

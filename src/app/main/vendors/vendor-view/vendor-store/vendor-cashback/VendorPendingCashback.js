@@ -1,88 +1,93 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
-import store from "app/store/index";
-import { useState } from "react";
+import React, { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
 const cols = [
   {
-    id: "campaign_name",
+    id: "sale.customer_name",
     align: "left",
     disablePadding: false,
-    label: "Campaign Name",
+    label: "Customer Name",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "images[0]image_src",
-    align: "lef",
-    disablePadding: false,
-    label: "Banner",
-    vendorStore: true,
-    sort: false,
-    showInFilter: true,
-    isImageSrc: true,
-  },
-  {
-    id: "remaining_budget",
+    id: "cashback",
     align: "left",
     disablePadding: false,
-    label: "Prepaid Budget",
+    label: "Cashback",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "postpaid_budget",
+    id: "type",
     align: "left",
     disablePadding: false,
-    label: "Postpaid Budget",
+    label: "Type",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "postpaid_remaining_budget",
+    id: "status",
     align: "left",
     disablePadding: false,
-    label: "Postpaid Remaining Budget",
+    label: "Status",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "ad_type",
+    id: "created_at",
     align: "left",
     disablePadding: false,
-    label: "Ad Type",
+    label: "Date",
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: "action",
-  //   align: "left",
-  //   disablePadding: false,
-  //   label: "Action",
-  //   sort: false,
-  //   isAction: true,
-  //   showInFilter: false,
-  // },
 ];
 
 const VendorPendingCashback = () => {
   const [tableData, setTableData] = useState(null);
-  const {user} = store.getState();
+  const { store_id } = useParams();
+  const navigate = useNavigate();
 
   const onGetTableData = (childData) => {
     setTableData(childData);
   };
 
   return (
-    <div className="p-10">
-      <ListTable
-        propsFilter={true}
-        isCheckbox={false}
-        cols={cols}
-        onGetTableData={onGetTableData}
-        resource={"pending-cashback-list?store_id=" + user?.data?.selected_store?.id}
-        actionLength={2}
+    <React.Fragment>
+      <FusePageCarded
+        classes={{
+          content: "flex",
+          contentCard: "overflow-hidden",
+          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+        }}
+        header={
+          <React.Fragment>
+            <CommonListHeader
+              title={"Partner Pending Cashback"}
+              navigateBack={() => {
+                navigate(-1);
+              }}
+            />
+          </React.Fragment>
+        }
+        content={
+          <div className="px-6">
+            <ListTable
+              propsFilter={true}
+              isCheckbox={false}
+              cols={cols}
+              onGetTableData={onGetTableData}
+              resource={"pending-cashback-list?store_id=" + store_id}
+              actionLength={2}
+            />
+          </div>
+        }
       />
-    </div>
+    </React.Fragment>
   );
 };
 

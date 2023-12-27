@@ -11,10 +11,10 @@ import hasActionPermission from 'src/utils/hasActionPermission';
 
 const cols = [
   {
-    id: 'username',
+    id: 'name',
     align: 'left',
     disablePadding: false,
-    label: 'User Name',
+    label: 'Name',
     sort: false,
     showInFilter: true,
   },
@@ -27,7 +27,7 @@ const cols = [
   //   showInFilter: true,
   // },
   {
-    id: 'business_name',
+    id: 'selected_store.business_name',
     align: 'left',
     disablePadding: false,
     label: 'Business Name',
