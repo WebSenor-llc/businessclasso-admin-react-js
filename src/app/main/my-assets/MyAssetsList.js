@@ -45,10 +45,10 @@ const cols = [
     showInFilter: true,
   },
   {
-    id: "created_at",
+    id: "date",
     align: "left",
     disablePadding: false,
-    label: "Created At",
+    label: "Migration Date",
     sort: false,
     showInFilter: true,
   },

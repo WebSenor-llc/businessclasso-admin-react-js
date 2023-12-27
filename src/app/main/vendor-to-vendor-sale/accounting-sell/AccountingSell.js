@@ -19,6 +19,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import SearchProducts from "./search-product/SearchProducts"
 import Summary from "./Summary"
+import AppConfig from "src/utils/appConfig"
 
 const deliver_status = [{ id: "Pending", label: "Pending" },
 { id: "Dispatched", label: "Dispatched" },
@@ -29,7 +30,7 @@ const defaultValues = {
     isRequestedUser: false,
     customer: { id: '', label: '' },
     state: { id: '', label: '' },
-    payment_method: '',
+    payment_method: 'Cash',
     delivery_status: 'Delivered',
     products: [],
     priceErrors: [],
@@ -50,7 +51,7 @@ function AccountingSell() {
     const [sellRequestData, setSellRequestData] = useState(null)
     const [cheque, setCheque] = useState(null)
     const [isSameState, setIsSameState] = useState(false)
-    const [selectedPayment, setSelectedPayment] = useState('')
+    const [selectedPayment, setSelectedPayment] = useState('Cash')
     const [selectedDelivery, setSelectedDelivery] = useState('Delivered')
     const [selectedCustomer, setSelectedCustomer] = useState(null)
     const [states, setStates] = useState([])
@@ -96,6 +97,42 @@ function AccountingSell() {
         }
     }
 
+    function getSellData() {
+        setLoading(true)
+        apiService.getQuotationById(requested_sell_id).then(res => {
+            if (res?.status == 200) {
+                const temp = []
+                res?.data?.quotation_product?.map(item => {
+                    const purchase_item = item?.product?.purchase_item?.find(purchaseItem => purchaseItem?.id == item?.purchase_item_id)
+                    temp.push({
+                        product: { id: item?.product?.id, label: item?.product?.name },
+                        purchase_item_id: item?.purchase_item_id,
+                        purchase_id: item?.purchase_item_id,
+                        barcode_no: item?.barcode_no,
+                        cashback_type: item?.cashback_type,
+                        fix_cashback_amount: item?.cashback || 0,
+                        price: item?.price,
+                        qty: item?.qty,
+                        tax_id: { id: item?.tax, label: item?.tax },
+                        amount: item?.total,
+                        quotation_product_id: item?.id,
+                        purchase_available_qty: purchase_item?.qty || 0
+                    })
+                })
+                setProducts(temp)
+                setValue("products", temp)
+                setValue("total", res?.data?.total)
+                setValue("payable_amount", res?.data?.payable_amount)
+                if (res?.data?.payment_method) {
+                    const parsed = JSON.parse(res?.data?.payment_method)?.[0]
+                    setValue("payment_method", parsed)
+                    setSelectedPayment(parsed)
+                }
+                setValue("remark", res?.data?.description)
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
     function getStates() {
         apiService.getStates(101).then(res => {
             if (res?.status == 200) {
@@ -115,6 +152,19 @@ function AccountingSell() {
             payment_methods.push({ id: item, label: item })
         })
         setPaymentMethods(payment_methods)
+
+        if (location?.state?.sellRequestData) {
+            setValue("isRequestedUser", true)
+            const sell_requested_data = location?.state?.sellRequestData
+            setValue("customer", { id: sell_requested_data?.user?.id, label: sell_requested_data?.user?.name })
+            setValue("phone", sell_requested_data?.user?.mobile)
+            setValue("state", { id: sell_requested_data?.user?.address?.state || '', label: sell_requested_data?.user?.address?.state || '' })
+            setSellRequestData(location?.state?.sellRequestData)
+        }
+
+        if (requested_sell_id) {
+            getSellData()
+        }
     }, [userConfig])
 
     const handleChequeUpload = (e) => {
@@ -162,6 +212,23 @@ function AccountingSell() {
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
+    function handleSendQuotation(quotation_id, event) {
+        const _payload = new FormData()
+        if (event.nativeEvent.submitter.name == 'draft') {
+            _payload.append("status", "Draft")
+        } else {
+            _payload.append("status", "Received")
+        }
+        _payload.append("quotation_id", quotation_id)
+        _payload.append('quotation_request_id', sellRequestData?.id || "")
+        apiService.sendQuotation(_payload).then(res => {
+            if (res?.code == 200) {
+                navigate("/apps/total-sale/list?default_tab=3")
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
     function createQuotation(data, event) {
         const _payload = new FormData()
         _payload.append("title", "Vendor Sale")
@@ -198,18 +265,37 @@ function AccountingSell() {
         if (selectedPayment == 'Cheque') {
             _payload.append("cheque", cheque)
         }
-        apiService.createQuotation(_payload).then(res => {
-            if (res?.code == 200) {
-                createSale(res?.data?.id, data?.total, data)
-            }
-        }).catch(error => {
-            console.log(error)
-            setLoading(false)
-        })
+        if (!requested_sell_id) {
+            apiService.createQuotation(_payload).then(res => {
+                if (res?.code == 200) {
+                    if (sellRequestData) {
+                        handleSendQuotation(res?.data?.id, event)
+                    } else {
+                        createSale(res?.data?.id, data?.total, data)
+                    }
+                }
+            }).catch(error => {
+                console.log(error)
+                setLoading(false)
+            })
+        } else {
+            _payload.append("_method", "PUT");
+            _payload.append("quotation_id", requested_sell_id)
+            apiService.updateQuotationById(requested_sell_id, _payload).then((res) => {
+                if (res?.code == 200) {
+                    handleSendQuotation(requested_sell_id, event)
+                }
+            }).catch((error) => console.log(error))
+        }
     }
 
     function onSubmit(data, event) {
         setLoading(true)
+        const _payload = new FormData()
+        _payload.append('vendor_id', user?.data?.id)
+        _payload.append("user_info", 1)
+        _payload.append("accounting_sell", 1)
+        _payload.append("from_store_id", user?.data?.selected_store?.id)
         createQuotation(data, event)
     }
 

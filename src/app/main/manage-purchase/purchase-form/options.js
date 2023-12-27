@@ -7,32 +7,36 @@ export const schema = yup.object().shape({
         id: yup.string().required("Supplier is required."),
         label: yup.string("Supplier is required."),
     }),
-    delivery_status: yup.object({
-        id: yup.string().required("Delivery status is required."),
-        label: yup.string("Delivery status is required."),
-    }),
+    delivery_status: yup.string().required("Delivery status is required."),
     purchase_paid: yup.string()
-        .test('purchase-paid-less', 'Purchase paid amount cannot be greater than total.',
+        .test('purchase-paid-less', 'Received amount cannot be greater than total.',
             function (value) {
                 const { total } = this.parent
                 if (parseFloat(value) > parseFloat(total)) {
                     return false
                 }
                 return true
-            }).test('purchase-paid-non-negative', "Paid amount can not be negative.", function (value) {
+            }).test('purchase-paid-non-negative', "Received amount can not be negative.", function (value) {
                 if (parseFloat(value) < 0) {
+                    return false
+                }
+                return true
+            }).test('equal-to-amount', "Received amount can not be equal to total amount when payment method is credit", function (value) {
+                const { payment_method, total } = this.parent
+                if (payment_method === 'Credit' && parseFloat(value) === parseFloat(total)) {
                     return false
                 }
                 return true
             }),
     date: yup.string().required("Date is required."),
-    payment_method: yup.object({
-        id: yup.string().required("Payment method is required."),
-        label: yup.string().required("Payment method is required.")
-    }),
-    cheque: yup.string().when("payment_method.id", {
+    payment_method: yup.string().required("Payment method is required."),
+    cheque: yup.string().when("payment_method", {
         is: 'Cheque',
         then: () => yup.string().required("Please upload picture of cheque.")
+    }),
+    due_date: yup.string().when("payment_method", {
+        is: 'Credit',
+        then: () => yup.string().required("Due date is requied.")
     }),
 })
 
@@ -61,25 +65,32 @@ export const productSchema = yup.object().shape({
         }),
     amount: yup.number().required("Price is required.").typeError("Price is required.")
         .min(1, "Price can not less than 1."),
-    qty: yup.number().when("isEdit", {
-        is: false,
-        then: () => yup.number().typeError("Quantity is required.")
-            .required("Quantity is required.").min(1, "Quantity can not less than 1.")
-    }),
+    isSettle: yup.boolean(),
+    settleQTY: yup.string(),
+    qty: yup.number().typeError("Quantity is required.")
+        .required("Quantity is required.").min(1, "Quantity can not less than 1."),
     selling_price: yup.number().typeError("Selling Price is required.")
         .required("Selling Price is required.")
         .min(1, "Selling Price can not less than 1."),
+    isGstRequired: yup.boolean(),
+    tax: yup.object().when("isGstRequired", {
+        is: true,
+        then: () => yup.object({
+            id: yup.string().required("Tax is required."),
+            label: yup.string().required("Tax is required."),
+        })
+    }),
 })
 
 export const defaultValues = {
     purchase_id: false,
     supplier_id: { id: "", label: "" },
-    payment_method: { id: "", label: "" },
-    delivery_status: { id: "Pending", label: "Pending" },
     cheque: '',
     products: [],
     purchase_paid: '',
-    total: 0
+    total: 0,
+    delivery_status: 'Delivered',
+    payment_method: 'Cash'
 }
 
 export const delivery_status = [
@@ -104,6 +115,8 @@ export const delivery_status = [
 export const ProductDefaultValues = {
     unit_id: { id: "", label: "" },
     product_id: { id: "", label: "" },
+    hsn_code: { id: "", label: "" },
+    tax: { id: '', label: '' },
     amount: "",
     qty: "1",
     per_product_price: "",
@@ -113,4 +126,5 @@ export const ProductDefaultValues = {
     floor_no: '',
     row_no: '',
     box_no: '',
+    isGstRequired: false,
 }

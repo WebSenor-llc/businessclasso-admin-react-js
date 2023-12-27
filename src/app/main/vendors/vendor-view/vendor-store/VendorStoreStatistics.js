@@ -43,7 +43,7 @@ function VendorStoreStatistics() {
   }
   return (
     <motion.div
-      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-24 w-full min-w-0 p-24"
+      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-24 w-full min-w-0 p-24"
       variants={container}
       initial="hidden"
       animate="show"
@@ -53,16 +53,14 @@ function VendorStoreStatistics() {
           <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
             <div className="flex items-center justify-between px-8 pt-12">
               <Typography
-                className="px-16 text-lg font-medium tracking-tight leading-6 truncate"
-                color="text.secondary"
+                className="px-16 text-lg font-medium tracking-tight leading-6 truncate text-primary-new"
               >
                 {item?.title}
               </Typography>
             </div>
             <div className="text-center mt-8 mb-24">
               <Typography
-                className={`text-7xl sm:text-8xl font-bold tracking-tight leading-none`}
-                sx={{ color: item?.text_color }}
+                className={`text-7xl sm:text-8xl font-bold tracking-tight leading-none text-icon-secondary-new`}
               >
                 {item?.total}
               </Typography>

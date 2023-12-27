@@ -1,5 +1,6 @@
 import { useForm, Controller } from "react-hook-form";
-import { Dialog, DialogContent, AppBar, Toolbar, FormControl, FormControlLabel, Typography, Radio, RadioGroup, DialogActions, TextField, Button, Slide } from "@mui/material"
+import { Dialog, DialogContent, Autocomplete, AppBar, Toolbar, FormControl, FormControlLabel, Typography, Radio, RadioGroup, DialogActions, TextField, Button, Slide } from "@mui/material"
+import * as yup from "yup"
 import React, { useEffect, useState } from "react"
 import { yupResolver } from "@hookform/resolvers/yup";
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton";
@@ -21,8 +22,41 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 function ProductModal({ user, show, setShow, products, setProducts, setPrevValue, clearPrevErrors, purchase_id, editProduct, setEditProduct, }) {
     const [searchedText, setSearchedText] = useState('')
     const [barcodeUpdating, setBarcodeUpdating] = useState(false)
+    const [debounceTime, setDebounceTime] = useState(null)
+    const [hsnCodeOptions, setHsnCodeOptions] = useState([])
+    const [hsnCodeLoading, setHsnCodeLoading] = useState(false)
     const { handleSubmit, control, setValue, getValues, watch, formState: { errors } }
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
+
+    useEffect(() => {
+        const selectedStore = user?.data?.selected_store
+        if (selectedStore?.gst_no && selectedStore?.is_exempted != 1 && selectedStore?.gst_verification_status == 1 && selectedStore?.type_of_ownership == AppConfig.store_register_id) {
+            setValue("isGstRequired", true)
+        }
+
+        if (editProduct?.product) {
+            setValue("product_id", editProduct?.product?.product_id)
+            setValue("hsn_code", editProduct?.product?.hsn_code)
+            setValue("amount", editProduct?.product?.amount)
+            setValue("selling_price", editProduct?.product?.amount)
+            setValue("profit", 0)
+            setValue("tax", editProduct?.product?.tax)
+            setValue("unit_id", editProduct?.product?.unit_id)
+            setValue("cashback_type", editProduct?.product?.cashback_type)
+            setValue("fix_cashback_amount", editProduct?.product?.fix_cashback_amount)
+            setValue("per_product_price", editProduct?.product?.per_product_price)
+            setValue("qty", editProduct?.product?.qty)
+            setValue("tax_type", editProduct?.product?.tax_type)
+            setValue("barcode_no", editProduct?.product?.barcode_no)
+            setValue("batch_no", editProduct?.product?.batch_no || '')
+            setValue("rack_no", editProduct?.product?.rack_no || '')
+            setValue("floor_no", editProduct?.product?.floor_no || '')
+            setValue("box_no", editProduct?.product?.box_no || '')
+            setValue("row_no", editProduct?.product?.row_no || '')
+            setValue("alert_stock", editProduct?.product?.alert_stock || 0)
+            setValue("expiry_date", dayjs(editProduct?.product?.expiry_date))
+        }
+    }, [])
 
     function handleUpdateBarcode() {
         setBarcodeUpdating(true)
@@ -54,11 +88,12 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         const parsedQty = parseFloat(getValues("qty"));
         const parsedTax = parseFloat(getValues("tax.id")) || 0;
         const parsedSellingPrice = parseFloat(getValues("selling_price")) || 0
+        const taxType = getValues("tax_type")
         let per_product_price = 0;
-        if (parsedTax !== 0) {
+        if (taxType == 'exclusive') {
             per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty) + ((parsedAmount * parsedQty * parsedTax) / 100);
         } else {
-            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty);
+            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : parsedAmount * parsedQty
         }
         setValue("per_product_price", per_product_price);
         const profit = parsedSellingPrice - parsedAmount
@@ -100,31 +135,30 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         }
     }
 
-    useEffect(() => {
-        if (editProduct?.product) {
-            setValue("isEdit", true)
-            setValue("product_id", editProduct?.product?.product_id)
-            setValue("hsn_code", editProduct?.product?.hsn_code)
-            setValue("amount", editProduct?.product?.amount)
-            setValue("selling_price", editProduct?.product?.amount)
-            setValue("profit", 0)
-            setValue("tax", editProduct?.product?.tax)
-            setValue("unit_id", editProduct?.product?.unit_id)
-            setValue("cashback_type", editProduct?.product?.cashback_type)
-            setValue("fix_cashback_amount", editProduct?.product?.fix_cashback_amount)
-            setValue("per_product_price", editProduct?.product?.per_product_price)
-            setValue("qty", editProduct?.product?.qty)
-            setValue("tax_type", editProduct?.product?.tax_type)
-            setValue("barcode_no", editProduct?.product?.barcode_no)
-            setValue("batch_no", editProduct?.product?.batch_no || '')
-            setValue("rack_no", editProduct?.product?.rack_no || '')
-            setValue("floor_no", editProduct?.product?.floor_no || '')
-            setValue("box_no", editProduct?.product?.box_no || '')
-            setValue("row_no", editProduct?.product?.row_no || '')
-            setValue("alert_stock", editProduct?.product?.alert_stock || 0)
-            setValue("expiry_date", dayjs(editProduct?.product?.expiry_date))
-            }
-    }, [])
+    function searchHsnCode(searchedText) {
+        if (debounceTime) {
+            clearTimeout(debounceTime)
+        }
+        setDebounceTime(
+            setTimeout(() => {
+                if (!searchedText) {
+                    setHsnCodeLoading(false)
+                    setHsnCodeOptions([])
+                    return
+                } else if (searchedText?.length >= 3) {
+                    apiService.searchHSNCode(searchedText).then(res => {
+                        if (res?.code == 200) {
+                            const temp = []
+                            res?.data?.forEach(item => {
+                                temp.push({ id: item?.code, label: item?.code })
+                            })
+                            setHsnCodeOptions(temp)
+                        }
+                    }).catch(error => console.log(error)).finally(() => setHsnCodeLoading(false))
+                }
+            }, 1000)
+        )
+    }
 
     return (
         <Dialog
@@ -132,11 +166,8 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             TransitionComponent={Transition}
             keepMounted
             onClose={() => {
-                if (editProduct) {
-                    setEditProduct({ product: null, show: false })
-                } else {
-                    setShow(false)
-                }
+                setEditProduct({ product: null, show: false })
+                setShow(false)
             }}
             aria-describedby="alert-dialog-slide-description"
             PaperProps={{
@@ -170,6 +201,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     value={value}
                                     onSearch={handleSearchOption}
                                     resource="product"
+                                    item_type="Product"
                                     errors={Boolean(errors?.product_id)}
                                     helperText={errors?.product_id?.id?.message}
                                 />
@@ -191,7 +223,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     }}
                                     value={value}
                                     resource="unit"
-                                    readOnly={purchase_id ? true : false}
                                     errors={Boolean(errors?.unit_id)}
                                     helperText={errors?.unit_id?.id?.message}
                                 />
@@ -200,30 +231,54 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                         <FuseCreateButton title={"Create Unit"} url={"/apps/units/form"} />
                     </div>
 
-                    <Controller
-                        name={"amount"}
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label="Purchase Price"
-                                type="number"
-                                variant="outlined"
-                                onChange={(e) => {
-                                    field.onChange(e);
-                                    calculatePerProductPrice();
-                                }}
-                                InputProps={{
-                                    readOnly: purchase_id ? true : false
-                                }}
-                                error={Boolean(errors?.amount)}
-                                helperText={errors?.amount?.message}
-                            />
+                    <div>
+                        <Controller
+                            name={"amount"}
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Purchase Price"
+                                    type="number"
+                                    variant="outlined"
+                                    className="w-full"
+                                    onChange={(e) => {
+                                        field.onChange(e);
+                                        calculatePerProductPrice();
+                                    }}
+                                    InputProps={{
+                                        readOnly: purchase_id ? true : false
+                                    }}
+                                    error={Boolean(errors?.amount)}
+                                    helperText={errors?.amount?.message}
+                                />
+                            )}
+                        />
+                        {(user?.data?.selected_store?.gst_no && user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.gst_verification_status == 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) && (
+                            <FormControl disabled={purchase_id ? true : false}>
+                                <RadioGroup
+                                    row
+                                    aria-labelledby="demo-row-radio-buttons-group-label"
+                                    name="row-radio-buttons-group"
+                                    defaultValue="inclusive"
+                                    onChange={(e) => {
+                                        setValue("tax_type", e.target.value)
+                                        calculatePerProductPrice()
+                                    }}
+                                >
+                                    <FormControlLabel value="inclusive" control={<Radio />} label={
+                                        <div className="text-sm">Inclusive GST</div>
+                                    } />
+                                    <FormControlLabel value="exclusive" control={<Radio />} label={
+                                        <div className="text-sm">Exclusive GST</div>
+                                    } />
+                                </RadioGroup>
+                            </FormControl>
                         )}
-                    />
+                    </div>
 
-                    {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && (
+                    {(user?.data?.selected_store?.gst_no && user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.gst_verification_status == 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) && (
                         <div>
                             <Controller
                                 name={"tax"}
@@ -239,7 +294,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         value={value}
                                         readOnly={purchase_id ? true : false}
                                         resource={`tax?store_id=${user?.data?.selected_store?.id}`}
-                                        errors={Boolean(errors?.tax)}
+                                        errors={Boolean(errors?.tax?.id)}
                                         helperText={errors?.tax?.id?.message}
                                     />
                                 )}
@@ -271,50 +326,29 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                         )}
                     />
 
-                    <div className="w-full">
-                        <Controller
-                            name={"selling_price"}
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    label="Selling Price"
-                                    type="number"
-                                    variant="outlined"
-                                    className="w-full"
-                                    onChange={(e) => {
-                                        field.onChange(e)
-                                        calculatePerProductPrice()
-                                    }}
-                                    InputProps={{
-                                        readOnly: (purchase_id) ? true : false
-                                    }}
-                                    error={Boolean(errors?.selling_price)}
-                                    helperText={errors?.selling_price?.message}
-                                />
-                            )}
-                        />
-
-                        {user?.data?.selected_store?.type_of_ownership == AppConfig.register_id && user?.data?.selected_store?.is_exempted != 1 && (
-                            <FormControl disabled={(purchase_id) ? true : false}>
-                                <RadioGroup
-                                    row
-                                    aria-labelledby="demo-row-radio-buttons-group-label"
-                                    name="row-radio-buttons-group"
-                                    defaultValue="inclusive"
-                                    onChange={(e) => setValue("tax_type", e.target.value)}
-                                >
-                                    <FormControlLabel value="inclusive" control={<Radio />} label={
-                                        <div className="text-sm">Inclusive GST</div>
-                                    } />
-                                    <FormControlLabel value="exclusive" control={<Radio />} label={
-                                        <div className="text-sm">Exclusive GST</div>
-                                    } />
-                                </RadioGroup>
-                            </FormControl>
+                    <Controller
+                        name={"selling_price"}
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label="Selling Price"
+                                type="number"
+                                variant="outlined"
+                                className="w-full"
+                                onChange={(e) => {
+                                    field.onChange(e)
+                                    calculatePerProductPrice()
+                                }}
+                                InputProps={{
+                                    readOnly: purchase_id ? true : false
+                                }}
+                                error={Boolean(errors?.selling_price)}
+                                helperText={errors?.selling_price?.message}
+                            />
                         )}
-                    </div>
+                    />
 
                     <Controller
                         name={"per_product_price"}
@@ -324,9 +358,11 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                             <TextField
                                 {...field}
                                 label="Purchase Billing Price"
-                                disabled
                                 type="number"
                                 variant="outlined"
+                                InputProps={{
+                                    readOnly: true
+                                }}
                                 error={Boolean(errors?.per_product_price)}
                                 helperText={errors?.per_product_price?.message}
                             />
@@ -343,7 +379,9 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 label="Profit"
                                 type="number"
                                 variant="outlined"
-                                disabled
+                                InputProps={{
+                                    readOnly: true
+                                }}
                                 error={Boolean(errors?.profit)}
                                 helperText={errors?.profit?.message}
                             />
@@ -441,7 +479,9 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     label="Barcode Number"
                                     type="text"
                                     variant="outlined"
-                                    disabled
+                                    InputProps={{
+                                        readOnly: true
+                                    }}
                                 />
                             )}
                         />
@@ -563,17 +603,31 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                     />
 
                     <Controller
-                        name={`hsn_code`}
+                        name="hsn_code"
                         defaultValue=""
                         control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label="HSN Code (Optional)"
-                                type="text"
-                                variant="outlined"
-                                error={Boolean(errors?.hsn_code)}
-                                helperText={errors?.hsn_code?.message}
+                        render={({ field: { onChange, value } }) => (
+                            <Autocomplete
+                                loading={hsnCodeLoading}
+                                options={hsnCodeOptions}
+                                onChange={(event, item) => {
+                                    onChange(item)
+                                }}
+                                value={value}
+                                onInputChange={(event, newInputValue) => {
+                                    setHsnCodeLoading(true)
+                                    searchHsnCode(newInputValue)
+                                }}
+                                className="w-full mx-4 mt-8 mb-16"
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label={"Search HSN Code (Optional"}
+                                        fullWidth
+                                        error={!!errors?.hsn_code?.id}
+                                        helperText={errors?.hsn_code?.id ? errors?.hsn_code?.id?.message : null}
+                                    />
+                                )}
                             />
                         )}
                     />

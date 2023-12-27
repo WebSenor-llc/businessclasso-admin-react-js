@@ -26,22 +26,22 @@ export const schema = yup.object().shape({
     delivery_status: yup.string().required("Delivery status is required."),
     products: yup.array().min(1, "Please select atleast one product."),
     total: yup.number(),
-    payable_amount: yup.number().transform((value, originalValue) => {
-        if (originalValue === "") {
-            return null;
-        }
-        return value;
-    }).nullable().test("is-greater-than-total", 'Payable amount must not be greater than total',
-        function (value) {
-            if (value === undefined || value === null) {
-                return true;
-            }
-
-            const total = this.parent.total;
-            return value <= total;
-        }).test("is-less-than-one", "Payable amount must not be less than one.",
+    payable_amount: yup.string()
+        .test('purchase-paid-less', 'Received amount cannot be greater than total.',
             function (value) {
+                const { total } = this.parent
+                if (parseFloat(value) > parseFloat(total)) {
+                    return false
+                }
+                return true
+            }).test('purchase-paid-non-negative', "Received amount can not be negative.", function (value) {
                 if (parseFloat(value) < 0) {
+                    return false
+                }
+                return true
+            }).test('equal-to-amount', "Received amount can not be equal to total amount when payment method is credit", function (value) {
+                const { payment_method, total } = this.parent
+                if (payment_method === 'Credit' && parseFloat(value) === parseFloat(total)) {
                     return false
                 }
                 return true

@@ -1,24 +1,14 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable no-shadow */
 /* eslint-disable react/jsx-fragments */
-import { SelectFormsy, TextFieldFormsy } from '@fuse/core/formsy';
-import FuseLoading from '@fuse/core/FuseLoading';
+import { SelectFormsy, TextFieldFormsy } from "@fuse/core/formsy";
+import FuseLoading from "@fuse/core/FuseLoading";
 // import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
-import FuseScrollbars from '@fuse/core/FuseScrollbars';
-import { useForm } from '@fuse/hooks';
-import store from 'app/store';
-import { showMessage } from 'app/store/fuse/messageSlice';
-import clsx from 'clsx';
-import Formsy from 'formsy-react';
-import jsPDF from 'jspdf';
-import 'jspdf-autotable';
-import moment from 'moment';
-import React, { useEffect, useRef, useState } from 'react';
-import ReactHtmlParser from 'react-html-parser';
-import { useHistory } from 'react-router';
-import withRouter from '@fuse/core/withRouter';
-import TableDropDown from '../tabledropdown/TableDropDown';
-import TableFilter from './TableFilter';
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import FuseScrollbars from "@fuse/core/FuseScrollbars";
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
+import withRouter from "@fuse/core/withRouter";
+import { useForm } from "@fuse/hooks";
 import {
   AppBar,
   Button,
@@ -32,37 +22,41 @@ import {
   DialogContentText,
   Icon,
   IconButton,
-  ListItemIcon,
   ListItemText,
   Menu,
   MenuItem,
   MenuList,
+  TablePagination,
   TableSortLabel,
   Toolbar,
   Tooltip,
-  Typography,
-} from '@mui/material';
-import ApiService from 'src/app/services/apiService';
-import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
-import AppConfig from 'src/utils/appConfig';
-import commonUtils from 'src/utils/commonUtils';
-import permissionUtils from 'src/utils/permissionUtils';
-import { globalSearchService } from 'src/utils/subscribe';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import { TablePagination } from '@mui/material';
-import http from 'src/utils/http';
-import apiService from 'src/app/services/apiService/apiService';
-import { Controller } from 'react-hook-form';
-import DropdownPagination from 'src/app/common/dropdown-pagination/DropdownPagination';
-import { PDFDownloadLink } from "@react-pdf/renderer"
-import GenerateQR from "../../main/create-empty-qr/list/GenerateQR"
-import { Box, lighten } from '@mui/system';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
+  Typography
+} from "@mui/material";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import { Box, lighten } from "@mui/system";
+import { PDFDownloadLink } from "@react-pdf/renderer";
+import store from "app/store";
+import { showMessage } from "app/store/fuse/messageSlice";
+import Formsy from "formsy-react";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
+import moment from "moment";
+import React, { useEffect, useRef, useState } from "react";
+import ReactHtmlParser from "react-html-parser";
+import { useHistory } from "react-router";
+import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
+import ApiService from "src/app/services/apiService";
+import apiService from "src/app/services/apiService/apiService";
+import http from "src/utils/http";
+import permissionUtils from "src/utils/permissionUtils";
+import { globalSearchService } from "src/utils/subscribe";
+import GenerateQR from "../../main/create-empty-qr/list/GenerateQR";
+import TableDropDown from "../tabledropdown/TableDropDown";
+import TableFilter from "./TableFilter";
 
 function ListTable(props) {
   // const dispatch = useDispatch();
@@ -443,7 +437,11 @@ const [filterData,setFilterData]=useState({
               setPageDropdown(true);
               setPdfData(res.data);
               setHideExport(false);
-              setData(res.data);
+              if(props?.vendorReviewList){
+                setData(res?.data?.list)
+              }else{
+                setData(res.data);
+              }
               if (props.onGetTableData) {
                 props.onGetTableData(res);
               }

@@ -1,9 +1,9 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Controller, useForm } from "react-hook-form";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import FuseLoading from "@fuse/core/FuseLoading";
-import { Autocomplete, Box, Button, Checkbox, FormControlLabel, FormHelperText, TextField, lighten } from "@mui/material";
+import { Autocomplete, Box, Button, Typography, CircularProgress, Checkbox, FormControlLabel, FormHelperText, TextField, lighten } from "@mui/material";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import apiService from "src/app/services/apiService/apiService";
 import { useNavigate } from "react-router-dom";
@@ -17,17 +17,12 @@ import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButt
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
 import FuseInformation from "src/app/common/information/FuseInformation";
 
-const status_options = [
-  { id: "Active", label: "Active" },
-  { id: "Inactive", label: "Inactive" },
-];
-
 const defaultValues = {
   product_id: "",
   productImages: [],
   unit_id: { id: '', label: '' },
   category_id: { id: "", label: "" },
-  status: { id: "Active", label: "Active" },
+  hsn_code: { id: "", label: "" },
 };
 
 function ProductForm() {
@@ -39,6 +34,11 @@ function ProductForm() {
   const [noDataFound, setNoDataFound] = useState(false);
   const [productImages, setProductImages] = useState([]);
   const [isImageDeleting, setIsImageDeleting] = useState(false)
+  const [productsLoading, setProductsLoading] = useState(false)
+  const [debounceTime, setDebounceTime] = useState(null)
+  const [isProductSearched, setIsProductSearched] = useState(false)
+  const [hsnCodeOptions, setHsnCodeOptions] = useState([])
+  const [hsnCodeLoading, setHsnCodeLoading] = useState(false)
   const [isBarcode, setIsBarcode] = useState(false)
   const { handleSubmit, control, setValue, formState: { errors } } =
     useForm({ mode: "onChange", resolver: yupResolver(schema), defaultValues, });
@@ -55,23 +55,21 @@ function ProductForm() {
           res?.data?.images?.map(item => {
             temp.push({ url: item?.image_src, primary_key: item?.id })
           })
-          setValue("unit_id", { id: res?.data?.unit?.id, label: res?.data?.unit?.name })
+          setValue("unit_id", { id: res?.data?.unit?.id || "", label: res?.data?.unit?.name || "" })
           setProductImages(temp)
           setValue("short_name", res?.data?.short_name)
-          setValue("hsn_code", res?.data?.hsn_code || '')
+          setValue("hsn_code", { id: res?.data?.hsn_code || '', label: res?.data?.hsn_code || '' })
           setValue("productImages", temp)
           setValue("category_id", {
-            id: res?.data?.category?.id,
-            label: res?.data?.category?.name,
-          });
-          setValue("status", {
-            id: res?.data?.status,
-            label: res?.data?.status,
+            id: res?.data?.category?.id || "",
+            label: res?.data?.category?.name || "",
           });
           setValue("name", res?.data?.name);
         }
       }
-    }).catch((error) => console.log(error)).finally(() => setLoading(false));
+    }).catch((error) => {
+      console.log(error);
+    }).finally(() => setLoading(false));
   };
 
   useEffect(() => {
@@ -119,41 +117,106 @@ function ProductForm() {
     setLoading(true);
     const _form = new FormData();
     _form.append('store_id', user?.data?.selected_store?.id)
-    _form.append('is_barcode', isBarcode ? 1 : 0)
     _form.append("type", "Product")
+    _form.append('is_barcode', isBarcode ? 1 : 0)
+    _form.append("status", "Active")
     productImages?.map((item, index) => {
       if (!item?.primary_key) {
         _form.append(`image[${index}]`, item?.url)
       }
     })
     for (const key of Object.keys(data)) {
-      if (key === "category_id" || key === "status" || key == 'unit_id') {
+      if (key === "category_id" || key == 'hsn_code' || key == 'unit_id') {
         _form.append(key, data[key]?.id);
       } else if (key != 'isUpload' && key !== 'productImages') {
         _form.append(key, data[key]);
       }
     }
     if (!product_id) {
-      apiService.createProduct(_form).then((res) => {
-        if (res?.code === 200) {
-          store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
-          );
-          navigate(-1);
-        }
-      }).catch((error) => console.log(error)).finally(() => setLoading(false));
+      apiService
+        .createProduct(_form)
+        .then((res) => {
+          if (res?.code === 200) {
+            store.dispatch(
+              showMessage({ message: res?.message, variant: "success" })
+            );
+            navigate(-1);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT");
-      apiService.updateProduct(productData?.id, _form).then((res) => {
-        if (res?.code === 200) {
-          store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
-          );
-          navigate(-1);
-        }
-      }).catch((error) => console.log(error)).finally(() => setIsImageDeleting(false));
+      apiService
+        .updateProduct(productData?.id, _form)
+        .then((res) => {
+          if (res?.code === 200) {
+            store.dispatch(
+              showMessage({ message: res?.message, variant: "success" })
+            );
+            navigate(-1);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .finally(() => setIsImageDeleting(false));
     }
   };
+
+  function handleSearchProduct(searchedText) {
+    if (debounceTime) {
+      clearTimeout(debounceTime)
+    }
+    if (searchedText?.length > 5) {
+      setProductsLoading(true)
+      setDebounceTime(
+        setTimeout(() => {
+          apiService.searchMasterProduct(user?.data?.selected_store?.id, searchedText, "Product").then(res => {
+            if (res?.code == 200) {
+              if (res?.data?.length > 0) {
+                setIsProductSearched(true)
+                setValue("name", res?.data?.[0]?.name || '')
+                setValue("short_name", res?.data?.[0]?.short_name || '')
+                setValue("hsn_code", { id: res?.data?.hsn_code || '', label: res?.data?.hsn_code || '' })
+              } else {
+                store.dispatch(showMessage({ message: "No product found!!", variant: 'error' }))
+              }
+            }
+          }).catch(error => console.log(error)).finally(() => setProductsLoading(false))
+        }, 1000)
+      )
+    } else {
+      setIsProductSearched(false)
+    }
+  }
+
+  function searchHsnCode(searchedText) {
+    if (debounceTime) {
+      clearTimeout(debounceTime)
+    }
+    setDebounceTime(
+      setTimeout(() => {
+        if (!searchedText) {
+          setHsnCodeLoading(false)
+          setHsnCodeOptions([])
+          return
+        } else if (searchedText?.length >= 3) {
+          apiService.searchHSNCode(searchedText).then(res => {
+            if (res?.code == 200) {
+              const temp = []
+              res?.data?.forEach(item => {
+                temp.push({ id: item?.code, label: item?.code })
+              })
+              setHsnCodeOptions(temp)
+            }
+          }).catch(error => console.log(error)).finally(() => setHsnCodeLoading(false))
+        }
+      }, 1000)
+    )
+  }
 
   return noDataFound ? (
     <FuseNoDataFound title={"Data"} />
@@ -240,9 +303,9 @@ function ProductForm() {
                       onChange={handleFileChange}
                     />
 
-                    <div className="p-10 font-medium">
+                    <Typography className="p-10 font-medium">
                       + Add
-                    </div>
+                    </Typography>
                   </Box>
                 )}
               </div>
@@ -250,7 +313,41 @@ function ProductForm() {
                 <FormHelperText className="text-red-600"> {errors?.productImages?.message} </FormHelperText>
               )}
 
-              <div className="grid gap-10 lg:grid-cols-3 mt-6">
+              <div className="mt-10">
+                <FuseInformation content={"You can upload upto 5 images of product."} />
+              </div>
+
+              <div className="grid gap-10 lg:grid-cols-3 mt-10">
+                <Controller
+                  name="barcode_no"
+                  defaultValue=""
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      {...field}
+                      onChange={(e) => {
+                        field.onChange(e)
+                        handleSearchProduct(e.target.value)
+                      }}
+                      className="mx-4 mt-8 mb-16"
+                      label="Search Product By Barcode Number"
+                      type="text"
+                      variant="outlined"
+                      error={errors?.barcode_no || ""}
+                      helperText={errors?.barcode_no?.message || ""}
+                      InputProps={{
+                        endAdornment: (
+                          <React.Fragment>
+                            {productsLoading ? (
+                              <CircularProgress color="inherit" size={20} />
+                            ) : null}
+                          </React.Fragment>
+                        )
+                      }}
+                    />
+                  )}
+                />
+
                 <div className="mx-4 mt-8 mb-16">
                   <Controller
                     name="category_id"
@@ -264,6 +361,7 @@ function ProductForm() {
                         }}
                         value={value}
                         resource="category"
+                        productCategory
                         errors={errors?.category_id?.id?.message || ""}
                         helperText={errors?.category_id?.id?.message || ""}
                       />
@@ -298,28 +396,11 @@ function ProductForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Product Short Name"
+                      label="Product Short Name (Optional)"
                       type="text"
                       variant="outlined"
                       error={errors?.short_name || ""}
                       helperText={errors?.short_name?.message || ""}
-                    />
-                  )}
-                />
-
-                <Controller
-                  name="hsn_code"
-                  defaultValue=""
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      className="mx-4 mt-8 mb-16"
-                      label="HSN Code"
-                      type="text"
-                      variant="outlined"
-                      error={errors?.hsn_code || ""}
-                      helperText={errors?.hsn_code?.message || ""}
                     />
                   )}
                 />
@@ -347,25 +428,29 @@ function ProductForm() {
                 </div>
 
                 <Controller
-                  name="status"
+                  name="hsn_code"
                   defaultValue=""
                   control={control}
                   render={({ field: { onChange, value } }) => (
                     <Autocomplete
-                      className="mx-4 mt-8 mb-16"
-                      disablePortal
+                      loading={hsnCodeLoading}
+                      options={hsnCodeOptions}
                       onChange={(event, item) => {
-                        onChange(item);
-                        setValue("status", item);
+                        onChange(item)
                       }}
                       value={value}
-                      options={status_options}
+                      onInputChange={(event, newInputValue) => {
+                        setHsnCodeLoading(true)
+                        searchHsnCode(newInputValue)
+                      }}
+                      className="w-full mx-4 mt-8 mb-16"
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label="Status"
-                          error={errors?.status?.id?.message || ""}
-                          helperText={errors?.status?.id?.message || ""}
+                          label={"Search HSN Code (Optional"}
+                          fullWidth
+                          error={!!errors?.hsn_code?.id}
+                          helperText={errors?.hsn_code?.id ? errors?.hsn_code?.id?.message : null}
                         />
                       )}
                     />
@@ -373,7 +458,7 @@ function ProductForm() {
                 />
               </div>
 
-              {!product_id && (
+              {!isProductSearched && !product_id && (
                 <FormControlLabel
                   control={<Checkbox value={isBarcode} onChange={(e) => setIsBarcode(e.target.checked)} />}
                   label="Generate Barcode"
@@ -390,7 +475,7 @@ function ProductForm() {
         }
       />
     </form>
-  )
+  );
 }
 
-export default ProductForm
+export default ProductForm;

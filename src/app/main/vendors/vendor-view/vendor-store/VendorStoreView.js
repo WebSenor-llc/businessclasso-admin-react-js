@@ -17,6 +17,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
 import VendorStoreStatistics from "./VendorStoreStatistics";
+import VendorStoreSensitiveInfo from "./VendorStoreSensitiveInfo";
+import VendorStoreCashback from "./VendorStoreCashback";
 
 function VendorStoreView() {
   const theme = useTheme();
@@ -48,7 +50,7 @@ function VendorStoreView() {
   useEffect(() => {
     getStoreDetails();
   }, []);
-  console.log(storeData)
+
   return (
     <FusePageCarded
       classes={{
@@ -94,14 +96,16 @@ function VendorStoreView() {
         ) : (
           <>
             <div className="bg-[#f1f5f9]">
-              <VendorStoreStatistics />
-
-              <Card>
-                <CardContent>
+              <div className="flex gap-20">
+                <div className="w-[60%]">
+                  <div className="mb-10 px-10">
+                    <VendorStoreCashback />
+                  </div>
+                  <VendorStoreStatistics />
                   <div className="grid gap-10 lg:grid-cols-1">
                     <Card>
                       <CardHeader
-                        title="Basic Information"
+                        title="Business Information"
                         className="bg-[#f1f5f9] text-gray-800 font-medium"
                         action={
                           <IconButton
@@ -115,8 +119,8 @@ function VendorStoreView() {
                         }
                       />
                       <CardContent>
-                        <div className="grid md:grid-cols-3 gap-10">
-                          <div className="grid grid-cols-1">
+                        <div className="flex items-start gap-10">
+                          <div className="w-[30%] flex flex-col items-center gap-10 justify-center">
                             {storeData?.business_logo_src ? (
                               <img
                                 src={storeData?.business_logo_src}
@@ -124,26 +128,45 @@ function VendorStoreView() {
                                 className="w-full h-full"
                               />
                             ) : (
-                              <Avatar
-                                variant="rounded"
-                                className={"mx-auto h-full w-full"}
+                              <Typography className="text-[32px] flex items-center justify-center bg-[#949494] text-white rounded-[10px] w-[150px] h-[150px]">
+                                {storeData?.business_name?.split(" ")?.length ==
+                                2
+                                  ? storeData?.business_name
+                                      ?.split(" ")?.[0]
+                                      ?.slice(0, 1)
+                                      ?.toUpperCase() +
+                                    storeData?.business_name
+                                      ?.split(" ")?.[1]
+                                      ?.slice(0, 1)
+                                      ?.toUpperCase()
+                                  : storeData?.business_name
+                                      ?.split(" ")?.[0]
+                                      ?.slice(0, 1)
+                                      ?.toUpperCase()}
+                              </Typography>
+                            )}
+                            {storeData?.quotation_qr_src && (
+                              <img
+                                src={storeData?.quotation_qr_src}
+                                alt=""
+                                className="w-full h-full"
                               />
                             )}
                           </div>
 
-                          <div className="col-span-2 grid lg:grid-cols-2 md:grid-cols-2 px-10">
-                            <div className="mb-16">
+                          <div className="col-span-2 grid lg:grid-cols-2 px-10 w-[70%]">
+                            {/* <div className="mb-16">
                               <Typography className="font-medium">
                                 Business ID
                               </Typography>
                               <Typography>{storeData?.id}</Typography>
-                            </div>
+                            </div> */}
 
                             <div className="mb-16">
                               <Typography className="font-medium">
                                 Business Name
                               </Typography>
-                              <Typography>
+                              <Typography className="font-bold text-[20px]">
                                 {storeData?.business_name}
                               </Typography>
                             </div>
@@ -159,78 +182,127 @@ function VendorStoreView() {
 
                             <div className="mb-16">
                               <Typography className="font-medium">
-                                Monthly Turnover
+                                Email
                               </Typography>
-                              <Typography>
-                                {storeData?.monthly_turnover ? storeData?.monthly_turnover.name : ""}
-                              </Typography>
-                            </div>
-
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                Business Type
-                              </Typography>
-                              <Typography>
-                                {storeData?.business_type ? storeData?.business_type?.name : ""}
-                              </Typography>
+                              <Typography>{storeData?.user?.email}</Typography>
                             </div>
 
                             <div className="mb-16">
                               <Typography className="font-medium">
                                 Address
                               </Typography>
-                              <Typography>
-                                {storeData?.address?.city + ' ' +
-                                  storeData?.address?.state + ' ' +
-                                  storeData?.address?.country}
-                              </Typography>
+                              {storeData?.address && (
+                                <Typography>
+                                  {storeData?.address?.city +
+                                    " " +
+                                    storeData?.address?.state +
+                                    " " +
+                                    storeData?.address?.country}
+                                </Typography>
+                              )}
                             </div>
 
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                GST Number
-                              </Typography>
-                              <Typography>{storeData?.gst_no}</Typography>
-                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                  <div className="grid gap-10 lg:grid-cols-1 mt-20">
+                    <Card>
+                      <CardHeader
+                        title="Other Information"
+                        className="bg-[#f1f5f9] text-gray-800 font-medium"
+                        action={
+                          <IconButton
+                            onClick={() => handleNavigate(storeData?.id)}
+                          >
+                            <Create
+                              id="edit"
+                              className="cursor-pointer text-gray-800"
+                            />
+                          </IconButton>
+                        }
+                      />
+                      <CardContent>
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Business Type
+                            </Typography>
+                            <Typography>
+                              {storeData?.business_type
+                                ? storeData?.business_type?.name
+                                : ""}
+                            </Typography>
+                          </div>
 
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Type of Ownership
+                            </Typography>
+                            <Typography>
+                              {storeData?.type_of_ownership
+                                ? storeData?.type_of_ownership?.name
+                                : ""}
+                            </Typography>
+                          </div>
 
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Type of Registration Ownership
+                            </Typography>
+                            <Typography>
+                              {storeData?.type_of_registered_ownership
+                                ? storeData?.type_of_registered_ownership?.name
+                                : ""}
+                            </Typography>
+                          </div>
 
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                Account Holder Name
-                              </Typography>
-                              <Typography>
-                                {storeData?.bank?.account_holder_name}
-                              </Typography>
-                            </div>
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Business Nature
+                            </Typography>
+                            <Typography>
+                              {storeData?.business_nature
+                                ? storeData?.business_nature?.name
+                                : ""}
+                            </Typography>
+                          </div>
 
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                Bank Name
-                              </Typography>
-                              <Typography>
-                                {storeData?.bank?.bank_name}
-                              </Typography>
-                            </div>
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Business Category
+                            </Typography>
+                            <Typography>
+                              {storeData?.business_category
+                                ? storeData?.business_category?.name
+                                : ""}
+                            </Typography>
+                          </div>
 
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                Account Number
-                              </Typography>
-                              <Typography>
-                                {storeData?.bank?.account_number}
-                              </Typography>
-                            </div>
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Business Work Category
+                            </Typography>
+                            <Typography>
+                              {storeData?.business_work_category
+                                ? storeData?.business_work_category?.name
+                                : ""}
+                            </Typography>
+                          </div>
 
-                            <div className="mb-16">
-                              <Typography className="font-medium">
-                                IFSC
-                              </Typography>
-                              <Typography>
-                                {storeData?.bank?.ifsc_code}
-                              </Typography>
-                            </div>
-                            <div className="mb-16">
+                          <div className="mb-16">
+                            <Typography className="font-medium">
+                              Monthly Turnover
+                            </Typography>
+                            <Typography>
+                              {storeData?.monthly_turnover
+                                ? storeData?.monthly_turnover
+                                : ""}
+                            </Typography>
+                          </div>
+
+                          <div className="mb-16">
                               <Typography className="font-medium">
                                 Working Time
                               </Typography>
@@ -244,13 +316,17 @@ function VendorStoreView() {
                               <div className="grid my-14 gap-24 w-full  grid-cols-3">
                                 {storeData?.working_day.map((el) => (
                                   <>
-                                    <div >
-                                      <Typography className="font-medium">First Shift</Typography>
+                                    <div>
+                                      <Typography className="font-medium">
+                                        First Shift
+                                      </Typography>
                                       <div>from: {el?.first_shift?.from}</div>
                                       <div>to: {el?.first_shift?.to}</div>
                                     </div>
-                                    <div >
-                                      <Typography className="font-medium">Second Shift</Typography>
+                                    <div>
+                                      <Typography className="font-medium">
+                                        Second Shift
+                                      </Typography>
                                       <div>from: {el?.second_shift?.from}</div>
                                       <div>to: {el?.second_shift?.to}</div>
                                     </div>
@@ -258,13 +334,18 @@ function VendorStoreView() {
                                 ))}
                               </div>
                             </div>
-                          </div>
                         </div>
                       </CardContent>
                     </Card>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+                <div className="w-[40%]">
+                  <VendorStoreSensitiveInfo storeData={storeData} />
+                </div>
+              </div>
+              {/* <div className="mt-20">
+                <VendorStoreCashback />
+              </div> */}
             </div>
           </>
         )

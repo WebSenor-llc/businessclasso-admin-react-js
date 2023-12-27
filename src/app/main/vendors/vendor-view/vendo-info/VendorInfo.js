@@ -22,7 +22,7 @@ function VendorInfo({ vendorData }) {
       <div className="grid gap-10 lg:grid-cols-1">
         <Card>
           <CardHeader
-            title="Basic Information"
+            title="Personal Information"
             className="bg-[#f1f5f9] text-gray-800 font-medium"
             action={
               <IconButton onClick={() => handleNavigate(vendorData?.id)}>
@@ -32,7 +32,7 @@ function VendorInfo({ vendorData }) {
           />
           <CardContent>
             <div className="grid md:grid-cols-3 gap-10">
-              <div className="grid grid-cols-1">
+              {/* <div className="grid grid-cols-1">
                 {vendorData?.profile_src ? (
                   <img
                     src={vendorData?.profile_src}
@@ -45,17 +45,16 @@ function VendorInfo({ vendorData }) {
                     className={"mx-auto h-full w-full"}
                   />
                 )}
-              </div>
+              </div> */}
 
-              <div className="col-span-2 grid lg:grid-cols-2 md:grid-cols-2 px-10">
-                <div className="mb-16">
+                {/* <div className="mb-16">
                   <Typography className="font-medium">Partner ID</Typography>
                   <Typography>{vendorData?.id}</Typography>
-                </div>
+                </div> */}
 
                 <div className="mb-16">
                   <Typography className="font-medium">Partner Name</Typography>
-                  <Typography>{vendorData?.name}</Typography>
+                  <Typography className="font-bold text-[20px]">{vendorData?.name}</Typography>
                 </div>
 
                 <div className="mb-16">
@@ -92,13 +91,12 @@ function VendorInfo({ vendorData }) {
                   <Typography className="font-medium">Address</Typography>
                   <Typography>{vendorData?.address?.city}</Typography>
                 </div>
-              </div>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <div
+      {/* <div
         className="grid grid-cols-1 gap-16 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 
             mt-20"
       >
@@ -171,7 +169,7 @@ function VendorInfo({ vendorData }) {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

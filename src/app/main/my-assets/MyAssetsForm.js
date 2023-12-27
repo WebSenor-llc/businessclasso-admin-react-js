@@ -38,7 +38,6 @@ const currentAssetsTypeOptions = [
 ]
 
 const defaultValues = {
-  type: { id: "Fixed", label: "Fixed" },
   assets_type: { id: '', label: '' },
   assets_sub_type: { id: '', label: '' }
 };
@@ -53,12 +52,13 @@ function MyAssetsForm() {
       mode: "onChange", resolver: yupResolver(AssetsSchema), defaultValues,
     });
 
-    const onSubmit = (data) => {
+  const onSubmit = (data) => {
     setLoading(true)
     const _form = new FormData()
     _form.append("store_id", user?.data?.selected_store?.id)
+    _form.append("type", "Fixed")
     for (const key in data) {
-      if (key == 'type' || key == 'assets_type' || key == 'assets_sub_type') {
+      if (key == 'assets_type' || key == 'assets_sub_type') {
         _form.append(key, data[key]?.id)
       } else if (key == 'date') {
         _form.append(key, dayjs(data[key]).format("YYYY-MM-DD"))
@@ -143,51 +143,6 @@ function MyAssetsForm() {
                 />
 
                 <Controller
-                  name="type"
-                  defaultValue=""
-                  control={control}
-                  render={({ field: { onChange, value } }) => (
-                    <Autocomplete
-                      className="mx-4 mt-8 mb-16"
-                      onChange={(event, item) => {
-                        onChange(item || "");
-                        setValue("type", item);
-                      }}
-                      value={value}
-                      options={[
-                        { id: "Fixed", label: "Fixed" },
-                        { id: "Moving", label: "Moving" },
-                      ]}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          label="Select Type"
-                          error={errors?.type?.id?.message || ""}
-                          helperText={errors?.type?.id?.message || ""}
-                        />
-                      )}
-                    />
-                  )}
-                />
-
-                <Controller
-                  name="credit_amount"
-                  defaultValue="0"
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      className="mx-4 mt-8 mb-16"
-                      label="Credit Amount"
-                      type="number"
-                      variant="outlined"
-                      error={Boolean(errors?.credit_amount)}
-                      helperText={errors?.credit_amount?.message}
-                    />
-                  )}
-                />
-
-                <Controller
                   name="assets_name"
                   defaultValue=""
                   control={control}
@@ -217,6 +172,23 @@ function MyAssetsForm() {
                       variant="outlined"
                       error={Boolean(errors?.amount)}
                       helperText={errors?.amount?.message}
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="credit_amount"
+                  defaultValue="0"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      {...field}
+                      className="mx-4 mt-8 mb-16"
+                      label="Credit Amount"
+                      type="number"
+                      variant="outlined"
+                      error={Boolean(errors?.credit_amount)}
+                      helperText={errors?.credit_amount?.message}
                     />
                   )}
                 />
