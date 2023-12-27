@@ -6,7 +6,7 @@ import { useForm, Controller } from "react-hook-form"
 import { useNavigate, useLocation, useParams } from "react-router-dom"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import { defaultValues, delivery_status, schema } from "./options"
-import { Autocomplete, TextField, Typography, Button, Box, lighten } from "@mui/material"
+import { TextField, Typography, Button, Box, lighten, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio, } from "@mui/material"
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton"
 import dayjs from "dayjs"
@@ -21,16 +21,21 @@ import { yupResolver } from "@hookform/resolvers/yup"
 import Products from "./Products"
 import { showMessage } from "app/store/fuse/messageSlice"
 import apiService from "src/app/services/apiService/apiService"
+import Summary from "./Summary"
 
 function PurchaseForm() {
     const navigate = useNavigate()
     const location = useLocation()
+    const sold_id = location?.state?.sold_id
     const queryParams = new URLSearchParams(location?.search)
-    const { purchase_id } = useParams()
+    const invoiceId = queryParams?.get("invoice_id")
+    const { purchase_id, sell_id } = useParams()
     const { user, userConfig } = store.getState()
     const [loading, setLoading] = useState(false)
     const [noDataFound, setNoDataFound] = useState(false)
     const [paymentMethods, setPaymentMethods] = useState([])
+    const [selectedPayment, setSelectedPayment] = useState('Cash')
+    const [selectedDelivery, setSelectedDelivery] = useState('Delivered')
     const [cheque, setCheque] = useState(null)
     const [products, setProducts] = useState([])
     const [showModal, setShowModal] = useState(false)
@@ -49,7 +54,7 @@ function PurchaseForm() {
                     id: res?.data?.supplier?.id,
                     label: res?.data?.supplier?.name,
                 });
-                setValue("delivery_status", { id: res?.data?.delivery_status || "", label: res?.data?.delivery_status || '' })
+                setValue("delivery_status", res?.data?.delivery_status)
                 setValue("remark", res?.data?.remark)
                 setValue("purchase_paid", res?.data?.purchase_paid);
                 if (res?.data?.date) {
@@ -57,7 +62,8 @@ function PurchaseForm() {
                 }
                 setValue("due_date", dayjs(res?.data?.due_date));
                 setValue("invoice_no", res?.data?.invoice_no)
-                setValue("payment_method", { id: res?.data?.payment_method || "", label: res?.data?.payment_method || "" })
+                setValue("payment_method", res?.data?.payment_method)
+                setSelectedPayment(res?.data?.payment_method)
                 const tempDynamicFields = [];
                 let total = 0
                 res?.data?.purchaseitem?.map((item) => {
@@ -76,7 +82,7 @@ function PurchaseForm() {
                         fix_cashback_amount: item?.fix_cashback_amount,
                         tax_type: item?.tax_type,
                         rack_no: item?.rack_no,
-                        hsn_code: item?.hsn_code,
+                        hsn_code: { id: item?.hsn_code || '', label: item?.hsn_code || '' },
                         cashback_type: item?.cashback_type,
                         batch_no: item?.batch_no,
                         barcode_no: item?.barcode_no,
@@ -92,10 +98,51 @@ function PurchaseForm() {
         }).catch((error) => console.log(error)).finally(() => setLoading(false));
     }
 
+    function getSellData() {
+        setLoading(true)
+        apiService.getQuotationById(sell_id).then(res => {
+            if (res?.status == 200) {
+                if (res?.data?.payment_method) {
+                    const parsed = JSON.parse(res?.data?.payment_method)
+                    setValue("payment_method", parsed?.[0])
+                    setSelectedPayment(parsed?.[0])
+                }
+                setValue("remark", res?.data?.description)
+                setValue('purchase_paid', res?.data?.payable_amount)
+                setValue("total", res?.data?.total)
+                const product_array = res?.data?.quotation_product
+                const temp = []
+                product_array?.map(item => {
+                    if (item?.item_type == 'Product') {
+                        temp.push({
+                            product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
+                            qty: Number(item?.qty),
+                            amount: item?.price,
+                            per_product_price: Number(item?.qty) * Number(item?.price),
+                            cashback_type: item?.cashback_type || 'Fixed',
+                            fix_cashback_amount: item?.cashback,
+                            tax: { id: item?.tax || 0, label: item?.tax || 0 },
+                            unit_id: { id: item?.product?.unit?.id || '', label: item?.product?.unit?.name || '' },
+                            tax_type: 'inclusive',
+                            hsn_code: { id: item?.product?.hsn_code || '', label: item?.product?.hsn_code || '' },
+                            barcode_no: item?.product?.barcode_no,
+                            orignal_qty: Number(item?.qty)
+                        })
+                    }
+                })
+                setProducts(temp)
+                setValue("products", temp)
+            }
+        }).catch(error => console.log(error)).finally(() => setLoading(false))
+    }
+
     useEffect(() => {
         if (purchase_id) {
             getPurchaseDetails();
             setValue("purchase_id", true);
+        }
+        if (sell_id) {
+            getSellData()
         }
         const payment_methods = []
         userConfig?.data?.payment_method?.forEach(item => {
@@ -121,11 +168,14 @@ function PurchaseForm() {
         _payload.append('store_id', user?.data?.selected_store?.id)
         _payload.append('purchase_paid', data?.purchase_paid || 0)
         _payload.append('purchase_total', data?.total)
-        _payload.append("payment_method", data?.payment_method?.id)
-        _payload.append('ledger_type', data?.payment_method?.id == 'Cash' ? "Cash" : "Bank")
+        _payload.append("payment_method", selectedPayment)
+        _payload.append('ledger_type', selectedPayment == 'Cash' ? "Cash" : "Bank")
         _payload.append("remark", data?.remark)
-        _payload.append('delivery_status', data?.delivery_status?.id)
-        if (data?.payment_method?.id == 'Credit') {
+        _payload.append('delivery_status', selectedDelivery)
+        if (sold_id || invoiceId) {
+            _payload.append("sale_id", sold_id || invoiceId)
+        }
+        if (selectedPayment == 'Credit') {
             _payload.append('due_date', dayjs(data?.due_date).format('YYYY-MM-DD') || '')
         }
         if (data?.invoice_no) {
@@ -140,10 +190,15 @@ function PurchaseForm() {
         }
         const key = purchase_id ? "purchase_items" : "product"
         products?.map((item, index) => {
+            if (!sell_id && invoiceId) {
+                const qty = Number(item?.qty) - Number(item?.orignal_qty)
+                _payload.append(`${key}[${index}][qty]`, qty)
+            } else {
+                _payload.append(`${key}[${index}][qty]`, item?.qty)
+            }
             if (purchase_id) {
                 _payload.append(`${key}[${index}][purchase_item_id]`, item?.purchase_item_id)
             }
-            _payload.append(`${key}[${index}][qty]`, item?.qty)
             _payload.append(`${key}[${index}][id]`, item?.product_id?.id)
             _payload.append(`${key}[${index}][purchase_price]`, item?.amount || 0)
             _payload.append(`${key}[${index}][per_product_price]`, item?.amount || 0)
@@ -152,7 +207,7 @@ function PurchaseForm() {
             _payload.append(`${key}[${index}][selling_price]`, item?.selling_price || 0)
             _payload.append(`${key}[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
             _payload.append(`${key}[${index}][tax]`, item?.tax?.id || 0)
-            _payload.append(`${key}[${index}][hsn_code]`, item?.hsn_code || '')
+            _payload.append(`${key}[${index}][hsn_code]`, item?.hsn_code?.id || '')
             _payload.append(`${key}[${index}][batch_no]`, item?.batch_no || '')
             _payload.append(`${key}[${index}][rack_no]`, item?.rack_no || '')
             _payload.append(`${key}[${index}][tax_type]`, item?.tax_type || '')
@@ -198,7 +253,7 @@ function PurchaseForm() {
                         <CommonFormHeader
                             navigateBack={() => navigate(-1)}
                             title={"Purchase"}
-                            disabled={loading}
+                            disabled={loading || Object.keys(errors)?.length}
                             id={purchase_id}
                         />
                     }
@@ -257,84 +312,6 @@ function PurchaseForm() {
                                             />
 
                                             <Controller
-                                                name="payment_method"
-                                                defaultValue=""
-                                                control={control}
-                                                render={({ field: { onChange, value } }) => (
-                                                    <Autocomplete
-                                                        onChange={(event, item) => {
-                                                            onChange(item);
-                                                            setValue("payment_method", item)
-                                                        }}
-                                                        value={value}
-                                                        className="mx-4 mt-8 mb-16"
-                                                        disablePortal
-                                                        options={paymentMethods}
-                                                        renderInput={(params) => (
-                                                            <TextField
-                                                                {...params}
-                                                                label="Payment Method"
-                                                                error={errors?.payment_method?.id?.message || ""}
-                                                                helperText={errors?.payment_method?.id?.message || ""}
-                                                            />
-                                                        )}
-                                                    />
-                                                )}
-                                            />
-
-                                            <Controller
-                                                name="delivery_status"
-                                                defaultValue=""
-                                                control={control}
-                                                render={({ field: { onChange, value } }) => (
-                                                    <Autocomplete
-                                                        onChange={(event, item) => {
-                                                            onChange(item);
-                                                        }}
-                                                        value={value}
-                                                        className="mx-4 mt-8 mb-16"
-                                                        disablePortal
-                                                        options={delivery_status}
-                                                        renderInput={(params) => (
-                                                            <TextField
-                                                                {...params}
-                                                                label="Delivery Status"
-                                                                error={errors?.delivery_status?.id?.message || ""}
-                                                                helperText={errors?.delivery_status?.id?.message || ""}
-                                                            />
-                                                        )}
-                                                    />
-                                                )}
-                                            />
-
-                                            {watch("payment_method")?.id == 'Credit' && (
-                                                <Controller
-                                                    name="due_date"
-                                                    control={control}
-                                                    defaultValue={dayjs()}
-                                                    render={({ field }) => (
-                                                        <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                                            <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                                                <DatePicker
-                                                                    className="w-full"
-                                                                    {...field}
-                                                                    format="DD-MM-YYYY"
-                                                                    label="Due Date"
-                                                                    minDate={dayjs()}
-                                                                    slotProps={{
-                                                                        textField: {
-                                                                            helperText: errors?.due_date?.message || "",
-                                                                            error: errors?.due_date?.message || "",
-                                                                        },
-                                                                    }}
-                                                                />
-                                                            </DemoContainer>
-                                                        </LocalizationProvider>
-                                                    )}
-                                                />
-                                            )}
-
-                                            <Controller
                                                 name="remark"
                                                 defaultValue=""
                                                 control={control}
@@ -365,68 +342,11 @@ function PurchaseForm() {
                                                     />
                                                 )}
                                             />
-
-                                            <Controller
-                                                name="purchase_paid"
-                                                defaultValue=""
-                                                control={control}
-                                                render={({ field }) => (
-                                                    <TextField
-                                                        {...field}
-                                                        className="mx-4 mt-8 mb-16"
-                                                        label="Purchase Paid Amount"
-                                                        type="number"
-                                                        variant="outlined"
-                                                        error={errors?.purchase_paid || ""}
-                                                        helperText={errors?.purchase_paid?.message || ""}
-                                                    />
-                                                )}
-                                            />
                                         </React.Fragment>
                                     )}
                                 </div>
 
-                                {watch("payment_method")?.id == 'Cheque' && !cheque && (
-                                    <div className="mt-10">
-                                        <Box
-                                            sx={{
-                                                backgroundColor: (theme) =>
-                                                    theme.palette.mode === "light"
-                                                        ? lighten(theme.palette.background.default, 0.4)
-                                                        : lighten(theme.palette.background.default, 0.02),
-                                            }}
-                                            component="label"
-                                            htmlFor="button-file"
-                                            className={clsx("productImageUpload flex items-center justify-center relative w-128 h-128 rounded-md mx-12 overflow-hidden cursor-pointer shadow hover:shadow-lg", errors?.cheque ? "border-red-600" : "")}
-                                        >
-                                            <input
-                                                accept="image/*"
-                                                className="hidden"
-                                                id="button-file"
-                                                type="file"
-                                                onChange={handleChequeUpload}
-                                            />
-                                            <div className={clsx("grid gap-3", errors?.cheque ? "text-red-600" : "")}>
-                                                <FuseSvgIcon className="mx-auto my-0">heroicons-outline:cloud-upload</FuseSvgIcon>
-                                                <Typography>Upload Cheque</Typography>
-                                            </div>
-                                        </Box>
-                                        {errors?.cheque && <Typography className="text-red-600"> {errors?.cheque?.message} </Typography>}
-                                    </div>
-                                )}
-
-                                {cheque && (
-                                    <div className="mt-10">
-                                        <img
-                                            alt=""
-                                            src={cheque && URL.createObjectURL(cheque)}
-                                            className="w-[400px] h-[250px]"
-                                        />
-                                        <Button onClick={() => setCheque(null)}>Remove</Button>
-                                    </div>
-                                )}
-
-                                {!purchase_id && (
+                                {!purchase_id && !sell_id && (
                                     <div className="mt-20">
                                         <Button
                                             className="whitespace-nowrap mx-4"
@@ -442,44 +362,165 @@ function PurchaseForm() {
 
                                 {products?.length > 0 && (
                                     <Products
+                                        user={user}
                                         purchase_id={purchase_id}
                                         products={products}
                                         errors={errors}
                                         setProducts={setProducts}
                                         control={control}
                                         setValue={setValue}
+                                        sell_id={sell_id}
                                         setEditProduct={setEditProduct}
                                     />
                                 )}
 
-                                {watch("total") > 0 && (
-                                    <div className="mt-20 mx-4">
-                                        <Typography className="text-lg mb-10 font-medium">Summary</Typography>
-                                        <table className="w-full">
-                                            <thead style={{ background: 'aliceblue' }}>
-                                                <tr>
-                                                    <th className="p-10 border"><Typography className="font-medium">Sell Total</Typography></th>
-                                                    <th className="p-10 border"><Typography className="font-medium">Paid Amount</Typography></th>
-                                                    <th className="p-10 border"><Typography className="font-medium">Due Amount</Typography></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td className="p-[10px] border" align="center">
-                                                        <Typography>{user?.data?.selected_store?.currency_data?.symbol} {watch("total")}</Typography>
-                                                    </td>
-                                                    <td className="p-[10px] border" align="center">
-                                                        <Typography>{user?.data?.selected_store?.currency_data?.symbol} {watch("purchase_paid") || 0}</Typography>
-                                                    </td>
-                                                    <td className="p-[10px] border" align="center">
-                                                        <Typography>
-                                                            {user?.data?.selected_store?.currency_data?.symbol}
-                                                            {(parseInt(watch("total")) || 0) - (parseInt(watch("purchase_paid")) || 0)}
-                                                        </Typography>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                {products?.length > 0 && (
+                                    <div className="mt-10">
+                                        <FormControl>
+                                            <FormLabel component="legend">Choose Payment Method</FormLabel>
+                                            <RadioGroup
+                                                row
+                                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                                name="row-radio-buttons-group"
+                                                value={selectedPayment}
+                                                onChange={(e) => {
+                                                    setSelectedPayment(e.target.value)
+                                                    setValue("payment_method", e.target.value)
+                                                    clearErrors("payment_method", "")
+                                                    setValue("purchase_paid", '')
+                                                }}
+                                            >
+                                                {paymentMethods?.map((item, index) => (
+                                                    <FormControlLabel
+                                                        key={index}
+                                                        value={item?.id}
+                                                        control={<Radio />}
+                                                        label={item?.id}
+                                                    />
+                                                ))}
+                                            </RadioGroup>
+                                        </FormControl>
+                                        {errors?.payment_method?.message && <Typography className="text-red-600"> {errors?.payment_method?.message} </Typography>}
+                                    </div>
+                                )}
+
+                                {products?.length > 0 && (
+                                    <div className="mt-10">
+                                        <FormControl>
+                                            <FormLabel component="legend">Choose Delivery Status</FormLabel>
+                                            <RadioGroup
+                                                row
+                                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                                name="row-radio-buttons-group"
+                                                value={selectedDelivery}
+                                                onChange={(e) => {
+                                                    setSelectedDelivery(e.target.value)
+                                                    setValue("delivery_status", e.target.value)
+                                                }}
+                                            >
+                                                {delivery_status?.map((item, index) => (
+                                                    <FormControlLabel
+                                                        key={index}
+                                                        value={item?.id}
+                                                        control={<Radio />}
+                                                        label={item?.id}
+                                                    />
+                                                ))}
+                                            </RadioGroup>
+                                        </FormControl>
+                                        {errors?.delivery_status?.message && <Typography className="text-red-600"> {errors?.delivery_status?.message} </Typography>}
+                                    </div>
+                                )}
+
+                                {products?.length > 0 && (
+                                    <React.Fragment>
+                                        <div>
+                                            {watch("payment_method") == 'Cheque' && !cheque && (
+                                                <div className="my-10">
+                                                    <Box
+                                                        sx={{
+                                                            backgroundColor: (theme) =>
+                                                                theme.palette.mode === "light"
+                                                                    ? lighten(theme.palette.background.default, 0.4)
+                                                                    : lighten(theme.palette.background.default, 0.02),
+                                                        }}
+                                                        component="label"
+                                                        htmlFor="button-file"
+                                                        className={clsx("productImageUpload flex items-center justify-center relative w-128 h-128 rounded-md mx-12 overflow-hidden cursor-pointer shadow hover:shadow-lg", errors?.cheque ? "border-red-600" : "")}
+                                                    >
+                                                        <input
+                                                            accept="image/*"
+                                                            className="hidden"
+                                                            id="button-file"
+                                                            type="file"
+                                                            onChange={handleChequeUpload}
+                                                        />
+                                                        <div className={clsx("grid gap-3", errors?.cheque ? "text-red-600" : "")}>
+                                                            <FuseSvgIcon className="mx-auto my-0">heroicons-outline:cloud-upload</FuseSvgIcon>
+                                                            <Typography>Upload Cheque</Typography>
+                                                        </div>
+                                                    </Box>
+                                                    {errors?.cheque && <Typography className="text-red-600"> {errors?.cheque?.message} </Typography>}
+                                                </div>
+                                            )}
+
+                                            {cheque && (
+                                                <div className="mt-10">
+                                                    <img
+                                                        alt=""
+                                                        src={cheque && URL.createObjectURL(cheque)}
+                                                        className="w-[400px] h-[250px]"
+                                                    />
+                                                    <Button onClick={() => setCheque(null)}>Remove</Button>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        <div className="mt-20 grid md:grid-cols-3 gap-20">
+                                            {selectedPayment == 'Credit' && (
+                                                <Controller
+                                                    name="due_date"
+                                                    control={control}
+                                                    defaultValue=""
+                                                    render={({ field }) => (
+                                                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                            <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                                                <DatePicker
+                                                                    className="w-full"
+                                                                    {...field}
+                                                                    format="DD-MM-YYYY"
+                                                                    label="Due Date"
+                                                                    minDate={dayjs()}
+                                                                    slotProps={{
+                                                                        textField: {
+                                                                            helperText: errors?.due_date?.message || "",
+                                                                            error: errors?.due_date?.message || "",
+                                                                        },
+                                                                    }}
+                                                                />
+                                                            </DemoContainer>
+                                                        </LocalizationProvider>
+                                                    )}
+                                                />
+                                            )}
+                                        </div>
+                                    </React.Fragment>
+                                )}
+
+                                {products?.length > 0 && (
+                                    <Summary watch={watch} user={user} errors={errors} control={control} />
+                                )}
+
+                                {products?.length > 0 && (
+                                    <div className="flex justify-end w-full mt-20">
+                                        <Button
+                                            type="submit"
+                                            color="secondary"
+                                            variant="contained"
+                                            disabled={Boolean(loading) || Boolean(Object.keys(errors)?.length)}
+                                        >
+                                            Save
+                                        </Button>
                                     </div>
                                 )}
                             </div>
@@ -500,6 +541,7 @@ function PurchaseForm() {
                     purchase_id={purchase_id}
                     editProduct={editProduct}
                     setEditProduct={setEditProduct}
+                    sell_id={sell_id}
                 />
             )}
         </React.Fragment>

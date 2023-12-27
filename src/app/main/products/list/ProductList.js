@@ -4,19 +4,10 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import ListTable from "app/shared-components/table/ListTable";
 import { useNavigate } from "react-router-dom";
 import { Button, TextField } from "@mui/material";
-import store from "app/store/index";
 import hasActionPermission from "src/utils/hasActionPermission";
 import { useSelector } from "react-redux";
 
 const cols = [
-    {
-        id: "hsn_code",
-        align: "left",
-        disablePadding: false,
-        label: "HSN Code",
-        sort: false,
-        showInFilter: true,
-    },
     {
         id: "name",
         align: "left",
@@ -24,24 +15,33 @@ const cols = [
         label: "Name",
         sort: false,
         showInFilter: true,
-    },
-    {
+      },
+      {
+        id: "master_product.barcode_no",
+        align: "left",
+        disablePadding: false,
+        label: "Barcode Number",
+        sort: false,
+        showInFilter: true,
+      },
+      {
         id: "category.name",
         align: "left",
         disablePadding: false,
         label: "Product Category",
         sort: false,
         showInFilter: true,
-    },
-    {
-        id: "status",
+      },
+      {
+        id: "total_qty",
         align: "left",
         disablePadding: false,
-        label: "Status",
+        label: "Available Quantity",
         sort: false,
         showInFilter: true,
-    },
-    {
+        quantity: true
+      },
+      {
         id: "action",
         align: "left",
         disablePadding: false,
@@ -49,7 +49,7 @@ const cols = [
         sort: false,
         isAction: true,
         showInFilter: false,
-    },
+      },
 ];
 
 function ProductList() {

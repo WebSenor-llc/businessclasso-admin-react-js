@@ -6,15 +6,18 @@ import { useForm, Controller } from "react-hook-form"
 import * as yup from "yup"
 import { yupResolver } from "@hookform/resolvers/yup"
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
+import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
 
 const schema = yup.object().shape({
     isGstRequired: yup.boolean(),
     price: yup.number().required("Selling price is required.").typeError("Selling price is required.")
         .min(1, "Selling price should not be in negative."),
-    tax: yup.number().when("isGstRequired", {
+    tax: yup.object().when("isGstRequired", {
         is: true,
-        then: () => yup.number().required("Tax is required.").typeError("Tax is required.")
-            .min(1, "Tax should not be in negative.").max(100, "Tax should not be greater than 100.")
+        then: () => yup.object({
+            id: yup.string().required("Tax is required."),
+            label: yup.string().required("Tax is required."),
+        })
     }),
     unit: yup.object().when("isUnitRequired", {
         is: true,
@@ -60,6 +63,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
             if (!searchText) {
                 setProductLoading(false)
                 setProductOptions([])
+                setIsService(false)
                 return
             }
             apiService.getProductsByStore(user?.data?.selected_store?.id, searchText).then(res => {
@@ -126,33 +130,39 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                         temp[existingProductIndex].qty += addToCart
                                         temp[existingProductIndex].price = item?.selling_price
                                         temp[existingProductIndex].amount += item?.selling_price
+                                        temp[existingProductIndex]['tax'] = { id: item?.tax || 0, label: item?.tax || 0 }
                                         temp[existingProductIndex].purchase_item_id = item?.id
                                         temp[existingProductIndex].available_qty = item?.qty,
                                             remainingQuantity -= addToCart;
                                     }
                                 } else if (remainingQuantity > 0) {
                                     const addToCart = Math.min(remainingQuantity, parseInt(item?.qty, 10))
+                                    const amountWithTax = addToCart * item?.selling_price;
+                                    const tax = item?.tax || 0;
+                                    const taxPrice = (amountWithTax * tax) / 100;
+                                    const totalAmountWithTax = amountWithTax + taxPrice;
                                     temp.push({
                                         product: { id: data?.id, label: data?.label },
                                         purchase_id: item?.id,
                                         qty: addToCart,
-                                        amount: addToCart * item?.selling_price,
+                                        amount: totalAmountWithTax,
                                         purchase_item_id: item?.id,
                                         price: item?.selling_price,
                                         stock: data?.stock,
                                         purchase_item: data?.purchase_item,
                                         available_qty: item?.qty,
-                                        fix_cashback_amount: item?.fix_cashback_amount,
+                                        cashback: item?.fix_cashback_amount,
                                         cashback_type: item?.cashback_type,
+                                        item_type: data?.item_type,
+                                        tax: { id: item?.tax || 0, label: item?.tax || 0 },
                                         unit: { id: item?.unit_data?.id || '', label: item?.unit_data?.name || '' },
-                                        item_type: data?.item_type
                                     })
                                     remainingQuantity -= addToCart
                                 }
                             }
                         })
                         let total = 0
-                        temp.map(item => total += parseInt(item?.amount))
+                        temp.map(item => total += Number(item?.amount))
                         setProducts(temp)
                         setPrevValue("total", total)
                         setPrevValue("payable_amount", total)
@@ -164,23 +174,27 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
             } else {
                 const firstPurchaseItem = data?.purchase_item?.[0];
                 if (firstPurchaseItem && parseInt(firstPurchaseItem.qty) > 0) {
+                    const tax = firstPurchaseItem?.tax || 0;
+                    const taxPrice = (firstPurchaseItem?.selling_price * tax) / 100;
+                    const totalAmountWithTax = firstPurchaseItem?.selling_price + taxPrice
                     temp.push({
                         product: { id: data?.id, label: data?.label },
                         purchase_id: firstPurchaseItem.id,
                         qty: 1,
-                        amount: firstPurchaseItem?.selling_price,
                         purchase_item_id: firstPurchaseItem.id,
                         stock: data?.stock,
                         price: firstPurchaseItem?.selling_price,
                         purchase_item: data?.purchase_item,
                         available_qty: firstPurchaseItem?.qty,
-                        fix_cashback_amount: firstPurchaseItem?.fix_cashback_amount,
+                        cashback: firstPurchaseItem?.fix_cashback_amount,
                         cashback_type: firstPurchaseItem?.cashback_type,
+                        item_type: data?.item_type,
+                        amount: totalAmountWithTax,
+                        tax: { id: firstPurchaseItem?.tax || 0, label: firstPurchaseItem?.tax || 0 },
                         unit: { id: firstPurchaseItem?.unit_data?.id || '', label: firstPurchaseItem?.unit_data?.name || '' },
-                        item_type: data?.item_type
                     })
                     let total = 0
-                    temp.map(item => total += parseInt(item?.amount))
+                    temp.map(item => total += Number(item?.amount))
                     setProducts(temp)
                     setPrevValue("total", total)
                     setPrevValue("payable_amount", total)
@@ -199,7 +213,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
     function handleAmountCalculate() {
         const qty = Number(getValues("qty"))
         const price = Number(getValues("price"))
-        const tax = Number(getValues("tax")) || 0
+        const tax = Number(getValues("tax")?.id) || 0
         let total = 0
         if (tax) {
             const taxAmount = price * qty * tax / 100
@@ -218,15 +232,19 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
             const taxAmount = temp?.[foundIndex]?.qty * temp?.[foundIndex]?.price + (Number(temp?.[foundIndex]?.tax) || 0) / 100
             temp[foundIndex].amount = temp?.[foundIndex]?.qty * temp?.[foundIndex]?.price + taxAmount
         } else {
+            const amountWithTax = data?.qty * data?.price;
+            const tax = data?.tax?.id || 0;
+            const taxPrice = (amountWithTax * tax) / 100;
+            const totalAmountWithTax = amountWithTax + taxPrice;
             temp.push({
                 product: { id: selectedProduct?.id, label: selectedProduct?.label },
                 purchase_id: '',
                 qty: Number(data?.qty),
-                amount: Number(data?.amount),
+                amount: totalAmountWithTax,
                 purchase_item_id: '',
                 price: Number(data?.price),
-                tax: Number(data?.tax),
-                fix_cashback_amount: data?.cashback || 0,
+                tax: { id: Number(data?.tax?.id), label: Number(data?.tax?.id) },
+                cashback: data?.cashback || 0,
                 cashback_type: data?.cashback_type,
                 unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
                 item_type: selectedProduct?.item_type
@@ -256,7 +274,9 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                         }}
                         onInputChange={(event, newInputValue) => {
                             setProductLoading(true)
-                            searchProducts(newInputValue)
+                            if (event?.target.value === newInputValue) {
+                                searchProducts(newInputValue)
+                            }
                         }}
                         className="w-full"
                         value={selectedProduct}
@@ -330,18 +350,17 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                 name="tax"
                                 defaultValue=""
                                 control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        label="Tax (%)"
-                                        type="number"
-                                        variant="outlined"
-                                        onChange={(e) => {
-                                            field.onChange(e)
+                                render={({ field: { onChange, value } }) => (
+                                    <DropdownPagination
+                                        label={"Tax in %"}
+                                        onChange={(event, item) => {
+                                            onChange(item);
                                             handleAmountCalculate()
                                         }}
-                                        error={errors?.tax?.message || ""}
-                                        helperText={errors?.tax?.message || ""}
+                                        value={value}
+                                        resource={`tax?store_id=${user?.data?.selected_store?.id}`}
+                                        errors={Boolean(errors?.tax?.id)}
+                                        helperText={errors?.tax?.id?.message}
                                     />
                                 )}
                             />

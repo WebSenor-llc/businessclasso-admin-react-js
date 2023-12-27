@@ -2509,6 +2509,38 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
+  searchHSNCode = (search) => {
+    return new Promise((resolve, reject) => {
+      http.get(`vendor/hsn-code?search=${search}`).then(response => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      })
+    })
+  }
+  
+  searchMasterProduct = (store_id, search, itemType) => {
+    return new Promise((resolve, reject) => {
+      http.get("search-master-product?store_id="+ store_id + "&search=" + search + "&type=" + itemType).then((response) => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+      });
+    });
+  }
+
   saleReturn = (form) => {
     return new Promise((resolve, reject) => {
       http.post("sale-return", form).then((response) => {

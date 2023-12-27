@@ -1,6 +1,12 @@
 import * as yup from "yup"
 
 export const schema = yup.object().shape({
+    barcode_no: yup.lazy((value) => {
+        if (value !== null && value !== undefined && value !== '') {
+            return yup.string().min(6, "Enter minimum 6 digits for barcode.");
+        }
+        return yup.string().nullable();
+    }),
     product_id: yup.string(),
     category_id: yup.object({
         id: yup.string().required("Category is required."),
@@ -12,8 +18,4 @@ export const schema = yup.object().shape({
     }),
     productImages: yup.array().min(1, "Product images is required."),
     name: yup.string().required("Product name is required."),
-    status: yup.object({
-        id: yup.string().required("Status is required"),
-        label: yup.string().required("Status is required"),
-    }),
 });

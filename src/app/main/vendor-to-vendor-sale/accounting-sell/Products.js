@@ -112,14 +112,14 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
 
     function handleChangeQty(type, index) {
         const updatedProducts = [...products]
-        const productToUpdate = updatedProducts[index]
+        const productToUpdate = updatedProducts?.[index]
         if (type == 'increment') {
             productToUpdate.qty += 1
         } else {
             productToUpdate.qty -= 1
         }
-        const amount = parseInt(productToUpdate.price) * parseInt(productToUpdate.qty)
-        const taxAmount = (productToUpdate.price * productToUpdate.qty * (productToUpdate.tax || 0)) / 100
+        const amount = parseInt(productToUpdate?.price) * parseInt(productToUpdate?.qty)
+        const taxAmount = (productToUpdate?.price * productToUpdate?.qty * (productToUpdate?.tax?.id || 0)) / 100
         productToUpdate.amount = amount + taxAmount
         let total = 0
         updatedProducts?.map(item => {
@@ -127,14 +127,6 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
         })
         setValue("total", total)
         setValue('payable_amount', total)
-        setProducts(updatedProducts)
-        setValue("products", updatedProducts)
-    }
-
-    function handleChangeCashbackType(value, index) {
-        const updatedProducts = [...products]
-        const productToUpdate = updatedProducts?.[index]
-        productToUpdate.cashback_type = value
         setProducts(updatedProducts)
         setValue("products", updatedProducts)
     }
@@ -147,9 +139,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                     <thead style={{ background: 'aliceblue' }}>
                         <tr>
                             <th className="p-10 border"><Typography className="font-medium">Sr. No.</Typography></th>
-                            <th className="p-10 border min-w-[300px]"><Typography className="font-medium">Product Name</Typography></th>
-                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Quantity</Typography></th>
-                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Available Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Product Name</Typography></th>
+                            <th className="p-10 border w-[100px]"><Typography className="font-medium">Quantity</Typography></th>
+                            <th className="p-10 border w-[100px]"><Typography className="font-medium">Available Quantity</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
                             <th className="p-10 border w-[150px]"><Typography className="font-medium">Unit</Typography></th>
                             {isGstRequired && (
@@ -177,14 +169,15 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     )}
                                 </React.Fragment>
                             )}
-                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Cashback</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Cashback</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Cashback Type</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
                             <th className="p-10 border"><DeleteOutlinedIcon /></th>
                         </tr>
                     </thead>
                     <tbody>
                         {products?.map((product, index) => {
-                            const igst = Number(product?.qty) * Number(product?.price) * Number(product?.tax) / 100
+                            const igst = Number(product?.qty) * Number(product?.price) * Number(product?.tax?.id) / 100
                             const cgst = Number(igst) / 2
 
                             return (
@@ -195,8 +188,8 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     <td className="border" align="center">
                                         <Typography>{product?.product?.label}</Typography>
                                     </td>
-                                    <td className="border p-[10px] w-[300px]" align="center">
-                                        <div className="flex justify-center items-center w-[300px]">
+                                    <td className="border p-[10px]" align="center">
+                                        <div className="flex justify-center items-center">
                                             <Button
                                                 disabled={product?.qty == 1}
                                                 onClick={() => handleChangeQty("decrement", index)}
@@ -249,7 +242,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     {isGstRequired && (
                                         <React.Fragment>
                                             <td className="border" align="center">
-                                                <Typography>{product?.tax || 0}</Typography>
+                                                <Typography>{product?.tax?.id || 0}</Typography>
                                             </td>
                                             {isSameState ? (
                                                 <React.Fragment>
@@ -275,36 +268,16 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                             value={product?.cashback || 0}
                                             onChange={(e) => handleChange(e.target.value, 'cashback', index)}
                                         />
-
-                                        <div className="flex items-center gap-5 mt-5">
-                                            <input
-                                                type="radio"
-                                                id="fixed"
-                                                name="cashback_type"
-                                                value="Fixed"
-                                                defaultChecked={Boolean(product?.cashback_type == 'Fixed')}
-                                                onChange={(e) => handleChangeCashbackType(e.target.value, index)}
-                                            />
-                                            <label for="fixed">
-                                                <Typography className="text-sm">Fixed</Typography>
-                                            </label>
-                                            <input
-                                                type="radio"
-                                                id="percent"
-                                                name="cashback_type"
-                                                value="Percent"
-                                                defaultChecked={Boolean(product?.cashback_type == 'Percent')}
-                                                onChange={(e) => handleChangeCashbackType(e.target.value, index)}
-                                            />
-                                            <label for="percent">
-                                                <Typography className="text-sm">Percent</Typography>
-                                            </label>
-                                        </div>
                                         {cashbackErrors?.[index] && (
                                             <Typography className="text-sm text-red-600 mt-2">
                                                 {cashbackErrors?.[index]}
                                             </Typography>
                                         )}
+                                    </td>
+                                    <td className="border p-10" align="center">
+                                        <Typography>
+                                            {product?.cashback_type}
+                                        </Typography>
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>{product?.amount}</Typography>
