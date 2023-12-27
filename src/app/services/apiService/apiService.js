@@ -2181,9 +2181,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getVendorList = () => {
+  getVendorList = (name) => {
     return new Promise((resolve, reject) => {
-      http.get(`get-vendor-list`).then((response) => {
+      http.get(`get-vendor-list?search_by_name=${name}`).then((response) => {
         if (response.code === 200) {
           resolve(response);
         } else if (response.code === 504) {
@@ -2196,6 +2196,7 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+ 
   getVendorStore = (id) => {
     return new Promise((resolve, reject) => {
       http.get(`get-vendor-store/${id}`).then((response) => {
