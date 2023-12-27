@@ -155,7 +155,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
             "customer_commission",
             parsedPrepaidComm?.customer_commission
         );
-        setValue("admin_fee", parsedPrepaidComm?.admin_fee);
+        setValue("admin_fee", Number(parsedPrepaidComm?.admin_fee));
         setValue("prepaid_comm_primary_key", prepaid_commission_per?.id);
     }
 
@@ -204,7 +204,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     if (view_ad?.commission_percentage) {
         const parsed_view_com = JSON.parse(view_ad?.commission_percentage);
         setValue("view_ad.rate", parsed_view_com?.commission_per_view);
-        setValue("view_ad.admin_fee", parsed_view_com?.admin_fee);
+        setValue("view_ad.admin_fee", Number(parsed_view_com?.admin_fee));
         setValue(
             "view_ad.customer_commission",
             parsed_view_com?.customer_commission
@@ -220,7 +220,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     if (share_ad?.commission_percentage) {
         const parsed_share_com = JSON.parse(share_ad?.commission_percentage);
         setValue("share_ad.rate", parsed_share_com?.commission_per_view);
-        setValue("share_ad.admin_fee", parsed_share_com?.admin_fee);
+        setValue("share_ad.admin_fee", Number(parsed_share_com?.admin_fee));
         setValue(
             "share_ad.customer_commission",
             parsed_share_com?.customer_commission
@@ -247,7 +247,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
             "action_one.rate",
             parsed_action_one_com?.commission_per_view
         );
-        setValue("action_one.admin_fee", parsed_action_one_com?.admin_fee);
+        setValue("action_one.admin_fee", Number(parsed_action_one_com?.admin_fee));
         setValue(
             "action_one.customer_commission",
             parsed_action_one_com?.customer_commission
@@ -271,7 +271,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
             "action_two.rate",
             parsed_action_two_com?.commission_per_view
         );
-        setValue("action_two.admin_fee", parsed_action_two_com?.admin_fee);
+        setValue("action_two.admin_fee", Number(parsed_action_two_com?.admin_fee));
         setValue(
             "action_two.customer_commission",
             parsed_action_two_com?.customer_commission
@@ -296,7 +296,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
         );
         setValue(
             "action_three.admin_fee",
-            parsed_action_three_com?.admin_fee
+           Number( parsed_action_three_com?.admin_fee)
         );
         setValue(
             "action_three.customer_commission",

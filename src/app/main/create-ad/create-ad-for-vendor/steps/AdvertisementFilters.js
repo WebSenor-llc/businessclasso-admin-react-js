@@ -1210,7 +1210,8 @@ function AdvertisementFilters({
                         onChange(e)
                         if (e.target.value) {
                           const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
-                          setValue("user_budget", user_budget)
+                          setValue("user_budget", user_budget);
+                          setValue("total_budget", user_budget)
                         } else {
                           setValue("user_budget", watch("total_budget"))
                         }

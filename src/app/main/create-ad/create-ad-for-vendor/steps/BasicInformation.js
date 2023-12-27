@@ -107,7 +107,7 @@ function BasicInformation({
           );
           setValue("commission", view_ad_rate?.amount);
           setValue("customer_commission", view_ad_rate?.customer_fee);
-          setValue('admin_fee', view_ad_rate?.admin_fee);
+          setValue('admin_fee', Number(view_ad_rate?.admin_fee));
 
           setValue("view_ad.rate", view_ad_rate?.amount);
 
