@@ -68,9 +68,14 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
 
                 if (updatedProduct?.cashback_type == 'Fixed') {
                     const cashback = parseFloat(updatedProduct.cashback) || 0;
-                    if (cashback > price) {
+                    if (!updatedProduct?.purchase_price && cashback > price) {
                         const newErrors = [...cashbackErrors];
                         newErrors[index] = 'Cashback cannot be greater than selling price';
+                        setCashbackErrors(newErrors);
+                        setValue("cashbackErrors", newErrors);
+                    } else if (updatedProduct?.purchase_price > 0 && cashback > updatedProduct?.profit) {
+                        const newErrors = [...cashbackErrors];
+                        newErrors[index] = 'Cashback cannot be greater than profit';
                         setCashbackErrors(newErrors);
                         setValue("cashbackErrors", newErrors);
                     } else {
@@ -99,6 +104,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                 const amount = price * qty;
                 const taxAmount = (price * qty * tax) / 100;
                 updatedProduct.amount = amount + taxAmount;
+                const newProfit = parseFloat(price) - parseFloat(updatedProduct.purchase_price);
+                updatedProduct.profit = newProfit;
+
                 return updatedProduct;
             }
             return product;
@@ -139,9 +147,10 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                     <thead style={{ background: 'aliceblue' }}>
                         <tr>
                             <th className="p-10 border"><Typography className="font-medium">Sr. No.</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Product Name</Typography></th>
+                            <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
                             <th className="p-10 border w-[100px]"><Typography className="font-medium">Quantity</Typography></th>
                             <th className="p-10 border w-[100px]"><Typography className="font-medium">Available Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Purchase Price</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
                             <th className="p-10 border w-[150px]"><Typography className="font-medium">Unit</Typography></th>
                             {isGstRequired && (
@@ -169,6 +178,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     )}
                                 </React.Fragment>
                             )}
+                            <th className="p-10 border"><Typography className="font-medium">Profit</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Cashback</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Cashback Type</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
@@ -216,6 +226,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     <td className="border" align="center">
                                         <Typography>{product?.available_qty || '--'}</Typography>
                                     </td>
+                                    <td className="border" align="center">
+                                        <Typography>{product?.purchase_price || 0}</Typography>
+                                    </td>
                                     <td className="border p-10" align="center">
                                         <input
                                             type="number"
@@ -260,6 +273,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                             )}
                                         </React.Fragment>
                                     )}
+                                    <td className="border" align="center">
+                                        <Typography>{product?.profit || 0}</Typography>
+                                    </td>
                                     <td className="border p-10" align="center">
                                         <input
                                             type="number"

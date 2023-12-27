@@ -144,6 +144,8 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                     temp.push({
                                         product: { id: data?.id, label: data?.label },
                                         purchase_id: item?.id,
+                                        purchase_price: item?.purchase_price,
+                                        profit: item?.selling_price - item?.purchase_price,
                                         qty: addToCart,
                                         amount: totalAmountWithTax,
                                         purchase_item_id: item?.id,
@@ -180,6 +182,8 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                     temp.push({
                         product: { id: data?.id, label: data?.label },
                         purchase_id: firstPurchaseItem.id,
+                        purchase_price: firstPurchaseItem?.purchase_price,
+                        profit: firstPurchaseItem?.selling_price - firstPurchaseItem?.purchase_price,
                         qty: 1,
                         purchase_item_id: firstPurchaseItem.id,
                         stock: data?.stock,
