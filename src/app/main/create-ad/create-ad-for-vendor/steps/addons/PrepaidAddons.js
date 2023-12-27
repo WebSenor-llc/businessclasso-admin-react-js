@@ -13,7 +13,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-semibold">Prepaid Addon</div>
+                <div className="font-600 text-18 flex items-center gap-5">Prepaid Addon</div>
                 {watch("share_ad.primary_key") && (
                     <div>
                         <Button

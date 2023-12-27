@@ -32,6 +32,7 @@ function BasicInformation({
   setBanners,
   setCroppedImg,
   croppedImg,
+  getVendorData,
   getAudience,
 }) {
   const [adTypeOptions, setAdTypeOptions] = useState([]);
@@ -41,7 +42,7 @@ function BasicInformation({
   const [filterLoading, setFilterLoading] = useState(false);
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState();
-  const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
+  const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
   const cropperRef = useRef(null);
   const cropperRef1 = useRef(null);
 
@@ -105,6 +106,9 @@ function BasicInformation({
             (item) => item?.action_type == "view"
           );
           setValue("commission", view_ad_rate?.amount);
+          setValue("customer_commission", view_ad_rate?.customer_fee);
+          setValue('admin_fee', view_ad_rate?.admin_fee);
+
           setValue("view_ad.rate", view_ad_rate?.amount);
 
           const share_ad_rate = res?.data?.data?.find(
@@ -232,12 +236,12 @@ function BasicInformation({
 
   const aspectRatios = [
     { width: 1, height: 1, name: "1:1" },
-    { width: 2, height: 3, name: "2:3" },
+    //{ width: 2, height: 3, name: "2:3" },
     { width: 3, height: 2, name: "3:2" },
     { width: 4, height: 3, name: "4:3" },
-    { width: 3, height: 4, name: "3:4" },
+    //{ width: 3, height: 4, name: "3:4" },
     { width: 16, height: 9, name: "16:9" },
-    { width: 9, height: 16, name: "9:16" },
+    //{ width: 9, height: 16, name: "9:16" },
   ];
 
   const selectAspectRatio = (ratio) => {
@@ -290,6 +294,7 @@ function BasicInformation({
     setSingleBanner([]);
   };
 
+
   return (
     <React.Fragment>
       <CommonActionModal
@@ -310,14 +315,16 @@ function BasicInformation({
         }
       />
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid sm:grid-cols-2 pt-28 gap-10">
         <Controller
           name="vendor_id"
           defaultValue=""
           control={control}
+          className="relative"
           render={({ field: { onChange, value } }) => (
+
             <Autocomplete
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 "
               onChange={(event, item) => {
                 onChange(item);
                 setValue("vendor_id", item);
@@ -325,10 +332,16 @@ function BasicInformation({
               }}
               value={value}
               options={vendorOptions?.length ? vendorOptions : []}
+              disablePortal={true}
               renderInput={(params) => (
                 <TextField
                   {...params}
                   label="Partner"
+                  onChange={(e) => {
+                    if (e.target.value.length > 2 || e.target.value === "") {
+                      getVendorData(e.target.value)
+                    }
+                  }}
                   error={errors?.vendor_id || ""}
                   helperText={errors?.vendor_id?.id?.message || ""}
                 />
@@ -336,33 +349,34 @@ function BasicInformation({
             />
           )}
         />
+        <div className="mx-4  mb-16">
+          <Controller
+            name="store_id"
+            defaultValue=""
+            control={control}
+            render={({ field: { onChange, value } }) => (
+              <Autocomplete
+                onChange={(event, item) => {
+                  onChange(item);
+                  setValue("store_id", item);
+                }}
+                value={value}
+                disablePortal={true}
+                options={storeOptions}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Business"
+                    error={errors?.store_id || ""}
+                    helperText={errors?.store_id?.id?.message || ""}
+                  />
+                )}
+              />
+            )}
+          />
+        </div>
 
-        <Controller
-          name="store_id"
-          defaultValue=""
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <Autocomplete
-              className="mx-4 mt-8 mb-16"
-              onChange={(event, item) => {
-                onChange(item);
-                setValue("store_id", item);
-              }}
-              value={value}
-              options={storeOptions}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Business"
-                  error={errors?.store_id || ""}
-                  helperText={errors?.store_id?.id?.message || ""}
-                />
-              )}
-            />
-          )}
-        />
-
-        <div className="mx-4 mt-8 mb-16">
+        <div className="mx-4  mb-16">
           <Controller
             name="ad_type"
             defaultValue=""
@@ -375,6 +389,7 @@ function BasicInformation({
                   getAudience();
                 }}
                 value={value}
+                disablePortal={true}
                 options={adTypeOptions}
                 renderInput={(params) => (
                   <TextField
@@ -395,7 +410,7 @@ function BasicInformation({
           control={control}
           render={({ field: { onChange, value } }) => (
             <TextField
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 mb-16"
               label="Ad Rate (Cost per view)"
               type="number"
               // InputProps={{
@@ -420,35 +435,35 @@ function BasicInformation({
             />
           )}
         />
-      </div>
 
-      {watch("ad_type")?.id == "Video" && (
-        <div className="text-gray-800 mx-4">
-          <Typography className="font-medium">
-            Video(size/type): 250mb/.mp4
-          </Typography>
-          <Typography className="font-medium mt-2">
-            Video Duration: {watch("video_duration")} seconds
-          </Typography>
-          <Typography className="font-medium mt-2">
-            Rate: ₹
-            {watch("commission")
-              ? watch("video_duration") * watch("commission")
-              : ""}{" "}
-            per view @ ₹{watch("commission") ? watch("commission") : 0} per
-            second.
-          </Typography>
-        </div>
-      )}
 
-      <div className="grid gap-10 lg:grid-cols-2 mt-5">
+        {watch("ad_type")?.id == "Video" && (
+          <div className="text-gray-800 mx-4">
+            <Typography className="font-medium">
+              Video(size/type): 250mb/.mp4
+            </Typography>
+            <Typography className="font-medium mt-2">
+              Video Duration: {watch("video_duration")} seconds
+            </Typography>
+            <Typography className="font-medium mt-2">
+              Rate: ₹
+              {watch("commission")
+                ? watch("video_duration") * watch("commission")
+                : ""}{" "}
+              per view @ ₹{watch("commission") ? watch("commission") : 0} per
+              second.
+            </Typography>
+          </div>
+        )}
+
+
         <Controller
           name="customer_commission"
           defaultValue=""
           control={control}
           render={({ field: { onChange, value } }) => (
             <TextField
-              className="mx-4 mt-8 mb-16"
+              className="mx-4  mb-16"
               label="Customer Commission"
               type="number"
               variant="outlined"
@@ -479,7 +494,7 @@ function BasicInformation({
           render={({ field }) => (
             <TextField
               {...field}
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 mb-16"
               label="Admin Fee"
               type="number"
               InputProps={{
@@ -504,7 +519,7 @@ function BasicInformation({
           render={({ field }) => (
             <TextField
               {...field}
-              className="mx-4 mt-8 mb-16"
+              className="mx-4 mb-16"
               label="Campaign Name"
               type="text"
               variant="outlined"
@@ -521,7 +536,7 @@ function BasicInformation({
           render={({ field }) => (
             <TextField
               {...field}
-              className="mx-4 mt-8 mb-16"
+              className="mx-4  mb-16"
               label="Campaign Description"
               type="text"
               variant="outlined"
@@ -538,7 +553,7 @@ function BasicInformation({
           render={({ field }) => (
             <TextField
               {...field}
-              className="mx-4 mt-8 mb-16"
+              className="mx-4  mb-16"
               label="Ad Caption"
               type="text"
               variant="outlined"
@@ -547,251 +562,234 @@ function BasicInformation({
             />
           )}
         />
+
       </div>
-
-      {/* {watch("ad_type")?.id == "Banners" && (
-        <div className="mt-5">
-          <FormControl>
-            <FormLabel id="demo-row-radio-buttons-group-label">
-              Select your banner dimension
-            </FormLabel>
-            <RadioGroup
-              row
-              aria-labelledby="demo-row-radio-buttons-group-label"
-              name="row-radio-buttons-group"
-              onChange={(e) => setValue("ads_size", e.target.value)}
-              value={watch("ads_size")}
-            >
-              <FormControlLabel
-                value="Horizontal"
-                control={<Radio />}
-                label="Horizontal"
-              />
-              <FormControlLabel
-                value="Vertical"
-                control={<Radio />}
-                label="Vertical"
-              />
-            </RadioGroup>
-          </FormControl>
-        </div>
-      )} */}
-
-      {watch("ad_type")?.id &&
-        (watch("ad_type")?.id == "Banners"
-          ? banners?.length < 2
-          : banners?.length == 0) && (
-          <Box
-            sx={{
-              backgroundColor: (theme) =>
-                theme.palette.mode === "light"
-                  ? lighten(theme.palette.background.default, 0.4)
-                  : lighten(theme.palette.background.default, 0.02),
-            }}
-            component="label"
-            htmlFor="button-file"
-            className="mt-5 productImageUpload flex items-center justify-center relative 
+      <div className="pb-28">
+        {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6"> {banners?.[0]?.primary_key
+          && banners?.[0]?.url ? "" : "Upload"} Banner Image</Typography>}
+        {watch('ad_type')?.id === "Banners" && (
+          <div className="flex gap-5">
+            {aspectRatios.map((el) => {
+              return <div className={`border rounded-md p-10 px-16 ${selectedAspectRatio.width === el.width && selectedAspectRatio.height === el.height ? "bg-primary" : "bg-gray-300"}  border-black cursor-pointer`} onClick={() => { setSelectedAspectRatio({ width: el.width, height: el.height }); }}>{el.name}</div>
+            })}
+          </div>
+        )}
+        {watch("ad_type")?.id &&
+          (watch("ad_type")?.id == "Banners"
+            ? banners?.length < 2
+            : banners?.length == 0) && (
+            <Box
+              sx={{
+                backgroundColor: (theme) =>
+                  theme.palette.mode === "light"
+                    ? lighten(theme.palette.background.default, 0.4)
+                    : lighten(theme.palette.background.default, 0.02),
+              }}
+              component="label"
+              htmlFor="button-file"
+              className="mt-5 productImageUpload flex items-center justify-center relative 
              min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
              shadow hover:shadow-lg"
-          >
-            <input
-              accept={
-                watch("ad_type")?.id !== "Video"
-                  ? "image/*"
-                  : "video/mp4,video/x-m4v,video/*"
-              }
-              className="hidden"
-              id="button-file"
-              type="file"
-              onChange={handleFileChange}
-            />
-            <FuseSvgIcon size={32} color="action">
-              heroicons-outline:upload
-            </FuseSvgIcon>
-          </Box>
+            >
+              <input
+                onClick={(e) => e.target.value = null}
+                accept={
+                  watch("ad_type")?.id !== "Video"
+                    ? "image/*"
+                    : "video/mp4,video/x-m4v,video/*"
+                }
+                className="hidden"
+                id="button-file"
+                type="file"
+                onChange={handleFileChange}
+              />
+              <FuseSvgIcon size={32} color="action">
+                heroicons-outline:upload
+              </FuseSvgIcon>
+            </Box>
+          )}
+
+        <div>
+          {banners?.length > 0 &&
+            (watch("ad_type")?.id == "Video" ? (
+              <div className="w-[400px] h-[250px]">
+                {croppedImg?.[0]?.primary_key ? (
+                  <img
+                    src={croppedImg?.[0]?.thumbnail}
+                    className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
+                    alt="video thumbnail"
+                  />
+                ) : (
+                  <VideoThumbnail
+                    videoUrl={URL.createObjectURL(banners?.[0]?.url)}
+                    thumbnailHandler={(thumbnail) => {
+                      fetch(thumbnail)
+                        .then((res) => res.blob())
+                        .then((blob) => {
+                          const file = new File([blob], "File name", {
+                            type: "image/png",
+                          });
+                          setValue("ad_video_thumbnail", file);
+                        });
+                    }}
+                    snapshotAtTime={6}
+                  />
+                )}
+              </div>
+            ) : watch("ad_type")?.id == "Banner" ? (
+              <>
+                {croppedImg?.length > 0 ? (
+                  croppedImg?.map((item, index) => {
+                    return (
+                      <div>
+                        <img
+                          key={index}
+                          src={
+                            item?.primary_key
+                              ? item?.url
+                              : URL.createObjectURL(item?.url)
+                          }
+                          className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
+                        />
+                        <Button
+                          variant="contained"
+                          className="mr-4 mt-8 primary-color"
+
+                          onClick={() => handleRemoveMedia(item, index)}
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <>
+
+                    <Cropper
+                      ref={cropperRef}
+                      src={
+                        banners?.[0]?.primary_key
+                          ? banners?.[0]?.url
+                          : URL.createObjectURL(banners?.[0]?.url)
+                      }
+                      style={{ height: 400, width: "100%" }}
+                      aspectRatio={"2:2"}
+                      initialAspectRatio={'2:2'}
+                      guides={true}
+                      scale={1}
+                      viewMode={2}
+                      crop={crop}
+                    />
+                    {/* <div className="mt-4">
+                    <Typography>Select Aspect Ratio:</Typography>
+                    <div className="flex gap-3 my-4">
+                      {aspectRatios?.map((ratio, index) => (
+                        <Typography
+                          className={clsx(
+                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                            selectedAspectRatio == ratio?.width / ratio?.height
+                              ? "bg-[#595959] text-white"
+                              : ""
+                          )}
+                          key={index}
+                          onClick={() => selectAspectRatio(ratio)}
+                        >
+                          {ratio?.name}
+                        </Typography>
+                      ))}
+                    </div>
+                  </div> */}
+                    <Button
+                      variant="contained"
+                      className="mr-4 mt-8"
+                      color="secondary"
+                      onClick={() => onCrop("single")}
+                    >
+                      Crop
+                    </Button>
+
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="grid sm:grid-cols-2 gap-10">
+                  {croppedImg?.length > 0 &&
+                    croppedImg?.map((item, index) => {
+                      return (
+                        <div>
+                          <img
+                            key={index}
+                            src={
+                              item?.primary_key
+                                ? item?.url
+                                : URL.createObjectURL(item?.url)
+                            }
+                            className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4 my-4"
+                          />
+                          <Button
+                            variant="contained"
+                            className="mr-4 mt-8"
+                            color="secondary"
+                            onClick={() => handleRemoveMedia(item, index)}
+                          >
+                            Remove
+                          </Button>
+                        </div>
+                      );
+                    })}
+                </div>
+                {singleBanner?.length > 0 && (
+                  <>
+                    {console.log(selectedAspectRatio, 'selectedAspectRatio')}
+                    <Cropper
+                      ref={cropperRef1}
+                      src={
+                        singleBanner?.[0]?.url &&
+                        URL.createObjectURL(singleBanner?.[0]?.url)
+                      }
+                      style={{ height: 450, width: "100%" }}
+                      /*   aspectRatio={"2:2"}
+                        initialAspectRatio={'2:2'} */
+                      guides={true}
+                      cropBoxResizable={false}
+                      aspectRatio={selectedAspectRatio.width / selectedAspectRatio.height} // Adjust the ratio as needed
+                      autoCropArea={1}
+                      dragMode="move"
+                      scalable={true}
+                      cropBoxMovable={true}
+                      crop={crop}
+                    />
+
+                    <Button
+                      variant="contained"
+                      className="mr-4 mt-8"
+                      color="secondary"
+                      onClick={() => onCrop("multi")}
+                    >
+                      Crop
+                    </Button>
+                    <Button
+                      variant="contained"
+                      className="mr-4 mt-8 primary-color"
+
+                      onClick={() => handleRemoveMedia(singleBanner?.[0], 0)}
+                    >
+                      Remove
+                    </Button>
+                  </>
+                )}
+              </>
+            ))}
+        </div>
+
+        {errors?.banners && (
+          <Typography className="mt-2 text-sm text-red-600">
+            {errors?.banners?.message}
+          </Typography>
         )}
 
-      <div>
-        {banners?.length > 0 &&
-          (watch("ad_type")?.id == "Video" ? (
-            <div className="w-[400px] h-[250px]">
-              {croppedImg?.[0]?.primary_key ? (
-                <img
-                  src={croppedImg?.[0]?.thumbnail}
-                  className="h-auto  w-auto rounded-md ml-4"
-                  alt="video thumbnail"
-                />
-              ) : (
-                <VideoThumbnail
-                  videoUrl={URL.createObjectURL(banners?.[0]?.url)}
-                  thumbnailHandler={(thumbnail) => {
-                    fetch(thumbnail)
-                      .then((res) => res.blob())
-                      .then((blob) => {
-                        const file = new File([blob], "File name", {
-                          type: "image/png",
-                        });
-                        setValue("ad_video_thumbnail", file);
-                      });
-                  }}
-                  snapshotAtTime={6}
-                />
-              )}
-            </div>
-          ) : watch("ad_type")?.id == "Banner" ? (
-            <>
-              {croppedImg?.length > 0 ? (
-                croppedImg?.map((item, index) => {
-                  return (
-                    <div>
-                      <img
-                        key={index}
-                        src={
-                          item?.primary_key
-                            ? item?.url
-                            : URL.createObjectURL(item?.url)
-                        }
-                        className="h-auto  w-auto rounded-md ml-4"
-                      />
-                      <Button
-                        variant="contained"
-                        className="mr-4 mt-8 primary-color"
-                        
-                        onClick={() => handleRemoveMedia(item, index)}
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                  );
-                })
-              ) : (
-                <>
-                  <Cropper
-                    ref={cropperRef}
-                    src={
-                      banners?.[0]?.primary_key
-                        ? banners?.[0]?.url
-                        : URL.createObjectURL(banners?.[0]?.url)
-                    }
-                    style={{ height: 400, width: "100%" }}
-                    //aspectRatio={selectedAspectRatio}
-                    initialAspectRatio={selectedAspectRatio}
-                    guides={true}
-                    scale={1}
-                    viewMode={2}
-                    crop={crop}
-                  />
-                  {/* <div className="mt-4">
-                    <Typography>Select Aspect Ratio:</Typography>
-                    <div className="flex gap-3 my-4">
-                      {aspectRatios?.map((ratio, index) => (
-                        <Typography
-                          className={clsx(
-                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
-                            selectedAspectRatio == ratio?.width / ratio?.height
-                              ? "bg-[#595959] text-white"
-                              : ""
-                          )}
-                          key={index}
-                          onClick={() => selectAspectRatio(ratio)}
-                        >
-                          {ratio?.name}
-                        </Typography>
-                      ))}
-                    </div>
-                  </div> */}
-                  <Button
-                    variant="contained"
-                    className="mr-4 mt-8"
-                    color="secondary"
-                    onClick={() => onCrop("single")}
-                  >
-                    Crop
-                  </Button>
-                </>
-              )}
-            </>
-          ) : (
-            <>
-              {croppedImg?.length > 0 &&
-                croppedImg?.map((item, index) => {
-                  return (
-                    <div>
-                      <img
-                        key={index}
-                        src={
-                          item?.primary_key
-                            ? item?.url
-                            : URL.createObjectURL(item?.url)
-                        }
-                        className="h-auto w-auto rounded-md ml-4 my-4"
-                      />
-                      <Button
-                        variant="contained"
-                        className="mr-4 mt-8"
-                        color="secondary"
-                        onClick={() => handleRemoveMedia(item, index)}
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                  );
-                })}
-              {singleBanner?.length > 0 && (
-                <>
-                  <Cropper
-                    ref={cropperRef1}
-                    src={
-                      singleBanner?.[0]?.url &&
-                      URL.createObjectURL(singleBanner?.[0]?.url)
-                    }
-                    style={{ height: 400, width: "100%" }}
-                    //aspectRatio={selectedAspectRatio}
-                    guides={true}
-                    scale={1}
-                    viewMode={2}
-                    crop={crop}
-                    disabled={true}
-                    cropBoxResizable={croppedImg?.length > 0 ? false : true}
-                  />
-                  {/* <div className="mt-4">
-                    <Typography>Select Aspect Ratio:</Typography>
-                    <div className="flex gap-3 my-4">
-                      {aspectRatios?.map((ratio, index) => (
-                        <Typography
-                          className={clsx(
-                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
-                            selectedAspectRatio == ratio?.width / ratio?.height
-                              ? "bg-[#595959] text-white"
-                              : ""
-                          )}
-                          key={index}
-                          onClick={() => selectAspectRatio(ratio)}
-                        >
-                          {ratio?.name}
-                        </Typography>
-                      ))}
-                    </div>
-                  </div> */}
-                  <Button
-                    variant="contained"
-                    className="mr-4 mt-8"
-                    color="secondary"
-                    onClick={() => onCrop("multi")}
-                  >
-                    Crop
-                  </Button>
-                </>
-              )}
-            </>
-          ))}
       </div>
-
-      {errors?.banners && (
-        <Typography className="mt-2 text-sm text-red-600">
-          {errors?.banners?.message}
-        </Typography>
-      )}
     </React.Fragment>
   );
 }

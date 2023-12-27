@@ -8,7 +8,7 @@ function CommonFormHeader(props) {
   return (
     <div
       className="flex items-center justify-between flex-1 w-full space-y-8 sm:space-y-0 
-          py-32 px-24 md:px-32"
+          py-32 "
     >
       <div className="flex flex-col items-start max-w-full">
         {props?.redirectUrl || props?.navigateBack ? (

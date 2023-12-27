@@ -385,6 +385,10 @@ function FuseSearch(props) {
                     inputProps={{
                       placeholder: props.placeholder,
                       value: state.searchText,
+                      type:"text",
+                      autoComplete:false,
+                      autoFocus:false,
+                      autosuggestProps:false,
                       onChange: handleChange,
                       style: {
                         color: 'white',

@@ -9,18 +9,18 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         }
       };
     
-    
+   
     return (
         <div className="mt-10">
-            <div className="text-sm flex items-center gap-5 mt-2">
+            <div className="font-600 text-18 flex items-center gap-5">
                 Additional Target
                 <Tooltip>
                     <InfoOutlinedIcon />
                 </Tooltip>
             </div>
-            <div className="font-semibold">Choose any of the 1 action</div>
-            <div className="grid grid-cols-2">
-                <FormControl>
+            <div className="font-semibold py-6">Choose any of the 1 action</div>
+            <div className=" mt-10">
+                <FormControl className="w-full">
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
                         name="radio-buttons-group"
@@ -28,6 +28,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                         onChange={(e) => getActionOneRate(e.target.value)}
                         value={watch("action_one.type")}
                     >
+                        
                         <FormControlLabel
                             value="install_app"
                             control={<Radio />}

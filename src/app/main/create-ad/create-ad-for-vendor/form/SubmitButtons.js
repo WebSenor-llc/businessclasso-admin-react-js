@@ -1,48 +1,80 @@
-import { Button } from "@mui/material"
+import { Button, TextField, Typography } from "@mui/material"
+import { Controller } from "react-hook-form"
 
-function SubmitButtons({ activeStep, handleBack }) {
+function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
+   
     return (
-        <div className="mt-5 flex gap-10 justify-end">
-            {activeStep !== 0 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    onClick={handleBack}
-                >
-                    Back
-                </Button>
-            ) : null}
-            {activeStep !== 4 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    type="submit"
-                >
-                    Next
-                </Button>
-            ) : null}
+        <div className="grid sm:grid-cols-2">
+            <div className="grid sm:grid-cols-3 gap-2">
+                {watch("ad_type")?.id !== "" &&
+                    <>
+                        <div className="flex items-center">
+                            <div className="block text-center">
 
-            {activeStep == 4 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    type="submit"
-                    name="draft"
-                >
-                    Save as Draft
-                </Button>
-            ) : null}
+                                <Typography className="text-md">
+                                    {watch("total_budget")}
+                                </Typography>
+                                <Typography className=" ">
+                                    <span className="font-600">Total Budget(excluding tax):</span>
+                                </Typography>
+                            </div>
+                        </div>
+                        <div className="flex items-center">
+                            <div className="block text-center">
 
-            {activeStep == 4 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    type="submit"
-                    name="upload"
-                >
-                    Upload Ad
-                </Button>
-            ) : null}
+                                <Typography className="text-md">
+                                    {watch('user_view_limit') != 0 || watch("user_view_limit") != ''?watch('user_view_limit'):watch("viewers")}
+                                </Typography>
+                                <Typography className=" ">
+                                    <span className="font-600">Available Audience:</span>
+                                </Typography>
+                            </div>
+                        </div>
+                    </>}
+            </div>
+
+            <div className="mt-5 flex gap-10 justify-end">
+                {activeStep !== 0 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                ) : null}
+                {activeStep !== 4 && watch("viewers") !== 0 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        type="submit"
+                    >
+                        Next
+                    </Button>
+                ) : null}
+
+                {activeStep == 4 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        type="submit"
+                        name="draft"
+                    >
+                        Save as Draft
+                    </Button>
+                ) : null}
+
+                {activeStep == 4 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        type="submit"
+                        name="upload"
+                    >
+                        Upload Ad
+                    </Button>
+                ) : null}
+            </div>
         </div>
     )
 }

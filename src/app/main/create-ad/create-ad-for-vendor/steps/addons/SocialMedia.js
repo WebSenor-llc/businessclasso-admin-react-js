@@ -13,17 +13,16 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
         }
       };
     
-    
     return (
         <div className="mt-10">
-            <div className="text-sm flex items-center gap-5 mt-2">
+            <div className="font-600 text-18 flex items-center gap-5">
                 Follow on social media
                 <Tooltip>
                     <InfoOutlinedIcon />
                 </Tooltip>
             </div>
-            <div className="font-semibold">Choose any of the 2 actions</div>
-            <div className="grid gap-4">
+            <div className="font-semibold my-6">Choose any of the 2 actions</div>
+            <div className="grid gap-4 mt-10">
                 <FormControl>
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
@@ -282,7 +281,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                     </div>
                 </div>
             )}
-
+{console.log(errors)}
             {/* action three --> */}
             {watch("action_three.type") && (
                 <div className="mt-5">

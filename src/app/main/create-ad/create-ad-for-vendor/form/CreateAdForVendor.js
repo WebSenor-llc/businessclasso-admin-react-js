@@ -105,10 +105,10 @@ function CreateAdForVendor() {
       .catch((error) => console.log(error));
   };
 
-  const getVendorData = () => {
-    setLoading(true);
+  const getVendorData = (name) => {
+   // setLoading(true);
     apiService
-      .getVendorList()
+      .getVendorList(name)
       .then((res) => {
         if (res?.data?.code == 200) {
           const temp = [];
@@ -194,7 +194,7 @@ function CreateAdForVendor() {
   };
 
   useEffect(() => {
-    getVendorData();
+    
     if (vendor_ad_id) {
       getAdvertisementDetails();
     }
@@ -310,7 +310,7 @@ function CreateAdForVendor() {
     <FuseNoDataFound title="Data" />
   ) : (
     <React.Fragment>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className="px-16">
         <FusePageCarded
           header={
             <CommonFormHeader hideSaveButton={true} title={"Advertisement"} />
@@ -319,8 +319,9 @@ function CreateAdForVendor() {
             loading ? (
               <FuseLoading />
             ) : (
-              <div className="p-16 sm:p-24 min-h-[80vh]">
-                <div className="p-24 h-full overflow-y-auto">
+              <>
+              <div className="p-16 sm:p-24 ">
+                <div className="p-24 ">
                   <Stepper
                     activeStep={activeStep}
                     style={{ marginBottom: "20px" }}
@@ -371,7 +372,7 @@ function CreateAdForVendor() {
                     })}
                   </Stepper>
 
-                  <div className="max-w-3xl mt-5">
+                  <div className="w-full mt-5  rounded px-16 bg-white overflow-y-scroll">
                     {activeStep == 0 && (
                       <BasicInformation
                         control={control}
@@ -381,6 +382,7 @@ function CreateAdForVendor() {
                         banners={banners}
                         setBanners={setBanners}
                         watch={watch}
+                        getVendorData={getVendorData}
                         getAudience={getAudience}
                         croppedImg={croppedImg}
                         setCroppedImg={setCroppedImg}
@@ -423,12 +425,20 @@ function CreateAdForVendor() {
                     {activeStep == 4 && <Preview watch={watch} />}
                   </div>
 
-                  <SubmitButtons
-                    activeStep={activeStep}
-                    handleBack={handleBack}
-                  />
+               
                 </div>
+                
               </div>
+              <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white border border-red-500" style={{zIndex:10000}}>
+              <SubmitButtons
+                  activeStep={activeStep}
+                  handleBack={handleBack}
+                  watch={watch}
+                  errors={errors}
+                  control={control}
+                />
+              </div>
+              </>
             )
           }
         />

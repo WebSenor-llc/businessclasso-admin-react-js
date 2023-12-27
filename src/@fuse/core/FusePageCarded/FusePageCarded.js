@@ -199,9 +199,10 @@ const FusePageCarded = forwardRef((props, ref) => {
       />
       <Root
         className={clsx(
-          'FusePageCarded-root',
+          'FusePageCarded-root px-24 h-full',
           `FusePageCarded-scroll-${props.scroll}`,
           props.className
+
         )}
         ref={rootRef}
         scroll={props.scroll}
@@ -210,7 +211,7 @@ const FusePageCarded = forwardRef((props, ref) => {
       >
         {props.header && <FusePageCardedHeader header={props.header} />}
 
-        <div className="flex flex-auto flex-col container z-10 h-full shadow-1 rounded-t-16 relative overflow-hidden">
+        <div className="flex flex-auto flex-col container z-10 h-[100vh] border border-gray-300 pb-16  rounded-t-16 mx-40 relative overflow-hidden">
           {/* <div className="FusePageCarded-wrapper mx-24"> */}
             {props.leftSidebarContent && (
               <FusePageCardedSidebar
@@ -229,7 +230,7 @@ const FusePageCarded = forwardRef((props, ref) => {
               enable={props.scroll === 'content'}
             >
               {props.content && (
-                <div className={clsx('FusePageCarded-content px-10')}>{props.content}</div>
+                <div className={clsx('FusePageCarded-content px-10 ')}>{props.content}</div>
               )}
             </FuseScrollbars>
             {props.rightSidebarContent && (

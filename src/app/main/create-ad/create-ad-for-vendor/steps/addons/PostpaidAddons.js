@@ -13,7 +13,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-semibold">Postpaid Addon</div>
+                <div className="font-600 text-18 flex items-center gap-5">Postpaid Addon</div>
                 {watch("view_ad.primary_key") && (
                     <div>
                         <Button

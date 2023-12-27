@@ -1,13 +1,15 @@
-import { Button, FormControl, FormControlLabel, Radio, RadioGroup, Tooltip, Typography } from "@mui/material";
+import { Button, Card, CardContent, FormControl, FormControlLabel, Radio, RadioGroup, Tooltip, Typography } from "@mui/material";
 import CallIcon from "@mui/icons-material/Call";
 import ChatIcon from "@mui/icons-material/Chat";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
     return (
-        <div className="mt-10">
-            <div className="flex justify-between">
-                <div className="font-semibold flex items-center gap-5">
+        <div className="my-16 ">
+           <Card>
+            <CardContent>
+            <div className="flex justify-between mt-4">
+                <div className="font-600 text-18 flex items-center gap-5">
                     Enable call/chat
                     <Tooltip>
                         <InfoOutlinedIcon />
@@ -28,7 +30,7 @@ function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
                     </div>
                 )}
             </div>
-            <div className="font-medium my-2">
+            <div className="font-medium my-8 text-gray-500 text-sm">
                 Choose one option support for free
             </div>
             <FormControl>
@@ -65,6 +67,8 @@ function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
                     />
                 </RadioGroup>
             </FormControl>
+            </CardContent>
+           </Card>
         </div>
     )
 }
