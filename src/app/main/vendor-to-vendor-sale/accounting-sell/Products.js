@@ -139,6 +139,15 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
         setValue("products", updatedProducts)
     }
 
+    function handleCashbackTypeChange(newValue, index) {
+        const updatedProducts = [...products]
+        const productToUpdate = updatedProducts?.[index]
+        productToUpdate.cashback_type = newValue
+        productToUpdate.cashback = ''
+        setProducts(updatedProducts)
+        setValue("products", updatedProducts)
+    }
+
     return (
         <div className="mt-20 grid gap-10">
             <Typography className="text-lg font-medium">Added Items</Typography>
@@ -201,6 +210,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     <td className="border p-[10px]" align="center">
                                         <div className="flex justify-center gap-5 items-center">
                                             <button
+                                                type="button"
                                                 className="disabled:opacity-30"
                                                 disabled={product?.qty == 1}
                                                 onClick={() => handleChangeQty("decrement", index)}
@@ -217,6 +227,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                                 value={product?.qty}
                                             />
                                             <button
+                                                type="button"
                                                 className="disabled:opacity-30"
                                                 disabled={'available_qty' in product && product?.qty == product?.available_qty}
                                                 onClick={() => handleChangeQty("increment", index)}
@@ -293,9 +304,18 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                         )}
                                     </td>
                                     <td className="border p-10" align="center">
-                                        <Typography>
-                                            {product?.cashback_type}
-                                        </Typography>
+                                        <select
+                                            className="p-[5px] text-[14px]"
+                                            value={product?.cashback_type}
+                                            onChange={(e) => handleCashbackTypeChange(e.target.value, index)}
+                                        >
+                                            <option value="Fixed">
+                                                Fixed
+                                            </option>
+                                            <option value="Percent">
+                                                In Percent
+                                            </option>
+                                        </select>
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>{product?.amount}</Typography>

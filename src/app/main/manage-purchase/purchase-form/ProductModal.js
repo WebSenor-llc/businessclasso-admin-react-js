@@ -443,31 +443,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                         )}
                     />
 
-                    <Controller
-                        name={`expiry_date`}
-                        control={control}
-                        defaultValue=""
-                        render={({ field }) => (
-                            <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                    <DatePicker
-                                        {...field}
-                                        className="w-full"
-                                        format="DD-MM-YYYY"
-                                        label="Expiry Date (Optional)"
-                                        minDate={dayjs()}
-                                        slotProps={{
-                                            textField: {
-                                                error: errors?.expiry_date || "",
-                                                helperText: errors?.expiry_date?.message || "",
-                                            },
-                                        }}
-                                    />
-                                </DemoContainer>
-                            </LocalizationProvider>
-                        )}
-                    />
-
                     {watch(`barcode_no`) ? (
                         <Controller
                             name={`barcode_no`}
@@ -517,6 +492,61 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                             )}
                         </div>
                     )}
+
+                    <Controller
+                        name="hsn_code"
+                        defaultValue=""
+                        control={control}
+                        render={({ field: { onChange, value } }) => (
+                            <Autocomplete
+                                loading={hsnCodeLoading}
+                                options={hsnCodeOptions}
+                                onChange={(event, item) => {
+                                    onChange(item)
+                                }}
+                                value={value}
+                                onInputChange={(event, newInputValue) => {
+                                    setHsnCodeLoading(true)
+                                    searchHsnCode(newInputValue)
+                                }}
+                                className="w-full mx-4 mt-8 mb-16"
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label={"Search HSN Code (Optional"}
+                                        fullWidth
+                                        error={!!errors?.hsn_code?.id}
+                                        helperText={errors?.hsn_code?.id ? errors?.hsn_code?.id?.message : null}
+                                    />
+                                )}
+                            />
+                        )}
+                    />
+
+                    <Controller
+                        name={`expiry_date`}
+                        control={control}
+                        defaultValue=""
+                        render={({ field }) => (
+                            <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                    <DatePicker
+                                        {...field}
+                                        className="w-full"
+                                        format="DD-MM-YYYY"
+                                        label="Expiry Date (Optional)"
+                                        minDate={dayjs()}
+                                        slotProps={{
+                                            textField: {
+                                                error: errors?.expiry_date || "",
+                                                helperText: errors?.expiry_date?.message || "",
+                                            },
+                                        }}
+                                    />
+                                </DemoContainer>
+                            </LocalizationProvider>
+                        )}
+                    />
                 </div>
                 <Typography className="my-10 font-medium">
                     Product Placing Position In Stock
@@ -598,36 +628,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 variant="outlined"
                                 error={Boolean(errors?.box_no)}
                                 helperText={errors?.box_no?.message}
-                            />
-                        )}
-                    />
-
-                    <Controller
-                        name="hsn_code"
-                        defaultValue=""
-                        control={control}
-                        render={({ field: { onChange, value } }) => (
-                            <Autocomplete
-                                loading={hsnCodeLoading}
-                                options={hsnCodeOptions}
-                                onChange={(event, item) => {
-                                    onChange(item)
-                                }}
-                                value={value}
-                                onInputChange={(event, newInputValue) => {
-                                    setHsnCodeLoading(true)
-                                    searchHsnCode(newInputValue)
-                                }}
-                                className="w-full mx-4 mt-8 mb-16"
-                                renderInput={(params) => (
-                                    <TextField
-                                        {...params}
-                                        label={"Search HSN Code (Optional"}
-                                        fullWidth
-                                        error={!!errors?.hsn_code?.id}
-                                        helperText={errors?.hsn_code?.id ? errors?.hsn_code?.id?.message : null}
-                                    />
-                                )}
                             />
                         )}
                     />

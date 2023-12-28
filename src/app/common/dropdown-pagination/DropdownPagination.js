@@ -1,8 +1,10 @@
 import { Autocomplete, CircularProgress, TextField } from "@mui/material";
+import store from "app/store/index";
 import React, { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 
 function DropdownPagination(props) {
+    const { user } = store.getState()
     const [page, setPage] = useState(1);
     const [totalPage, setTotalPage] = useState(0)
     const [options, setOptions] = useState([]);
@@ -16,8 +18,10 @@ function DropdownPagination(props) {
             query += 'item_type=Service'
         } else if (props?.productCategory) {
             query += 'item_type=Product'
-        } else if (props?.resource == 'get-all-expenses' || props?.resource == 'product') {
+        } else if (props?.resource == 'get-all-expenses') {
             query += `item_type=${props?.item_type}`
+        } else if (props?.resource == 'product') {
+            query += `store_id=${user?.data?.selected_store?.id}&item_type=${props?.item_type}`
         }
         apiService.getDropdownDataWithPagination(props?.resource + query, searchQuery)
             .then(res => {
