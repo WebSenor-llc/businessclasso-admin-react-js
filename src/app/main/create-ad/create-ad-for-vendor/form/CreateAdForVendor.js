@@ -72,6 +72,7 @@ function CreateAdForVendor() {
     handleSubmit,
     setValue,
     control,
+    getValues,
     watch,
     setError,
     formState: { errors },
@@ -80,7 +81,6 @@ function CreateAdForVendor() {
     defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForVendorSchema),
   });
-
   const handleNext = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
     setValue("active_step", activeStep + 1);
@@ -372,7 +372,7 @@ function CreateAdForVendor() {
                     })}
                   </Stepper>
 
-                  <div className="w-full mt-5  rounded px-16 bg-white overflow-y-scroll">
+                  <div className="w-full mt-5  rounded px-16  overflow-y-scroll">
                     {activeStep == 0 && (
                       <BasicInformation
                         control={control}
@@ -429,7 +429,7 @@ function CreateAdForVendor() {
                 </div>
                 
               </div>
-              <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white border border-red-500" style={{zIndex:10000}}>
+              <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{zIndex:10000}}>
               <SubmitButtons
                   activeStep={activeStep}
                   handleBack={handleBack}

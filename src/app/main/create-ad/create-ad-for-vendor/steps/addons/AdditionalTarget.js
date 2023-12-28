@@ -5,11 +5,11 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-   
+    };
+
+
     return (
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
@@ -28,7 +28,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                         onChange={(e) => getActionOneRate(e.target.value)}
                         value={watch("action_one.type")}
                     >
-                        
+
                         <FormControlLabel
                             value="install_app"
                             control={<Radio />}
@@ -222,7 +222,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 />
                             )}
                         />
-
+                        {console.log(watch("action_one.type"))}
                         <Controller
                             name="action_one.link"
                             defaultValue=""
@@ -231,7 +231,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Add Link"
+                                    label={watch("action_one.type") && watch("action_one.type") === "install_app" ? "Add Android Link" : "Add Link"}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.action_one?.link || ""}
@@ -239,6 +239,22 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 />
                             )}
                         />
+                        {watch("action_one.type") && watch("action_one.type") === "install_app" && <Controller
+                            name="action_one.link_two"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Add IOS Link"
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.action_one?.link_two || ""}
+                                    helperText={errors?.action_one?.link_two?.message || ""}
+                                />
+                            )}
+                        />}
                     </div>
                 </div>
             )}

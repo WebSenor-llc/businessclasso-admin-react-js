@@ -41,17 +41,48 @@ export const CreateAdForAdminSchema = yup.object().shape({
       })
     )
   }),
+
   action_one: yup.object().when("active_step", {
     is: 3,
     then: () =>
       yup.object().shape({
+        type: yup.string(),
         link: yup
           .string()
-          .nullable()
-          .when("_", {
-            is: (_, value) => value !== null && value !== "",
-            then: () => yup.string().url("Please enter valid link."),
+          .notRequired()
+          .when('type', {
+            is: (type, value) => type && type === 'install_app' , // Check if the link is entered
+            then: () => yup.string().notRequired()
+              .when("link", {
+                is: (link) => link !== "" && link !== null,
+                then: () => yup.string().matches(/^https:\/\/play\.google\.com\/store\/apps\//i, 'Please enter a valid link'),
+                otherwise: () => yup.string().nullable()
+              }),
+
+            otherwise: () => yup.string().when('type', {
+              is: (type) => type === 'subscribe',
+              then:()=> yup.string()
+              .when("link", {
+                is: (link) => link !== "" && link !== null,
+                then: () => yup.string().matches(/^https?:\/\/(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/, 'Please enter a valid link'),
+                otherwise: () => yup.string().nullable()
+              })
+            }), // No regex match if link is not entered
           }),
+          link_two: yup
+          .string()
+          .notRequired()
+          .when('type', {
+            is: (type, value) => type && type === 'install_app', // Check if the link is entered
+            then: () => yup.string().notRequired()
+              .when("link", {
+                is: (link) => link === "" || link === null,
+                then: () => yup.string().matches(/^https:\/\/apps\.apple\.com\//i, 'Please enter a valid link.').required('Either Android Link or IOS Link is required.'),
+                otherwise: () => yup.string().nullable()
+              }),
+            otherwise: ()=>yup.string().nullable()
+          }),
+
         admin_fee: yup
           .mixed()
           .test(
@@ -65,12 +96,32 @@ export const CreateAdForAdminSchema = yup.object().shape({
     is: 3,
     then: () =>
       yup.object().shape({
+        type: yup.string().nullable(),
         link: yup
           .string()
           .nullable()
-          .when("_", {
-            is: (_, value) => value !== null && value !== "",
-            then: () => yup.string().url("Please enter valid link."),
+          .when('type', {
+            is: (type) => type === 'follow_twitter',
+            then: () => yup
+              .string()
+              .required('Twitter Link is required')
+              .matches(
+                /http(?:s)?:\/\/(?:www\.)?twitter\.com\/([a-zA-Z0-9_]+)/,
+                "Input should always start with 'https://twitter.com/'"
+              ),
+            otherwise: () => yup
+              .string()
+              .when("type", {
+                is: (type) => type === "linkedin",
+                then: () => yup
+                  .string()
+                  .required('LinkedIn Link is required')
+                  .matches(
+                    /^https?:\/\/(www\.)?linkedin\.com\/.*$/,
+                    "Input should always start with 'https://in.linkedin.com/'"
+                  ),
+              })
+
           }),
         admin_fee: yup
           .mixed()
@@ -85,13 +136,34 @@ export const CreateAdForAdminSchema = yup.object().shape({
     is: 3,
     then: () =>
       yup.object().shape({
+        type: yup.string().nullable(),
         link: yup
           .string()
           .nullable()
-          .when("_", {
-            is: (_, value) => value !== null && value !== "",
-            then: () => yup.string().url("Please enter valid link."),
-          }),
+          .when('type', {
+            is: (type) => type === "follow_insta",
+            then: () => yup
+              .string()
+              .required('Instagram Link is required')
+              .matches(
+                /^https?:\/\/(www\.)?instagram\.com\/.*$/,
+                "Input should always start with 'https://www.instagram.com/'"
+              ),
+            otherwise: () => yup
+              .string()
+              .when("type", {
+                is: (type) => type === 'follow_fb',
+                then: () => yup
+                  .string()
+                  .required('Facebook Link is required')
+                  .matches(
+                    /^https?:\/\/(www\.)?facebook\.com\/.*$/,
+                    "Input should always start with 'https://www.facebook.com/'"
+                  )
+              })
+            ,
+          })
+        ,
         admin_fee: yup
           .mixed()
           .test(

@@ -25,6 +25,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
         }
     };
 
+
     useEffect(() => {
         let banner_rate = watch('commission');
         let total_viewers = watch('viewers');
@@ -242,141 +243,6 @@ function RepeatAds({ control, errors, setValue, watch }) {
                         }
                     </CardContent>
                 </Card>
-
-                {/*      <div className="mt-5 ">
-                <Controller
-                    name="max_day_type"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                        <FormControl>
-                            <RadioGroup
-                                {...field}
-                                aria-labelledby="demo-radio-buttons-group-label"
-                                name="radio-buttons-group"
-                                onChange={(e) => {
-                                    setValue("max_day_type", e.target.value)
-                                    setValue("total_days", 0)
-                                    setValue("ads_view_per_day", "")
-                                    setValue("end_date", "")
-                                }}
-
-                            >
-                                <div className="grid sm:grid-cols-2 w-full">
-                                    <FormControlLabel
-                                        value="input"
-                                        control={<Radio />}
-                                        label="Maximum number of View Per Day limit."
-                                    />
-                                    <FormControlLabel
-                                        value="date"
-                                        control={<Radio />}
-                                        label="Want to schedule the end date of campaign?"
-                                    /></div>
-                            </RadioGroup>
-                        </FormControl>
-                    )}
-                />
-            </div> */}
-
-                {/*  <div className="grid sm:grid-cols-2 gap-16 grid-cols-1">
-                {watch("max_day_type") == "input" && (
-                    <div className="mt-5 ">
-                        <Controller
-                            name="ads_view_per_day"
-                            defaultValue=""
-                            className="w-full "
-                            control={control}
-                            render={({ field: { onChange, value } }) => (
-                                <TextField
-
-                                    className="mx-4 w-full mt-10 mb-16"
-                                    label="Maximum number of View Per Day limit"
-                                    type="number"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
-                                    variant="outlined"
-                                    value={value}
-                                    onChange={(e) => {
-                                        onChange(e.target.value)
-                                        const total = parseInt(watch("viewers")) / parseInt(e.target.value)
-                                        setValue("total_days", Math.round(total))
-                                    }}
-                                    error={errors?.ads_view_per_day || ""}
-                                    helperText={errors?.ads_view_per_day?.message || ""}
-                                />
-                            )}
-                        />
-                    </div>
-                )}
-
-                {watch("max_day_type") == "date" && (
-                    <div className="mt-5">
-                        <Controller
-                            name="end_date"
-                            control={control}
-                            defaultValue=""
-                            render={({ field: { onChange, value } }) => (
-                                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                    <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                        <DatePicker
-                                            className="w-full"
-                                            format="DD-MM-YYYY"
-                                            label="End Date"
-                                            disablePast
-                                            value={value}
-                                            onChange={(value) => {
-                                                onChange(value)
-                                                const difference = watch("end_date")?.diff(watch("start_date"), "day")
-                                                const total_days = parseInt(watch("viewers")) / difference
-                                                setValue("total_days", Math.round(total_days))
-                                            }}
-                                            slotProps={{
-                                                textField: {
-                                                    helperText: errors?.end_date?.message || "",
-                                                    error: errors?.end_date?.message || "",
-                                                },
-                                            }}
-                                        />
-                                    </DemoContainer>
-                                </LocalizationProvider>
-                            )}
-                        />
-                    </div>
-                )}
-
-                <div className="mt-10 ">
-                    <Controller
-                        name="total_days"
-                        control={control}
-                        defaultValue=""
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                className="mx-4 w-full mt-8 mb-16"
-                                label={`Total ${watch("max_day_type") == 'input' ? " Days" : " View"}`}
-                                type="number"
-                                InputProps={{
-                                    inputProps: {
-                                        min: 0,
-                                        inputMode: 'numeric',
-                                    },
-                                    onKeyPress: handleKeyPress,
-                                }}
-                                variant="outlined"
-                                disabled
-                                error={errors?.total_days || ""}
-                                helperText={errors?.total_days?.message || ""}
-                            />
-                        )}
-                    />
-                </div>
-            </div> */}
             </div>
         </React.Fragment>
     );

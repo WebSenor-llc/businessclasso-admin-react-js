@@ -1,8 +1,8 @@
-import { Table, TableBody, TableCell, TableHead, TableRow, Typography, } from "@mui/material";
+import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography, } from "@mui/material";
 import store from "app/store/index";
 import React, { useEffect, useState } from "react";
 
-const cols = ["Action", "Budget", "Rate", "Viewers"];
+const cols = ["Action", "Budget", "Rate", "Viewers","No of View Per User Per day","Number of days"];
 
 function Preview({ watch }) {
   const { userConfig } = store.getState()
@@ -26,9 +26,12 @@ function Preview({ watch }) {
     setePostPadData(temp);
   }, [watch("action_one"), watch("action_two"), watch("action_three")]);
 
+  console.log(watch('total_budget'),watch('commission'),watch('viewers'),watch('ads_view_per_day'),watch('end_date'), watch('ads_view_per_day'))
   return (
     <React.Fragment>
-      <div className="grid sm:flex gap-10">
+      <Card className="py-16">
+        <CardContent>
+        <div className="grid sm:flex gap-10">
         <div className="rounded-md">
           {watch("ad_type")?.id == 'Video' ? (
             <video
@@ -78,8 +81,9 @@ function Preview({ watch }) {
           <TableHead>
             <TableRow>
               {cols.map((item) => (
+               // watch("showEarnCommission") ?"":item.includes("No of View Per User Per day")||item.includes("Number of days")?"" :
                 <TableCell key={item} sx={{ borderBottom: 1 }}>
-                  {item}
+                  {watch("showEarnCommission")?item:item.includes("No of View Per User Per day")||item.includes("Number of days")?"":item}
                 </TableCell>
               ))}
             </TableRow>
@@ -105,6 +109,12 @@ function Preview({ watch }) {
                   ? watch("user_view_limit")
                   : watch("viewers")}
               </TableCell>
+            {watch("showEarnCommission")&&  <TableCell align="left">
+                {watch('view_limit')}
+              </TableCell>}
+            {watch("showEarnCommission")&&  <TableCell align="left">
+                {watch('ads_view_per_day')?watch('ads_view_per_day'):watch('end_date') ?dayjs(watch('end_date'),'DD-MM-YYYY').diff(dayjs(watch('start_date'),'DD-MM-YYYY'), 'day')+2:''}
+              </TableCell>}
             </TableRow>
 
             {postpaidData?.length > 0 &&
@@ -220,6 +230,8 @@ function Preview({ watch }) {
           </TableBody>
         </Table>
       </div>
+        </CardContent>
+      </Card>
     </React.Fragment>
   );
 }

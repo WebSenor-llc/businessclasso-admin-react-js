@@ -3,6 +3,8 @@ import {
   Autocomplete,
   Box,
   Button,
+  Card,
+  CardContent,
   FormControl,
   FormControlLabel,
   FormLabel,
@@ -143,7 +145,7 @@ function BasicInformation({
           } else {
             // let temp = { ...banners }
             // temp.url = file
-            let temp = [{url: file}];
+            let temp = [{ url: file }];
             setBanners(temp);
             setValue("banners", temp);
             let videoRes = [
@@ -172,7 +174,7 @@ function BasicInformation({
       setShowDeleteModal(true);
       setModalData({ data: item, type: "media" });
     } else {
-      const updated = croppedImg?.filter( (el,index) => index != key);
+      const updated = croppedImg?.filter((el, index) => index != key);
       setBanners(updated);
       setCroppedImg(updated);
       setSingleBanner([]);
@@ -247,14 +249,14 @@ function BasicInformation({
     } else {
       newImg = cropper?.getCroppedCanvas()?.toDataURL();
     }
-    
-    fetch(newImg).then((res)=> res.blob()).then((blob) => {
+
+    fetch(newImg).then((res) => res.blob()).then((blob) => {
       newImg = new File([blob], "File name", {
         type: "image/png",
       });
-      setCroppedImg([...croppedImg, {url: newImg}]);
-      setBanners([...croppedImg, {url: newImg}]);
-      setValue('banners', [...croppedImg, {url: newImg}]);
+      setCroppedImg([...croppedImg, { url: newImg }]);
+      setBanners([...croppedImg, { url: newImg }]);
+      setValue('banners', [...croppedImg, { url: newImg }]);
     });
     if (croppedImg?.length == 0) {
       setBannerStyles(imgRes);
@@ -282,6 +284,8 @@ function BasicInformation({
         }
       />
 
+     <Card className="py-16">
+      <CardContent>
       <div className="grid gap-10 lg:grid-cols-2">
         <Controller
           name="ad_for"
@@ -325,7 +329,7 @@ function BasicInformation({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="Ad Type"
+                    label="Ad Type*"
                     error={errors?.ad_type || ""}
                     helperText={errors?.ad_type?.id?.message || ""}
                   />
@@ -445,7 +449,7 @@ function BasicInformation({
             <TextField
               {...field}
               className="mx-4 mt-8 mb-16"
-              label="Campaign Name"
+              label="Campaign Name*"
               type="text"
               variant="outlined"
               error={errors?.campaign_name || ""}
@@ -516,7 +520,7 @@ function BasicInformation({
           </FormControl>
         </div>
       )} */}
-
+      {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Image</Typography>}
       {watch("ad_type")?.id &&
         (watch("ad_type")?.id == "Banners"
           ? (banners?.length < 2)
@@ -555,22 +559,22 @@ function BasicInformation({
         {banners?.length > 0 &&
           (watch("ad_type")?.id == "Video" ? (
             <div className="w-[400px] h-[250px]">
-            {croppedImg?.[0]?.primary_key ? 
-              <img src={croppedImg?.[0]?.thumbnail} className="h-auto  w-auto rounded-md ml-4" alt="video thumbnail" /> :
-              <VideoThumbnail
-                videoUrl={URL.createObjectURL(banners?.[0]?.url)}
-                thumbnailHandler={(thumbnail) => {
-                  fetch(thumbnail)
-                    .then((res) => res.blob())
-                    .then((blob) => {
-                      const file = new File([blob], "File name", {
-                        type: "image/png",
+              {croppedImg?.[0]?.primary_key ?
+                <img src={croppedImg?.[0]?.thumbnail} className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4" alt="video thumbnail" /> :
+                <VideoThumbnail
+                  videoUrl={URL.createObjectURL(banners?.[0]?.url)}
+                  thumbnailHandler={(thumbnail) => {
+                    fetch(thumbnail)
+                      .then((res) => res.blob())
+                      .then((blob) => {
+                        const file = new File([blob], "File name", {
+                          type: "image/png",
+                        });
+                        setValue("ad_video_thumbnail", file);
                       });
-                      setValue("ad_video_thumbnail", file);
-                    });
-                }}
-                snapshotAtTime={6}
-              />}
+                  }}
+                  snapshotAtTime={6}
+                />}
             </div>
           ) : watch("ad_type")?.id == "Banner" ? (
             <>
@@ -581,7 +585,7 @@ function BasicInformation({
                       <img
                         key={index}
                         src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
-                        className="h-auto  w-auto rounded-md ml-4"
+                        className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
                       />
                       <Button
                         variant="contained"
@@ -664,7 +668,7 @@ function BasicInformation({
                 <>
                   <Cropper
                     ref={cropperRef1}
-                    src={singleBanner?.[0]?.url&& URL.createObjectURL(singleBanner?.[0]?.url)}
+                    src={singleBanner?.[0]?.url && URL.createObjectURL(singleBanner?.[0]?.url)}
                     style={{ height: 400, width: "100%" }}
                     //aspectRatio={selectedAspectRatio}
                     guides={true}
@@ -711,6 +715,8 @@ function BasicInformation({
           {errors?.banners?.message}
         </Typography>
       )}
+      </CardContent>
+     </Card>
     </React.Fragment>
   );
 }

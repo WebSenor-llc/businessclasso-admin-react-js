@@ -9,21 +9,21 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+    console.log(errors)
     return (
         <div className="mt-10">
-            <div className="text-sm flex items-center gap-5 mt-2">
+            <div className="font-600 text-18 flex items-center gap-5">
                 Follow on social media
                 <Tooltip>
                     <InfoOutlinedIcon />
                 </Tooltip>
             </div>
-            <div className="font-semibold">Choose any of the 2 actions</div>
-            <div className="grid gap-4">
+            <div className="font-semibold my-6">Choose any of the 2 actions</div>
+            <div className="grid gap-4 mt-10">
                 <FormControl>
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
@@ -45,7 +45,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             }
                         />
                         <FormControlLabel
-                            value="follow_linkedin"
+                            value="linkedin"
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
@@ -95,16 +95,17 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
 
             {/* action two --> */}
             {watch("action_two.type") && (
-                <div className="mt-5">
+                <div className="mt-10">
                     <div className="flex items-center justify-between">
+                        
                         <div className="font-medium mb-4">
-                            Rate : ₹ {watch("action_two.rate") || 0}
+                        {watch("action_two.type").includes('follow_twitter')?"Follow Twitter":"Follow LinkedIn"}  Rate : ₹ {watch("action_two.rate") || 0}
                         </div>
                         {watch("action_two.primary_key") && (
                             <div>
                                 <Button
                                     variant="contained"
-                                    className="primary-color"
+                                    color="secondary"
                                     onClick={() => {
                                         setModalData({
                                             data: watch("action_two"),
@@ -130,11 +131,11 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Quantity"
                                     type="number"
                                     // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
+                                        //     inputProps: {
+                                            //         min: 0,
+                                            //         inputMode: 'numeric',
+                                        //     },
+                                        //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
                                     onChange={(e) => {
@@ -160,11 +161,11 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Rate"
                                     type="number"
                                     // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
+                                        //     inputProps: {
+                                            //         min: 0,
+                                            //         inputMode: 'numeric',
+                                        //     },
+                                        //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
                                     onChange={(e) => {
@@ -193,11 +194,11 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Customer Commission"
                                     type="number"
                                     // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
+                                        //     inputProps: {
+                                            //         min: 0,
+                                            //         inputMode: 'numeric',
+                                        //     },
+                                        //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
                                     value={value}
@@ -221,8 +222,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
                                     label="Admin Fee"
-                                    type="number"
-                                    // InputProps={{
+                                                                        type="number"
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -247,7 +248,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
-                                    // InputProps={{
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -255,7 +256,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     //     onKeyPress: handleKeyPress,
                                     // }}
                                     type="number"
-                                    variant="outlined"
+                                                                        variant="outlined"
                                     disabled
                                     error={errors?.action_two?.amount || ""}
                                     helperText={errors?.action_two?.amount?.message || ""}
@@ -282,19 +283,19 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                     </div>
                 </div>
             )}
-
             {/* action three --> */}
             {watch("action_three.type") && (
-                <div className="mt-5">
+                <div className="mt-10">
                     <div className="flex items-center justify-between">
+                        
                         <div className="font-medium mb-4">
-                            Rate : ₹ {watch("action_three.rate") || 0}
+                        {watch("action_three.type").includes('follow_fb')?"Follow Facebook":"Follow Instagram"}   Rate : ₹ {watch("action_three.rate") || 0}
                         </div>
                         {watch("action_three.primary_key") && (
                             <div>
                                 <Button
                                     variant="contained"
-                                    className="primary-color"
+                                    color="secondary"
                                     onClick={() => {
                                         setModalData({
                                             data: watch("action_three"),
@@ -318,8 +319,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Quantity"
-                                    type="number"
-                                    // InputProps={{
+                                                                        type="number"
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -349,7 +350,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Rate"
                                     type="number"
-                                    // InputProps={{
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -357,7 +358,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
-                                    onChange={(e) => {
+                                                                        onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_three.customer_commission", 0);
                                         setValue("action_three.admin_fee", 0);
@@ -382,7 +383,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Customer Commission"
                                     type="number"
-                                    // InputProps={{
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -390,7 +391,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
-                                    value={value}
+                                                                        value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_three.admin_fee", 0);
@@ -413,11 +414,11 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label="Admin Fee"
                                     type="number"
                                     // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
+                                        //     inputProps: {
+                                            //         min: 0,
+                                            //         inputMode: 'numeric',
+                                        //     },
+                                        //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
                                     disabled
@@ -437,7 +438,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
-                                    // InputProps={{
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -445,7 +446,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     //     onKeyPress: handleKeyPress,
                                     // }}
                                     type="number"
-                                    variant="outlined"
+                                                                        variant="outlined"
                                     disabled
                                     error={errors?.action_three?.amount || ""}
                                     helperText={errors?.action_three?.amount?.message || ""}

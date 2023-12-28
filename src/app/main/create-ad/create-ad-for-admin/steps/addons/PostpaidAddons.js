@@ -5,20 +5,20 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-semibold">Postpaid Addon</div>
+                <div className="font-600 text-18 flex items-center gap-5">Postpaid Addon</div>
                 {watch("view_ad.primary_key") && (
                     <div>
                         <Button
                             variant="contained"
-                           className="primary-color"
+                            color="secondary"
                             onClick={() => {
                                 setModalData({ data: watch("view_ad"), type: "add-on" });
                                 setShowDeleteModal(true);
@@ -77,7 +77,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
                             type="number"
-                            variant="outlined"
                             // InputProps={{
                             //     inputProps: {
                             //         min: 0,
@@ -85,6 +84,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             //     },
                             //     onKeyPress: handleKeyPress,
                             // }}
+                            variant="outlined"
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);

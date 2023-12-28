@@ -5,20 +5,20 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-semibold">Prepaid Addon</div>
+                <div className="font-600 text-18 flex items-center gap-5">Prepaid Addon</div>
                 {watch("share_ad.primary_key") && (
                     <div>
                         <Button
                             variant="contained"
-                            className="primary-color"
+                            color="secondary"
                             onClick={() => {
                                 setModalData({ data: watch("share_ad"), type: "add-on" });
                                 setShowDeleteModal(true);
