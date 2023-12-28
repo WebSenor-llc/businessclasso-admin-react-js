@@ -128,11 +128,11 @@ function AdvertisementFilters({
       .finally(() => setLocationLoading(false));
   };
 
-  const handleSearchLocation = (searchValue) => {
-    if (searchValue) {
-      if (debounceTimeout) {
+  const handleSearchLocation = (event,searchValue) => {
+    if (event.target.value===searchValue) {
+    /*   if (debounceTimeout) {
         clearTimeout(debounceTimeout);
-      }
+      } */
       setDebounceTimeout(
         setTimeout(() => {
           fetchLocations(searchValue);
@@ -146,7 +146,7 @@ function AdvertisementFilters({
       const temp = [...selectedLocation];
       temp.push(value);
       setSelectedLocations(temp);
-      setValue("selected_locations", temp);
+     setValue("selected_locations", temp);
     }
   };
 
@@ -385,7 +385,7 @@ function AdvertisementFilters({
         }
       />
 
-      <div className="py-20">
+      <div className="py-20 ">
         <div>
           <div className="text-18 text-gray-400 font-600"><FilterAltIcon className="text-gray-400" /> Filters</div>
           <div className="text-gray-800 text-sm mt-4">*all filters are optional except location.</div>
@@ -405,7 +405,7 @@ function AdvertisementFilters({
                   loading={locationLoading}
                   disablePortal={true}
                   getOptionLabel={(option) => option?.label}
-                  onInputChange={(event, value) => handleSearchLocation(value)}
+                  onInputChange={(event, value) => handleSearchLocation(event,value)}
                   onChange={(event, value) => handleSelectLocation(value)}
                   renderInput={(params) => (
                     <TextField

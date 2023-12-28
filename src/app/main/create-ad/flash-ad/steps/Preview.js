@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { Card, CardContent, Typography } from "@mui/material";
 import React, { useState } from "react";
 
 function Preview({ watch }) {
@@ -6,6 +6,8 @@ function Preview({ watch }) {
 
     return (
         <React.Fragment>
+           <Card className="py-16">
+            <CardContent>
             <div className="grid sm:flex gap-10">
                 {banners?.length > 0 &&
                     banners?.map((item, index) => {
@@ -49,6 +51,8 @@ function Preview({ watch }) {
                     <Typography className="font-medium">Description : {watch("campaign_description")}</Typography>
                 </div>
             )}
+            </CardContent>
+           </Card>
         </React.Fragment>
     )
 }

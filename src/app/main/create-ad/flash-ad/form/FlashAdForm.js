@@ -2,7 +2,7 @@ import FuseLoading from "@fuse/core/FuseLoading";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button, Step, StepLabel, Stepper } from "@mui/material";
+import { Button, Card, CardContent, Step, StepLabel, Stepper } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import dayjs from "dayjs";
@@ -168,7 +168,7 @@ function FlashAdForm() {
             }
             data?.banners?.map((item, index) => {
                 // if (!item?.banner_id) {
-                    _form.append(`ad_file[${index}]`, item?.url);
+                _form.append(`ad_file[${index}]`, item?.url);
                 // }
             });
             // data?.ads_img_details?.map((item, index)=>{
@@ -366,7 +366,7 @@ function FlashAdForm() {
                                     })}
                                 </Stepper>
 
-                                <div className="max-w-3xl w-full mt-5">
+                                <div className=" w-full mt-5">
                                     {activeStep == 0 && (
                                         <BasicInformation
                                             control={control}
@@ -381,56 +381,63 @@ function FlashAdForm() {
                                     )}
 
                                     {watch("isVote") && activeStep == 0 && (
-                                        <PollQuestions
-                                            control={control}
-                                            errors={errors}
-                                        />
-                                    )}
+                                    <Card className="py-16 my-10">
+                                        <CardContent>
 
+                                            <PollQuestions
+                                                control={control}
+                                                errors={errors}
+                                            />
+
+                                        </CardContent>
+                                    </Card>
+                                    )}
                                     {activeStep == 1 && <Preview watch={watch} />}
                                 </div>
+                                <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white " style={{ zIndex: 10000 }}>
 
-                                <div className="mt-5 flex gap-10 justify-end">
-                                    {activeStep !== 0 ? (
-                                        <Button
-                                            variant="contained"
-                                            color="secondary"
-                                            onClick={handleBack}
-                                        >
-                                            Back
-                                        </Button>
-                                    ) : null}
-                                    {activeStep !== 1 ? (
-                                        <Button
-                                            variant="contained"
-                                            color="secondary"
-                                            type="submit"
-                                        >
-                                            Next
-                                        </Button>
-                                    ) : null}
+                                    <div className="mt-5 flex gap-10 justify-end">
+                                        {activeStep !== 0 ? (
+                                            <Button
+                                                variant="contained"
+                                                color="secondary"
+                                                onClick={handleBack}
+                                            >
+                                                Back
+                                            </Button>
+                                        ) : null}
+                                        {activeStep !== 1 ? (
+                                            <Button
+                                                variant="contained"
+                                                color="secondary"
+                                                type="submit"
+                                            >
+                                                Next
+                                            </Button>
+                                        ) : null}
 
-                                    {activeStep == 1 ? (
-                                        <Button
-                                            variant="contained"
-                                            color="secondary"
-                                            type="submit"
-                                            name="draft"
-                                        >
-                                            Save as Draft
-                                        </Button>
-                                    ) : null}
+                                        {activeStep == 1 ? (
+                                            <Button
+                                                variant="contained"
+                                                color="secondary"
+                                                type="submit"
+                                                name="draft"
+                                            >
+                                                Save as Draft
+                                            </Button>
+                                        ) : null}
 
-                                    {activeStep == 1 ? (
-                                        <Button
-                                            variant="contained"
-                                            color="secondary"
-                                            type="submit"
-                                            name="upload"
-                                        >
-                                            Upload Ad
-                                        </Button>
-                                    ) : null}
+                                        {activeStep == 1 ? (
+                                            <Button
+                                                variant="contained"
+                                                color="secondary"
+                                                type="submit"
+                                                name="upload"
+                                            >
+                                                Upload Ad
+                                            </Button>
+                                        ) : null}
+                                    </div>
                                 </div>
                             </div>
                         )

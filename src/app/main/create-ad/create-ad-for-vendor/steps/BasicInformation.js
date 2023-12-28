@@ -3,6 +3,8 @@ import {
   Autocomplete,
   Box,
   Button,
+  Card,
+  CardContent,
   FormControl,
   FormControlLabel,
   FormLabel,
@@ -315,6 +317,8 @@ function BasicInformation({
         }
       />
 
+     <Card className="py-16">
+      <CardContent>
       <div className="grid sm:grid-cols-2 pt-28 gap-10">
         <Controller
           name="vendor_id"
@@ -336,7 +340,7 @@ function BasicInformation({
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Partner"
+                  label="Partner*"
                   onChange={(e) => {
                     if (e.target.value.length > 2 || e.target.value === "") {
                       getVendorData(e.target.value)
@@ -366,7 +370,7 @@ function BasicInformation({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="Business"
+                    label="Business*"
                     error={errors?.store_id || ""}
                     helperText={errors?.store_id?.id?.message || ""}
                   />
@@ -394,7 +398,7 @@ function BasicInformation({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="Ad Type"
+                    label="Ad Type*"
                     error={errors?.ad_type || ""}
                     helperText={errors?.ad_type?.id?.message || ""}
                   />
@@ -411,7 +415,7 @@ function BasicInformation({
           render={({ field: { onChange, value } }) => (
             <TextField
               className="mx-4 mb-16"
-              label="Ad Rate (Cost per view)"
+              label="Ad Rate (Cost per view)*"
               type="number"
               // InputProps={{
               //   inputProps: {
@@ -520,7 +524,7 @@ function BasicInformation({
             <TextField
               {...field}
               className="mx-4 mb-16"
-              label="Campaign Name"
+              label="Campaign Name*"
               type="text"
               variant="outlined"
               error={errors?.campaign_name || ""}
@@ -790,6 +794,8 @@ function BasicInformation({
         )}
 
       </div>
+      </CardContent>
+     </Card>
     </React.Fragment>
   );
 }

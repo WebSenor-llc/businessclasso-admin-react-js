@@ -9,10 +9,11 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
+    };
+
+    console.log(errors)
     return (
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
@@ -44,7 +45,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             }
                         />
                         <FormControlLabel
-                            value="follow_linkedin"
+                            value="linkedin"
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
@@ -94,10 +95,11 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
 
             {/* action two --> */}
             {watch("action_two.type") && (
-                <div className="mt-5">
+                <div className="mt-10">
                     <div className="flex items-center justify-between">
+                        
                         <div className="font-medium mb-4">
-                            Rate : ₹ {watch("action_two.rate") || 0}
+                        {watch("action_two.type").includes('follow_twitter')?"Follow Twitter":"Follow LinkedIn"}  Rate : ₹ {watch("action_two.rate") || 0}
                         </div>
                         {watch("action_two.primary_key") && (
                             <div>
@@ -281,13 +283,13 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                     </div>
                 </div>
             )}
-{console.log(errors)}
             {/* action three --> */}
             {watch("action_three.type") && (
-                <div className="mt-5">
+                <div className="mt-10">
                     <div className="flex items-center justify-between">
+                        
                         <div className="font-medium mb-4">
-                            Rate : ₹ {watch("action_three.rate") || 0}
+                        {watch("action_three.type").includes('follow_fb')?"Follow Facebook":"Follow Instagram"}   Rate : ₹ {watch("action_three.rate") || 0}
                         </div>
                         {watch("action_three.primary_key") && (
                             <div>

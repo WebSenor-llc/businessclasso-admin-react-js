@@ -5,22 +5,22 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="mt-10">
-            <div className="text-sm flex items-center gap-5 mt-2">
+            <div className="font-600 text-18 flex items-center gap-5">
                 Additional Target
                 <Tooltip>
                     <InfoOutlinedIcon />
                 </Tooltip>
             </div>
-            <div className="font-semibold">Choose any of the 1 action</div>
-            <div className="grid grid-cols-2">
-                <FormControl>
+            <div className="font-semibold py-6">Choose any of the 1 action</div>
+            <div className=" mt-10">
+                <FormControl className="w-full">
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
                         name="radio-buttons-group"
@@ -28,6 +28,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                         onChange={(e) => getActionOneRate(e.target.value)}
                         value={watch("action_one.type")}
                     >
+
                         <FormControlLabel
                             value="install_app"
                             control={<Radio />}
@@ -63,7 +64,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                             <div>
                                 <Button
                                     variant="contained"
-                                    className="primary-color"
+                                    color="secondary"
                                     onClick={() => {
                                         setModalData({
                                             data: watch("action_one"),
@@ -88,8 +89,8 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Quantity"
                                     type="number"
-                                    variant="outlined"
-                                    // InputProps={{
+                                                                        variant="outlined"
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -118,7 +119,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Rate"
                                     type="number"
-                                    variant="outlined"
+                                                                        variant="outlined"
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_one.customer_commission", 0);
@@ -128,7 +129,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                             Number(watch("action_one.qty"));
                                         setValue("action_one.amount", total_amount);
                                     }}
-                                    // InputProps={{
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -151,8 +152,8 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     className="mx-4 mt-8 mb-16"
                                     label="Customer Commission"
                                     type="number"
-                                    variant="outlined"
-                                    // InputProps={{
+                                                                        variant="outlined"
+// InputProps={{
                                     //     inputProps: {
                                     //         min: 0,
                                     //         inputMode: 'numeric',
@@ -182,11 +183,11 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Admin Fee"
                                     type="number"
                                     // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
+                                        //     inputProps: {
+                                            //         min: 0,
+                                            //         inputMode: 'numeric',
+                                        //     },
+                                        //     onKeyPress: handleKeyPress,
                                     // }}
                                     variant="outlined"
                                     disabled
@@ -209,11 +210,11 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
+                                        //     inputProps: {
+                                            //         min: 0,
+                                            //         inputMode: 'numeric',
+                                        //     },
+                                        //     onKeyPress: handleKeyPress,
                                     // }}
                                     disabled
                                     error={errors?.action_one?.amount || ""}
@@ -221,7 +222,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 />
                             )}
                         />
-
+                        {console.log(watch("action_one.type"))}
                         <Controller
                             name="action_one.link"
                             defaultValue=""
@@ -230,7 +231,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Add Link"
+                                    label={watch("action_one.type") && watch("action_one.type") === "install_app" ? "Add Android Link" : "Add Link"}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.action_one?.link || ""}
@@ -238,6 +239,22 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 />
                             )}
                         />
+                        {watch("action_one.type") && watch("action_one.type") === "install_app" && <Controller
+                            name="action_one.link_two"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Add IOS Link"
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.action_one?.link_two || ""}
+                                    helperText={errors?.action_one?.link_two?.message || ""}
+                                />
+                            )}
+                        />}
                     </div>
                 </div>
             )}

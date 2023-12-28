@@ -258,7 +258,7 @@ function CreateAdForAdmin() {
     <FuseNoDataFound tile="Data" />
   ) : (
     <React.Fragment>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className="px-16">
         <FusePageCarded
           header={
             <CommonFormHeader hideSaveButton={true} title={"Advertisement"} />
@@ -319,7 +319,7 @@ function CreateAdForAdmin() {
                     })}
                   </Stepper>
 
-                  <div className="max-w-3xl mt-5">
+                  <div className=" w-full mt-5  rounded px-16 overflow-y-scroll">
                     {activeStep == 0 && (
                       <BasicInformation
                         control={control}
@@ -368,11 +368,15 @@ function CreateAdForAdmin() {
 
                     {activeStep == 4 && <Preview watch={watch} />}
                   </div>
-
+                  <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{zIndex:10000}}>
                   <SubmitButtons
                     activeStep={activeStep}
                     handleBack={handleBack}
+                    watch={watch}
+                  errors={errors}
+                  control={control}
                   />
+                  </div>
                 </div>
               </div>
             )

@@ -1,7 +1,36 @@
-import { Button } from "@mui/material"
+import { Button, Typography } from "@mui/material"
 
-function SubmitButtons({ activeStep, handleBack }) {
+function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
     return (
+        <div className="grid sm:grid-cols-2">
+        <div className="grid sm:grid-cols-3 gap-2">
+            {watch("ad_type")?.id !== "" &&
+                <>
+                    <div className="flex items-center">
+                        <div className="block text-center">
+
+                            <Typography className="text-md">
+                                {watch("total_budget")}
+                            </Typography>
+                            <Typography className=" ">
+                                <span className="font-600">Total Budget(excluding tax):</span>
+                            </Typography>
+                        </div>
+                    </div>
+                    <div className="flex items-center">
+                        <div className="block text-center">
+
+                            <Typography className="text-md">
+                                {watch('user_view_limit') != 0 || watch("user_view_limit") != ''?watch('user_view_limit'):watch("viewers")}
+                            </Typography>
+                            <Typography className=" ">
+                                <span className="font-600">Available Audience:</span>
+                            </Typography>
+                        </div>
+                    </div>
+                </>}
+        </div>
+
         <div className="mt-5 flex gap-10 justify-end">
             {activeStep !== 0 ? (
                 <Button
@@ -43,6 +72,7 @@ function SubmitButtons({ activeStep, handleBack }) {
                     Upload Ad
                 </Button>
             ) : null}
+        </div>
         </div>
     )
 }

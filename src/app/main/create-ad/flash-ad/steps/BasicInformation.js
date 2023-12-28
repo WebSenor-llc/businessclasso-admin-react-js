@@ -1,6 +1,6 @@
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import CancelIcon from "@mui/icons-material/Cancel";
-import { Autocomplete, Box, Button, Checkbox, CircularProgress, FormControlLabel, FormGroup, TextField, Typography, lighten } from "@mui/material";
+import { Autocomplete, Box, Button, Card, CardContent, Checkbox, CircularProgress, FormControlLabel, FormGroup, TextField, Typography, lighten } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
@@ -101,11 +101,11 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             .finally(() => setLocationLoading(false));
     };
 
-    const handleSearchLocation = (searchValue) => {
-        if (searchValue) {
-            if (debounceTimeout) {
+    const handleSearchLocation = (event,searchValue) => {
+        if (searchValue===event.target.value) {
+           /*  if (debounceTimeout) {
                 clearTimeout(debounceTimeout);
-            }
+            } */
             setDebounceTimeout(
                 setTimeout(() => {
                     fetchLocations(searchValue);
@@ -239,6 +239,8 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                 }
             />
 
+           <Card className="py-24">
+            <CardContent>
             <div className="grid gap-10 lg:grid-cols-2">
                 <Controller
                     name="ad_type"
@@ -258,7 +260,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
-                                    label="Ad Type"
+                                    label="Ad Type*"
                                     error={errors?.ad_type || ""}
                                     helperText={errors?.ad_type?.id?.message || ""}
                                 />
@@ -275,7 +277,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Campaign Name"
+                            label="Campaign Name*"
 
                             type="text"
                             variant="outlined"
@@ -375,7 +377,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             </div>
 
             <div className="mt-20">
-                <div className="grid lg:grid-cols-2">
+                <div className="grid grid-cols-1">
                     <Autocomplete
                         open={openOptionsDrawer}
                         onOpen={() => setOpenOptionsDrawer(true)}
@@ -383,12 +385,12 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         options={locationOptions}
                         loading={locationLoading}
                         getOptionLabel={(option) => option?.label}
-                        onInputChange={(event, value) => handleSearchLocation(value)}
+                        onInputChange={(event, value) => handleSearchLocation(event,value)}
                         onChange={(event, value) => handleSelectLocation(value)}
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Search Locations"
+                                label="Search Locations*"
                                 InputProps={{
                                     ...params.InputProps,
                                     endAdornment: (
@@ -408,8 +410,8 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                 </div>
 
                 {selectedLocation?.length > 0 && (
-                    <div className="mt-5 pb-4">
-                        <FormGroup>
+                    <div className="mt-16 pb-4">
+                        <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
                             {selectedLocation?.map((item, index) => {
                                 return (
                                     <FormControlLabel
@@ -429,9 +431,10 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                     </div>
                 )}
             </div>
-
+            <div className="mt-10">
+            {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-16  ps-4">Banner Image</Typography>}
             {watch("ad_type")?.id && (
-                <div className="mt-20">
+                <div className="mt-10">
                     <Box
                         sx={{
                             backgroundColor: (theme) =>
@@ -442,7 +445,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         component="label"
                         htmlFor="button-file"
                         className="productImageUpload flex items-center justify-center relative 
-                        min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
+                        min-w-128 w-128 h-128 rounded-16 mx-12  overflow-hidden cursor-pointer 
                         shadow hover:shadow-lg"
                     >
                         <input
@@ -456,6 +459,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                             heroicons-outline:upload
                         </FuseSvgIcon>
                     </Box>
+                    <div className="text-black ps-10 text-sm mt-10 font-300 mb-16">*Banner minimum dimention is 100 x 300px.</div>
 
                     <div className="grid ">
                         {banners?.length > 0 && (
@@ -518,9 +522,10 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 {errors?.banners?.message}
                             </Typography>
                         )}
-                    <FuseInformation content={"Banner minimum dinemtion is 100 x 300px."} />
+                    {/* <FuseInformation content={""} /> */}
                 </div>
             )}
+            </div>
 
             <div className="mt-20 grid lg:grid-cols-2 gap-10">
                 <Controller
@@ -544,6 +549,8 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                     )}
                 />
             </div>
+            </CardContent>
+           </Card>
         </React.Fragment>
     )
 }

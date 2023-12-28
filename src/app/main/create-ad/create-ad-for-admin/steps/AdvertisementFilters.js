@@ -9,7 +9,16 @@ import {
   FormGroup,
   Slider,
   Button,
+  CardContent,
+  Card,
+  Select,
+  OutlinedInput,
+  Chip,
+  FormControl,
+  SvgIcon,
 } from "@mui/material";
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import store from "app/store/index";
 import React, { useState } from "react";
 import { Controller } from "react-hook-form";
@@ -19,6 +28,46 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import { showMessage } from "app/store/fuse/messageSlice";
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import { Box } from "@mui/system";
+import { styled, lighten, darken } from '@mui/system';
+
+const GroupHeader = styled('div')(({ theme }) => ({
+  position: 'sticky',
+  top: '-8px',
+  padding: '4px 10px',
+  color: theme.palette.primary.main,
+  backgroundColor:
+    theme.palette.mode === 'light'
+      ? lighten(theme.palette.primary.light, 0.85)
+      : darken(theme.palette.primary.main, 0.8),
+}));
+
+const GroupItems = styled('ul')({
+  padding: 0,
+});
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
+const checkedIcon = <CheckBoxIcon fontSize="small" />;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250,
+    },
+  },
+};
+const MySVGComponent = ({ onclick }) => {
+  return (
+    <SvgIcon className="customClose bg-gray-400 pl-5 cursor-pointer pt-5 rounded-full" viewBox='0 0 11 11' onClick={onclick}>
+      <svg className="MuiSvgIcon-root MuiChip-deleteIcon " width="8" height="8" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.82831 8.82837L3.17145 3.17151" stroke="#808080"></path>
+        <path d="M3.17145 8.82837L8.8283 3.17152" stroke="#808080"></path>
+      </svg>
+    </SvgIcon>
+  )
+}
 
 function AdvertisementFilters({
   control,
@@ -78,11 +127,11 @@ function AdvertisementFilters({
       .finally(() => setLocationLoading(false));
   };
 
-  const handleSearchLocation = (searchValue) => {
-    if (searchValue) {
-      if (debounceTimeout) {
-        clearTimeout(debounceTimeout);
-      }
+  const handleSearchLocation = (event, searchValue) => {
+    if (event.target.value === searchValue) {
+      /*   if (debounceTimeout) {
+          clearTimeout(debounceTimeout);
+        } */
       setDebounceTimeout(
         setTimeout(() => {
           fetchLocations(searchValue);
@@ -128,19 +177,21 @@ function AdvertisementFilters({
   };
 
   const handleSelectCheckbox = (type, e) => {
+    console.log(e.target.value, e.target.checked, watch(type))
     const value = e.target.value;
     const checked = e.target.checked;
     setUncheckId(value);
 
     if (checked) {
       const temp = [...watch(type)];
-      temp.push({ id: value?.toString(), isSelected: false });
+      temp.push({ id: value?.toString(), label: e.target.name, isSelected: false });
       setValue(type, temp);
     } else {
       const isSelected = watch(type)?.find((item) => item?.id == value);
       if (isSelected?.primary_key) {
         setModalData({
           id: isSelected?.primary_key,
+          label: isSelected.name,
           type: type == "income_group" ? "income-group" : type,
         });
         setShowDeleteModal(true);
@@ -174,6 +225,13 @@ function AdvertisementFilters({
     }
   };
 
+  const handleKeyPress = (event) => {
+    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+      event.preventDefault();
+    }
+  };
+
+
   const handleDeleteFilters = () => {
     setLoading(true);
     const _form = new FormData();
@@ -206,20 +264,13 @@ function AdvertisementFilters({
       .finally(() => setLoading(false));
   };
 
-  const handleKeyPress = (event) => {
-    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-      event.preventDefault();
-    }
-  };
-
-
   const handleSelectAll = (type, e) => {
     if (e.target.checked) {
       if (type == "occupation") {
         const temp = [];
         metaData?.occupation?.map((item) => {
           item?.childrens?.map((elem) => {
-            temp.push({ id: elem?.id?.toString(), isSelect: false })
+            temp.push({ id: elem?.id?.toString(), label: item?.label, isSelect: false })
           });
         });
         setValue("occupation", temp);
@@ -227,21 +278,21 @@ function AdvertisementFilters({
       if (type == "income_group") {
         const temp = [];
         metaData?.income_group?.map((item) =>
-          temp.push({ id: item?.id?.toString(), isSelect: false })
+          temp.push({ id: item?.id?.toString(), label: item?.label, isSelect: false })
         );
         setValue("income_group", temp);
       }
       if (type == "religion") {
         const temp = [];
         metaData?.religion?.map((item) => {
-          temp.push({ id: item?.id?.toString(), isSelect: false })
+          temp.push({ id: item?.id?.toString(), label: item?.label, isSelect: false })
         });
         setValue("religion", temp);
       }
       if (type == "interest") {
         const temp = [];
         metaData?.interests?.map((item) => {
-          temp.push({ id: item?.id?.toString(), isSelect: false })
+          temp.push({ id: item?.id?.toString(), label: item?.label, isSelect: false })
         });
         setValue("interest", temp);
       }
@@ -283,415 +334,531 @@ function AdvertisementFilters({
         }
       />
 
-      <div className="grid gap-10 grid-cols-2">
-        <Controller
-          name="total_budget"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Total Budget"
-              type="number"
-              // InputProps={{
-              //   inputProps: {
-              //     min: 0,
-              //     inputMode: 'numeric',
-              //   },
-              //   onKeyPress: handleKeyPress,
-              // }}
-              variant="outlined"
-              disabled
-              error={errors?.total_budget?.message || ""}
-              helperText={errors?.total_budget?.message || ""}
-            />
-          )}
-        />
-
+      <div className="py-20 ">
         <div>
-          <Typography className="font-semibold mt-4">
-            Available Audience: {watch("viewers")}
-          </Typography>
-        </div>
-      </div>
-
-      <div>
-        <div><FilterAltIcon /> Filters</div>
-        <div className="text-gray-800 mt-4">All filters are optional accept location.</div>
-      </div>
-
-      <div className="mt-4">
-        <div className="grid lg:grid-cols-2">
-          <Autocomplete
-            open={openOptionsDrawer}
-            onOpen={() => setOpenOptionsDrawer(true)}
-            onClose={() => setOpenOptionsDrawer(false)}
-            options={locationOptions}
-            loading={locationLoading}
-            getOptionLabel={(option) => option?.label}
-            onInputChange={(event, value) => handleSearchLocation(value)}
-            onChange={(event, value) => handleSelectLocation(value)}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Search Locations"
-                InputProps={{
-                  ...params.InputProps,
-                  endAdornment: (
-                    <React.Fragment>
-                      {locationLoading ? (
-                        <CircularProgress color="inherit" size={20} />
-                      ) : null}
-                      {params.InputProps.endAdornment}
-                    </React.Fragment>
-                  ),
-                }}
-                error={errors?.selected_locations || ""}
-                helperText={errors?.selected_locations?.message || ""}
-              />
-            )}
-          />
+          <div className="text-18 text-gray-400 font-600"><FilterAltIcon className="text-gray-400" /> Filters</div>
+          <div className="text-gray-800 text-sm mt-4">*all filters are optional except location.</div>
         </div>
 
-        {selectedLocation?.length > 0 && (
-          <div className="mt-5 pb-4">
-            <FormGroup>
-              {selectedLocation?.map((item, index) => {
-                return (
-                  <FormControlLabel
-                    key={index}
-                    control={
-                      <Checkbox
-                        defaultChecked
-                        value={item?.label}
-                        onChange={(e) => handleUncheckLocation(e, item?.values)}
-                      />
-                    }
-                    label={item?.label}
-                  />
-                );
-              })}
-            </FormGroup>
-          </div>
-        )}
-      </div>
-
-      <div className="grid gap-10 mt-10">
-        <div className="mt-10">
-          <Typography className="font-semibold my-5">Select Age Range</Typography>
-          <div className="my-4">
-            <Typography> Minimum Age : {rangeValue[0]} </Typography>
-            <Typography className="mt-3"> Maximum Age : {rangeValue[1]} </Typography>
-          </div>
-          <div className="grid lg:grid-cols-2">
-            <Controller
-              name="age"
-              control={control}
-              defaultValue={0}
-              render={({ field }) => (
-                <Slider
-                  {...field}
-                  getAriaLabel={() => "Temperature range"}
-                  min={20}
-                  max={60}
-                  value={rangeValue}
-                  onChange={handleRangeChange}
-                  valueLabelDisplay="auto"
-                />
-              )}
-            />
-          </div>
-          {clearAgeFilter && (
-            <Button
-              variant="contained"
-              className="primary-color"
-              onClick={() => {
-                setRangeValue([0, 100])
-                setValue("min_age", 0)
-                setValue("max_age", 100)
-                setClearAgeFilter(false)
-              }}
-            >
-              Reset
-            </Button>
-          )}
-        </div>
-
-        {metaData?.gender?.length > 0 && (
-          <div className="grid gap-4">
-            <Typography className="font-semibold my-5">Select Gender</Typography>
-
-            {metaData?.gender?.map((item, index) => {
-              const isChecked = selectedGender?.find(
-                (elem) => elem?.id == item?.id
-              );
-
-              return (
-                <FormControlLabel
-                  key={index}
-                  control={
-                    <Checkbox
-                      value={item?.id}
-                      checked={isChecked?.id == item?.id ? true : false}
-                      onChange={(e) => handleGenderSelect(e)}
+        <div className="mt-14 grid sm:grid-cols-2 gap-16">
+          <Card className="">
+            <CardContent>
+              <div className="mt-10">
+                <Typography className="font-600 text-18 my-5">Select Location</Typography>
+                <Autocomplete
+                  className="mt-4"
+                  open={openOptionsDrawer}
+                  onOpen={() => setOpenOptionsDrawer(true)}
+                  onClose={() => setOpenOptionsDrawer(false)}
+                  options={locationOptions}
+                  loading={locationLoading}
+                  disablePortal={true}
+                  getOptionLabel={(option) => option?.label}
+                  onInputChange={(event, value) => handleSearchLocation(event, value)}
+                  onChange={(event, value) => handleSelectLocation(value)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Search Locations"
+                      InputProps={{
+                        ...params.InputProps,
+                        endAdornment: (
+                          <React.Fragment>
+                            {locationLoading ? (
+                              <CircularProgress color="inherit" size={20} />
+                            ) : null}
+                            {params.InputProps.endAdornment}
+                          </React.Fragment>
+                        ),
+                      }}
+                      error={errors?.selected_locations || ""}
+                      helperText={errors?.selected_locations?.message || ""}
                     />
-                  }
-                  label={item?.label}
+                  )}
                 />
-              )
-            })}
-          </div>
-        )}
-
-        {metaData?.occupation?.length > 0 && (
-          <div className="mt-10">
-            {!admin_ad_id && (
-              <>
-                <Typography className="font-semibold">Occupations</Typography>
-                <div className="mt-5">
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        value={"All"}
-                        onChange={(e) => handleSelectAll("occupation", e)}
-                      />
-                    }
-                    label={"Select All"}
-                  />
+                {selectedLocation?.length > 0 && (
+                  <div className="mt-24 pb-4 ">
+                    <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
+                      {selectedLocation?.map((item, index) => {
+                        return (
+                          <FormControlLabel
+                            key={index}
+                            control={
+                              <Checkbox
+                                defaultChecked
+                                value={item?.label}
+                                onChange={(e) => handleUncheckLocation(e, item?.values)}
+                              />
+                            }
+                            label={item?.label}
+                          />
+                        );
+                      })}
+                    </FormGroup>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent>
+              <div className="mt-10">
+                <div className="flex justify-between ">
+                  <Typography className="font-600 text-18 my-5">Select Age Range</Typography>
                 </div>
-              </>
-            )}
+                <div className="my-4 flex px-28 justify-between">
+                  <Typography><span className="font-600 text-md"> Minimum Age :</span> {rangeValue[0]} </Typography>
+                  <Typography className="mt-3"><span className="font-600 text-md"> Maximum Age :</span> {rangeValue[1]} </Typography>
+                </div>
+                <div className="flex py-16 px-32 justify-between">
 
-            <div className="mt-5">
-              <TreeView
-                aria-label="file system navigator"
-                defaultCollapseIcon={<ExpandMoreIcon />}
-                defaultExpandIcon={<ChevronRightIcon />}
-                className="mt-5"
-              >
-                {metaData?.occupation?.map((item) => {
-                  return (
-                    <TreeItem
-                      nodeId={item?.id?.toString()}
-                      key={item?.id}
-                      label={item?.label}
+                  <Controller
+                    name="age"
+                    control={control}
+                    defaultValue={0}
+                    render={({ field }) => (
+                      <Slider
+                        {...field}
+                        getAriaLabel={() => "Temperature range"}
+                        min={20}
+                        max={60}
+                        value={rangeValue}
+                        onChange={handleRangeChange}
+                        valueLabelDisplay="auto"
+                      />
+                    )}
+                  />
+
+
+                </div>
+                <div className="flex justify-end">
+                  {clearAgeFilter && (
+                    <Button
+                      variant="contained"
+                      className="primary-color"
+                      onClick={() => {
+                        setRangeValue([0, 100])
+                        setValue("min_age", 0)
+                        setValue("max_age", 100)
+                        setClearAgeFilter(false)
+                      }}
                     >
-                      {item?.childrens?.map((elem) => {
-                        const isChecked = watch("occupation")?.find(
-                          (occ) => occ?.id == elem?.id
+                      Reset
+                    </Button>
+                  )}
+
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+
+        </div>
+
+        <div className="grid gap-10 mt-20">
+          <Card className="mt-20 ">
+            <CardContent>
+              <div className="grid grid-cols-1">
+
+                {metaData?.gender?.length > 0 && (
+                  <div className="grid gap-4">
+                    <Typography className="font-600 text-lg my-5">Select Gender</Typography>
+                    <div className="grid sm:grid-cols-4 grid-cols-2">
+                      {metaData?.gender?.map((item, index) => {
+                        const isChecked = selectedGender?.find(
+                          (elem) => elem?.id == item?.id
                         );
 
                         return (
                           <FormControlLabel
+                            key={index}
                             control={
                               <Checkbox
-                                value={elem?.id}
-                                checked={
-                                  isChecked?.id == elem?.id ? true : false
-                                }
-                                onChange={(e) =>
-                                  handleSelectCheckbox("occupation", e)
-                                }
+                                value={item?.id}
+                                checked={isChecked?.id == item?.id ? true : false}
+                                onChange={(e) => handleGenderSelect(e)}
                               />
                             }
-                            label={elem?.name}
-                          />)
+                            label={item?.label}
+                          />
+                        )
                       })}
-                    </TreeItem>
-                  )
-                })}
-              </TreeView>
-            </div>
-          </div>
-        )}
-
-        {metaData?.income_group?.length > 0 && (
-          <div className="mt-10">
-            {!admin_ad_id && (
-              <>
-                <Typography className="font-semibold">Income Group</Typography>
-                <div className="mt-5">
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        value={"All"}
-                        onChange={(e) => handleSelectAll("income_group", e)}
-                      />
-                    }
-                    label={"Select All"}
-                  />
-                </div>
-              </>
-            )}
-
-            <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
-              {metaData?.income_group?.map((item, index) => {
-                const isChecked = watch("income_group")?.find(
-                  (elem) => elem?.id == item?.id
-                );
-
-                return (
-                  <FormControlLabel
-                    key={index}
-                    control={
-                      <Checkbox
-                        value={item?.id}
-                        checked={isChecked?.id == item?.id ? true : false}
-                        onChange={(e) => handleSelectCheckbox("income_group", e)}
-                      />
-                    }
-                    label={item?.label}
-                  />
-                )
-              })}
-            </div>
-          </div>
-        )}
-
-        {metaData?.religion?.length > 0 && (
-          <div className="mt-10">
-            {!admin_ad_id && (
-              <>
-                <Typography className="font-semibold">Religion</Typography>
-                <div className="mt-5">
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        value={"All"}
-                        onChange={(e) => handleSelectAll("religion", e)}
-                      />
-                    }
-                    label={"Select All"}
-                  />
-                </div>
-              </>
-            )}
-
-            <div className="mt-5 grid lg:grid-cols-2 gap-4 max-w-3xl">
-              {metaData?.religion?.map((item, index) => {
-                const isChecked = watch("religion")?.find(
-                  (elem) => elem?.id == item?.id
-                );
-
-                return (
-                  <FormControlLabel
-                    key={index}
-                    control={
-                      <Checkbox
-                        value={item?.id}
-                        checked={isChecked?.id == item?.id ? true : false}
-                        onChange={(e) => handleSelectCheckbox("religion", e)}
-                      />
-                    }
-                    label={item?.label}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        <div className="mt-5 max-w-3xl">
-          {metaData?.interests?.length > 0 && (
-            <div className="mt-10">
-              {!admin_ad_id && (
-                <>
-                  <Typography className="font-semibold">Interests</Typography>
-                  <div className="mt-5">
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          value={"All"}
-                          onChange={(e) => handleSelectAll("interest", e)}
-                        />
-                      }
-                      label={"Select All"}
-                    />
+                    </div>
                   </div>
-                </>
-              )}
+                )}
+                <div className="grid sm:grid-cols-2 gap-24 my-8 grid-cols-1">
+                  {metaData?.occupation?.length > 0 && (
+                    <div className="mt-10">
+                      {!admin_ad_id && (
+                        <>
+                          <Typography className="font-600 text-lg">Occupations</Typography>
+                          <div className="mt-5">
+                            <FormControlLabel
+                              control={
+                                <Checkbox
+                                  value={"All"}
+                                  onChange={(e) => handleSelectAll("occupation", e)}
+                                />
+                              }
+                              label={"Select All"}
+                            />
+                          </div>
+                        </>
+                      )}
 
-              <div className="grid lg:grid-cols-2 gap-4">
-                {metaData?.interests?.map((item, index) => {
-                  const isChecked = watch("interest")?.find(
-                    (elem) => elem?.id == item?.id
-                  );
+                      <div className="mt-5">
 
-                  return (
-                    <FormControlLabel
-                      key={index}
-                      control={
-                        <Checkbox
-                          value={item?.id}
-                          checked={isChecked?.id == item?.id ? true : false}
-                          onChange={(e) => handleSelectCheckbox("interest", e)}
+                        <Autocomplete
+                          multiple
+
+                          id="checkboxes-tags-demo"
+                          options={metaData?.occupation}
+                          disableCloseOnSelect
+                          value={watch("occupation")}
+                          disablePortal={true}
+
+                          getOptionLabel={(option) => option.label}
+                          renderOption={(props, option, { selected }) => (
+                            <>
+                              <li {...props}>
+                                <Checkbox
+                                  icon={icon}
+                                  checkedIcon={checkedIcon}
+                                  style={{ marginRight: 8 }}
+                                  checked={watch("occupation")?.find(
+                                    (elem) => elem?.id == option?.id
+                                  )}
+                                  name={option.label}
+                                  value={option?.id}
+                                  onChange={(e) => handleSelectCheckbox("occupation", e)}
+                                />
+                                {option.label}
+                              </li>
+                              {option?.childrens?.length > 0 && option?.childrens?.map((el) => (
+                                <li {...props}>
+                                  <Checkbox
+                                    icon={icon}
+                                    checkedIcon={checkedIcon}
+                                    style={{ marginRight: 8 }}
+                                    checked={watch("occupation")?.find(
+                                      (elem) => elem?.id == el?.id
+                                    )}
+                                    name={el.name}
+                                    value={el?.id}
+                                    onChange={(e) => handleSelectCheckbox("occupation", e)}
+                                  />
+                                  {el.name}
+                                </li>))}
+                            </>
+                          )}
+                          renderTags={(value, getTagProps) =>
+                            <div className="max-h-[10rem] overflow-y-scroll">
+                              {value.map((option, index) => (
+                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("occupation", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                              ))}
+                            </div>
+                          }
+
+                          renderInput={(params) => (
+                            <TextField {...params} label="Occupation" placeholder="Search" />
+                          )}
                         />
-                      }
-                      label={item?.label}
-                    />
-                  )
-                })}
+                      </div>
+                    </div>
+                  )}
+
+
+                  {metaData?.religion?.length > 0 && (
+                    <div className="mt-10">
+                      {!admin_ad_id && (
+                        <>
+                          <Typography className="font-600 text-lg">Religion</Typography>
+                          <div className="mt-5">
+                            <FormControlLabel
+                              control={
+                                <Checkbox
+                                  value={"All"}
+                                  onChange={(e) => handleSelectAll("religion", e)}
+                                />
+                              }
+                              label={"Select All"}
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      <div className="mt-5 ">
+                        {/* {metaData?.religion?.map((item, index) => {
+                          const isChecked = watch("religion")?.find(
+                            (elem) => elem?.id == item?.id
+                          );
+
+                          return (
+                            <FormControlLabel
+                              key={index}
+                              control={
+                                <Checkbox
+                                  value={item?.id}
+                                  checked={isChecked?.id == item?.id ? true : false}
+                                  onChange={(e) => handleSelectCheckbox("religion", e)}
+                                />
+                              }
+                              label={item?.label}
+                            />
+                          );
+                        })} */}
+                        <Autocomplete
+                          multiple
+
+                          id="checkboxes-tags-demo"
+                          options={metaData?.religion}
+                          disableCloseOnSelect
+                          value={watch("religion")}
+                          disablePortal={true}
+                          getOptionLabel={(option) => option.label}
+                          renderOption={(props, option, { selected }) => (
+                            <li {...props}>
+                              <Checkbox
+                                icon={icon}
+                                checkedIcon={checkedIcon}
+                                style={{ marginRight: 8 }}
+                                checked={watch("religion")?.find(
+                                  (elem) => elem?.id == option?.id
+                                )}
+                                name={option.label}
+                                value={option?.id}
+                                onChange={(e) => handleSelectCheckbox("religion", e)}
+                              />
+                              {option.label}
+                            </li>
+                          )}
+                          renderTags={(value, getTagProps) =>
+                            <div className="max-h-[10rem] overflow-y-scroll">
+                              {value.map((option, index) => (
+                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("religion", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                              ))}
+                            </div>
+                          }
+
+                          renderInput={(params) => (
+                            <TextField {...params} label="Religion" placeholder="Search" />
+                          )}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {metaData?.interests?.length > 0 && (
+                    <div className="mt-10">
+                      {!admin_ad_id && (
+                        <>
+                          <Typography className="font-600 text-lg">Interests</Typography>
+                          <div className="mt-5">
+                            <FormControlLabel
+                              control={
+                                <Checkbox
+                                  value={"All"}
+                                  onChange={(e) => handleSelectAll("interest", e)}
+                                />
+                              }
+                              label={"Select All"}
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      <div className="mt-5 ">
+                        {/* {metaData?.interests?.map((item, index) => {
+                          const isChecked = watch("interest")?.find(
+                            (elem) => elem?.id == item?.id
+                          );
+
+                          return (
+                            <FormControlLabel
+                              key={index}
+                              control={
+                                <Checkbox
+                                  value={item?.id}
+                                  checked={isChecked?.id == item?.id ? true : false}
+                                  onChange={(e) => handleSelectCheckbox("interest", e)}
+                                />
+                              }
+                              label={item?.label}
+                            />
+                          )
+                        })} */}
+                        {<Autocomplete
+                          multiple
+
+                          id="checkboxes-tags-demo"
+                          options={metaData?.interests}
+                          disableCloseOnSelect
+                          value={watch("interest")}
+                          disablePortal={true}
+                          getOptionLabel={(option) => option.label}
+                          renderOption={(props, option, { selected }) => (
+                            <li {...props}>
+                              <Checkbox
+                                icon={icon}
+                                checkedIcon={checkedIcon}
+                                style={{ marginRight: 8 }}
+                                checked={watch("interest")?.find(
+                                  (elem) => elem?.id == option?.id
+                                )}
+                                name={option.label}
+                                value={option?.id}
+                                onChange={(e) => handleSelectCheckbox("interest", e)}
+                              />
+                              {option.label}
+                            </li>
+                          )}
+                          renderTags={(value, getTagProps) =>
+                            <div className="max-h-[10rem] overflow-y-scroll">
+                              {value.map((option, index) => (
+                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("interest", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                              ))}
+                            </div>
+                          }
+
+                          renderInput={(params) => (
+                            <TextField {...params} label="Interest" placeholder="Search" />
+                          )}
+                        />}
+                      </div>
+                    </div>
+                  )}
+                  {metaData?.income_group?.length > 0 && (
+                    <div className="mt-10">
+                      {!admin_ad_id && (
+                        <>
+                          <Typography className="font-600 text-lg">Monthly Turnover</Typography>
+                          <div className="mt-5">
+                            <FormControlLabel
+                              control={
+                                <Checkbox
+                                  value={"All"}
+                                  onChange={(e) => handleSelectAll("income_group", e)}
+                                />
+                              }
+                              label={"Select All"}
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      <div className="mt-5 ">
+
+                        <Autocomplete
+                          multiple
+
+                          id="checkboxes-tags-demo"
+                          options={metaData?.income_group}
+                          disableCloseOnSelect
+                          value={watch("income_group")}
+                          disablePortal={true}
+                          getOptionLabel={(option) => option.label}
+                          renderOption={(props, option, { selected }) => (
+                            <li {...props}>
+                              <Checkbox
+                                icon={icon}
+                                checkedIcon={checkedIcon}
+                                style={{ marginRight: 8 }}
+                                checked={watch("income_group")?.find(
+                                  (elem) => elem?.id == option?.id
+                                )}
+                                name={option.label}
+                                value={option?.id}
+                                onChange={(e) => handleSelectCheckbox("income_group", e)}
+                              />
+                              {option.label}
+                            </li>
+                          )}
+                          renderTags={(value, getTagProps) =>
+                            <div className="max-h-[10rem] overflow-y-scroll">
+                              {value.map((option, index) => (
+                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("income_group", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                              ))}
+                            </div>
+                          }
+
+                          renderInput={(params) => (
+                            <TextField {...params} label="Monthly Turnover" placeholder="Search" />
+                          )}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                </div>
               </div>
-            </div>
-          )}
+            </CardContent>
+          </Card>
+
+
+          <Card className="mt-20">
+            <CardContent>
+              <div className="grid gap-10 grid-cols-1">
+                <Controller
+                  name="user_view_limit"
+                  defaultValue=""
+                  control={control}
+                  render={({ field: { onChange, value } }) => (
+                    <TextField
+                      className="mx-4 mt-8 mb-16"
+                      label="Limit Viewers"
+                      type="number"
+                      InputProps={{
+                        inputProps: {
+                          min: 0,
+                          inputMode: 'numeric',
+                        },
+                        onKeyPress: handleKeyPress,
+                      }}
+                      onChange={(e) => {
+                        onChange(e)
+                        if (e.target.value) {
+                          const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
+                          setValue("user_budget", user_budget);
+                          setValue("total_budget", user_budget)
+                        } else {
+                          setValue("user_budget", watch("total_budget"))
+                        }
+                      }}
+                      value={value}
+                      variant="outlined"
+                      error={errors?.user_view_limit?.message || ""}
+                      helperText={errors?.user_view_limit?.message || ""}
+                    />
+                  )}
+                />
+
+
+              </div>
+              <div className="flex justify-between w-full">
+                <div>
+                  <Typography className="font-semibold mt-4">
+                    Limit Budget: {watch("user_budget") ? watch("user_budget")?.toFixed(2) : watch("total_budget").toFixed(2)}
+                  </Typography>
+                </div>
+                {watch("ad_type")?.id == 'Video' && (
+                  <div className="text-gray-800 mx-4">
+                    <Typography className="font-medium">
+                      Video Duration: {watch("video_duration")} seconds
+                    </Typography>
+                    <Typography className="font-medium mt-2">
+                      Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
+                    </Typography>
+                  </div>
+                )}
+
+                <Typography className="font-medium mt-4">
+                  Minimum Budget is ₹{watch("minimum_amount")}
+                </Typography>
+              </div>
+            </CardContent>
+          </Card>
+
         </div>
-
-        <div className="grid gap-10 grid-cols-2">
-          <Controller
-            name="user_view_limit"
-            defaultValue=""
-            control={control}
-            render={({ field: { onChange, value } }) => (
-              <TextField
-                className="mx-4 mt-8 mb-16"
-                label="Limit Viewers"
-                type="number"
-                // InputProps={{
-                //   inputProps: {
-                //     min: 0,
-                //     inputMode: 'numeric',
-                //   },
-                //   onKeyPress: handleKeyPress,
-                // }}
-                onChange={(e) => {
-                  onChange(e)
-                  if (e.target.value) {
-                    const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
-                    setValue("user_budget", user_budget)
-                  } else {
-                    setValue("user_budget", watch("total_budget"))
-                  }
-                }}
-                value={value}
-                variant="outlined"
-                error={errors?.user_view_limit?.message || ""}
-                helperText={errors?.user_view_limit?.message || ""}
-              />
-            )}
-          />
-
-          <div>
-            <Typography className="font-semibold mt-4">
-              Limit Budget: {watch("user_budget")}
-            </Typography>
-          </div>
-        </div>
-
-        {watch("ad_type")?.id == 'Video' && (
-          <div className="text-gray-800 mx-4">
-            <Typography className="font-medium">
-              Video Duration: {watch("video_duration")} seconds
-            </Typography>
-            <Typography className="font-medium mt-2">
-              Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
-            </Typography>
-          </div>
-        )}
-
-        <Typography className="font-medium mt-4">
-          Minimum Budget is ₹{watch("minimum_amount")}
-        </Typography>
       </div>
     </React.Fragment>
   );

@@ -1,4 +1,4 @@
-import { Button, TextField } from "@mui/material";
+import { Button, Card, CardContent, TextField } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
@@ -29,7 +29,7 @@ function AddOns({ control, errors, setValue, watch }) {
 
           setValue("action_one.rate", data?.amount);
           setValue("action_one.customer_commission", data?.customer_fee)
-          setValue("action_one.admin_fee",(Number))
+          setValue("action_one.admin_fee",Number(data?.admin_fee))
           setValue("action_one.type", type);
         }
       })
@@ -196,108 +196,137 @@ function AddOns({ control, errors, setValue, watch }) {
           </>
         }
       />
+      <div className="py-24">
+        <div className=" mb-14 flex items-center justify-between">
+          <div>
+            <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> <b>Wallet Balance:</b> ₹{user?.wallet_balance}
+          </div>
+          <div>
+            <b>Postpaid Budget:</b> {watch('postpaid_budget')}
+          </div>
+          <div>
+            <b>Prepaid Budget:</b> {watch('addon_prepaid_budget')}
+          </div>
+        </div>
+        {/* <div className="my-5 grid gap-10 lg:grid-cols-2">
+          <Controller
+            name="postpaid_budget"
+            defaultValue=""
+            control={control}
+            render={({ field }) => (
+              <TextField
+                {...field}
+                className="mx-4 mt-8 mb-16"
+                label="Postpaid Budget"
+                disabled
+                type="number"
+                InputProps={{
+                  inputProps: {
+                    min: 0,
+                    inputMode: 'numeric',
+                  },
+                  onKeyPress: handleKeyPress,
+                }}
+                variant="outlined"
+                error={errors?.postpaid_budget || ""}
+                helperText={errors?.postpaid_budget?.message || ""}
+              />
+            )}
+          />
 
-     {/*  <div>
-        <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> Wallet Balance: ₹{user?.wallet_balance}
-      </div>
- */}
-      <div className="my-5 grid gap-10 lg:grid-cols-2">
-        <Controller
-          name="postpaid_budget"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Postpaid Budget"
-              disabled
-              type="number"
-              // InputProps={{
-              //   inputProps: {
-              //     min: 0,
-              //     inputMode: 'numeric',
-              //   },
-              //   onKeyPress: handleKeyPress,
-              // }}
-              variant="outlined"
-              error={errors?.postpaid_budget || ""}
-              helperText={errors?.postpaid_budget?.message || ""}
-            />
-          )}
+          <Controller
+            name="addon_prepaid_budget"
+            defaultValue=""
+            control={control}
+            render={({ field }) => (
+              <TextField
+                {...field}
+                className="mx-4 mt-8 mb-16"
+                label="Prepaid Budget"
+                disabled
+                type="number"
+                InputProps={{
+                  inputProps: {
+                    min: 0,
+                    inputMode: 'numeric',
+                  },
+                  onKeyPress: handleKeyPress,
+                }}
+                variant="outlined"
+                error={errors?.addon_prepaid_budget || ""}
+                helperText={errors?.addon_prepaid_budget?.message || ""}
+              />
+            )}
+          />
+        </div> */}
+
+        <SupportType
+          watch={watch}
+          setModalData={setModalData}
+          setShowDeleteModal={setShowDeleteModal}
+          setValue={setValue}
         />
 
-        <Controller
-          name="addon_prepaid_budget"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Prepaid Budget"
-              disabled
-              type="number"
-              variant="outlined"
-              // InputProps={{
-              //   inputProps: {
-              //     min: 0,
-              //     inputMode: 'numeric',
-              //   },
-              //   onKeyPress: handleKeyPress,
-              // }}
-              error={errors?.addon_prepaid_budget || ""}
-              helperText={errors?.addon_prepaid_budget?.message || ""}
-            />
-          )}
-        />
+        <div className="grid sm:grid-cols-2 gap-16 py-16">
+          <Card>
+            <CardContent>
+              <PostpaidAddons
+                watch={watch}
+                setModalData={setModalData}
+                setShowDeleteModal={setShowDeleteModal}
+                setValue={setValue}
+                errors={errors}
+                control={control}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent>
+              <PrepaidAddons
+                watch={watch}
+                setModalData={setModalData}
+                setShowDeleteModal={setShowDeleteModal}
+                setValue={setValue}
+                errors={errors}
+                control={control}
+              />
+            </CardContent>
+          </Card>
+        </div>
+
+
+        <div className="gap-16 py-16">
+          <Card>
+            <CardContent>
+              <AdditionalTarget
+                watch={watch}
+                setModalData={setModalData}
+                setShowDeleteModal={setShowDeleteModal}
+                setValue={setValue}
+                errors={errors}
+                control={control}
+                getActionOneRate={getActionOneRate}
+              />
+            </CardContent>
+          </Card>
+
+          <Card className="my-16">
+            <CardContent>
+              <SocialMedia
+                watch={watch}
+                setModalData={setModalData}
+                setShowDeleteModal={setShowDeleteModal}
+                setValue={setValue}
+                errors={errors}
+                control={control}
+                getActionTwoRate={getActionTwoRate}
+                getActionThreeRate={getActionThreeRate}
+              />
+            </CardContent>
+          </Card>
+        </div>
       </div>
-
-      <SupportType
-        watch={watch}
-        setModalData={setModalData}
-        setShowDeleteModal={setShowDeleteModal}
-        setValue={setValue}
-      />
-
-      <PostpaidAddons
-        watch={watch}
-        setModalData={setModalData}
-        setShowDeleteModal={setShowDeleteModal}
-        setValue={setValue}
-        errors={errors}
-        control={control}
-      />
-
-      <PrepaidAddons
-        watch={watch}
-        setModalData={setModalData}
-        setShowDeleteModal={setShowDeleteModal}
-        setValue={setValue}
-        errors={errors}
-        control={control}
-      />
-
-      <AdditionalTarget
-        watch={watch}
-        setModalData={setModalData}
-        setShowDeleteModal={setShowDeleteModal}
-        setValue={setValue}
-        errors={errors}
-        control={control}
-        getActionOneRate={getActionOneRate}
-      />
-
-      <SocialMedia
-        watch={watch}
-        setModalData={setModalData}
-        setShowDeleteModal={setShowDeleteModal}
-        setValue={setValue}
-        errors={errors}
-        control={control}
-        getActionTwoRate={getActionTwoRate}
-        getActionThreeRate={getActionThreeRate}
-      />
     </React.Fragment>
   );
 }
