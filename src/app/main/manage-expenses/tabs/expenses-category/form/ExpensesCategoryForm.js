@@ -14,6 +14,7 @@ export const AddExpensesHeadSchema = yup.object().shape({
         .min(1, "Amount must not be less than 1."),
 });
 
+const expenses_type_options = ['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Half-Year', 'Annually']
 function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
     const { user } = store.getState()
     const [loading, setLoading] = useState(false);
@@ -83,16 +84,14 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
                                     setValue('expense_type', item);
                                 }}
                             >
-                                <FormControlLabel
-                                    value="Monthly"
-                                    control={<Radio />}
-                                    label="Monthly Expenses"
-                                />
-                                <FormControlLabel
-                                    value="Annually"
-                                    control={<Radio />}
-                                    label="Annually Expenses"
-                                />
+                                {expenses_type_options?.map((item, index) => (
+                                    <FormControlLabel
+                                        key={index}
+                                        value={item}
+                                        control={<Radio />}
+                                        label={item + " Expenses"}
+                                    />
+                                ))}
                             </RadioGroup>
                         )}
                     />
@@ -109,10 +108,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label={`${watch("expense_type") == "Monthly"
-                                ? "Monthly Expenses"
-                                : "Annually Expenses"
-                                }`}
+                            label={`${watch("expense_type")}`}
                             type="number"
                             variant="outlined"
                             error={errors?.amount || ""}

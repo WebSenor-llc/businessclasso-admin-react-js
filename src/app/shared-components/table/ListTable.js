@@ -2277,54 +2277,7 @@ const [filterData,setFilterData]=useState({
                                       {
                                         /* if (!name.includes('update')) { */
                                       }
-                                      if (
-                                        name === 'created_on' ||
-                                        name === 'created_at' ||
-                                        name === 'transaction_date' ||
-                                        name === 'transactionDate' ||
-                                        name === 'cheque_date' ||
-                                        name === 'dob' ||
-                                        name === 'dom' ||
-                                        name === 'date'
-                                      ) {
-                                        if (
-                                          name.indexOf('.') < 0 &&
-                                          typeof n[name] !== 'undefined'
-                                        ) {
-                                          {
-                                            // console.log(n[name]);
-                                          }
-
-                                          if (n[name] !== null && n[name].includes(' ')) {
-                                            value = n[name];
-                                          } else {
-                                            if (n[name]) {
-                                              if (moment(n[name], 'DD-MM-YYYY', true).isValid()) {
-                                                value = n[name];
-                                              } else {
-                                                value = moment(n[name]).format('DD-MM-yyyy');
-                                              }
-                                            }
-                                          }
-                                        } else {
-                                          let fields = name.split('.');
-                                          if (fields.length === 2) {
-                                            if (
-                                              moment(
-                                                n[fields[0]][fields[1]],
-                                                'DD-MM-YYYY',
-                                                true
-                                              ).isValid()
-                                            ) {
-                                              value = n[fields[0]] ? n[fields[0]][fields[1]] : '';
-                                            } else {
-                                              value = moment(n[fields[0]][fields[1]]).format(
-                                                'DD-MM-yyyy'
-                                              );
-                                            }
-                                          }
-                                        }
-                                      }
+                                     
                                       if (name === 'callsessions.recording_date') {
                                         let data = name.split('.');
                                         value = n[data[0]][data[1]];
@@ -2503,6 +2456,52 @@ const [filterData,setFilterData]=useState({
                                           }
                                         }
                                       }
+                                      if (
+                                        name === 'created_on' ||
+                                        name === 'created_at' ||
+                                        name === 'transaction_date' ||
+                                        name === 'transactionDate' ||
+                                        name === 'cheque_date' ||
+                                        name === 'dob' ||
+                                        name === 'dom' ||
+                                        name === 'date'
+                                      ) {
+                                        if (
+                                          name.indexOf('.') < 0 &&
+                                          typeof n[name] !== 'undefined'
+                                        ) {
+                                          
+                                          if (n[name] !== null && n[name].includes(' ')) {
+                                            value = n[name];
+                                          } else {
+                                            if (n[name]) {
+                                              if (moment(n[name], 'DD-MM-YYYY', true).isValid()) {
+                                                value = n[name];
+                                              } else {
+                                                value = moment(n[name]).format('DD-MM-YYYY');
+                                              }
+                                            }
+                                           
+                                          }
+                                        } else {
+                                          let fields = name.split('.');
+                                          if (fields.length === 2) {
+                                            if (
+                                              moment(
+                                                n[fields[0]][fields[1]],
+                                                'DD-MM-YYYY',
+                                                true
+                                              ).isValid()
+                                            ) {
+                                              value = n[fields[0]] ? n[fields[0]][fields[1]] : '';
+                                            } else {
+                                              value = moment(n[fields[0]][fields[1]]).format(
+                                                'DD-MM-YYYY'
+                                              );
+                                            }
+                                          }
+                                        }
+                                      }
                                       return (
                                         <React.Fragment key={key}>
                                           {col.showInTable && (
@@ -2526,6 +2525,7 @@ const [filterData,setFilterData]=useState({
                                                                           component="th"
                                                                           scope="row"
                                                                         >
+                                                                         
                                                                           {value === '0' ||
                                                                           value === 0
                                                                             ? 0

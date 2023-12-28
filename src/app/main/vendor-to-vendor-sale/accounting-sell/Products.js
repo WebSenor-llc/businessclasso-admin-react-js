@@ -73,7 +73,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                         newErrors[index] = 'Cashback cannot be greater than selling price';
                         setCashbackErrors(newErrors);
                         setValue("cashbackErrors", newErrors);
-                    } else if (updatedProduct?.purchase_price > 0 && cashback > updatedProduct?.profit) {
+                    } else if (updatedProduct?.purchase_price > 0 && cashback > (updatedProduct?.price - updatedProduct?.purchase_price)) {
                         const newErrors = [...cashbackErrors];
                         newErrors[index] = 'Cashback cannot be greater than profit';
                         setCashbackErrors(newErrors);

@@ -57,6 +57,7 @@ const Root = styled('div')(({ theme }) => ({
 
 function renderInputComponent(inputProps) {
   const { variant, inputRef = () => { }, ref, ...other } = inputProps;
+
   return (
     <div className="w-full relative">
       {variant === 'basic' ? (
@@ -65,16 +66,17 @@ function renderInputComponent(inputProps) {
           <TextField
             fullWidth
             InputProps={{
-              inputRef: (node) => {
-                ref(node);
-                inputRef(node);
-              },
               classes: {
                 input: 'FuseSearch-input py-0 px-16 h-40 md:h-48 ltr:pr-48 rtl:pl-48',
                 notchedOutline: 'rounded-8',
               },
             }}
             variant="outlined"
+            type='text'
+            autoFocus={false}
+            aria-autocomplete='none'
+            autoComplete="off"
+            id="key2"
             {...other}
           />
           <FuseSvgIcon
@@ -90,14 +92,15 @@ function renderInputComponent(inputProps) {
           fullWidth
           InputProps={{
             disableUnderline: true,
-            inputRef: (node) => {
-              ref(node);
-              inputRef(node);
-            },
             classes: {
               input: 'FuseSearch-input py-0 px-16 h-48 md:h-auto',
             },
           }}
+          type='text'
+          autoFocus={false}
+          aria-autocomplete='none'
+          autoComplete="off"
+          id="key1"
           variant="standard"
           {...other}
         />
@@ -385,10 +388,10 @@ function FuseSearch(props) {
                     inputProps={{
                       placeholder: props.placeholder,
                       value: state.searchText,
-                      type:"text",
-                      autoComplete:false,
-                      autoFocus:false,
-                      autosuggestProps:false,
+                      type: "text",
+                      autoComplete: false,
+                      autoFocus: false,
+                      autosuggestProps: false,
                       onChange: handleChange,
                       style: {
                         color: 'white',
