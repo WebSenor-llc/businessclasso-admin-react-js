@@ -177,13 +177,17 @@ function AdvertisementFilters({
   };
 
   const handleSelectCheckbox = (type, e) => {
-    console.log(e.target.value, e.target.checked, watch(type))
     const value = e.target.value;
     const checked = e.target.checked;
+    const parent=metaData?.occupation.find((el)=>el.id===Number(value));
     setUncheckId(value);
-
     if (checked) {
       const temp = [...watch(type)];
+      if(parent?.childrens?.length>0){
+        parent?.childrens?.map((item,index)=>{
+          temp.push({ id: item.id?.toString(), label: item.name, isSelected: false });
+        })
+      }
       temp.push({ id: value?.toString(), label: e.target.name, isSelected: false });
       setValue(type, temp);
     } else {
@@ -203,6 +207,7 @@ function AdvertisementFilters({
       }
     }
   };
+
 
   const handleGenderSelect = (e) => {
     const value = e.target.value;
@@ -536,18 +541,20 @@ function AdvertisementFilters({
                               </li>
                               {option?.childrens?.length > 0 && option?.childrens?.map((el) => (
                                 <li {...props}>
+                                  <div className="mx-16">
                                   <Checkbox
                                     icon={icon}
                                     checkedIcon={checkedIcon}
                                     style={{ marginRight: 8 }}
                                     checked={watch("occupation")?.find(
-                                      (elem) => elem?.id == el?.id
+                                      (elem) => Number(elem?.id) == Number(el?.id)
                                     )}
                                     name={el.name}
                                     value={el?.id}
                                     onChange={(e) => handleSelectCheckbox("occupation", e)}
                                   />
                                   {el.name}
+                                  </div>
                                 </li>))}
                             </>
                           )}

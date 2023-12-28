@@ -643,9 +643,11 @@ function BasicInformation({
             ) : watch("ad_type")?.id == "Banner" ? (
               <>
                 {croppedImg?.length > 0 ? (
-                  croppedImg?.map((item, index) => {
+                 <div className="flex gap-16 ">
+                  {croppedImg?.map((item, index) => {
                     return (
-                      <div>
+                      <Card className="p-4">
+                        <CardContent>
                         <img
                           key={index}
                           src={
@@ -663,9 +665,11 @@ function BasicInformation({
                         >
                           Remove
                         </Button>
-                      </div>
+                        </CardContent>
+                      </Card>
                     );
-                  })
+                  })}
+                  </div>
                 ) : (
                   <>
 
@@ -719,9 +723,11 @@ function BasicInformation({
               <>
                 <div className="grid sm:grid-cols-2 gap-10">
                   {croppedImg?.length > 0 &&
-                    croppedImg?.map((item, index) => {
+                  <div className="flex gap-16">
+                    {croppedImg?.map((item, index) => {
                       return (
-                        <div>
+                        <Card className="p-4">
+                          <CardContent>
                           <img
                             key={index}
                             src={
@@ -739,13 +745,15 @@ function BasicInformation({
                           >
                             Remove
                           </Button>
-                        </div>
+                          </CardContent>
+                        </Card>
                       );
                     })}
+                    </div>
+                    }
                 </div>
                 {singleBanner?.length > 0 && (
                   <>
-                    {console.log(selectedAspectRatio, 'selectedAspectRatio')}
                     <Cropper
                       ref={cropperRef1}
                       src={

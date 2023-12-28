@@ -48,7 +48,7 @@ function BasicInformation({
   const [modalData, setModalData] = useState({ data: "", type: "" });
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState();
-  const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
+  const [selectedAspectRatio, setSelectedAspectRatio] =  useState({ width: "", height: "" });
   const cropperRef = useRef(null);
   const cropperRef1 = useRef(null);
 
@@ -208,14 +208,13 @@ function BasicInformation({
 
   const aspectRatios = [
     { width: 1, height: 1, name: "1:1" },
-    { width: 2, height: 3, name: "2:3" },
+    //{ width: 2, height: 3, name: "2:3" },
     { width: 3, height: 2, name: "3:2" },
     { width: 4, height: 3, name: "4:3" },
-    { width: 3, height: 4, name: "3:4" },
+    //{ width: 3, height: 4, name: "3:4" },
     { width: 16, height: 9, name: "16:9" },
-    { width: 9, height: 16, name: "9:16" },
+    //{ width: 9, height: 16, name: "9:16" },
   ];
-
   const selectAspectRatio = (ratio) => {
     let aspectRatio = ratio?.width / ratio?.height;
     setSelectedAspectRatio(aspectRatio);
@@ -521,6 +520,13 @@ function BasicInformation({
         </div>
       )} */}
       {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Image</Typography>}
+      {watch('ad_type')?.id === "Banners" && (
+          <div className="flex gap-5">
+            {aspectRatios.map((el) => {
+              return <div className={`border rounded-md p-10 px-16 ${selectedAspectRatio.width === el.width && selectedAspectRatio.height === el.height ? "bg-primary" : "bg-gray-300"}  border-black cursor-pointer`} onClick={() => { setSelectedAspectRatio({ width: el.width, height: el.height }); }}>{el.name}</div>
+            })}
+          </div>
+        )}
       {watch("ad_type")?.id &&
         (watch("ad_type")?.id == "Banners"
           ? (banners?.length < 2)
@@ -579,9 +585,11 @@ function BasicInformation({
           ) : watch("ad_type")?.id == "Banner" ? (
             <>
               {croppedImg?.length > 0 ? (
-                croppedImg?.map((item, index) => {
+               <div className="flex gap-16">
+               { croppedImg?.map((item, index) => {
                   return (
-                    <div>
+                    <Card className="p-4">
+                      <CardContent>
                       <img
                         key={index}
                         src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
@@ -594,9 +602,12 @@ function BasicInformation({
                       >
                         Remove
                       </Button>
-                    </div>
+                      </CardContent>
+                    </Card>
+
                   );
-                })
+                })}
+                </div>
               ) : (
                 <>
                   <Cropper
@@ -646,9 +657,11 @@ function BasicInformation({
           ) : (
             <>
               {croppedImg?.length > 0 &&
-                croppedImg?.map((item, index) => {
+              <div className="flex gap-16">
+                {croppedImg?.map((item, index) => {
                   return (
-                    <div>
+                    <Card className="p-4">
+                      <CardContent>
                       <img
                         key={index}
                         src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
@@ -661,23 +674,32 @@ function BasicInformation({
                       >
                         Remove
                       </Button>
-                    </div>
+                      </CardContent>
+                    </Card>
                   );
                 })}
+                 </div>
+                }
               {singleBanner?.length > 0 && (
                 <>
                   <Cropper
-                    ref={cropperRef1}
-                    src={singleBanner?.[0]?.url && URL.createObjectURL(singleBanner?.[0]?.url)}
-                    style={{ height: 400, width: "100%" }}
-                    //aspectRatio={selectedAspectRatio}
-                    guides={true}
-                    scale={1}
-                    viewMode={2}
-                    crop={crop}
-                    disabled={true}
-                    cropBoxResizable={croppedImg?.length > 0 ? false : true}
-                  />
+                      ref={cropperRef1}
+                      src={
+                        singleBanner?.[0]?.url &&
+                        URL.createObjectURL(singleBanner?.[0]?.url)
+                      }
+                      style={{ height: 450, width: "100%" }}
+                      /*   aspectRatio={"2:2"}
+                        initialAspectRatio={'2:2'} */
+                      guides={true}
+                      cropBoxResizable={false}
+                      aspectRatio={selectedAspectRatio.width / selectedAspectRatio.height} // Adjust the ratio as needed
+                      autoCropArea={1}
+                      dragMode="move"
+                      scalable={true}
+                      cropBoxMovable={true}
+                      crop={crop}
+                    />
                   {/* <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
                     <div className="flex gap-3 my-4">
