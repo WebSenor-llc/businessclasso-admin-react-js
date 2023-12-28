@@ -89,7 +89,7 @@ export const defaultValues = {
     products: [],
     purchase_paid: '',
     total: 0,
-    delivery_status: 'Delivered',
+    delivery_status: 'Received',
     payment_method: 'Cash'
 }
 
@@ -103,8 +103,8 @@ export const delivery_status = [
         label: "Dispatched"
     },
     {
-        id: "Delivered",
-        label: "Delivered"
+        id: "Received",
+        label: "Received"
     },
     {
         id: "Cancelled",

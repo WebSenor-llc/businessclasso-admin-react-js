@@ -35,7 +35,7 @@ function PurchaseForm() {
     const [noDataFound, setNoDataFound] = useState(false)
     const [paymentMethods, setPaymentMethods] = useState([])
     const [selectedPayment, setSelectedPayment] = useState('Cash')
-    const [selectedDelivery, setSelectedDelivery] = useState('Delivered')
+    const [selectedDelivery, setSelectedDelivery] = useState('Received')
     const [cheque, setCheque] = useState(null)
     const [products, setProducts] = useState([])
     const [showModal, setShowModal] = useState(false)

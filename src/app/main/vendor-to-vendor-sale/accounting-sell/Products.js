@@ -148,14 +148,14 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                         <tr>
                             <th className="p-10 border"><Typography className="font-medium">Sr. No.</Typography></th>
                             <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
-                            <th className="p-10 border w-[100px]"><Typography className="font-medium">Quantity</Typography></th>
-                            <th className="p-10 border w-[100px]"><Typography className="font-medium">Available Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Available Quantity</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Purchase Price</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
-                            <th className="p-10 border w-[150px]"><Typography className="font-medium">Unit</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium">Unit</Typography></th>
                             {isGstRequired && (
                                 <React.Fragment>
-                                    <th className="p-10 border w-[150px]"><Typography className="font-medium">Tax (%)</Typography></th>
+                                    <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
                                     {isSameState ? (
                                         <React.Fragment>
                                             <th className="p-10 border">
@@ -199,13 +199,14 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                         <Typography>{product?.product?.label}</Typography>
                                     </td>
                                     <td className="border p-[10px]" align="center">
-                                        <div className="flex justify-center items-center">
-                                            <Button
+                                        <div className="flex justify-center gap-5 items-center">
+                                            <button
+                                                className="disabled:opacity-30"
                                                 disabled={product?.qty == 1}
                                                 onClick={() => handleChangeQty("decrement", index)}
                                             >
                                                 -
-                                            </Button>
+                                            </button>
                                             <input
                                                 type="number"
                                                 id="number-input"
@@ -215,12 +216,13 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                                 disabled
                                                 value={product?.qty}
                                             />
-                                            <Button
+                                            <button
+                                                className="disabled:opacity-30"
                                                 disabled={'available_qty' in product && product?.qty == product?.available_qty}
                                                 onClick={() => handleChangeQty("increment", index)}
                                             >
                                                 +
-                                            </Button>
+                                            </button>
                                         </div>
                                     </td>
                                     <td className="border" align="center">
@@ -232,7 +234,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     <td className="border p-10" align="center">
                                         <input
                                             type="number"
-                                            className="bg-gray-50 text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[200px] p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             placeholder="Selling Price"
                                             value={product?.price}
                                             onChange={(e) => handleChange(e.target.value, 'price', index)}
@@ -279,9 +281,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     <td className="border p-10" align="center">
                                         <input
                                             type="number"
-                                            className="bg-gray-50 text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] w-[150px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             placeholder="Cashback"
-                                            value={product?.cashback || 0}
+                                            value={product?.cashback || ''}
                                             onChange={(e) => handleChange(e.target.value, 'cashback', index)}
                                         />
                                         {cashbackErrors?.[index] && (

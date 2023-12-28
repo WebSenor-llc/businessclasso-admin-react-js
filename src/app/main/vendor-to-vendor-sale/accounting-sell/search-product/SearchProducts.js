@@ -140,12 +140,12 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                     const amountWithTax = addToCart * item?.selling_price;
                                     const tax = item?.tax || 0;
                                     const taxPrice = (amountWithTax * tax) / 100;
-                                    const totalAmountWithTax = amountWithTax + taxPrice;
+                                    const totalAmountWithTax = item?.tax_type == 'exclusive' ? amountWithTax + taxPrice : item?.selling_price;
                                     temp.push({
                                         product: { id: data?.id, label: data?.label },
                                         purchase_id: item?.id,
-                                        purchase_price: item?.purchase_price,
-                                        profit: item?.selling_price - item?.purchase_price,
+                                        purchase_price: item?.per_product_price,
+                                        profit: item?.selling_price - item?.per_product_price,
                                         qty: addToCart,
                                         amount: totalAmountWithTax,
                                         purchase_item_id: item?.id,
@@ -153,7 +153,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                         stock: data?.stock,
                                         purchase_item: data?.purchase_item,
                                         available_qty: item?.qty,
-                                        cashback: item?.fix_cashback_amount,
+                                        cashback: item?.fix_cashback_amount || '',
                                         cashback_type: item?.cashback_type,
                                         item_type: data?.item_type,
                                         tax: { id: item?.tax || 0, label: item?.tax || 0 },
@@ -178,19 +178,19 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                 if (firstPurchaseItem && parseInt(firstPurchaseItem.qty) > 0) {
                     const tax = firstPurchaseItem?.tax || 0;
                     const taxPrice = (firstPurchaseItem?.selling_price * tax) / 100;
-                    const totalAmountWithTax = firstPurchaseItem?.selling_price + taxPrice
+                    const totalAmountWithTax = firstPurchaseItem?.tax_type == 'exclusive' ? firstPurchaseItem?.selling_price + taxPrice : firstPurchaseItem?.selling_price
                     temp.push({
                         product: { id: data?.id, label: data?.label },
                         purchase_id: firstPurchaseItem.id,
-                        purchase_price: firstPurchaseItem?.purchase_price,
-                        profit: firstPurchaseItem?.selling_price - firstPurchaseItem?.purchase_price,
+                        purchase_price: firstPurchaseItem?.per_product_price,
+                        profit: firstPurchaseItem?.selling_price - firstPurchaseItem?.per_product_price,
                         qty: 1,
                         purchase_item_id: firstPurchaseItem.id,
                         stock: data?.stock,
                         price: firstPurchaseItem?.selling_price,
                         purchase_item: data?.purchase_item,
                         available_qty: firstPurchaseItem?.qty,
-                        cashback: firstPurchaseItem?.fix_cashback_amount,
+                        cashback: firstPurchaseItem?.fix_cashback_amount || '',
                         cashback_type: firstPurchaseItem?.cashback_type,
                         item_type: data?.item_type,
                         amount: totalAmountWithTax,
@@ -239,7 +239,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
             const amountWithTax = data?.qty * data?.price;
             const tax = data?.tax?.id || 0;
             const taxPrice = (amountWithTax * tax) / 100;
-            const totalAmountWithTax = amountWithTax + taxPrice;
+            const totalAmountWithTax = data?.tax_type == 'exclusive' ? amountWithTax + taxPrice : data?.price;
             temp.push({
                 product: { id: selectedProduct?.id, label: selectedProduct?.label },
                 purchase_id: '',
@@ -248,7 +248,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                 purchase_item_id: '',
                 price: Number(data?.price),
                 tax: { id: Number(data?.tax?.id), label: Number(data?.tax?.id) },
-                cashback: data?.cashback || 0,
+                cashback: data?.cashback || '',
                 cashback_type: data?.cashback_type,
                 unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
                 item_type: selectedProduct?.item_type
