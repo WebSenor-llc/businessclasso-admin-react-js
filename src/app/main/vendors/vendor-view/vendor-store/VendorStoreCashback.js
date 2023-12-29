@@ -6,7 +6,7 @@ const VendorStoreCashback = () => {
   const {store_id} = useParams();
 
   return (
-    <div className="flex items-center gap-10">
+    <div className="flex flex-wrap items-center gap-10">
       <Button
         className="primary-color"
         variant="contained"

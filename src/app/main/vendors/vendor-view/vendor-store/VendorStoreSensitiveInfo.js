@@ -33,16 +33,16 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
             }
           />
           <CardContent>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
+            <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-1">
               <div className="mb-16">
                 <Typography className="font-medium">
                   Aadhar Number{" "}
                   {storeData?.vendor?.aadhar_verification_status ? (
-                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       verified
                     </span>
                   ) : (
-                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       Not verified
                     </span>
                   )}
@@ -56,11 +56,11 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
                 <Typography className="font-medium">
                   PAN Number{" "}
                   {storeData?.vendor?.pan_verification_status ? (
-                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       verified
                     </span>
                   ) : (
-                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       Not verified
                     </span>
                   )}
@@ -74,11 +74,11 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
                 <Typography className="font-medium">
                   GST Number{" "}
                   {storeData?.gst_verification_status == 1 ? (
-                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       verified
                     </span>
                   ) : (
-                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       Not verified
                     </span>
                   )}

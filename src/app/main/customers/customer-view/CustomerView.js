@@ -111,8 +111,8 @@ function CustomerView(props) {
             </div>
             {/* <Card>
               <CardContent> */}
-            <div className="flex gap-20 mt-20">
-              <div className="w-[60%] grid gap-10 lg:grid-cols-1">
+            <div className="flex flex-col md:flex-row gap-20 mt-20">
+              <div className="md:w-[60%] grid gap-10 lg:grid-cols-1">
                 <Card>
                   <CardHeader
                     title="Customer Information"
@@ -145,12 +145,12 @@ function CustomerView(props) {
                           )}
                         </div> */}
 
-                      <div className="col-span-2 grid lg:grid-cols-3 md:grid-cols-3 px-10">
+                      <div className="col-span-2 grid sm:grid-cols-2 lg:grid-cols-3 gap-10 md:grid-cols-3 px-10">
                         <div className="mb-16">
                           <Typography className="font-medium">
                             Customer Name
                           </Typography>
-                          <Typography className="font-bold text-[20px]">{customerData?.name}</Typography>
+                          <Typography className="font-bold break-words text-[20px]">{customerData?.name}</Typography>
                         </div>
 
                         <div className="mb-16">
@@ -177,7 +177,7 @@ function CustomerView(props) {
 
                         <div className="mb-16">
                           <Typography className="font-medium">Email</Typography>
-                          <Typography>{customerData?.email}</Typography>
+                          <Typography className="break-words">{customerData?.email}</Typography>
                         </div>
 
                         <div className="mb-16">
@@ -191,7 +191,7 @@ function CustomerView(props) {
                           <Typography className="font-medium">
                             Address
                           </Typography>
-                          <Typography>{customerData?.address?.city}</Typography>
+                          <Typography className="break-words">{customerData?.address?.city}</Typography>
                         </div>
 
                         <div className="mb-16">
@@ -205,7 +205,7 @@ function CustomerView(props) {
                           <Typography className="font-medium">
                             Occupation
                           </Typography>
-                          <Typography>{customerData?.occupation}</Typography>
+                          <Typography className="break-words">{customerData?.occupation}</Typography>
                         </div>
                       </div>
                     </div>
@@ -213,7 +213,7 @@ function CustomerView(props) {
                 </Card>
               </div>
 
-              <div className="w-[40%] grid gap-16">
+              <div className="md:w-[40%] grid gap-16">
                 <div>
                   <Card>
                     <CardHeader
@@ -231,16 +231,16 @@ function CustomerView(props) {
                       }
                     />
                     <CardContent>
-                      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
+                      <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-1">
                         <div className="mb-16">
                           <Typography className="font-medium">
                             Aadhar Number{" "}
                             {customerData?.aadhar_verification_status ? (
-                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                                 verified
                               </span>
                             ) : (
-                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
                                 Not verified
                               </span>
                             )}
@@ -254,11 +254,11 @@ function CustomerView(props) {
                           <Typography className="font-medium">
                             PAN Number{" "}
                             {customerData?.pancard_verification_status ? (
-                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                                 verified
                               </span>
                             ) : (
-                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[12px] py-2 px-8 rounded-[20px]">
+                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
                                 Not verified
                               </span>
                             )}
@@ -291,7 +291,7 @@ function CustomerView(props) {
                       }
                     />
                     <CardContent>
-                      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
                         <div className="mb-16">
                           <Typography className="font-medium">
                             Bank Name

@@ -96,8 +96,8 @@ function VendorStoreView() {
         ) : (
           <>
             <div className="bg-[#f1f5f9]">
-              <div className="flex gap-20">
-                <div className="w-[60%]">
+              <div className="flex flex-col md:flex-row gap-20">
+                <div className="md:w-[60%]">
                   <div className="mb-10 px-10">
                     <VendorStoreCashback />
                   </div>
@@ -119,8 +119,8 @@ function VendorStoreView() {
                         }
                       />
                       <CardContent>
-                        <div className="flex items-start gap-10">
-                          <div className="w-[30%] flex flex-col items-center gap-10 justify-center">
+                        <div className="flex flex-col md:flex-row items-start gap-10">
+                          <div className="md:w-[30%] flex flex-col items-center gap-10 justify-center">
                             {storeData?.business_logo_src ? (
                               <img
                                 src={storeData?.business_logo_src}
@@ -154,7 +154,7 @@ function VendorStoreView() {
                             )}
                           </div>
 
-                          <div className="col-span-2 grid lg:grid-cols-2 px-10 w-[70%]">
+                          <div className="col-span-2 grid sm:grid-cols-2 lg:grid-cols-2 px-10 gap-10 md:w-[70%]">
                             {/* <div className="mb-16">
                               <Typography className="font-medium">
                                 Business ID
@@ -166,7 +166,7 @@ function VendorStoreView() {
                               <Typography className="font-medium">
                                 Business Name
                               </Typography>
-                              <Typography className="font-bold text-[20px]">
+                              <Typography className="font-bold text-[20px] break-words">
                                 {storeData?.business_name}
                               </Typography>
                             </div>
@@ -184,7 +184,7 @@ function VendorStoreView() {
                               <Typography className="font-medium">
                                 Email
                               </Typography>
-                              <Typography>{storeData?.user?.email}</Typography>
+                              <Typography className="break-words">{storeData?.user?.email}</Typography>
                             </div>
 
                             <div className="mb-16">
@@ -192,7 +192,7 @@ function VendorStoreView() {
                                 Address
                               </Typography>
                               {storeData?.address && (
-                                <Typography>
+                                <Typography className="break-words">
                                   {storeData?.address?.city +
                                     " " +
                                     storeData?.address?.state +
@@ -224,7 +224,7 @@ function VendorStoreView() {
                         }
                       />
                       <CardContent>
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                           <div className="mb-16">
                             <Typography className="font-medium">
                               Business Type
@@ -309,7 +309,7 @@ function VendorStoreView() {
                               <Typography>{storeData?.working_time}</Typography>
                             </div>
 
-                            <div className="mb-16 col-span-2">
+                            <div className="mb-16 col-span-1 sm:col-span-2">
                               <Typography className="font-medium">
                                 Working Days
                               </Typography>
@@ -339,7 +339,7 @@ function VendorStoreView() {
                     </Card>
                   </div>
                 </div>
-                <div className="w-[40%]">
+                <div className="md:w-[40%]">
                   <VendorStoreSensitiveInfo storeData={storeData} />
                 </div>
               </div>
