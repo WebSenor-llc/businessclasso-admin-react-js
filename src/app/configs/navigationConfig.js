@@ -875,6 +875,16 @@ const navigationConfig = [
         icon: "heroicons-outline:cog",
         url: "/apps/settings/config",
       },
+      {
+        id: "CMS",
+        title: "CMS",
+        type: "item",
+        permission: ['admin_chats_read'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        translate: "CMS",
+        icon: "heroicons-outline:cog",
+        url: "/apps/cms",
+      },
     ],
   },
   {
@@ -906,7 +916,7 @@ const navigationConfig = [
     id: "divider-6",
     type: "divider",
   },
-  {
+ /*  {
     id: "Settings",
     title: "Settings",
     type: "group",
@@ -915,17 +925,8 @@ const navigationConfig = [
     translate: "Settings",
     icon: "heroicons-outline:settings",
     children: [
-      {
-        id: "CMS",
-        title: "CMS",
-        type: "item",
-        permission: ['admin_chats_read'],
-        role: [localStorage.getItem(AppConfig.localRoleKey)],
-        translate: "CMS",
-        icon: "heroicons-outline:cog",
-        url: "/apps/cms",
-      },
-    ],
+     
+    ], */
     //   {
     //     id: "register",
     //     title: "Register",
@@ -949,7 +950,7 @@ const navigationConfig = [
   //   icon: "exit_to_app",
   // },
     // ],
-  },
+ /*  }, */
 ];
 
 export default navigationConfig;

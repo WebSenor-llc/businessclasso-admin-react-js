@@ -30,7 +30,7 @@ const StyledContent = styled(FuseScrollbars)(({ theme }) => ({
 
 function NavbarStyle1Content(props) {
   return (
-    <Root className={clsx('flex flex-auto flex-col overflow-hidden h-full sider-color', props.className)}>
+    <Root id="root-scroll" className={clsx('flex flex-auto flex-col max-h-screen  sider-color', props.className)}>
       <div className="flex bg-white flex-row items-center shrink-0 h-48 md:h-44 px-20">
         <div className="flex flex-1 mx-4">
           {/* <Logo /> */}

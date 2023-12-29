@@ -133,7 +133,7 @@ function MySupplierForm() {
           loading ? (
             <FuseLoading />
           ) : (
-            <div className="p-16 sm:p-24 min-h-[80vh]">
+            <div className="p-16 sm:p-24">
               <div className="grid gap-10 lg:grid-cols-3 mt-6">
                 <Controller
                   name="name"

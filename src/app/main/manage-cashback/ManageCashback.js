@@ -15,7 +15,7 @@ export default function ManageCashback() {
     const allPermissions = useSelector(({ auth }) => auth.permissions)
     const [hasPermission, setHasPermission] = useState(false)
     const dispatch = useDispatch()
-    const navigate=useNavigate();
+    const navigate = useNavigate();
     const [form, setForm] = useState({
         after_sale: {},
         after_review: {},
@@ -144,7 +144,7 @@ export default function ManageCashback() {
                                 <>
                                     <>
                                         <Card className="my-14">
-                                            <CardHeader title={<div><SavingsIcon className='mx-4 text-32 -mt-4' />{child.label}</div>} color="primary" sx={{ fontSize: "18px" }} className="primary-color  text-white text-md">
+                                            <CardHeader title={<div><SavingsIcon className='mx-4 text-32 -mt-4 bg-primary-color' />{child.label}</div>} sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
                                             </CardHeader>
                                             <CardContent>
                                                 <div className="grid md:grid-cols-2 grid-cols-1">
@@ -163,7 +163,8 @@ export default function ManageCashback() {
                                                                     if (e.target.value <= 100) {
                                                                         form[child.id].admin = e.target.value;
                                                                         if (child?.id === 'after_sale') {
-                                                                            states['after_review'].customer = Math.abs(100 - ((parseInt(form['after_sale'].admin) || 0) + (parseInt(form['after_sale']?.customer) || 0)))
+                                                                            form[child?.id].customer = 100 - e.target.value
+                                                                            // states['after_review'].customer = Math.abs(100 - ((parseInt(form['after_sale'].admin) || 0) + (parseInt(form['after_sale']?.customer) || 0)))
                                                                         }
                                                                         else {
                                                                             form[child?.id].customer = 100 - e.target.value
@@ -224,7 +225,7 @@ export default function ManageCashback() {
                                                                     onKeyPress: handleKeyPress,
                                                                 }}
                                                                 disabled={
-                                                                    child?.id != 'after_sale' ? true : false
+                                                                    child?.id !=="after_review" ? true : false
                                                                 }
                                                                 variant="outlined"
                                                                 label="Customer Cashback (In %)"
@@ -280,9 +281,10 @@ export default function ManageCashback() {
                                                                 value={form[child.id] ? form[child.id]?.referral : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.referral;
-                                                                    if (e.target.value <= 100) {
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value } })
+                                                                    if (e.target.value <= (100-parseInt(form[child?.id]?.admin))) {
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value,customer:child.id==='after_sale'?Math.abs((100 - parseInt(form[child?.id]?.admin))-(parseInt(e.target.value) )):form[child?.id]?.customer } })
                                                                     }
+                                                                    
                                                                 }}
                                                                 InputLabelProps={{
                                                                     shrink: true,

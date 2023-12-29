@@ -115,7 +115,7 @@ function ProductQualityForm() {
                     loading ? (
                         <FuseLoading />
                     ) : (
-                        <div className="p-16 sm:p-24 min-h-[80vh] max-w-3xl">
+                        <div className="p-16 sm:p-24 max-w-3xl">
                             <ProductQualityFields watch={watch} control={control} errors={errors} product_id={product_id} setValue={setValue} />
                         </div>
                     )

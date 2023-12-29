@@ -187,7 +187,7 @@ function SaleReturnForm() {
                             loading ? (
                                 <FuseLoading />
                             ) : (
-                                <div className="p-16 sm:p-24 min-h-[80vh]">
+                                <div className="p-16 sm:p-24">
                                     <div className="grid lg:grid-cols-3 gap-10">
                                         <Controller
                                             name="sale_type"

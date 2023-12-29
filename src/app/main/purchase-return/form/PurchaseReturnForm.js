@@ -182,7 +182,7 @@ function PurchaseReturnForm() {
                         loading ? (
                             <FuseLoading />
                         ) : (
-                            <div className="p-16 sm:p-24 min-h-[80vh]">
+                            <div className="p-16 sm:p-24">
                                 <div className="grid lg:grid-cols-3 gap-20">
                                     <Controller
                                         name="purchase_type"

@@ -108,7 +108,7 @@ function PrintingPriceForm() {
                     loading ? (
                         <FuseLoading />
                     ) : (
-                        <div className="p-16 sm:p-24 min-h-[80vh] max-w-3xl">
+                        <div className="p-16 sm:p-24 max-w-3xl">
                             <PriceFields control={control} errors={errors} />
                         </div>
                     )

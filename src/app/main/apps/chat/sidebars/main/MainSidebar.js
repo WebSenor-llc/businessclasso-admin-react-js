@@ -163,7 +163,7 @@ function MainSidebar() {
                 scrollButtons="auto"
                 classes={{ root: "w-full h-64 border-b-1" }}
               >
-                <Tab className="h-64" label="Request Ad Design" />
+                <Tab className="h-64" label="Requested Ads Design" />
                 <Tab className="h-64" label="Printing Request" />
                 <Tab className="h-64" label="Support" />
               </Tabs>

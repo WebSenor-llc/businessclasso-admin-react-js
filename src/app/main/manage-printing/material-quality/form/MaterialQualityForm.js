@@ -98,7 +98,7 @@ function MaterialQualityForm() {
                     loading ? (
                         <FuseLoading />
                     ) : (
-                        <div className="p-16 sm:p-24 min-h-[80vh] max-w-3xl">
+                        <div className="p-16 sm:p-24 max-w-3xl">
                             <MaterialFields material_id={material_id} control={control} errors={errors} />
                         </div>
                     )

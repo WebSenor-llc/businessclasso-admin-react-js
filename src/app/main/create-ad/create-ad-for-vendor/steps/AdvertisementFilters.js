@@ -129,7 +129,7 @@ function AdvertisementFilters({
   };
 
   const handleSearchLocation = (event,searchValue) => {
-    if (event.target.value===searchValue) {
+    if (event?.target?.value===searchValue) {
     /*   if (debounceTimeout) {
         clearTimeout(debounceTimeout);
       } */
@@ -164,6 +164,9 @@ function AdvertisementFilters({
               (item) => item?.label !== e.target.value
             );
             setSelectedLocations(updated);
+            if(updated.length===0){
+              fetchLocations('');
+            }
             setValue("selected_locations", updated);
           }
         })
@@ -172,6 +175,9 @@ function AdvertisementFilters({
       const updated = selectedLocation?.filter(
         (item) => item?.label !== e.target.value
       );
+      if(updated.length===0){
+        fetchLocations('');
+      }
       setSelectedLocations(updated);
       setValue("selected_locations", updated);
     }
@@ -409,6 +415,7 @@ function AdvertisementFilters({
                   options={locationOptions}
                   loading={locationLoading}
                   disablePortal={true}
+                  value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   getOptionLabel={(option) => option?.label}
                   onInputChange={(event, value) => handleSearchLocation(event,value)}
                   onChange={(event, value) => handleSelectLocation(value)}

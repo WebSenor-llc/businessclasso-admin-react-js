@@ -236,7 +236,7 @@ function OTPVerification() {
                         <div className="text-7xl relative font-bold leading-none  ">
                             <div className="absolute top-64 left-44">Welcome to</div>
                             <div className="">
-                                <img className="w-full" src="assets/images/logo/NewLogo.png" alt="logo" />
+                                <img className="w-full" src="assets/images/logo/Logo.png" alt="logo" />
                             </div>
                         </div>
                     </div>

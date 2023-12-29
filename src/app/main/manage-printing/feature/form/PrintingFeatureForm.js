@@ -112,7 +112,7 @@ function PrintingFeatureForm() {
                     loading ? (
                         <FuseLoading />
                     ) : (
-                        <div className="p-16 sm:p-24 min-h-[80vh] max-w-3xl">
+                        <div className="p-16 sm:p-24 max-w-3xl">
                             <FeatureFields watch={watch} setValue={setValue} control={control} errors={errors} feature_id={feature_id} />
                         </div>
                     )

@@ -31,8 +31,8 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
             </div>
             <div className="text-sm flex items-center gap-5 mt-2">
                 Set Share Target
-                <Tooltip>
-                    <InfoOutlinedIcon />
+                <Tooltip title="Advertiser can set additional budget for the Sharing of their ads by end users to target additional viewers. This will be add-on budget and calculated in prepaid mode.">
+                    <InfoOutlinedIcon className=""/>
                 </Tooltip>
             </div>
             <div className="grid grid-cols-2">

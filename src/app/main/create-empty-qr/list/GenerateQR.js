@@ -1,7 +1,7 @@
 import { Page, Text, View, Document, StyleSheet, Image, Font } from "@react-pdf/renderer"
 import Hindi from "./images/Mangal.ttf"
 import Arial from "./images/Arial.ttf"
-import Logo from "./images/NewLogo.png"
+import Logo from "./images/Logo.png"
 import Download from "./images/download.png"
 
 Font.register({ family: 'Arial', src: Arial, });

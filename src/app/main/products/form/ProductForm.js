@@ -235,7 +235,7 @@ function ProductForm() {
           loading ? (
             <FuseLoading />
           ) : (
-            <div className="p-16 sm:p-24 min-h-[80vh]">
+            <div className="p-16 sm:p-24">
               {productImages?.length == 0 && (
                 <Box
                   sx={{

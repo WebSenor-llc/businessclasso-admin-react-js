@@ -112,7 +112,7 @@ function UnitsForm() {
           loading ? (
             <FuseLoading />
           ) : (
-            <div className="p-16 sm:p-24 min-h-[80vh]">
+            <div className="p-16 sm:p-24">
               {fields?.map((field, index) => (
                 <div className="flex gap-20" key={field.id}>
                   <div className="grid md:grid-cols-2 gap-10">

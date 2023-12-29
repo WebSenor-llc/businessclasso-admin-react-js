@@ -141,7 +141,7 @@ function ServicesForm() {
                     />
                 }
                 content={
-                    <div className="p-16 sm:p-24 min-h-[80vh]">
+                    <div className="p-16 sm:p-24">
                         {images?.length == 0 && (
                             <Box
                                 sx={{

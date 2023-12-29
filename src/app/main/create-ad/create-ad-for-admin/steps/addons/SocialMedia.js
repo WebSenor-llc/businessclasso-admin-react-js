@@ -1,7 +1,7 @@
 import { Button, FormControl, FormControlLabel, ListItemIcon, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
 import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import TwitterIcon from "@mui/icons-material/Twitter";
+
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -18,8 +18,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
                 Follow on social media
-                <Tooltip>
-                    <InfoOutlinedIcon />
+                <Tooltip title="Advertiser can target to either two of the following social media channels i.e X(twitter), Linked-in, Facebook, Instagram. This will be add-on budget and calculated in prepaid mode.">
+                    <InfoOutlinedIcon  className="cursor-pointer"/>
                 </Tooltip>
             </div>
             <div className="font-semibold my-6">Choose any of the 2 actions</div>
@@ -30,17 +30,15 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                         name="radio-buttons-group"
                         className="grid grid-cols-2 w-3/4"
                         onChange={(e) => getActionTwoRate(e.target.value)}
-                        value={watch("action_two.type")}
+                        value={watch("action_two.type")!==undefined?watch("action_two.type"):""}
                     >
                         <FormControlLabel
                             value="follow_twitter"
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <TwitterIcon />
-                                    </ListItemIcon>
+                                        <img src="assets/images/social/twitter.png" />
+                                    <Typography className="ps-4">X</Typography>
                                 </div>
                             }
                         />
@@ -49,10 +47,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <LinkedInIcon />
-                                    </ListItemIcon>
+                                    <img src="assets/images/social/linkedin.png" />
+                                    <Typography className="ps-4">LinkedIn</Typography>
                                 </div>
                             }
                         />
@@ -64,17 +60,17 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                     <RadioGroup
                         className="grid grid-cols-2 w-3/4"
                         onChange={(e) => getActionThreeRate(e.target.value)}
-                        value={watch("action_three.type")}
+                        value={watch("action_three.type")!==undefined?watch("action_three.type"):""}
                     >
                         <FormControlLabel
                             value="follow_fb"
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <FacebookIcon />
-                                    </ListItemIcon>
+                                   
+                                    <img src="assets/images/social/facebook.png" />
+                                   
+                                    <Typography className="ps-4">Facebook</Typography>
                                 </div>
                             }
                         />
@@ -83,10 +79,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <InstagramIcon />
-                                    </ListItemIcon>
+                                    <img src="assets/images/social/instagram.png" />
+                                
+                                    <Typography className="ps-4">Instagram</Typography>
                                 </div>
                             }
                         />

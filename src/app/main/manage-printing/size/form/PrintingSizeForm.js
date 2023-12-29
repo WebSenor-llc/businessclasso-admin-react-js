@@ -98,7 +98,7 @@ function PrintingSizeForm() {
                     loading ? (
                         <FuseLoading />
                     ) : (
-                        <div className="p-16 sm:p-24 min-h-[80vh] max-w-3xl">
+                        <div className="p-16 sm:p-24 max-w-3xl">
                             <SizeFields size_id={size_id} control={control} errors={errors} />
                         </div>
                     )

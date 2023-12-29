@@ -119,7 +119,7 @@ function PrintingCategoryForm() {
                     loading ? (
                         <FuseLoading />
                     ) : (
-                        <div className="p-16 sm:p-24 min-h-[80vh] max-w-3xl">
+                        <div className="p-16 sm:p-24 max-w-3xl">
                             <div className="grid lg:grid-cols-2 gap-10">
                                 <Controller
                                     name="title"

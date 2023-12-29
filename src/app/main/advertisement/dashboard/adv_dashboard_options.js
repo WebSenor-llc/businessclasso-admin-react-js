@@ -25,7 +25,7 @@ export const adv_dashboard_options = [
         icon: <HistoryIcon sx={{ fontSize: 30 }} />
     },
     {
-        title: "Request Ad Design",
+        title: "Requested Ads Design",
         path: '/apps/requested-ad-design/list',
         icon: <BrushIcon sx={{ fontSize: 30 }} />
     },

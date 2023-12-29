@@ -1,7 +1,7 @@
 import { Button, FormControl, FormControlLabel, ListItemIcon, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
 import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import TwitterIcon from "@mui/icons-material/Twitter";
+
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -12,35 +12,31 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             event.preventDefault();
         }
     };
-
-    console.log(errors)
     return (
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
                 Follow on social media
-                <Tooltip>
-                    <InfoOutlinedIcon />
+                <Tooltip title="Advertiser can target to either two of the following social media channels i.e X(twitter), Linked-in, Facebook, Instagram. This will be add-on budget and calculated in prepaid mode.">
+                    <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
             </div>
             <div className="font-semibold my-6">Choose any of the 2 actions</div>
             <div className=" gap-4 mt-10">
-                <FormControl className="flex  " style={{flexDirection:"inherit"}}>
+                <FormControl className="flex  " style={{ flexDirection: "inherit" }}>
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
                         name="radio-buttons-group"
                         className="grid grid-cols-2 w-3/4"
                         onChange={(e) => getActionTwoRate(e.target.value)}
-                        value={watch("action_two.type")}
+                        value={watch("action_two.type")!==undefined?watch("action_two.type"):""}
                     >
                         <FormControlLabel
                             value="follow_twitter"
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <TwitterIcon />
-                                    </ListItemIcon>
+                                    <img src="assets/images/social/twitter.png" />
+                                    <Typography className="ps-4">X</Typography>
                                 </div>
                             }
                         />
@@ -49,32 +45,31 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <LinkedInIcon />
-                                    </ListItemIcon>
+                                    <img src="assets/images/social/linkedin.png" />
+                                    <Typography className="ps-4">LinkedIn</Typography>
                                 </div>
                             }
                         />
                     </RadioGroup>
-                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex h-fit p-2 items-center  px-4" onClick={()=>{setValue("action_two.type", "")}}>Reset</div>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => { setValue("action_two.type", "") }}>Reset</div>
                 </FormControl>
 
-                <FormControl className="flex " style={{flexDirection:"inherit"}}>
+                <FormControl className="flex " style={{ flexDirection: "inherit" }}>
+                  
                     <RadioGroup
                         className="grid grid-cols-2 w-3/4"
                         onChange={(e) => getActionThreeRate(e.target.value)}
-                        value={watch("action_three.type")}
+                        value={watch("action_three.type")!==undefined?watch("action_three.type"):""}
                     >
                         <FormControlLabel
                             value="follow_fb"
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <FacebookIcon />
-                                    </ListItemIcon>
+
+                                    <img src="assets/images/social/facebook.png" />
+
+                                    <Typography className="ps-4">Facebook</Typography>
                                 </div>
                             }
                         />
@@ -83,15 +78,14 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-                                    <Typography>Follow on</Typography>
-                                    <ListItemIcon>
-                                        <InstagramIcon />
-                                    </ListItemIcon>
+                                    <img src="assets/images/social/instagram.png" />
+
+                                    <Typography className="ps-4">Instagram</Typography>
                                 </div>
                             }
                         />
                     </RadioGroup>
-                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 h-fit px-4" onClick={()=>{setValue("action_three.type", "")}}>Reset</div>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => { setValue("action_three.type", "") }}>Reset</div>
                 </FormControl>
             </div>
 
@@ -99,9 +93,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             {watch("action_two.type") && (
                 <div className="mt-10">
                     <div className="flex items-center justify-between">
-                        
+
                         <div className="font-medium mb-4">
-                        {watch("action_two.type").includes('follow_twitter')?"Follow Twitter":"Follow LinkedIn"}  Rate : ₹ {watch("action_two.rate") || 0}
+                            {watch("action_two.type").includes('follow_twitter') ? "Follow Twitter" : "Follow LinkedIn"}  Rate : ₹ {watch("action_two.rate") || 0}
                         </div>
                         {watch("action_two.primary_key") && (
                             <div>
@@ -289,9 +283,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             {watch("action_three.type") && (
                 <div className="mt-10">
                     <div className="flex items-center justify-between">
-                        
+
                         <div className="font-medium mb-4">
-                        {watch("action_three.type").includes('follow_fb')?"Follow Facebook":"Follow Instagram"}   Rate : ₹ {watch("action_three.rate") || 0}
+                            {watch("action_three.type").includes('follow_fb') ? "Follow Facebook" : "Follow Instagram"}   Rate : ₹ {watch("action_three.rate") || 0}
                         </div>
                         {watch("action_three.primary_key") && (
                             <div>
@@ -321,14 +315,14 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Quantity"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
                                     type="number"
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     variant="outlined"
                                     onChange={(e) => {
                                         field.onChange(e);
@@ -352,14 +346,14 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Rate"
                                     type="number"
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     variant="outlined"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_three.customer_commission", 0);
@@ -385,14 +379,14 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Customer Commission"
                                     type="number"
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     variant="outlined"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
@@ -415,13 +409,13 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     className="mx-4 mt-8 mb-16"
                                     label="Admin Fee"
                                     type="number"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     variant="outlined"
                                     disabled
                                     value={value}
@@ -440,14 +434,14 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Amount"
+                                    // InputProps={{
+                                    //     inputProps: {
+                                    //         min: 0,
+                                    //         inputMode: 'numeric',
+                                    //     },
+                                    //     onKeyPress: handleKeyPress,
+                                    // }}
                                     type="number"
-                                    InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
-                                        onKeyPress: handleKeyPress,
-                                    }}
                                     variant="outlined"
                                     disabled
                                     error={errors?.action_three?.amount || ""}

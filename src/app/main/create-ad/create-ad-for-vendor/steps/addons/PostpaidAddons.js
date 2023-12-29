@@ -31,8 +31,8 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
             </div>
             <div className="text-sm flex items-center gap-5 mt-2">
                 Set Views Target
-                <Tooltip>
-                    <InfoOutlinedIcon />
+                <Tooltip title="This is additional budget that advertiser wants to put on to target additional viewers. The amount will be deducted from the advertisers wallet after the ads campaign gets over.">
+                    <InfoOutlinedIcon className="cursor-pointer"/>
                 </Tooltip>
             </div>
             <div className="grid grid-cols-2">

@@ -311,7 +311,7 @@ function CreateAdForVendor() {
     <FuseNoDataFound title="Data" />
   ) : (
     <React.Fragment>
-      <form onSubmit={handleSubmit(onSubmit)} className="px-16">
+      <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
             <CommonFormHeader hideSaveButton={true} title={"Advertisement"}  navigateBack={() => { navigate(-1) }}/>

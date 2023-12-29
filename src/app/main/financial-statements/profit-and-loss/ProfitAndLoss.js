@@ -119,7 +119,7 @@ function ProfitAndLoss() {
                 loading ? (
                     <FuseLoading />
                 ) : (
-                    <div className="p-16 sm:p-24 min-h-[80vh]">
+                    <div className="p-16 sm:p-24">
                         {showFilters && (
                             <div className="flex items-center gap-20 mb-10">
                                 <LocalizationProvider dateAdapter={AdapterDayjs}>

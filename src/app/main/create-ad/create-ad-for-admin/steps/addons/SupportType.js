@@ -11,8 +11,8 @@ function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
             <div className="flex justify-between mt-4">
                 <div className="font-600 text-18 flex items-center gap-5">
                     Enable call/chat
-                    <Tooltip>
-                        <InfoOutlinedIcon />
+                    <Tooltip title="By enabling a call or chat, end users will be able to directly either call or chat to the advertisement owners (Business Partners)">
+                        <InfoOutlinedIcon  className="cursor-pointer"/>
                     </Tooltip>
                     <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={()=>{setValue("support_type.type", "")}}>Reset</div>
                 </div>
@@ -40,7 +40,7 @@ function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
                     name="radio-buttons-group"
                     className="grid grid-cols-2"
                     onChange={(e) => setValue("support_type.type", e.target.value)}
-                    value={watch("support_type.type")}
+                    value={watch("support_type.type")!==undefined?watch("support_type.type"):""}
                 >
                     <FormControlLabel
                         value="call"

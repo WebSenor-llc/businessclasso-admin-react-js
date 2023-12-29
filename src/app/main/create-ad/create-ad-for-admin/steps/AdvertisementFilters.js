@@ -128,7 +128,7 @@ function AdvertisementFilters({
   };
 
   const handleSearchLocation = (event, searchValue) => {
-    if (event.target.value === searchValue) {
+    if (event?.target?.value === searchValue) {
       /*   if (debounceTimeout) {
           clearTimeout(debounceTimeout);
         } */
@@ -162,6 +162,8 @@ function AdvertisementFilters({
             const updated = selectedLocation?.filter(
               (item) => item?.label !== e.target.value
             );
+            if(updated.length===0){
+              setValue('search_location',null)}
             setSelectedLocations(updated);
             setValue("selected_locations", updated);
           }
@@ -173,6 +175,8 @@ function AdvertisementFilters({
       );
       setSelectedLocations(updated);
       setValue("selected_locations", updated);
+      if(updated.length===0){
+      setValue('search_location',null)}
     }
   };
 
@@ -357,6 +361,8 @@ function AdvertisementFilters({
                   onClose={() => setOpenOptionsDrawer(false)}
                   options={locationOptions}
                   loading={locationLoading}
+                  name={"search_location"}
+                  value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   disablePortal={true}
                   getOptionLabel={(option) => option?.label}
                   onInputChange={(event, value) => handleSearchLocation(event, value)}
@@ -365,6 +371,8 @@ function AdvertisementFilters({
                     <TextField
                       {...params}
                       label="Search Locations"
+                      name={"search_location"}
+                     // value={selectedLocation.length===0?null:selectedLocation}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
@@ -381,6 +389,7 @@ function AdvertisementFilters({
                     />
                   )}
                 />
+                {selectedLocation.length>0&&console.log(selectedLocation,selectedLocation[selectedLocation.length-1].label)}
                 {selectedLocation?.length > 0 && (
                   <div className="mt-24 pb-4 ">
                     <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
@@ -391,6 +400,7 @@ function AdvertisementFilters({
                             control={
                               <Checkbox
                                 defaultChecked
+                                checked={true}
                                 value={item?.label}
                                 onChange={(e) => handleUncheckLocation(e, item?.values)}
                               />

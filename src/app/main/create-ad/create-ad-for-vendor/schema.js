@@ -55,6 +55,31 @@ export const CreateAdForVendorSchema = yup.object().shape({
     then: () =>
       yup.object().shape({
         type: yup.string(),
+        qty: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Quantity is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        rate: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Rate is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        customer_commission: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Customer Commission is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        admin_fee: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Admin Fee is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        amount: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Amount is required'),
+          otherwise: () => yup.string().nullable()
+        }),
         link: yup
           .string()
           .notRequired()
@@ -88,7 +113,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
                 then: () => yup.string().matches(/^https:\/\/apps\.apple\.com\//i, 'Please enter a valid link.').required('Either Android Link or IOS Link is required.'),
                 otherwise: () => yup.string().nullable()
               }),
-            otherwise:()=> yup.string().nullable()
+            otherwise: () => yup.string().nullable()
           }),
 
         admin_fee: yup
@@ -105,6 +130,31 @@ export const CreateAdForVendorSchema = yup.object().shape({
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
+        qty: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Quantity is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        rate: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Rate is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        customer_commission: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Customer Commission is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        admin_fee: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Admin Fee is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        amount: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Amount is required'),
+          otherwise: () => yup.string().nullable()
+        }),
         link: yup
           .string()
           .nullable()
@@ -145,6 +195,31 @@ export const CreateAdForVendorSchema = yup.object().shape({
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
+        qty: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Quantity is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        rate: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Rate is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        customer_commission: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Customer Commission is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        admin_fee: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Admin Fee is required'),
+          otherwise: () => yup.string().nullable()
+        }),
+        amount: yup.string().when("type", {
+          is: (type) => type !== "",
+          then: () => yup.string().required('Amount is required'),
+          otherwise: () => yup.string().nullable()
+        }),
         link: yup
           .string()
           .nullable()

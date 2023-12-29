@@ -49,7 +49,7 @@ function NavbarStyle1(props) {
     <>
       <Hidden lgDown>
         <StyledNavBar
-          className="flex-col flex-auto sticky top-0 overflow-hidden h-[135vh] shrink-0 z-20 shadow-5"
+          className="flex-col flex-auto sticky top-0 overflow-hidden  shrink-0 z-20 shadow-5"
           open={navbar.open}
           position={config.navbar.position}
         >

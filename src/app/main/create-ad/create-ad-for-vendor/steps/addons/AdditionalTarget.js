@@ -14,8 +14,8 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
                 Additional Target
-                <Tooltip>
-                    <InfoOutlinedIcon />
+                <Tooltip title="Advertiser can target to either of the following i.e Visit  Website, Follow Youtube channel, Buy from Website or Install the apps. This will be add-on budget and calculated in prepaid mode. ">
+                    <InfoOutlinedIcon className="cursor-pointer"/>
                 </Tooltip>
                 <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={()=>{setValue("action_one.type", "")}}>Reset</div>
             </div>
