@@ -19,32 +19,49 @@ import PollQuestions from "../../flash-ad/steps/PollQuestions";
 import moment from "moment";
 
 function RepeatAds({ control, errors, setValue, watch }) {
+    const old_budget = watch('total_budget');
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
         }
     };
 
-
     useEffect(() => {
+        const start = dayjs(watch('start_date'), 'DD-MM-YYYY');
+        if (watch('total_days')) {
+            setValue('ads_view_per_day', watch("total_days"))
+            setValue('end_date', moment(start).add(watch('total_days'), 'days').subtract(1, 'days'))
+        }
+    }, [])
+    useEffect(() => {
+        const day = watch("total_days");
         let banner_rate = watch('commission');
         let total_viewers = watch('viewers');
-        let no_of_view = watch('view_limit');
-        const start=dayjs(watch('start_date'),'DD-MM-YYYY');
-        const end=dayjs(watch('end_date'),'DD-MM-YYYY')
-        let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ?end.diff(start, 'day')+2: 1
-        let total_budget=Number(banner_rate)*Number(total_viewers)*Number(no_of_view)*Number(end_day)
-       if( watch('end_date')){
-        setValue("ads_view_per_day", end_day);
-       }
-       if(total_budget>0){
-        setValue("total_budget", total_budget);
-        setValue("user_budget",total_budget)}
-     }, [watch('view_limit'), watch('ads_view_per_day'),watch('end_date')])
+        let no_of_view = watch('view_limit')||1;
+        const start = dayjs(watch('start_date'), 'DD-MM-YYYY');
+        const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
+        let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1
+        let total_budget = Number(banner_rate) * Number(total_viewers) * Number(no_of_view) * Number(end_day)
+        if (watch('end_date')) {
+            setValue("ads_view_per_day", end_day);
+        }
+        if (watch('end_date') || watch('ads_view_per_day')) {
+            setValue("total_days", Number(end_day))
+        } else {
+            setValue('total_days', day)
+        }
+        if (total_budget > 0) {
+            setValue("total_budget", total_budget);
+            setValue("user_budget", total_budget)
+        }
+        if (watch('ads_view_per_day')===""&&no_of_view === "" && (end === "" || end === null)) {
+            setValue('total_budget', old_budget);
+        }
+    }, [watch('view_limit'), watch('ads_view_per_day'), watch('end_date')])
     return (
         <React.Fragment>
             <div className="py-16 pb-28">
-                
+
                 <Card>
                     <CardContent>
                         <div className="mt-5 flex gap-10 items-center">
@@ -172,7 +189,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                             name="ads_view_per_day"
                                             defaultValue=""
                                             className="w-full "
-                                            disabled={watch('end_date')&&watch('ads_view_per_day')===""}
+                                            //  disabled={watch('end_date')&&watch('ads_view_per_day')===""}
                                             control={control}
                                             render={({ field: { onChange, value } }) => (
                                                 <TextField
@@ -180,7 +197,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                     className="mx-4 w-full mt-12 mb-14"
                                                     label="Number of days"
                                                     type="number"
-                                                    disabled={watch('end_date')}
+                                                    //  disabled={watch('end_date')}
                                                     InputProps={{
                                                         inputProps: {
                                                             min: 0,
@@ -205,7 +222,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                 <Controller
                                                     name="end_date"
                                                     control={control}
-                                                    disabled={watch('ads_view_per_day') !== ""&&(watch('end_date')===""||watch('end_date')===undefined||watch('end_date')===null) ? true : false}
+                                                    //    disabled={watch('ads_view_per_day') !== ""&&(watch('end_date')===""||watch('end_date')===undefined||watch('end_date')===null) ? true : false}
                                                     defaultValue=""
                                                     render={({ field: { onChange, value } }) => (
                                                         <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -215,7 +232,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                                     format="DD-MM-YYYY"
                                                                     label="End Date"
                                                                     disablePast
-                                                                    disabled={watch('ads_view_per_day') !== "" &&(watch('end_date')===""||watch('end_date')===undefined||watch('end_date')===null)? true : false}
+                                                                    //         disabled={watch('ads_view_per_day') !== "" &&(watch('end_date')===""||watch('end_date')===undefined||watch('end_date')===null)? true : false}
                                                                     value={value}
                                                                     onChange={(value) => {
                                                                         onChange(value)

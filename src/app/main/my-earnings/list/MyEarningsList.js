@@ -10,6 +10,7 @@ const cols = [
     {
         id: "action_type",
         align: "left",
+        isChange:true,
         disablePadding: false,
         label: "Action Type",
         sort: false,

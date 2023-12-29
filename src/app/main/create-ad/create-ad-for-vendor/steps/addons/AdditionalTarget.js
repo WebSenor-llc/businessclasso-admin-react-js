@@ -17,6 +17,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                 <Tooltip>
                     <InfoOutlinedIcon />
                 </Tooltip>
+                <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={()=>{setValue("action_one.type", "")}}>Reset</div>
             </div>
             <div className="font-semibold py-6">Choose any of the 1 action</div>
             <div className=" mt-10">

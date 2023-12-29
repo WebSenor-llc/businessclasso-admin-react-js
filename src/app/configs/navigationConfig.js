@@ -322,6 +322,33 @@ const navigationConfig = [
             url: "/apps/advertisement/dashboard",
           },
           {
+            id: "create-ad.admin",
+            title: "Create Ads For Admin",
+            translate: "ADMINADVERTISEMENT",
+            type: "item",
+            permission: ['admin_advertisement_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/advertisement/admin/list"
+          },
+          {
+            id: "create-ad.vendor",
+            title: "Create Ads For Partner",
+            translate: "PARTNERADVERTISEMENT",
+            type: "item",
+            permission: ['partner_advertisement_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/advertisement/partner/list"
+          },
+          {
+            id: "create-ad.flash",
+            title: "Create Flash Ads",
+            translate: "FLASHADS",
+            type: "item",
+            permission: ['flash_advertisement_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/advertisement/flash/list",
+          },
+          /* {
             id: "advertisement.create",
             title: "Create Ads",
             type: "collapse",
@@ -329,35 +356,9 @@ const navigationConfig = [
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "CREATEADS",
             children: [
-              {
-                id: "create-ad.admin",
-                title: "Admin Advertisement",
-                translate: "ADMINADVERTISEMENT",
-                type: "item",
-                permission: ['admin_advertisement_read'],
-                role: [localStorage.getItem(AppConfig.localRoleKey)],
-                url: "/apps/advertisement/admin/list"
-              },
-              {
-                id: "create-ad.vendor",
-                title: "Partner Advertisement",
-                translate: "PARTNERADVERTISEMENT",
-                type: "item",
-                permission: ['partner_advertisement_read'],
-                role: [localStorage.getItem(AppConfig.localRoleKey)],
-                url: "/apps/advertisement/partner/list"
-              },
-              {
-                id: "create-ad.flash",
-                title: "Flash Advertisement",
-                translate: "FLASHADS",
-                type: "item",
-                permission: ['flash_advertisement_read'],
-                role: [localStorage.getItem(AppConfig.localRoleKey)],
-                url: "/apps/advertisement/flash/list",
-              },
+             
             ],
-          },
+          }, */
           {
             id: "advertisement.ad-design",
             translate: "REQUESTEDADDESIGN",

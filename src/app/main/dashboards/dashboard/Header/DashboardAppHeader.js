@@ -74,8 +74,12 @@ function DashboardAppHeader(props) {
             {user?.data?.displayName[0]}
           </Avatar>
           <div className="flex flex-col min-w-0 mx-16">
-            <Typography className="text-2xl md:text-5xl font-semibold tracking-tight leading-7 md:leading-snug truncate capitalize">
-              {`${t("WELCOMEBACK")}, ${user.data.displayName}!`}
+            <Typography className="text-2xl md:text-5xl block font-400 tracking-tight leading-7 md:leading-snug truncate capitalize">
+                {`${t("WELCOME")},`}
+                <br/>
+              <span className="font-600">
+              {user.data.selected_store?.business_name}
+                </span> 
             </Typography>
           </div>
         </div>

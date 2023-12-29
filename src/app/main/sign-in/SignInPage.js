@@ -120,7 +120,7 @@ function SignInPage() {
 
   return (
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
-      <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
+      <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/3 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
 
 
@@ -233,7 +233,7 @@ function SignInPage() {
 
       <Box
         className="relative hidden md:flex flex-auto items-center justify-center h-full p-64 lg:px-112 overflow-hidden"
-        sx={{ backgroundColor: "#006565" }}
+        sx={{ backgroundColor: "#86bcde" }}
       >
         <svg
           className="absolute inset-0 pointer-events-none"
@@ -283,8 +283,8 @@ function SignInPage() {
           />
         </Box>
 
-        <div className="z-10 relative w-full max-w-2xl">
-          <div className="text-7xl relative font-bold leading-none text-gray-100 ">
+        <div className="z-10 bg-white rounded-md relative w-full max-w-2xl">
+          <div className="text-7xl relative font-bold leading-none  ">
             <div className="absolute top-64 left-44">Welcome to</div>
             <div className="">
               <img className="w-full" src="assets/images/logo/NewLogo.png" alt="logo" />

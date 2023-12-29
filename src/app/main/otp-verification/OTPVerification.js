@@ -186,7 +186,7 @@ function OTPVerification() {
 
                 <Box
                     className="relative hidden md:flex flex-auto items-center justify-center h-full p-64 lg:px-112 overflow-hidden"
-                    sx={{ backgroundColor: "#006565" }}
+                    sx={{ backgroundColor: "#86bcde" }}
                 >
                     <svg
                         className="absolute inset-0 pointer-events-none"
@@ -232,8 +232,8 @@ function OTPVerification() {
                         <rect width="220" height="192" fill="url(#837c3e70-6c3a-44e6-8854-cc48c737b659)" />
                     </Box>
 
-                    <div className="z-10 relative w-full max-w-2xl">
-                        <div className="text-7xl relative font-bold leading-none text-gray-100 ">
+                    <div className="z-10 bg-white rounded-md relative w-full max-w-2xl">
+                        <div className="text-7xl relative font-bold leading-none  ">
                             <div className="absolute top-64 left-44">Welcome to</div>
                             <div className="">
                                 <img className="w-full" src="assets/images/logo/NewLogo.png" alt="logo" />

@@ -48,7 +48,7 @@ function BasicInformation({
   const [modalData, setModalData] = useState({ data: "", type: "" });
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState();
-  const [selectedAspectRatio, setSelectedAspectRatio] =  useState({ width: "", height: "" });
+  const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
   const cropperRef = useRef(null);
   const cropperRef1 = useRef(null);
 
@@ -283,216 +283,216 @@ function BasicInformation({
         }
       />
 
-     <Card className="py-16">
-      <CardContent>
-      <div className="grid gap-10 lg:grid-cols-2">
-        <Controller
-          name="ad_for"
-          defaultValue=""
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <Autocomplete
-              className="mx-4 mt-8 mb-16"
-              onChange={(event, item) => {
-                onChange(item);
-                setValue("ad_for", item);
-              }}
-              value={value}
-              options={ad_for_options}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Ad For"
-                  error={errors?.ad_for || ""}
-                  helperText={errors?.ad_for?.id?.message || ""}
+      <Card className="py-16">
+        <CardContent>
+          <div className="grid gap-10 lg:grid-cols-2">
+            <Controller
+              name="ad_for"
+              defaultValue=""
+              control={control}
+              render={({ field: { onChange, value } }) => (
+                <Autocomplete
+                  className="mx-4 mt-8 mb-16"
+                  onChange={(event, item) => {
+                    onChange(item);
+                    setValue("ad_for", item);
+                  }}
+                  value={value}
+                  options={ad_for_options}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Ad For"
+                      error={errors?.ad_for || ""}
+                      helperText={errors?.ad_for?.id?.message || ""}
+                    />
+                  )}
                 />
               )}
             />
-          )}
-        />
 
-        <div className="mx-4 mt-8 mb-16">
-          <Controller
-            name="ad_type"
-            defaultValue=""
-            control={control}
-            render={({ field: { onChange, value } }) => (
-              <Autocomplete
-                onChange={(event, item) => {
-                  onChange(item);
-                  handleChangeAdType(item);
-                  getAudience();
-                }}
-                value={value}
-                options={adTypeOptions}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Ad Type*"
-                    error={errors?.ad_type || ""}
-                    helperText={errors?.ad_type?.id?.message || ""}
+            <div className="mx-4 mt-8 mb-16">
+              <Controller
+                name="ad_type"
+                defaultValue=""
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <Autocomplete
+                    onChange={(event, item) => {
+                      onChange(item);
+                      handleChangeAdType(item);
+                      getAudience();
+                    }}
+                    value={value}
+                    options={adTypeOptions}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Ad Type*"
+                        error={errors?.ad_type || ""}
+                        helperText={errors?.ad_type?.id?.message || ""}
+                      />
+                    )}
                   />
                 )}
               />
-            )}
-          />
-        </div>
-      </div>
+            </div>
+          </div>
 
-      {watch("ad_type")?.id == "Video" && (
-        <div className="text-gray-800 mx-4">
-          <Typography className="font-medium">
-            Rate: ₹
-            {watch("commission")
-              ? watch("video_duration") * watch("commission")
-              : 0}{" "}
-            per view @ ₹{watch("commission") ? watch("commission") : 0} per
-            second.
-          </Typography>
-        </div>
-      )}
-
-      <div className="grid gap-10 lg:grid-cols-2 mt-5">
-        <Controller
-          name="commission"
-          defaultValue=""
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <TextField
-              className="mx-4 mt-8 mb-16 hidden"
-              label="Ad Rate (Cost per view)"
-              type="number"
-              variant="outlined"
-              //InputProps={{
-              //  inputProps: {
-              //    min: 0,
-              //    inputMode: "numeric",
-              //  },
-              //  onKeyPress: handleKeyPress,
-              //}}
-              onChange={(e) => {
-                onChange(e.target.value);
-                setValue("customer_commission", 0);
-                setValue("admin_fee", 0);
-                const total_budget =
-                  parseInt(e.target.value) * parseInt(watch("viewers"));
-                setValue("total_budget", total_budget);
-              }}
-              value={value}
-              error={errors?.commission || ""}
-              helperText={errors?.commission?.message || ""}
-            />
+          {watch("ad_type")?.id == "Video" && (
+            <div className="text-gray-800 mx-4">
+              <Typography className="font-medium">
+                Rate: ₹
+                {watch("commission")
+                  ? watch("video_duration") * watch("commission")
+                  : 0}{" "}
+                per view @ ₹{watch("commission") ? watch("commission") : 0} per
+                second.
+              </Typography>
+            </div>
           )}
-        />
 
-        <Controller
-          name="customer_commission"
-          defaultValue=""
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <TextField
-              className="mx-4 mt-8 mb-16 hidden"
-              label="Customer Commission"
-              type="number"
-              // InputProps={{
-              //   inputProps: {
-              //     min: 0,
-              //     inputMode: "numeric",
-              //   },
-              //   onKeyPress: handleKeyPress,
-              // }}
-              variant="outlined"
-              onChange={(e) => {
-                onChange(e.target.value);
-                const admin_fee =
-                  parseInt(watch("commission")) - parseInt(e.target.value) || 0;
-                setValue("admin_fee", admin_fee);
-              }}
-              value={value}
-              error={errors?.customer_commission || ""}
-              helperText={errors?.customer_commission?.message || ""}
+          <div className="grid gap-10 lg:grid-cols-2 mt-5">
+            <Controller
+              name="commission"
+              defaultValue=""
+              control={control}
+              render={({ field: { onChange, value } }) => (
+                <TextField
+                  className="mx-4 mt-8 mb-16 hidden"
+                  label="Ad Rate (Cost per view)"
+                  type="number"
+                  variant="outlined"
+                  //InputProps={{
+                  //  inputProps: {
+                  //    min: 0,
+                  //    inputMode: "numeric",
+                  //  },
+                  //  onKeyPress: handleKeyPress,
+                  //}}
+                  onChange={(e) => {
+                    onChange(e.target.value);
+                    setValue("customer_commission", 0);
+                    setValue("admin_fee", 0);
+                    const total_budget =
+                      parseInt(e.target.value) * parseInt(watch("viewers"));
+                    setValue("total_budget", total_budget);
+                  }}
+                  value={value}
+                  error={errors?.commission || ""}
+                  helperText={errors?.commission?.message || ""}
+                />
+              )}
             />
-          )}
-        />
 
-        <Controller
-          name="admin_fee"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16 hidden"
-              label="Admin Fee"
-              type="number"
-              // InputProps={{
-              //   inputProps: {
-              //     min: 0,
-              //     inputMode: "numeric",
-              //   },
-              //   onKeyPress: handleKeyPress,
-              // }}
-              disabled
-              variant="outlined"
-              error={errors?.admin_fee || ""}
-              helperText={errors?.admin_fee?.message || ""}
+            <Controller
+              name="customer_commission"
+              defaultValue=""
+              control={control}
+              render={({ field: { onChange, value } }) => (
+                <TextField
+                  className="mx-4 mt-8 mb-16 hidden"
+                  label="Customer Commission"
+                  type="number"
+                  // InputProps={{
+                  //   inputProps: {
+                  //     min: 0,
+                  //     inputMode: "numeric",
+                  //   },
+                  //   onKeyPress: handleKeyPress,
+                  // }}
+                  variant="outlined"
+                  onChange={(e) => {
+                    onChange(e.target.value);
+                    const admin_fee =
+                      parseInt(watch("commission")) - parseInt(e.target.value) || 0;
+                    setValue("admin_fee", admin_fee);
+                  }}
+                  value={value}
+                  error={errors?.customer_commission || ""}
+                  helperText={errors?.customer_commission?.message || ""}
+                />
+              )}
             />
-          )}
-        />
 
-        <Controller
-          name="campaign_name"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Campaign Name*"
-              type="text"
-              variant="outlined"
-              error={errors?.campaign_name || ""}
-              helperText={errors?.campaign_name?.message || ""}
+            <Controller
+              name="admin_fee"
+              defaultValue=""
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  className="mx-4 mt-8 mb-16 hidden"
+                  label="Admin Fee"
+                  type="number"
+                  // InputProps={{
+                  //   inputProps: {
+                  //     min: 0,
+                  //     inputMode: "numeric",
+                  //   },
+                  //   onKeyPress: handleKeyPress,
+                  // }}
+                  disabled
+                  variant="outlined"
+                  error={errors?.admin_fee || ""}
+                  helperText={errors?.admin_fee?.message || ""}
+                />
+              )}
             />
-          )}
-        />
 
-        <Controller
-          name="campaign_description"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Campaign Description"
-              type="text"
-              variant="outlined"
-              error={errors?.campaign_description || ""}
-              helperText={errors?.campaign_description?.message || ""}
+            <Controller
+              name="campaign_name"
+              defaultValue=""
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  className="mx-4 mt-8 mb-16"
+                  label="Campaign Name*"
+                  type="text"
+                  variant="outlined"
+                  error={errors?.campaign_name || ""}
+                  helperText={errors?.campaign_name?.message || ""}
+                />
+              )}
             />
-          )}
-        />
 
-        <Controller
-          name="captions"
-          defaultValue=""
-          control={control}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              className="mx-4 mt-8 mb-16"
-              label="Ad Caption"
-              type="text"
-              variant="outlined"
-              error={errors?.captions || ""}
-              helperText={errors?.captions?.message || ""}
+            <Controller
+              name="campaign_description"
+              defaultValue=""
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  className="mx-4 mt-8 mb-16"
+                  label="Campaign Description"
+                  type="text"
+                  variant="outlined"
+                  error={errors?.campaign_description || ""}
+                  helperText={errors?.campaign_description?.message || ""}
+                />
+              )}
             />
-          )}
-        />
-      </div>
 
-      {/* {watch("ad_type")?.id == "Banners" && (
+            <Controller
+              name="captions"
+              defaultValue=""
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  className="mx-4 mt-8 mb-16"
+                  label="Ad Caption"
+                  type="text"
+                  variant="outlined"
+                  error={errors?.captions || ""}
+                  helperText={errors?.captions?.message || ""}
+                />
+              )}
+            />
+          </div>
+
+          {/* {watch("ad_type")?.id == "Banners" && (
         <div className="mt-5">
           <FormControl>
             <FormLabel id="demo-row-radio-buttons-group-label">
@@ -519,113 +519,214 @@ function BasicInformation({
           </FormControl>
         </div>
       )} */}
-      {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Image</Typography>}
-      {watch('ad_type')?.id === "Banners" && (
-          <div className="flex gap-5">
-            {aspectRatios.map((el) => {
-              return <div className={`border rounded-md p-10 px-16 ${selectedAspectRatio.width === el.width && selectedAspectRatio.height === el.height ? "bg-primary" : "bg-gray-300"}  border-black cursor-pointer`} onClick={() => { setSelectedAspectRatio({ width: el.width, height: el.height }); }}>{el.name}</div>
-            })}
-          </div>
-        )}
-      {watch("ad_type")?.id &&
-        (watch("ad_type")?.id == "Banners"
-          ? (banners?.length < 2)
-          : banners?.length == 0) && (
-          <Box
-            sx={{
-              backgroundColor: (theme) =>
-                theme.palette.mode === "light"
-                  ? lighten(theme.palette.background.default, 0.4)
-                  : lighten(theme.palette.background.default, 0.02),
-            }}
-            component="label"
-            htmlFor="button-file"
-            className="mt-5 productImageUpload flex items-center justify-center relative 
+          {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Image</Typography>}
+          {watch('ad_type')?.id === "Banners" && (
+            <div className="flex gap-5">
+              {aspectRatios.map((el) => {
+                return <div className={`border rounded-md p-10 px-16 ${selectedAspectRatio.width === el.width && selectedAspectRatio.height === el.height ? "bg-primary" : "bg-gray-300"}  border-black cursor-pointer`} onClick={() => { setSelectedAspectRatio({ width: el.width, height: el.height }); }}>{el.name}</div>
+              })}
+            </div>
+          )}
+          {watch("ad_type")?.id &&
+            (watch("ad_type")?.id == "Banners"
+              ? (banners?.length < 2)
+              : banners?.length == 0) && (
+              <Box
+                sx={{
+                  backgroundColor: (theme) =>
+                    theme.palette.mode === "light"
+                      ? lighten(theme.palette.background.default, 0.4)
+                      : lighten(theme.palette.background.default, 0.02),
+                }}
+                component="label"
+                htmlFor="button-file"
+                className="mt-5 productImageUpload flex items-center justify-center relative 
              min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
              shadow hover:shadow-lg"
-          >
-            <input
-              accept={
-                watch("ad_type")?.id !== "Video"
-                  ? "image/*"
-                  : "video/mp4,video/x-m4v,video/*"
-              }
-              className="hidden"
-              id="button-file"
-              type="file"
-              onChange={handleFileChange}
-            />
-            <FuseSvgIcon size={32} color="action">
-              heroicons-outline:upload
-            </FuseSvgIcon>
-          </Box>
-        )}
+              >
+                <input
+                  accept={
+                    watch("ad_type")?.id !== "Video"
+                      ? "image/*"
+                      : "video/mp4,video/x-m4v,video/*"
+                  }
+                  className="hidden"
+                  id="button-file"
+                  type="file"
+                  onChange={handleFileChange}
+                />
+                <FuseSvgIcon size={32} color="action">
+                  heroicons-outline:upload
+                </FuseSvgIcon>
+              </Box>
+            )}
 
-      <div>
-        {banners?.length > 0 &&
-          (watch("ad_type")?.id == "Video" ? (
-            <div className="w-[400px] h-[250px]">
-              {croppedImg?.[0]?.primary_key ?
-                <img src={croppedImg?.[0]?.thumbnail} className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4" alt="video thumbnail" /> :
-                <VideoThumbnail
-                  videoUrl={URL.createObjectURL(banners?.[0]?.url)}
-                  thumbnailHandler={(thumbnail) => {
-                    fetch(thumbnail)
-                      .then((res) => res.blob())
-                      .then((blob) => {
-                        const file = new File([blob], "File name", {
-                          type: "image/png",
-                        });
-                        setValue("ad_video_thumbnail", file);
-                      });
-                  }}
-                  snapshotAtTime={6}
-                />}
-            </div>
-          ) : watch("ad_type")?.id == "Banner" ? (
-            <>
-              {croppedImg?.length > 0 ? (
-               <div className="flex gap-16">
-               { croppedImg?.map((item, index) => {
-                  return (
-                    <Card className="p-4">
-                      <CardContent>
-                      <img
-                        key={index}
-                        src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
-                        className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
+          <div>
+            {banners?.length > 0 &&
+              (watch("ad_type")?.id == "Video" ? (
+                <div className="w-[400px] h-[250px]">
+                  {croppedImg?.[0]?.primary_key ?
+                    <img src={croppedImg?.[0]?.thumbnail} className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4" alt="video thumbnail" /> :
+                    <>
+                      <Card className="my-16">
+                        <CardContent>
+                          <VideoThumbnail
+                            className="mt-10 rounded-md"
+                            videoUrl={URL.createObjectURL(banners?.[0]?.url)}
+                            thumbnailHandler={(thumbnail) => {
+                              fetch(thumbnail)
+                                .then((res) => res.blob())
+                                .then((blob) => {
+                                  const file = new File([blob], "File name", {
+                                    type: "image/png",
+                                  });
+                                  const data = { ...watch('ads_img_details') }
+                                  data.thumbnail = file;
+                                  setValue("ad_video_thumbnail", file);
+                                });
+                            }}
+                            snapshotAtTime={6}
+                          />
+                          <Button
+                            variant="contained"
+                            className="mr-4 mt-8 primary-color"
+
+                            onClick={() => handleRemoveMedia(URL.createObjectURL(banners[0]?.url), 0)}
+                          >
+                            Remove
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                    </>}
+                </div>
+              ) : watch("ad_type")?.id == "Banner" ? (
+                <>
+                  {croppedImg?.length > 0 ? (
+                    <div className="flex gap-16">
+                      {croppedImg?.map((item, index) => {
+                        return (
+                          <Card className="p-4">
+                            <CardContent>
+                              <img
+                                key={index}
+                                src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
+                                className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
+                              />
+                              <Button
+                                variant="contained"
+                                className="mr-4 mt-8 primary-color"
+                                onClick={() => handleRemoveMedia(item, index)}
+                              >
+                                Remove
+                              </Button>
+                            </CardContent>
+                          </Card>
+
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <>
+                      <Cropper
+                        ref={cropperRef}
+                        src={
+                          banners?.[0]?.primary_key
+                            ? banners?.[0]?.url
+                            : URL.createObjectURL(banners?.[0]?.url)
+                        }
+                        style={{ height: 400, width: "100%" }}
+                        //aspectRatio={selectedAspectRatio}
+                        initialAspectRatio={selectedAspectRatio}
+                        guides={true}
+                        scale={1}
+                        viewMode={2}
+                        crop={crop}
                       />
+                      {/* <div className="mt-4">
+                    <Typography>Select Aspect Ratio:</Typography>
+                    <div className="flex gap-3 my-4">
+                      {aspectRatios?.map((ratio, index) => (
+                        <Typography
+                          className={clsx(
+                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
+                            selectedAspectRatio == ratio?.width / ratio?.height
+                              ? "bg-[#595959] text-white"
+                              : ""
+                          )}
+                          key={index}
+                          onClick={() => selectAspectRatio(ratio)}
+                        >
+                          {ratio?.name}
+                        </Typography>
+                      ))}
+                    </div>
+                  </div> */}
                       <Button
                         variant="contained"
                         className="mr-4 mt-8 primary-color"
-                        onClick={() => handleRemoveMedia(item, index)}
+                        onClick={() => onCrop("single")}
                       >
-                        Remove
+                        Crop
                       </Button>
-                      </CardContent>
-                    </Card>
+                      <Button
+                          variant="contained"
+                          className="mr-4 mt-8 primary-color"
 
-                  );
-                })}
-                </div>
+                          onClick={() => handleRemoveMedia(singleBanner?.[0], 0)}
+                        >
+                          Remove
+                        </Button>
+                    </>
+                  )}
+                </>
               ) : (
                 <>
-                  <Cropper
-                    ref={cropperRef}
-                    src={
-                      banners?.[0]?.primary_key
-                        ? banners?.[0]?.url
-                        : URL.createObjectURL(banners?.[0]?.url)
-                    }
-                    style={{ height: 400, width: "100%" }}
-                    //aspectRatio={selectedAspectRatio}
-                    initialAspectRatio={selectedAspectRatio}
-                    guides={true}
-                    scale={1}
-                    viewMode={2}
-                    crop={crop}
-                  />
-                  {/* <div className="mt-4">
+                  {croppedImg?.length > 0 &&
+                    <div className="flex gap-16">
+                      {croppedImg?.map((item, index) => {
+                        return (
+                          <Card className="p-4">
+                            <CardContent>
+                              <img
+                                key={index}
+                                src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
+                                className="h-auto w-auto rounded-md ml-4 my-4"
+                              />
+                              <Button
+                                variant="contained"
+                                className="mr-4 mt-8 primary-color"
+                                onClick={() => handleRemoveMedia(item, index)}
+                              >
+                                Remove
+                              </Button>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </div>
+                  }
+                  {singleBanner?.length > 0 && (
+                    <>
+                      <Cropper
+                        ref={cropperRef1}
+                        src={
+                          singleBanner?.[0]?.url &&
+                          URL.createObjectURL(singleBanner?.[0]?.url)
+                        }
+                        style={{ height: 450, width: "100%" }}
+                        /*   aspectRatio={"2:2"}
+                          initialAspectRatio={'2:2'} */
+                        guides={true}
+                        cropBoxResizable={false}
+                        aspectRatio={selectedAspectRatio.width / selectedAspectRatio.height} // Adjust the ratio as needed
+                        autoCropArea={1}
+                        dragMode="move"
+                        scalable={true}
+                        cropBoxMovable={true}
+                        crop={crop}
+                      />
+                      {/* <div className="mt-4">
                     <Typography>Select Aspect Ratio:</Typography>
                     <div className="flex gap-3 my-4">
                       {aspectRatios?.map((ratio, index) => (
@@ -644,101 +745,34 @@ function BasicInformation({
                       ))}
                     </div>
                   </div> */}
-                  <Button
-                    variant="contained"
-                    className="mr-4 mt-8 primary-color"
-                    onClick={() => onCrop("single")}
-                  >
-                    Crop
-                  </Button>
-                </>
-              )}
-            </>
-          ) : (
-            <>
-              {croppedImg?.length > 0 &&
-              <div className="flex gap-16">
-                {croppedImg?.map((item, index) => {
-                  return (
-                    <Card className="p-4">
-                      <CardContent>
-                      <img
-                        key={index}
-                        src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
-                        className="h-auto w-auto rounded-md ml-4 my-4"
-                      />
                       <Button
                         variant="contained"
                         className="mr-4 mt-8 primary-color"
-                        onClick={() => handleRemoveMedia(item, index)}
+                        onClick={() => onCrop("multi")}
                       >
-                        Remove
+                        Crop
                       </Button>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-                 </div>
-                }
-              {singleBanner?.length > 0 && (
-                <>
-                  <Cropper
-                      ref={cropperRef1}
-                      src={
-                        singleBanner?.[0]?.url &&
-                        URL.createObjectURL(singleBanner?.[0]?.url)
-                      }
-                      style={{ height: 450, width: "100%" }}
-                      /*   aspectRatio={"2:2"}
-                        initialAspectRatio={'2:2'} */
-                      guides={true}
-                      cropBoxResizable={false}
-                      aspectRatio={selectedAspectRatio.width / selectedAspectRatio.height} // Adjust the ratio as needed
-                      autoCropArea={1}
-                      dragMode="move"
-                      scalable={true}
-                      cropBoxMovable={true}
-                      crop={crop}
-                    />
-                  {/* <div className="mt-4">
-                    <Typography>Select Aspect Ratio:</Typography>
-                    <div className="flex gap-3 my-4">
-                      {aspectRatios?.map((ratio, index) => (
-                        <Typography
-                          className={clsx(
-                            "mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
-                            selectedAspectRatio == ratio?.width / ratio?.height
-                              ? "bg-[#595959] text-white"
-                              : ""
-                          )}
-                          key={index}
-                          onClick={() => selectAspectRatio(ratio)}
-                        >
-                          {ratio?.name}
-                        </Typography>
-                      ))}
-                    </div>
-                  </div> */}
-                  <Button
-                    variant="contained"
-                    className="mr-4 mt-8 primary-color"
-                    onClick={() => onCrop("multi")}
-                  >
-                    Crop
-                  </Button>
-                </>
-              )}
-            </>
-          ))}
-      </div>
+                      <Button
+                          variant="contained"
+                          className="mr-4 mt-8 primary-color"
 
-      {errors?.banners && (
-        <Typography className="mt-2 text-sm text-red-600">
-          {errors?.banners?.message}
-        </Typography>
-      )}
-      </CardContent>
-     </Card>
+                          onClick={() => handleRemoveMedia(singleBanner?.[0], 0)}
+                        >
+                          Remove
+                        </Button>
+                    </>
+                  )}
+                </>
+              ))}
+          </div>
+
+          {errors?.banners && (
+            <Typography className="mt-2 text-sm text-red-600">
+              {errors?.banners?.message}
+            </Typography>
+          )}
+        </CardContent>
+      </Card>
     </React.Fragment>
   );
 }

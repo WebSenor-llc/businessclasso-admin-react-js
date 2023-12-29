@@ -1,5 +1,5 @@
 const locale = {
-  WELCOMEBACK:"Welcome back",
+  WELCOME:"Welcome",
   DASBOARDMESSAGE:"You have 2 new messages and 15 new tasks",
   CUSTOMERDASHBOARD:"Customer Dashboard",
   PARTNERDASHBOARD:"Partner Dashboard",

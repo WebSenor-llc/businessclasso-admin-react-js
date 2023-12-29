@@ -13,7 +13,7 @@ function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
                                 {watch("total_budget")}
                             </Typography>
                             <Typography className=" ">
-                                <span className="font-600">Total Budget(excluding tax):</span>
+                                <span className="font-600">Total Budget(exclude tax)</span>
                             </Typography>
                         </div>
                     </div>
@@ -24,7 +24,7 @@ function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
                                 {watch('user_view_limit') != 0 || watch("user_view_limit") != ''?watch('user_view_limit'):watch("viewers")}
                             </Typography>
                             <Typography className=" ">
-                                <span className="font-600">Available Audience:</span>
+                                <span className="font-600">Available Audience</span>
                             </Typography>
                         </div>
                     </div>

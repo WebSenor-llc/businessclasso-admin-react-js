@@ -14,6 +14,7 @@ function SupportType({ watch, setModalData, setShowDeleteModal, setValue }) {
                     <Tooltip>
                         <InfoOutlinedIcon />
                     </Tooltip>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={()=>{setValue("support_type.type", "")}}>Reset</div>
                 </div>
                 {watch("support_type.primary_key") && (
                     <div>

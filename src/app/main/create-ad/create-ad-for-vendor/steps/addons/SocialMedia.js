@@ -23,12 +23,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                 </Tooltip>
             </div>
             <div className="font-semibold my-6">Choose any of the 2 actions</div>
-            <div className="grid gap-4 mt-10">
-                <FormControl>
+            <div className=" gap-4 mt-10">
+                <FormControl className="flex  " style={{flexDirection:"inherit"}}>
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
                         name="radio-buttons-group"
-                        className="grid grid-cols-2"
+                        className="grid grid-cols-2 w-3/4"
                         onChange={(e) => getActionTwoRate(e.target.value)}
                         value={watch("action_two.type")}
                     >
@@ -57,11 +57,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             }
                         />
                     </RadioGroup>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex h-fit p-2 items-center  px-4" onClick={()=>{setValue("action_two.type", "")}}>Reset</div>
                 </FormControl>
 
-                <FormControl>
+                <FormControl className="flex " style={{flexDirection:"inherit"}}>
                     <RadioGroup
-                        className="grid grid-cols-2"
+                        className="grid grid-cols-2 w-3/4"
                         onChange={(e) => getActionThreeRate(e.target.value)}
                         value={watch("action_three.type")}
                     >
@@ -90,6 +91,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             }
                         />
                     </RadioGroup>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 h-fit px-4" onClick={()=>{setValue("action_three.type", "")}}>Reset</div>
                 </FormControl>
             </div>
 

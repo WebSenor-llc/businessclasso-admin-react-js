@@ -476,8 +476,8 @@ function AdvertisementFilters({
                       <Slider
                         {...field}
                         getAriaLabel={() => "Temperature range"}
-                        min={20}
-                        max={60}
+                        min={0}
+                        max={100}
                         value={rangeValue}
                         onChange={handleRangeChange}
                         valueLabelDisplay="auto"
@@ -1204,7 +1204,7 @@ function AdvertisementFilters({
                   render={({ field: { onChange, value } }) => (
                     <TextField
                       className="mx-4 mt-8 mb-16"
-                      label="Limit Viewers"
+                      label="Reduce Viewers"
                       type="number"
                       InputProps={{
                         inputProps: {
@@ -1236,7 +1236,7 @@ function AdvertisementFilters({
               <div className="flex justify-between w-full">
                 <div>
                   <Typography className="font-semibold mt-4">
-                    Limit Budget: {watch("user_budget")?watch("user_budget")?.toFixed(2):watch("total_budget").toFixed(2)}
+                    Reduce Budget: {watch("user_budget")?watch("user_budget")?.toFixed(2):watch("total_budget").toFixed(2)}
                   </Typography>
                 </div>
                 {watch("ad_type")?.id == 'Video' && (

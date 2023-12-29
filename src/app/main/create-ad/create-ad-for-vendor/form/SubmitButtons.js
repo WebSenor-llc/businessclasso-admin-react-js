@@ -5,17 +5,17 @@ function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
    
     return (
         <div className="grid sm:grid-cols-2">
-            <div className="grid sm:grid-cols-3 gap-2">
+            <div className="grid sm:grid-cols-2 gap-2">
                 {watch("ad_type")?.id !== "" &&
                     <>
                         <div className="flex items-center">
-                            <div className="block text-center">
+                            <div className="block text-center w-fit">
 
                                 <Typography className="text-md">
                                     {watch("total_budget")}
                                 </Typography>
                                 <Typography className=" ">
-                                    <span className="font-600">Total Budget(excluding tax):</span>
+                                    <span className="font-600">Total Budget (exclude tax)</span>
                                 </Typography>
                             </div>
                         </div>
@@ -26,7 +26,7 @@ function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
                                     {watch('user_view_limit') != 0 || watch("user_view_limit") != ''?watch('user_view_limit'):watch("viewers")}
                                 </Typography>
                                 <Typography className=" ">
-                                    <span className="font-600">Available Audience:</span>
+                                    <span className="font-600">Available Audience</span>
                                 </Typography>
                             </div>
                         </div>

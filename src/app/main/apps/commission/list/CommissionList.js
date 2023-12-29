@@ -11,12 +11,13 @@ const cols = [
     id: 'user.name',
     align: 'left',
     disablePadding: false,
-    label: 'User Name',
+    label: 'Customer Name',
     sort: false,
     showInFilter: true,
     showInExcel: true
 
-  }, {
+  },
+  /*  {
     id: 'action_type',
     align: 'left',
     disablePadding: false,
@@ -24,7 +25,7 @@ const cols = [
     sort: false,
     showInFilter: true,
     showInExcel: true
-  },
+  }, */
   {
     id: 'amount',
     align: 'left',
@@ -44,6 +45,15 @@ const cols = [
     showInFilter: true,
     showInExcel: true
   },
+  {
+    id:"other_model",
+    align: 'left',
+    disablePadding: false,
+    label: 'Commission For',
+    sort: false,
+    showInFilter: false,
+    showInExcel: true
+},
 
   {
     id: 'remark',

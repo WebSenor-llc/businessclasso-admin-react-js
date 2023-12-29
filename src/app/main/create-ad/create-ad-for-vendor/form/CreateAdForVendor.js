@@ -264,6 +264,7 @@ function CreateAdForVendor() {
     watch("type_of_ownership"),
     watch("type_of_registered_ownership"),
   ]);
+  console.log(getValues())
 
   const onSubmit = (data, event) => {
     if (activeStep != 4) {
@@ -313,7 +314,7 @@ function CreateAdForVendor() {
       <form onSubmit={handleSubmit(onSubmit)} className="px-16">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} />
+            <CommonFormHeader hideSaveButton={true} title={"Advertisement"}  navigateBack={() => { navigate(-1) }}/>
           }
           content={
             loading ? (

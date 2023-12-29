@@ -261,7 +261,7 @@ function CreateAdForAdmin() {
       <form onSubmit={handleSubmit(onSubmit)} className="px-16">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} />
+            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} navigateBack={() => { navigate(-1) }}/>
           }
           content={
             loading ? (
@@ -348,14 +348,14 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 2 && (
+                   {/*  {activeStep == 2 && (
                       <RepeatAds
                         control={control}
                         errors={errors}
                         setValue={setValue}
                         watch={watch}
                       />
-                    )}
+                    )} */}
 
                     {activeStep == 3 && (
                       <AddOns

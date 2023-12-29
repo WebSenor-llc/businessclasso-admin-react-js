@@ -58,6 +58,19 @@ import GenerateQR from "../../main/create-empty-qr/list/GenerateQR";
 import TableDropDown from "../tabledropdown/TableDropDown";
 import TableFilter from "./TableFilter";
 
+const links=[
+  {id:"follow_fb",name:"Follow Facebook"},
+  {id:"install_app",name:"Install App"},
+  {id:"buy_now",name:"Buy Now"},
+  {id:"visit_website",name:"Visit Website"},
+  {id:"follow_insta",name:"Follow Insta"},
+  {id:"follow_twitter",name:"Follow Twitter"},
+  {id:"linkedin",name:"LinkedIn"},
+  {id:"subscribe",name:"Subscribe"},
+  {id:"share",name:"Share"},
+  {id:"view",name:"View"},
+  {id:"download",name:"Download"}
+]
 function ListTable(props) {
   // const dispatch = useDispatch();
 
@@ -2455,6 +2468,9 @@ const [filterData,setFilterData]=useState({
                                             }
                                           }
                                         }
+                                      }
+                                      if(name==="action_type"&&col.isChange){
+                                      value= links.find((el)=>el.id===n[col.id]).name;
                                       }
                                       if (
                                         name === 'created_on' ||
