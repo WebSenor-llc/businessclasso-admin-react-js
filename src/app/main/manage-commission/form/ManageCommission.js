@@ -221,10 +221,12 @@ function ManageCommission() {
                                                                         delete errors[child.id]['view']?.amount;
                                                                         delete errors[child.id]['view']?.customer_fee;
                                                                         let tempValue = { ...form };
+                                                                        const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                        if(isValidInput||e.target.value===""||e.target.value==='.'){
                                                                         console.log(tempValue)
                                                                         tempValue[child.id]['view'].amount = e.target.value;
                                                                         // tempValue[child.id]['view'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['view'].admin_fee);
-                                                                        setForm(tempValue)
+                                                                        setForm(tempValue)}
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
@@ -259,10 +261,11 @@ function ManageCommission() {
                                                                         onChange={(e) => {
                                                                             delete errors[child.id]['view']?.admin_fee;
                                                                             delete errors[child.id]['view']?.customer_fee;
+                                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                                             let tempValue = { ...form };
-                                                                            if (Number(e.target.value) <= 100) {
+                                                                            if (Number(e.target.value) <= 100&&(e.target.value===""||e.target.value==='.'||isValidInput)) {
                                                                                 tempValue[child.id]['view'].admin_fee = e.target.value;
-                                                                                tempValue[child.id]['view'].customer_fee = 100 - Number(e.target.value)
+                                                                                tempValue[child.id]['view'].customer_fee = (100 - Number(e.target.value)).toFixed(2)
                                                                                 setForm(tempValue)
                                                                             }
 
@@ -286,7 +289,7 @@ function ManageCommission() {
                                                                 )}
                                                             />
                                                             <Typography className="text-sm mt-2">
-                                                                {Number(form?.[child.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.admin_fee) / 100}&nbsp;
+                                                                {(Number(form?.[child.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.admin_fee) / 100).toFixed(2)}&nbsp;
                                                                 Rs. ({form?.[child?.id]?.['view']?.admin_fee}% of {form?.[child.id]?.['view']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
@@ -329,7 +332,7 @@ function ManageCommission() {
                                                                 )}
                                                             />
                                                             <Typography className="text-sm mt-2">
-                                                                {Number(form?.[child?.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.customer_fee) / 100}&nbsp;
+                                                                {(Number(form?.[child?.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.customer_fee) / 100).toFixed(2)}&nbsp;
                                                                 Rs. ({form?.[child?.id]?.['view']?.customer_fee}% of {form?.[child.id]?.['view']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
@@ -346,6 +349,8 @@ function ManageCommission() {
                                                                         onChange(el);
                                                                         setValue("status", el);
                                                                         delete errors[child.id]['view']?.status;
+                                                                        const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                        if(isValidInput||e.target.value===""||e.target.value===".")
                                                                         if (form[child.id] && form[child.id]['view']) {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], status: el.id } } })
                                                                         } else {
@@ -397,9 +402,11 @@ function ManageCommission() {
                                                                         delete errors[child.id]['share']?.amount;
                                                                         delete errors[child.id]['share']?.customer_fee;
                                                                         let tempValue = { ...form };
+                                                                        const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                        if(isValidInput||e.target.value===""||e.target.value==="."){
                                                                         tempValue[child.id]['share'].amount = e.target.value;
                                                                         // tempValue[child.id]['share'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['share'].admin_fee);
-                                                                        setForm(tempValue)
+                                                                        setForm(tempValue)}
 
                                                                     }}
                                                                     InputLabelProps={{
@@ -436,9 +443,10 @@ function ManageCommission() {
                                                                             delete errors[child.id]['share']?.admin_fee;
                                                                             delete errors[child.id]['share']?.customer_fee;
                                                                             let tempValue = { ...form };
-                                                                            if (Number(e.target.value) <= 100) {
+                                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                            if (Number(e.target.value) <= 100&&(isValidInput||e.target.value===""||e.target.value===".")) {
                                                                                 tempValue[child.id]['share'].admin_fee = e.target.value;
-                                                                                tempValue[child.id]['share'].customer_fee = 100 - Number(e.target.value)
+                                                                                tempValue[child.id]['share'].customer_fee =( 100 - Number(e.target.value)).toFixed(2)
                                                                                 setForm(tempValue)
                                                                             }
                                                                         }}
@@ -461,7 +469,7 @@ function ManageCommission() {
                                                                 )}
                                                             />
                                                             <Typography className="text-sm mt-2">
-                                                                {Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.admin_fee) / 100}&nbsp;
+                                                                {(Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.admin_fee) / 100).toFixed(2)}&nbsp;
                                                                 Rs. ({form?.[child?.id]?.['share']?.admin_fee}% of {form?.[child?.id]?.['share']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
@@ -504,7 +512,7 @@ function ManageCommission() {
                                                                 )}
                                                             />
                                                             <Typography className="text-sm mt-2">
-                                                                {Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.customer_fee) / 100}&nbsp;
+                                                                {(Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.customer_fee) / 100).toFixed(2)}&nbsp;
                                                                 Rs. ({form?.[child?.id]?.['share']?.customer_fee}% of {form?.[child?.id]?.['share']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
@@ -521,7 +529,8 @@ function ManageCommission() {
                                                                         value={form[child.id] ? form[child.id]['share']?.other_fee : ""}
                                                                         onChange={(e) => {
                                                                             delete errors[child.id]['share']?.other_fee;
-                                                                            if (Number(e.target.value <= 100)) {
+                                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                            if (Number(e.target.value <= 100)&&(isValidInput||e.target.value===""||e.target.value===".")) {
                                                                                 if (form[child.id] && form[child.id]['share']) {
                                                                                     setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], other_fee: e.target.value } } })
                                                                                 } else {
@@ -549,7 +558,7 @@ function ManageCommission() {
                                                                 )}
                                                             />
                                                             <Typography className="mt-2 text-sm">
-                                                                {Number((form?.[child?.id]?.['share']?.amount * form?.[child?.id]?.['share']?.customer_fee / 100) * Number(form?.[child?.id]?.['share']?.other_fee) / 100)}&nbsp;
+                                                                {(Number((form?.[child?.id]?.['share']?.amount * form?.[child?.id]?.['share']?.customer_fee / 100) * Number(form?.[child?.id]?.['share']?.other_fee) / 100)).toFixed(2)}&nbsp;
                                                                 Rs. ({form?.[child?.id]?.['share']?.other_fee}% of User commission.)
                                                             </Typography>
                                                         </div>
@@ -565,11 +574,13 @@ function ManageCommission() {
                                                                         onChange(el);
                                                                         setValue("status", el);
                                                                         delete errors[child.id]['share'].status;
+                                                                        const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                        if(isValidInput||e.target.value===""||e.target.value==="."){
                                                                         if (form[child.id] && form[child.id]['share']) {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], status: el.id } } })
                                                                         } else {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { status: el.id } } })
-                                                                        }
+                                                                        }}
                                                                     }}
 
                                                                     value={form[child.id] && form[child.id]['share'] && form[child.id]['share'].status ? { id: form[child.id] ? form[child.id]['share']?.status : "", label: form[child.id] ? form[child.id]['share']?.status : "" } : ""}
@@ -618,10 +629,12 @@ function ManageCommission() {
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.amount;
                                                             delete errors?.Other_platforms[item.id]?.customer_fee;
+                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                             let tempValue = { ...form };
+                                                            if(isValidInput||e.target.value===""||e.target.value==="."){
                                                             tempValue.Other_platforms[item.id].amount = e.target.value;
                                                             // tempValue.Other_platforms[item.id].customer_fee = Math.abs(e.target.value - tempValue.Other_platforms[item.id].admin_fee);
-                                                            setForm(tempValue)
+                                                            setForm(tempValue)}
                                                         }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
@@ -656,10 +669,11 @@ function ManageCommission() {
                                                             onChange={(e) => {
                                                                 delete errors?.Other_platforms[item.id]?.admin_fee;
                                                                 delete errors?.Other_platforms[item.id]?.customer_fee;
+                                                                const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                                 let tempValue = { ...form };
-                                                                if (Number(e.target.value) <= 100) {
+                                                                if (Number(e.target.value) <= 100&&(isValidInput||e.target.value===""||e.target.value===".")) {
                                                                     tempValue.Other_platforms[item.id].admin_fee = e.target.value;
-                                                                    tempValue.Other_platforms[item.id].customer_fee = 100 - Number(e.target.value)
+                                                                    tempValue.Other_platforms[item.id].customer_fee = (100 - Number(e.target.value)).toFixed(2)
                                                                     setForm(tempValue)
                                                                 }
                                                             }}
@@ -683,7 +697,7 @@ function ManageCommission() {
                                                     )}
                                                 />
                                                 <Typography className="mt-2 text-sm">
-                                                    {Number(form?.Other_platforms[item.id]?.amount) * Number(form?.Other_platforms[item.id]?.admin_fee) / 100}&nbsp;
+                                                    {(Number(form?.Other_platforms[item.id]?.amount) * Number(form?.Other_platforms[item.id]?.admin_fee) / 100).toFixed(2)}&nbsp;
                                                     Rs. ({form?.Other_platforms[item.id]?.admin_fee}% of {form?.Other_platforms[item.id]?.amount} Rs.)
                                                 </Typography>
                                             </div>
@@ -723,7 +737,7 @@ function ManageCommission() {
                                                     )}
                                                 />
                                                 <Typography className="mt-2 text-sm">
-                                                    {Number(form?.Other_platforms?.[item?.id]?.amount) * Number(form?.Other_platforms?.[item?.id]?.customer_fee) / 100}&nbsp;
+                                                    {(Number(form?.Other_platforms?.[item?.id]?.amount) * Number(form?.Other_platforms?.[item?.id]?.customer_fee) / 100).toFixed(2)}&nbsp;
                                                     Rs. ({form?.Other_platforms?.[item?.id]?.customer_fee}% of {form?.Other_platforms?.[item?.id]?.amount} Rs.)
                                                 </Typography>
                                             </div>

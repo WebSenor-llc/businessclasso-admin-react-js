@@ -159,23 +159,26 @@ export default function ManageCashback() {
                                                                 value={form[child.id] ? form[child.id]?.admin : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.admin;
-                                                                    let states = { ...form };
-                                                                    if (e.target.value <= 100) {
-                                                                        form[child.id].admin = e.target.value;
-                                                                        if (child?.id === 'after_sale') {
-                                                                            form[child?.id].customer = 100 - e.target.value
-                                                                            // states['after_review'].customer = Math.abs(100 - ((parseInt(form['after_sale'].admin) || 0) + (parseInt(form['after_sale']?.customer) || 0)))
+                                                                    const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                    if (isValidInput||e.target.value === '' || e.target.value === '.') {
+                                                                        let states = { ...form };
+                                                                        if (e.target.value <= 100) {
+                                                                            form[child.id].admin = e.target.value;
+                                                                            if (child?.id === 'after_sale') {
+                                                                                form[child?.id].customer = (100 - e.target.value).toFixed(2)
+                                                                                // states['after_review'].customer = Math.abs(100 - ((parseInt(form['after_sale'].admin) || 0) + (parseInt(form['after_sale']?.customer) || 0)))
+                                                                            }
+                                                                            else {
+                                                                                form[child?.id].customer = (100 - e.target.value).toFixed(2)
+                                                                            }
+                                                                            if (e.target.value === "0" || !e.target.value) {
+                                                                                form[child.id].agent = 0;
+                                                                            } else {
+                                                                                form[child.id].agent = '';
+                                                                            }
                                                                         }
-                                                                        else {
-                                                                            form[child?.id].customer = 100 - e.target.value
-                                                                        }
-                                                                        if (e.target.value === "0" || !e.target.value) {
-                                                                            form[child.id].agent = 0;
-                                                                        } else {
-                                                                            form[child.id].agent = '';
-                                                                        }
+                                                                        setForm(states)
                                                                     }
-                                                                    setForm(states)
                                                                 }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
@@ -208,11 +211,16 @@ export default function ManageCashback() {
                                                                 value={form[child.id] ? form[child.id]?.customer : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.customer;
+                                                                    const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                                     let states = { ...form }
-                                                                    if (child?.id == 'after_sale') {
-                                                                        form['after_review'].customer = Math.abs(100 - ((parseInt(e.target.value) || 0) + (parseInt(form['after_sale']?.admin) || 0)))
+                                                                    if (isValidInput||e.target.value === '' || e.target.value === '.') {
+                                                                        if (child?.id == 'after_sale') {
+                                                                            form['after_review'].customer = (Math.abs(100 - ((parseInt(e.target.value) || 0) + (parseInt(form['after_sale']?.admin) || 0)))).toFixed(2)
+                                                                        }
+                                                                        if (child.id === 'after_review' && e.target.value <= 100) {
+                                                                            setForm({ ...form, [child.id]: { ...form[child.id], customer: e.target.value } })
+                                                                        }
                                                                     }
-                                                                    setForm({ ...form, [child.id]: { ...form[child.id], customer: e.target.value } })
                                                                 }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
@@ -225,7 +233,7 @@ export default function ManageCashback() {
                                                                     onKeyPress: handleKeyPress,
                                                                 }}
                                                                 disabled={
-                                                                    child?.id !=="after_review" ? true : false
+                                                                    child?.id !== "after_review" ? true : false
                                                                 }
                                                                 variant="outlined"
                                                                 label="Customer Cashback (In %)"
@@ -246,7 +254,8 @@ export default function ManageCashback() {
                                                                 value={form[child.id] ? form[child.id]?.agent : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.agent;
-                                                                    if (e.target.value <= 100) {
+                                                                    const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                    if ((isValidInput||e.target.value === '' || e.target.value === '.') && e.target.value <= 100) {
                                                                         setForm({ ...form, [child.id]: { ...form[child.id], agent: e.target.value } })
                                                                     }
                                                                 }}
@@ -281,10 +290,11 @@ export default function ManageCashback() {
                                                                 value={form[child.id] ? form[child.id]?.referral : ""}
                                                                 onChange={(e) => {
                                                                     delete errors[child.id]?.referral;
-                                                                    if (e.target.value <= (100-parseInt(form[child?.id]?.admin))) {
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value,customer:child.id==='after_sale'?Math.abs((100 - parseInt(form[child?.id]?.admin))-(parseInt(e.target.value) )):form[child?.id]?.customer } })
+                                                                    const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                    if ((isValidInput||e.target.value === '' || e.target.value === '.') && e.target.value <= (100 - parseInt(form[child?.id]?.admin))) {
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value, customer: child.id === 'after_sale' ? (Math.abs((100 - Number(form[child?.id]?.admin)) - (Number(e.target.value)))).toFixed(2) : form[child?.id]?.customer } })
                                                                     }
-                                                                    
+
                                                                 }}
                                                                 InputLabelProps={{
                                                                     shrink: true,
@@ -317,7 +327,10 @@ export default function ManageCashback() {
                                                                         value={form[child.id] ? form[child.id]?.customer_cashback_duration : ""}
                                                                         onChange={(e) => {
                                                                             delete errors[child.id]?.customer_cashback_duration;
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], customer_cashback_duration: e.target.value } })
+                                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                            if (isValidInput||e.target.value === '' || e.target.value === '.') {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], customer_cashback_duration: e.target.value } })
+                                                                            }
                                                                         }}
                                                                         InputLabelProps={{
                                                                             shrink: true,
@@ -352,7 +365,10 @@ export default function ManageCashback() {
                                                                     value={form[child.id] ? form[child.id]?.vendor_cashback_duration : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]?.vendor_cashback_duration;
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id], vendor_cashback_duration: e.target.value } })
+                                                                        const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                        if (isValidInput||e.target.value === '' || e.target.value === '.') {
+                                                                            setForm({ ...form, [child.id]: { ...form[child.id], vendor_cashback_duration: e.target.value } })
+                                                                        }
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
@@ -386,7 +402,10 @@ export default function ManageCashback() {
                                                                     value={form[child.id] ? form[child.id]?.agent_cashback_duration : ""}
                                                                     onChange={(e) => {
                                                                         delete errors[child.id]?.agent_cashback_duration;
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id], agent_cashback_duration: e.target.value } })
+                                                                        const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                        if (isValidInput||e.target.value === '' || e.target.value === '.') {
+                                                                            setForm({ ...form, [child.id]: { ...form[child.id], agent_cashback_duration: e.target.value } })
+                                                                        }
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
