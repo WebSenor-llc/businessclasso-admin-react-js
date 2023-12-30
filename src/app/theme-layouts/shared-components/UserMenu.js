@@ -11,10 +11,13 @@ import { Link, NavLink } from 'react-router-dom';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import { selectUser } from 'app/store/userSlice';
 import JwtService from 'src/app/services/jwtService';
+import store from 'app/store/index';
+import { showMessage } from 'app/store/fuse/messageSlice';
+import SignOutPage from 'src/app/main/sign-out/SignOutPage';
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
-
+  const [signOut,setSignOut]=useState(false);
   const [userMenu, setUserMenu] = useState(null);
 
   const userMenuClick = (event) => {
@@ -22,11 +25,18 @@ function UserMenu(props) {
   };
 
   const userMenuClose = () => {
+    store.dispatch(
+      showMessage({
+        message: "Logout Successfully.",
+        variant: "success",
+      })
+    );
     setUserMenu(null);
   };
 
   return (
     <>
+    <SignOutPage signOut={signOut}/>
       <div
         className="min-h-40 min-w-40 px-0 md:px-16 py-0 md:py-6 flex cursor-pointer"
         onClick={userMenuClick}
@@ -92,10 +102,14 @@ function UserMenu(props) {
             </MenuItem> */}
             <MenuItem
               component={NavLink}
-              to="/"
+             // to="/sign-out"
               onClick={() => {
-                JwtService.logout();
-                userMenuClose();
+                setSignOut(true);
+                setTimeout(() => {
+                  JwtService.logout();
+                  userMenuClose();
+                }, 2000);
+               /*   */
               }}
             >
               <ListItemIcon className="min-w-40">

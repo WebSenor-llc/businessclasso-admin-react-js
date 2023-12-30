@@ -198,6 +198,7 @@ class FuseUtils {
           permission: navItem.permission,
           role: navItem.role,
           auth: navItem.auth || null,
+          sub_title:navItem.sub_title
         });
       }
 

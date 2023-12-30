@@ -56,8 +56,7 @@ const Root = styled('div')(({ theme }) => ({
 }));
 
 function renderInputComponent(inputProps) {
-  const { variant, inputRef = () => { }, ref, ...other } = inputProps;
-
+  const { variant, inputRef = () => {}, ref, ...other } = inputProps;
   return (
     <div className="w-full relative">
       {variant === 'basic' ? (
@@ -66,17 +65,18 @@ function renderInputComponent(inputProps) {
           <TextField
             fullWidth
             InputProps={{
+              inputRef: (node) => {
+                ref(node);
+                inputRef(node);
+              },
               classes: {
                 input: 'FuseSearch-input py-0 px-16 h-40 md:h-48 ltr:pr-48 rtl:pl-48',
                 notchedOutline: 'rounded-8',
               },
             }}
+            id="first"
+            autoComplete='off'
             variant="outlined"
-            type='text'
-            autoFocus={false}
-            aria-autocomplete='none'
-            autoComplete="off"
-            id="key2"
             {...other}
           />
           <FuseSvgIcon
@@ -92,15 +92,16 @@ function renderInputComponent(inputProps) {
           fullWidth
           InputProps={{
             disableUnderline: true,
+            inputRef: (node) => {
+              ref(node);
+              inputRef(node);
+            },
             classes: {
               input: 'FuseSearch-input py-0 px-16 h-48 md:h-auto',
             },
           }}
-          type='text'
-          autoFocus={false}
-          aria-autocomplete='none'
-          autoComplete="off"
-          id="key1"
+          id='second'
+          autoComplete='off'
           variant="standard"
           {...other}
         />
@@ -110,8 +111,9 @@ function renderInputComponent(inputProps) {
 }
 
 function renderSuggestion(suggestion, { query, isHighlighted }) {
-  const matches = match(suggestion.title, query);
-  const parts = parse(suggestion.title, matches);
+  const matches = match(suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title, query);
+  const parts = parse(suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title, matches);
+  
 
   return (
     <MenuItem selected={isHighlighted} component="div">
@@ -149,18 +151,18 @@ function getSuggestions(value, data) {
   return inputLength === 0
     ? []
     : data?.filter((suggestion) => {
-      const keep = count < 10 && match(suggestion.title, inputValue).length > 0;
+        const keep = count < 10 && match(suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title, inputValue).length > 0;
 
-      if (keep) {
-        count += 1;
-      }
+        if (keep) {
+          count += 1;
+        }
 
-      return keep;
-    });
+        return keep;
+      });
 }
 
 function getSuggestionValue(suggestion) {
-  return suggestion.title;
+  return suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title;
 }
 
 const initialState = {
@@ -201,7 +203,7 @@ function reducer(state, action) {
     case 'updateSuggestions': {
       const suggestions = getSuggestions(action.value, state.navigation);
       const isInputBlank = action.value.trim() === '';
-      const noSuggestions = !isInputBlank && suggestions.length === 0;
+      const noSuggestions = !isInputBlank && suggestions?.length === 0;
 
       return {
         ...state,
@@ -227,7 +229,7 @@ function reducer(state, action) {
 
 function FuseSearch(props) {
   const { navigation } = props;
-  const userRole = useSelector(({ auth }) => auth.user.role);
+const userRole = useSelector(({ auth }) => auth.user.role);
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const suggestionsNode = useRef(null);
@@ -235,18 +237,18 @@ function FuseSearch(props) {
   const buttonNode = useRef(null);
 
   useEffect(() => {
-    function itemAuthAllowed(item) {
+function itemAuthAllowed(item) {
       if (typeof item?.permission !== 'undefined' && item?.permission?.[0] !== '' && props?.permissions?.length > 0) {
         return permissionUtils.hasPermission(item?.permission?.[0], props?.permissions)
       }
     }
 
     function setNavigation() {
-      dispatch({
-        type: 'setNavigation',
-        value: FuseUtils.getFlatNavigation(navigation).filter(item => itemAuthAllowed(item)),
-      });
-    }
+    dispatch({
+      type: 'setNavigation',
+      value: FuseUtils.getFlatNavigation(navigation).filter(item => itemAuthAllowed(item)),
+    });
+}
 
     setNavigation()
   }, [navigation]);
@@ -388,10 +390,6 @@ function FuseSearch(props) {
                     inputProps={{
                       placeholder: props.placeholder,
                       value: state.searchText,
-                      type: "text",
-                      autoComplete: false,
-                      autoFocus: false,
-                      autosuggestProps: false,
                       onChange: handleChange,
                       style: {
                         color: 'white',

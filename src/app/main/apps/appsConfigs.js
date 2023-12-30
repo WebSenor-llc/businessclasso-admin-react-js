@@ -50,6 +50,7 @@ import ServicesConfig from "../services/servicesConfig";
 import LiabilityManagementConfig from "../liability-management/liabilityManagementConfig";
 import IncomeManagementConfig from "../income-management/incomeManagementConfig";
 import CMSConfig from "./cms/CmsConfig";
+import SignOutConfig from "../sign-out/SignOutConfig";
 
 const appsConfigs = [
   VendorToVendorSaleConfig,
@@ -103,7 +104,8 @@ const appsConfigs = [
   ExpensesConfig,
   PaymentConfig,
   ActiveUserConfig,
-  CMSConfig
+  CMSConfig,
+  SignOutConfig
 ];
 
 export default appsConfigs;

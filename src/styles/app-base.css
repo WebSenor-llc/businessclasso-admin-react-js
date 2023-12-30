@@ -139,6 +139,26 @@ a[role=button] {
     }
 }
 
+::-webkit-scrollbar {
+    width: 1px;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+::-webkit-scrollbar:hover {
+    width: 1px;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+::-webkit-scrollbar-thumb {
+    border: 1px solid transparent;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:active {
+    border-radius: 2px;
+}
 form label {
     z-index: 99;
 }

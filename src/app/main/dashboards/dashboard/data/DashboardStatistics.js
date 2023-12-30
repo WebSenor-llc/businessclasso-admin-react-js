@@ -88,7 +88,7 @@ function DashboardStatistics({ dashboardData }) {
                       className="text-4xl mt-20 font-medium text-icon-secondary-new"
                       
                     >
-                      {item?.value}
+                      {Number(item?.value).toFixed(2)}
                     </Typography>
                     <Typography className="text-lg mt-20 font-600 tracking-tight  text-primary-new">
                       {item?.title}
