@@ -53,7 +53,7 @@ function AuthProvider({ children }) {
       });
 
       JwtService.on('onLogout', () => {
-        pass('Signed out');
+        success('Signed out successfully');
 
         dispatch(logoutUser());
       });

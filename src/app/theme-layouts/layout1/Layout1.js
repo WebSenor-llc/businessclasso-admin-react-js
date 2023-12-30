@@ -51,7 +51,7 @@ function Layout1(props) {
             <SettingsPanel />
           </div> */}
 
-          <div className="flex flex-col flex-auto min-h-0 relative z-10 h-full">
+          <div className="flex flex-col flex-auto min-h-0 relative z-10 h-full max-h-screen overflow-hidden">
             <FuseDialog />
 
             <FuseSuspense>{useRoutes(routes)}</FuseSuspense>
