@@ -27,11 +27,18 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
         } else {
             productToUpdate.qty -= 1
         }
-        let taxPrice = 0
+        // let taxPrice = 0
+        // if (productToUpdate?.tax_type == 'exclusive') {
+        //     taxPrice = (parseInt(productToUpdate?.amount) * parseInt(productToUpdate?.qty) * (parseInt(productToUpdate?.tax?.id)) || 0) / 100
+        // }
+        // productToUpdate.per_product_price = parseInt(productToUpdate?.amount) * parseInt(productToUpdate?.qty) + taxPrice
+
         if (productToUpdate?.tax_type == 'exclusive') {
-            taxPrice = (parseInt(productToUpdate?.amount) * parseInt(productToUpdate?.qty) * (parseInt(productToUpdate?.tax?.id)) || 0) / 100
+            productToUpdate.per_product_price = (parseFloat(productToUpdate?.amount) * (productToUpdate?.qty))
+        } else {
+            productToUpdate.per_product_price = (parseFloat(productToUpdate?.amount) * parseFloat(productToUpdate?.qty)) * (100 / (100 + parseFloat(productToUpdate?.tax?.id)))
         }
-        productToUpdate.per_product_price = parseInt(productToUpdate?.amount) * parseInt(productToUpdate?.qty) + taxPrice
+
         let total = 0
         updatedProducts?.map(item => {
             total += parseInt(item?.per_product_price)
@@ -57,12 +64,10 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                             <th className="p-10 border"><Typography className="font-medium">Product Name</Typography></th>
                             <th className="p-10 border w-[150px]"><Typography className="font-medium">Quantity</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Price</Typography></th>
-                            {(selected_store?.is_exempted == 0 && selected_store?.gst_no && selected_store?.gst_verification_status == 1 && selected_store?.type_of_ownership == AppConfig.store_register_id) && (
-                                <React.Fragment>
-                                    <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
-                                    <th className="p-10 border"><Typography className="font-medium">GST Type</Typography></th>
-                                </React.Fragment>
-                            )}
+                            <React.Fragment>
+                                <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
+                                <th className="p-10 border"><Typography className="font-medium">GST Type</Typography></th>
+                            </React.Fragment>
                             <th className="p-10 border"><Typography className="font-medium">Amount</Typography></th>
                             {!purchase_id && !sell_id && <th className="p-10 border"><DeleteOutlinedIcon /></th>}
                             {(purchase_id || sell_id) && <th className="p-10 border"> <EditIcon /></th>}
@@ -104,20 +109,22 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                                     )}
                                 </td>
                                 <td className="border" align="center">
-                                    <Typography>{product?.amount}</Typography>
+                                    <Typography>
+                                        {parseFloat(product?.per_unit_purchase_price)?.toFixed(2)}
+                                    </Typography>
                                 </td>
-                                {(selected_store?.is_exempted == 0 && selected_store?.gst_no && selected_store?.gst_verification_status == 1 && selected_store?.type_of_ownership == AppConfig.store_register_id) && (
-                                    <React.Fragment>
-                                        <td className="border" align="center">
-                                            <Typography>{product?.tax?.id || 0}</Typography>
-                                        </td>
-                                        <td className="border" align="center">
-                                            <Typography>{product?.tax_type?.charAt?.(0)?.toUpperCase() + product?.tax_type?.slice?.(1)}</Typography>
-                                        </td>
-                                    </React.Fragment>
-                                )}
+                                <React.Fragment>
+                                    <td className="border" align="center">
+                                        <Typography>{product?.tax?.id || 0}</Typography>
+                                    </td>
+                                    <td className="border" align="center">
+                                        <Typography>{product?.tax_type?.charAt?.(0)?.toUpperCase() + product?.tax_type?.slice?.(1)}</Typography>
+                                    </td>
+                                </React.Fragment>
                                 <td className="border" align="center">
-                                    <Typography>{product?.per_product_price}</Typography>
+                                    <Typography>
+                                        {parseFloat(product?.per_product_price)?.toFixed(2)}
+                                    </Typography>
                                 </td>
                                 {(!purchase_id && !sell_id) && (
                                     <td className="border" align="center">

@@ -180,6 +180,7 @@ function AccountingSell() {
         const _payload = new FormData()
         _payload.append("sale_type", "sale")
         _payload.append("user_id", selectedCustomer?.id)
+        _payload.append("state", selectedCustomer?.state)
         _payload.append("quotation_id", id)
         _payload.append("sale_total", total)
         _payload.append("payable_amount", data?.payable_amount)
@@ -240,7 +241,7 @@ function AccountingSell() {
         _payload.append("total", data?.total)
         products?.map((item, index) => {
             _payload.append(`product[${index}][id]`, item?.product?.id)
-            _payload.append(`product[${index}][price]`, item?.price)
+            _payload.append(`product[${index}][price]`, item?.per_unit_selling_price)
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
             _payload.append(`product[${index}][tax]`, item?.tax?.id || 0)

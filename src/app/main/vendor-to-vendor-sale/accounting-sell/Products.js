@@ -126,9 +126,12 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
         } else {
             productToUpdate.qty -= 1
         }
+
+        // const amount = parseInt(productToUpdate?.price) * parseInt(productToUpdate?.qty)
+        // const taxAmount = (productToUpdate?.price * productToUpdate?.qty * (productToUpdate?.tax?.id || 0)) / 100
         const amount = parseInt(productToUpdate?.price) * parseInt(productToUpdate?.qty)
-        const taxAmount = (productToUpdate?.price * productToUpdate?.qty * (productToUpdate?.tax?.id || 0)) / 100
-        productToUpdate.amount = amount + taxAmount
+        productToUpdate.amount = amount
+
         let total = 0
         updatedProducts?.map(item => {
             total += parseInt(item?.amount)
@@ -240,7 +243,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                         <Typography>{product?.available_qty || '--'}</Typography>
                                     </td>
                                     <td className="border" align="center">
-                                        <Typography>{product?.purchase_price || 0}</Typography>
+                                        <Typography>{(parseFloat(product?.purchase_price))?.toFixed(2) || 0}</Typography>
                                     </td>
                                     <td className="border p-10" align="center">
                                         <input
@@ -287,7 +290,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                         </React.Fragment>
                                     )}
                                     <td className="border" align="center">
-                                        <Typography>{product?.profit || 0}</Typography>
+                                        <Typography>{(parseFloat(product?.profit))?.toFixed(2) || 0}</Typography>
                                     </td>
                                     <td className="border p-10" align="center">
                                         <input
@@ -318,7 +321,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                         </select>
                                     </td>
                                     <td className="border" align="center">
-                                        <Typography>{product?.amount}</Typography>
+                                        <Typography>{(parseFloat(product?.amount))?.toFixed(2)}</Typography>
                                     </td>
                                     <td className="border" align="center">
                                         <IconButton disabled={Boolean(isDeleting)} onClick={() => removeProduct(product, index)}>

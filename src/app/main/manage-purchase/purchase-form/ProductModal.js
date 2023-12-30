@@ -19,7 +19,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
 });
 
-function ProductModal({ user, show, setShow, products, setProducts, setPrevValue, clearPrevErrors, purchase_id, editProduct, setEditProduct, }) {
+function ProductModal({ user, show, setShow, products, setProducts, setPrevValue, clearPrevErrors, purchase_id, editProduct, sell_id, setEditProduct, }) {
     const [searchedText, setSearchedText] = useState('')
     const [barcodeUpdating, setBarcodeUpdating] = useState(false)
     const [debounceTime, setDebounceTime] = useState(null)
@@ -29,11 +29,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
 
     useEffect(() => {
-        const selectedStore = user?.data?.selected_store
-        if (selectedStore?.gst_no && selectedStore?.is_exempted != 1 && selectedStore?.gst_verification_status == 1 && selectedStore?.type_of_ownership == AppConfig.store_register_id) {
-            setValue("isGstRequired", true)
-        }
-
         if (editProduct?.product) {
             setValue("product_id", editProduct?.product?.product_id)
             setValue("hsn_code", editProduct?.product?.hsn_code)
@@ -55,6 +50,12 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             setValue("row_no", editProduct?.product?.row_no || '')
             setValue("alert_stock", editProduct?.product?.alert_stock || 0)
             setValue("expiry_date", dayjs(editProduct?.product?.expiry_date))
+            setValue("per_unit_selling_price", editProduct?.product?.per_unit_selling_price)
+            setValue("per_unit_purchase_price", editProduct?.product?.per_unit_purchase_price)
+            if (sell_id) {
+                setValue("isSettle", true)
+                setValue("settleQTY", editProduct?.product?.qty)
+            }
         }
     }, [])
 
@@ -89,15 +90,25 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         const parsedTax = parseFloat(getValues("tax.id")) || 0;
         const parsedSellingPrice = parseFloat(getValues("selling_price")) || 0
         const taxType = getValues("tax_type")
+
         let per_product_price = 0;
+        let per_unit_purchase_price = 0;
+        let per_unit_selling_price = 0;
         if (taxType == 'exclusive') {
-            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty) + ((parsedAmount * parsedQty * parsedTax) / 100);
+            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty)
+            per_unit_purchase_price = isNaN(parsedAmount) ? 0 : parsedAmount
+            per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : parsedSellingPrice
         } else {
-            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : parsedAmount * parsedQty
+            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty) * (100 / (100 + parsedTax))
+            per_unit_purchase_price = isNaN(parsedAmount) ? 0 : parsedAmount * (100 / (100 + parsedTax))
+            per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : parsedSellingPrice * (100 / (100 + parsedTax))
         }
-        setValue("per_product_price", per_product_price);
-        const profit = parsedSellingPrice - parsedAmount
-        setValue("profit", profit)
+
+        setValue("per_product_price", per_product_price?.toFixed(2));
+        setValue("per_unit_purchase_price", per_unit_purchase_price?.toFixed(2))
+        setValue("per_unit_selling_price", per_unit_selling_price?.toFixed(2))
+        const profit = per_unit_selling_price - per_unit_purchase_price
+        setValue("profit", profit?.toFixed(2))
     }
 
     function onSubmit(data) {
@@ -113,7 +124,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 return pro
             })
             let total = 0
-            updatedProducts?.map(item => total += Number(item?.per_product_price))
+            updatedProducts?.map(item => total += parseFloat(item?.amount))
             setPrevValue("total", total)
             setPrevValue("purchase_paid", total)
             setPrevValue("products", updatedProducts)
@@ -124,7 +135,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             temp.push(data)
             let total = 0
             temp.map(item => {
-                total += parseInt(item?.per_product_price)
+                total += parseFloat(item?.amount)
             })
             setPrevValue("total", total)
             setPrevValue("purchase_paid", total)
@@ -197,7 +208,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         onChange(item);
                                         handleProductSelect(item)
                                     }}
-                                    readOnly={(purchase_id) ? true : false}
+                                    readOnly={(purchase_id || sell_id) ? true : false}
                                     value={value}
                                     onSearch={handleSearchOption}
                                     resource="product"
@@ -255,53 +266,55 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                 />
                             )}
                         />
-                        {(user?.data?.selected_store?.gst_no && user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.gst_verification_status == 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) && (
-                            <FormControl disabled={purchase_id ? true : false}>
-                                <RadioGroup
-                                    row
-                                    aria-labelledby="demo-row-radio-buttons-group-label"
-                                    name="row-radio-buttons-group"
-                                    defaultValue="inclusive"
-                                    onChange={(e) => {
-                                        setValue("tax_type", e.target.value)
-                                        calculatePerProductPrice()
-                                    }}
-                                >
-                                    <FormControlLabel value="inclusive" control={<Radio />} label={
-                                        <div className="text-sm">Inclusive GST</div>
-                                    } />
-                                    <FormControlLabel value="exclusive" control={<Radio />} label={
-                                        <div className="text-sm">Exclusive GST</div>
-                                    } />
-                                </RadioGroup>
-                            </FormControl>
+                        {watch("amount") && watch("tax_type") == 'inclusive' && (
+                            <Typography className="mt-5 text-sm font-medium">
+                                Per unit price = {watch("per_unit_purchase_price")}
+                            </Typography>
                         )}
+
+                        <FormControl disabled={purchase_id ? true : false}>
+                            <RadioGroup
+                                row
+                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                name="row-radio-buttons-group"
+                                defaultValue="inclusive"
+                                onChange={(e) => {
+                                    setValue("tax_type", e.target.value)
+                                    calculatePerProductPrice()
+                                }}
+                            >
+                                <FormControlLabel value="inclusive" control={<Radio />} label={
+                                    <div className="text-sm">Inclusive GST</div>
+                                } />
+                                <FormControlLabel value="exclusive" control={<Radio />} label={
+                                    <div className="text-sm">Exclusive GST</div>
+                                } />
+                            </RadioGroup>
+                        </FormControl>
                     </div>
 
-                    {(user?.data?.selected_store?.gst_no && user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.gst_verification_status == 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) && (
-                        <div>
-                            <Controller
-                                name={"tax"}
-                                defaultValue=""
-                                control={control}
-                                render={({ field: { onChange, value } }) => (
-                                    <DropdownPagination
-                                        label={"Tax in %"}
-                                        onChange={(event, item) => {
-                                            onChange(item);
-                                            calculatePerProductPrice();
-                                        }}
-                                        value={value}
-                                        readOnly={purchase_id ? true : false}
-                                        resource={`tax?store_id=${user?.data?.selected_store?.id}`}
-                                        errors={Boolean(errors?.tax?.id)}
-                                        helperText={errors?.tax?.id?.message}
-                                    />
-                                )}
-                            />
-                            <FuseCreateButton title={"Create Tax"} url={"/apps/tax/form"} />
-                        </div>
-                    )}
+                    <div>
+                        <Controller
+                            name={"tax"}
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <DropdownPagination
+                                    label={"Tax in %"}
+                                    onChange={(event, item) => {
+                                        onChange(item);
+                                        calculatePerProductPrice();
+                                    }}
+                                    value={value}
+                                    readOnly={purchase_id ? true : false}
+                                    resource={`tax?store_id=${user?.data?.selected_store?.id}`}
+                                    errors={Boolean(errors?.tax?.id)}
+                                    helperText={errors?.tax?.id?.message}
+                                />
+                            )}
+                        />
+                        <FuseCreateButton title={"Create Tax"} url={"/apps/tax/form"} />
+                    </div>
 
                     <Controller
                         name={"qty"}
@@ -327,30 +340,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                     />
 
                     <Controller
-                        name={"selling_price"}
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label="Selling Price"
-                                type="number"
-                                variant="outlined"
-                                className="w-full"
-                                onChange={(e) => {
-                                    field.onChange(e)
-                                    calculatePerProductPrice()
-                                }}
-                                InputProps={{
-                                    readOnly: purchase_id ? true : false
-                                }}
-                                error={Boolean(errors?.selling_price)}
-                                helperText={errors?.selling_price?.message}
-                            />
-                        )}
-                    />
-
-                    <Controller
                         name={"per_product_price"}
                         defaultValue=""
                         control={control}
@@ -368,6 +357,37 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                             />
                         )}
                     />
+
+                    <div>
+                        <Controller
+                            name={"selling_price"}
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Selling Price"
+                                    type="number"
+                                    variant="outlined"
+                                    className="w-full"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        calculatePerProductPrice()
+                                    }}
+                                    InputProps={{
+                                        readOnly: purchase_id ? true : false
+                                    }}
+                                    error={Boolean(errors?.selling_price)}
+                                    helperText={errors?.selling_price?.message}
+                                />
+                            )}
+                        />
+                        {watch("selling_price") && watch("tax_type") == 'inclusive' && (
+                            <Typography className="mt-5 text-sm font-medium">
+                                Per unit price = {watch("per_unit_selling_price")}
+                            </Typography>
+                        )}
+                    </div>
 
                     <Controller
                         name={"profit"}
@@ -453,6 +473,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     {...field}
                                     label="Barcode Number"
                                     type="text"
+                                    className="w-full"
                                     variant="outlined"
                                     InputProps={{
                                         readOnly: true
@@ -472,6 +493,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         label="Barcode Number"
                                         type="text"
                                         variant="outlined"
+                                        className="w-full"
                                         onChange={(e) => {
                                             field.onChange(e)
                                         }}
@@ -509,7 +531,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     setHsnCodeLoading(true)
                                     searchHsnCode(newInputValue)
                                 }}
-                                className="w-full mx-4 mt-8 mb-16"
+                                className="w-full"
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}

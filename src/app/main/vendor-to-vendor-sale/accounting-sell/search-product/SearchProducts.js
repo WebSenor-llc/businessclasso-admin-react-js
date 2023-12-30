@@ -7,6 +7,7 @@ import * as yup from "yup"
 import { yupResolver } from "@hookform/resolvers/yup"
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
+import calculateTotalSellPrice from "src/utils/calculateTotalSellPrice"
 
 const schema = yup.object().shape({
     isGstRequired: yup.boolean(),
@@ -127,9 +128,15 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                     const availableQty = parseInt(item?.qty, 10) - temp?.[existingProductIndex]?.qty
                                     if (availableQty > 0) {
                                         const addToCart = Math.min(remainingQuantity, availableQty)
+
+                                        const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
+
                                         temp[existingProductIndex].qty += addToCart
-                                        temp[existingProductIndex].price = item?.selling_price
-                                        temp[existingProductIndex].amount += item?.selling_price
+                                        // temp[existingProductIndex].price = item?.selling_price
+                                        // temp[existingProductIndex].amount += item?.selling_price
+                                        temp[existingProductIndex].price = selling_price
+                                        temp[existingProductIndex].amount += selling_price
+
                                         temp[existingProductIndex]['tax'] = { id: item?.tax || 0, label: item?.tax || 0 }
                                         temp[existingProductIndex].purchase_item_id = item?.id
                                         temp[existingProductIndex].available_qty = item?.qty,
@@ -141,15 +148,24 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                     const tax = item?.tax || 0;
                                     const taxPrice = (amountWithTax * tax) / 100;
                                     const totalAmountWithTax = item?.tax_type == 'exclusive' ? amountWithTax + taxPrice : item?.selling_price;
+
+                                    const purchase_price = calculateTotalSellPrice(Number(item?.per_product_price), item?.tax, item?.tax_type)
+                                    const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
+
                                     temp.push({
                                         product: { id: data?.id, label: data?.label },
                                         purchase_id: item?.id,
-                                        purchase_price: item?.per_product_price,
+                                        // purchase_price: item?.per_product_price,
+                                        purchase_price: purchase_price?.toFixed(2),
+                                        per_unit_purchase_price: item?.per_product_price,
                                         profit: item?.selling_price - item?.per_product_price,
                                         qty: addToCart,
-                                        amount: totalAmountWithTax,
+                                        // amount: totalAmountWithTax,
+                                        amount: selling_price?.toFixed(2),
                                         purchase_item_id: item?.id,
-                                        price: item?.selling_price,
+                                        // price: item?.selling_price,
+                                        price: selling_price?.toFixed(2),
+                                        per_unit_selling_price: item?.selling_price,
                                         stock: data?.stock,
                                         purchase_item: data?.purchase_item,
                                         available_qty: item?.qty,
@@ -178,22 +194,31 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                 if (firstPurchaseItem && parseInt(firstPurchaseItem.qty) > 0) {
                     const tax = firstPurchaseItem?.tax || 0;
                     const taxPrice = (firstPurchaseItem?.selling_price * tax) / 100;
-                    const totalAmountWithTax = firstPurchaseItem?.tax_type == 'exclusive' ? firstPurchaseItem?.selling_price + taxPrice : firstPurchaseItem?.selling_price
+                    // const totalAmountWithTax = firstPurchaseItem?.tax_type == 'exclusive' ? firstPurchaseItem?.selling_price + taxPrice : firstPurchaseItem?.selling_price
+
+                    const purchase_price = calculateTotalSellPrice(Number(firstPurchaseItem?.per_product_price), firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
+                    const selling_price = calculateTotalSellPrice(firstPurchaseItem?.selling_price, firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
+
                     temp.push({
                         product: { id: data?.id, label: data?.label },
                         purchase_id: firstPurchaseItem.id,
-                        purchase_price: firstPurchaseItem?.per_product_price,
+                        // purchase_price: firstPurchaseItem?.per_product_price,
+                        purchase_price: purchase_price?.toFixed(2),
+                        per_unit_purchase_price: firstPurchaseItem?.per_product_price,
                         profit: firstPurchaseItem?.selling_price - firstPurchaseItem?.per_product_price,
                         qty: 1,
                         purchase_item_id: firstPurchaseItem.id,
                         stock: data?.stock,
-                        price: firstPurchaseItem?.selling_price,
+                        // price: firstPurchaseItem?.selling_price,
+                        price: selling_price?.toFixed(2),
+                        per_unit_selling_price: firstPurchaseItem?.selling_price,
                         purchase_item: data?.purchase_item,
                         available_qty: firstPurchaseItem?.qty,
-                        cashback: firstPurchaseItem?.fix_cashback_amount !=0 ? firstPurchaseItem?.fix_cashback_amount : '',
+                        cashback: firstPurchaseItem?.fix_cashback_amount != 0 ? firstPurchaseItem?.fix_cashback_amount : '',
                         cashback_type: firstPurchaseItem?.cashback_type,
                         item_type: data?.item_type,
-                        amount: totalAmountWithTax,
+                        // amount: totalAmountWithTax,
+                        amount: selling_price?.toFixed(2),
                         tax: { id: firstPurchaseItem?.tax || 0, label: firstPurchaseItem?.tax || 0 },
                         unit: { id: firstPurchaseItem?.unit_data?.id || '', label: firstPurchaseItem?.unit_data?.name || '' },
                     })
@@ -239,16 +264,20 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
             const amountWithTax = data?.qty * data?.price;
             const tax = data?.tax?.id || 0;
             const taxPrice = (amountWithTax * tax) / 100;
-            const totalAmountWithTax = data?.tax_type == 'exclusive' ? amountWithTax + taxPrice : data?.price;
+            // const totalAmountWithTax = data?.tax_type == 'exclusive' ? amountWithTax + taxPrice : data?.price;
             temp.push({
                 product: { id: selectedProduct?.id, label: selectedProduct?.label },
                 purchase_id: '',
                 qty: Number(data?.qty),
-                amount: totalAmountWithTax,
+                // amount: totalAmountWithTax,
+                amount: Number(data?.qty) * Number(data?.price),
                 purchase_item_id: '',
                 price: Number(data?.price),
+                purchase_price: 0,
+                profit: 0,
+                per_unit_selling_price: Number(data?.price),
                 tax: { id: Number(data?.tax?.id), label: Number(data?.tax?.id) },
-                cashback: data?.cashback !=0 ? data?.cashback : '',
+                cashback: data?.cashback != 0 ? data?.cashback : '',
                 cashback_type: data?.cashback_type,
                 unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
                 item_type: selectedProduct?.item_type
