@@ -72,9 +72,9 @@ function ManageCommission() {
 
 
     const onSubmit = async (data, action_type, type) => {
-        const adminCommission = Number(data?.amount) * Number(data?.admin_fee) / 100;
-        const userCommission = Number(data?.amount) * Number(data?.customer_fee) / 100;
-        const otherCommission = Number((data?.amount * data?.customer_fee / 100) * data?.other_fee /100)
+        const adminCommission = (Number(data?.amount) * Number(data?.admin_fee) / 100).toFixed(2);
+        const userCommission = (Number(data?.amount) * Number(data?.customer_fee) / 100).toFixed(2);
+        const otherCommission = (Number((data?.amount * data?.customer_fee / 100) * data?.other_fee /100)).toFixed(2)
         setLoading(true)
         const _form = new FormData()
         console.log(data, errors)
@@ -164,7 +164,7 @@ function ManageCommission() {
                 if (res.data.length > 0) {
                     let option = { ...form };
                     res.data.map((item) => {
-                        option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item, admin_fee: (Number(item?.admin_fee)*100)/Number(item?.amount), customer_fee: (Number(item?.customer_fee)*100)/Number(item?.amount), other_fee: Number(item?.other_fee / item?.customer_fee * 100) } }
+                        option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item, admin_fee: Number((Number(item?.admin_fee)*100)/Number(item?.amount)).toFixed(2), customer_fee: Number((Number(item?.customer_fee)*100)/Number(item?.amount)).toFixed(2), other_fee: Number(Number(item?.other_fee / item?.customer_fee * 100)).toFixed(2) } }
                     })
                     setForm(option)
                 }
@@ -290,7 +290,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.admin_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({form?.[child?.id]?.['view']?.admin_fee}% of {form?.[child.id]?.['view']?.amount} Rs.)
+                                                                Rs. ({Number(form?.[child?.id]?.['view']?.admin_fee).toFixed(2)}% of {form?.[child.id]?.['view']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
 
@@ -333,7 +333,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child?.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.customer_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({form?.[child?.id]?.['view']?.customer_fee}% of {form?.[child.id]?.['view']?.amount} Rs.)
+                                                                Rs. ({Number(form?.[child?.id]?.['view']?.customer_fee)?.toFixed(2)}% of {form?.[child.id]?.['view']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
 
@@ -470,7 +470,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.admin_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({form?.[child?.id]?.['share']?.admin_fee}% of {form?.[child?.id]?.['share']?.amount} Rs.)
+                                                                Rs. ({Number(form?.[child?.id]?.['share']?.admin_fee)?.toFixed(2)}% of {form?.[child?.id]?.['share']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
 
@@ -513,7 +513,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.customer_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({form?.[child?.id]?.['share']?.customer_fee}% of {form?.[child?.id]?.['share']?.amount} Rs.)
+                                                                Rs. ({Number(form?.[child?.id]?.['share']?.customer_fee)?.toFixed(2)}% of {form?.[child?.id]?.['share']?.amount} Rs.)
                                                             </Typography>
                                                         </div>
 
@@ -559,7 +559,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="mt-2 text-sm">
                                                                 {(Number((form?.[child?.id]?.['share']?.amount * form?.[child?.id]?.['share']?.customer_fee / 100) * Number(form?.[child?.id]?.['share']?.other_fee) / 100)).toFixed(2)}&nbsp;
-                                                                Rs. ({form?.[child?.id]?.['share']?.other_fee}% of User commission.)
+                                                                Rs. ({Number(form?.[child?.id]?.['share']?.other_fee)?.toFixed(2)}% of User commission.)
                                                             </Typography>
                                                         </div>
 
@@ -698,7 +698,7 @@ function ManageCommission() {
                                                 />
                                                 <Typography className="mt-2 text-sm">
                                                     {(Number(form?.Other_platforms[item.id]?.amount) * Number(form?.Other_platforms[item.id]?.admin_fee) / 100).toFixed(2)}&nbsp;
-                                                    Rs. ({form?.Other_platforms[item.id]?.admin_fee}% of {form?.Other_platforms[item.id]?.amount} Rs.)
+                                                    Rs. ({Number(form?.Other_platforms[item.id]?.admin_fee)?.toFixed(2)}% of {form?.Other_platforms[item.id]?.amount} Rs.)
                                                 </Typography>
                                             </div>
 
@@ -738,7 +738,7 @@ function ManageCommission() {
                                                 />
                                                 <Typography className="mt-2 text-sm">
                                                     {(Number(form?.Other_platforms?.[item?.id]?.amount) * Number(form?.Other_platforms?.[item?.id]?.customer_fee) / 100).toFixed(2)}&nbsp;
-                                                    Rs. ({form?.Other_platforms?.[item?.id]?.customer_fee}% of {form?.Other_platforms?.[item?.id]?.amount} Rs.)
+                                                    Rs. ({Number(form?.Other_platforms?.[item?.id]?.customer_fee)?.toFixed(2)}% of {form?.Other_platforms?.[item?.id]?.amount} Rs.)
                                                 </Typography>
                                             </div>
 
