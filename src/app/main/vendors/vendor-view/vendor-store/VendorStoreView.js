@@ -297,7 +297,7 @@ function VendorStoreView() {
                             </Typography>
                             <Typography>
                               {storeData?.monthly_turnover
-                                ? storeData?.monthly_turnover
+                                ? storeData?.monthly_turnover?.name
                                 : ""}
                             </Typography>
                           </div>
