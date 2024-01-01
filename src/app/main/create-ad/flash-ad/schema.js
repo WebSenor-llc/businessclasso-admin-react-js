@@ -6,6 +6,7 @@ export const CreateFlashAdSchema = yup.object().shape({
         id: yup.string().required("Ad Type is required."),
         label: yup.string().required("Ad Type is required."),
     }),
+    start_date: yup.string().required("Start Date is required."),
     campaign_name: yup.string().required("Capmaign name is required."),
     banners: yup
         .array()

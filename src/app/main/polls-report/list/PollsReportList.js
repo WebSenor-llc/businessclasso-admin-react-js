@@ -32,7 +32,7 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "action_type",
+        id: "poll_answer",
         align: "left",
         disablePadding: false,
         label: "Response",

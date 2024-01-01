@@ -20,14 +20,14 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
-    {
-        id: "advertisement_type",
-        align: "left",
-        disablePadding: false,
-        label: "Advertisement Type",
-        sort: false,
-        showInFilter: true,
-    },
+    // {
+    //     id: "advertisement_type",
+    //     align: "left",
+    //     disablePadding: false,
+    //     label: "Advertisement Type",
+    //     sort: false,
+    //     showInFilter: true,
+    // },
     {
         id: "ads_create_for",
         align: "left",
@@ -105,7 +105,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
     }
 
     function pageEditProps(rowData) {
-        navigate("/apps/create-flash-ad/form/" + rowData?.uuid);
+        navigate("/apps/create-flash-ad/form/" + rowData?.id);
     }
 
     const onGetTableData = (childData) => {

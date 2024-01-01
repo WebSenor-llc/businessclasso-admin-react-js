@@ -41,7 +41,7 @@ function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
                     Back
                 </Button>
             ) : null}
-            {activeStep !== 4 ? (
+            {activeStep !== 3 ? (
                 <Button
                     variant="contained"
                     className="primary-color"
@@ -51,7 +51,7 @@ function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
                 </Button>
             ) : null}
 
-            {activeStep == 4 ? (
+            {activeStep == 3 ? (
                 <Button
                     variant="contained"
                     className="primary-color"
@@ -62,7 +62,7 @@ function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
                 </Button>
             ) : null}
 
-            {activeStep == 4 ? (
+            {activeStep == 3 ? (
                 <Button
                     variant="contained"
                     className="primary-color"

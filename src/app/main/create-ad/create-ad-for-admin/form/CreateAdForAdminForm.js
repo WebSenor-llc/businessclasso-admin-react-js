@@ -25,7 +25,7 @@ import setAudienceQueries from "./setAudienceQueries";
 const steps = [
   "Basic Information",
   "Advertisement Filters",
-  "Repeat Ads (Optional)",
+ // "Repeat Ads (Optional)",
   "Select Add Ons (Optional)",
   "Preview",
 ];
@@ -213,7 +213,7 @@ function CreateAdForAdmin() {
   ]);
 
   const onSubmit = (data, event) => {
-    if (activeStep != 4) {
+    if (activeStep != 3) {
       handleNext();
     } else {
       setLoading(true);
@@ -357,7 +357,7 @@ function CreateAdForAdmin() {
                       />
                     )} */}
 
-                    {activeStep == 3 && (
+                    {activeStep == 2 && (
                       <AddOns
                         control={control}
                         errors={errors}
@@ -366,7 +366,7 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 4 && <Preview watch={watch} />}
+                    {activeStep == 3 && <Preview watch={watch} />}
                   </div>
                   <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{zIndex:10000}}>
                   <SubmitButtons

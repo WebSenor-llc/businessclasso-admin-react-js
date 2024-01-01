@@ -203,7 +203,7 @@ function RequestedAdDesignForm() {
                                     <TextField
                                         {...field}
                                         className="mx-4 mt-8 mb-16 w-full"
-                                        label="Budget (Optional)"
+                                        label="Description (Optional)"
                                         type="text"
                                         variant="outlined"
                                         disabled

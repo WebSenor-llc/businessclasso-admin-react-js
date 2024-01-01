@@ -25,7 +25,6 @@ function Preview({ watch }) {
     setePostPadData(temp);
   }, [watch("action_one"), watch("action_two"), watch("action_three")]);
 
-  console.log(watch('total_budget'),watch('commission'),watch('viewers'),watch('ads_view_per_day'),watch('end_date'), watch('ads_view_per_day'))
   return (
     <React.Fragment>
      <Card className="py-16">

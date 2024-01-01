@@ -56,27 +56,27 @@ export const CreateAdForVendorSchema = yup.object().shape({
       yup.object().shape({
         type: yup.string(),
         qty: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Quantity is required'),
           otherwise: () => yup.string().nullable()
         }),
         rate: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Rate is required'),
           otherwise: () => yup.string().nullable()
         }),
         customer_commission: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Customer Commission is required'),
           otherwise: () => yup.string().nullable()
         }),
         admin_fee: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Admin Fee is required'),
           otherwise: () => yup.string().nullable()
         }),
         amount: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),
@@ -131,27 +131,27 @@ export const CreateAdForVendorSchema = yup.object().shape({
       yup.object().shape({
         type: yup.string().nullable(),
         qty: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Quantity is required'),
           otherwise: () => yup.string().nullable()
         }),
         rate: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Rate is required'),
           otherwise: () => yup.string().nullable()
         }),
         customer_commission: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Customer Commission is required'),
           otherwise: () => yup.string().nullable()
         }),
         admin_fee: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Admin Fee is required'),
           otherwise: () => yup.string().nullable()
         }),
         amount: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),
@@ -196,27 +196,27 @@ export const CreateAdForVendorSchema = yup.object().shape({
       yup.object().shape({
         type: yup.string().nullable(),
         qty: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Quantity is required'),
           otherwise: () => yup.string().nullable()
         }),
         rate: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Rate is required'),
           otherwise: () => yup.string().nullable()
         }),
         customer_commission: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Customer Commission is required'),
           otherwise: () => yup.string().nullable()
         }),
         admin_fee: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Admin Fee is required'),
           otherwise: () => yup.string().nullable()
         }),
         amount: yup.string().when("type", {
-          is: (type) => type !== "",
+          is: (type) => type !== ""&&type !== null&&type!==undefined,
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),

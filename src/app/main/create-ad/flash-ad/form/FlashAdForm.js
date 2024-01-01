@@ -45,7 +45,8 @@ function FlashAdForm() {
         setValue,
         control,
         watch,
-        formState: { errors },
+        getValues,
+        formState: { errors, isDirty },
     } = useForm({
         mode: "onChange",
         defaultValues: defaultValues,
@@ -93,7 +94,7 @@ function FlashAdForm() {
                             concatenatedString += item[key] + " ";
                         }
                     }
-                    tempLocations.push({ id: item?.id, label: concatenatedString, value: item })
+                    tempLocations.push({ id: item?.id, label: concatenatedString, values: item })
                     const vote_data = res?.data?.ads_commission?.find(item => item?.action_type == 'vote')
                     if (vote_data?.action_type) {
                         setValue("isVote", true)
@@ -113,6 +114,7 @@ function FlashAdForm() {
                     });
                 })
                 setBanners(tempBanners);
+                setCroppedImg(tempBanners)
                 setValue("banners", tempBanners)
                 setValue('ads_img_details', res?.data?.ads_style);
             }
@@ -167,9 +169,9 @@ function FlashAdForm() {
                 _form.append('end_date', dayjs(data?.end_date).format("YYYY-MM-DD"))
             }
             data?.banners?.map((item, index) => {
-                // if (!item?.banner_id) {
-                _form.append(`ad_file[${index}]`, item?.url);
-                // }
+                if (typeof item?.url !== 'string') {
+                    _form.append(`ad_file[${index}]`, item?.url);
+                }
             });
             // data?.ads_img_details?.map((item, index)=>{
             //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
@@ -223,57 +225,59 @@ function FlashAdForm() {
             });
 
             for (let i = 0; i < data?.selected_locations?.length; i++) {
-                if (!data?.selected_locations[i]?.values?.advertisement_id) {
-                    _form.append(`advertising_locations[${i}][address_id]`, data?.selected_locations[i]?.id)
-                    if (data?.selected_locations[i]?.values?.area) {
-                        _form.append(
-                            `advertising_locations[${i}][area]`,
-                            data?.selected_locations[i]?.values?.area
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.pincode) {
-                        _form.append(
-                            `advertising_locations[${i}][pincode]`,
-                            data?.selected_locations[i]?.values?.pincode
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.street_name) {
-                        _form.append(
-                            `advertising_locations[${i}][street_name]`,
-                            data?.selected_locations[i]?.values?.street_name
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.shop_no) {
-                        _form.append(
-                            `advertising_locations[${i}][shop_no]`,
-                            data?.selected_locations[i]?.values?.shop_no
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.tehsil) {
-                        _form.append(
-                            `advertising_locations[${i}][tehsil]`,
-                            data?.selected_locations[i]?.values?.tehsil
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.city) {
-                        _form.append(
-                            `advertising_locations[${i}][city]`,
-                            data?.selected_locations[i]?.values?.city
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.state) {
-                        _form.append(
-                            `advertising_locations[${i}][state]`,
-                            data?.selected_locations[i]?.values?.state
-                        );
-                    }
-                    if (data?.selected_locations[i]?.values?.country) {
-                        _form.append(
-                            `advertising_locations[${i}][country]`,
-                            data?.selected_locations[i]?.values?.country
-                        );
-                    }
+                _form.append(`advertising_locations[${i}][address_id]`, data?.selected_locations[i]?.id)
+                if (flash_ad_id) {
+                    _form.append(`advertising_locations[${i}][advertising_locations_id]`, data?.selected_locations[i]?.id)
                 }
+                if (data?.selected_locations[i]?.values?.area) {
+                    _form.append(
+                        `advertising_locations[${i}][area]`,
+                        data?.selected_locations[i]?.values?.area
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.pincode) {
+                    _form.append(
+                        `advertising_locations[${i}][pincode]`,
+                        data?.selected_locations[i]?.values?.pincode
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.street_name) {
+                    _form.append(
+                        `advertising_locations[${i}][street_name]`,
+                        data?.selected_locations[i]?.values?.street_name
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.shop_no) {
+                    _form.append(
+                        `advertising_locations[${i}][shop_no]`,
+                        data?.selected_locations[i]?.values?.shop_no
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.tehsil) {
+                    _form.append(
+                        `advertising_locations[${i}][tehsil]`,
+                        data?.selected_locations[i]?.values?.tehsil
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.city) {
+                    _form.append(
+                        `advertising_locations[${i}][city]`,
+                        data?.selected_locations[i]?.values?.city
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.state) {
+                    _form.append(
+                        `advertising_locations[${i}][state]`,
+                        data?.selected_locations[i]?.values?.state
+                    );
+                }
+                if (data?.selected_locations[i]?.values?.country) {
+                    _form.append(
+                        `advertising_locations[${i}][country]`,
+                        data?.selected_locations[i]?.values?.country
+                    );
+                }
+
             }
             if (!flash_ad_id) {
                 apiService
@@ -309,7 +313,7 @@ function FlashAdForm() {
             <form onSubmit={handleSubmit(onSubmit)}>
                 <FusePageCarded
                     header={
-                        <CommonFormHeader hideSaveButton={true} title={"Flash Ad"} />
+                        <CommonFormHeader hideSaveButton={true} title={"Flash Ad"} navigateBack={() => { navigate(-1) }} />
                     }
                     content={
                         loading ? (
@@ -381,16 +385,16 @@ function FlashAdForm() {
                                     )}
 
                                     {watch("isVote") && activeStep == 0 && (
-                                    <Card className="py-16 my-10">
-                                        <CardContent>
+                                        <Card className="py-16 my-10">
+                                            <CardContent>
 
-                                            <PollQuestions
-                                                control={control}
-                                                errors={errors}
-                                            />
+                                                <PollQuestions
+                                                    control={control}
+                                                    errors={errors}
+                                                />
 
-                                        </CardContent>
-                                    </Card>
+                                            </CardContent>
+                                        </Card>
                                     )}
                                     {activeStep == 1 && <Preview watch={watch} />}
                                 </div>

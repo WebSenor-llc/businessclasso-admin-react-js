@@ -43,15 +43,15 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                     const height = image.height
                     const width = image.height
                     // if (height >= requiredHieght && width >= requiredWidth) {
-                        if (watch("ad_type")?.id == "Banners") {
-                            const temp = [...banners];
-                            temp.push({url: file});
-                            setBanners(temp);
-                            setValue("banners", temp);
-                        } else {
-                            setValue("banners", [{url: file}]);
-                            setBanners([{url: file}]);
-                        }
+                    if (watch("ad_type")?.id == "Banners") {
+                        const temp = [...banners];
+                        temp.push({ url: file });
+                        setBanners(temp);
+                        setValue("banners", temp);
+                    } else {
+                        setValue("banners", [{ url: file }]);
+                        setBanners([{ url: file }]);
+                    }
                     // } else {
                     //     alert("Note: Banner minimun dimention is 100 x 300px")
                     //     return
@@ -101,11 +101,11 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             .finally(() => setLocationLoading(false));
     };
 
-    const handleSearchLocation = (event,searchValue) => {
-        if (searchValue===event.target.value) {
-           /*  if (debounceTimeout) {
-                clearTimeout(debounceTimeout);
-            } */
+    const handleSearchLocation = (event, searchValue) => {
+        if (searchValue === event.target.value) {
+            /*  if (debounceTimeout) {
+                 clearTimeout(debounceTimeout);
+             } */
             setDebounceTimeout(
                 setTimeout(() => {
                     fetchLocations(searchValue);
@@ -181,41 +181,41 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
         { width: 3, height: 4, name: "3:4" },
         { width: 16, height: 9, name: "16:9" },
         { width: 9, height: 16, name: "9:16" },
-      ];
-    
-      const selectAspectRatio = (ratio) => {
+    ];
+
+    const selectAspectRatio = (ratio) => {
         let aspectRatio = ratio?.width / ratio?.height;
         setSelectedAspectRatio(aspectRatio);
-      };
-    
-      let imgRes;
-      const crop = (e) => {
+    };
+
+    let imgRes;
+    const crop = (e) => {
         const { detail } = e;
         imgRes = {
-          width: Math.ceil(detail?.width),
-          height: Math.ceil(detail?.height),
+            width: Math.ceil(detail?.width),
+            height: Math.ceil(detail?.height),
         };
         setValue("ads_img_details", imgRes);
-      };
-    
-      const onCrop = () => {
+    };
+
+    const onCrop = () => {
         const cropper = cropperRef?.current?.cropper;
         let newImg = cropper?.getCroppedCanvas()?.toDataURL();
         fetch(newImg)
-        .then((res) => res.blob())
-        .then((blob) => {
-          newImg = new File([blob], "File name", {
-            type: "image/png",
-          });
-          setCroppedImg([...croppedImg, { url: newImg }]);
-          setBanners([...croppedImg, { url: newImg }]);
-          setValue("banners", [...croppedImg, { url: newImg }]);
-        });
-        if(croppedImg?.length == 0){
-          setBannerStyles(imgRes);
+            .then((res) => res.blob())
+            .then((blob) => {
+                newImg = new File([blob], "File name", {
+                    type: "image/png",
+                });
+                setCroppedImg([...croppedImg, { url: newImg }]);
+                setBanners([...croppedImg, { url: newImg }]);
+                setValue("banners", [...croppedImg, { url: newImg }]);
+            });
+        if (croppedImg?.length == 0) {
+            setBannerStyles(imgRes);
         }
         setSingleBanner([]);
-      };
+    };
 
     return (
         <React.Fragment>
@@ -239,261 +239,264 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                 }
             />
 
-           <Card className="py-24">
-            <CardContent>
-            <div className="grid gap-10 lg:grid-cols-2">
-                <Controller
-                    name="ad_type"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                        <Autocomplete
-                            className="mx-4 mt-8 mb-16"
-                            onChange={(event, item) => {
-                                onChange(item);
-                                setValue("ad_type", item);
-                                setValue("banners", []);
-                                setBanners([]);
-                            }}
-                            value={value}
-                            options={[{ id: "Banner", label: "Banner" }]}
-                            renderInput={(params) => (
-                                <TextField
-                                    {...params}
-                                    label="Ad Type*"
-                                    error={errors?.ad_type || ""}
-                                    helperText={errors?.ad_type?.id?.message || ""}
+            <Card className="py-24">
+                <CardContent>
+                    <div className="grid gap-10 lg:grid-cols-2">
+                        <Controller
+                            name="ad_type"
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <Autocomplete
+                                    className="mx-4 mt-8 mb-16"
+                                    onChange={(event, item) => {
+                                        onChange(item);
+                                        setValue("ad_type", item);
+                                        setValue("banners", []);
+                                        setBanners([]);
+                                    }}
+                                    value={value}
+                                    options={[{ id: "Banner", label: "Banner" }]}
+                                    renderInput={(params) => (
+                                        <TextField
+                                            {...params}
+                                            label="Ad Type*"
+                                            error={errors?.ad_type || ""}
+                                            helperText={errors?.ad_type?.id?.message || ""}
+                                        />
+                                    )}
                                 />
                             )}
                         />
-                    )}
-                />
 
-                <Controller
-                    name="campaign_name"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                        <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            label="Campaign Name*"
-
-                            type="text"
-                            variant="outlined"
-                            error={errors?.campaign_name || ""}
-                            helperText={errors?.campaign_name?.message || ""}
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="campaign_description"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                        <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            label="Campaign Description"
-
-                            type="text"
-                            variant="outlined"
-                            error={errors?.campaign_description || ""}
-                            helperText={errors?.campaign_description?.message || ""}
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="captions"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                        <TextField
-                            {...field}
-                            className="mx-4 mt-8 mb-16"
-                            label="Ad Caption"
-
-                            type="text"
-                            variant="outlined"
-                            error={errors?.captions || ""}
-                            helperText={errors?.captions?.message || ""}
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="start_date"
-                    control={control}
-                    defaultValue={dayjs() || ""}
-                    render={({ field }) => (
-                        <LocalizationProvider dateAdapter={AdapterDayjs}>
-                            <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                <DatePicker
-                                    className="w-full"
+                        <Controller
+                            name="campaign_name"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
                                     {...field}
-                                    format="DD-MM-YYYY"
-                                    label="Start Date"
-                                    slotProps={{
-                                        textField: {
-                                            helperText: errors?.start_date?.message || "",
-                                            error: errors?.start_date?.message || "",
-                                        },
-                                    }}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Campaign Name*"
+
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.campaign_name || ""}
+                                    helperText={errors?.campaign_name?.message || ""}
                                 />
-                            </DemoContainer>
-                        </LocalizationProvider>
-                    )}
-                />
+                            )}
+                        />
 
-                <Controller
-                    name="end_date"
-                    control={control}
-                    defaultValue=""
-                    render={({ field: { onChange, value } }) => (
-                        <LocalizationProvider dateAdapter={AdapterDayjs}>
-                            <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                <DatePicker
-                                    className="w-full"
-                                    format="DD-MM-YYYY"
-                                    label="End Date"
-                                    disablePast
-                                    value={value}
-                                    onChange={(value) => {
-                                        onChange(value)
-                                    }}
-                                    slotProps={{
-                                        textField: {
-                                            helperText: errors?.end_date?.message || "",
-                                            error: errors?.end_date?.message || "",
-                                        },
-                                    }}
+                        <Controller
+                            name="campaign_description"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Campaign Description"
+
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.campaign_description || ""}
+                                    helperText={errors?.campaign_description?.message || ""}
                                 />
-                            </DemoContainer>
-                        </LocalizationProvider>
-                    )}
-                />
-            </div>
+                            )}
+                        />
 
-            <div className="mt-20">
-                <div className="grid grid-cols-1">
-                    <Autocomplete
-                        open={openOptionsDrawer}
-                        onOpen={() => setOpenOptionsDrawer(true)}
-                        onClose={() => setOpenOptionsDrawer(false)}
-                        options={locationOptions}
-                        loading={locationLoading}
-                        getOptionLabel={(option) => option?.label}
-                        onInputChange={(event, value) => handleSearchLocation(event,value)}
-                        onChange={(event, value) => handleSelectLocation(value)}
-                        renderInput={(params) => (
-                            <TextField
-                                {...params}
-                                label="Search Locations*"
-                                InputProps={{
-                                    ...params.InputProps,
-                                    endAdornment: (
-                                        <React.Fragment>
-                                            {locationLoading ? (
-                                                <CircularProgress color="inherit" size={20} />
-                                            ) : null}
-                                            {params.InputProps.endAdornment}
-                                        </React.Fragment>
-                                    ),
-                                }}
-                                error={errors?.selected_locations || ""}
-                                helperText={errors?.selected_locations?.message || ""}
-                            />
-                        )}
-                    />
-                </div>
+                        <Controller
+                            name="captions"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    className="mx-4 mt-8 mb-16"
+                                    label="Ad Caption"
 
-                {selectedLocation?.length > 0 && (
-                    <div className="mt-16 pb-4">
-                        <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
-                            {selectedLocation?.map((item, index) => {
-                                return (
-                                    <FormControlLabel
-                                        key={index}
-                                        control={
-                                            <Checkbox
-                                                defaultChecked
-                                                value={item?.label}
-                                                onChange={(e) => handleUncheckLocation(e, item?.values)}
-                                            />
-                                        }
-                                        label={item?.label}
-                                    />
-                                );
-                            })}
-                        </FormGroup>
+                                    type="text"
+                                    variant="outlined"
+                                    error={errors?.captions || ""}
+                                    helperText={errors?.captions?.message || ""}
+                                />
+                            )}
+                        />
+
+                        <Controller
+                            name="start_date"
+                            control={control}
+                            defaultValue={dayjs() || ""}
+                            render={({ field }) => (
+                                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                    <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                        <DatePicker
+                                            className="w-full"
+                                            {...field}
+                                            format="DD-MM-YYYY"
+                                            label="Start Date"
+                                            slotProps={{
+                                                textField: {
+                                                    helperText: errors?.start_date?.message || "",
+                                                    error: errors?.start_date?.message || "",
+                                                },
+                                            }}
+                                        />
+                                    </DemoContainer>
+                                </LocalizationProvider>
+                            )}
+                        />
+
+                        <Controller
+                            name="end_date"
+                            control={control}
+                            defaultValue=""
+                            render={({ field: { onChange, value } }) => (
+                                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                    <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                        <DatePicker
+                                            className="w-full"
+                                            format="DD-MM-YYYY"
+                                            label="End Date"
+                                            disablePast
+                                            value={value}
+                                            onChange={(value) => {
+                                                onChange(value)
+                                            }}
+                                            slotProps={{
+                                                textField: {
+                                                    helperText: errors?.end_date?.message || "",
+                                                    error: errors?.end_date?.message || "",
+                                                },
+                                            }}
+                                        />
+                                    </DemoContainer>
+                                </LocalizationProvider>
+                            )}
+                        />
                     </div>
-                )}
-            </div>
-            <div className="mt-10">
-            {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-16  ps-4">Banner Image</Typography>}
-            {watch("ad_type")?.id && (
-                <div className="mt-10">
-                    <Box
-                        sx={{
-                            backgroundColor: (theme) =>
-                                theme.palette.mode === "light"
-                                    ? lighten(theme.palette.background.default, 0.4)
-                                    : lighten(theme.palette.background.default, 0.02),
-                        }}
-                        component="label"
-                        htmlFor="button-file"
-                        className="productImageUpload flex items-center justify-center relative 
+
+                    <div className="mt-20">
+                        <div className="grid grid-cols-1">
+                            <Autocomplete
+                                open={openOptionsDrawer}
+                                onOpen={() => setOpenOptionsDrawer(true)}
+                                onClose={() => setOpenOptionsDrawer(false)}
+                                options={locationOptions}
+                                loading={locationLoading}
+                                getOptionLabel={(option) => option?.label}
+                                onInputChange={(event, value) => handleSearchLocation(event, value)}
+                                onChange={(event, value) => handleSelectLocation(value)}
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label="Search Locations*"
+                                        InputProps={{
+                                            ...params.InputProps,
+                                            endAdornment: (
+                                                <React.Fragment>
+                                                    {locationLoading ? (
+                                                        <CircularProgress color="inherit" size={20} />
+                                                    ) : null}
+                                                    {params.InputProps.endAdornment}
+                                                </React.Fragment>
+                                            ),
+                                        }}
+                                        error={errors?.selected_locations || ""}
+                                        helperText={errors?.selected_locations?.message || ""}
+                                    />
+                                )}
+                            />
+                        </div>
+
+                        {selectedLocation?.length > 0 && (
+                            <div className="mt-16 pb-4">
+                                <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
+                                    {selectedLocation?.map((item, index) => {
+                                        return (
+                                            <FormControlLabel
+                                                key={index}
+                                                control={
+                                                    <Checkbox
+                                                        defaultChecked
+                                                        value={item?.label}
+                                                        onChange={(e) => handleUncheckLocation(e, item?.values)}
+                                                    />
+                                                }
+                                                label={item?.label}
+                                            />
+                                        );
+                                    })}
+                                </FormGroup>
+                            </div>
+                        )}
+                    </div>
+                    <div className="mt-10">
+                        {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-16  ps-4">Banner Image</Typography>}
+                        {watch("ad_type")?.id && (
+                            <div className="mt-10">
+                                {watch("ad_type")?.id &&
+                                    (banners?.length == 0) && <>
+                                        <Box
+                                            sx={{
+                                                backgroundColor: (theme) =>
+                                                    theme.palette.mode === "light"
+                                                        ? lighten(theme.palette.background.default, 0.4)
+                                                        : lighten(theme.palette.background.default, 0.02),
+                                            }}
+                                            component="label"
+                                            htmlFor="button-file"
+                                            className="productImageUpload flex items-center justify-center relative 
                         min-w-128 w-128 h-128 rounded-16 mx-12  overflow-hidden cursor-pointer 
                         shadow hover:shadow-lg"
-                    >
-                        <input
-                            accept={"image/*"}
-                            className="hidden"
-                            id="button-file"
-                            type="file"
-                            onChange={handleFileChange}
-                        />
-                        <FuseSvgIcon size={32} color="action">
-                            heroicons-outline:upload
-                        </FuseSvgIcon>
-                    </Box>
-                    <div className="text-black ps-10 text-sm mt-10 font-300 mb-16">*Banner minimum dimention is 100 x 300px.</div>
-
-                    <div className="grid ">
-                        {banners?.length > 0 && (
-                            croppedImg?.length > 0 ? (
-                            croppedImg?.map((item, index) => {
-                                return (
-                                    <div key={index} className="relative w-max">
-                                        <img
-                                            src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
-                                            className="h-[150px] w-[300px] rounded-md ml-4"
-                                        />
-                                        <div
-                                            className="absolute bg-red-500 text-white text-sm 
-                                            font-medium rounded-full p-2 cursor-pointer -top-[10px] -right-[10px]"
-                                            onClick={() => handleRemoveMedia(item, index)}
                                         >
-                                            <CancelIcon />
-                                        </div>
-                                    </div>
-                                );
-                            }) 
-                            ): (
-                                <>
-                                  <Cropper
-                                    ref={cropperRef}
-                                    src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
-                                    style={{ height: 400, width: "100%" }}
-                                    //aspectRatio={selectedAspectRatio}
-                                    guides={true}
-                                    scale={1}
-                                    viewMode={2}
-                                    crop={crop}
-                                  />
-                                  {/* <div className="mt-4">
+                                            <input
+                                                accept={"image/*"}
+                                                className="hidden"
+                                                id="button-file"
+                                                type="file"
+                                                onChange={handleFileChange}
+                                            />
+                                            <FuseSvgIcon size={32} color="action">
+                                                heroicons-outline:upload
+                                            </FuseSvgIcon>
+                                        </Box>
+                                        <div className="text-black ps-10 text-sm mt-10 font-300 mb-16">*Banner minimum dimention is 100 x 300px.</div>
+                                    </>}
+                                <div className="grid ">
+                                    {console.log(banners, croppedImg)}
+                                    {banners?.length > 0 && (
+                                        croppedImg?.length > 0 ? (
+                                            croppedImg?.map((item, index) => {
+                                                return (
+                                                    <div key={index} className="relative w-max">
+                                                        <img
+                                                            src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
+                                                            className="h-[150px] w-[300px] rounded-md ml-4"
+                                                        />
+                                                        <div
+                                                            className="absolute bg-red-500 text-white text-sm 
+                                            font-medium rounded-full p-2 cursor-pointer -top-[10px] -right-[10px]"
+                                                            onClick={() => handleRemoveMedia(item, index)}
+                                                        >
+                                                            <CancelIcon />
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })
+                                        ) : (
+                                            <>
+                                                <Cropper
+                                                    ref={cropperRef}
+                                                    src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
+                                                    style={{ height: 400, width: "100%" }}
+                                                    aspectRatio={1/1}
+                                                    guides={true}
+                                                    scale={1}
+                                                    viewMode={2}
+                                                    crop={crop}
+                                                />
+                                                {/* <div className="mt-4">
                                     <Typography>Select Aspect Ratio:</Typography>
                                       <div className="flex gap-3 my-4">
                                         {aspectRatios?.map((ratio, index) => (
@@ -509,48 +512,48 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                         ))}
                                       </div>
                                     </div> */}
-                                    <Button variant="contained" className="mr-4 mt-8 w-max" color="secondary" onClick={() => onCrop()}>
-                                      Crop
-                                    </Button>
-                                </>
-                            )
+                                                <Button variant="contained" className="mr-4 mt-8 w-max" color="secondary" onClick={() => onCrop()}>
+                                                    Crop
+                                                </Button>
+                                            </>
+                                        )
+                                    )}
+                                </div>
+                                {errors?.banners &&
+                                    (banners?.length == 0 || banners?.length > 3) && (
+                                        <Typography className="mt-2 text-sm text-red-600">
+                                            {errors?.banners?.message}
+                                        </Typography>
+                                    )}
+                                {/* <FuseInformation content={""} /> */}
+                            </div>
                         )}
                     </div>
-                    {errors?.banners &&
-                        (banners?.length == 0 || banners?.length > 3) && (
-                            <Typography className="mt-2 text-sm text-red-600">
-                                {errors?.banners?.message}
-                            </Typography>
-                        )}
-                    {/* <FuseInformation content={""} /> */}
-                </div>
-            )}
-            </div>
 
-            <div className="mt-20 grid lg:grid-cols-2 gap-10">
-                <Controller
-                    name="isVote"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                        <FormGroup {...field}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={watch("isVote") ? true : false}
-                                        onChange={(e) =>
-                                            setValue("isVote", e.target.checked ? true : false)
+                    <div className="mt-20 grid lg:grid-cols-2 gap-10">
+                        <Controller
+                            name="isVote"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <FormGroup {...field}>
+                                    <FormControlLabel
+                                        control={
+                                            <Checkbox
+                                                checked={watch("isVote") ? true : false}
+                                                onChange={(e) =>
+                                                    setValue("isVote", e.target.checked ? true : false)
+                                                }
+                                            />
                                         }
+                                        label={"Enable for Vote"}
                                     />
-                                }
-                                label={"Enable for Vote"}
-                            />
-                        </FormGroup>
-                    )}
-                />
-            </div>
-            </CardContent>
-           </Card>
+                                </FormGroup>
+                            )}
+                        />
+                    </div>
+                </CardContent>
+            </Card>
         </React.Fragment>
     )
 }

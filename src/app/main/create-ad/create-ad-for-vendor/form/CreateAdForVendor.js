@@ -264,7 +264,6 @@ function CreateAdForVendor() {
     watch("type_of_ownership"),
     watch("type_of_registered_ownership"),
   ]);
-  console.log(getValues())
 
   const onSubmit = (data, event) => {
     if (activeStep != 4) {

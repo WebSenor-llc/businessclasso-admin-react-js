@@ -498,13 +498,13 @@ function BasicInformation({
                     setValue("admin_fee", admin_fee);
                   }}
                   value={value}
-                  InputProps={{
-                    inputProps: {
-                      min: 0,
-                      inputMode: "numeric",
-                    },
-                    onKeyPress: handleKeyPress,
-                  }}
+                  // InputProps={{
+                  //   inputProps: {
+                  //     min: 0,
+                  //     inputMode: "numeric",
+                  //   },
+                  //   onKeyPress: handleKeyPress,
+                  // }}
                   error={errors?.customer_commission || ""}
                   helperText={errors?.customer_commission?.message || ""}
                 />
