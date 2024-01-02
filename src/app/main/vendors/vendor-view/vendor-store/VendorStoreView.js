@@ -179,6 +179,14 @@ function VendorStoreView() {
                                 {storeData?.business_mobile}
                               </Typography>
                             </div>
+                            <div className="mb-16">
+                              <Typography className="font-medium">
+                                Vendor User Name
+                              </Typography>
+                              <Typography>
+                                {storeData?.vendor?.name}
+                              </Typography>
+                            </div>
 
                             <div className="mb-16">
                               <Typography className="font-medium">

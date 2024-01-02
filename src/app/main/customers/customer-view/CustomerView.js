@@ -89,7 +89,7 @@ function CustomerView(props) {
           <FuseLoading />
         ) : (
           <div>
-            <div className="flex items-center gap-10 px-20">
+            <div className="flex items-center gap-10 px-20 mt-20">
               <Button
                 className="primary-color"
                 variant="contained"
@@ -144,15 +144,20 @@ function CustomerView(props) {
                             />
                           )}
                         </div> */}
-
+                      <div className="mb-16 px-10">
+                        <Typography className="font-medium">
+                          Customer Name
+                        </Typography>
+                        <Typography className="font-bold break-words text-[20px]">{customerData?.name + " " + customerData?.middle_name + " " + customerData?.last_name}</Typography>
+                      </div>
                       <div className="col-span-2 grid sm:grid-cols-2 lg:grid-cols-3 gap-10 md:grid-cols-3 px-10">
-                        <div className="mb-16">
-                          <Typography className="font-medium">
-                            Customer Name
-                          </Typography>
-                          <Typography className="font-bold break-words text-[20px]">{customerData?.name}</Typography>
-                        </div>
 
+                      <div className="mb-16 ">
+                        <Typography className="font-medium">
+                          User Name
+                        </Typography>
+                        <Typography className="">{customerData?.username}</Typography>
+                      </div>
                         <div className="mb-16">
                           <Typography className="font-medium">DOB</Typography>
                           <Typography>
@@ -169,8 +174,8 @@ function CustomerView(props) {
                           <Typography>
                             {customerData?.created_at
                               ? moment(customerData?.created_at).format(
-                                  "DD-MM-YYYY"
-                                )
+                                "DD-MM-YYYY"
+                              )
                               : ""}
                           </Typography>
                         </div>

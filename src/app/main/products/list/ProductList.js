@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { Button, TextField } from "@mui/material";
 import hasActionPermission from "src/utils/hasActionPermission";
 import { useSelector } from "react-redux";
+import { useSelect } from "@mui/base";
+import { selectUser } from "app/store/userSlice";
 
 const cols = [
     {
@@ -60,7 +62,7 @@ function ProductList() {
     const [searchedValue, setSearchedValue] = useState('')
     const [debounceTimeout, setDebounceTimeout] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
-
+    const user = useSelector(selectUser);
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -123,7 +125,7 @@ function ProductList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"products?item_type=Product"}
+                        resource={`products?item_type=Product&store_id=${user?.data?.selected_store?.id}`}
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
