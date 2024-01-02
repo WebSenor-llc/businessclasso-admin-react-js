@@ -11,7 +11,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
         const updated = products?.filter((item, key) => key != index)
         let total = 0
         updated?.map(item => {
-            total += parseInt(item?.amount)
+            total += parseInt(item?.amount) * item?.qty
         })
         setValue("total", total)
         setValue("purchase_paid", total)
@@ -41,7 +41,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
 
         let total = 0
         updatedProducts?.map(item => {
-            total += parseInt(item?.per_product_price)
+            total += parseInt(item?.amount) * item?.qty
         })
         setValue("total", total)
         setValue('purchase_paid', total)
