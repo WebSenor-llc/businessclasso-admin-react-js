@@ -124,7 +124,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 return pro
             })
             let total = 0
-            updatedProducts?.map(item => total += parseFloat(item?.amount))
+            updatedProducts?.map(item => total += parseFloat(item?.amount) * item?.qty)
             setPrevValue("total", total)
             setPrevValue("purchase_paid", total)
             setPrevValue("products", updatedProducts)
@@ -135,7 +135,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             temp.push(data)
             let total = 0
             temp.map(item => {
-                total += parseFloat(item?.amount)
+                total += parseFloat(item?.amount) * item?.qty
             })
             setPrevValue("total", total)
             setPrevValue("purchase_paid", total)

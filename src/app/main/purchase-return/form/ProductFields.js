@@ -22,6 +22,14 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
         })
     }
 
+    function handleReturnQuantityChange(newQty, index) {
+        if (newQty) {
+            const amount = getValues(`dynamicFields[${index}].price`)
+            setValue(`dynamicFields[${index}].return_qty`, newQty)
+            setValue(`dynamicFields[${index}].amount`, amount * newQty)
+        }
+    }
+
     return fields?.map((field, index) => {
         return (
             <div key={field.id} className="mt-20">
@@ -38,7 +46,7 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                     setValue(`dynamicFields[${index}].stock`, item?.stock || 0)
                                 }}
                                 value={value}
-                                disabled
+                                readOnly
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
@@ -63,11 +71,11 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                 label="Price"
                                 type="number"
                                 variant="outlined"
-                                disabled
                                 onChange={(e) => {
                                     field.onChange(e);
                                     calculateAmount(index)
                                 }}
+                                InputProps={{ readOnly: true }}
                                 error={Boolean(errors?.dynamicFields?.[index]?.price)}
                                 helperText={errors?.dynamicFields?.[index]?.price?.message}
                             />
@@ -84,11 +92,11 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                 label="Purchased Quantity"
                                 type="number"
                                 variant="outlined"
-                                disabled
                                 onChange={(e) => {
                                     field.onChange(e);
                                     calculateAmount(index)
                                 }}
+                                InputProps={{ readOnly: true }}
                                 error={Boolean(errors?.dynamicFields?.[index]?.quantity)}
                                 helperText={errors?.dynamicFields?.[index]?.quantity?.message}
                             />
@@ -102,10 +110,13 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                             control={control}
                             render={({ field }) => (
                                 <TextField
-                                    {...field}
                                     label="Return Quantity"
                                     type="number"
                                     variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleReturnQuantityChange(e.target.value)
+                                    }}
                                     error={Boolean(
                                         errors?.dynamicFields?.[index]?.return_qty
                                     )}
@@ -125,9 +136,9 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                             <TextField
                                 {...field}
                                 label="Amount"
-                                disabled
                                 type="number"
                                 variant="outlined"
+                                InputProps={{ readOnly: true }}
                                 error={Boolean(
                                     errors?.dynamicFields?.[index]?.amount
                                 )}

@@ -22,6 +22,14 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
         })
     }
 
+    function handleReturnQuantityChange(newQty, index) {
+        if (newQty) {
+            const amount = getValues(`dynamicFields[${index}].price`)
+            setValue(`dynamicFields[${index}].return_qty`, newQty)
+            setValue(`dynamicFields[${index}].amount`, amount * newQty)
+        }
+    }
+
     return fields?.map((field, index) => {
         return (
             <div key={field.id} className="mt-20">
@@ -38,7 +46,7 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                     setValue(`dynamicFields[${index}].stock`, item?.stock || 0)
                                 }}
                                 value={value}
-                                disabled
+                                readOnly
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
@@ -64,11 +72,11 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                 label="Price"
                                 type="number"
                                 variant="outlined"
-                                disabled
                                 onChange={(e) => {
                                     field.onChange(e);
                                     calculateAmount(index)
                                 }}
+                                InputProps={{ readOnly: true }}
                                 error={Boolean(errors?.dynamicFields?.[index]?.price)}
                                 helperText={errors?.dynamicFields?.[index]?.price?.message}
                             />
@@ -86,11 +94,11 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                 label="Sold Quantity"
                                 type="number"
                                 variant="outlined"
-                                disabled
                                 onChange={(e) => {
                                     field.onChange(e);
                                     calculateAmount(index)
                                 }}
+                                InputProps={{ readOnly: true }}
                                 error={Boolean(errors?.dynamicFields?.[index]?.quantity)}
                                 helperText={errors?.dynamicFields?.[index]?.quantity?.message}
                             />
@@ -104,7 +112,6 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                             control={control}
                             render={({ field }) => (
                                 <TextField
-                                    {...field}
                                     className="mx-4 mt-8 mb-16"
                                     label="Return Quantity"
                                     type="number"
@@ -112,6 +119,7 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                     onChange={(e) => {
                                         const newValue = e.target.value === '' ? null : parseInt(e.target.value, 10);
                                         field.onChange(newValue);
+                                        handleReturnQuantityChange(newValue)
                                     }}
                                     error={Boolean(errors?.dynamicFields?.[index]?.return_qty)}
                                     helperText={errors?.dynamicFields?.[index]?.return_qty?.message}
@@ -132,6 +140,7 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
                                 disabled
                                 type="number"
                                 variant="outlined"
+                                InputProps={{ readOnly: true }}
                                 error={Boolean(
                                     errors?.dynamicFields?.[index]?.amount
                                 )}
