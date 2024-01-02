@@ -34,6 +34,7 @@ function Ledger({ item, index, setLoading, control, errors, getOpeningBalanceDet
                                 label="Balance"
                                 type="number"
                                 variant="outlined"
+                                InputProps={{ readOnly: !item?.isEditable }}
                                 error={Boolean(errors?.openeing_balance?.[index]?.balance)}
                                 helperText={
                                     errors?.openeing_balance?.[index]?.balance?.message
@@ -54,6 +55,7 @@ function Ledger({ item, index, setLoading, control, errors, getOpeningBalanceDet
                                         format="DD-MM-YYYY"
                                         label="Migration Date"
                                         disableFuture
+                                        readOnly={item?.migration_date}
                                         slotProps={{
                                             textField: {
                                                 helperText:

@@ -26,7 +26,11 @@ function OpeningBalanceForm() {
                         return item
                     }
                 })
-                const updated = filteredData?.map((item) => ({ ...item, migration_date: item?.migration_date ? dayjs(item?.migration_date) : dayjs() }))
+                const updated = filteredData?.map((item) => ({
+                    ...item,
+                    isEditable: item?.balance ? false : true,
+                    migration_date: item?.migration_date ? dayjs(item?.migration_date) : dayjs()
+                }))
                 setValue("opening_balance", updated)
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
