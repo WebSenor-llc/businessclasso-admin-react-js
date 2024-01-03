@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
     },
     section: {
-        border: '2px solid #fff',
+        // border: '2px solid #fff',
         padding: 20,
         width: 4 * 72, // 4 inches width
         height: 6 * 72, // 6 inches height
