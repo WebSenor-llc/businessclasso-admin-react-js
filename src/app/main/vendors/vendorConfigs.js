@@ -11,6 +11,9 @@ import VendorStoreView from "./vendor-view/vendor-store/VendorStoreView";
 import PartnerReview from "./vendor-view/vendor-store/vendor-cashback/PartnerReview";
 import VendorAllCashback from "./vendor-view/vendor-store/vendor-cashback/VendorAllCashback";
 import VendorPendingCashback from "./vendor-view/vendor-store/vendor-cashback/VendorPendingCashback";
+import ViewCustomerStatisticsList from './vendor-view/vendor-store/vendor-cashback/ViewCustomerStatisticsList';
+import ViewProductStatisticsList from './vendor-view/vendor-store/vendor-cashback/ViewProductStatisticsList';
+import ViewSuppliersStatisticsList from './vendor-view/vendor-store/vendor-cashback/ViewSuppliersStatisticsList';
 i18next.addResourceBundle('en', 'vendor', en);
 i18next.addResourceBundle('tr', 'vendor', tr);
 const VendorConfig = {
@@ -75,6 +78,21 @@ const VendorConfig = {
       permission: '',
       path: "/apps/partner-reviews-list/:store_id",
       element: <PartnerReview />,
+    },
+    {
+      permission: '',
+      path: "/apps/partner-store-statistics/total-product",
+      element: <ViewProductStatisticsList />,
+    },
+    {
+      permission: '',
+      path: "/apps/partner-store-statistics/total-customer",
+      element: <ViewCustomerStatisticsList />,
+    },
+    {
+      permission: '',
+      path: "/apps/partner-store-statistics/total-suppliers",
+      element: <ViewSuppliersStatisticsList />,
     },
   ],
 };

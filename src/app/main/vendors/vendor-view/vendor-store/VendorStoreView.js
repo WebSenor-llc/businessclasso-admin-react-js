@@ -3,22 +3,20 @@ import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Create } from "@mui/icons-material";
 import {
-  Avatar,
   Card,
   CardContent,
   CardHeader,
   Icon,
   IconButton,
-  Paper,
   Typography,
-  useTheme,
+  useTheme
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
-import VendorStoreStatistics from "./VendorStoreStatistics";
-import VendorStoreSensitiveInfo from "./VendorStoreSensitiveInfo";
 import VendorStoreCashback from "./VendorStoreCashback";
+import VendorStoreSensitiveInfo from "./VendorStoreSensitiveInfo";
+import VendorStoreStatistics from "./VendorStoreStatistics";
 
 function VendorStoreView() {
   const theme = useTheme();
@@ -184,7 +182,7 @@ function VendorStoreView() {
                                 Vendor User Name
                               </Typography>
                               <Typography>
-                                {storeData?.vendor?.name}
+                                {storeData?.user?.username}
                               </Typography>
                             </div>
 
@@ -310,13 +308,6 @@ function VendorStoreView() {
                             </Typography>
                           </div>
 
-                          <div className="mb-16">
-                              <Typography className="font-medium">
-                                Working Time
-                              </Typography>
-                              <Typography>{storeData?.working_time}</Typography>
-                            </div>
-
                             <div className="mb-16 col-span-1 sm:col-span-2">
                               <Typography className="font-medium">
                                 Working Days
@@ -325,18 +316,21 @@ function VendorStoreView() {
                                 {storeData?.working_day.map((el) => (
                                   <>
                                     <div>
+                                      <Typography className="font-medium">{el?.working_days}</Typography>
+                                    </div>
+                                    <div>
                                       <Typography className="font-medium">
                                         First Shift
                                       </Typography>
-                                      <div>from: {el?.first_shift?.from}</div>
-                                      <div>to: {el?.first_shift?.to}</div>
+                                      <div>from: {JSON.parse(storeData?.first_shift_working_time)?.from}</div>
+                                      <div>to: {JSON.parse(storeData?.first_shift_working_time)?.to}</div>
                                     </div>
                                     <div>
                                       <Typography className="font-medium">
                                         Second Shift
                                       </Typography>
-                                      <div>from: {el?.second_shift?.from}</div>
-                                      <div>to: {el?.second_shift?.to}</div>
+                                      <div>from: {JSON.parse(storeData?.second_shift_working_time)?.from}</div>
+                                      <div>to: {JSON.parse(storeData?.second_shift_working_time)?.to}</div>
                                     </div>
                                   </>
                                 ))}

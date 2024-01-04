@@ -1,4 +1,4 @@
-import { Create, Visibility, VisibilityOff } from "@mui/icons-material";
+import { Create } from "@mui/icons-material";
 import {
   Card,
   CardContent,
@@ -6,10 +6,8 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MaskInfo from "src/app/common/mask-info/MaskInfo";
-import VendorStoreCashback from "./VendorStoreCashback";
 
 const VendorStoreSensitiveInfo = ({ storeData }) => {
   const navigate = useNavigate();
@@ -37,7 +35,7 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
               <div className="mb-16">
                 <Typography className="font-medium">
                   Aadhar Number{" "}
-                  {storeData?.vendor?.aadhar_verification_status ? (
+                  {storeData?.vendor?.aadhar_verification_status == 1 ? (
                     <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       verified
                     </span>
@@ -55,7 +53,7 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
               <div className="mb-16">
                 <Typography className="font-medium">
                   PAN Number{" "}
-                  {storeData?.vendor?.pan_verification_status ? (
+                  {storeData?.vendor?.pancard_verification_status == 1 ? (
                     <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
                       verified
                     </span>
@@ -106,21 +104,21 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
               <div className="mb-16">
                 <Typography className="font-medium">Bank Name</Typography>
                 <Typography>
-                  {storeData?.vendor?.bank_detail?.bank_name}
+                  {storeData?.bank?.bank_name}
                 </Typography>
               </div>
 
               <div className="mb-16">
                 <Typography className="font-medium">Bank Account</Typography>
                 <Typography>
-                  {storeData?.vendor?.bank_detail?.account_number}
+                  {storeData?.bank?.account_number}
                 </Typography>
               </div>
 
               <div className="mb-16">
                 <Typography className="font-medium">IFSC Code</Typography>
                 <Typography>
-                  {storeData?.vendor?.bank_detail?.ifsc_code}
+                  {storeData?.bank?.ifsc_code}
                 </Typography>
               </div>
 
@@ -129,7 +127,7 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
                   Account Holder Name
                 </Typography>
                 <Typography>
-                  {storeData?.vendor?.bank_detail?.account_holder_name}
+                  {storeData?.bank?.account_holder_name}
                 </Typography>
               </div>
             </div>

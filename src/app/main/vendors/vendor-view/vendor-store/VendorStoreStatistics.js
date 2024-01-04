@@ -1,13 +1,14 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import { Paper, Typography } from "@mui/material";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
 
 function VendorStoreStatistics() {
   const { store_id } = useParams();
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   const [statisticsData, setStatisticsData] = useState([]);
 
   const container = {
@@ -49,12 +50,16 @@ function VendorStoreStatistics() {
       animate="show"
     >
       {statisticsData?.map((item, index) => (
-        <motion.div variants={divItem} key={index}>
+        <motion.div variants={divItem} key={index} className="cursor-pointer" onClick={()=>{
+          navigate(item?.href, {
+            state:{
+              store_id: store_id
+            }
+          })
+        }}>
           <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-hidden">
             <div className="flex items-center justify-between px-8 pt-12">
-              <Typography
-                className="px-16 text-lg font-medium tracking-tight leading-6 truncate text-primary-new"
-              >
+              <Typography className="px-16 text-lg font-medium tracking-tight leading-6 truncate text-primary-new">
                 {item?.title}
               </Typography>
             </div>
