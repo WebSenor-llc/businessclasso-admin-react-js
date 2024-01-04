@@ -67,13 +67,13 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                 }
 
                 if (updatedProduct?.cashback_type == 'Fixed') {
-                    const cashback = parseFloat(updatedProduct.cashback) || 0;
-                    if (!updatedProduct?.purchase_price && cashback > price) {
+                    const cashback = parseFloat(updatedProduct.cashback) || '';
+                    if (!updatedProduct?.purchase_price && cashback && cashback > price) {
                         const newErrors = [...cashbackErrors];
                         newErrors[index] = 'Cashback cannot be greater than selling price';
                         setCashbackErrors(newErrors);
                         setValue("cashbackErrors", newErrors);
-                    } else if (updatedProduct?.purchase_price > 0 && cashback > (updatedProduct?.price - updatedProduct?.purchase_price)) {
+                    } else if (updatedProduct?.purchase_price > 0 && cashback && cashback > (updatedProduct?.price - updatedProduct?.purchase_price)) {
                         const newErrors = [...cashbackErrors];
                         newErrors[index] = 'Cashback cannot be greater than profit';
                         setCashbackErrors(newErrors);
