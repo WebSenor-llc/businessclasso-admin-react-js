@@ -67,29 +67,16 @@ function PurchaseForm() {
                 const tempDynamicFields = [];
                 let total = 0
                 res?.data?.purchaseitem?.map((item) => {
-                    let per_product_price = 0
-                    let per_unit_purchase_price = 0
-                    let per_unit_selling_price = 0
-                    if (item?.tax_type == 'exclusive') {
-                        per_product_price = (parseFloat(item?.per_product_price) * parseFloat(item?.qty))
-                        per_unit_purchase_price = parseFloat(item?.per_product_price)
-                        per_unit_selling_price = parseFloat(item?.selling_price)
-                    } else {
-                        per_product_price = parseFloat(item?.per_product_price) * parseFloat(item?.qty)
-                        per_unit_purchase_price = parseFloat(item?.per_product_price) * (100 / 100 + (parseFloat(item?.tax) || 0))
-                        per_unit_selling_price = parseFloat(item?.selling_price) * (100 / 100 + (parseFloat(item?.tax) || 0))
-                    }
-
                     tempDynamicFields.push({
                         purchase_item_id: item?.id,
                         unit_id: { id: item?.units?.id || '', label: item?.units?.name || '' },
                         tax: { id: item?.tax || '', label: item?.tax || '' },
                         product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
                         qty: item?.qty,
-                        amount: item?.per_product_price,
-                        per_product_price,
-                        per_unit_purchase_price,
-                        per_unit_selling_price,
+                        amount: parseFloat(item?.per_product_price),
+                        per_product_price: parseFloat(item?.per_product_price),
+                        per_unit_purchase_price: parseFloat(item?.per_product_price),
+                        per_unit_selling_price: parseFloat(item?.selling_price),
                         alert_stock: item?.alert_stock,
                         selling_price: item?.selling_price,
                         mfg_date: dayjs(item?.mfg_date),
@@ -215,11 +202,17 @@ function PurchaseForm() {
                 _payload.append(`${key}[${index}][purchase_item_id]`, item?.purchase_item_id)
             }
             _payload.append(`${key}[${index}][id]`, item?.product_id?.id)
-            _payload.append(`${key}[${index}][purchase_price]`, item?.per_unit_purchase_price || 0)
-            _payload.append(`${key}[${index}][per_product_price]`, item?.per_unit_purchase_price || 0)
+            if (item?.tax_type == 'inclusive') {
+                _payload.append(`${key}[${index}][purchase_price]`, item?.per_unit_purchase_price || 0)
+                _payload.append(`${key}[${index}][per_product_price]`, item?.per_unit_purchase_price || 0)
+                _payload.append(`${key}[${index}][selling_price]`, item?.per_unit_selling_price || 0)
+            } else {
+                _payload.append(`${key}[${index}][purchase_price]`, item?.amount || 0)
+                _payload.append(`${key}[${index}][per_product_price]`, item?.amount || 0)
+                _payload.append(`${key}[${index}][selling_price]`, item?.selling_price || 0)
+            }
             _payload.append(`${key}[${index}][unit_id]`, item?.unit_id?.id)
             _payload.append(`${key}[${index}][alert_stock]`, item?.alert_stock || 0)
-            _payload.append(`${key}[${index}][selling_price]`, item?.per_unit_selling_price || 0)
             _payload.append(`${key}[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
             _payload.append(`${key}[${index}][tax]`, item?.tax?.id || 0)
             _payload.append(`${key}[${index}][hsn_code]`, item?.hsn_code?.id || '')
@@ -231,8 +224,11 @@ function PurchaseForm() {
             _payload.append(`${key}[${index}][floor_no]`, item?.floor_no || '')
             _payload.append(`${key}[${index}][box_no]`, item?.box_no || '')
             _payload.append(`${key}[${index}][row_no]`, item?.row_no || '')
-            if (item?.expiry_date) {
-                _payload.append(`${key}[${index}][expiry_date]`, dayjs(item?.expiry_date).format("YYYY-MM-DD") || '')
+            if (item?.expiry_date && item?.expiry_date != 'Invalid Date') {
+                _payload.append(`${key}[${index}][expiry_date]`, dayjs(item?.expiry_date).format("YYYY-MM-DD"))
+            }
+            if (item?.sell_item_id) {
+                _payload.append(`${key}[${index}][sale_item_id]`, item?.sell_item_id || '')
             }
         })
         if (!purchase_id) {
