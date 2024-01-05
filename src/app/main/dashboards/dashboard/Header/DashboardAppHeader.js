@@ -78,7 +78,7 @@ function DashboardAppHeader(props) {
                 {`${t("WELCOME")},`}
                 <br/>
               <span className="font-600">
-              {user.data.selected_store?.business_name}
+              {user?.data?.displayName}
                 </span> 
             </Typography>
           </div>
@@ -86,7 +86,7 @@ function DashboardAppHeader(props) {
         <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
           <Autocomplete
             id="dashboard-search"
-            className="w-[250px]"
+            className="w-[300px]"
             loading={usersLoading}
             options={searchOptions}
             onChange={(event, item) => handleUserNavigation(item)}
@@ -97,7 +97,7 @@ function DashboardAppHeader(props) {
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Search Partner/Promoter"
+                label="Search Partner/Promoter/Customer"
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "50px",

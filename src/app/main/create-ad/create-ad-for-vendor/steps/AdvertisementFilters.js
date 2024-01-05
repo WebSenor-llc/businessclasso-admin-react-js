@@ -415,7 +415,7 @@ function AdvertisementFilters({
                   options={locationOptions}
                   loading={locationLoading}
                   disablePortal={true}
-                  value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
+                  // value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   getOptionLabel={(option) => option?.label}
                   onInputChange={(event, value) => handleSearchLocation(event,value)}
                   onChange={(event, value) => handleSelectLocation(value)}

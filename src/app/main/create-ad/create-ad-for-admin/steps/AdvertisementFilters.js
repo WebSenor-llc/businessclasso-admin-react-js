@@ -1,35 +1,28 @@
-import { TreeItem, TreeView } from "@mui/lab";
-import {
-  Autocomplete,
-  TextField,
-  Typography,
-  CircularProgress,
-  FormControlLabel,
-  Checkbox,
-  FormGroup,
-  Slider,
-  Button,
-  CardContent,
-  Card,
-  Select,
-  OutlinedInput,
-  Chip,
-  FormControl,
-  SvgIcon,
-} from "@mui/material";
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import {
+  Autocomplete,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Chip,
+  CircularProgress,
+  FormControlLabel,
+  FormGroup,
+  Slider,
+  SvgIcon,
+  TextField,
+  Typography
+} from "@mui/material";
+import { darken, lighten, styled } from '@mui/system';
+import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import React, { useState } from "react";
 import { Controller } from "react-hook-form";
-import apiService from "src/app/services/apiService/apiService";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import { showMessage } from "app/store/fuse/messageSlice";
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import { Box } from "@mui/system";
-import { styled, lighten, darken } from '@mui/system';
+import apiService from "src/app/services/apiService/apiService";
 
 const GroupHeader = styled('div')(({ theme }) => ({
   position: 'sticky',
@@ -362,7 +355,7 @@ function AdvertisementFilters({
                   options={locationOptions}
                   loading={locationLoading}
                   name={"search_location"}
-                  value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
+                  // value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   disablePortal={true}
                   getOptionLabel={(option) => option?.label}
                   onInputChange={(event, value) => handleSearchLocation(event, value)}
@@ -827,6 +820,7 @@ function AdvertisementFilters({
                       InputProps={{
                         inputProps: {
                           min: 0,
+                          max: watch("viewers") && watch("viewers"),
                           inputMode: 'numeric',
                         },
                         onKeyPress: handleKeyPress,

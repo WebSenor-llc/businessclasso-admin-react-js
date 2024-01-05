@@ -1,12 +1,15 @@
 import QuickSaleList from "./list/QuickSaleList"
 import NewQuickSaleForm from "./new-quick-sale-form/NewQuickSaleForm"
 
+const kyc_status = localStorage.getItem("kyc_status")
+
 const QuickSaleConfig = {
     settings: {
-        config: {
-            layout: {}
+        layout: {
+            config: {}
         }
     },
+
     routes: [
         {
             permission: '',

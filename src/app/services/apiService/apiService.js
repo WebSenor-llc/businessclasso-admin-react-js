@@ -2576,6 +2576,40 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getWalletStaticalData = (storeId) => {
+    return new Promise((resolve, reject) => {
+      http.get(`wallet-statical-report?store_id=${storeId}`).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  getWalletBalance = (storeId) => {
+    return new Promise((resolve, reject) => {
+      http.get(`wallet-balance?store_id=${storeId}`).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
   createSale = (form) => {
     return new Promise((resolve, reject) => {
       http.post("sale", form).then((response) => {

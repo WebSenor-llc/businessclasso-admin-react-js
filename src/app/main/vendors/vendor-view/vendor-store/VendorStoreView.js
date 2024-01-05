@@ -182,7 +182,7 @@ function VendorStoreView() {
                                 Vendor User Name
                               </Typography>
                               <Typography>
-                                {storeData?.user?.username}
+                                {storeData?.user?.name}
                               </Typography>
                             </div>
 
@@ -198,12 +198,13 @@ function VendorStoreView() {
                                 Address
                               </Typography>
                               {storeData?.address && (
-                                <Typography className="break-words">
-                                  {storeData?.address?.city +
-                                    " " +
+                                <Typography className="break-words flex flex-col">
+                                  {storeData?.address?.area + ", " + storeData?.address?.city +
+                                    ", " +
                                     storeData?.address?.state +
-                                    " " +
+                                    ", " +
                                     storeData?.address?.country}
+                                    <span>{storeData?.address?.pincode}</span>
                                 </Typography>
                               )}
                             </div>

@@ -5,14 +5,9 @@ import {
   Button,
   Card,
   CardContent,
-  FormControl,
-  FormControlLabel,
-  FormLabel,
-  Radio,
-  RadioGroup,
   TextField,
   Typography,
-  lighten,
+  lighten
 } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
@@ -135,10 +130,10 @@ function BasicInformation({
         videoElement.onloadedmetadata = () => {
           const videoDuration = Math.round(videoElement.duration);
           setValue("video_duration", videoDuration);
-          if (videoDuration < 150) {
+          if (videoDuration < 6) {
             store.dispatch(
               showMessage({
-                message: `Vidoe should be greater than 150 seconds.`,
+                message: `Video should be greater than 6 seconds.`,
                 variant: "error",
               })
             );
@@ -256,6 +251,8 @@ function BasicInformation({
       setCroppedImg([...croppedImg, { url: newImg }]);
       setBanners([...croppedImg, { url: newImg }]);
       setValue('banners', [...croppedImg, { url: newImg }]);
+    }).catch((error)=>{
+      console.log(error)
     });
     if (croppedImg?.length == 0) {
       setBannerStyles(imgRes);
@@ -344,7 +341,7 @@ function BasicInformation({
               <Typography className="font-medium">
                 Rate: ₹
                 {watch("commission")
-                  ? watch("video_duration") * watch("commission")
+                  ? (watch("video_duration") * watch("commission")).toFixed(2)
                   : 0}{" "}
                 per view @ ₹{watch("commission") ? watch("commission") : 0} per
                 second.
@@ -519,7 +516,7 @@ function BasicInformation({
           </FormControl>
         </div>
       )} */}
-          {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Image</Typography>}
+          {watch("ad_type")?.id === "Video" ? <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Video</Typography> : <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">Banner Image</Typography>}
           {watch('ad_type')?.id === "Banners" && (
             <div className="flex gap-5">
               {aspectRatios.map((el) => {
@@ -566,7 +563,18 @@ function BasicInformation({
               (watch("ad_type")?.id == "Video" ? (
                 <div className="w-[400px] h-[250px]">
                   {croppedImg?.[0]?.primary_key ?
-                    <img src={croppedImg?.[0]?.thumbnail} className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4" alt="video thumbnail" /> :
+                  <React.Fragment>
+                    <img src={croppedImg?.[0]?.thumbnail} className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4" alt="video thumbnail" /> 
+                    <Button
+                            variant="contained"
+                            className="mr-4 mt-8 primary-color"
+
+                            onClick={() => handleRemoveMedia(croppedImg?.[0]?.thumbnail, 0)}
+                          >
+                            Remove
+                          </Button>
+                          </React.Fragment>
+                    :
                     <>
                       <Card className="my-16">
                         <CardContent>

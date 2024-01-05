@@ -1,10 +1,8 @@
 import i18next from "i18next";
 
-import ar from "./navigation-i18n/ar";
+import AppConfig from "src/utils/appConfig";
 import en from "./navigation-i18n/en";
 import tr from "./navigation-i18n/tr";
-import authRoles from "../auth/authRoles";
-import AppConfig from "src/utils/appConfig";
 i18next.addResourceBundle('en', 'navigation', en);
 i18next.addResourceBundle('tr', 'navigation', tr);
 /* i18next.addResourceBundle('ar', 'navigation', ar); */
@@ -423,6 +421,30 @@ const navigationConfig = [
     ],
   },
   {
+    id: "wallet",
+    title: "Wallet",
+    subtitle: "Manage Wallet",
+    subtitle_translate: "MANAGEWALLET",
+    type: "group",
+    sub_title: "",
+    permission: ['All'],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
+    translate: "WALLET",
+    children: [
+      {
+        id: "wallet.wallet",
+        title: "Wallet",
+        type: "item",
+        icon: "heroicons-outline:credit-card",
+        sub_title: "",
+        translate: "WALLET",
+        permission: ['admin_accounting_dashboard_read'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        url: "/apps/wallet-history"
+      }
+    ]
+  },
+  {
     id: "accounts",
     title: "Accounts & Inventory",
     subtitle: "Accounts & Inventory",
@@ -594,24 +616,26 @@ const navigationConfig = [
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "SELLMANAGEMENT",
             children: [
-              // {
-              //   id: "accounts.quick",
-              //   title: "Add Quick Sell",
-              //   type: "item",
-              //   permission: ['accounting_add_quick_sell'],
-              //   role: [localStorage.getItem(AppConfig.localRoleKey)],
-              //   translate: "ADDQUICKSELL",
-              //   url: "/apps/quick-sale/form",
-              // },
-              // {
-              //   id: "accounts.quick",
-              //   title: "Quick Sell List",
-              //   type: "item",
-              //   permission: ['accounting_quick_sell_list_read'],
-              //   role: [localStorage.getItem(AppConfig.localRoleKey)],
-              //   translate: "QUICKSELLLIST",
-              //   url: "/apps/quick-sale/list",
-              // },
+              {
+                id: "accounts.quick",
+                title: "Add Quick Sell",
+                sub_title: "",
+                type: "item",
+                permission: ['accounting_add_quick_sell'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                translate: "ADDQUICKSELL",
+                url: "/apps/quick-sale/form",
+              },
+              {
+                id: "accounts.quick-list",
+                title: "Quick Sell List",
+                sub_title: "",
+                type: "item",
+                permission: ['accounting_quick_sell_list_read'],
+                role: [localStorage.getItem(AppConfig.localRoleKey)],
+                translate: "QUICKSELLLIST",
+                url: "/apps/quick-sale/list",
+              },
               {
                 id: "accounts.venodr-quick",
                 title: "Add Accounting Sell",

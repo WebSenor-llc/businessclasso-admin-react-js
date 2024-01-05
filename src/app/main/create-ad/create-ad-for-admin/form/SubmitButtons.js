@@ -10,7 +10,7 @@ function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
                         <div className="block text-center">
 
                             <Typography className="text-md">
-                                {watch("total_budget")}
+                                {parseFloat(watch("total_budget"))?.toFixed(2)}
                             </Typography>
                             <Typography className=" ">
                                 <span className="font-600">Total Budget(exclude tax)</span>

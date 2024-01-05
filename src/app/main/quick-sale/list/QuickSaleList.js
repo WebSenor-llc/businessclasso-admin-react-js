@@ -1,17 +1,15 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
-import { useNavigate } from "react-router-dom"
-import store from "app/store/index"
-import { useEffect, useState } from "react"
-import AppConfig from "src/utils/appConfig"
-import { TextField, Button } from "@mui/material"
+import { Button, TextField } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
-import { useSelector } from "react-redux"
-import hasActionPermission from "src/utils/hasActionPermission"
+import store from "app/store/index"
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
+import AppConfig from "src/utils/appConfig"
 
 const cols = [
     {
-        id: "customer.name",
+        id: "customer_name",
         align: "left",
         disablePadding: false,
         label: "Customer Name",
@@ -93,7 +91,6 @@ function QuickSaleList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [searchedValue, setSearchedValue] = useState('')
     const [debounceTimeout, setDebounceTimeout] = useState(null);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -143,13 +140,6 @@ function QuickSaleList() {
                     title={"Quick Sell"}
                     navigateBack={() => navigate(-1)}
                     action="/apps/quick-sale/form"
-                    checkPermission={checkPermission}
-                    visibleButton={permission}
-                    permission={'accounting_add_quick_sell'}
-                    download={true}
-                    downloadData={tableData?.data?.data}
-                    columns={["customer.name", "invoice_no", "payment_method", "payment_status", "sale_total", "sale_paid", "sale_due", "created_at"]}
-                    downloadPdf={true}
                 />
             }
             content={
@@ -166,7 +156,7 @@ function QuickSaleList() {
 
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
                         resource={"quick-sale?store_id=" + user?.data?.selected_store?.id}
@@ -174,32 +164,28 @@ function QuickSaleList() {
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         // editRoleAction={
-                        //     hasActionPermission("accounting_quick_sell_return", allPermissions) ? (
-                        //         <Button
-                        //             size="small"
-                        //             color="secondary"
-                        //             variant="contained"
-                        //             onGetProps={pageEditProps}
-                        //         >
-                        //             Return
-                        //         </Button>
-                        //     ) : ""
+                        //     <Button
+                        //         size="small"
+                        //         color="secondary"
+                        //         variant="contained"
+                        //         onGetProps={pageEditProps}
+                        //     >
+                        //         Return
+                        //     </Button>
                         // }
                         downloadInvoice={
-                            hasActionPermission("accounting_quick_sell_download_invoice", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    className="ml-3"
-                                    onGetProps={handleDownloadInvoice}
-                                >
-                                    Download Invoice
-                                </Button>
-                            ) : ""
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={handleDownloadInvoice}
+                            >
+                                Download Invoice
+                            </Button>
                         }
                         generateEWayBill={
-                            hasActionPermission("accounting_quick_sell_generate_e_invoice", allPermissions) ? (
+                            (user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id &&
+                                user?.data?.selected_store?.is_e_waybill == 1) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
@@ -211,7 +197,8 @@ function QuickSaleList() {
                             ) : ""
                         }
                         generateEInvoice={
-                            hasActionPermission("accounting_quick_sell_generate_e_waybill", allPermissions) ? (
+                            (user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id &&
+                                user?.data?.selected_store?.is_e_invoice == 1) ? (
                                 <Button
                                     size="small"
                                     color="secondary"

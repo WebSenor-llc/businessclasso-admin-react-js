@@ -15,7 +15,6 @@ import AddOns from "../steps/AddOns";
 import AdvertisementFilters from "../steps/AdvertisementFilters";
 import BasicInformation from "../steps/BasicInformation";
 import Preview from "../steps/Preview";
-import RepeatAds from "../steps/RepeatAds";
 import SubmitButtons from "./SubmitButtons";
 import { defaultValues } from "./defaultValues";
 import handleGetValues from "./handleGetValues";
@@ -267,7 +266,7 @@ function CreateAdForAdmin() {
             loading ? (
               <FuseLoading />
             ) : (
-              <div className="p-16 sm:p-24">
+              <div className="p-16 sm:p-24 mb-[100px]">
                 <div className="p-24 h-full overflow-y-auto">
                   <Stepper
                     activeStep={activeStep}

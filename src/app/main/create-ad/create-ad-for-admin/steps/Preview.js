@@ -1,5 +1,6 @@
 import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography, } from "@mui/material";
 import store from "app/store/index";
+import dayjs from "dayjs";
 import React, { useEffect, useState } from "react";
 
 const cols = ["Action", "Budget", "Rate", "Viewers","No of View Per User Per day","Number of days"];
@@ -10,9 +11,9 @@ function Preview({ watch }) {
   const [postpaidData, setePostPadData] = useState([]);
   const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
     (
-      parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+      parseFloat(watch('user_budget')) + parseFloat(watch("addon_prepaid_budget")) + parseFloat(watch("postpaid_budget"))
     ) : (
-      parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+      parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget")) + parseFloat(watch("postpaid_budget"))
     )
   const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
   const total = subTotal + taxAmount
@@ -161,9 +162,9 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
                 {(watch("user_view_limit") != 0 || watch("user_view_limit") != '') ? (
-                  parseInt(watch("user_budget")) + parseInt(watch("addon_prepaid_budget"))
+                  (parseFloat(watch("user_budget")) + parseFloat(watch("addon_prepaid_budget")))?.toFixed(2)
                 ) : (
-                  parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget"))
+                  (parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget")))?.toFixed(2)
                 )}
               </TableCell>
             </TableRow>
@@ -209,7 +210,7 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {taxAmount}
+                {taxAmount?.toFixed(2)}
               </TableCell>
             </TableRow>
 
@@ -224,7 +225,7 @@ function Preview({ watch }) {
               <TableCell align="left"></TableCell>
               <TableCell align="left"></TableCell>
               <TableCell align="left" className="font-semibold">
-                {total?.toFixed(0)}
+                {total?.toFixed(2)}
               </TableCell>
             </TableRow>
           </TableBody>

@@ -1,0 +1,447 @@
+import { yupResolver } from "@hookform/resolvers/yup"
+import { useEffect, useState } from "react"
+import { useForm, Controller } from "react-hook-form"
+import { Autocomplete, TextField, Typography, Button, CircularProgress, FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/material"
+import * as yup from "yup"
+import apiService from "src/app/services/apiService/apiService"
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
+import store from "app/store/index"
+import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
+import calculateTotalSellPrice from "src/utils/calculateTotalSellPrice"
+
+const schema = yup.object().shape({
+    product: yup.object({ label: yup.string().required("Please select product.") }),
+    qty: yup.number().required("Quantity is required.").
+        typeError("Quantity is required.").min(1, "Quantity should not be in negative."),
+    price: yup.number().required("Selling price is required.").
+        typeError("Selling price is required.").min(1, "Selling price should not be in negative."),
+    // tax: yup.number().nullable().transform((value, orignalValue) => (orignalValue === '' ? null : value))
+    //     .min(0, "Tax can not be negative.").max(100, "Tax can not be greater than 100."),
+    tax: yup.number().when("isTaxRequired", {
+        is: true,
+        then: () => yup.number().required("Tax is required.").typeError("Tax is required.")
+            .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
+        otherwise: () => yup.number()
+    }),
+    unit: yup.object().when("isUnitRequired", {
+        is: true,
+        then: () => yup.object({
+            label: yup.string().required("Please select unit."),
+        })
+    }),
+    cashback: yup.number().nullable().transform((value, orignalValue) => (orignalValue === '' ? null : value))
+        .when('cashback_type', {
+            is: 'Percent',
+            then: () => yup.number().nullable()
+                .transform((value, orignalValue) => (orignalValue === '' ? null : value))
+                .max(100, 'Cashback must not be greater than 100.'),
+        }).min(1, 'Cashback must not be negative')
+        .test("fixCashbackAmount", "Cashback amount must not be greater than selling price.", function (value) {
+            const selling_price = this.parent.price
+            if (value !== null && selling_price !== null && value > selling_price) {
+                return this.createError({ message: 'Cashback amount cannot be greater than selling price.' });
+            }
+            return true;
+        }),
+})
+
+function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErrors, isTaxRequired }) {
+    const { user } = store.getState()
+    const [productOptions, setProductOptions] = useState([])
+    const [productLoading, setProductLoading] = useState(false)
+    const [isProductAdding, setIsProductAdding] = useState(false)
+    const [debounceTimer, setDebounceTimer] = useState(null)
+    const { handleSubmit, control, watch, reset, getValues, setValue, formState: { errors } } =
+        useForm({
+            mode: 'onChange', defaultValues: {
+                product: { id: '', label: '' }, unit: { id: '', label: '' }, cashback_type: 'Fixed'
+            }, resolver: yupResolver(schema)
+        })
+
+    useEffect(() => {
+        if (itemType == 'Product') {
+            setValue("isUnitRequired", true)
+        } else {
+            setValue("isUnitRequired", false)
+        }
+    }, [itemType])
+
+    useEffect(() => {
+        reset()
+        setValue("isTaxRequired", isTaxRequired)
+    }, [isTaxRequired])
+
+    function searchProducts(searchText) {
+        if (debounceTimer) {
+            clearTimeout(debounceTimer)
+        }
+        const timer = setTimeout(() => {
+            if (!searchText) {
+                setProductOptions([])
+                setProductLoading(false)
+                return
+            }
+            apiService.searchMasterProduct(user?.data?.selected_store?.id, searchText, itemType).then(res => {
+                if (res?.code == 200) {
+                    if (res?.data?.length > 0) {
+                        const tempProducts = []
+                        res?.data?.map(product => {
+                            const purchase_item_length = product?.store_product?.[0]?.purchase_item_all?.length
+                            const last_purchase = product?.store_product?.[0]?.purchase_item_all?.[purchase_item_length - 1]
+                            tempProducts.push({
+                                id: last_purchase?.product_id,
+                                label: product?.name,
+                                qty: 1,
+                                tax: last_purchase?.tax || 0,
+                                isTaxEditable: last_purchase?.tax ? false : true,
+                                purchase_item: product?.store_product?.[0]?.purchase_item_all,
+                                cashback: last_purchase?.fix_cashback_amount,
+                                cashback_type: last_purchase?.cashback_type,
+                                stock: Number(product?.store_product?.[0]?.total_qty),
+                                unit: { id: last_purchase?.unit_data?.id, label: last_purchase?.unit_data?.name },
+                                item_type: product?.type
+                            })
+                        })
+                        setProductOptions(tempProducts)
+
+                        if (res?.data?.length == 1) {
+                            const purchase_item_length = res?.data?.[0]?.store_product?.[0].purchase_item_all?.length
+                            const last_purchase = res?.data?.[0]?.store_product?.[0].purchase_item_all?.[purchase_item_length - 1]
+                            if (last_purchase?.product_id) {
+                                const product = {
+                                    id: last_purchase?.product_id,
+                                    label: res?.data?.[0]?.name,
+                                    qty: 1,
+                                    tax: last_purchase?.tax || 0,
+                                    isTaxEditable: last_purchase?.tax ? false : true,
+                                    purchase_item: res?.data?.[0]?.store_product?.[0]?.purchase_item_all,
+                                    cashback: last_purchase?.fix_cashback_amount,
+                                    cashback_type: last_purchase?.cashback_type,
+                                    stock: Number(res?.data?.[0]?.store_product?.[0]?.total_qty),
+                                    unit: { id: last_purchase?.unit_data?.id || '', label: last_purchase?.unit_data?.name || '' },
+                                    item_type: res?.data?.[0]?.type,
+                                }
+                                handleSelectProduct(product)
+                            }
+                        }
+                    } else {
+                        setValue("product", { id: '', label: searchText })
+                    }
+                }
+            }).catch(error => console.log(error)).finally(() => setProductLoading(false))
+        }, 1000)
+        setDebounceTimer(timer)
+    }
+
+    function handleSelectProduct(data) {
+        const temp = [...products]
+        if (data?.purchase_item?.length) {
+            const isProductExistIndex = products?.findIndex(p => p?.product?.id == data?.id)
+            if (isProductExistIndex != -1) {
+                const tax = temp?.[isProductExistIndex]?.tax || 0
+                const taxPrice = (temp?.[isProductExistIndex]?.price * tax) / 100;
+                // const totalAmountWithTax = temp?.[isProductExistIndex]?.price + taxPrice;
+                const selling_price = calculateTotalSellPrice(temp?.[isProductExistIndex]?.price, temp?.[isProductExistIndex]?.tax, temp?.[isProductExistIndex]?.tax_type)
+
+                temp[isProductExistIndex].qty += 1
+                temp[isProductExistIndex].amount += selling_price
+            } else {
+                const last_purchase = data?.purchase_item?.[data?.purchase_item?.length - 1]
+                const tax = last_purchase?.tax || 0
+                const taxPrice = (last_purchase?.selling_price * tax) / 100;
+                const totalAmountWithTax = last_purchase?.selling_price + taxPrice
+
+                const purchase_price = calculateTotalSellPrice(Number(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
+                const selling_price = calculateTotalSellPrice(last_purchase?.selling_price, last_purchase?.tax, last_purchase?.tax_type)
+
+                temp.push({
+                    product: { id: data?.id, label: data?.label },
+                    // price: last_purchase?.selling_price,
+                    price: last_purchase?.tax_type == 'inclusive' ? selling_price?.toFixed(2) : totalAmountWithTax,
+                    per_unit_selling_price: last_purchase?.selling_price,
+                    // purchase_price: last_purchase?.per_product_price,
+                    purchase_price: purchase_price?.toFixed(2),
+                    per_unit_purchase_price: last_purchase?.per_product_price,
+                    profit: last_purchase?.selling_price - last_purchase?.per_product_price,
+                    qty: 1,
+                    tax: 0,
+                    // amount: totalAmountWithTax,
+                    amount: last_purchase?.tax_type == 'inclusive' ? selling_price?.toFixed(2) : totalAmountWithTax,
+                    cashback_type: last_purchase?.cashback_type,
+                    cashback: last_purchase?.fix_cashback_amount != 0 ? last_purchase?.fix_cashback_amount : '',
+                    tax: last_purchase?.tax || 0,
+                    isTaxEditable: last_purchase?.tax ? false : true,
+                    unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
+                    item_type: data?.item_type
+                })
+            }
+            let total = 0
+            temp.map(item => total += Number(item?.amount))
+            setProducts(temp)
+            setPrevValue("products", temp)
+            setPrevValue("sale_total", total)
+            setPrevValue("payable_amount", total)
+            setProductOptions([])
+            reset()
+        } else {
+            return
+        }
+    }
+
+    function handleAmountCalculate() {
+        const qty = Number(getValues("qty"))
+        const price = Number(getValues("price"))
+        const tax = Number(getValues("tax")) || 0
+        let total = 0
+        if (tax) {
+            const taxAmount = price * qty * tax / 100
+            total = price * qty + taxAmount
+        } else {
+            total = price * qty
+        }
+        setValue("amount", total)
+    }
+
+    function onSubmit(data) {
+        setIsProductAdding(true)
+        const _payload = new FormData()
+        _payload.append("type", itemType)
+        _payload.append("name", data?.product?.label)
+        _payload.append("store_id", user?.data?.selected_store?.id)
+        apiService.createProduct(_payload).then(res => {
+            if (res?.code == 200) {
+                let tempProducts = [...products]
+                let foundIndex = tempProducts?.findIndex(product => product?.product?.id == res?.data?.id);
+                if (foundIndex !== -1) {
+                    // Product with same ID found, update quantity and amount
+                    tempProducts[foundIndex].qty += data?.qty;
+                    // tempProducts[foundIndex].amount = tempProducts?.[foundIndex]?.qty * tempProducts?.[foundIndex]?.price;
+                    tempProducts[foundIndex].amount = tempProducts?.[foundIndex]?.qty * tempProducts?.[foundIndex]?.per_unit_selling_price
+                    tempProducts[foundIndex].item_type = itemType
+                } else {
+                    // Product not found, add it to the list
+                    tempProducts.push({
+                        ...data,
+                        per_unit_selling_price: data?.price,
+                        profit: 0,
+                        purchase_price: 0,
+                        item_type: itemType,
+                        product: {
+                            id: res?.data?.id,
+                            label: data?.product?.label
+                        },
+                        isTaxEditable: true
+                    });
+                }
+                let total = 0
+                tempProducts?.map(product => {
+                    total += Number(product?.amount)
+                })
+                setPrevValue("sale_total", total)
+                setPrevValue("payable_amount", total)
+                setPrevValue("products", tempProducts)
+                setProducts(tempProducts)
+                setValue("product", { id: '', label: '' })
+                setValue("qty", '')
+                setValue("price", "")
+                setValue("tax", "")
+                setValue("cashback", '')
+                setValue("unit", { id: '', label: '' })
+            }
+        }).catch(error => console.log(error)).finally(() => setIsProductAdding(false))
+    }
+
+    return (
+        <div className="mt-20">
+            <div className="grid gap-20">
+                <div className="flex gap-20">
+                    <Controller
+                        name="product"
+                        defaultValue=""
+                        control={control}
+                        render={({ field: { onChange, value } }) => (
+                            <Autocomplete
+                                freeSolo
+                                loading={productLoading}
+                                options={productOptions}
+                                onChange={(event, item) => {
+                                    onChange(item)
+                                    handleSelectProduct(item)
+                                }}
+                                value={value}
+                                onInputChange={(event, newInputValue) => {
+                                    setProductLoading(true)
+                                    if (event?.target.value === newInputValue) {
+                                        searchProducts(newInputValue)
+                                    }
+                                }}
+                                className="w-full"
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        label={"Search " + itemType}
+                                        fullWidth
+                                        error={!!errors?.product?.label}
+                                        helperText={errors?.product?.label ? errors?.product?.label?.message : null}
+                                    />
+                                )}
+                            />
+                        )}
+                    />
+                    <div>
+                        <Button
+                            variant={(products?.length == 0 && prevErrors?.products) ? "outlined" : "contained"}
+                            color={(products?.length == 0 && prevErrors?.products) ? "error" : "secondary"}
+                            onClick={handleSubmit(onSubmit)}
+                            disabled={Boolean(isProductAdding)}
+                            startIcon={!isProductAdding && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+                        >
+                            {isProductAdding ? <CircularProgress color="inherit" size={20} /> : 'Add'}
+                        </Button>
+                        {prevErrors?.products?.message && <Typography className="mt-2 text-sm text-red-600"> {prevErrors?.products?.message} </Typography>}
+                    </div>
+                </div>
+
+                {watch("product")?.label && (
+                    <div className="grid md:grid-cols-6 gap-20">
+                        <Controller
+                            name="price"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Selling Price"
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleAmountCalculate()
+                                    }}
+                                    error={errors?.price?.message || ""}
+                                    helperText={errors?.price?.message || ""}
+                                />
+                            )}
+                        />
+                        <Controller
+                            name="qty"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Quantity"
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleAmountCalculate()
+                                    }}
+                                    error={errors?.qty?.message || ""}
+                                    helperText={errors?.qty?.message || ""}
+                                />
+                            )}
+                        />
+                        {isTaxRequired && (
+                            <Controller
+                                name="tax"
+                                defaultValue=""
+                                control={control}
+                                render={({ field }) => (
+                                    <TextField
+                                        {...field}
+                                        label="Tax (%)"
+                                        type="number"
+                                        variant="outlined"
+                                        onChange={(e) => {
+                                            field.onChange(e)
+                                            handleAmountCalculate()
+                                        }}
+                                        error={errors?.tax?.message || ""}
+                                        helperText={errors?.tax?.message || ""}
+                                    />
+                                )}
+                            />
+                        )}
+                        {itemType == "Product" && (
+                            <Controller
+                                name={"unit"}
+                                defaultValue=""
+                                control={control}
+                                render={({ field: { onChange, value } }) => (
+                                    <DropdownPagination
+                                        label={"Select Unit"}
+                                        onChange={(event, item) => {
+                                            onChange(item)
+                                        }}
+                                        value={value}
+                                        onInputChange={(inputValue) => setValue("unit", { id: '', label: inputValue })}
+                                        freeSolo
+                                        resource="unit"
+                                        errors={Boolean(errors?.unit)}
+                                        helperText={errors?.unit?.label?.message}
+                                    />
+                                )}
+                            />
+                        )}
+                        <div>
+                            <Controller
+                                name="cashback"
+                                defaultValue=""
+                                control={control}
+                                render={({ field }) => (
+                                    <TextField
+                                        {...field}
+                                        label={watch("cashback_type") == 'Fixed' ? "Cashback in Flat" : "Cashback in Percent" + " (Optional)"}
+                                        type="number"
+                                        variant="outlined"
+                                        className="w-full"
+                                        error={errors?.cashback?.message || ""}
+                                        helperText={errors?.cashback?.message || ""}
+                                    />
+                                )}
+                            />
+                            <FormControl>
+                                <RadioGroup
+                                    row
+                                    aria-labelledby="demo-row-radio-buttons-group-label"
+                                    name="row-radio-buttons-group"
+                                    defaultValue="Fixed"
+                                    onChange={(e) => {
+                                        setValue("cashback", '')
+                                        setValue("cashback_type", e.target.value)
+                                    }}
+                                >
+                                    <FormControlLabel value="Fixed" control={<Radio />} label={
+                                        <Typography className="text-sm">Fixed</Typography>
+                                    } />
+                                    <FormControlLabel value="Percent" control={<Radio />} label={
+                                        <Typography className="text-sm">In Percent</Typography>
+                                    } />
+                                </RadioGroup>
+                            </FormControl>
+                        </div>
+                        <Controller
+                            name="amount"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Sub Total"
+                                    type="number"
+                                    variant="outlined"
+                                    InputProps={{ readOnly: true }}
+                                    error={errors?.amount?.message || ""}
+                                    helperText={errors?.amount?.message || ""}
+                                />
+                            )}
+                        />
+                    </div>
+                )}
+            </div>
+        </div>
+    )
+}
+
+export default SearchProducts

@@ -1,12 +1,10 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
-import { Button, Tooltip } from "@mui/material";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
+import { Button, Tab, Tabs } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
@@ -73,7 +71,12 @@ function CustomerList(props) {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
-  const allPermissions = useSelector(({ auth }) => auth.permissions)
+  const [tabValue, setTabValue] = useState(0);
+  const allPermissions = useSelector(({ auth }) => auth.permissions);
+
+  function handleChangeTab(event, value) {
+    setTabValue(value);
+  }
 
   function pageEditProps(rowData) {
     navigate("/apps/update-customer/" + rowData?.id);
@@ -104,53 +107,176 @@ function CustomerList(props) {
             <CommonListHeader
               title={"Customer"}
               action={"/apps/customer/form"}
-              navigateBack={() => { navigate(-1) }}
+              navigateBack={() => {
+                navigate(-1);
+              }}
               checkPermission={checkPermission}
               visibleButton={permission}
-              permission={'customer_user_create'}
+              permission={"customer_user_create"}
               download={true}
               downloadData={tableData?.data?.data}
-              columns={["username", "promo_code", "mobile", "created_at","status"]}
+              columns={[
+                "username",
+                "promo_code",
+                "mobile",
+                "created_at",
+                "status",
+              ]}
               downloadPdf={true}
             />
           </React.Fragment>
         }
         content={
-          <ListTable
-            propsFilter={true}
-            cols={cols}
-            isCheckbox={true}
-            sendNotification={true}
-            onGetTableData={onGetTableData}
-            resource={"customer"}
-            editRoleAction={
-              hasActionPermission("admin_customer_update", allPermissions) ? (
-                <Button
-                  size="small"
-                  color="secondary"
-                  variant="contained"
-                  onGetProps={pageEditProps}
-                >
-                  Edit
-                </Button>
-              ) : ""
-            }
-            viewRowData={
-              hasActionPermission("admin_customer_view", allPermissions) ? (
-                <React.Fragment>
-                  <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    onGetProps={pageViewProps}
-                  >
-                    View
-                  </Button>
-                </React.Fragment>
-              ) : ""
-            }
-            actionLength={2}
-          />
+          <React.Fragment>
+            <Tabs
+              value={tabValue}
+              onChange={handleChangeTab}
+              indicatorColor="secondary"
+              textColor="secondary"
+              variant="scrollable"
+              scrollButtons="auto"
+              classes={{ root: "w-full h-64 border-b-1" }}
+            >
+              <Tab className="h-64" label="All" />
+              <Tab className="h-64" label="Active" />
+              <Tab className="h-64" label="Inactive" />
+            </Tabs>
+
+            {tabValue === 0 && (
+              <ListTable
+                propsFilter={true}
+                cols={cols}
+                isCheckbox={true}
+                sendNotification={true}
+                onGetTableData={onGetTableData}
+                resource={"customer"}
+                editRoleAction={
+                  hasActionPermission(
+                    "admin_customer_update",
+                    allPermissions
+                  ) ? (
+                    <Button
+                      size="small"
+                      color="secondary"
+                      variant="contained"
+                      onGetProps={pageEditProps}
+                    >
+                      Edit
+                    </Button>
+                  ) : (
+                    ""
+                  )
+                }
+                viewRowData={
+                  hasActionPermission("admin_customer_view", allPermissions) ? (
+                    <React.Fragment>
+                      <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={pageViewProps}
+                      >
+                        View
+                      </Button>
+                    </React.Fragment>
+                  ) : (
+                    ""
+                  )
+                }
+                actionLength={2}
+              />
+            )}
+
+            {tabValue === 1 && (
+              <ListTable
+                propsFilter={true}
+                cols={cols}
+                isCheckbox={true}
+                sendNotification={true}
+                onGetTableData={onGetTableData}
+                resource={"customer?status=active"}
+                editRoleAction={
+                  hasActionPermission(
+                    "admin_customer_update",
+                    allPermissions
+                  ) ? (
+                    <Button
+                      size="small"
+                      color="secondary"
+                      variant="contained"
+                      onGetProps={pageEditProps}
+                    >
+                      Edit
+                    </Button>
+                  ) : (
+                    ""
+                  )
+                }
+                viewRowData={
+                  hasActionPermission("admin_customer_view", allPermissions) ? (
+                    <React.Fragment>
+                      <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={pageViewProps}
+                      >
+                        View
+                      </Button>
+                    </React.Fragment>
+                  ) : (
+                    ""
+                  )
+                }
+                actionLength={2}
+              />
+            )}
+
+            {tabValue === 2 && (
+              <ListTable
+                propsFilter={true}
+                cols={cols}
+                isCheckbox={true}
+                sendNotification={true}
+                onGetTableData={onGetTableData}
+                resource={"customer?status=inactive"}
+                editRoleAction={
+                  hasActionPermission(
+                    "admin_customer_update",
+                    allPermissions
+                  ) ? (
+                    <Button
+                      size="small"
+                      color="secondary"
+                      variant="contained"
+                      onGetProps={pageEditProps}
+                    >
+                      Edit
+                    </Button>
+                  ) : (
+                    ""
+                  )
+                }
+                viewRowData={
+                  hasActionPermission("admin_customer_view", allPermissions) ? (
+                    <React.Fragment>
+                      <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={pageViewProps}
+                      >
+                        View
+                      </Button>
+                    </React.Fragment>
+                  ) : (
+                    ""
+                  )
+                }
+                actionLength={2}
+              />
+            )}
+          </React.Fragment>
         }
         innerScroll
       />

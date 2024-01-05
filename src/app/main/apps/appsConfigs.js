@@ -39,7 +39,6 @@ import CreditManagementConfig from "../credit-management/creditManagementConfig"
 import ManageExpensesConfig from "../manage-expenses/manageExpensesConfig"
 import PurchaseConfig from "../manage-purchase/purchaseConfig";
 import PurchaseReturnConfig from "../purchase-return/purchaseReturnConfig";
-import QuickSaleConfig from "../quick-sale/quickSaleConfig";
 import SaleReturnConfig from "../sale-return/saleReturnConfig";
 import TotalSaleConfig from "../total-sale/totalSaleConfig";
 import VendorToVendorSaleConfig from "../vendor-to-vendor-sale/vendorToVendorConfig";
@@ -51,6 +50,8 @@ import LiabilityManagementConfig from "../liability-management/liabilityManageme
 import IncomeManagementConfig from "../income-management/incomeManagementConfig";
 import CMSConfig from "./cms/CmsConfig";
 import SignOutConfig from "../sign-out/SignOutConfig";
+import WalletConfig from "../wallet/walletConfig";
+import QuickSaleConfig from "../quick-sale/quickSaleConfig";
 
 const appsConfigs = [
   VendorToVendorSaleConfig,
@@ -105,7 +106,8 @@ const appsConfigs = [
   PaymentConfig,
   ActiveUserConfig,
   CMSConfig,
-  SignOutConfig
+  SignOutConfig,
+  WalletConfig
 ];
 
 export default appsConfigs;

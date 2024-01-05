@@ -52,6 +52,8 @@ const locale = {
   EXPENSESREPORTMANAGEMENT: "Expenses Report Management",
   MANAGEADVERTISEMENTS: "Manage Advertisements",
   ACCOUNTSINVENTORY: 'Accounts & Inventory',
+  MANAGEWALLET: "Manage Wallet",
+  WALLET: "Wallet",
   OPENINGBALANCE: 'Opening Balance',
   MANAGEPRODUCTS: 'Manage Products',
   PRODUCTS: 'Products',
