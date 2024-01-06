@@ -50,8 +50,10 @@ import ServicesConfig from "../services/servicesConfig";
 import LiabilityManagementConfig from "../liability-management/liabilityManagementConfig";
 import IncomeManagementConfig from "../income-management/incomeManagementConfig";
 import CMSConfig from "./cms/CmsConfig";
+import ViewInvoiceConfig from "../view-invoice/viewInvoiceConfig";
 
 const appsConfigs = [
+  ViewInvoiceConfig,
   VendorToVendorSaleConfig,
   TotalSaleConfig,
   SaleReturnConfig,

@@ -1,6 +1,5 @@
 import { useForm, Controller } from "react-hook-form";
 import { Dialog, DialogContent, Autocomplete, AppBar, Toolbar, FormControl, FormControlLabel, Typography, Radio, RadioGroup, DialogActions, TextField, Button, Slide } from "@mui/material"
-import * as yup from "yup"
 import React, { useEffect, useState } from "react"
 import { yupResolver } from "@hookform/resolvers/yup";
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton";
@@ -14,6 +13,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import apiService from "src/app/services/apiService/apiService";
 import dayjs from "dayjs";
+import { calculateExclusivePrice, calculateInclusivePrice, reverseCalculate } from "src/utils/calculateGSTPrice";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -29,12 +29,39 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
 
     useEffect(() => {
+        const selectedStore = user?.data?.selected_store
+        if (selectedStore?.is_exempted != 1 && selectedStore?.type_of_ownership == AppConfig.store_register_id) {
+            setValue("isGstRequired", true)
+        }
+
         if (editProduct?.product) {
+            let purchase_price = 0
+            let selling_price = 0
+            if (editProduct?.product?.tax_type == 'inclusive') {
+                purchase_price = calculateInclusivePrice(parseFloat(editProduct?.product?.amount), parseInt(editProduct?.product?.tax?.id))
+                setValue("amount", purchase_price?.toFixed(2))
+            } else {
+                setValue("amount", editProduct?.product?.amount)
+            }
+            if (editProduct?.product?.tax_type == 'inclusive') {
+                selling_price = calculateInclusivePrice(parseFloat(editProduct?.product?.selling_price), parseInt(editProduct?.product?.tax?.id))
+                setValue("selling_price", selling_price?.toFixed(2))
+            } else {
+                setValue("selling_price", editProduct?.product?.amount)
+            }
+            const profit = editProduct?.product?.selling_price - editProduct?.product?.amount
+            setValue("profit", profit?.toFixed(2))
+
+            let per_unit_purchase_price = editProduct?.product?.per_unit_purchase_price
+            let per_unit_selling_price = editProduct?.product?.per_unit_selling_price
+            if (editProduct?.product?.tax_type == 'exclusive') {
+                per_unit_purchase_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_purchase_price), parseInt(editProduct?.product?.tax?.id))
+                per_uniy_selling_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_selling_price), parseInt(editProduct?.product?.tax?.id))
+            }
+            setValue("per_unit_purchase_price", (parseFloat(per_unit_purchase_price))?.toFixed(2))
+            setValue("per_unit_selling_price", (parseFloat(per_unit_selling_price))?.toFixed(2))
             setValue("product_id", editProduct?.product?.product_id)
             setValue("hsn_code", editProduct?.product?.hsn_code)
-            setValue("amount", editProduct?.product?.amount)
-            setValue("selling_price", editProduct?.product?.amount)
-            setValue("profit", 0)
             setValue("tax", editProduct?.product?.tax)
             setValue("unit_id", editProduct?.product?.unit_id)
             setValue("cashback_type", editProduct?.product?.cashback_type)
@@ -50,8 +77,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             setValue("row_no", editProduct?.product?.row_no || '')
             setValue("alert_stock", editProduct?.product?.alert_stock || 0)
             setValue("expiry_date", dayjs(editProduct?.product?.expiry_date))
-            setValue("per_unit_selling_price", editProduct?.product?.per_unit_selling_price)
-            setValue("per_unit_purchase_price", editProduct?.product?.per_unit_purchase_price)
             if (sell_id) {
                 setValue("isSettle", true)
                 setValue("settleQTY", editProduct?.product?.qty)
@@ -95,13 +120,13 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         let per_unit_purchase_price = 0;
         let per_unit_selling_price = 0;
         if (taxType == 'exclusive') {
-            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty)
-            per_unit_purchase_price = isNaN(parsedAmount) ? 0 : parsedAmount
-            per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : parsedSellingPrice
+            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : calculateExclusivePrice(parsedAmount * parsedQty, parsedTax)
+            per_unit_purchase_price = isNaN(parsedAmount) ? 0 : calculateExclusivePrice(parsedAmount, parsedTax)
+            per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : calculateExclusivePrice(parsedSellingPrice, parsedTax)
         } else {
-            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : (parsedAmount * parsedQty) * (100 / (100 + parsedTax))
-            per_unit_purchase_price = isNaN(parsedAmount) ? 0 : parsedAmount * (100 / (100 + parsedTax))
-            per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : parsedSellingPrice * (100 / (100 + parsedTax))
+            per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : reverseCalculate(parsedAmount * parsedQty, parsedTax)
+            per_unit_purchase_price = isNaN(parsedAmount) ? 0 : reverseCalculate(parsedAmount, parsedTax)
+            per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : reverseCalculate(parsedSellingPrice, parsedTax)
         }
 
         setValue("per_product_price", per_product_price?.toFixed(2));
@@ -124,7 +149,13 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 return pro
             })
             let total = 0
-            updatedProducts?.map(item => total += parseFloat(item?.amount))
+            updatedProducts?.map(item => {
+                if (item?.tax_type == 'inclusive') {
+                    total += item?.amount * item?.qty
+                } else {
+                    total + calculateExclusivePrice(item?.amount * item?.qty, (parseInt(item?.tax?.id) || 0))
+                }
+            })
             setPrevValue("total", total)
             setPrevValue("purchase_paid", total)
             setPrevValue("products", updatedProducts)
@@ -135,7 +166,11 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             temp.push(data)
             let total = 0
             temp.map(item => {
-                total += parseFloat(item?.amount)
+                if (item?.tax_type == 'inclusive') {
+                    total += item?.amount * item?.qty
+                } else {
+                    total += calculateExclusivePrice(item?.amount * item?.qty, (parseInt(item?.tax?.id) || 0))
+                }
             })
             setPrevValue("total", total)
             setPrevValue("purchase_paid", total)

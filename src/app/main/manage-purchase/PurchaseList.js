@@ -127,6 +127,12 @@ function PurchaseList() {
     window.open(AppConfig.apiUrl + '/purchase-invoice/' + rowData?.id)
   }
 
+  function handleViewInvoice(rowData) {
+    navigate("/apps/invoice/purchase/" + rowData?.id, {
+      state: { data: rowData, products: rowData?.purchaseitem }
+    })
+  }
+
   return (
     <FusePageCarded
       classes={{
@@ -208,18 +214,16 @@ function PurchaseList() {
                 </React.Fragment>
               ) : ""
             }
-          // paymentAndReceipts={
-          //   <React.Fragment>
-          //     <Button
-          //       size="small"
-          //       variant="contained"
-          //       color="secondary"
-          //       onGetProps={paymentAndReceipts}
-          //     >
-          //       Payment & Receipts
-          //     </Button>
-          //   </React.Fragment>
-          // }
+            viewInvoice={
+              <Button
+                size="small"
+                variant="contained"
+                color="secondary"
+                onGetProps={handleViewInvoice}
+              >
+                View Invoice
+              </Button>
+            }
           />
         </div>
       }

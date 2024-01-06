@@ -1,0 +1,193 @@
+import dayjs from "dayjs"
+import store from "app/store/index"
+import { useEffect, useState } from "react"
+import FusePageCarded from "@fuse/core/FusePageCarded"
+import { useNavigate, useLocation } from "react-router-dom"
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
+import { calculateExclusivePrice, calculateInclusivePrice } from "src/utils/calculateGSTPrice"
+import { Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
+import AppConfig from "src/utils/appConfig"
+
+function ViewQuickSellInvoice() {
+    const navigate = useNavigate()
+    const location = useLocation()
+    const { user } = store.getState()
+    const { data, products } = location?.state || {}
+    const [totalAmount, setTotalAmount] = useState(0)
+
+    useEffect(() => {
+        if (products?.length) {
+            let total = 0
+            products?.forEach(product => {
+                let subTotal = 0
+                if (product?.tax_type == 'inclusive') {
+                    const price = calculateInclusivePrice(parseFloat(product?.price), (product?.tax || 0))
+                    subTotal = product?.qty * price
+                    total += subTotal
+                } else {
+                    const price = calculateExclusivePrice(parseFloat(product?.price), (product?.tax || 0))
+                    subTotal = product?.qty * price
+                    total += subTotal
+                }
+            })
+            setTotalAmount(total)
+        }
+    }, [])
+
+    function downloadInvoice() {
+        window.open(AppConfig.apiUrl + 'quick-sell-invoice/' + rowData?.id)
+    }
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Sell Invoice"}
+                    navigateBack={() => navigate(-1)}
+                    hideActionIcon
+                    popupAction={downloadInvoice}
+                    popupActionTitle={"Download Invoice"}
+                />
+            }
+            content={
+                <Card className="md:w-[80%] w-auto px-10 mx-auto shadow-0">
+                    <CardContent className="p-20 print:p-0">
+                        <Typography className="text-[18px] font-medium">
+                            Invoice No: #{data?.invoice_no}
+                        </Typography>
+                        <Typography className="mt-5" color="text.secondary">
+                            {dayjs(data?.created_at).format('DD-MM-YYYY HH:mm A')}
+                        </Typography>
+
+                        <div className="mt-20">
+                            <Table className="simple">
+                                <TableHead>
+                                    <TableRow>
+                                        <TableCell>PRODUCT NAME</TableCell>
+                                        <TableCell align="center">PRICE</TableCell>
+                                        <TableCell align="center">QUANTITY</TableCell>
+                                        <TableCell align="center">TAX</TableCell>
+                                        <TableCell align="center">TOTAL</TableCell>
+                                    </TableRow>
+                                </TableHead>
+
+                                <TableBody>
+                                    {products?.map((product, index) => {
+                                        let subTotal = 0
+                                        let price = 0
+                                        if (product?.tax_type == 'inclusive') {
+                                            price = calculateInclusivePrice(parseFloat(product?.price), (product?.tax || 0))
+                                            subTotal = product?.qty * price
+                                        } else {
+                                            price = calculateExclusivePrice(parseFloat(product?.price), (product?.tax || 0))
+                                            subTotal = product?.qty * price
+                                        }
+
+                                        return (
+                                            <TableRow key={index}>
+                                                <TableCell>
+                                                    <Typography variant="subtitle1">
+                                                        {product?.product_name}
+                                                    </Typography>
+                                                </TableCell>
+                                                <TableCell align="center">
+                                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)}
+                                                </TableCell>
+                                                <TableCell align="center">
+                                                    {product?.qty}
+                                                </TableCell>
+                                                <TableCell align="center">
+                                                    {product?.tax || 0}(%)
+                                                </TableCell>
+                                                <TableCell align="center">
+                                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                                </TableCell>
+                                            </TableRow>
+                                        )
+                                    })}
+                                </TableBody>
+                            </Table>
+
+                            <div className="grid md:grid-cols-2 mt-32 gap-20">
+                                <div>
+                                    <Typography className="font-medium" color="text.secondary">
+                                        Payment Info.
+                                    </Typography>
+                                    <Typography className="font-normal mt-5" color="text.secondary">
+                                        {data?.payment_method}
+                                    </Typography>
+                                </div>
+
+                                <Table className="simple">
+                                    <TableBody>
+                                        <TableRow>
+                                            <TableCell>
+                                                <Typography
+                                                    className="font-normal"
+                                                    color="text.secondary"
+                                                >
+                                                    TOTAL AMOUNT
+                                                </Typography>
+                                            </TableCell>
+                                            <TableCell align="right">
+                                                <Typography
+                                                    className="font-normal"
+                                                    color="text.secondary"
+                                                >
+                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(totalAmount))?.toFixed(2)}
+                                                </Typography>
+                                            </TableCell>
+                                        </TableRow>
+                                        <TableRow>
+                                            <TableCell>
+                                                <Typography
+                                                    className="font-normal"
+                                                    color="text.secondary"
+                                                >
+                                                    RECEIVED AMOUNT
+                                                </Typography>
+                                            </TableCell>
+                                            <TableCell align="right">
+                                                <Typography
+                                                    className="font-normal"
+                                                    color="text.secondary"
+                                                >
+                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_paid))?.toFixed(2)}
+                                                </Typography>
+                                            </TableCell>
+                                        </TableRow>
+                                        <TableRow>
+                                            <TableCell>
+                                                <Typography
+                                                    className="font-normal"
+                                                    color="text.secondary"
+                                                >
+                                                    DUE AMOUNT
+                                                </Typography>
+                                            </TableCell>
+                                            <TableCell align="right">
+                                                <Typography
+                                                    className="font-normal"
+                                                    color="text.secondary"
+                                                >
+                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_due))?.toFixed(2)}
+                                                </Typography>
+                                            </TableCell>
+                                        </TableRow>
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+            }
+        />
+    )
+}
+
+export default ViewQuickSellInvoice

@@ -131,6 +131,12 @@ function QuickSaleList() {
         window.open(AppConfig.e_invoice_url)
     }
 
+    function handleViewInvoice(rowData) {
+        navigate("/apps/invoice/quick-sell/" + rowData?.id, {
+            state: { data: rowData, products: rowData?.quick_sale_item }
+        })
+    }
+
     return (
         <FusePageCarded
             classes={{
@@ -173,18 +179,16 @@ function QuickSaleList() {
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
-                        // editRoleAction={
-                        //     hasActionPermission("accounting_quick_sell_return", allPermissions) ? (
-                        //         <Button
-                        //             size="small"
-                        //             color="secondary"
-                        //             variant="contained"
-                        //             onGetProps={pageEditProps}
-                        //         >
-                        //             Return
-                        //         </Button>
-                        //     ) : ""
-                        // }
+                        viewInvoice={
+                            <Button
+                                size="small"
+                                variant="contained"
+                                color="secondary"
+                                onGetProps={handleViewInvoice}
+                            >
+                                View Invoice
+                            </Button>
+                        }
                         downloadInvoice={
                             hasActionPermission("accounting_quick_sell_download_invoice", allPermissions) ? (
                                 <Button
