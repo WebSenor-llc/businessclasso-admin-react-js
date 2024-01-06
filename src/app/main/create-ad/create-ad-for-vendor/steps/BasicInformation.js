@@ -5,14 +5,9 @@ import {
   Button,
   Card,
   CardContent,
-  FormControl,
-  FormControlLabel,
-  FormLabel,
-  Radio,
-  RadioGroup,
   TextField,
   Typography,
-  lighten,
+  lighten
 } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
@@ -184,21 +179,22 @@ function BasicInformation({
             const videoDuration = Math.round(videoElement.duration);
             setValue("video_duration", videoDuration);
             console.log(videoDuration, "sizeInMb")
-            if (videoDuration > 150) {
+            // if (videoDuration > 6) {
+            //   store.dispatch(
+            //     showMessage({
+            //       message: `Video should be less than 6 seconds.`,
+            //       variant: "error",
+            //     })
+            //   );
+            // } else 
+            if (videoDuration < 6) {
               store.dispatch(
                 showMessage({
-                  message: `Vidoe should be less than 150 seconds.`,
+                  message: `Video should be greater than 6 seconds.`,
                   variant: "error",
                 })
               );
-            } else if (videoDuration < 6) {
-              store.dispatch(
-                showMessage({
-                  message: `Vidoe should be greater than 6 seconds.`,
-                  variant: "error",
-                })
-              );
-            } else if (videoDuration >= 6 && videoDuration <= 150) {
+            } else if (videoDuration >= 6) {
               // let temp = { ...banners }
               // temp.url = file
               let temp = [{ url: file }];

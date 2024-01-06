@@ -56,7 +56,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             let per_unit_selling_price = editProduct?.product?.per_unit_selling_price
             if (editProduct?.product?.tax_type == 'exclusive') {
                 per_unit_purchase_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_purchase_price), parseInt(editProduct?.product?.tax?.id))
-                per_uniy_selling_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_selling_price), parseInt(editProduct?.product?.tax?.id))
+                per_unit_selling_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_selling_price), parseInt(editProduct?.product?.tax?.id))
             }
             setValue("per_unit_purchase_price", (parseFloat(per_unit_purchase_price))?.toFixed(2))
             setValue("per_unit_selling_price", (parseFloat(per_unit_selling_price))?.toFixed(2))

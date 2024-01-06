@@ -1,6 +1,6 @@
-import CheckBoxIcon from '@mui/icons-material/CheckBox';
-import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import {
   Autocomplete,
   Button,
@@ -14,9 +14,9 @@ import {
   Slider,
   SvgIcon,
   TextField,
-  Typography
+  Typography,
 } from "@mui/material";
-import { darken, lighten, styled } from '@mui/system';
+import { darken, lighten, styled } from "@mui/system";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import React, { useState } from "react";
@@ -24,18 +24,18 @@ import { Controller } from "react-hook-form";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import apiService from "src/app/services/apiService/apiService";
 
-const GroupHeader = styled('div')(({ theme }) => ({
-  position: 'sticky',
-  top: '-8px',
-  padding: '4px 10px',
+const GroupHeader = styled("div")(({ theme }) => ({
+  position: "sticky",
+  top: "-8px",
+  padding: "4px 10px",
   color: theme.palette.primary.main,
   backgroundColor:
-    theme.palette.mode === 'light'
+    theme.palette.mode === "light"
       ? lighten(theme.palette.primary.light, 0.85)
       : darken(theme.palette.primary.main, 0.8),
 }));
 
-const GroupItems = styled('ul')({
+const GroupItems = styled("ul")({
   padding: 0,
 });
 
@@ -53,14 +53,25 @@ const MenuProps = {
 };
 const MySVGComponent = ({ onclick }) => {
   return (
-    <SvgIcon className="customClose bg-gray-400 pl-5 cursor-pointer pt-5 rounded-full" viewBox='0 0 11 11' onClick={onclick}>
-      <svg className="MuiSvgIcon-root MuiChip-deleteIcon " width="8" height="8" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <SvgIcon
+      className="customClose bg-gray-400 pl-5 cursor-pointer pt-5 rounded-full"
+      viewBox="0 0 11 11"
+      onClick={onclick}
+    >
+      <svg
+        className="MuiSvgIcon-root MuiChip-deleteIcon "
+        width="8"
+        height="8"
+        viewBox="0 0 12 12"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
         <path d="M8.82831 8.82837L3.17145 3.17151" stroke="#808080"></path>
         <path d="M3.17145 8.82837L8.8283 3.17152" stroke="#808080"></path>
       </svg>
     </SvgIcon>
-  )
-}
+  );
+};
 
 function AdvertisementFilters({
   control,
@@ -70,7 +81,7 @@ function AdvertisementFilters({
   selectedGender,
   setSelectedGender,
   admin_ad_id,
-  metaData
+  metaData,
 }) {
   const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
   const [locationOptions, setLocationOptions] = useState([]);
@@ -84,13 +95,13 @@ function AdvertisementFilters({
   const [modalData, setModalData] = useState({ id: "", type: "" });
   const [loading, setLoading] = useState(false);
   const [uncheckId, setUncheckId] = useState("");
-  const [clearAgeFilter, setClearAgeFilter] = useState(false)
+  const [clearAgeFilter, setClearAgeFilter] = useState(false);
 
   const handleRangeChange = (event, newValue) => {
     setRangeValue(newValue);
     setValue("min_age", newValue[0]);
     setValue("max_age", newValue[1]);
-    setClearAgeFilter(true)
+    setClearAgeFilter(true);
   };
 
   const fetchLocations = (query) => {
@@ -155,8 +166,9 @@ function AdvertisementFilters({
             const updated = selectedLocation?.filter(
               (item) => item?.label !== e.target.value
             );
-            if(updated.length===0){
-              setValue('search_location',null)}
+            if (updated.length === 0) {
+              setValue("search_location", null);
+            }
             setSelectedLocations(updated);
             setValue("selected_locations", updated);
           }
@@ -168,24 +180,33 @@ function AdvertisementFilters({
       );
       setSelectedLocations(updated);
       setValue("selected_locations", updated);
-      if(updated.length===0){
-      setValue('search_location',null)}
+      if (updated.length === 0) {
+        setValue("search_location", null);
+      }
     }
   };
 
   const handleSelectCheckbox = (type, e) => {
     const value = e.target.value;
     const checked = e.target.checked;
-    const parent=metaData?.occupation.find((el)=>el.id===Number(value));
+    const parent = metaData?.occupation.find((el) => el.id === Number(value));
     setUncheckId(value);
     if (checked) {
       const temp = [...watch(type)];
-      if(parent?.childrens?.length>0){
-        parent?.childrens?.map((item,index)=>{
-          temp.push({ id: item.id?.toString(), label: item.name, isSelected: false });
-        })
+      if (parent?.childrens?.length > 0) {
+        parent?.childrens?.map((item, index) => {
+          temp.push({
+            id: item.id?.toString(),
+            label: item.name,
+            isSelected: false,
+          });
+        });
       }
-      temp.push({ id: value?.toString(), label: e.target.name, isSelected: false });
+      temp.push({
+        id: value?.toString(),
+        label: e.target.name,
+        isSelected: false,
+      });
       setValue(type, temp);
     } else {
       const isSelected = watch(type)?.find((item) => item?.id == value);
@@ -204,7 +225,6 @@ function AdvertisementFilters({
       }
     }
   };
-
 
   const handleGenderSelect = (e) => {
     const value = e.target.value;
@@ -228,11 +248,10 @@ function AdvertisementFilters({
   };
 
   const handleKeyPress = (event) => {
-    if (event.key === '-' || event.key === 'e' || event.key === 'E') {
+    if (event.key === "-" || event.key === "e" || event.key === "E") {
       event.preventDefault();
     }
   };
-
 
   const handleDeleteFilters = () => {
     setLoading(true);
@@ -272,7 +291,11 @@ function AdvertisementFilters({
         const temp = [];
         metaData?.occupation?.map((item) => {
           item?.childrens?.map((elem) => {
-            temp.push({ id: elem?.id?.toString(), label: item?.label, isSelect: false })
+            temp.push({
+              id: elem?.id?.toString(),
+              label: item?.label,
+              isSelect: false,
+            });
           });
         });
         setValue("occupation", temp);
@@ -280,21 +303,33 @@ function AdvertisementFilters({
       if (type == "income_group") {
         const temp = [];
         metaData?.income_group?.map((item) =>
-          temp.push({ id: item?.id?.toString(), label: item?.label, isSelect: false })
+          temp.push({
+            id: item?.id?.toString(),
+            label: item?.label,
+            isSelect: false,
+          })
         );
         setValue("income_group", temp);
       }
       if (type == "religion") {
         const temp = [];
         metaData?.religion?.map((item) => {
-          temp.push({ id: item?.id?.toString(), label: item?.label, isSelect: false })
+          temp.push({
+            id: item?.id?.toString(),
+            label: item?.label,
+            isSelect: false,
+          });
         });
         setValue("religion", temp);
       }
       if (type == "interest") {
         const temp = [];
         metaData?.interests?.map((item) => {
-          temp.push({ id: item?.id?.toString(), label: item?.label, isSelect: false })
+          temp.push({
+            id: item?.id?.toString(),
+            label: item?.label,
+            isSelect: false,
+          });
         });
         setValue("interest", temp);
       }
@@ -314,6 +349,12 @@ function AdvertisementFilters({
     }
   };
 
+  function handleReduceViewersChange(inputValue) {
+    if (inputValue > watch("viewers")) {
+      setValue("user_view_limit", watch("viewers"))
+    }
+  }
+
   return (
     <React.Fragment>
       <CommonActionModal
@@ -323,9 +364,7 @@ function AdvertisementFilters({
         content={"Are you sure you want to delete this?"}
         actions={
           <>
-            <Button onClick={() => setShowDeleteModal(false)}>
-              No
-            </Button>
+            <Button onClick={() => setShowDeleteModal(false)}>No</Button>
             <Button
               disabled={loading ? true : false}
               onClick={handleDeleteFilters}
@@ -338,15 +377,21 @@ function AdvertisementFilters({
 
       <div className="py-20 ">
         <div>
-          <div className="text-18 text-gray-400 font-600"><FilterAltIcon className="text-gray-400" /> Filters</div>
-          <div className="text-gray-800 text-sm mt-4">*all filters are optional except location.</div>
+          <div className="text-18 text-gray-400 font-600">
+            <FilterAltIcon className="text-gray-400" /> Filters
+          </div>
+          <div className="text-gray-800 text-sm mt-4">
+            *all filters are optional except location.
+          </div>
         </div>
 
         <div className="mt-14 grid sm:grid-cols-2 gap-16">
           <Card className="">
             <CardContent>
               <div className="mt-10">
-                <Typography className="font-600 text-18 my-5">Select Location</Typography>
+                <Typography className="font-600 text-18 my-5">
+                  Select Location
+                </Typography>
                 <Autocomplete
                   className="mt-4"
                   open={openOptionsDrawer}
@@ -358,14 +403,16 @@ function AdvertisementFilters({
                   // value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   disablePortal={true}
                   getOptionLabel={(option) => option?.label}
-                  onInputChange={(event, value) => handleSearchLocation(event, value)}
+                  onInputChange={(event, value) =>
+                    handleSearchLocation(event, value)
+                  }
                   onChange={(event, value) => handleSelectLocation(value)}
                   renderInput={(params) => (
                     <TextField
                       {...params}
                       label="Search Locations"
                       name={"search_location"}
-                     // value={selectedLocation.length===0?null:selectedLocation}
+                      // value={selectedLocation.length===0?null:selectedLocation}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
@@ -382,7 +429,11 @@ function AdvertisementFilters({
                     />
                   )}
                 />
-                {selectedLocation.length>0&&console.log(selectedLocation,selectedLocation[selectedLocation.length-1].label)}
+                {selectedLocation.length > 0 &&
+                  console.log(
+                    selectedLocation,
+                    selectedLocation[selectedLocation.length - 1].label
+                  )}
                 {selectedLocation?.length > 0 && (
                   <div className="mt-24 pb-4 ">
                     <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
@@ -395,7 +446,9 @@ function AdvertisementFilters({
                                 defaultChecked
                                 checked={true}
                                 value={item?.label}
-                                onChange={(e) => handleUncheckLocation(e, item?.values)}
+                                onChange={(e) =>
+                                  handleUncheckLocation(e, item?.values)
+                                }
                               />
                             }
                             label={item?.label}
@@ -412,14 +465,21 @@ function AdvertisementFilters({
             <CardContent>
               <div className="mt-10">
                 <div className="flex justify-between ">
-                  <Typography className="font-600 text-18 my-5">Select Age Range</Typography>
+                  <Typography className="font-600 text-18 my-5">
+                    Select Age Range
+                  </Typography>
                 </div>
                 <div className="my-4 flex px-28 justify-between">
-                  <Typography><span className="font-600 text-md"> Minimum Age :</span> {rangeValue[0]} </Typography>
-                  <Typography className="mt-3"><span className="font-600 text-md"> Maximum Age :</span> {rangeValue[1]} </Typography>
+                  <Typography>
+                    <span className="font-600 text-md"> Minimum Age :</span>{" "}
+                    {rangeValue[0]}{" "}
+                  </Typography>
+                  <Typography className="mt-3">
+                    <span className="font-600 text-md"> Maximum Age :</span>{" "}
+                    {rangeValue[1]}{" "}
+                  </Typography>
                 </div>
                 <div className="flex py-16 px-32 justify-between">
-
                   <Controller
                     name="age"
                     control={control}
@@ -436,8 +496,6 @@ function AdvertisementFilters({
                       />
                     )}
                   />
-
-
                 </div>
                 <div className="flex justify-end">
                   {clearAgeFilter && (
@@ -445,32 +503,30 @@ function AdvertisementFilters({
                       variant="contained"
                       className="primary-color"
                       onClick={() => {
-                        setRangeValue([0, 100])
-                        setValue("min_age", 0)
-                        setValue("max_age", 100)
-                        setClearAgeFilter(false)
+                        setRangeValue([0, 100]);
+                        setValue("min_age", 0);
+                        setValue("max_age", 100);
+                        setClearAgeFilter(false);
                       }}
                     >
                       Reset
                     </Button>
                   )}
-
                 </div>
               </div>
             </CardContent>
           </Card>
-
-
         </div>
 
         <div className="grid gap-10 ">
           <Card className="mt-20 ">
             <CardContent>
               <div className="grid grid-cols-1">
-
                 {metaData?.gender?.length > 0 && (
                   <div className="grid gap-4">
-                    <Typography className="font-600 text-lg my-5">Select Gender</Typography>
+                    <Typography className="font-600 text-lg my-5">
+                      Select Gender
+                    </Typography>
                     <div className="grid sm:grid-cols-4 grid-cols-2">
                       {metaData?.gender?.map((item, index) => {
                         const isChecked = selectedGender?.find(
@@ -483,13 +539,15 @@ function AdvertisementFilters({
                             control={
                               <Checkbox
                                 value={item?.id}
-                                checked={isChecked?.id == item?.id ? true : false}
+                                checked={
+                                  isChecked?.id == item?.id ? true : false
+                                }
                                 onChange={(e) => handleGenderSelect(e)}
                               />
                             }
                             label={item?.label}
                           />
-                        )
+                        );
                       })}
                     </div>
                   </div>
@@ -499,13 +557,17 @@ function AdvertisementFilters({
                     <div className="mt-10">
                       {!admin_ad_id && (
                         <>
-                          <Typography className="font-600 text-lg">Occupations</Typography>
+                          <Typography className="font-600 text-lg">
+                            Occupations
+                          </Typography>
                           <div className="mt-5">
                             <FormControlLabel
                               control={
                                 <Checkbox
                                   value={"All"}
-                                  onChange={(e) => handleSelectAll("occupation", e)}
+                                  onChange={(e) =>
+                                    handleSelectAll("occupation", e)
+                                  }
                                 />
                               }
                               label={"Select All"}
@@ -515,16 +577,13 @@ function AdvertisementFilters({
                       )}
 
                       <div className="mt-5">
-
                         <Autocomplete
                           multiple
-
                           id="checkboxes-tags-demo"
                           options={metaData?.occupation}
                           disableCloseOnSelect
                           value={watch("occupation")}
                           disablePortal={true}
-
                           getOptionLabel={(option) => option.label}
                           renderOption={(props, option, { selected }) => (
                             <>
@@ -538,57 +597,86 @@ function AdvertisementFilters({
                                   )}
                                   name={option.label}
                                   value={option?.id}
-                                  onChange={(e) => handleSelectCheckbox("occupation", e)}
+                                  onChange={(e) =>
+                                    handleSelectCheckbox("occupation", e)
+                                  }
                                 />
                                 {option.label}
                               </li>
-                              {option?.childrens?.length > 0 && option?.childrens?.map((el) => (
-                                <li {...props}>
-                                  <div className="mx-16">
-                                  <Checkbox
-                                    icon={icon}
-                                    checkedIcon={checkedIcon}
-                                    style={{ marginRight: 8 }}
-                                    checked={watch("occupation")?.find(
-                                      (elem) => Number(elem?.id) == Number(el?.id)
-                                    )}
-                                    name={el.name}
-                                    value={el?.id}
-                                    onChange={(e) => handleSelectCheckbox("occupation", e)}
-                                  />
-                                  {el.name}
-                                  </div>
-                                </li>))}
+                              {option?.childrens?.length > 0 &&
+                                option?.childrens?.map((el) => (
+                                  <li {...props}>
+                                    <div className="mx-16">
+                                      <Checkbox
+                                        icon={icon}
+                                        checkedIcon={checkedIcon}
+                                        style={{ marginRight: 8 }}
+                                        checked={watch("occupation")?.find(
+                                          (elem) =>
+                                            Number(elem?.id) == Number(el?.id)
+                                        )}
+                                        name={el.name}
+                                        value={el?.id}
+                                        onChange={(e) =>
+                                          handleSelectCheckbox("occupation", e)
+                                        }
+                                      />
+                                      {el.name}
+                                    </div>
+                                  </li>
+                                ))}
                             </>
                           )}
-                          renderTags={(value, getTagProps) =>
+                          renderTags={(value, getTagProps) => (
                             <div className="max-h-[10rem] overflow-y-scroll">
                               {value.map((option, index) => (
-                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("occupation", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                <Chip
+                                  variant="filled"
+                                  label={option.label}
+                                  deleteIcon={
+                                    <MySVGComponent
+                                      onclick={() =>
+                                        handleSelectCheckbox("occupation", {
+                                          target: {
+                                            value: option.id,
+                                            checked: false,
+                                          },
+                                        })
+                                      }
+                                    />
+                                  }
+                                  {...getTagProps({ index })}
+                                />
                               ))}
                             </div>
-                          }
-
+                          )}
                           renderInput={(params) => (
-                            <TextField {...params} label="Occupation" placeholder="Search" />
+                            <TextField
+                              {...params}
+                              label="Occupation"
+                              placeholder="Search"
+                            />
                           )}
                         />
                       </div>
                     </div>
                   )}
 
-
                   {metaData?.religion?.length > 0 && (
                     <div className="mt-10">
                       {!admin_ad_id && (
                         <>
-                          <Typography className="font-600 text-lg">Religion</Typography>
+                          <Typography className="font-600 text-lg">
+                            Religion
+                          </Typography>
                           <div className="mt-5">
                             <FormControlLabel
                               control={
                                 <Checkbox
                                   value={"All"}
-                                  onChange={(e) => handleSelectAll("religion", e)}
+                                  onChange={(e) =>
+                                    handleSelectAll("religion", e)
+                                  }
                                 />
                               }
                               label={"Select All"}
@@ -619,7 +707,6 @@ function AdvertisementFilters({
                         })} */}
                         <Autocomplete
                           multiple
-
                           id="checkboxes-tags-demo"
                           options={metaData?.religion}
                           disableCloseOnSelect
@@ -637,21 +724,42 @@ function AdvertisementFilters({
                                 )}
                                 name={option.label}
                                 value={option?.id}
-                                onChange={(e) => handleSelectCheckbox("religion", e)}
+                                onChange={(e) =>
+                                  handleSelectCheckbox("religion", e)
+                                }
                               />
                               {option.label}
                             </li>
                           )}
-                          renderTags={(value, getTagProps) =>
+                          renderTags={(value, getTagProps) => (
                             <div className="max-h-[10rem] overflow-y-scroll">
                               {value.map((option, index) => (
-                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("religion", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                <Chip
+                                  variant="filled"
+                                  label={option.label}
+                                  deleteIcon={
+                                    <MySVGComponent
+                                      onclick={() =>
+                                        handleSelectCheckbox("religion", {
+                                          target: {
+                                            value: option.id,
+                                            checked: false,
+                                          },
+                                        })
+                                      }
+                                    />
+                                  }
+                                  {...getTagProps({ index })}
+                                />
                               ))}
                             </div>
-                          }
-
+                          )}
                           renderInput={(params) => (
-                            <TextField {...params} label="Religion" placeholder="Search" />
+                            <TextField
+                              {...params}
+                              label="Religion"
+                              placeholder="Search"
+                            />
                           )}
                         />
                       </div>
@@ -662,13 +770,17 @@ function AdvertisementFilters({
                     <div className="mt-10">
                       {!admin_ad_id && (
                         <>
-                          <Typography className="font-600 text-lg">Interests</Typography>
+                          <Typography className="font-600 text-lg">
+                            Interests
+                          </Typography>
                           <div className="mt-5">
                             <FormControlLabel
                               control={
                                 <Checkbox
                                   value={"All"}
-                                  onChange={(e) => handleSelectAll("interest", e)}
+                                  onChange={(e) =>
+                                    handleSelectAll("interest", e)
+                                  }
                                 />
                               }
                               label={"Select All"}
@@ -697,43 +809,65 @@ function AdvertisementFilters({
                             />
                           )
                         })} */}
-                        {<Autocomplete
-                          multiple
-
-                          id="checkboxes-tags-demo"
-                          options={metaData?.interests}
-                          disableCloseOnSelect
-                          value={watch("interest")}
-                          disablePortal={true}
-                          getOptionLabel={(option) => option.label}
-                          renderOption={(props, option, { selected }) => (
-                            <li {...props}>
-                              <Checkbox
-                                icon={icon}
-                                checkedIcon={checkedIcon}
-                                style={{ marginRight: 8 }}
-                                checked={watch("interest")?.find(
-                                  (elem) => elem?.id == option?.id
-                                )}
-                                name={option.label}
-                                value={option?.id}
-                                onChange={(e) => handleSelectCheckbox("interest", e)}
+                        {
+                          <Autocomplete
+                            multiple
+                            id="checkboxes-tags-demo"
+                            options={metaData?.interests}
+                            disableCloseOnSelect
+                            value={watch("interest")}
+                            disablePortal={true}
+                            getOptionLabel={(option) => option.label}
+                            renderOption={(props, option, { selected }) => (
+                              <li {...props}>
+                                <Checkbox
+                                  icon={icon}
+                                  checkedIcon={checkedIcon}
+                                  style={{ marginRight: 8 }}
+                                  checked={watch("interest")?.find(
+                                    (elem) => elem?.id == option?.id
+                                  )}
+                                  name={option.label}
+                                  value={option?.id}
+                                  onChange={(e) =>
+                                    handleSelectCheckbox("interest", e)
+                                  }
+                                />
+                                {option.label}
+                              </li>
+                            )}
+                            renderTags={(value, getTagProps) => (
+                              <div className="max-h-[10rem] overflow-y-scroll">
+                                {value.map((option, index) => (
+                                  <Chip
+                                    variant="filled"
+                                    label={option.label}
+                                    deleteIcon={
+                                      <MySVGComponent
+                                        onclick={() =>
+                                          handleSelectCheckbox("interest", {
+                                            target: {
+                                              value: option.id,
+                                              checked: false,
+                                            },
+                                          })
+                                        }
+                                      />
+                                    }
+                                    {...getTagProps({ index })}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                label="Interest"
+                                placeholder="Search"
                               />
-                              {option.label}
-                            </li>
-                          )}
-                          renderTags={(value, getTagProps) =>
-                            <div className="max-h-[10rem] overflow-y-scroll">
-                              {value.map((option, index) => (
-                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("interest", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                              ))}
-                            </div>
-                          }
-
-                          renderInput={(params) => (
-                            <TextField {...params} label="Interest" placeholder="Search" />
-                          )}
-                        />}
+                            )}
+                          />
+                        }
                       </div>
                     </div>
                   )}
@@ -741,13 +875,17 @@ function AdvertisementFilters({
                     <div className="mt-10">
                       {!admin_ad_id && (
                         <>
-                          <Typography className="font-600 text-lg">Monthly Turnover</Typography>
+                          <Typography className="font-600 text-lg">
+                            Monthly Turnover
+                          </Typography>
                           <div className="mt-5">
                             <FormControlLabel
                               control={
                                 <Checkbox
                                   value={"All"}
-                                  onChange={(e) => handleSelectAll("income_group", e)}
+                                  onChange={(e) =>
+                                    handleSelectAll("income_group", e)
+                                  }
                                 />
                               }
                               label={"Select All"}
@@ -757,10 +895,8 @@ function AdvertisementFilters({
                       )}
 
                       <div className="mt-5 ">
-
                         <Autocomplete
                           multiple
-
                           id="checkboxes-tags-demo"
                           options={metaData?.income_group}
                           disableCloseOnSelect
@@ -778,32 +914,51 @@ function AdvertisementFilters({
                                 )}
                                 name={option.label}
                                 value={option?.id}
-                                onChange={(e) => handleSelectCheckbox("income_group", e)}
+                                onChange={(e) =>
+                                  handleSelectCheckbox("income_group", e)
+                                }
                               />
                               {option.label}
                             </li>
                           )}
-                          renderTags={(value, getTagProps) =>
+                          renderTags={(value, getTagProps) => (
                             <div className="max-h-[10rem] overflow-y-scroll">
                               {value.map((option, index) => (
-                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("income_group", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                <Chip
+                                  variant="filled"
+                                  label={option.label}
+                                  deleteIcon={
+                                    <MySVGComponent
+                                      onclick={() =>
+                                        handleSelectCheckbox("income_group", {
+                                          target: {
+                                            value: option.id,
+                                            checked: false,
+                                          },
+                                        })
+                                      }
+                                    />
+                                  }
+                                  {...getTagProps({ index })}
+                                />
                               ))}
                             </div>
-                          }
-
+                          )}
                           renderInput={(params) => (
-                            <TextField {...params} label="Monthly Turnover" placeholder="Search" />
+                            <TextField
+                              {...params}
+                              label="Monthly Turnover"
+                              placeholder="Search"
+                            />
                           )}
                         />
                       </div>
                     </div>
                   )}
-
                 </div>
               </div>
             </CardContent>
           </Card>
-
 
           <Card className="mt-16">
             <CardContent>
@@ -820,19 +975,21 @@ function AdvertisementFilters({
                       InputProps={{
                         inputProps: {
                           min: 0,
-                          max: watch("viewers") && watch("viewers"),
-                          inputMode: 'numeric',
+                          inputMode: "numeric",
                         },
                         onKeyPress: handleKeyPress,
                       }}
                       onChange={(e) => {
-                        onChange(e)
+                        onChange(e);
+                        handleReduceViewersChange(e.target.value);
                         if (e.target.value) {
-                          const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
+                          const user_budget =
+                            parseInt(e.target.value) *
+                            parseInt(watch("commission"));
                           setValue("user_budget", user_budget);
-                          setValue("total_budget", user_budget)
+                          setValue("total_budget", user_budget);
                         } else {
-                          setValue("user_budget", watch("total_budget"))
+                          setValue("user_budget", watch("total_budget"));
                         }
                       }}
                       value={value}
@@ -842,22 +999,24 @@ function AdvertisementFilters({
                     />
                   )}
                 />
-
-
               </div>
               <div className="flex justify-between w-full">
                 <div>
                   <Typography className="font-semibold mt-4">
-                    Reduce Budget: {watch("user_budget") ? watch("user_budget")?.toFixed(2) : watch("total_budget").toFixed(2)}
+                    Reduce Budget:{" "}
+                    {watch("user_budget")
+                      ? watch("user_budget")?.toFixed(2)
+                      : watch("total_budget").toFixed(2)}
                   </Typography>
                 </div>
-                {watch("ad_type")?.id == 'Video' && (
+                {watch("ad_type")?.id == "Video" && (
                   <div className="text-gray-800 mx-4">
                     <Typography className="font-medium">
                       Video Duration: {watch("video_duration")} seconds
                     </Typography>
                     <Typography className="font-medium mt-2">
-                      Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
+                      Rate: ₹{watch("video_duration") * watch("commission")} per
+                      view @ ₹{watch("commission")} per second.
                     </Typography>
                   </div>
                 )}
@@ -868,7 +1027,6 @@ function AdvertisementFilters({
               </div>
             </CardContent>
           </Card>
-
         </div>
       </div>
     </React.Fragment>

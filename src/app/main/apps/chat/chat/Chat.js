@@ -1,25 +1,26 @@
-import { lighten, styled } from '@mui/material/styles';
+import FuseLoading from '@fuse/core/FuseLoading';
+import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
+import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import clsx from 'clsx';
-import { useContext, useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import InputBase from '@mui/material/InputBase';
 import Paper from '@mui/material/Paper';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import { lighten, styled } from '@mui/material/styles';
+import clsx from 'clsx';
+import dayjs from 'dayjs';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
-import Box from '@mui/material/Box';
-import ContactAvatar from '../ContactAvatar';
-import { ChatAppContext } from '../ChatApp';
 import apiService from 'src/app/services/apiService/apiService';
-import FuseLoading from '@fuse/core/FuseLoading';
-import TextMessage from './message-type/TextMessage';
-import ImageVideoMessage from './message-type/ImageVideoMessage';
 import { echo } from 'src/app/services/pusher/pusher';
-import ChatSpeedDial from './actions/speed-dial/ChatSpeedDial';
+import { ChatAppContext } from '../ChatApp';
+import ContactAvatar from '../ContactAvatar';
 import ChatFileUpload from './actions/file-upload/ChatFileUpload';
+import ChatSpeedDial from './actions/speed-dial/ChatSpeedDial';
+import ImageVideoMessage from './message-type/ImageVideoMessage';
 import OrderFormMessage from './message-type/OrderFormMessage';
+import TextMessage from './message-type/TextMessage';
 
 const StyledMessageRow = styled('div')(({ theme, contentType, messageType }) => ({
   '&.contact': {
@@ -108,12 +109,14 @@ function Chat(props) {
   const [selectedFile, setSelectedFile] = useState(null)
   const [showFileUploadDrawer, setShowFileUploadDrawer] = useState(false)
   const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
-
+  const [dayFormatter, setDayFormatter] = useState(new Map());
+  
   const getChatData = () => {
     setLoading(true)
     apiService.getChatsById(contactId).then(res => {
       if (res?.data) {
         setChats(res?.data)
+        dayDisplayFormattor(res?.data);
       }
     }).catch(error => console.log(error)).finally(() => setLoading(false))
   }
@@ -201,6 +204,33 @@ function Chat(props) {
     }
   }
 
+  function dayDisplayFormattor(data) {
+    const dayDisplayDate = new Map();
+    for (let i = 0; i < data?.length; i++) {
+      const day = getDays(data?.[i]?.createdAt);
+      dayDisplayDate?.set(day, i);
+    }
+    setDayFormatter(dayDisplayDate);
+  }
+
+  function getDays(date) {
+    const dateIsValid = dayjs(date).isValid();
+    if (dateIsValid) {
+      const isToday = dayjs(date).isBetween(
+        dayjs().startOf('day'),
+        dayjs().endOf('day'),
+      );
+      if (isToday) return 'Today';
+      const dateInThisWeek = dayjs(date).isBetween(
+        dayjs().startOf('week'),
+        dayjs().endOf('week'),
+      );
+      if (dateInThisWeek) return dayjs(date).format('DD-MM-YYYY');
+      return dayjs(date).format('DD-MM-YYYY');
+    }
+    return date;
+  }
+
   return (
     <>
       <Box
@@ -267,6 +297,7 @@ function Chat(props) {
                           item?.user?._id == user?.data?.id ? "me" : "contact"
                         )}
                       >
+                        {dayFormatter.get(getDays(item?.createdAt)) == i && <Typography className='text-center mx-auto text-[11px] font-medium bg-[#d0d0d0] rounded-[6px] py-2 px-4 my-[10px]'>{getDays(item?.createdAt)}</Typography>}
                         <div className="bubble flex relative items-center justify-center py-12 max-w-full">
                           {(item?.content_type == 'text' && item?.message_type != 'order_form' && item?.message_type != 'enquiry_form') && (
                             <TextMessage data={item} user={user} />
