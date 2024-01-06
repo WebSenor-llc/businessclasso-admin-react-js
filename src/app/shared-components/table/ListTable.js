@@ -890,6 +890,8 @@ const [filterData,setFilterData]=useState({
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type == 'view-invoice') {
+      props.viewInvoice.props.onGetProps(rowData);
     } else if (type === 'delete-table-row-data') {
       props.deleteTableRowDataAction.props.onGetProps(rowData);
     } else if (type == 'settle-liability') {
@@ -1388,6 +1390,20 @@ const [filterData,setFilterData]=useState({
     // 	}
     // }
   };
+
+  const viewInvoice = (data) => {
+    return (
+      <React.Fragment>
+          {props.viewInvoice && (
+            <React.Fragment>
+              <slot onClick={() => onProps(data, "view-invoice")}>
+                {props.viewInvoice}
+              </slot>
+            </React.Fragment>
+          )}
+        </React.Fragment>
+    )
+  }
 
   const deleteTableRow = (data) => {
     // if (data?.length > 0) {
@@ -2683,6 +2699,8 @@ const [filterData,setFilterData]=useState({
 
                                                     {props?.isPringingRequest && n?.status != 'Cancel'
                                                     && (editRole(n))}
+
+                                                    {viewInvoice(n)}
 
                                                     {deleteTableRow(n)}
                                                     

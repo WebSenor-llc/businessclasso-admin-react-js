@@ -1,8 +1,7 @@
-import { IconButton, Typography, Button } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import EditIcon from '@mui/icons-material/Edit';
-import AppConfig from "src/utils/appConfig";
-import React from "react";
+import { IconButton, Typography } from "@mui/material";
+import { calculateExclusivePrice, calculateInclusivePrice, reverseCalculate } from "src/utils/calculateGSTPrice";
 
 function Products({ user, setProducts, products, setValue, purchase_id, sell_id, setEditProduct }) {
     const selected_store = user?.data?.selected_store
@@ -27,16 +26,11 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
         } else {
             productToUpdate.qty -= 1
         }
-        // let taxPrice = 0
-        // if (productToUpdate?.tax_type == 'exclusive') {
-        //     taxPrice = (parseInt(productToUpdate?.amount) * parseInt(productToUpdate?.qty) * (parseInt(productToUpdate?.tax?.id)) || 0) / 100
-        // }
-        // productToUpdate.per_product_price = parseInt(productToUpdate?.amount) * parseInt(productToUpdate?.qty) + taxPrice
 
         if (productToUpdate?.tax_type == 'exclusive') {
             productToUpdate.per_product_price = (parseFloat(productToUpdate?.amount) * (productToUpdate?.qty))
         } else {
-            productToUpdate.per_product_price = (parseFloat(productToUpdate?.amount) * parseFloat(productToUpdate?.qty)) * (100 / (100 + parseFloat(productToUpdate?.tax?.id)))
+            productToUpdate.per_product_price = reverseCalculate(parseFloat(productToUpdate?.amount), parseInt(productToUpdate?.tax?.id))
         }
 
         let total = 0
@@ -44,7 +38,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
             if (item?.tax_type == 'inclusive') {
                 total += item?.amount * item?.qty
             } else {
-                total += item?.amount * item?.qty + (item?.amount * item?.qty * (item?.tax?.id / 100))
+                total += calculateExclusivePrice(parseFloat(item?.amount) * item?.qty, parseInt(item?.tax?.id))
             }
         })
         setValue("total", total)
@@ -69,8 +63,8 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                             <th className="p-10 border"><Typography className="font-medium">Price</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
-                            {!purchase_id && !sell_id && <th className="p-10 border"><DeleteOutlinedIcon /></th>}
-                            {(purchase_id || sell_id) && <th className="p-10 border"> <EditIcon /></th>}
+                            {!purchase_id && <th className="p-10 border"><DeleteOutlinedIcon /></th>}
+                            {purchase_id && <th className="p-10 border"> <EditIcon /></th>}
                         </tr>
                     </thead>
                     <tbody>
@@ -79,10 +73,10 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                             let subtotal = 0
                             if (product?.tax_type == 'inclusive') {
                                 tax = (product?.per_unit_purchase_price * product?.qty * (product?.tax?.id / 100))
-                                subtotal = (product?.per_unit_purchase_price * product?.qty + (product?.per_unit_purchase_price * product?.qty * (product?.tax?.id / 100)))
+                                subtotal = calculateInclusivePrice(parseFloat(product?.per_unit_purchase_price) * product?.qty, parseInt(product?.tax?.id))
                             } else {
                                 tax = (product?.amount * product?.qty * (product?.tax?.id / 100))
-                                subtotal = (product?.amount * product?.qty + (product?.amount * product?.qty * (product?.tax?.id / 100)))
+                                subtotal = calculateExclusivePrice(parseFloat(product?.amount) * product?.qty, parseInt(product?.tax?.id))
                             }
 
                             return (
@@ -135,13 +129,11 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                                             </Typography>
                                         )}
                                     </td>
-                                    <React.Fragment>
-                                        <td className="border" align="center">
-                                            <Typography>
-                                                {user?.data?.selected_store?.currency_data?.symbol} {tax?.toFixed(2) || 0} @GST {product?.tax?.id}%
-                                            </Typography>
-                                        </td>
-                                    </React.Fragment>
+                                    <td className="border" align="center">
+                                        <Typography>
+                                            {user?.data?.selected_store?.currency_data?.symbol} {tax?.toFixed(2) || 0} @GST {product?.tax?.id}%
+                                        </Typography>
+                                    </td>
                                     <td className="border" align="center">
                                         <Typography>
                                             {user?.data?.selected_store?.currency_data?.symbol} {subtotal?.toFixed(2)}
@@ -150,14 +142,14 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                                             ({user?.data?.selected_store?.currency_data?.symbol} {product?.tax_type == 'inclusive' ? (parseFloat(product?.per_unit_purchase_price))?.toFixed(2) : product?.amount?.toFixed(2)} x {product?.qty} + {tax?.toFixed(2) || 0})
                                         </Typography>
                                     </td>
-                                    {(!purchase_id && !sell_id) && (
+                                    {(!purchase_id) && (
                                         <td className="border" align="center">
                                             <IconButton onClick={() => removeProduct(index)}>
                                                 <DeleteOutlinedIcon sx={{ color: 'red' }} />
                                             </IconButton>
                                         </td>
                                     )}
-                                    {(purchase_id || sell_id) && (
+                                    {(purchase_id) && (
                                         <td className="border" align="center">
                                             <IconButton onClick={() => handleEditProduct(product)}>
                                                 <EditIcon sx={{ color: 'black' }} />
