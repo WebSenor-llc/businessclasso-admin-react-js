@@ -2488,6 +2488,9 @@ const [filterData,setFilterData]=useState({
                                       if(name==="action_type"&&col.isChange){
                                       value= links.find((el)=>el.id===n[col.id]).name;
                                       }
+                                      if(name === "amount"){
+                                        value = parseFloat(value)?.toFixed(2);
+                                      }
                                       if (
                                         name === 'created_on' ||
                                         name === 'created_at' ||

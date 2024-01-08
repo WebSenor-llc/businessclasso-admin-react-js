@@ -1,5 +1,4 @@
-import { Button, TextField, Typography } from "@mui/material"
-import { Controller } from "react-hook-form"
+import { Button, Typography } from "@mui/material"
 
 function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
    
@@ -12,7 +11,7 @@ function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
                             <div className="block text-center w-fit">
 
                                 <Typography className="text-md">
-                                    {watch("total_budget")}
+                                    {parseFloat(watch("total_budget"))?.toFixed(2)}
                                 </Typography>
                                 <Typography className=" ">
                                     <span className="font-600">Total Budget (exclude tax)</span>

@@ -118,7 +118,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
       }),
   }),
   action_two: yup.object().when("active_step", {
-    is: 3,
+    is: 2,
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
@@ -157,7 +157,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
               .required('Twitter Link is required')
               .matches(
                 /http(?:s)?:\/\/(?:www\.)?twitter\.com\/([a-zA-Z0-9_]+)/,
-                "Input should always start with 'https://twitter.com/'"
+                "Input should always start with 'https://www.twitter.com/'"
               ),
             otherwise: () => yup
               .string()
@@ -167,7 +167,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
                   .string()
                   .required('LinkedIn Link is required')
                   .matches(
-                    /^https?:\/\/(www\.)?linkedin\.com\/.*$/,
+                    /^https?:\/\/(in\.)?linkedin\.com\/.*$/,
                     "Input should always start with 'https://in.linkedin.com/'"
                   ),
               })
@@ -183,7 +183,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
       }),
   }),
   action_three: yup.object().when("active_step", {
-    is: 3,
+    is: 2,
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),

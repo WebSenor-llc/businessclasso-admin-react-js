@@ -1222,12 +1222,14 @@ function AdvertisementFilters({
                       onChange={(e) => {
                         onChange(e)
                         handleReduceViewersChange(e.target.value);
-                        if (e.target.value) {
-                          const user_budget = parseInt(e.target.value) * parseInt(watch("commission"))
+                        if (e.target.value <= watch("viewers")) {
+                          const user_budget = e.target.value * watch("commission");
                           setValue("user_budget", user_budget);
                           setValue("total_budget", user_budget)
                         } else {
-                          setValue("user_budget", watch("total_budget"))
+                          const userBudget = watch("viewers") * watch("commission");
+                          setValue("user_budget", userBudget);
+                          setValue("total_budget", userBudget);
                         }
                       }}
                       value={value}
