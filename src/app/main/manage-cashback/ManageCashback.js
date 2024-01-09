@@ -1,15 +1,14 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
+import SavingsIcon from '@mui/icons-material/Savings';
 import { Button, Card, CardContent, CardHeader, CircularProgress, TextField } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
 import React, { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import SavingsIcon from '@mui/icons-material/Savings';
-import apiService from "src/app/services/apiService/apiService";
-import { useDispatch } from "react-redux";
-import { showMessage } from "app/store/fuse/messageSlice";
-import { useSelector } from "react-redux";
-import hasActionPermission from "src/utils/hasActionPermission";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 export default function ManageCashback() {
     const allPermissions = useSelector(({ auth }) => auth.permissions)
@@ -165,8 +164,10 @@ export default function ManageCashback() {
                                                                         if (e.target.value <= 100) {
                                                                             form[child.id].admin = e.target.value;
                                                                             if (child?.id === 'after_sale') {
-                                                                                form[child?.id].customer = (100 - e.target.value).toFixed(2)
+                                                                                form[child?.id].customer = (Math.abs(100 - e.target.value - (parseInt(form['after_sale'].referral) || 0))).toFixed(2)
                                                                                 // states['after_review'].customer = Math.abs(100 - ((parseInt(form['after_sale'].admin) || 0) + (parseInt(form['after_sale']?.customer) || 0)))
+                                                                            } else if (child?.id == "b2b_after_sale"){
+                                                                                form[child?.id].customer = (Math.abs(100 - e.target.value - (parseInt(form['b2b_after_sale'].referral) || 0))).toFixed(2)
                                                                             }
                                                                             else {
                                                                                 form[child?.id].customer = (100 - e.target.value).toFixed(2)
@@ -219,6 +220,9 @@ export default function ManageCashback() {
                                                                         }
                                                                         if (child.id === 'after_review' && e.target.value <= 100) {
                                                                             setForm({ ...form, [child.id]: { ...form[child.id], customer: e.target.value } })
+                                                                        }
+                                                                        if(child?.id == "b2b_after_sale"){
+                                                                            form['after_review'].customer = (Math.abs(100 - ((parseInt(e.target.value) || 0) + (parseInt(form['b2b_after_sale']?.admin) || 0)))).toFixed(2)
                                                                         }
                                                                     }
                                                                 }}
@@ -292,7 +296,7 @@ export default function ManageCashback() {
                                                                     delete errors[child.id]?.referral;
                                                                     const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                                     if ((isValidInput||e.target.value === '' || e.target.value === '.') && e.target.value <= (100 - parseInt(form[child?.id]?.admin))) {
-                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value, customer: child.id === 'after_sale' ? (Math.abs((100 - Number(form[child?.id]?.admin)) - (Number(e.target.value)))).toFixed(2) : form[child?.id]?.customer } })
+                                                                        setForm({ ...form, [child.id]: { ...form[child.id], referral: e.target.value, customer: (child.id === 'after_sale' || child?.id == "b2b_after_sale") ? (Math.abs((100 - Number(form[child?.id]?.admin)) - (Number(e.target.value)))).toFixed(2) : form[child?.id]?.customer } })
                                                                     }
 
                                                                 }}

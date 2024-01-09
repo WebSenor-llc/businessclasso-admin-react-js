@@ -338,6 +338,12 @@ function BasicInformation({
 
           {watch("ad_type")?.id == "Video" && (
             <div className="text-gray-800 mx-4">
+            <Typography className="font-medium">
+                  Video(size/type): 250mb/.mp4
+                </Typography>
+                <Typography className="font-medium mt-2">
+                  Video Duration: {watch("video_duration")} seconds
+                </Typography>
               <Typography className="font-medium">
                 Rate: ₹
                 {watch("commission")
@@ -356,7 +362,7 @@ function BasicInformation({
               control={control}
               render={({ field: { onChange, value } }) => (
                 <TextField
-                  className="mx-4 mt-8 mb-16 hidden"
+                  className="mx-4 mt-8 mb-16"
                   label="Ad Rate (Cost per view)"
                   type="number"
                   variant="outlined"
@@ -372,7 +378,7 @@ function BasicInformation({
                     setValue("customer_commission", 0);
                     setValue("admin_fee", 0);
                     const total_budget =
-                      parseInt(e.target.value) * parseInt(watch("viewers"));
+                      e.target.value * watch("viewers");
                     setValue("total_budget", total_budget);
                   }}
                   value={value}
@@ -388,7 +394,7 @@ function BasicInformation({
               control={control}
               render={({ field: { onChange, value } }) => (
                 <TextField
-                  className="mx-4 mt-8 mb-16 hidden"
+                  className="mx-4 mt-8 mb-16"
                   label="Customer Commission"
                   type="number"
                   // InputProps={{
@@ -419,7 +425,7 @@ function BasicInformation({
               render={({ field }) => (
                 <TextField
                   {...field}
-                  className="mx-4 mt-8 mb-16 hidden"
+                  className="mx-4 mt-8 mb-16"
                   label="Admin Fee"
                   type="number"
                   // InputProps={{

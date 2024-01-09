@@ -116,6 +116,12 @@ function TotalSaleList() {
         window.open(AppConfig.e_invoice_url)
     }
 
+    function handleViewInvoice(rowData) {
+        navigate("/apps/invoice/sell/" + rowData?.id, {
+            state: { data: rowData, products: rowData?.saleitem }
+        })
+    }
+
     return (
         <FusePageCarded
             classes={{
@@ -168,6 +174,16 @@ function TotalSaleList() {
                                 Download Invoice
                             </Button>
                         ) : ""
+                    }
+                    viewInvoice={
+                        <Button
+                            size="small"
+                            variant="contained"
+                            color="secondary"
+                            onGetProps={handleViewInvoice}
+                        >
+                            View Invoice
+                        </Button>
                     }
                     generateEWayBill={
                         hasActionPermission("accounting_sell_generate_e_waybill", allPermissions) ? (
