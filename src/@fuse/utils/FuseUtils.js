@@ -195,7 +195,7 @@ class FuseUtils {
           type: navItem.type,
           icon: navItem.icon || false,
           url: navItem.url,
-          permission: navItem.permission,
+          permission: navItem?.permission,
           role: navItem.role,
           auth: navItem.auth || null,
           sub_title:navItem.sub_title

@@ -6,18 +6,18 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
+function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
     const [showPassword, setShowPassword] = useState(false);
     const [cshowPassword, setCShowPassword] = useState(false);
     const handleClickShowPassword = () => setShowPassword((show) => !show);
-  
-    
+
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
+    };
+
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -42,8 +42,8 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                 control={control}
                 render={({ field }) => (
                     <TextField
-                    {...field}
-                    disabled={vendor_id?true:false}
+                        {...field}
+                        disabled={vendor_id ? true : false}
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="username"
@@ -129,20 +129,20 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                             label="Password"
                             error={errors?.password?.message || ""}
                             helperText={errors?.password?.message || ""}
-                            type={showPassword?"text":"password"}
+                            type={showPassword ? "text" : "password"}
                             InputProps={{
-                              endAdornment:(
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    aria-label="toggle password visibility"
-                                    onClick={handleClickShowPassword}
-                                    onMouseDown={(e)=>e.preventDefault()}
-                                    edge="end"
-                                  >
-                                   {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
-                                  </IconButton>
-                                </InputAdornment>
-                              )
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            aria-label="toggle password visibility"
+                                            onClick={handleClickShowPassword}
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            edge="end"
+                                        >
+                                            {showPassword ? <VisibilityOff className="text-20" /> : <Visibility className="text-20" />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                )
                             }}
                         />
                     )}
@@ -161,25 +161,41 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                             label="Password Confirmation"
                             error={errors?.password_confirmation?.message || ""}
                             helperText={errors?.password_confirmation?.message || ""}
-                            type={cshowPassword?"text":"password"}
+                            type={cshowPassword ? "text" : "password"}
                             InputProps={{
-                              endAdornment:(
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    aria-label="toggle password visibility"
-                                    onClick={()=>{setCShowPassword(!cshowPassword)}}
-                                    onMouseDown={(e)=>e.preventDefault()}
-                                    edge="end"
-                                  >
-                                   {cshowPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
-                                  </IconButton>
-                                </InputAdornment>
-                              )
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            aria-label="toggle password visibility"
+                                            onClick={() => { setCShowPassword(!cshowPassword) }}
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            edge="end"
+                                        >
+                                            {cshowPassword ? <VisibilityOff className="text-20" /> : <Visibility className="text-20" />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                )
                             }}
                         />
                     )}
                 />
             )}
+
+            <Controller
+                name="business_name"
+                defaultValue=""
+                control={control}
+                render={({ field }) => (
+                    <TextField
+                        {...field}
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        label="Business Name"
+                        error={errors?.business_name?.message || ""}
+                        helperText={errors?.business_name?.message || ""}
+                    />
+                )}
+            />
 
             <Controller
                 name="status"
@@ -247,7 +263,7 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                     />
                 )}
             />
-             <Controller
+            <Controller
                 name="religion"
                 defaultValue=""
                 control={control}
@@ -284,8 +300,8 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                         }}
                         value={value}
                         options={[
-                            {id:"Married",label:"Married"},
-                            {id:'Unmarried',label:"Unmarried"}
+                            { id: "Married", label: "Married" },
+                            { id: 'Unmarried', label: "Unmarried" }
                         ]}
                         renderInput={(params) => (
                             <TextField
@@ -311,8 +327,8 @@ function BasicInformation({ control, errors, setValue, vendor_id,metaData }) {
                         }}
                         value={value}
                         options={[
-                            {id:"Hindi",label:"Hindi"},
-                            {id:'English',label:"English"}
+                            { id: "Hindi", label: "Hindi" },
+                            { id: 'English', label: "English" }
                         ]}
                         renderInput={(params) => (
                             <TextField

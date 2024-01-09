@@ -19,7 +19,8 @@ export const VendorSchema = yup.object({
     aadhar_no:yup.string().test('is-aadhaar', 'Aadhar number should be 12 digit.', (value) => {
         if (!value) return true; // Allow empty values
         return /^[0-9]{12}$/.test(value); // Check if Aadhaar is 12 digits
-      }),  
+      }), 
+      business_name: yup.string().required("Business name is required."), 
     /* pincode: yup.string().required("Pincode is required.")
         .min(6, 'Pincode length should 6 digits only.')
         .max(6, 'Pincode length should 6 digits only.'), */

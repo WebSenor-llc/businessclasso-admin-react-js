@@ -145,6 +145,7 @@ class JwtService extends FuseUtils.EventEmitter {
           if (response.data) {
             this.setSession(response.data.access_token);
             // let _shortcuts = response.data?.user?.theme_shortcut;
+            // store.dispatch(setPermissionsData(response.data?.user?.role?.permissions));
             let user = {
               role: [response?.data?.user?.roles[0].name],
               data: {

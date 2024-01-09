@@ -56,7 +56,7 @@ const Root = styled('div')(({ theme }) => ({
 }));
 
 function renderInputComponent(inputProps) {
-  const { variant, inputRef = () => {}, ref, ...other } = inputProps;
+  const { variant, inputRef = () => { }, ref, ...other } = inputProps;
   return (
     <div className="w-full relative">
       {variant === 'basic' ? (
@@ -111,9 +111,9 @@ function renderInputComponent(inputProps) {
 }
 
 function renderSuggestion(suggestion, { query, isHighlighted }) {
-  const matches = match(suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title, query);
-  const parts = parse(suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title, matches);
-  
+  const matches = match(suggestion?.sub_title !== "" ? suggestion?.sub_title : suggestion.title, query);
+  const parts = parse(suggestion?.sub_title !== "" ? suggestion?.sub_title : suggestion.title, matches);
+
 
   return (
     <MenuItem selected={isHighlighted} component="div">
@@ -151,18 +151,18 @@ function getSuggestions(value, data) {
   return inputLength === 0
     ? []
     : data?.filter((suggestion) => {
-        const keep = count < 10 && match(suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title, inputValue).length > 0;
+      const keep = count < 10 && match(suggestion?.sub_title !== "" ? suggestion?.sub_title : suggestion.title, inputValue).length > 0;
 
-        if (keep) {
-          count += 1;
-        }
+      if (keep) {
+        count += 1;
+      }
 
-        return keep;
-      });
+      return keep;
+    });
 }
 
 function getSuggestionValue(suggestion) {
-  return suggestion?.sub_title!==""?suggestion?.sub_title:suggestion.title;
+  return suggestion?.sub_title !== "" ? suggestion?.sub_title : suggestion.title;
 }
 
 const initialState = {
@@ -229,7 +229,7 @@ function reducer(state, action) {
 
 function FuseSearch(props) {
   const { navigation } = props;
-const userRole = useSelector(({ auth }) => auth.user.role);
+  const userRole = useSelector(({ auth }) => auth.user.role);
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const suggestionsNode = useRef(null);
@@ -237,18 +237,18 @@ const userRole = useSelector(({ auth }) => auth.user.role);
   const buttonNode = useRef(null);
 
   useEffect(() => {
-function itemAuthAllowed(item) {
+    function itemAuthAllowed(item) {
       if (typeof item?.permission !== 'undefined' && item?.permission?.[0] !== '' && props?.permissions?.length > 0) {
         return permissionUtils.hasPermission(item?.permission?.[0], props?.permissions)
       }
     }
 
     function setNavigation() {
-    dispatch({
-      type: 'setNavigation',
-      value: FuseUtils.getFlatNavigation(navigation).filter(item => itemAuthAllowed(item)),
-    });
-}
+      dispatch({
+        type: 'setNavigation',
+        value: FuseUtils.getFlatNavigation(navigation).filter(item => itemAuthAllowed(item)),
+      });
+    }
 
     setNavigation()
   }, [navigation]);
