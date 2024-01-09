@@ -1,6 +1,6 @@
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, TextField, Tooltip } from "@mui/material";
 import { Controller } from "react-hook-form";
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
@@ -46,13 +46,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
                             type="number"
-                            // InputProps={{
-                            //     inputProps: {
-                            //         min: 0,
-                            //         inputMode: 'numeric',
-                            //     },
-                            //     onKeyPress: handleKeyPress,
-                            // }}
+                            InputProps={{
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             onChange={(e) => {
                                 field.onChange(e);
@@ -171,7 +171,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             type="number"
                             variant="outlined"
                             disabled
-                            value={value}
+                            value={parseFloat(value)?.toFixed(2)}
                             error={errors?.share_ad?.amount || ""}
                             helperText={errors?.share_ad?.amount?.message || ""}
                         />

@@ -1,6 +1,6 @@
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, TextField, Tooltip } from "@mui/material";
 import { Controller } from "react-hook-form";
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
@@ -47,13 +47,13 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Quantity"
                             type="number"
-                            // InputProps={{
-                            //     inputProps: {
-                            //         min: 0,
-                            //         inputMode: 'numeric',
-                            //     },
-                            //     onKeyPress: handleKeyPress,
-                            // }}
+                            InputProps={{
+                                inputProps: {
+                                    min: 0,
+                                    inputMode: 'numeric',
+                                },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             onChange={(e) => {
                                 field.onChange(e);
@@ -173,7 +173,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             type="number"
                             variant="outlined"
                             disabled
-                            value={value}
+                            value={parseFloat(value)?.toFixed(2)}
                             error={errors?.view_ad?.amount || ""}
                             helperText={errors?.view_ad?.amount?.message || ""}
                         />

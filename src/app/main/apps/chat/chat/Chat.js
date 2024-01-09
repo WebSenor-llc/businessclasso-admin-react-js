@@ -231,6 +231,23 @@ function Chat(props) {
     return date;
   }
 
+  function renderMessageDate(item) {
+    let date
+    const messageDate = dayjs(item?.createdAt)
+    const currentDate = dayjs()
+    if (messageDate.isSame(currentDate, "day")) {
+      date = "Today " + messageDate.format("HH:mm A")
+    } else {
+      const yesterdayDate = currentDate.subtract(1, 'day');
+      if (messageDate.isSame(yesterdayDate, 'day')) {
+        date = "Yesterday " + messageDate.format("HH:mm A")
+      } else {
+        date = messageDate.format("DD-MM-YYYY HH:mm A")
+      }
+    }
+    return date
+  }
+
   return (
     <>
       <Box
@@ -287,6 +304,12 @@ function Chat(props) {
               {chats?.length > 0 && (
                 <div className="flex flex-col pt-16 px-16 pb-40">
                   {chats?.map((item, i) => {
+                    {/* const firstIndex = Array.from(dayFormatter.entries()).findIndex(([key]) => key === getDays(item?.createdAt)); */}
+                    if (!dayFormatter.has(getDays(item?.createdAt))) {
+                      dayFormatter.set(getDays(item?.createdAt), dayFormatter.size);
+                      dayFormatter.set(getDays(item?.createdAt), i);
+                    }
+                    console.log(dayFormatter.get(getDays(item?.createdAt)));
                     return (
                       <StyledMessageRow
                         key={i}
@@ -297,7 +320,7 @@ function Chat(props) {
                           item?.user?._id == user?.data?.id ? "me" : "contact"
                         )}
                       >
-                        {dayFormatter.get(getDays(item?.createdAt)) == i && <Typography className='text-center mx-auto text-[11px] font-medium bg-[#d0d0d0] rounded-[6px] py-2 px-4 my-[10px]'>{getDays(item?.createdAt)}</Typography>}
+                        {dayFormatter.get(getDays(item?.createdAt)) == i && <Typography className='text-center mx-auto text-[12px] font-medium bg-[#d0d0d0] rounded-[6px] py-[10px] px-[30px] my-[10px]'>{getDays(item?.createdAt)}</Typography>}
                         <div className="bubble flex relative items-center justify-center py-12 max-w-full">
                           {(item?.content_type == 'text' && item?.message_type != 'order_form' && item?.message_type != 'enquiry_form') && (
                             <TextMessage data={item} user={user} />
@@ -314,7 +337,8 @@ function Chat(props) {
                           className={clsx('w-full text-sm mb-5', item?.user?._id == user?.data?.id ? "flex justify-end" : "")}
                           color="text.secondary"
                         >
-                          {item?.send_at}
+                          {/* {item?.send_at} */}
+                          {renderMessageDate(item)}
                         </Typography>
                       </StyledMessageRow>
                     );

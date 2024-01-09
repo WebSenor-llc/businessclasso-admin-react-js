@@ -27,7 +27,6 @@ function Preview({ watch }) {
     setePostPadData(temp);
   }, [watch("action_one"), watch("action_two"), watch("action_three")]);
 
-  console.log(watch('total_budget'),watch('commission'),watch('viewers'),watch('ads_view_per_day'),watch('end_date'), watch('ads_view_per_day'))
   return (
     <React.Fragment>
       <Card className="py-16">
@@ -100,8 +99,8 @@ function Preview({ watch }) {
               <TableCell align="left">
                 {watch("user_view_limit") != 0 &&
                   watch("user_view_limit") != ''
-                  ? watch("user_budget")
-                  : watch("total_budget")}
+                  ? parseFloat(watch("user_budget"))?.toFixed(2)
+                  : parseFloat(watch("total_budget"))?.toFixed(2)}
               </TableCell>
               <TableCell align="left">{watch("commission")}</TableCell>
               <TableCell align="left">
