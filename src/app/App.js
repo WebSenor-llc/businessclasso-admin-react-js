@@ -19,6 +19,7 @@ import FuseAuthorization from '@fuse/core/FuseAuthorization';
 import settingsConfig from 'app/configs/settingsConfig';
 import withAppProviders from './withAppProviders';
 import { AuthProvider } from './auth/AuthContext';
+import PaymentMessageModal from './common/payment-message-modal/PaymentMessageModal';
 
 
 // import axios from 'axios';
@@ -67,6 +68,7 @@ const App = () => {
                     containerRoot: 'bottom-0 right-0 mb-52 md:mb-68 mr-8 lg:mr-80 z-99',
                   }}
                 >
+                  <PaymentMessageModal />
                   <FuseLayout layouts={themeLayouts} />
                 </SnackbarProvider>
               </FuseAuthorization>

@@ -427,7 +427,7 @@ const navigationConfig = [
     subtitle_translate: "MANAGEWALLET",
     type: "group",
     sub_title: "",
-    permission: ['All'],
+    permission: ['admin_wallet_management'],
     role: [localStorage.getItem(AppConfig.localRoleKey)],
     translate: "WALLET",
     children: [
@@ -438,7 +438,7 @@ const navigationConfig = [
         icon: "heroicons-outline:credit-card",
         sub_title: "",
         translate: "WALLET",
-        permission: ['admin_accounting_dashboard_read'],
+        permission: ['admin_wallet_management'],
         role: [localStorage.getItem(AppConfig.localRoleKey)],
         url: "/apps/wallet-history"
       }

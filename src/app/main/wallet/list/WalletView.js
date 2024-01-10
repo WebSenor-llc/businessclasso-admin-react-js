@@ -100,7 +100,7 @@ function WalletHistory() {
                 contentCard: "overflow-hidden",
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
-            header={<WalletHeader walletBalance={wallet_Balance} />}
+            header={<WalletHeader walletBalance={wallet_Balance} setRefreshTable={setRefreshTable} />}
             content={
                 <div>
                     <WalletDashboard
@@ -116,6 +116,7 @@ function WalletHistory() {
                         resource={`wallet-transaction?store_id=${user?.data?.selected_store?.id}`}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
+                        isWalletHistory={true}
                     />
                 </div>
             }

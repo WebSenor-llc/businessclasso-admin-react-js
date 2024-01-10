@@ -681,6 +681,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  resendOTP = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("resend-otp", form).then(response => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      })
+    })
+  }
+
   downloadQR = (form) => {
     return new Promise((resolve, reject) => {
       http.post('empty-qr-assign', form).then((response) => {
@@ -1495,6 +1510,19 @@ class ApiService extends FuseUtils.EventEmitter {
   otpVerify = (form) => {
     return new Promise((resolve, reject) => {
       http.post("otp-verify", form).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
+  walletOtpVerify = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("wallet-otp-verify", form).then(response => {
         if (response.code == 200) {
           resolve(response.data)
         } else {

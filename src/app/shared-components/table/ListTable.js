@@ -2537,6 +2537,15 @@ const [filterData,setFilterData]=useState({
                                           }
                                         }
                                       }
+
+                                      if (props?.isWalletHistory && col?.id == 'amount') {
+                                        value = Number(n[col?.id])/100
+                                      }
+
+                                      if (!props?.isWalletHistory && (col?.id?.includes("budget") || col?.id?.includes("amount") || col?.id?.includes("cost"))) {
+                                        value = n[col?.id] == null ? 0 : n[col?.id] 
+                                      }
+
                                       return (
                                         <React.Fragment key={key}>
                                           {col.showInTable && (
