@@ -12,7 +12,6 @@ import React, { useRef, useState } from "react";
 import { Cropper } from "react-cropper";
 import { Controller } from "react-hook-form";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import FuseInformation from "src/app/common/information/FuseInformation";
 import apiService from "src/app/services/apiService/apiService";
 
 function BasicInformation({ control, errors, setValue, watch, banners, setBanners, croppedImg, setCroppedImg }) {
@@ -70,6 +69,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
         } else {
             const updated = banners?.filter((item, index) => index !== key && item);
             setBanners(updated);
+            setCroppedImg(updated);
             setValue("banners", updated);
         }
     };
@@ -464,7 +464,6 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                         <div className="text-black ps-10 text-sm mt-10 font-300 mb-16">*Banner minimum dimention is 100 x 300px.</div>
                                     </>}
                                 <div className="grid ">
-                                    {console.log(banners, croppedImg)}
                                     {banners?.length > 0 && (
                                         croppedImg?.length > 0 ? (
                                             croppedImg?.map((item, index) => {
@@ -512,9 +511,19 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                         ))}
                                       </div>
                                     </div> */}
+                                            <div className="flex gap-10 items-center">
                                                 <Button variant="contained" className="mr-4 mt-8 w-max" color="secondary" onClick={() => onCrop()}>
                                                     Crop
                                                 </Button>
+                                                <Button
+                                                  variant="contained"
+                                                  className="mr-4 mt-8 w-max"
+                                                  color="secondary"
+                                                  onClick={() => handleRemoveMedia(banners?.[0], 0)}
+                                                >
+                                                  Remove
+                                                </Button>
+                                                </div>
                                             </>
                                         )
                                     )}

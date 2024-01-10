@@ -17,6 +17,8 @@ function Preview({ watch }) {
     )
   const taxAmount = subTotal * userConfig?.data?.services_tax / 100
 
+  console.log(watch("user_budget"), watch("total_budget"))
+
   useEffect(() => {
     const temp = [
       watch("action_one"),
@@ -98,8 +100,8 @@ function Preview({ watch }) {
               <TableCell align="left">
                 {watch("user_view_limit") != 0 &&
                   watch("user_view_limit") != ''
-                  ? watch("user_budget")
-                  : watch("total_budget")}
+                  ? parseFloat(watch("user_budget"))?.toFixed(2)
+                  : parseFloat(watch("total_budget"))?.toFixed(2)}
               </TableCell>
               <TableCell align="left">{watch("commission")}</TableCell>
               <TableCell align="left">

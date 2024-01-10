@@ -1017,7 +1017,7 @@ function AdvertisementFilters({
                       Video Duration: {watch("video_duration")} seconds
                     </Typography>
                     <Typography className="font-medium mt-2">
-                      Rate: ₹{watch("video_duration") * watch("commission")} per
+                      Rate: ₹{parseFloat(watch("video_duration") * watch("commission"))?.toFixed(2)} per
                       view @ ₹{watch("commission")} per second.
                     </Typography>
                   </div>
