@@ -315,10 +315,6 @@ function Chat(props) {
               {chats?.length > 0 && (
                 <div className="flex flex-col pt-16 px-16 pb-40">
                   {chats?.map((item, i) => {
-                    if (!dayFormatter.has(getDays(item?.createdAt))) {
-                      dayFormatter.set(getDays(item?.createdAt), dayFormatter.size);
-                      dayFormatter.set(getDays(item?.createdAt), i);
-                    }
                     return (
                       <StyledMessageRow
                         key={i}
