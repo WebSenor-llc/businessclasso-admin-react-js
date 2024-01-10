@@ -208,7 +208,9 @@ function Chat(props) {
     const dayDisplayDate = new Map();
     for (let i = 0; i < data?.length; i++) {
       const day = getDays(data?.[i]?.createdAt);
-      dayDisplayDate?.set(day, i);
+      if (!dayDisplayDate.has(day)) {
+        dayDisplayDate.set(day, i);
+      }
     }
     setDayFormatter(dayDisplayDate);
   }
@@ -247,6 +249,15 @@ function Chat(props) {
     }
     return date
   }
+
+  document.addEventListener("play", function (e) {
+    var videos = document.getElementsByTagName("video")
+    for (var i = 0, len = videos?.length; i < len; i++) {
+      if (videos?.[i] !== e.target) {
+        videos?.[i].pause()
+      }
+    }
+  }, true)
 
   return (
     <>
@@ -304,12 +315,10 @@ function Chat(props) {
               {chats?.length > 0 && (
                 <div className="flex flex-col pt-16 px-16 pb-40">
                   {chats?.map((item, i) => {
-                    {/* const firstIndex = Array.from(dayFormatter.entries()).findIndex(([key]) => key === getDays(item?.createdAt)); */}
                     if (!dayFormatter.has(getDays(item?.createdAt))) {
                       dayFormatter.set(getDays(item?.createdAt), dayFormatter.size);
                       dayFormatter.set(getDays(item?.createdAt), i);
                     }
-                    console.log(dayFormatter.get(getDays(item?.createdAt)));
                     return (
                       <StyledMessageRow
                         key={i}

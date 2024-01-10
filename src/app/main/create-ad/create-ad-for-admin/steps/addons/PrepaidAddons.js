@@ -59,6 +59,8 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                 const newAmount =
                                     parseFloat(e.target.value) * watch("share_ad.rate") || 0;
                                 setValue("share_ad.amount", newAmount);
+                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + newAmount;
+                                setValue("total_budget", total_budget);
                             }}
                             error={errors?.share_ad?.qty || ""}
                             helperText={errors?.share_ad?.qty?.message || ""}

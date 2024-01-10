@@ -1,10 +1,8 @@
-import { Button, FormControl, FormControlLabel, ListItemIcon, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
-import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
+import dayjs from 'dayjs';
+import { Controller } from "react-hook-form";
 
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
 
 function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
     const handleKeyPress = (event) => {
@@ -140,6 +138,10 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                             parseFloat(e.target.value) * watch("action_two.rate") ||
                                             0;
                                         setValue("action_two.amount", newAmount);
+                                        const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
+                                        let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
+                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit')||1) * Number(end_day)) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_two?.qty || ""}
                                     helperText={errors?.action_two?.qty?.message || ""}
@@ -330,6 +332,10 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                             parseFloat(e.target.value) *
                                             watch("action_three.rate") || 0;
                                         setValue("action_three.amount", newAmount);
+                                        const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
+                                        let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
+                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit')||1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_three?.qty || ""}
                                     helperText={errors?.action_three?.qty?.message || ""}

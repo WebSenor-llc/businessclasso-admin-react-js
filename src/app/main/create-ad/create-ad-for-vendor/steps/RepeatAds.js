@@ -38,7 +38,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
         const start = dayjs(watch('start_date'), 'DD-MM-YYYY');
         const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
         let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-        let total_budget = Number(banner_rate) * Number(watch("reduced_users")) * Number(no_of_view) * Number(end_day)
+        let total_budget = Number(banner_rate) * Number(watch("reduced_users") || watch("viewers")) * Number(no_of_view) * Number(end_day)
         if (watch('end_date')) {
             setValue("ads_view_per_day", end_day);
         }
@@ -206,7 +206,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                     value={value}
                                                     onChange={(e) => {
                                                         onChange(e.target.value)
-                                                        const total = parseInt(watch("reduced_users")) / parseInt(e.target.value)
+                                                        const total = parseInt(watch("reduced_users") || watch("viewers")) / parseInt(e.target.value)
                                                         setValue("total_days", Math.round(total))
                                                     }}
                                                     error={errors?.ads_view_per_day || ""}
@@ -234,7 +234,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                                     onChange={(value) => {
                                                                         onChange(value)
                                                                         const difference = watch("end_date")?.diff(watch("start_date"), "day")
-                                                                        const total_days = parseInt(watch("reduced_users")) / difference
+                                                                        const total_days = parseInt(watch("reduced_users") || watch("viewers")) / difference
                                                                         setValue("total_days", Math.round(total_days))
                                                                     }}
                                                                     slotProps={{

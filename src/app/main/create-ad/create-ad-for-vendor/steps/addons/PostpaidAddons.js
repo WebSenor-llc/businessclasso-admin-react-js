@@ -1,6 +1,7 @@
-import { Button, TextField, Tooltip } from "@mui/material";
-import { Controller } from "react-hook-form";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { Button, TextField, Tooltip } from "@mui/material";
+import dayjs from 'dayjs';
+import { Controller } from "react-hook-form";
 
 function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
@@ -61,6 +62,10 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                     parseFloat(watch("view_ad.rate")) || 0;
                                 setValue("view_ad.amount", newAmount);
                                 setValue("postpaid_budget", newAmount)
+                                const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
+                                let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
+                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit')||1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.qty || ""}
                             helperText={errors?.view_ad?.qty?.message || ""}
@@ -93,7 +98,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
-                                setValue("postpaid_budget", newAmount)
+                                // setValue("postpaid_budget", newAmount)
                             }}
                             error={errors?.view_ad?.rate || ""}
                             helperText={errors?.view_ad?.rate?.message || ""}

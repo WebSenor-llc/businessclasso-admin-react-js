@@ -1,6 +1,6 @@
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip } from "@mui/material";
 import { Controller } from "react-hook-form";
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
     const handleKeyPress = (event) => {
@@ -104,6 +104,8 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                             parseFloat(e.target.value) * watch("action_one.rate") ||
                                             0;
                                         setValue("action_one.amount", newAmount);
+                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_one?.qty || ""}
                                     helperText={errors?.action_one?.qty?.message || ""}

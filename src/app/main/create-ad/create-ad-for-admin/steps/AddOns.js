@@ -1,16 +1,15 @@
-import { Button, Card, CardContent, TextField } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import apiService from "src/app/services/apiService/apiService";
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
-import SupportType from "./addons/SupportType";
+import { Button, Card, CardContent } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
+import React, { useEffect, useState } from "react";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import apiService from "src/app/services/apiService/apiService";
+import AdditionalTarget from "./addons/AdditionalTarget";
 import PostpaidAddons from "./addons/PostpaidAddons";
 import PrepaidAddons from "./addons/PrepaidAddons";
-import AdditionalTarget from "./addons/AdditionalTarget";
 import SocialMedia from "./addons/SocialMedia";
-import { Controller } from "react-hook-form";
+import SupportType from "./addons/SupportType";
 
 function AddOns({ control, errors, setValue, watch }) {
   const { user } = store.getState()
@@ -150,10 +149,10 @@ function AddOns({ control, errors, setValue, watch }) {
   ]);
 
   const calculateAddonPrepaidAmount = () => {
-    const shareAmount = parseInt(watch("share_ad.amount")) || 0
-    const actionOne = parseInt(watch("action_one.amount")) || 0
-    const actionTwo = parseInt(watch("action_two.amount")) || 0
-    const actionThree = parseInt(watch("action_three.amount")) || 0
+    const shareAmount = parseFloat(watch("share_ad.amount")) || 0
+    const actionOne = parseFloat(watch("action_one.amount")) || 0
+    const actionTwo = parseFloat(watch("action_two.amount")) || 0
+    const actionThree = parseFloat(watch("action_three.amount")) || 0
     const prepaid_addon_amount = shareAmount + actionOne + actionTwo + actionThree
     setValue("addon_prepaid_budget", prepaid_addon_amount)
   }

@@ -586,7 +586,7 @@ function BasicInformation({
           </div>
           <div className="pb-28">
             {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6"> {banners?.[0]?.primary_key
-              && banners?.[0]?.url ? "" : "Upload"} Banner Image</Typography>}
+              && banners?.[0]?.url ? "" : "Upload"} {watch("ad_type")?.id == "Video" ? "Video" : "Banner Image"}</Typography>}
             {watch('ad_type')?.id === "Banners" && (
               <div className="flex gap-5">
                 {aspectRatios.map((el) => {
