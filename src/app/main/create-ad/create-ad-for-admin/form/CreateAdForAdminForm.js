@@ -20,11 +20,12 @@ import { defaultValues } from "./defaultValues";
 import handleGetValues from "./handleGetValues";
 import handleSetSubmit from "./handleSetSubmit";
 import setAudienceQueries from "./setAudienceQueries";
+import PaymentDialog from "../steps/PaymentDialog";
 
 const steps = [
   "Basic Information",
   "Advertisement Filters",
- // "Repeat Ads (Optional)",
+  // "Repeat Ads (Optional)",
   "Select Add Ons (Optional)",
   "Preview",
 ];
@@ -45,6 +46,7 @@ function CreateAdForAdmin() {
   const [adStatus, setAdStatus] = useState(null);
   const [activeStep, setActiveStep] = useState(0);
   const [selectedGender, setSelectedGender] = useState([]);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [banners, setBanners] = useState([]);
   const [croppedImg, setCroppedImg] = useState([]);
   const [adData, setAdData] = useState(null);
@@ -107,8 +109,8 @@ function CreateAdForAdmin() {
         handleGetValues(res?.data, setValue, setBanners, setSelectedGender);
         const video_thumbnail = res?.data?.thumbnail_src;
         const tempImgArr = [];
-        res?.data?.images?.map((item)=>{
-          if(item?.image_src?.includes('.mp4')){
+        res?.data?.images?.map((item) => {
+          if (item?.image_src?.includes('.mp4')) {
             tempImgArr.push({ url: item?.image_src, primary_key: item?.id, thumbnail: video_thumbnail })
           } else {
             tempImgArr.push({ url: item?.image_src, primary_key: item?.id })
@@ -228,7 +230,9 @@ function CreateAdForAdmin() {
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
-              navigate("/apps/advertisement/admin/list");
+              if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
+                navigate("/apps/advertisement/admin/list");
+              }
             }
           })
           .catch((error) => console.log(error))
@@ -244,7 +248,9 @@ function CreateAdForAdmin() {
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
-              navigate("/apps/advertisement/admin/list");
+              if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
+                navigate("/apps/advertisement/admin/list");
+              }
             }
           })
           .catch((error) => console.log(error))
@@ -257,10 +263,19 @@ function CreateAdForAdmin() {
     <FuseNoDataFound tile="Data" />
   ) : (
     <React.Fragment>
+      {showPaymentModal && (
+        <PaymentDialog
+          watch={watch}
+          data={adData}
+          show={showPaymentModal}
+          setShow={setShowPaymentModal}
+        />
+      )}
+
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} navigateBack={() => { navigate(-1) }}/>
+            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} navigateBack={() => { navigate(-1) }} />
           }
           content={
             loading ? (
@@ -347,7 +362,7 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                   {/*  {activeStep == 2 && (
+                    {/*  {activeStep == 2 && (
                       <RepeatAds
                         control={control}
                         errors={errors}
@@ -367,14 +382,16 @@ function CreateAdForAdmin() {
 
                     {activeStep == 3 && <Preview watch={watch} />}
                   </div>
-                  <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{zIndex:10000}}>
-                  <SubmitButtons
-                    activeStep={activeStep}
-                    handleBack={handleBack}
-                    watch={watch}
-                  errors={errors}
-                  control={control}
-                  />
+                  <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
+                    <SubmitButtons
+                      activeStep={activeStep}
+                      handleBack={handleBack}
+                      watch={watch}
+                      errors={errors}
+                      control={control}
+                      setShowPaymentModal={setShowPaymentModal}
+                      adStatus={adStatus}
+                    />
                   </div>
                 </div>
               </div>

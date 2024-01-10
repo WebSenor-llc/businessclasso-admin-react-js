@@ -158,7 +158,12 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     if (event.nativeEvent.submitter.name == "draft") {
         _form.append("status", "Draft");
     } else {
-        _form.append('status', "Publish")
+        if (data?.total_budget == 0 || data?.total_budget < 0) {
+            _form.append("status", "Publish")
+        } else {
+            _form.append("status", "Unpublish")
+        }
+        // _form.append('status', "Publish")
     }
 
     _form.append("campaign_name", data?.campaign_name);
@@ -170,14 +175,14 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     _form.append("store_id", 1);
     _form.append("vendor_id", 1);
     if (data?.isUpload) {
-        banners?.map((item, index)=>{
+        banners?.map((item, index) => {
             _form.append(`ad_file[${index}]`, item?.url)
         })
         // data?.ads_img_details?.map((item, index)=>{
         //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
         // })
         _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
-        if(data?.ad_type?.id == 'Video'){
+        if (data?.ad_type?.id == 'Video') {
             _form.append('thumbnail', data.ad_video_thumbnail);
         }
     }

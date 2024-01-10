@@ -9,12 +9,14 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate } from "react-router-dom";
 import useRazorpay from "react-razorpay";
 import AppConfig from "src/utils/appConfig";
+import { echo } from "src/app/services/pusher/pusher";
+import { setPaymentMessageData, setPaymentNavigation, setShowPaymentMessageModal } from "app/store/paymentMessageSlice";
 
 function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();
   const { userConfig } = store.getState()
   const { user } = useSelector((state) => state?.auth);
-  const [paymentMethod, setPaymentMethod] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("wallet");
   const [paymentMethods, setPaymentMethods] = useState([])
   const [loading, setLoading] = useState(false);
   const [amount, setAmount] = useState(0)
@@ -45,12 +47,26 @@ function PaymentDialog({ show, setShow, data, watch }) {
     setAmount(total)
   }, [watch("total_budget")])
 
+  function handlePaymentListner(order_id) {
+    const channel = echo.channel(`CcavenueStatus.${order_id}`)
+    channel.listen("CCAvenue", (ev) => {
+      if (ev?.data) {
+        store.dispatch(setShowPaymentMessageModal(true))
+        store.dispatch(setPaymentMessageData(ev?.data))
+        store.dispatch(setPaymentNavigation("/apps/advertisement/admin/list"))
+        setShow(false)
+      }
+    })
+  }
+
   const handleSubmit = () => {
     setLoading(true);
     const order_create_payload = new FormData()
     order_create_payload.append("item_id", data?.id)
     order_create_payload.append("price", amount)
     order_create_payload.append("payment_method", paymentMethod)
+    order_create_payload.append("model_type", "advertisements")
+    
     apiService.createOrder(order_create_payload).then((res) => {
       if (res?.code == 200) {
         const create_payment_payload = new FormData()
@@ -58,9 +74,13 @@ function PaymentDialog({ show, setShow, data, watch }) {
         apiService.createPaymentOrder(create_payment_payload).then((pay_res) => {
           if (pay_res?.code == 200) {
             if (paymentMethod == 'wallet') {
-              handleOrderComplete(pay_res, amount)
+              handleOrderComplete(pay_res?.data?.paymentable_id, amount)
             } else {
-              handleRazorPay(pay_res, amount)
+              const url = AppConfig.apiUrl?.split("api/")
+              window.open(url?.[0] + "payment/" + res?.data?.id)
+              handlePaymentListner(res?.data?.id)
+              
+              // handleRazorPay(pay_res, amount)
             }
           }
         }).catch((error) => {
@@ -86,7 +106,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             variant: "success",
           })
         );
-        navigate("/apps/advertisement/list");
+        navigate("/apps/advertisement/admin/list");
       }
     }).catch((error) => {
       console.log("error at order complete -> ", error);

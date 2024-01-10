@@ -1,78 +1,92 @@
 import { Button, Typography } from "@mui/material"
 
-function SubmitButtons({ activeStep, handleBack,watch,errors, control }) {
+function SubmitButtons({ activeStep, handleBack, adStatus, watch, errors, control, setShowPaymentModal }) {
     return (
         <div className="grid sm:grid-cols-2">
-        <div className="grid sm:grid-cols-3 gap-2">
-            {watch("ad_type")?.id !== "" &&
-                <>
-                    <div className="flex items-center">
-                        <div className="block text-center">
+            <div className="grid sm:grid-cols-3 gap-2">
+                {watch("ad_type")?.id !== "" &&
+                    <>
+                        <div className="flex items-center">
+                            <div className="block text-center">
 
-                            <Typography className="text-md">
-                                {parseFloat(watch("total_budget"))?.toFixed(2)}
-                            </Typography>
-                            <Typography className=" ">
-                                <span className="font-600">Total Budget(exclude tax)</span>
-                            </Typography>
+                                <Typography className="text-md">
+                                    {parseFloat(watch("total_budget"))?.toFixed(2)}
+                                </Typography>
+                                <Typography className=" ">
+                                    <span className="font-600">Total Budget(exclude tax)</span>
+                                </Typography>
+                            </div>
                         </div>
-                    </div>
-                    <div className="flex items-center">
-                        <div className="block text-center">
+                        <div className="flex items-center">
+                            <div className="block text-center">
 
-                            <Typography className="text-md">
-                                {watch('user_view_limit') != 0 || watch("user_view_limit") != ''?watch('user_view_limit'):watch("viewers")}
-                            </Typography>
-                            <Typography className=" ">
-                                <span className="font-600">Available Audience</span>
-                            </Typography>
+                                <Typography className="text-md">
+                                    {watch('user_view_limit') != 0 || watch("user_view_limit") != '' ? watch('user_view_limit') : watch("viewers")}
+                                </Typography>
+                                <Typography className=" ">
+                                    <span className="font-600">Available Audience</span>
+                                </Typography>
+                            </div>
                         </div>
-                    </div>
-                </>}
-        </div>
+                    </>}
+            </div>
 
-        <div className="mt-5 flex gap-10 justify-end">
-            {activeStep !== 0 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    onClick={handleBack}
-                >
-                    Back
-                </Button>
-            ) : null}
-            {activeStep !== 3 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    type="submit"
-                >
-                    Next
-                </Button>
-            ) : null}
+            <div className="mt-5 flex gap-10 justify-end">
+                {activeStep !== 0 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                ) : null}
+                {activeStep !== 3 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        type="submit"
+                    >
+                        Next
+                    </Button>
+                ) : null}
 
-            {activeStep == 3 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    type="submit"
-                    name="draft"
-                >
-                    Save as Draft
-                </Button>
-            ) : null}
+                {adStatus == "Unpublish" ? (
+                    activeStep == 3 ? (
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            onClick={() => setShowPaymentModal(true)}
+                        >
+                            Make Payment
+                        </Button>
+                    ) : null
+                ) : (
+                    <>
+                        {activeStep == 3 ? (
+                            <Button
+                                variant="contained"
+                                className="primary-color"
+                                type="submit"
+                                name="draft"
+                            >
+                                Save as Draft
+                            </Button>
+                        ) : null}
 
-            {activeStep == 3 ? (
-                <Button
-                    variant="contained"
-                    className="primary-color"
-                    type="submit"
-                    name="upload"
-                >
-                    Upload Ad
-                </Button>
-            ) : null}
-        </div>
+                        {activeStep == 3 ? (
+                            <Button
+                                variant="contained"
+                                className="primary-color"
+                                type="submit"
+                                name="upload"
+                            >
+                                Upload Ad
+                            </Button>
+                        ) : null}
+                    </>
+                )}
+            </div>
         </div>
     )
 }
