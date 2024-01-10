@@ -62,6 +62,18 @@ export const productSchema = yup.object().shape({
                 return this.createError({ message: 'Fix cashback amount cannot be greater than profit' });
             }
             return true;
+        }).test("isNegative", "Fix cashback amount cannot be in negative.", function (value) {
+            if (value < 0) {
+                return false
+            }
+            return true
+        }),
+    alert_stock: yup.number().nullable().transform((value, orignalValue) => (orignalValue === '' ? null : value))
+        .test("isNegative", "Alert stock cannot be in negative.", function (value) {
+            if (value < 0) {
+                return false
+            }
+            return true
         }),
     amount: yup.number().required("Price is required.").typeError("Price is required.")
         .min(1, "Price can not less than 1."),
