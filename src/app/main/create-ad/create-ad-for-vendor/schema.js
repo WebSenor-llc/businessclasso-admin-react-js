@@ -1,3 +1,4 @@
+import isValidUsername from "src/utils/isValidUsername";
 import * as yup from "yup";
 
 export const CreateAdForVendorSchema = yup.object().shape({
@@ -23,7 +24,10 @@ export const CreateAdForVendorSchema = yup.object().shape({
       'Admin fee should be a non-negative number.',
       (value) => value === null || value === '' || value >= 0
     ),
-  campaign_name: yup.string().required("Capmaign name is required."),
+  campaign_name: yup.string().required("Capmaign name is required.")
+    .test("isValid", "This is a registered title. You can't use it.", function (value) {
+      return isValidUsername(value)
+    }),
   banners: yup.array().when(['ad_type'], (ad_type, schema) => {
     return ad_type[0]?.id === 'Banners'
       ? schema.min(2, 'At least 2 Banners are required.')
@@ -56,27 +60,27 @@ export const CreateAdForVendorSchema = yup.object().shape({
       yup.object().shape({
         type: yup.string(),
         qty: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Quantity is required'),
           otherwise: () => yup.string().nullable()
         }),
         rate: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Rate is required'),
           otherwise: () => yup.string().nullable()
         }),
         customer_commission: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Customer Commission is required'),
           otherwise: () => yup.string().nullable()
         }),
         admin_fee: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Admin Fee is required'),
           otherwise: () => yup.string().nullable()
         }),
         amount: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),
@@ -131,27 +135,27 @@ export const CreateAdForVendorSchema = yup.object().shape({
       yup.object().shape({
         type: yup.string().nullable(),
         qty: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Quantity is required'),
           otherwise: () => yup.string().nullable()
         }),
         rate: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Rate is required'),
           otherwise: () => yup.string().nullable()
         }),
         customer_commission: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Customer Commission is required'),
           otherwise: () => yup.string().nullable()
         }),
         admin_fee: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Admin Fee is required'),
           otherwise: () => yup.string().nullable()
         }),
         amount: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),
@@ -196,27 +200,27 @@ export const CreateAdForVendorSchema = yup.object().shape({
       yup.object().shape({
         type: yup.string().nullable(),
         qty: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Quantity is required'),
           otherwise: () => yup.string().nullable()
         }),
         rate: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Rate is required'),
           otherwise: () => yup.string().nullable()
         }),
         customer_commission: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Customer Commission is required'),
           otherwise: () => yup.string().nullable()
         }),
         admin_fee: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Admin Fee is required'),
           otherwise: () => yup.string().nullable()
         }),
         amount: yup.string().when("type", {
-          is: (type) => type !== ""&&type !== null&&type!==undefined,
+          is: (type) => type !== "" && type !== null && type !== undefined,
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),

@@ -1,3 +1,4 @@
+import isValidUsername from "src/utils/isValidUsername"
 import * as yup from "yup"
 
 export const CreateFlashAdSchema = yup.object().shape({
@@ -7,7 +8,10 @@ export const CreateFlashAdSchema = yup.object().shape({
         label: yup.string().required("Ad Type is required."),
     }),
     start_date: yup.string().required("Start Date is required."),
-    campaign_name: yup.string().required("Capmaign name is required."),
+    campaign_name: yup.string().required("Capmaign name is required.")
+        .test("isValid", "This is a registered title. You can't use it.", function (value) {
+            return isValidUsername(value)
+        }),
     banners: yup
         .array()
         .min(1, "Banner is required.")

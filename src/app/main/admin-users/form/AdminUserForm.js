@@ -28,6 +28,7 @@ import { use } from "i18next";
 import { func, object } from "prop-types";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import isValidUsername from "src/utils/isValidUsername";
 
 export default function AdminUserForm(props) {
   const value = store.getState().auth.states || [];
@@ -178,7 +179,9 @@ export default function AdminUserForm(props) {
   }
 
   const handleChange = (e) => {
-    if (
+    if ((e.target.name == "name" || e.target.name == "username") && !isValidUsername(e.target.value)) {
+      setErrors({ ...errors, [e.target.name]: "This is a registered title. You can't use it." })
+    } else if (
       (e.target.name === "password_confirmation" ||
         e.target.name === "password") &&
       e.target.value.length <= 7 &&
@@ -224,7 +227,7 @@ export default function AdminUserForm(props) {
       form.password?.length >= 8 &&
       form.password === form.password_confirmation &&
       errors?.password_confirmation ===
-        "Password and confirm password do not match"
+      "Password and confirm password do not match"
     ) {
       const updatedErrors = { ...errors };
       delete updatedErrors.password_confirmation;
@@ -395,6 +398,7 @@ export default function AdminUserForm(props) {
           redirectUrl={"/apps/admin-role/list"}
           title={"User"}
           id={user_id}
+          disabled={Boolean(loading)}
         />
       }
       content={
@@ -538,8 +542,8 @@ export default function AdminUserForm(props) {
                             <InputAdornment position="end">
                               <IconButton
                                 aria-label="toggle password visibility"
-                                onClick={()=>{setCShowPassword(!cshowPassword)}}
-                                onMouseDown={(e)=>e.preventDefault()}
+                                onClick={() => { setCShowPassword(!cshowPassword) }}
+                                onMouseDown={(e) => e.preventDefault()}
                                 edge="end"
                               >
                                 {cshowPassword ? (

@@ -1,3 +1,4 @@
+import isValidUsername from "src/utils/isValidUsername";
 import * as yup from "yup";
 
 export const CreateAdForAdminSchema = yup.object().shape({
@@ -14,7 +15,10 @@ export const CreateAdForAdminSchema = yup.object().shape({
       'Admin fee should be a non-negative number.',
       (value) => value === null || value === '' || value >= 0
     ),
-  campaign_name: yup.string().required("Capmaign name is required."),
+  campaign_name: yup.string().required("Capmaign name is required.")
+    .test("isValid", "This is a registered title. You can't use it.", function (value) {
+      return isValidUsername(value)
+    }),
   banners: yup.array().when(['ad_type'], (ad_type, schema) => {
     return ad_type[0]?.id === 'Banners'
       ? schema.min(2, 'At least 2 Banners are required.')
@@ -47,36 +51,36 @@ export const CreateAdForAdminSchema = yup.object().shape({
     then: () =>
       yup.object().shape({
         type: yup.string(),
-        qty:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Quantity is required'),
-          otherwise:()=>yup.string().nullable()
+        qty: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Quantity is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        rate:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Rate is required'),
-          otherwise:()=>yup.string().nullable()
+        rate: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Rate is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        customer_commission:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Customer Commission is required'),
-          otherwise:()=>yup.string().nullable()
+        customer_commission: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Customer Commission is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        admin_fee:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Admin Fee is required'),
-          otherwise:()=>yup.string().nullable()
+        admin_fee: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Admin Fee is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        amount:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Amount is required'),
-          otherwise:()=>yup.string().nullable()
+        amount: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Amount is required'),
+          otherwise: () => yup.string().nullable()
         }),
         link: yup
           .string()
           .notRequired()
           .when('type', {
-            is: (type, value) => type && type === 'install_app' , // Check if the link is entered
+            is: (type, value) => type && type === 'install_app', // Check if the link is entered
             then: () => yup.string().notRequired()
               .when("link", {
                 is: (link) => link !== "" && link !== null,
@@ -86,15 +90,15 @@ export const CreateAdForAdminSchema = yup.object().shape({
 
             otherwise: () => yup.string().when('type', {
               is: (type) => type === 'subscribe',
-              then:()=> yup.string()
-              .when("link", {
-                is: (link) => link !== "" && link !== null,
-                then: () => yup.string().matches(/^https?:\/\/(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/, 'Please enter a valid link'),
-                otherwise: () => yup.string().nullable()
-              })
+              then: () => yup.string()
+                .when("link", {
+                  is: (link) => link !== "" && link !== null,
+                  then: () => yup.string().matches(/^https?:\/\/(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/, 'Please enter a valid link'),
+                  otherwise: () => yup.string().nullable()
+                })
             }), // No regex match if link is not entered
           }),
-          link_two: yup
+        link_two: yup
           .string()
           .notRequired()
           .when('type', {
@@ -105,7 +109,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
                 then: () => yup.string().matches(/^https:\/\/apps\.apple\.com\//i, 'Please enter a valid link.').required('Either Android Link or IOS Link is required.'),
                 otherwise: () => yup.string().nullable()
               }),
-            otherwise: ()=>yup.string().nullable()
+            otherwise: () => yup.string().nullable()
           }),
 
         admin_fee: yup
@@ -122,30 +126,30 @@ export const CreateAdForAdminSchema = yup.object().shape({
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
-        qty:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Quantity is required'),
-          otherwise:()=>yup.string().nullable()
+        qty: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Quantity is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        rate:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Rate is required'),
-          otherwise:()=>yup.string().nullable()
+        rate: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Rate is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        customer_commission:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Customer Commission is required'),
-          otherwise:()=>yup.string().nullable()
+        customer_commission: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Customer Commission is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        admin_fee:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Admin Fee is required'),
-          otherwise:()=>yup.string().nullable()
+        admin_fee: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Admin Fee is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        amount:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Amount is required'),
-          otherwise:()=>yup.string().nullable()
+        amount: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Amount is required'),
+          otherwise: () => yup.string().nullable()
         }),
         link: yup
           .string()
@@ -187,30 +191,30 @@ export const CreateAdForAdminSchema = yup.object().shape({
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
-        qty:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Quantity is required'),
-          otherwise:()=>yup.string().nullable()
+        qty: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Quantity is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        rate:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Rate is required'),
-          otherwise:()=>yup.string().nullable()
+        rate: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Rate is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        customer_commission:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Customer Commission is required'),
-          otherwise:()=>yup.string().nullable()
+        customer_commission: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Customer Commission is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        admin_fee:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Admin Fee is required'),
-          otherwise:()=>yup.string().nullable()
+        admin_fee: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Admin Fee is required'),
+          otherwise: () => yup.string().nullable()
         }),
-        amount:yup.string().when("type",{
-          is:(type)=>type!=="" && type!==undefined && type!==null,
-          then:()=>yup.string().required('Amount is required'),
-          otherwise:()=>yup.string().nullable()
+        amount: yup.string().when("type", {
+          is: (type) => type !== "" && type !== undefined && type !== null,
+          then: () => yup.string().required('Amount is required'),
+          otherwise: () => yup.string().nullable()
         }),
         link: yup
           .string()
