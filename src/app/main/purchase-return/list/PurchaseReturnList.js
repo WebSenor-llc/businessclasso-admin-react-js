@@ -21,10 +21,10 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "purchase_paid",
+        id: "total_amount",
         align: "left",
         disablePadding: false,
-        label: "Paid Total",
+        label: "Total Amount",
         sort: false,
         showInFilter: true,
     },
@@ -52,15 +52,6 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
-    // {
-    //     id: "action",
-    //     align: "left",
-    //     disablePadding: false,
-    //     label: "Action",
-    //     sort: false,
-    //     isAction: true,
-    //     showInFilter: false,
-    // },
 ]
 
 function PurchaseReturnList() {

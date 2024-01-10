@@ -153,7 +153,7 @@ function PurchaseReturnForm() {
                 }
                 actions={
                     <>
-                        <Button autoFocus variant="contained" onClick={() => setConfirmModal(false)}>
+                        <Button onClick={() => setConfirmModal(false)}>
                             Cancel
                         </Button>
                         <Button
