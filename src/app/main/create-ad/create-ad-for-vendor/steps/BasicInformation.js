@@ -446,7 +446,7 @@ function BasicInformation({
                     setValue("customer_commission", 0);
                     setValue("admin_fee", 0);
                     const total_budget =
-                      parseInt(e.target.value) * parseInt(watch("viewers"));
+                      e.target.value * watch("viewers");
                     setValue("total_budget", total_budget);
                   }}
                   value={value}

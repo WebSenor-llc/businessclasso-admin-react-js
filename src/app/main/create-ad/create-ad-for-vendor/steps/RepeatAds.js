@@ -2,21 +2,18 @@ import {
     Card,
     CardContent,
     Checkbox,
-    FormControl,
     FormControlLabel,
     FormGroup,
-    Radio,
-    RadioGroup,
-    TextField,
+    TextField
 } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
+import moment from "moment";
 import React, { useEffect } from "react";
 import { Controller } from "react-hook-form";
 import PollQuestions from "../../flash-ad/steps/PollQuestions";
-import moment from "moment";
 
 function RepeatAds({ control, errors, setValue, watch }) {
     const old_budget = watch('total_budget');
@@ -40,8 +37,8 @@ function RepeatAds({ control, errors, setValue, watch }) {
         let no_of_view = watch('view_limit')||1;
         const start = dayjs(watch('start_date'), 'DD-MM-YYYY');
         const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
-        let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1
-        let total_budget = Number(banner_rate) * Number(total_viewers) * Number(no_of_view) * Number(end_day)
+        let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
+        let total_budget = Number(banner_rate) * Number(watch("reduced_users")) * Number(no_of_view) * Number(end_day)
         if (watch('end_date')) {
             setValue("ads_view_per_day", end_day);
         }
@@ -209,7 +206,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                     value={value}
                                                     onChange={(e) => {
                                                         onChange(e.target.value)
-                                                        const total = parseInt(watch("viewers")) / parseInt(e.target.value)
+                                                        const total = parseInt(watch("reduced_users")) / parseInt(e.target.value)
                                                         setValue("total_days", Math.round(total))
                                                     }}
                                                     error={errors?.ads_view_per_day || ""}
@@ -237,7 +234,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                                     onChange={(value) => {
                                                                         onChange(value)
                                                                         const difference = watch("end_date")?.diff(watch("start_date"), "day")
-                                                                        const total_days = parseInt(watch("viewers")) / difference
+                                                                        const total_days = parseInt(watch("reduced_users")) / difference
                                                                         setValue("total_days", Math.round(total_days))
                                                                     }}
                                                                     slotProps={{

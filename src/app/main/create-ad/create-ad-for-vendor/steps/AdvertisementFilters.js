@@ -1224,6 +1224,7 @@ function AdvertisementFilters({
                         handleReduceViewersChange(e.target.value);
                         if (e.target.value <= watch("viewers")) {
                           const user_budget = e.target.value * watch("commission");
+                          setValue("reduced_users", e.target.value);
                           setValue("user_budget", user_budget);
                           setValue("total_budget", user_budget);
                         } else {
