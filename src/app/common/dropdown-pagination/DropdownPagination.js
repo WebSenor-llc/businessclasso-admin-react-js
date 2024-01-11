@@ -26,7 +26,7 @@ function DropdownPagination(props) {
         apiService.getDropdownDataWithPagination(props?.resource + query, searchQuery)
             .then(res => {
                 if (res?.code == 200 || res?.status == 200) {
-                    setTotalPage(res?.data?.total)
+                    setTotalPage(res?.data?.last_page)
                     const temp = []
                     res?.data?.data?.map(item => {
                         if (props?.resource == 'products') {
@@ -67,7 +67,8 @@ function DropdownPagination(props) {
     }
 
     useEffect(() => {
-        let timer;
+        if(searchQuery){
+            let timer;
         const delay = 1000
         timer = setTimeout(() => {
             getOptions()
@@ -75,6 +76,7 @@ function DropdownPagination(props) {
         return () => {
             clearTimeout(timer)
         }
+    }
     }, [searchQuery])
 
     return (
