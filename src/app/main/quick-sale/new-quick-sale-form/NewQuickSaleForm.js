@@ -286,6 +286,7 @@ function NewQuickSaleForm() {
                     header={
                         <CommonFormHeader
                             navigateBack={() => navigate(-1)}
+                            title={"Quick Sell"}
                             disabled={
                                 Boolean(loading) ||
                                 Boolean(watch("priceErrors")?.some(el => el != '')) ||

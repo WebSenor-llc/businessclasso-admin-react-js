@@ -1,9 +1,7 @@
-import { Create } from "@mui/icons-material";
+import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
-import { Button, Tooltip } from "@mui/material";
 
 const cols = [
     {
@@ -81,13 +79,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
     };
 
     function pageEditProps(rowData) {
-        if (rowData?.vendor_id) {
-            navigate("/apps/create-ad-for-partner/form/" + rowData?.uuid);
-        } else if (rowData?.advertisement_type == 'Flash') {
-            navigate("/apps/create-flash-ad/form/" + rowData?.id);
-        } else {
-            navigate("/apps/create-ad-for-admin/form/" + rowData?.uuid);
-        }
+            navigate("/apps/create-ad-for-admin/form/" + rowData?.id);
     }
 
     return (
@@ -96,7 +88,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"vendor/advertisement?status=Unpublish"}
+            resource={"advertisement?status=Unpublish"}
             editRoleAction={
                 <Button
                     size="small"

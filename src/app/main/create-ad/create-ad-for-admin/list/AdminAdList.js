@@ -1,17 +1,17 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { useState } from "react";
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import PublishedAdList from "./tabs/PublishedAdList";
 import { Button, Tab, Tabs } from "@mui/material";
-import DraftAdList from "./tabs/DrafAdList";
-import apiService from "src/app/services/apiService/apiService";
-import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import store from "app/store/index";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
+import DraftAdList from "./tabs/DrafAdList";
 import PausedAdList from "./tabs/PausedAdList";
+import PublishedAdList from "./tabs/PublishedAdList";
 import StoppedAdList from "./tabs/StoppedAdList";
-import { useSelector } from "react-redux";
+import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import UnapprovedAdList from "./tabs/UnapprovedAdList";
 
 function AdminAdList() {
@@ -114,6 +114,7 @@ function AdminAdList() {
             <Tab className="h-64" label="Paused Ad" />
             <Tab className="h-64" label="Stopped Ad" />
             <Tab className="h-64" label="Unapproved Ad" />
+            <Tab className="h-64" label="Unpublished Ad" />
           </Tabs>
           <div className="px-6">
             {tabValue == 0 && (
@@ -150,6 +151,10 @@ function AdminAdList() {
 
             {tabValue == 4 && (
               <UnapprovedAdList />
+            )}
+
+            {tabValue == 5 && (
+              <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
             )}
           </div>
         </div>

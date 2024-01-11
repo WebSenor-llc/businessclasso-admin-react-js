@@ -260,6 +260,12 @@ function BasicInformation({
     setSingleBanner([]);
   };
 
+  function handleCustomerCommission(inputValue){
+    if (inputValue > Number(watch("commission"))) {
+      setValue("customer_commission", Number(watch("commission"))?.toFixed(2));
+    }
+  }
+
   return (
     <React.Fragment>
       <CommonActionModal
@@ -380,6 +386,7 @@ function BasicInformation({
                     const total_budget =
                       e.target.value * watch("viewers");
                     setValue("total_budget", total_budget);
+                    setValue("commission", e.target.value);
                   }}
                   value={value}
                   error={errors?.commission || ""}
@@ -407,9 +414,14 @@ function BasicInformation({
                   variant="outlined"
                   onChange={(e) => {
                     onChange(e.target.value);
+                    handleCustomerCommission(e.target.value);
+                    if(e.target.value <= Number(watch("commission"))){
                     const admin_fee =
-                      parseInt(watch("commission")) - parseInt(e.target.value) || 0;
-                    setValue("admin_fee", admin_fee);
+                      parseFloat(watch("commission")) - parseFloat(e.target.value) || 0;
+                    setValue("admin_fee", admin_fee?.toFixed(2));
+                    } else {
+                      setValue("admin_fee", Number(watch("commission"))?.toFixed(2));
+                    }
                   }}
                   value={value}
                   error={errors?.customer_commission || ""}

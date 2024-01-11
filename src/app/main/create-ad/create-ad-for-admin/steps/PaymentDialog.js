@@ -1,16 +1,16 @@
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/material";
-import { useEffect, useState } from "react";
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import PaymentIcon from "./PaymentIcon";
-import { useSelector } from "react-redux";
-import apiService from "src/app/services/apiService/apiService";
-import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
-import { useNavigate } from "react-router-dom";
-import useRazorpay from "react-razorpay";
-import AppConfig from "src/utils/appConfig";
-import { echo } from "src/app/services/pusher/pusher";
+import store from "app/store/index";
 import { setPaymentMessageData, setPaymentNavigation, setShowPaymentMessageModal } from "app/store/paymentMessageSlice";
+import { useEffect, useState } from "react";
+import useRazorpay from "react-razorpay";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import apiService from "src/app/services/apiService/apiService";
+import { echo } from "src/app/services/pusher/pusher";
+import AppConfig from "src/utils/appConfig";
+import PaymentIcon from "./PaymentIcon";
 
 function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();
@@ -38,9 +38,9 @@ function PaymentDialog({ show, setShow, data, watch }) {
   useEffect(() => {
     const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
       (
-        parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+        parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget"))
       ) : (
-        parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget")) + parseInt(watch("postpaid_budget"))
+        parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget"))
       )
     const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
     const total = subTotal + taxAmount
@@ -149,7 +149,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
   return (
     <CommonActionModal
       open={show}
-      onClose={() => setShow(false)}
+      handleClose={() => setShow(false)}
       title={"Payment"}
       content={
         <div className="min-w-[50%]">
