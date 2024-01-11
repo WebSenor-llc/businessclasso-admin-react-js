@@ -17,8 +17,6 @@ function Preview({ watch }) {
     )
   const taxAmount = subTotal * userConfig?.data?.services_tax / 100
 
-  console.log(watch("user_budget"), watch("total_budget"))
-
   useEffect(() => {
     const temp = [
       watch("action_one"),

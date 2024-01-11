@@ -15,10 +15,10 @@ function ProductFields({ control, errors, setValue, getValues, productOptions, w
             const parsedPrice = parseInt(price)
             const parsedQuantity = parseInt(quantity)
             const amount = isNaN(price) || isNaN(quantity) ? 0 : parsedPrice * parsedQuantity
-            setValue(`dynamicFields[${index}].amount`, amount)
+            setValue(`dynamicFields[${index}].amount`, (parseFloat(amount)).toFixed(2))
             total += amount
-            setValue("payable_amount", total)
-            setValue("total", total)
+            setValue("payable_amount", (parseFloat(total)).toFixed(2))
+            setValue("total", (parseFloat(total)).toFixed(2))
         })
     }
 

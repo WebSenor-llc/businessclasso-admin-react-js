@@ -178,7 +178,6 @@ function BasicInformation({
           videoElement.onloadedmetadata = () => {
             const videoDuration = Math.round(videoElement.duration);
             setValue("video_duration", videoDuration);
-            console.log(videoDuration, "sizeInMb")
             // if (videoDuration > 6) {
             //   store.dispatch(
             //     showMessage({
@@ -475,7 +474,7 @@ function BasicInformation({
                 <Typography className="font-medium mt-2">
                   Rate: ₹
                   {watch("commission")
-                    ? watch("video_duration") * watch("commission")
+                    ? parseFloat(watch("video_duration") * watch("commission"))?.toFixed(2)
                     : ""}{" "}
                   per view @ ₹{watch("commission") ? watch("commission") : 0} per
                   second.
@@ -644,21 +643,31 @@ function BasicInformation({
             <div>
               {banners?.length > 0 &&
                 (watch("ad_type")?.id == "Video" ? (
-                  <div className="w-[400px] h-[250px]">
+                  <div className="w-[400px] h-auto">
                     {croppedImg?.[0]?.primary_key ? (
-                      <img
-                        src={croppedImg?.[0]?.thumbnail}
-                        className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
-                        alt="video thumbnail"
-                      />
+                      <React.Fragment>
+                        <img
+                          src={croppedImg?.[0]?.thumbnail}
+                          className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
+                          alt="video thumbnail"
+                        />
+                        <Button
+                          variant="contained"
+                          className="mr-4 mt-8 primary-color"
+                          onClick={() => handleRemoveMedia(croppedImg?.[0]?.thumbnail, 0)}
+                        >
+                          Remove
+                        </Button>  
+                      </React.Fragment>
                     ) : (
-                      <>
+                      <React.Fragment>
                         <Card className="my-16">
                           <CardContent>
                             <VideoThumbnail
                               className="mt-10 rounded-md"
                               videoUrl={URL.createObjectURL(banners?.[0]?.url)}
                               thumbnailHandler={(thumbnail) => {
+                                console.log(thumbnail)
                                 fetch(thumbnail)
                                   .then((res) => res.blob())
                                   .then((blob) => {
@@ -683,7 +692,7 @@ function BasicInformation({
                           </CardContent>
                         </Card>
 
-                      </>
+                      </React.Fragment>
 
                     )}
                   </div>

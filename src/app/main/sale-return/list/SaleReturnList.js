@@ -1,15 +1,13 @@
 import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button, TextField, Tooltip } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import React, { useEffect, useState } from "react"
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import HistoryIcon from '@mui/icons-material/History';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import { useNavigate } from "react-router-dom";
-import hasActionPermission from "src/utils/hasActionPermission";
+import React, { useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -36,14 +34,14 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
-    {
-        id: "payment_status",
-        align: "left",
-        disablePadding: false,
-        label: "Payment Status",
-        sort: false,
-        showInFilter: true,
-    },
+    // {
+    //     id: "payment_status",
+    //     align: "left",
+    //     disablePadding: false,
+    //     label: "Payment Status",
+    //     sort: false,
+    //     showInFilter: true,
+    // },
     {
         id: "created_at",
         align: "left",

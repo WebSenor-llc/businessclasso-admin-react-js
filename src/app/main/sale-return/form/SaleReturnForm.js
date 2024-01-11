@@ -1,20 +1,20 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import React, { useState, useEffect } from "react"
+import { Autocomplete, Button, TextField, TextareaAutosize, Typography } from "@mui/material"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
+import { showMessage } from "app/store/fuse/messageSlice"
+import store from "app/store/index"
+import dayjs from "dayjs"
+import React, { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { useNavigate, useParams } from "react-router-dom"
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import apiService from "src/app/services/apiService/apiService"
 import ProductFields from "./ProductFields"
-import { Autocomplete, Button, TextField, TextareaAutosize, Typography } from "@mui/material"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
-import dayjs from "dayjs"
-import store from "app/store/index"
-import { showMessage } from "app/store/fuse/messageSlice"
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 
 const defaultValues = {
     payment_method: { id: "", label: "" },
@@ -70,7 +70,6 @@ function SaleReturnForm() {
                         quantity: item?.qty,
                         amount: parseInt(item?.per_product_price) * parseInt(item?.qty),
                         purchase_item_id: item?.purchase_item_id,
-                        return_qty: item?.qty,
                         sale_item_id: item?.id,
                         store_id: item?.store_id
                     }
@@ -97,7 +96,7 @@ function SaleReturnForm() {
                     setError(`dynamicFields[${index}].return_qty`, { message: "Return quantity is required." })
                 } else if (return_qty < 1) {
                     setError(`dynamicFields[${index}].return_qty`, { message: 'Return quantity should not less than 1.' })
-                } else if (return_qty > quantity) {
+                } else if (parseInt(return_qty) > parseInt(quantity)) {
                     setError(`dynamicFields[${index}].return_qty`, { message: 'Return quantity should not greater than quantity.' })
                 } else {
                     clearErrors()

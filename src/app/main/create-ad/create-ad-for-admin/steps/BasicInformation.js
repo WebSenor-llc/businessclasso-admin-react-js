@@ -353,7 +353,7 @@ function BasicInformation({
               <Typography className="font-medium">
                 Rate: ₹
                 {watch("commission")
-                  ? (watch("video_duration") * watch("commission")).toFixed(2)
+                  ? parseFloat(watch("video_duration") * watch("commission")).toFixed(2)
                   : 0}{" "}
                 per view @ ₹{watch("commission") ? watch("commission") : 0} per
                 second.
@@ -579,7 +579,7 @@ function BasicInformation({
           <div>
             {banners?.length > 0 &&
               (watch("ad_type")?.id == "Video" ? (
-                <div className="w-[400px] h-[250px]">
+                <div className="w-[400px] h-auto">
                   {croppedImg?.[0]?.primary_key ?
                   <React.Fragment>
                     <img src={croppedImg?.[0]?.thumbnail} className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4" alt="video thumbnail" /> 

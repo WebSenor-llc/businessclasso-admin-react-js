@@ -1,21 +1,20 @@
-import { yupResolver } from "@hookform/resolvers/yup"
+import FuseLoading from "@fuse/core/FuseLoading"
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
+import FusePageCarded from "@fuse/core/FusePageCarded"
+import { Autocomplete, Button, TextField, TextareaAutosize, Typography } from "@mui/material"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
+import { showMessage } from "app/store/fuse/messageSlice"
+import store from "app/store/index"
+import dayjs from "dayjs"
 import React, { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { useNavigate, useParams } from "react-router-dom"
-import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
-import { Autocomplete, Button, TextField, TextareaAutosize, Typography } from "@mui/material"
-import FusePageCarded from "@fuse/core/FusePageCarded"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
-import FuseLoading from "@fuse/core/FuseLoading"
 import apiService from "src/app/services/apiService/apiService"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import dayjs from "dayjs"
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import ProductFields from "./ProductFields"
-import store from "app/store/index"
-import { showMessage } from "app/store/fuse/messageSlice"
 
 const defaultValues = {
     payment_method: { id: "", label: "" },
@@ -91,7 +90,7 @@ function PurchaseReturnForm() {
                     setError(`dynamicFields[${index}].return_qty`, { message: "Return quantity is required." })
                 } else if (return_qty < 1) {
                     setError(`dynamicFields[${index}].return_qty`, { message: 'Return quantity should not less than 1.' })
-                } else if (return_qty > quantity) {
+                } else if (parseInt(return_qty) > parseInt(quantity)) {
                     setError(`dynamicFields[${index}].return_qty`, { message: 'Return quantity should not greater than quantity.' })
                 } else {
                     clearErrors()

@@ -429,11 +429,6 @@ function AdvertisementFilters({
                     />
                   )}
                 />
-                {selectedLocation.length > 0 &&
-                  console.log(
-                    selectedLocation,
-                    selectedLocation[selectedLocation.length - 1].label
-                  )}
                 {selectedLocation?.length > 0 && (
                   <div className="mt-24 pb-4 ">
                     <FormGroup className="grid sm:grid-cols-3 gap-10 max-h-[15rem] overflow-y-scroll px-16">
