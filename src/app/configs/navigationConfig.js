@@ -406,6 +406,16 @@ const navigationConfig = [
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/reported-ad/list",
           },
+          // {
+          //   id: "advertisement.reported-review",
+          //   translate: "REPORTEDREVIEW",
+          //   title: "Reported Review",
+          //   type: "item",
+          //   sub_title: "",
+          //   permission: ['admin_ads_design_request_read'],
+          //   role: [localStorage.getItem(AppConfig.localRoleKey)],
+          //   url: "/apps/reported-review/list",
+          // },
           {
             id: "advertisement.polls-report",
             translate: "POLLSREPORT",

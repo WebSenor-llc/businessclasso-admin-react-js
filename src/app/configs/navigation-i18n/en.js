@@ -25,6 +25,7 @@ const locale = {
   ADMINADVERTISEMENT: "Create Ads For Admin",
   PARTNERADVERTISEMENT: "Create Ads For Partner",
   REPORTEDADVERTISEMENTS: "Reported Advertisements",
+  REPORTEDREVIEW: "Reported Review",
   POLLSREPORT: "Polls Report",
   FLASHADS: 'Create Flash Ads',
   ADVERTISEMENTS: "Advertisements",

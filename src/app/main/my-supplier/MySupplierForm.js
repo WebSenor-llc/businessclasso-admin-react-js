@@ -1,16 +1,16 @@
 import FuseLoading from "@fuse/core/FuseLoading";
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Autocomplete, TextField } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { schema } from "./schema";
 import apiService from "src/app/services/apiService/apiService";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
-import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
+import { schema } from "./schema";
 
 function MySupplierForm() {
   const navigate = useNavigate();
@@ -69,6 +69,7 @@ function MySupplierForm() {
           setValue("city", res?.data?.city);
           setValue("state", res?.data?.state);
           setValue("pincode", res?.data?.pincode);
+          setValue("country", res?.data?.country);
           setValue("gst_no", res?.data?.gst_no);
         }
       }

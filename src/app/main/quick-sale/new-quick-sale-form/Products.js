@@ -116,6 +116,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                 const qty = parseInt(updatedProduct.qty);
                 const amount = price * qty;
                 // const taxAmount = (price * qty * tax) / 100;
+                updatedProduct.per_unit_selling_price = price;
                 updatedProduct.amount = amount
                 const newProfit = parseFloat(price) - parseFloat(updatedProduct.purchase_price);
                 updatedProduct.profit = newProfit;

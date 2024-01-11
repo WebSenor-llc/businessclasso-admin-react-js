@@ -1,9 +1,9 @@
-import { IconButton, Typography, Button, Dialog, DialogContent, DialogActions, AppBar, Toolbar } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import { AppBar, Button, Dialog, DialogActions, DialogContent, IconButton, Toolbar, Typography } from "@mui/material";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
 import React, { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
 
 function Products({ user, setProducts, products, setValue, isSameState, isGstRequired }) {
     const [isDeleting, setIsDeleting] = useState(false)
@@ -103,6 +103,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                 const qty = parseInt(updatedProduct.qty);
                 const amount = price * qty;
                 const taxAmount = (price * qty * tax) / 100;
+                updatedProduct.per_unit_selling_price = price;
                 updatedProduct.amount = amount + taxAmount;
                 const newProfit = parseFloat(price) - parseFloat(updatedProduct.purchase_price);
                 updatedProduct.profit = newProfit;

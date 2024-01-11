@@ -96,7 +96,7 @@ function ViewSellInvoice() {
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="center">
-                                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)}
+                                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
                                                 </TableCell>
                                                 <TableCell align="center">
                                                     {product?.qty}

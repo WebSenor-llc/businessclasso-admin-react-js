@@ -1,15 +1,15 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
+import { Button, Typography } from "@mui/material"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import store from "app/store/index"
+import dayjs from "dayjs"
 import React, { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import apiService from "src/app/services/apiService/apiService"
-import { useNavigate } from "react-router-dom"
-import { Typography, Button } from "@mui/material"
-import dayjs from "dayjs"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import numberToWords from "src/utils/numberToWords"
 
 function BalanceSheet() {
@@ -91,7 +91,10 @@ function BalanceSheet() {
                                             className="w-full"
                                             format="DD-MM-YYYY"
                                             label="From Date"
-                                            onChange={(date) => setFromDate(dayjs(date))}
+                                            onChange={(date) => {
+                                                setFromDate(dayjs(date))
+                                                setToDate(null)
+                                            }}
                                             value={fromDate ? dayjs(fromDate) : null}
                                         />
                                     </DemoContainer>
@@ -103,6 +106,7 @@ function BalanceSheet() {
                                             className="w-full"
                                             format="DD-MM-YYYY"
                                             label="To Date"
+                                            minDate={fromDate}
                                             onChange={(date) => setToDate(dayjs(date))}
                                             value={toDate ? dayjs(toDate) : null}
                                         />

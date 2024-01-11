@@ -1,4 +1,4 @@
-import { Typography, TextField, Box, InputAdornment } from "@mui/material"
+import { Box, InputAdornment, TextField, Typography } from "@mui/material"
 import { Controller } from "react-hook-form"
 
 function Summary({ watch, user, errors, control }) {
@@ -18,7 +18,7 @@ function Summary({ watch, user, errors, control }) {
                     </div>
                     <div className="flex items-center justify-between gap-10 mt-10">
                         <Typography className="font-semibold">
-                            Received Amount
+                            Paid Amount
                         </Typography>
                         <Controller
                             name="purchase_paid"

@@ -1,19 +1,18 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
+import { Button, Typography } from "@mui/material"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import store from "app/store/index"
+import clsx from "clsx"
+import dayjs from "dayjs"
+import html2canvas from 'html2canvas'
+import jsPDF from 'jspdf'
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import apiService from "src/app/services/apiService/apiService"
-import { useNavigate } from "react-router-dom";
-import { Typography } from "@mui/material"
-import dayjs from "dayjs"
-import clsx from "clsx"
-import { Button } from "@mui/material"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 
 const bold = ['Gross Revenue', 'Total Net Revenue', 'Gross Profit', 'Expenses', 'Earnings Before Interest & Taxes', 'Earnings Before Taxes', 'Net Earnings']
 
@@ -128,7 +127,10 @@ function ProfitAndLoss() {
                                             className="w-full"
                                             format="DD-MM-YYYY"
                                             label="From Date"
-                                            onChange={(date) => setFromDate(dayjs(date))}
+                                            onChange={(date) => {
+                                                setFromDate(dayjs(date))
+                                                setToDate(null)
+                                            }}
                                             value={fromDate ? dayjs(fromDate) : null}
                                         />
                                     </DemoContainer>
@@ -140,6 +142,7 @@ function ProfitAndLoss() {
                                             className="w-full"
                                             format="DD-MM-YYYY"
                                             label="To Date"
+                                            minDate={fromDate}
                                             onChange={(date) => setToDate(dayjs(date))}
                                             value={toDate ? dayjs(toDate) : null}
                                         />
