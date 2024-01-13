@@ -27,7 +27,7 @@ const AdvertisementConfig = {
     },
     {
       permission: '',
-      path: "/apps/advertisement/analytics/:id",
+      path: "/apps/advertisement/analytics/:campaign_name/:id",
       element: <AdvertisementAnalytics />,
     },
   ],

@@ -146,6 +146,7 @@ function AdminAdList() {
               <StoppedAdList
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                handleDuplicateAd={handleDuplicateAd}
               />
             )}
 

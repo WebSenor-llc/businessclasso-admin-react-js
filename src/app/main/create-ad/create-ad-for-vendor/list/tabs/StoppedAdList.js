@@ -1,12 +1,15 @@
 import ListTable from "app/shared-components/table/ListTable";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import hasActionPermission from "src/utils/hasActionPermission";
+import { useSelector } from "react-redux";
+import { Button } from "@mui/material";
 
 const cols = [
     {
         id: "campaign_name",
         align: "left",
         disablePadding: false,
-        label: "Campaign Name",
+        label: "Capaign Name",
         sort: false,
         showInFilter: true,
     },
@@ -21,26 +24,42 @@ const cols = [
         isImageSrc: true,
     },
     {
-        id: "campaign_description",
+        id: "remaining_budget",
         align: "left",
         disablePadding: false,
-        label: "Campaign Description",
+        label: "Prepaid Budget",
         sort: false,
         showInFilter: true,
     },
     {
-        id: "start_date",
+        id: "postpaid_budget",
         align: "left",
         disablePadding: false,
-        label: "Start Date",
+        label: "Postpaid Budget",
         sort: false,
         showInFilter: true,
     },
     {
-        id: "end_date",
+        id: "postpaid_remaining_budget",
         align: "left",
         disablePadding: false,
-        label: "End Date",
+        label: "Postpaid Remaining Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "total_viewers",
+        align: "left",
+        disablePadding: false,
+        label: "Number Of Views",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "ads_total_view",
+        align: "left",
+        disablePadding: false,
+        label: "Total Visitors",
         sort: false,
         showInFilter: true,
     },
@@ -52,12 +71,30 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Date",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
 ];
 
 function StoppedAdList({setDownloadData, setColumns}) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
-
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+    
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -79,6 +116,20 @@ function StoppedAdList({setDownloadData, setColumns}) {
             onGetTableData={onGetTableData}
             resource={"advertisement?status=Backout&created_for=vendor"}
             actionLength={2}
+            viewRowData={
+                hasActionPermission("admin_advertisement_update", allPermissions) ? (
+                    <React.Fragment>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            size="small"
+                            onGetProps={handleDuplicateAd}
+                        >
+                            Repeat Ad
+                        </Button>
+                    </React.Fragment>
+                ) : ""
+            }
         />
     )
 }

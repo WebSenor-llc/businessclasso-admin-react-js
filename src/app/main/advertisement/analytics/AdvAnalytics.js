@@ -10,6 +10,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import FuseLoading from "@fuse/core/FuseLoading";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import generateRandomColor from "src/utils/generateRandomColor";
+import AdvertisementDetail from "../detail/AdvertisementDetail";
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
     '& .FusePageSimple-header': {
@@ -32,7 +33,7 @@ const animate = {
 };
 
 function AdvertisementAnalytics() {
-    const { id } = useParams()
+    const { id, campaign_name } = useParams()
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
     const [analytics, setAnalytics] = useState([])
@@ -63,7 +64,7 @@ function AdvertisementAnalytics() {
 
     return (
         <Root
-            header={<CommonListHeader title="Advertisement Analytics" navigateBack={() => navigate(-1)} hideSearch />}
+            header={<CommonListHeader title={campaign_name + " Analytics"} navigateBack={() => navigate(-1)} hideSearch />}
             content={
                 loading ? (
                     <FuseLoading />
@@ -113,6 +114,8 @@ function AdvertisementAnalytics() {
                                     )
                                 })}
                             </motion.div>
+
+                            <AdvertisementDetail />
                         </div>
                     )
                 )

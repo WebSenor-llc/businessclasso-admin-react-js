@@ -145,6 +145,7 @@ function VendorAdList() {
               <StoppedAdList
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                handleDuplicateAd={handleOpenModal}
               />
             )}
           </div>

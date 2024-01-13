@@ -14,7 +14,7 @@ const cols = [
         id: "campaign_name",
         align: "left",
         disablePadding: false,
-        label: "Campaign Name",
+        label: "Capaign Name",
         sort: false,
         showInFilter: true,
     },
@@ -29,26 +29,42 @@ const cols = [
         isImageSrc: true,
     },
     {
-        id: "campaign_description",
+        id: "remaining_budget",
         align: "left",
         disablePadding: false,
-        label: "Campaign Description",
+        label: "Prepaid Budget",
         sort: false,
         showInFilter: true,
     },
     {
-        id: "start_date",
+        id: "postpaid_budget",
         align: "left",
         disablePadding: false,
-        label: "Start Date",
+        label: "Postpaid Budget",
         sort: false,
         showInFilter: true,
     },
     {
-        id: "end_date",
+        id: "postpaid_remaining_budget",
         align: "left",
         disablePadding: false,
-        label: "End Date",
+        label: "Postpaid Remaining Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "total_viewers",
+        align: "left",
+        disablePadding: false,
+        label: "Number Of Views",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "ads_total_view",
+        align: "left",
+        disablePadding: false,
+        label: "Total Visitors",
         sort: false,
         showInFilter: true,
     },
@@ -57,6 +73,14 @@ const cols = [
         align: "left",
         disablePadding: false,
         label: "Ad Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Date",
         sort: false,
         showInFilter: true,
     },
@@ -107,8 +131,8 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
         handleCloseMenu()
     }
 
-    function handleViewAnalytics() {
-        navigate('/apps/advertisement/analytics/' + modalData?.id)
+    function handleViewAnalytics(rowData) {
+        navigate(`/apps/advertisement/analytics/${rowData?.campaign_name}/${rowData?.id}`)
     }
 
     useEffect(()=>{
@@ -145,6 +169,16 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                         </IconButton>
                     ) : ""
                 }
+                viewAdAnalytics={
+                    <Button
+                        variant="contained"
+                        color="secondary"
+                        size="small"
+                        onGetProps={handleViewAnalytics}
+                    >
+                        View Details
+                    </Button>
+                }
             />
             <Popover
                 id={popoverId}
@@ -159,7 +193,6 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 <div className="p-5">
                     <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
                     <MenuItem onClick={() => handleShowModal('Backout')}> Stop </MenuItem>
-                    <MenuItem onClick={handleViewAnalytics}> View Analytics </MenuItem>
                 </div>
             </Popover>
 
