@@ -170,21 +170,13 @@ function PaymentDialog({ show, setShow, data, watch }) {
           </div>
 
           <div className="text-center text-lg mt-20">
-            {(paymentMethod == 'wallet' || paymentMethod == 'advertisement_wallet') && (
-              <React.Fragment>
-                <div className="font-medium">
-                  Wallet Balance :{" "}
-                  <span className="font-semibold">
-                    {user?.data?.selected_store?.currency_data?.symbol} {user?.wallet_balance}
-                  </span>
-                </div>
-                <div className="font-medium mt-4">
-                  Advertisement Wallet Balance :{" "}
-                  <span className="font-semibold">
-                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(advWalletBalance)).toFixed(2) || 0}
-                  </span>
-                </div>
-              </React.Fragment>
+            {paymentMethod == 'wallet' && (
+              <div className="font-medium">
+                Wallet Balance :{" "}
+                <span className="font-semibold">
+                  {user?.data?.selected_store?.currency_data?.symbol} {user?.wallet_balance}
+                </span>
+              </div>
             )}
             <div className="font-medium mt-4">
               Payable Amount :{" "}
@@ -218,9 +210,9 @@ function PaymentDialog({ show, setShow, data, watch }) {
               </div>
             </div>
 
-            {(paymentMethod == 'wallet' || paymentMethod == 'advertisement_wallet') && (
+            {paymentMethod == 'wallet' && (
               <>
-                {(paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance)) || (paymentMethod == 'advertisement_wallet' && parseFloat(amount) > parseFloat(advWalletBalance)) && (
+                {(paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance)) && (
                   <div className="mt-4 text-red-600 text-center">
                     Insufficient Balance
                   </div>
@@ -239,8 +231,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             variant="contained"
             className="primary-color"
             disabled={
-              loading || (paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance)) ||
-              (paymentMethod == 'advertisement_wallet' && parseFloat(amount) > parseFloat(advWalletBalance))
+              loading || (paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance))
             }
             autoFocus
             onClick={handleSubmit}
