@@ -27,7 +27,8 @@ function PaymentDialog({ show, setShow, data, watch }) {
     setLoading(true)
     apiService.getPaymentConfig().then(res => {
       if (res?.code == 200) {
-        setPaymentMethods(res?.data)
+        const filtered = res?.data?.filter(item => item?.slug != 'advertisement_wallet')
+        setPaymentMethods(filtered)
       }
     }).catch(error => console.log(error)).finally(() => setLoading(false))
   }

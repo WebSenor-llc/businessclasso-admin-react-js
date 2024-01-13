@@ -168,7 +168,8 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
     _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
-    _form.append("gst_amount", data?.gst_amount)
+    _form.append("gst_amount", (parseFloat(data?.gst_amount)).toFixed(2) || 0)
+    _form.append("remaining_budget", data?.total_budget)
     
     if (data?.isUpload) {
         banners?.map((item, index)=>{
