@@ -574,6 +574,7 @@ function AdvertisementFilters({
                       <div className="mt-5">
                         <Autocomplete
                           multiple
+                          limitTags={2}
                           id="checkboxes-tags-demo"
                           options={metaData?.occupation}
                           disableCloseOnSelect
@@ -702,6 +703,7 @@ function AdvertisementFilters({
                         })} */}
                         <Autocomplete
                           multiple
+                          limitTags={2}
                           id="checkboxes-tags-demo"
                           options={metaData?.religion}
                           disableCloseOnSelect
@@ -807,6 +809,7 @@ function AdvertisementFilters({
                         {
                           <Autocomplete
                             multiple
+                            limitTags={2}
                             id="checkboxes-tags-demo"
                             options={metaData?.interests}
                             disableCloseOnSelect
@@ -892,6 +895,7 @@ function AdvertisementFilters({
                       <div className="mt-5 ">
                         <Autocomplete
                           multiple
+                          limitTags={2}
                           id="checkboxes-tags-demo"
                           options={metaData?.income_group}
                           disableCloseOnSelect

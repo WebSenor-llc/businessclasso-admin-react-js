@@ -96,7 +96,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
-                                setValue("postpaid_budget", newAmount)
+                                
                             }}
                             error={errors?.view_ad?.rate || ""}
                             helperText={errors?.view_ad?.rate?.message || ""}

@@ -2,7 +2,7 @@ import { Button, FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/m
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import { setPaymentMessageData, setPaymentNavigation, setShowPaymentMessageModal } from "app/store/paymentMessageSlice";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import useRazorpay from "react-razorpay";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -21,6 +21,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
   const [loading, setLoading] = useState(false);
   const [amount, setAmount] = useState(0)
   const [Razorpay] = useRazorpay()
+  const [advWalletBalance, setAdvWalletBalance] = useState(0)
 
   const getPaymentConfigData = () => {
     setLoading(true)
@@ -31,8 +32,18 @@ function PaymentDialog({ show, setShow, data, watch }) {
     }).catch(error => console.log(error)).finally(() => setLoading(false))
   }
 
+  function getWalletBalance() {
+    setLoading(true)
+    apiService.getWalletBalance(user?.data?.selected_store?.id).then(res => {
+      if (res?.code == 200) {
+        setAdvWalletBalance(res?.data?.advertisement_wallet)
+      }
+    }).catch(error => console.log(error)).finally(() => setLoading(false))
+  }
+
   useEffect(() => {
     getPaymentConfigData()
+    getWalletBalance()
   }, [])
 
   useEffect(() => {
@@ -66,7 +77,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
     order_create_payload.append("price", amount)
     order_create_payload.append("payment_method", paymentMethod)
     order_create_payload.append("model_type", "advertisements")
-    
+
     apiService.createOrder(order_create_payload).then((res) => {
       if (res?.code == 200) {
         const create_payment_payload = new FormData()
@@ -79,7 +90,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
               const url = AppConfig.apiUrl?.split("api/")
               window.open(url?.[0] + "payment/" + res?.data?.id)
               handlePaymentListner(res?.data?.id)
-              
+
               // handleRazorPay(pay_res, amount)
             }
           }
@@ -158,16 +169,24 @@ function PaymentDialog({ show, setShow, data, watch }) {
           </div>
 
           <div className="text-center text-lg mt-20">
-            {paymentMethod == 'wallet' && (
-              <div className="font-medium">
-                Wallet Balance :{" "}
-                <span className="font-semibold">
-                  ₹ {user?.wallet_balance}
-                </span>
-              </div>
+            {(paymentMethod == 'wallet' || paymentMethod == 'advertisement_wallet') && (
+              <React.Fragment>
+                <div className="font-medium">
+                  Wallet Balance :{" "}
+                  <span className="font-semibold">
+                    {user?.data?.selected_store?.currency_data?.symbol} {user?.wallet_balance}
+                  </span>
+                </div>
+                <div className="font-medium mt-4">
+                  Advertisement Wallet Balance :{" "}
+                  <span className="font-semibold">
+                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(advWalletBalance)).toFixed(2) || 0}
+                  </span>
+                </div>
+              </React.Fragment>
             )}
             <div className="font-medium mt-4">
-              Amount :{" "}
+              Payable Amount :{" "}
               <span className="font-semibold">
                 ₹ {amount}
               </span>
@@ -198,14 +217,13 @@ function PaymentDialog({ show, setShow, data, watch }) {
               </div>
             </div>
 
-            {paymentMethod == 'wallet' && (
+            {(paymentMethod == 'wallet' || paymentMethod == 'advertisement_wallet') && (
               <>
-                {parseFloat(amount) >
-                  parseFloat(user?.wallet_balance) && (
-                    <div className="mt-4 text-red-600 text-center">
-                      Insufficient Balance
-                    </div>
-                  )}
+                {(paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance)) || (paymentMethod == 'advertisement_wallet' && parseFloat(amount) > parseFloat(advWalletBalance)) && (
+                  <div className="mt-4 text-red-600 text-center">
+                    Insufficient Balance
+                  </div>
+                )}
               </>
             )}
           </div>
@@ -218,18 +236,15 @@ function PaymentDialog({ show, setShow, data, watch }) {
           </Button>
           <Button
             variant="contained"
-          className="primary-color" 
+            className="primary-color"
             disabled={
-              loading ||
-                parseFloat(amount) >
-                parseFloat(user?.wallet_balance) || !paymentMethod
-                ? true
-                : false
+              loading || (paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance)) ||
+              (paymentMethod == 'advertisement_wallet' && parseFloat(amount) > parseFloat(advWalletBalance))
             }
             autoFocus
             onClick={handleSubmit}
           >
-            {loading ? "Please wait" : "Pay"}
+            {loading ? "Please wait" : ("Pay " + amount?.toFixed(2))}
           </Button>
         </>
       }

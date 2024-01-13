@@ -9,6 +9,15 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         }
     };
 
+    function handleReset() {
+        setValue("action_one.type", '')
+        setValue("action_one.qty", "")
+        setValue("action_one.amount", "")
+        setValue("action_one.link", "")
+        setValue("action_one.link_two", "")
+        setValue("action_one.customer_commission", "")
+    }
+
 
     return (
         <div className="mt-10">
@@ -17,7 +26,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                 <Tooltip title=" Advertiser can target to either of the following i.e Visit  Website, Follow Youtube channel, Buy from Website or Install the apps. This will be add-on budget and calculated in prepaid mode. ">
                     <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
-                <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={() => { setValue("action_one.type", "") }}>Reset</div>
+                <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={handleReset}>Reset</div>
             </div>
             <div className="font-semibold py-6">Choose any of the 1 action</div>
             <div className=" mt-10">
@@ -225,7 +234,6 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 />
                             )}
                         />
-                        {console.log(watch("action_one.type"))}
                         <Controller
                             name="action_one.link"
                             defaultValue=""
@@ -234,7 +242,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label={watch("action_one.type") && watch("action_one.type") === "install_app" ? "Add Android Link" : "Add Link"}
+                                    label={
+                                        watch("action_one.type") === "install_app"
+                                            ? "Add Android Link"
+                                            : watch("action_one.type") === "subscribe"
+                                                ? "https://www.youtube.com/....."
+                                                : "Add Link"
+                                    }
                                     type="text"
                                     variant="outlined"
                                     error={errors?.action_one?.link || ""}

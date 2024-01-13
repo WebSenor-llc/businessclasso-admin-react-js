@@ -58,6 +58,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   data?.occupations?.map((item) => {
     tempOccupation.push({
       id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
       primary_key: item?.id,
     });
   });
@@ -67,6 +68,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   data?.income_groups?.map((item) => {
     tempIncome.push({
       id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
       primary_key: item?.id,
     });
   });
@@ -76,6 +78,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   data?.religions?.map((item) => {
     tempReligion.push({
       id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
       primary_key: item?.id,
     });
   });
@@ -85,6 +88,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   data?.interests?.map((item) => {
     tempInterest.push({
       id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
       primary_key: item?.id,
     });
   });

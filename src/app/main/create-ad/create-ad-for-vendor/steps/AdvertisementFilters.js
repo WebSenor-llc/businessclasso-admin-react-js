@@ -575,6 +575,7 @@ function AdvertisementFilters({
                         })} */}
                         <Autocomplete
                           multiple
+                          limitTags={2}
 
                           id="checkboxes-tags-demo"
                           options={metaData?.type_of_ownership}
@@ -635,6 +636,7 @@ function AdvertisementFilters({
 
                         <Autocomplete
                           multiple
+                          limitTags={2}
 
                           id="checkboxes-tags-demo"
                           options={metaData?.type_of_registered_ownership}
@@ -695,6 +697,7 @@ function AdvertisementFilters({
                         <Autocomplete
 
                           multiple
+                          limitTags={2}
                           id="checkboxes-tags-demo"
                           options={metaData?.business_nature}
                           disableCloseOnSelect
@@ -755,6 +758,7 @@ function AdvertisementFilters({
 
                         <Autocomplete
                           multiple
+                          limitTags={2}
 
                           id="checkboxes-tags-demo"
                           options={metaData?.business_category}
@@ -814,6 +818,7 @@ function AdvertisementFilters({
 
                         <Autocomplete
                           multiple
+                          limitTags={2}
                           id="checkboxes-tags-demo"
                           options={metaData?.business_work_category}
                           disableCloseOnSelect
@@ -875,6 +880,7 @@ function AdvertisementFilters({
 
                             <Autocomplete
                               multiple
+                              limitTags={2}
 
                               id="checkboxes-tags-demo"
                               options={metaData?.income_group}
@@ -974,6 +980,7 @@ function AdvertisementFilters({
                       
                         <Autocomplete
                           multiple
+                          limitTags={2}
 
                           id="checkboxes-tags-demo"
                           options={metaData?.occupation}
@@ -1075,6 +1082,7 @@ function AdvertisementFilters({
                         })} */}
                         <Autocomplete
                           multiple
+                          limitTags={2}
 
                           id="checkboxes-tags-demo"
                           options={metaData?.religion}
@@ -1155,6 +1163,7 @@ function AdvertisementFilters({
                         })} */}
                         {<Autocomplete
                           multiple
+                          limitTags={2}
 
                           id="checkboxes-tags-demo"
                           options={metaData?.interests}

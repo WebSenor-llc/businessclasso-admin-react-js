@@ -5,7 +5,7 @@ import {
   Radio,
   RadioGroup,
 } from "@mui/material";
-import { useState } from "react";
+import React, { useState } from "react";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import PaymentIcon from "./PaymentIcon";
 import apiService from "src/app/services/apiService/apiService";
@@ -27,38 +27,38 @@ function PaymentDialog({ show, setShow, data }) {
       payment_method: paymentMethod,
     };
     apiService.createOrder(order_create_payload).then((res) => {
-        if (res?.code == 200) {
-          const create_payment_payload = {
-            paymentable_id: res?.data?.id,
-          };
-          apiService.createPaymentOrder(create_payment_payload).then((pay_res) => {
-              if (pay_res?.code == 200) {
-                const order_complete_payload = {
-                  order_id: pay_res?.data?.paymentable_id,
-                };
-                apiService.orderComplete(order_complete_payload).then((complete_res) => {
-                    if (complete_res?.code == 200) {
-                      setLoading(false);
-                      store.dispatch(
-                        showMessage({
-                          message: complete_res?.message,
-                          variant: "success",
-                        })
-                      );
+      if (res?.code == 200) {
+        const create_payment_payload = {
+          paymentable_id: res?.data?.id,
+        };
+        apiService.createPaymentOrder(create_payment_payload).then((pay_res) => {
+          if (pay_res?.code == 200) {
+            const order_complete_payload = {
+              order_id: pay_res?.data?.paymentable_id,
+            };
+            apiService.orderComplete(order_complete_payload).then((complete_res) => {
+              if (complete_res?.code == 200) {
+                setLoading(false);
+                store.dispatch(
+                  showMessage({
+                    message: complete_res?.message,
+                    variant: "success",
+                  })
+                );
 
-                      navigate("/apps/advertisement/list");
-                    }
-                  }).catch((error) => {
-                    console.log("error at order complete -> ", error);
-                    setLoading(false);
-                  });
+                navigate("/apps/advertisement/list");
               }
             }).catch((error) => {
-              console.log("error at payment create order -> ", error);
+              console.log("error at order complete -> ", error);
               setLoading(false);
             });
-        }
-      })
+          }
+        }).catch((error) => {
+          console.log("error at payment create order -> ", error);
+          setLoading(false);
+        });
+      }
+    })
       .catch((error) => {
         console.log("error at order create -> ", error);
         setLoading(false);
@@ -86,7 +86,7 @@ function PaymentDialog({ show, setShow, data }) {
             </div>
 
             <div className="font-medium mt-4">
-              Amount :{" "}
+              Payable Amount :{" "}
               <span className="font-semibold">
                 ₹ {data?.total_budget} (Prepaid Amount)
               </span>

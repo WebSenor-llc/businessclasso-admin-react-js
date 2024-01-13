@@ -422,7 +422,7 @@ function CreateAdForVendor() {
                       />
                     )}
 
-                    {activeStep == 4 && <Preview watch={watch} />}
+                    {activeStep == 4 && <Preview watch={watch} setValue={setValue} />}
                   </div>
 
                

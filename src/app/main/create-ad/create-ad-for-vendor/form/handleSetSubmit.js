@@ -168,6 +168,8 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
     _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
+    _form.append("gst_amount", data?.gst_amount)
+    
     if (data?.isUpload) {
         banners?.map((item, index)=>{
             _form.append(`ad_file[${index}]`, item?.url)

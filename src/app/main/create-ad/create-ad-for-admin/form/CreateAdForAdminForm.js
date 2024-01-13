@@ -380,7 +380,7 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 3 && <Preview watch={watch} />}
+                    {activeStep == 3 && <Preview watch={watch} setValue={setValue} />}
                   </div>
                   <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
                     <SubmitButtons

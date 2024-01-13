@@ -4,9 +4,33 @@ function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
    
     return (
         <div className="grid sm:grid-cols-2">
-            <div className="grid sm:grid-cols-2 gap-2">
+            <div className="grid sm:grid-cols-4 gap-2">
                 {watch("ad_type")?.id !== "" &&
                     <>
+                    {watch("campaign_name") && (
+                            <div className="flex items-center">
+                                <div className="block text-center">
+                                    <Typography className="text-md">
+                                        Campaign Name
+                                    </Typography>
+                                    <Typography className=" ">
+                                        <span className="font-600">{watch('campaign_name')}</span>
+                                    </Typography>
+                                </div>
+                            </div>
+                        )}
+                        {watch("ad_type")?.id && (
+                            <div className="flex items-center">
+                                <div className="block text-center">
+                                    <Typography className="text-md">
+                                        Advertisement Type
+                                    </Typography>
+                                    <Typography className=" ">
+                                        <span className="font-600">{watch('ad_type')?.id}</span>
+                                    </Typography>
+                                </div>
+                            </div>
+                        )}
                         <div className="flex items-center">
                             <div className="block text-center w-fit">
 

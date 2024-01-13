@@ -174,7 +174,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
             otherwise: () => yup
               .string()
               .when("type", {
-                is: (type) => type === "linkedin",
+                is: (type) => type === "follow_linkedin",
                 then: () => yup
                   .string()
                   .required('LinkedIn Link is required')

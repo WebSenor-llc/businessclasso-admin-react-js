@@ -10,6 +10,16 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             event.preventDefault();
         }
     };
+
+    function handleReset(type) {
+        setValue(`action_${type}.type`, '')
+        setValue(`action_${type}.qty`, "")
+        setValue(`action_${type}.amount`, "")
+        setValue(`action_${type}.link`, "")
+        setValue(`action_${type}.link_two`, "")
+        setValue(`action_${type}.customer_commission`, "")
+    }
+
     return (
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
@@ -49,7 +59,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             }
                         />
                     </RadioGroup>
-                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => { setValue("action_two.type", "") }}>Reset</div>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => handleReset("two")}>Reset</div>
                 </FormControl>
 
                 <FormControl className="flex " style={{ flexDirection: "inherit" }}>
@@ -83,7 +93,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             }
                         />
                     </RadioGroup>
-                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => { setValue("action_three.type", "") }}>Reset</div>
+                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => handleReset("three")}>Reset</div>
                 </FormControl>
             </div>
 
@@ -270,7 +280,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Add Link"
+                                    label={watch("action_two.type") == "follow_twitter" ? "https://twitter.com/" : "https://in.linkedin.com/in/profilePage"}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.action_two?.link || ""}
@@ -464,7 +474,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Add Link"
+                                    label={watch("action_three.type") == "follow_fb" ? "https://www.facebook.com/" : "https://www.instagram.com/"}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.action_three?.link || ""}
