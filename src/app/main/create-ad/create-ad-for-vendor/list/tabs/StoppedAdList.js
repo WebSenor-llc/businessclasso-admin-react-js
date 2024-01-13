@@ -90,7 +90,7 @@ const cols = [
     },
 ];
 
-function StoppedAdList({setDownloadData, setColumns}) {
+function StoppedAdList({setDownloadData, handleDuplicateAd, setColumns}) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const allPermissions = useSelector(({ auth }) => auth.permissions)

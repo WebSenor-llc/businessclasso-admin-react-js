@@ -2489,7 +2489,7 @@ const [filterData,setFilterData]=useState({
 
                                           if (fields?.length === 2) {
                                             value = n?.[fields?.[0]] ? n?.[fields?.[0]]?.[0]?.[fields?.[1]] : '';
-                                            if(value?.includes('.mp4')){
+                                            if(value?.includes('.mp4') || value?.includes(".webm")){
                                               value = n?.['thumbnail_src'];
                                             }
                                           } else if (fields?.length === 3) {

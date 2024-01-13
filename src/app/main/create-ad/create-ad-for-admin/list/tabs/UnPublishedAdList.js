@@ -1,7 +1,12 @@
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import store from "app/store/index";
+import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import apiService from "src/app/services/apiService/apiService";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -90,10 +95,16 @@ const cols = [
 ];
 
 function UnpublishedAdList({ handleDuplicateAd }) {
+    const { user } = store.getState()
     const navigate = useNavigate()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
-
+    const [showModal, setShowModal] = useState(false);
+    const [isAdDeleting, setIsAdDeleting] = useState(false);
+    const [refreshTable, setRefreshTable] = useState(false);
+    const [rowId, setRowID] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+    
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -103,39 +114,107 @@ function UnpublishedAdList({ handleDuplicateAd }) {
     };
 
     function pageEditProps(rowData) {
-            navigate("/apps/create-ad-for-admin/form/" + rowData?.id);
+        navigate("/apps/create-ad-for-admin/form/" + rowData?.id);
+    }
+
+    const handleDeleteAd = (rowData) => {
+        setShowModal(true);
+        setRowID(rowData?.id);
+    }
+
+    const handleConfirmDeleteAd = () => {
+        setIsAdDeleting(true);
+        apiService.deleteAdvertisement(rowId)
+            .then((response) => {
+                if (response?.code) {
+                    setShowModal(false);
+                    setRefreshTable(true);
+                    dispatch(showMessage({ message: response?.message, variant: 'success' }));
+                }
+            })
+            .catch((error) => {
+                dispatch(showMessage({ message: 'Something went wrong.', variant: 'error' }));
+            })
+            .finally(() => {
+                setIsAdDeleting(false);
+            })
     }
 
     return (
-        <ListTable
-            propsFilter={true}
-            isCheckbox={false}
-            cols={cols}
-            onGetTableData={onGetTableData}
-            resource={"advertisement?status=Unpublish"}
-            editRoleAction={
-                <Button
-                    size="small"
-                    className="primary-color"
-                    variant="contained"
-                    onGetProps={pageEditProps}
-                >
-                    Edit
-                </Button>
-            }
-            viewRowData={
-                <React.Fragment>
+        <React.Fragment>
+            <ListTable
+                propsFilter={true}
+                isCheckbox={false}
+                cols={cols}
+                onGetTableData={onGetTableData}
+                resource={"advertisement?status=Unpublish&store_id=" + user?.data?.selected_store?.id}
+                isRefresh={refreshTable}
+                resetRefresh={setRefreshTable}
+                editRoleAction={
                     <Button
                         size="small"
                         className="primary-color"
                         variant="contained"
-                        onGetProps={handleDuplicateAd}
+                        onGetProps={pageEditProps}
                     >
-                        Repeat Ad
+                        Edit
                     </Button>
-                </React.Fragment>
-            }
-        />
+                }
+                viewRowData={
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            className="primary-color"
+                            variant="contained"
+                            onGetProps={handleDuplicateAd}
+                        >
+                            Repeat Ad
+                        </Button>
+                    </React.Fragment>
+                }
+                deleteTableRowDataAction={
+                    hasActionPermission("admin_advertisement_delete", allPermissions) ? (
+                        <Button
+                            variant="contained"
+                            color="error"
+                            size="small"
+                            onGetProps={handleDeleteAd}
+                        >
+                            Delete
+                        </Button>
+                    ) : ""
+                }
+            />
+
+            {showModal && (
+                <CommonActionModal
+                    open={showModal}
+                    handleClose={() => setShowModal(false)}
+                    title="Delete Comfirmation"
+                    content={"Are you sure you want to delete this advertisement?"}
+                    actions={
+                        <React.Fragment>
+                            <Button
+                                variant="contained"
+                                size="small"
+                                disabled={Boolean(isAdDeleting)}
+                                onClick={() => setShowModal(false)}
+                            >
+                                No
+                            </Button>
+                            <Button
+                                variant="contained"
+                                size="small"
+                                disabled={Boolean(isAdDeleting)}
+                                onClick={handleConfirmDeleteAd}
+                            >
+                                Yes
+                            </Button>
+                        </React.Fragment>
+                    }
+                />
+            )}
+        </React.Fragment>
     )
 }
 
