@@ -4,10 +4,6 @@ import * as yup from "yup";
 export const CreateAdForVendorSchema = yup.object().shape({
   active_step: 0,
   isVote: yup.boolean(),
-  vendor_id: yup.object().shape({
-    id: yup.string().required("Partner is required."),
-    label: yup.string().required("Partner is required."),
-  }),
   store_id: yup.object().shape({
     id: yup.string().required("Business is required."),
     label: yup.string().required("Business is required."),

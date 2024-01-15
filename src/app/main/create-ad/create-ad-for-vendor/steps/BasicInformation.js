@@ -36,6 +36,8 @@ function BasicInformation({
   const [adTypeOptions, setAdTypeOptions] = useState([]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
+  const [storeLoading, setStoreLoading] = useState(false)
+  const [debounceTime, setDebounceTime] = useState(null)
   const [storeOptions, setStoreOptions] = useState([]);
   const [filterLoading, setFilterLoading] = useState(false);
   const [singleBanner, setSingleBanner] = useState([]);
@@ -43,22 +45,29 @@ function BasicInformation({
   const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
   const [showCropperModal, setShowCropperModal] = useState(false)
 
-  const getStoreData = (id) => {
-    apiService
-      .getVendorStore(id)
-      .then((res) => {
-        if (res?.code == 200) {
-          const temp = [];
-          res?.data?.map((item) => {
-            temp.push({
-              id: item?.store[0]?.id,
-              label: item?.store[0]?.business_name,
-            });
-          });
-          setStoreOptions(temp);
-        }
-      })
-      .catch((error) => console.log(error));
+  const searchStores = (searchedText) => {
+    if(!searchedText){
+      setStoreLoading(false)
+      setStoreOptions([])
+      return
+    }else{
+      if(debounceTime){
+        clearTimeout(debounceTime)
+      }
+      setDebounceTime(
+        setTimeout(() => {
+          apiService.searchStores(searchedText).then(res => {
+            if ( res?.code == 200){
+              const temp = []
+              res?.data?.forEach(item => {
+                temp.push({id : item?.id, label: item?.business_name })
+              })
+              setStoreOptions(temp)
+            }
+          }).catch(error => console.log(error)).finally(() => setStoreLoading(false))
+        }, 1000)
+      )
+    }
   };
 
   const getAdvertisementType = () => {
@@ -78,10 +87,6 @@ function BasicInformation({
         }
       })
       .catch((error) => console.log(error));
-  };
-
-  const handleVendorChange = (data) => {
-    getStoreData(data?.id);
   };
 
   useEffect(() => {
@@ -258,7 +263,6 @@ function BasicInformation({
     }
   }
 
-
   return (
     <React.Fragment>
       <CommonActionModal
@@ -282,39 +286,6 @@ function BasicInformation({
       <Card className="py-16">
         <CardContent>
           <div className="grid sm:grid-cols-2 pt-28 gap-10">
-            <Controller
-              name="vendor_id"
-              defaultValue=""
-              control={control}
-              className="relative"
-              render={({ field: { onChange, value } }) => (
-
-                <Autocomplete
-                  className="mx-4 "
-                  onChange={(event, item) => {
-                    onChange(item);
-                    setValue("vendor_id", item);
-                    handleVendorChange(item);
-                  }}
-                  value={value}
-                  options={vendorOptions?.length ? vendorOptions : []}
-                  disablePortal={true}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="Partner*"
-                      onChange={(e) => {
-                        if (e.target.value.length > 2 || e.target.value === "") {
-                          getVendorData(e.target.value)
-                        }
-                      }}
-                      error={errors?.vendor_id || ""}
-                      helperText={errors?.vendor_id?.id?.message || ""}
-                    />
-                  )}
-                />
-              )}
-            />
             <div className="mx-4  mb-16">
               <Controller
                 name="store_id"
@@ -326,6 +297,13 @@ function BasicInformation({
                       onChange(item);
                       setValue("store_id", item);
                     }}
+                    onInputChange={(event, newInputValue) => {
+                      if (event?.target.value === newInputValue) {
+                        setStoreLoading(true)
+                        searchStores(newInputValue)
+                      }
+                    }}
+                    loading={Boolean(storeLoading)}
                     value={value}
                     disablePortal={true}
                     options={storeOptions}
