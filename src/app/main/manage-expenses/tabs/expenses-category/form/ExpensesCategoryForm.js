@@ -108,7 +108,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label={`${watch("expense_type")}`}
+                            label={`Enter ${watch("expense_type")} Expense Amount`}
                             type="number"
                             variant="outlined"
                             error={errors?.amount || ""}

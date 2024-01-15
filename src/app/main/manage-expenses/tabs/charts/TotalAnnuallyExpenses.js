@@ -16,11 +16,10 @@ function TotalAnnuallyExpenses({
 
   const chartOptions = {
     labels: [
-      `Budget ${budget}`,
-      `Expenses ${expenses}`,
+      `Total Expenses ${expenses}`,
       `Remaining Budget ${remainingBudget}`,
     ],
-    colors: ["#008FFB", "#FF4560", "#33CC33"],
+    colors: ["#FF4560", "#33CC33"],
     dataLabels: {
       enabled: true,
       formatter: (val, opts) => {
@@ -28,7 +27,7 @@ function TotalAnnuallyExpenses({
       },
     },
   };
-  const chartSeries = [budget, expenses, remainingBudget];
+  const chartSeries = [expenses, remainingBudget];
 
   return (
     <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-auto p-24 min-h-[400px]">
