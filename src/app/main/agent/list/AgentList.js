@@ -124,7 +124,6 @@ function AgentList() {
               propsFilter={true}
               cols={cols}
               isCheckbox={true}
-              isAddPromoter={true}
               sendNotification={true}
               onGetTableData={onGetTableData}
               resource={"promoter-list"}
@@ -176,7 +175,6 @@ function AgentList() {
               propsFilter={true}
               cols={cols}
               isCheckbox={true}
-              isAddPromoter={true}
               sendNotification={true}
               onGetTableData={onGetTableData}
               resource={"promoter-list?status=active"}
@@ -228,7 +226,6 @@ function AgentList() {
               propsFilter={true}
               cols={cols}
               isCheckbox={true}
-              isAddPromoter={true}
               sendNotification={true}
               onGetTableData={onGetTableData}
               resource={"promoter-list?status=inactive"}

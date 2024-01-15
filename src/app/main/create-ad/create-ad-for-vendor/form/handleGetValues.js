@@ -24,7 +24,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     setBanners(tempBanners)
     setValue("banners", tempBanners)
 
-    setValue("total_budget", data?.total_budget);
+    setValue("total_budget", Number(data?.total_budget));
     const tempLocations = [];
     data?.location?.map((item) => {
         let concatenatedString = "";
@@ -96,7 +96,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
         });
     });
     setValue("interest", tempInterest);
-    setValue("postpaid_budget", data?.postpaid_budget);
+    setValue("postpaid_budget", Number(data?.postpaid_budget));
 
     const tempBusinessCategory = [];
     data?.business_category?.map((item) => {
@@ -184,7 +184,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     }
 
     if (data?.total_days) {
-        setValue("total_days", data?.total_days);
+        setValue("total_days", Number(data?.total_days));
     }
 
     const vote_data = data?.ads_commission?.find(
@@ -201,8 +201,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     const view_ad = data?.ads_commission?.find(
         (item) => item?.action_type == "view" && item?.ads_type == "Postpaid"
     );
-    setValue("view_ad.qty", view_ad?.quantity || 0);
-    setValue("view_ad.amount", view_ad?.amount || 0);
+    setValue("view_ad.qty", Number(view_ad?.quantity) || 0);
+    setValue("view_ad.amount", Number(view_ad?.amount) || 0);
     setValue("view_ad.primary_key", view_ad?.id || "");
 
     const view_ad_prepaid = data?.ads_commission?.find(item => {
@@ -223,8 +223,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     const share_ad = data?.ads_commission?.find(
         (item) => item?.action_type == "share"
     );
-    setValue("share_ad.qty", share_ad?.quantity || 0);
-    setValue("share_ad.amount", share_ad?.amount || 0);
+    setValue("share_ad.qty", Number(share_ad?.quantity) || 0);
+    setValue("share_ad.amount", Number(share_ad?.amount) || 0);
     setValue("share_ad.primary_key", share_ad?.id || "");
     if (share_ad?.commission_percentage) {
         const parsed_share_com = JSON.parse(share_ad?.commission_percentage);
@@ -244,8 +244,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
             item?.type == "buy_now"
     );
     setValue("action_one.type", action_one?.type);
-    setValue("action_one.qty", action_one?.quantity || 0);
-    setValue("action_one.amount", action_one?.amount || 0);
+    setValue("action_one.qty", Number(action_one?.quantity) || 0);
+    setValue("action_one.amount", Number(action_one?.amount) || 0);
     setValue("action_one.link", action_one?.link || "");
     setValue("action_one.primary_key", action_one?.id || "");
     if (action_one?.commission_percentage) {
@@ -268,8 +268,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
             item?.type == "follow_twitter" || item?.type == "follow_linkedin"
     );
     setValue("action_two.type", action_two?.type);
-    setValue("action_two.qty", action_two?.quantity || 0);
-    setValue("action_two.amount", action_two?.amount || 0);
+    setValue("action_two.qty", Number(action_two?.quantity) || 0);
+    setValue("action_two.amount", Number(action_two?.amount) || 0);
     setValue("action_two.link", action_two?.link || "");
     setValue("action_two.primary_key", action_two?.id || "");
     if (action_two?.commission_percentage) {
@@ -291,8 +291,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
         (item) => item?.type == "follow_fb" || item?.type == "follow_insta"
     );
     setValue("action_three.type", action_three?.type);
-    setValue("action_three.qty", action_three?.quantity || 0);
-    setValue("action_three.amount", action_three?.amount || 0);
+    setValue("action_three.qty", Number(action_three?.quantity) || 0);
+    setValue("action_three.amount", Number(action_three?.amount) || 0);
     setValue("action_three.link", action_three?.link || "");
     setValue("action_three.primary_key", action_three?.id || "");
     if (action_three?.commission_percentage) {

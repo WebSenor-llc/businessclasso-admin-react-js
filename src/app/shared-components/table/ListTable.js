@@ -2139,7 +2139,7 @@ const [filterData,setFilterData]=useState({
                                             </ListItemIcon> */}
                                             <ListItemText
                                               onClick={onDeleteRow}
-                                              primary="Add Promoter"
+                                              primary="Assign to Promoter"
                                             />
                                           </MenuItem>}
                                           {props?.sendNotification && <MenuItem>

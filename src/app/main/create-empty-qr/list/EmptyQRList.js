@@ -97,6 +97,7 @@ function EmptyQRList() {
                         propsFilter={true}
                         isCheckbox={true}
                         isQRDownload={true}
+                        isAddPromoter={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
                         resource={"empty_qr-list"}

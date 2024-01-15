@@ -4,7 +4,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   setValue("campaign_name", data?.campaign_name);
   setValue("campaign_description", data?.campaign_description || "");
   setValue("captions", data?.captions || "");
-  setValue("total_budget", data?.total_budget);
+  setValue("total_budget", Number(data?.total_budget));
   setValue("ads_size", data?.ads_size);
   const tempBanners = [];
   data?.images?.map((item) => {
@@ -93,7 +93,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     });
   });
   setValue("interest", tempInterest);
-  setValue("postpaid_budget", data?.postpaid_budget);
+  setValue("postpaid_budget", Number(data?.postpaid_budget));
 
   const prepaid_commission_per = data?.ads_commission?.find(
     (item) => item?.ads_type == "Prepaid"
@@ -110,7 +110,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
 
   if (data?.view_limit) {
     setValue("showEarnCommission", true);
-    setValue("view_limit", data?.view_limit);
+    setValue("view_limit", Number(data?.view_limit));
   }
 
   if (data?.start_date) {
@@ -141,8 +141,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   const view_ad = data?.ads_commission?.find(
     (item) => item?.action_type == "view" && item?.ads_type == "Postpaid"
   );
-  setValue("view_ad.qty", view_ad?.quantity || 0);
-  setValue("view_ad.amount", view_ad?.amount || 0);
+  setValue("view_ad.qty", Number(view_ad?.quantity) || 0);
+  setValue("view_ad.amount", Number(view_ad?.amount) || 0);
   setValue("view_ad.primary_key", view_ad?.id || "");
 
   if (view_ad?.commission_percentage) {
@@ -163,8 +163,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   const share_ad = data?.ads_commission?.find(
     (item) => item?.action_type == "share"
   );
-  setValue("share_ad.qty", share_ad?.quantity || 0);
-  setValue("share_ad.amount", share_ad?.amount || 0);
+  setValue("share_ad.qty", Number(share_ad?.quantity) || 0);
+  setValue("share_ad.amount", Number(share_ad?.amount) || 0);
   setValue("share_ad.primary_key", share_ad?.id || "");
 
   if (share_ad?.commission_percentage) {
@@ -185,8 +185,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
       item?.type == "buy_now"
   );
   setValue("action_one.type", action_one?.type);
-  setValue("action_one.qty", action_one?.quantity || 0);
-  setValue("action_one.amount", action_one?.amount || 0);
+  setValue("action_one.qty", Number(action_one?.quantity) || 0);
+  setValue("action_one.amount", Number(action_one?.amount) || 0);
   setValue("action_one.link", action_one?.link || "");
   setValue("action_one.primary_key", action_one?.id || "");
 
@@ -204,8 +204,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     (item) => item?.type == "follow_twitter" || item?.type == "follow_linkedin"
   );
   setValue("action_two.type", action_two?.type);
-  setValue("action_two.qty", action_two?.quantity || 0);
-  setValue("action_two.amount", action_two?.amount || 0);
+  setValue("action_two.qty", Number(action_two?.quantity) || 0);
+  setValue("action_two.amount", Number(action_two?.amount) || 0);
   setValue("action_two.link", action_two?.link || "");
   setValue("action_two.primary_key", action_two?.id || "");
 
@@ -223,8 +223,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
     (item) => item?.type == "follow_fb" || item?.type == "follow_insta"
   );
   setValue("action_three.type", action_three?.type);
-  setValue("action_three.qty", action_three?.quantity || 0);
-  setValue("action_three.amount", action_three?.amount || 0);
+  setValue("action_three.qty", Number(action_three?.quantity) || 0);
+  setValue("action_three.amount", Number(action_three?.amount) || 0);
   setValue("action_three.link", action_three?.link || "");
   setValue("action_three.primary_key", action_three?.id || "");
 
