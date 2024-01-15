@@ -105,7 +105,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch, errors, contro
                                 type="submit"
                                 name="upload"
                             >
-                                Upload Ad
+                                Next
                             </Button>
                         ) : null}
                     </>

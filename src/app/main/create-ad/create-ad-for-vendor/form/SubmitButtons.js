@@ -1,13 +1,14 @@
 import { Button, Typography } from "@mui/material"
+import React from "react"
 
-function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
-   
+function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPaymentModal }) {
+
     return (
         <div className="grid sm:grid-cols-2">
             <div className="grid sm:grid-cols-4 gap-2">
                 {watch("ad_type")?.id !== "" &&
                     <>
-                    {watch("campaign_name") && (
+                        {watch("campaign_name") && (
                             <div className="flex items-center">
                                 <div className="block text-center">
                                     <Typography className="text-md">
@@ -46,7 +47,7 @@ function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
                             <div className="block text-center">
 
                                 <Typography className="text-md">
-                                    {watch('user_view_limit') != 0 || watch("user_view_limit") != ''?watch('user_view_limit'):watch("viewers")}
+                                    {watch('user_view_limit') != 0 || watch("user_view_limit") != '' ? watch('user_view_limit') : watch("viewers")}
                                 </Typography>
                                 <Typography className=" ">
                                     <span className="font-600">Available Audience</span>
@@ -76,27 +77,39 @@ function SubmitButtons({ activeStep, handleBack, watch, errors, control }) {
                     </Button>
                 ) : null}
 
-                {activeStep == 4 ? (
-                    <Button
-                        variant="contained"
-                        className="primary-color"
-                        type="submit"
-                        name="draft"
-                    >
-                        Save as Draft
-                    </Button>
-                ) : null}
+                {adStatus == "Unpublish" ? (
+                    activeStep == 4 ? (
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            onClick={() => setShowPaymentModal(true)}
+                        >
+                            Make Payment
+                        </Button>
+                    ) : null
+                ) : (
+                    activeStep == 4 ? (
+                        <React.Fragment>
+                            <Button
+                                variant="contained"
+                                className="primary-color"
+                                type="submit"
+                                name="draft"
+                            >
+                                Save as Draft
+                            </Button>
+                            <Button
+                                variant="contained"
+                                className="primary-color"
+                                type="submit"
+                                name="upload"
+                            >
+                                Next
+                            </Button>
+                        </React.Fragment>
+                    ) : null
+                )}
 
-                {/* {activeStep == 4 ? (
-                    <Button
-                        variant="contained"
-                        className="primary-color"
-                        type="submit"
-                        name="upload"
-                    >
-                        Upload Ad
-                    </Button>
-                ) : null} */}
             </div>
         </div>
     )

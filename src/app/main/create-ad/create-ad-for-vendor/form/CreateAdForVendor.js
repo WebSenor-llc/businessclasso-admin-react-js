@@ -21,6 +21,7 @@ import { defaultValues } from "./defaultValues";
 import handleGetValues from "./handleGetValues";
 import handleSetSubmit from "./handleSetSubmit";
 import setAudienceQueries from "./setAudienceQueries";
+import PaymentDialog from "../steps/PaymentDialog";
 
 const steps = [
   "Basic Information",
@@ -56,6 +57,7 @@ function CreateAdForVendor() {
   const [selectedGender, setSelectedGender] = useState([]);
   const [adData, setAdData] = useState(null);
   const [isPartnerFilters, setIsPartnerFilters] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [metaData, setMetaData] = useState({
     interests: [],
     religion: [],
@@ -106,7 +108,7 @@ function CreateAdForVendor() {
   };
 
   const getVendorData = (name) => {
-   // setLoading(true);
+    // setLoading(true);
     apiService
       .getVendorList(name)
       .then((res) => {
@@ -194,7 +196,7 @@ function CreateAdForVendor() {
   };
 
   useEffect(() => {
-    
+
     if (vendor_ad_id) {
       getAdvertisementDetails();
     }
@@ -281,7 +283,9 @@ function CreateAdForVendor() {
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
-              navigate("/apps/advertisement/partner/list");
+              if (event?.nativeEvent.submitter.name == "draft") {
+                navigate("/apps/advertisement/partner/list");
+              }
             }
           })
           .catch((error) => console.log(error))
@@ -297,7 +301,9 @@ function CreateAdForVendor() {
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
-              navigate("/apps/advertisement/partner/list");
+              if (event?.nativeEvent.submitter.name == "draft") {
+                navigate("/apps/advertisement/partner/list");
+              }
             }
           })
           .catch((error) => console.log(error))
@@ -310,134 +316,143 @@ function CreateAdForVendor() {
     <FuseNoDataFound title="Data" />
   ) : (
     <React.Fragment>
+      {showPaymentModal && (
+        <PaymentDialog
+          watch={watch}
+          data={adData}
+          show={showPaymentModal}
+          setShow={setShowPaymentModal}
+        />
+      )}
+
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={"Advertisement"}  navigateBack={() => { navigate(-1) }}/>
+            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} navigateBack={() => { navigate(-1) }} />
           }
           content={
             loading ? (
               <FuseLoading />
             ) : (
               <>
-              <div className="p-16 sm:p-24 ">
-                <div className="p-24 ">
-                  <Stepper
-                    activeStep={activeStep}
-                    style={{ marginBottom: "20px" }}
-                  >
-                    {steps.map((item, index) => {
-                      return (
-                        <Step
-                          sx={{
-                            "& .MuiStepLabel-root, & .MuiStepContent-root": {
-                              cursor: "pointer!important",
-                            },
-                            "& .MuiStepContent-root": {
-                              color: "text.secondary",
-                              fontSize: 13,
-                            },
-                          }}
-                          key={index}
-                        >
-                          <StepLabel
+                <div className="p-16 sm:p-24 ">
+                  <div className="p-24 ">
+                    <Stepper
+                      activeStep={activeStep}
+                      style={{ marginBottom: "20px" }}
+                    >
+                      {steps.map((item, index) => {
+                        return (
+                          <Step
                             sx={{
-                              "& .MuiSvgIcon-root": {
-                                color: "background.default",
-                                "& .MuiStepIcon-text": {
-                                  fill: (_theme) =>
-                                    _theme.palette.text.secondary,
-                                },
-                                "&.Mui-completed": {
-                                  color: "secondary.main",
-                                  "& .MuiStepIcon-text ": {
-                                    fill: (_theme) =>
-                                      _theme.palette.secondary.contrastText,
-                                  },
-                                },
-                                "&.Mui-active": {
-                                  color: "secondary.main",
-                                  "& .MuiStepIcon-text ": {
-                                    fill: (_theme) =>
-                                      _theme.palette.secondary.contrastText,
-                                  },
-                                },
+                              "& .MuiStepLabel-root, & .MuiStepContent-root": {
+                                cursor: "pointer!important",
+                              },
+                              "& .MuiStepContent-root": {
+                                color: "text.secondary",
+                                fontSize: 13,
                               },
                             }}
+                            key={index}
                           >
-                            {item}
-                          </StepLabel>
-                        </Step>
-                      );
-                    })}
-                  </Stepper>
+                            <StepLabel
+                              sx={{
+                                "& .MuiSvgIcon-root": {
+                                  color: "background.default",
+                                  "& .MuiStepIcon-text": {
+                                    fill: (_theme) =>
+                                      _theme.palette.text.secondary,
+                                  },
+                                  "&.Mui-completed": {
+                                    color: "secondary.main",
+                                    "& .MuiStepIcon-text ": {
+                                      fill: (_theme) =>
+                                        _theme.palette.secondary.contrastText,
+                                    },
+                                  },
+                                  "&.Mui-active": {
+                                    color: "secondary.main",
+                                    "& .MuiStepIcon-text ": {
+                                      fill: (_theme) =>
+                                        _theme.palette.secondary.contrastText,
+                                    },
+                                  },
+                                },
+                              }}
+                            >
+                              {item}
+                            </StepLabel>
+                          </Step>
+                        );
+                      })}
+                    </Stepper>
 
-                  <div className="w-full mt-5  rounded px-16  overflow-y-scroll">
-                    {activeStep == 0 && (
-                      <BasicInformation
-                        control={control}
-                        errors={errors}
-                        setValue={setValue}
-                        vendorOptions={vendorOptions}
-                        banners={banners}
-                        setBanners={setBanners}
-                        watch={watch}
-                        getVendorData={getVendorData}
-                        getAudience={getAudience}
-                        croppedImg={croppedImg}
-                        setCroppedImg={setCroppedImg}
-                      />
-                    )}
+                    <div className="w-full mt-5  rounded px-16  overflow-y-scroll">
+                      {activeStep == 0 && (
+                        <BasicInformation
+                          control={control}
+                          errors={errors}
+                          setValue={setValue}
+                          vendorOptions={vendorOptions}
+                          banners={banners}
+                          setBanners={setBanners}
+                          watch={watch}
+                          getVendorData={getVendorData}
+                          getAudience={getAudience}
+                          croppedImg={croppedImg}
+                          setCroppedImg={setCroppedImg}
+                        />
+                      )}
 
-                    {activeStep == 1 && (
-                      <AdvertisementFilters
-                        control={control}
-                        errors={errors}
-                        setValue={setValue}
-                        watch={watch}
-                        setSelectedGender={setSelectedGender}
-                        selectedGender={selectedGender}
-                        vendor_ad_id={vendor_ad_id}
-                        metaData={metaData}
-                        setIsPartnerFilters={setIsPartnerFilters}
-                        isPartnerFilters={isPartnerFilters}
-                      />
-                    )}
+                      {activeStep == 1 && (
+                        <AdvertisementFilters
+                          control={control}
+                          errors={errors}
+                          setValue={setValue}
+                          watch={watch}
+                          setSelectedGender={setSelectedGender}
+                          selectedGender={selectedGender}
+                          vendor_ad_id={vendor_ad_id}
+                          metaData={metaData}
+                          setIsPartnerFilters={setIsPartnerFilters}
+                          isPartnerFilters={isPartnerFilters}
+                        />
+                      )}
 
-                    {activeStep == 2 && (
-                      <RepeatAds
-                        control={control}
-                        errors={errors}
-                        setValue={setValue}
-                        watch={watch}
-                      />
-                    )}
+                      {activeStep == 2 && (
+                        <RepeatAds
+                          control={control}
+                          errors={errors}
+                          setValue={setValue}
+                          watch={watch}
+                        />
+                      )}
 
-                    {activeStep == 3 && (
-                      <AddOns
-                        control={control}
-                        errors={errors}
-                        setValue={setValue}
-                        watch={watch}
-                      />
-                    )}
+                      {activeStep == 3 && (
+                        <AddOns
+                          control={control}
+                          errors={errors}
+                          setValue={setValue}
+                          watch={watch}
+                        />
+                      )}
 
-                    {activeStep == 4 && <Preview watch={watch} setValue={setValue} />}
+                      {activeStep == 4 && <Preview watch={watch} setValue={setValue} />}
+                    </div>
+
+
                   </div>
 
-               
                 </div>
-                
-              </div>
-              <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{zIndex:10000}}>
-              <SubmitButtons
-                  activeStep={activeStep}
-                  handleBack={handleBack}
-                  watch={watch}
-                  errors={errors}
-                  control={control}
-                />
-              </div>
+                <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
+                  <SubmitButtons
+                    activeStep={activeStep}
+                    handleBack={handleBack}
+                    watch={watch}
+                    setShowPaymentModal={setShowPaymentModal}
+                    adStatus={adStatus}
+                  />
+                </div>
               </>
             )
           }

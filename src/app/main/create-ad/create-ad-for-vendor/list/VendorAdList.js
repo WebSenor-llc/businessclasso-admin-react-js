@@ -114,7 +114,9 @@ function VendorAdList() {
             <Tab className="h-64" label="Draft Ad" />
             <Tab className="h-64" label="Paused Ad" />
             <Tab className="h-64" label="Stopped Ad" />
+            <Tab className="h-64" label="Unpublished Ad" />
           </Tabs>
+
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList
@@ -147,6 +149,10 @@ function VendorAdList() {
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
               />
+            )}
+
+            {tabValue == 4 && (
+              <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
             )}
           </div>
         </div>

@@ -181,7 +181,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             <div className="font-medium mt-4">
               Payable Amount :{" "}
               <span className="font-semibold">
-                ₹ {amount}
+                {user?.data?.selected_store?.currency_data?.symbol} {amount}
               </span>
             </div>
 
