@@ -1,9 +1,13 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Accordion, AccordionDetails, AccordionSummary, Typography } from "@mui/material";
+import { Button, Accordion, AccordionDetails, AccordionSummary, Typography } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import React, { useState } from "react";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import ExpensesCategoryForm from "../form/ExpensesCategoryForm";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
+import DeleteConfirmation from "src/app/common/delete-confirmation/DeleteConfirmation";
+import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
     {
@@ -38,6 +42,15 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
 ];
 
 function ExpensesCategoryList() {
@@ -45,6 +58,10 @@ function ExpensesCategoryList() {
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [expanded, setExpanded] = useState(false)
+    const [editData, setEditData] = useState(null)
+    const [isDeleting, setIsDeleting] = useState(false)
+    const [deleteData, setDeleteData] = useState(null)
+    const [showDeleteModal, setShowDeleteModal] = useState(false)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -53,6 +70,27 @@ function ExpensesCategoryList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
+
+    function editCategory(rowData) {
+        setEditData(rowData)
+        setExpanded(true)
+    }
+
+    function deleteModal(rowData) {
+        setDeleteData(rowData)
+        setShowDeleteModal(true)
+    }
+
+    function handleDeleteData() {
+        setIsDeleting(true)
+        apiService.deleteExpenses(deleteData?.id).then(res => {
+            if (res?.code == 200) {
+                setRefreshTable(true)
+                setShowDeleteModal(false)
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
+        }).catch(error => console.log(error)).finally(() => setIsDeleting(false))
+    }
 
     return (
         <>
@@ -68,7 +106,12 @@ function ExpensesCategoryList() {
                         </Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <ExpensesCategoryForm setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
+                        <ExpensesCategoryForm
+                            setRefreshTable={setRefreshTable}
+                            setExpanded={setExpanded}
+                            editData={editData}
+                            setEditData={setEditData}
+                        />
                     </AccordionDetails>
                 </Accordion>
             </div>
@@ -89,9 +132,38 @@ function ExpensesCategoryList() {
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}
+                        editRoleAction={
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={editCategory}
+                            >
+                                Edit
+                            </Button>
+                        }
+                        deleteRowDataAction={
+                                <Button
+                                    size="small"
+                                    color="error"
+                                    variant="contained"
+                                    onGetProps={deleteModal}
+                                >
+                                    Delete
+                                </Button>
+                        }
                     />
                 }
             />
+
+            {showDeleteModal && (
+                <DeleteConfirmation
+                    show={showDeleteModal}
+                    setShow={setShowDeleteModal}
+                    loading={isDeleting}
+                    onSubmit={handleDeleteData}
+                />
+            )}
         </>
     )
 }

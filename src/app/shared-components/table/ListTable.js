@@ -1393,6 +1393,18 @@ const [filterData,setFilterData]=useState({
     // }
   };
 
+  const deleteRowDataAction = (data) => {
+    return (
+      <React.Fragment>
+        {props.deleteRowDataAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'delete-row-data')}>{props.deleteRowDataAction}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
+
   const viewAdAnalytics = (data) => {
     return (
       <React.Fragment>
@@ -2751,6 +2763,9 @@ const [filterData,setFilterData]=useState({
                                                         <span className="ml-3">
                                                           {viewRowData(n)}
                                                         </span>
+
+                                                        {deleteRowDataAction(n)}
+                                                        
                                                         <span  className='ml-3'>
                                                           {businessRowData(n)}
                                                         </span>
@@ -2773,7 +2788,6 @@ const [filterData,setFilterData]=useState({
                                                       >
                                                           Delete
                                                       </Button>
-                                                        {/* {deleteRowDataAction(n)} */}
                                                       </span>
                                                     )}
 

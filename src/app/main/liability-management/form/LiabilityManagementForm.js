@@ -167,7 +167,7 @@ function LiabilityManagementForm() {
                                         <TextField
                                             {...field}
                                             className="mx-4 mt-8 mb-16"
-                                            label="Amount"
+                                            label="Enter Amount"
                                             type="number"
                                             variant="outlined"
                                             error={errors?.amount || ""}

@@ -1287,6 +1287,40 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  updateExpensesHead = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.post("update-expenses", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
+  deleteExepenses = (id, form) => {
+    return new Promise((resolve, reject) => {
+      http.delete("delete-expenses/" + id, form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  };
+
   createExpenses = (form) => {
     return new Promise((resolve, reject) => {
       http.post("fill-expenses", form).then((response) => {
@@ -1303,6 +1337,23 @@ class ApiService extends FuseUtils.EventEmitter {
       });
     });
   };
+
+  deleteExpenses = (id) => {
+    return new Promise((resolve, reject) => {
+      http.delete("delete-expenses/" + id).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
 
   updateExpensesHead = (form) => {
     return new Promise((resolve, reject) => {
@@ -2540,7 +2591,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   searchHSNCode = (search) => {
     return new Promise((resolve, reject) => {
-      http.get(`vendor/hsn-code?search=${search}`).then(response => {
+      http.get(`hsn-code?search=${search}`).then(response => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);

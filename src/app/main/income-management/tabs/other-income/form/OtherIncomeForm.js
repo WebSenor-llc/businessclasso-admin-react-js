@@ -78,7 +78,7 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label={"Amount"}
+                            label={"Enter Amount"}
                             type="number"
                             variant="outlined"
                             error={errors?.amount || ""}

@@ -60,7 +60,7 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
                             <TextField
                                 {...field}
                                 type="number"
-                                label="Amount"
+                                label="Enter Amount"
                                 error={errors?.amount?.message || ""}
                                 helperText={errors?.amount?.message || ""}
                             />

@@ -1,7 +1,7 @@
 import { Button, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, TextField, Typography } from "@mui/material";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as yup from "yup"
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -15,7 +15,7 @@ export const AddExpensesHeadSchema = yup.object().shape({
 });
 
 const expenses_type_options = ['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Half-Year', 'Annually']
-function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
+function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditData }) {
     const { user } = store.getState()
     const [loading, setLoading] = useState(false);
     const { handleSubmit, watch, control, reset, setValue, formState: { errors } }
@@ -25,6 +25,14 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
             resolver: yupResolver(AddExpensesHeadSchema),
         });
 
+    useEffect(() => {
+        if (editData) {
+            setValue("expense_name", editData?.expense_name)
+            setValue("expense_type", editData?.type)
+            setValue("amount", editData?.amount)
+        }
+    }, [editData])
+
     const onSubmit = (data) => {
         setLoading(true)
         const _form = new FormData();
@@ -33,16 +41,31 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable }) {
         for (const key in data) {
             _form.append(key, data[key]);
         }
-        apiService.createExpensesHead(_form).then((res) => {
-            if (res?.status == 200) {
-                reset();
-                setRefreshTable(true)
-                setExpanded(false)
-                store.dispatch(
-                    showMessage({ message: res?.message, variant: "success" })
-                );
-            }
-        }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        if (!editData) {
+            apiService.createExpensesHead(_form).then((res) => {
+                if (res?.status == 200) {
+                    reset();
+                    setRefreshTable(true)
+                    setExpanded(false)
+                    store.dispatch(
+                        showMessage({ message: res?.message, variant: "success" })
+                    );
+                }
+            }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        } else {
+            _form.append("id", editData?.id)
+            apiService.updateExpensesHead(_form).then(res => {
+                if (res?.status == 200) {
+                    reset();
+                    setRefreshTable(true)
+                    setExpanded(false)
+                    setEditData(null)
+                    store.dispatch(
+                        showMessage({ message: res?.message, variant: "success" })
+                    );
+                }
+            }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        }
     }
 
     return (
