@@ -808,7 +808,7 @@ const navigationConfig = [
             sub_title: "",
             permission: ['accounting_capitals_read'],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
-            translate: "LIABILITYMANAGEMENT",
+            translate: "CAPITALMANAGEMENT",
             url: "/apps/capital-management/list",
           },
           {

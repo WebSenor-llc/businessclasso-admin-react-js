@@ -1,0 +1,121 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import ListTable from "app/shared-components/table/ListTable";
+import store from "app/store/index"
+import { useState } from "react";
+import { useNavigate } from "react-router-dom"
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { Button } from "@mui/material"
+import CapitalSettleModal from "./CapitalSettleModal"
+
+const cols = [
+    {
+        id: "ledger_types",
+        align: "left",
+        disablePadding: false,
+        label: "Ledger Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "amount",
+        align: "left",
+        disablePadding: false,
+        label: "Amount",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "date",
+        align: "left",
+        disablePadding: false,
+        label: "Date",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
+    },
+]
+
+function CapitalList() {
+    const navigate = useNavigate()
+    const { user } = store.getState()
+    const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
+    const [modalData, setModalData] = useState(null)
+    const [showModal, setShowModal] = useState(false)
+    const [isRefresh, setIsRefresh] = useState(false)
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    function pageEditProps(rowData) {
+        setModalData(rowData)
+        setShowModal(true)
+    }
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Capital Management"}
+                    action={"/apps/capital-management/form"}
+                    navigateBack={() => navigate(-1)}
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={"accounting_capitals_create"}
+                />
+            }
+            content={
+                <div className="px-6">
+                    <ListTable
+                        propsFilter={true}
+                        isCheckbox={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"capital?store_id=" + user?.data?.selected_store?.id}
+                        isRefresh={isRefresh}
+                        resetRefresh={setIsRefresh}
+                        settleLiability={
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={pageEditProps}
+                            >
+                                Settle Capital
+                            </Button>
+                        }
+                    />
+
+                    {showModal && (
+                        <CapitalSettleModal
+                            data={modalData}
+                            showModal={showModal}
+                            setShowModal={setShowModal}
+                            setIsRefresh={setIsRefresh}
+                        />
+                    )}
+                </div>
+            }
+        />
+    )
+}
+
+export default CapitalList

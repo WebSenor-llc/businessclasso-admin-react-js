@@ -767,6 +767,40 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  createCapital = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("capital", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
+  settleCapital = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("settled-capital", form).then((response) => {
+        if (response) {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        }
+      });
+    });
+  }
+
   sendAdvertisementRequest(id) {
     return new Promise((resolve, reject) => {
       http.get("send-advertisement-request?advertisement_id=" + id).then((response) => {
