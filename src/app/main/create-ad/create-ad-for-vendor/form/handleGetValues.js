@@ -19,7 +19,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     setValue("ads_size", data?.ads_size)
     const tempBanners = [];
     data?.images?.map((item) => {
-      tempBanners.push({ url: item?.image_src, primary_key: item?.id });
+        tempBanners.push({ url: item?.image_src, primary_key: item?.id });
     });
     setBanners(tempBanners)
     setValue("banners", tempBanners)
@@ -29,13 +29,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     data?.location?.map((item) => {
         let concatenatedString = "";
         for (const key in item) {
-            if (
-                key !== "id" &&
-                key !== "advertisement_id" &&
-                key !== "updated_at" &&
-                key !== "created_at" &&
-                item[key] !== null
-            ) {
+            if (key != "id" && key != "advertisement_id" && key != "updated_at" && key != "created_at" && item[key] != null && key != "filter_by") {
                 concatenatedString += item[key] + " ";
             }
         }
@@ -305,7 +299,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
         );
         setValue(
             "action_three.admin_fee",
-           Number( parsed_action_three_com?.admin_fee)
+            Number(parsed_action_three_com?.admin_fee)
         );
         setValue(
             "action_three.customer_commission",

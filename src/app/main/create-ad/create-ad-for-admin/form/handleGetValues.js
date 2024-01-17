@@ -26,13 +26,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   data?.location?.map((item) => {
     let concatenatedString = "";
     for (const key in item) {
-      if (
-        key !== "id" &&
-        key !== "advertisement_id" &&
-        key !== "updated_at" &&
-        key !== "created_at" &&
-        item[key] !== null
-      ) {
+      if (key != "id" && key != "advertisement_id" && key != "updated_at" && key != "created_at" && item[key] != null && key != "filter_by") {
         concatenatedString += item[key] + " ";
       }
     }
