@@ -30,11 +30,10 @@ const cols = [
     id: 'business_mobile',
     align: 'left',
     disablePadding: false,
-    label: 'Business',
+    label: 'Business Mobile',
     sort: false,
     showInFilter: true,
   },
-  
   {
     id: 'action',
     align: 'left',

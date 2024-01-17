@@ -166,6 +166,16 @@ const navigationConfig = [
           }
         ]
       },
+      {
+        id: "users.all_stores",
+        title: "All Businesses",
+        translate: "ALLBUSINESSES",
+        type: "item",
+        permission: ['view_all_stores'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        icon: "heroicons-outline:stores",
+        url: "/apps/all-businesses/list",
+      },
     ],
   },
   {

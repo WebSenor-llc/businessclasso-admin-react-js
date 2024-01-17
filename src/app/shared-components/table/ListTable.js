@@ -57,6 +57,7 @@ import { globalSearchService } from "src/utils/subscribe";
 import GenerateQR from "../../main/create-empty-qr/list/GenerateQR";
 import TableDropDown from "../tabledropdown/TableDropDown";
 import TableFilter from "./TableFilter";
+import DownloadStoreQR from "../../main/all-businesses/DownloadStoreQr"
 
 const links=[
   {id:"follow_fb",name:"Follow Facebook"},
@@ -2747,6 +2748,24 @@ const [filterData,setFilterData]=useState({
                                                     {deleteTableRow(n)}
                                                     
                                                     {chatInitiate(n)}
+
+                                                    {props?.downloadStoreQR && (
+                                                      <Button
+                                                        variant="contained"
+                                                        color="secondary"
+                                                        size="small"
+                                                      >
+                                                        <PDFDownloadLink 
+                                                        document={<DownloadStoreQR data={n} />} 
+                                                        fileName="qr_template.pdf"
+                                                        style={{textDecoration:'none',color:'white'}}
+                                                      >
+                                                          {({ blob, url, loading, error }) => (
+                                                              loading ? "Please wait..." : "Download QR"
+                                                          )}
+                                                      </PDFDownloadLink>
+                                                    </Button>
+                                                    )}
 
                                                     {downloadInvoice(n)}
 

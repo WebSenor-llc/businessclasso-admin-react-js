@@ -5,6 +5,7 @@ import AdminUsersConfig from "../admin-users/adminUsersConfig";
 import AdsDesignRequestConfig from "../ads-design-request/AdsDesignRequestConfig";
 import AdvertisementConfig from "../advertisement/advertisementConfig";
 import AgentConfig from "../agent/agentConfig";
+import AllBusinessesConfig from "../all-businesses/allBusinessesConfig";
 import AllTransactionConfig from "../all-transactions/allTransactionConfig";
 import CreateAdConfig from "../create-ad/createAdConfig";
 import CreateEmptyQRConfig from "../create-empty-qr/createEmptyQRConfig";
@@ -56,6 +57,7 @@ import PaymentConfig from "./payment/PaymentConfig";
 import SavingsConfig from "./savings/SavingsConfig";
 
 const appsConfigs = [
+  AllBusinessesConfig,
   ViewInvoiceConfig,
   VendorToVendorSaleConfig,
   TotalSaleConfig,

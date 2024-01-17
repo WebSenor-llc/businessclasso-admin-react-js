@@ -16,6 +16,7 @@ const locale = {
   PARTNERS: "Partners",
   DASHBOARD: "Dashboard",
   CUSTOMERS: "Customers",
+  ALLBUSINESSES: "All Businesses",
   CASHBACKREPORT: "Cashback Report",
   COMMISSIONREPORT: "Commission Report",
   EXPENSESREPORT: "Expenses Report",
