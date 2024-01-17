@@ -802,6 +802,16 @@ const navigationConfig = [
             url: "/apps/liability-management/list",
           },
           {
+            id: "accounts.capital-management",
+            title: "Capital Management",
+            type: "item",
+            sub_title: "",
+            permission: ['accounting_capitals_read'],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            translate: "LIABILITYMANAGEMENT",
+            url: "/apps/capital-management/list",
+          },
+          {
             id: "acoounting.account-setting",
             title: "Accounting Settings",
             type: "collapse",
