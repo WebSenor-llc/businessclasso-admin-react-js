@@ -86,7 +86,7 @@ function CapitalList() {
                 <div className="px-6">
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={true}
+                        isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
                         resource={"capital?store_id=" + user?.data?.selected_store?.id}
