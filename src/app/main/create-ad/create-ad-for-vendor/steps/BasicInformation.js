@@ -517,13 +517,13 @@ function BasicInformation({
           <div className="pb-28">
             {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-6"> {banners?.[0]?.primary_key
               && banners?.[0]?.url ? "" : "Upload"} {watch("ad_type")?.id == "Video" ? "Video" : "Banner Image"}</Typography>}
-            {watch('ad_type')?.id === "Banners" && (
+            {/* {watch('ad_type')?.id === "Banners" && (
               <div className="flex gap-5">
                 {aspectRatios.map((el) => {
                   return <div className={`border rounded-md p-10 px-16 ${selectedAspectRatio.width === el.width && selectedAspectRatio.height === el.height ? "bg-primary" : "bg-gray-300"}  border-black cursor-pointer`} onClick={() => { setSelectedAspectRatio({ width: el.width, height: el.height }); }}>{el.name}</div>
                 })}
               </div>
-            )}
+            )} */}
             {watch("ad_type")?.id &&
               (watch("ad_type")?.id == "Banners"
                 ? banners?.length < 2

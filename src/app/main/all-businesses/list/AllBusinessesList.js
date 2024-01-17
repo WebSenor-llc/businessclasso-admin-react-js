@@ -13,7 +13,7 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: 'business_type',
+        id: 'business_type.name',
         align: 'left',
         disablePadding: false,
         label: 'Business Type',
@@ -21,14 +21,21 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: 'business_mobile',
+        id: 'vendor.mobile',
         align: 'left',
         disablePadding: false,
-        label: 'Business',
+        label: 'Business Mobile',
         sort: false,
         showInFilter: true,
     },
-
+    {
+        id: 'created_at',
+        align: 'left',
+        disablePadding: false,
+        label: 'Created On',
+        sort: false,
+        showInFilter: true,
+    },
     {
         id: 'action',
         align: 'left',
@@ -63,10 +70,6 @@ function AllBusinessesList() {
                 <CommonListHeader
                     title={"All Businesses"}
                     navigateBack={() => navigate(-1)}
-                    download={true}
-                    downloadData={tableData?.data?.data}
-                    columns={["title", "slab", "status", "created_at"]}
-                    downloadPdf={true}
                 />
             }
             content={

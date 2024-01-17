@@ -169,6 +169,7 @@ const navigationConfig = [
       {
         id: "users.all_stores",
         title: "All Businesses",
+        sub_title: "",
         translate: "ALLBUSINESSES",
         type: "item",
         permission: ['view_all_stores'],

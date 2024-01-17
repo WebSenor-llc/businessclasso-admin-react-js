@@ -70,6 +70,9 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch, errors, contro
                         variant="contained"
                         className="primary-color"
                         type="submit"
+                        disabled={
+                            (activeStep == 1 && watch("viewers") == 0) ? true : false
+                        }
                     >
                         Next
                     </Button>

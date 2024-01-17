@@ -151,7 +151,7 @@ function getSuggestions(value, data) {
   return inputLength === 0
     ? []
     : data?.filter((suggestion) => {
-      const keep = count < 10 && match(suggestion?.sub_title !== "" ? suggestion?.sub_title : suggestion.title, inputValue).length > 0;
+      const keep = count < 10 && match(suggestion?.sub_title !== "" ? suggestion?.sub_title : suggestion?.title, inputValue)?.length > 0;
 
       if (keep) {
         count += 1;

@@ -67,11 +67,14 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                         Back
                     </Button>
                 ) : null}
-                {activeStep !== 4 && watch("viewers") !== 0 ? (
+                {activeStep !== 4 ? (
                     <Button
                         variant="contained"
                         className="primary-color"
                         type="submit"
+                        disabled={
+                            (activeStep == 1 && watch("viewers") == 0) ? true : false
+                        }
                     >
                         Next
                     </Button>

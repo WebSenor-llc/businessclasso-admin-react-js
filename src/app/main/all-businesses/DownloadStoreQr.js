@@ -88,8 +88,8 @@ function DownloadStoreQR({ data }) {
                             <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>&</Text>
                             <Text style={{ ...styles.purchaseText, lineHeight: '1.2' }}>CASH BACK SCAN QR</Text>
                             <View style={styles.qr_container}>
-                                <Image source={data?.store?.[0]?.quotation_qr_src} style={styles.qr} />
-                                <Text style={styles.qr_id}>{data?.store?.[0]?.id}</Text>
+                                <Image source={data?.quotation_qr_src} style={styles.qr} />
+                                <Text style={styles.qr_id}>{data?.id}</Text>
                             </View>
                             <Text style={styles.downloadText}>DOWNLOAD NOW: BUSINESS CLASSO</Text>
                             <Image src={Download} style={styles.downloadImg} />
