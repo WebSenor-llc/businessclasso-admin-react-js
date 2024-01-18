@@ -13,6 +13,7 @@ import { Cropper } from "react-cropper";
 import { Controller } from "react-hook-form";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import apiService from "src/app/services/apiService/apiService";
+import CropperModal from "./CropperModal";
 
 function BasicInformation({ control, errors, setValue, watch, banners, setBanners, croppedImg, setCroppedImg }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -26,7 +27,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
     const [singleBanner, setSingleBanner] = useState([]);
     const [bannerStyles, setBannerStyles] = useState([]);
     const [selectedAspectRatio, setSelectedAspectRatio] = useState(1 / 1);
-    const cropperRef = useRef(null);
+    const [showCropperModal, setShowCropperModal] = useState(false)
 
     const handleFileChange = (e) => {
         const ratio = '1:3'
@@ -47,7 +48,9 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         temp.push({ url: file });
                         setBanners(temp);
                         setValue("banners", temp);
+                        setShowCropperModal(true)
                     } else {
+                        setShowCropperModal(true)
                         setValue("banners", [{ url: file }]);
                         setBanners([{ url: file }]);
                     }
@@ -70,6 +73,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             const updated = banners?.filter((item, index) => index !== key && item);
             setBanners(updated);
             setCroppedImg(updated);
+            setSingleBanner([]);
             setValue("banners", updated);
         }
     };
@@ -163,6 +167,9 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         (item) => item?.banner_id != modalData?.data?.banner_id
                     );
                     setBanners(updated);
+                    setCroppedImg(updated);
+                    setSingleBanner([]);
+                    setValue("banners", updated);
                     setShowDeleteModal(false);
                     store.dispatch(
                         showMessage({ message: res?.message, variant: "success" })
@@ -171,50 +178,6 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             })
             .catch((error) => console.log(error))
             .finally(() => setLoading(false));
-    };
-
-    const aspectRatios = [
-        { width: 1, height: 1, name: "1:1" },
-        { width: 2, height: 3, name: "2:3" },
-        { width: 3, height: 2, name: "3:2" },
-        { width: 4, height: 3, name: "4:3" },
-        { width: 3, height: 4, name: "3:4" },
-        { width: 16, height: 9, name: "16:9" },
-        { width: 9, height: 16, name: "9:16" },
-    ];
-
-    const selectAspectRatio = (ratio) => {
-        let aspectRatio = ratio?.width / ratio?.height;
-        setSelectedAspectRatio(aspectRatio);
-    };
-
-    let imgRes;
-    const crop = (e) => {
-        const { detail } = e;
-        imgRes = {
-            width: Math.ceil(detail?.width),
-            height: Math.ceil(detail?.height),
-        };
-        setValue("ads_img_details", imgRes);
-    };
-
-    const onCrop = () => {
-        const cropper = cropperRef?.current?.cropper;
-        let newImg = cropper?.getCroppedCanvas()?.toDataURL();
-        fetch(newImg)
-            .then((res) => res.blob())
-            .then((blob) => {
-                newImg = new File([blob], "File name", {
-                    type: "image/png",
-                });
-                setCroppedImg([...croppedImg, { url: newImg }]);
-                setBanners([...croppedImg, { url: newImg }]);
-                setValue("banners", [...croppedImg, { url: newImg }]);
-            });
-        if (croppedImg?.length == 0) {
-            setBannerStyles(imgRes);
-        }
-        setSingleBanner([]);
     };
 
     return (
@@ -485,7 +448,25 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                             })
                                         ) : (
                                             <>
-                                                <Cropper
+                                                <CropperModal
+                                                    show={showCropperModal}
+                                                    setShow={setShowCropperModal}
+                                                    banners={banners}
+                                                    setBanners={setBanners}
+                                                    croppedImg={croppedImg}
+                                                    setCroppedImg={setCroppedImg}
+                                                    setValue={setValue}
+                                                    bannerStyles={bannerStyles}
+                                                    setBannerStyles={setBannerStyles}
+                                                    selectedAspectRatio={selectedAspectRatio}
+                                                    setSelectedAspectRatio={setSelectedAspectRatio}
+                                                    setSingleBanner={setSingleBanner}
+                                                    singleBanner={singleBanner}
+                                                    watch={watch}
+                                                    handleRemoveMedia={handleRemoveMedia}
+                                                />
+
+                                                {/* <Cropper
                                                     ref={cropperRef}
                                                     src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
                                                     style={{ height: 400, width: "100%" }}
@@ -494,7 +475,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                                     scale={1}
                                                     viewMode={2}
                                                     crop={crop}
-                                                />
+                                                /> */}
                                                 {/* <div className="mt-4">
                                     <Typography>Select Aspect Ratio:</Typography>
                                       <div className="flex gap-3 my-4">
@@ -511,7 +492,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                         ))}
                                       </div>
                                     </div> */}
-                                            <div className="flex gap-10 items-center">
+                                                {/* <div className="flex gap-10 items-center">
                                                 <Button variant="contained" className="mr-4 mt-8 w-max" color="secondary" onClick={() => onCrop()}>
                                                     Crop
                                                 </Button>
@@ -523,7 +504,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                                 >
                                                   Remove
                                                 </Button>
-                                                </div>
+                                                </div> */}
                                             </>
                                         )
                                     )}

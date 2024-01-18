@@ -72,7 +72,7 @@ function FlashAdForm() {
                 }
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
                 setValue("campaign_name", res?.data?.campaign_name)
-                setValue("captions", res?.data?.captions)
+                setValue("captions", res?.data?.captions || '')
                 setValue("campaign_description", res?.data?.campaign_description)
                 if (res?.data?.start_date) {
                     setValue("start_date", dayjs(res?.data?.start_date))
@@ -89,6 +89,7 @@ function FlashAdForm() {
                             key !== "advertisement_id" &&
                             key !== "updated_at" &&
                             key !== "created_at" &&
+                            key != "filter_by" &&
                             item[key] !== null
                         ) {
                             concatenatedString += item[key] + " ";
