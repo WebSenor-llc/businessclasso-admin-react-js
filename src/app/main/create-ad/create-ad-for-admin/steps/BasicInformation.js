@@ -243,6 +243,9 @@ function BasicInformation({
                   onChange={(event, item) => {
                     onChange(item);
                     setValue("ad_for", item);
+                    if(item?.id != 'Customer'){
+                      setValue("showBusinessFilters", true)
+                    }
                   }}
                   value={value}
                   options={ad_for_options}

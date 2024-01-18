@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-function handleGetValues(data, setValue, setBanners, setSelectedGender) {
+function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPartnerFilters) {
   setValue("campaign_name", data?.campaign_name);
   setValue("campaign_description", data?.campaign_description || "");
   setValue("captions", data?.captions || "");
@@ -19,8 +19,12 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   });
   setValue("ad_for", {
     id: data?.ads_create_for,
-    label: data?.ads_create_for,
+    label: data?.ads_create_for == "Vendor" ? "Partner" : data?.ads_create_for,
   });
+
+  if (data?.ads_create_for != "Customer") {
+    setValue("showBusinessFilters", true)
+  }
 
   const tempLocations = [];
   data?.location?.map((item) => {
@@ -88,6 +92,60 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender) {
   });
   setValue("interest", tempInterest);
   setValue("postpaid_budget", Number(data?.postpaid_budget));
+
+  const tempBusinessCategory = [];
+  data?.business_category?.map((item) => {
+    tempBusinessCategory.push({
+      id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
+      primary_key: item?.id,
+    });
+  });
+  setValue("business_category", tempBusinessCategory);
+
+  const tempBusinessWorkCategory = [];
+  data?.business_work_category?.map((item) => {
+    tempBusinessWorkCategory.push({
+      id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
+      primary_key: item?.id,
+    });
+  });
+  setValue("business_work_category", tempBusinessWorkCategory);
+
+  const tempBusinessNature = [];
+  data?.business_nature?.map((item) => {
+    tempBusinessNature.push({
+      id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
+      primary_key: item?.id,
+    });
+  });
+  setValue("business_nature", tempBusinessNature);
+
+  const tempTypeOfOwnership = [];
+  data?.type_of_ownership?.map((item) => {
+    tempTypeOfOwnership.push({
+      id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
+      primary_key: item?.id,
+    });
+  });
+  setValue("type_of_ownership", tempTypeOfOwnership);
+
+  const tempTypeOfRegisteredOwnership = [];
+  data?.type_of_registered_ownership?.map((item) => {
+    tempTypeOfRegisteredOwnership.push({
+      id: item?.meta_category?.id?.toString(),
+      label: item?.meta_category?.name,
+      primary_key: item?.id,
+    });
+  });
+  setValue("type_of_registered_ownership", tempTypeOfRegisteredOwnership);
+
+  if (data?.type_of_registered_ownership?.length || data?.type_of_ownership?.length || data?.business_nature?.length || data?.business_category?.length || data?.business_work_category?.length) {
+    setIsPartnerFilters(true)
+  }
 
   const prepaid_commission_per = data?.ads_commission?.find(
     (item) => item?.ads_type == "Prepaid"

@@ -36,6 +36,11 @@ const meta_options = [
   "religion",
   "gender",
   "interests",
+  "business_nature",
+  "business_category",
+  "business_work_category",
+  "type_of_ownership",
+  "type_of_registered_ownership",
 ];
 
 function CreateAdForAdmin() {
@@ -50,12 +55,18 @@ function CreateAdForAdmin() {
   const [banners, setBanners] = useState([]);
   const [croppedImg, setCroppedImg] = useState([]);
   const [adData, setAdData] = useState(null);
+  const [isPartnerFilters, setIsPartnerFilters] = useState(false);
   const [metaData, setMetaData] = useState({
     interests: [],
     religion: [],
     gender: [],
     occupation: [],
     income_group: [],
+    business_nature: [],
+    business_category: [],
+    business_work_category: [],
+    type_of_ownership: [],
+    type_of_registered_ownership: [],
   });
   const {
     handleSubmit,
@@ -106,7 +117,7 @@ function CreateAdForAdmin() {
         setAdData(res?.data);
         setAdStatus(res?.data?.status);
         getAdvertisementType(res?.data?.ad_type);
-        handleGetValues(res?.data, setValue, setBanners, setSelectedGender);
+        handleGetValues(res?.data, setValue, setBanners, setSelectedGender, setIsPartnerFilters);
         const video_thumbnail = res?.data?.thumbnail_src;
         const tempImgArr = [];
         res?.data?.images?.map((item) => {
@@ -198,7 +209,12 @@ function CreateAdForAdmin() {
       watch("occupation") ||
       watch("income_group") ||
       watch("religion") ||
-      watch("interest")
+      watch("interest") ||
+      watch("business_category") ||
+      watch("business_work_category") ||
+      watch("business_nature") ||
+      watch("type_of_ownership") ||
+      watch("type_of_registered_ownership")
     ) {
       getAudience();
     }
@@ -211,51 +227,56 @@ function CreateAdForAdmin() {
     watch("income_group"),
     watch("religion"),
     watch("interest"),
+    watch("business_category"),
+    watch("business_work_category"),
+    watch("business_nature"),
+    watch("type_of_ownership"),
+    watch("type_of_registered_ownership"),
   ]);
 
   const onSubmit = (data, event) => {
     if (activeStep != 3) {
       handleNext();
     } else {
-      setLoading(true);
+      // setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender);
 
-      if (!admin_ad_id) {
-        apiService
-          .createAdvertisement(_form)
-          .then((res) => {
-            if (res?.code == 200) {
-              store.dispatch(
-                showMessage({ message: res?.message, variant: "success" })
-              );
-              setAdData(res?.data);
-              setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
-                navigate("/apps/advertisement/admin/list");
-              }
-            }
-          })
-          .catch((error) => console.log(error))
-          .finally(() => setLoading(false));
-      } else {
-        _form.append("_method", "PUT");
-        apiService
-          .updateAdvertisement(adData?.id, _form)
-          .then((res) => {
-            if (res?.code == 200) {
-              store.dispatch(
-                showMessage({ message: res?.message, variant: "success" })
-              );
-              setAdData(res?.data);
-              setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
-                navigate("/apps/advertisement/admin/list");
-              }
-            }
-          })
-          .catch((error) => console.log(error))
-          .finally(() => setLoading(false));
-      }
+      // if (!admin_ad_id) {
+      //   apiService
+      //     .createAdvertisement(_form)
+      //     .then((res) => {
+      //       if (res?.code == 200) {
+      //         store.dispatch(
+      //           showMessage({ message: res?.message, variant: "success" })
+      //         );
+      //         setAdData(res?.data);
+      //         setAdStatus(res?.data?.status);
+      //         if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
+      //           navigate("/apps/advertisement/admin/list");
+      //         }
+      //       }
+      //     })
+      //     .catch((error) => console.log(error))
+      //     .finally(() => setLoading(false));
+      // } else {
+      //   _form.append("_method", "PUT");
+      //   apiService
+      //     .updateAdvertisement(adData?.id, _form)
+      //     .then((res) => {
+      //       if (res?.code == 200) {
+      //         store.dispatch(
+      //           showMessage({ message: res?.message, variant: "success" })
+      //         );
+      //         setAdData(res?.data);
+      //         setAdStatus(res?.data?.status);
+      //         if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
+      //           navigate("/apps/advertisement/admin/list");
+      //         }
+      //       }
+      //     })
+      //     .catch((error) => console.log(error))
+      //     .finally(() => setLoading(false));
+      // }
     }
   };
 
@@ -359,6 +380,8 @@ function CreateAdForAdmin() {
                         selectedGender={selectedGender}
                         admin_ad_id={admin_ad_id}
                         metaData={metaData}
+                        setIsPartnerFilters={setIsPartnerFilters}
+                        isPartnerFilters={isPartnerFilters}
                       />
                     )}
 

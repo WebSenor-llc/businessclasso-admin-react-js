@@ -25,19 +25,11 @@ export const CreateAdForVendorSchema = yup.object().shape({
     ),
   campaign_name: yup.string().required("Capmaign name is required.")
     .test("isValid", "This is a registered title. You can't use it.", function (value) {
-      if (role == 'super-admin') {
-        return true
-      } else {
-        return isValidUsername(value)
-      }
+      return isValidUsername(value)
     }),
   captions: yup.string()
     .test("isValid", "This is a registered title. You can't use it.", function (value) {
-      if (role == 'super-admin') {
-        return true
-      } else {
-        return isValidUsername(value)
-      }
+      return isValidUsername(value)
     }),
   banners: yup.array().when(['ad_type'], (ad_type, schema) => {
     return ad_type[0]?.id === 'Banners'

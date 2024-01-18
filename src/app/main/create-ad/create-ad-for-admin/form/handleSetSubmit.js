@@ -81,6 +81,8 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         primary_key: data?.support_type?.primary_key
     }
     other_platforms.push(support_type_platform)
+    
+    console.log('support_type_platform -> ', support_type_platform)
 
     const action_one_commission = {
         admin_fee: data?.action_one?.admin_fee,
@@ -240,6 +242,31 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     data?.interest?.map((item, index) => {
         if (item && !item?.primary_key) {
             _form.append(`interests[${index}]`, item?.id);
+        }
+    });
+    data?.business_category?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`business_category[${index}]`, item?.id);
+        }
+    });
+    data?.business_work_category?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`business_work_category[${index}]`, item?.id);
+        }
+    });
+    data?.business_nature?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`business_nature[${index}]`, item?.id);
+        }
+    });
+    data?.type_of_ownership?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`type_of_ownership[${index}]`, item?.id);
+        }
+    });
+    data?.type_of_registered_ownership?.map((item, index) => {
+        if (item && !item?.primary_key) {
+            _form.append(`type_of_registered_ownership[${index}]`, item?.id);
         }
     });
 

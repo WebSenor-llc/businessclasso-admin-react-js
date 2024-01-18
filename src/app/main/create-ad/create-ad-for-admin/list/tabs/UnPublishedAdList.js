@@ -129,11 +129,11 @@ function UnpublishedAdList({ handleDuplicateAd }) {
                 if (response?.code) {
                     setShowModal(false);
                     setRefreshTable(true);
-                    dispatch(showMessage({ message: response?.message, variant: 'success' }));
+                    store.dispatch(showMessage({ message: response?.message, variant: 'success' }));
                 }
             })
             .catch((error) => {
-                dispatch(showMessage({ message: 'Something went wrong.', variant: 'error' }));
+                store.dispatch(showMessage({ message: 'Something went wrong.', variant: 'error' }));
             })
             .finally(() => {
                 setIsAdDeleting(false);
