@@ -4,14 +4,14 @@ import { Controller } from "react-hook-form"
 function KYCInformation({ control, errors, }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="grid gap-10 lg:grid-cols-2">
-            
+
             <Controller
                 name="aadhar_no"
                 defaultValue=""
@@ -34,7 +34,7 @@ function KYCInformation({ control, errors, }) {
                     />
                 )}
             />
-             <Controller
+            <Controller
                 name="pancard_no"
                 defaultValue=""
                 control={control}
@@ -49,8 +49,22 @@ function KYCInformation({ control, errors, }) {
                     />
                 )}
             />
+            <Controller
+                name="gst_no"
+                defaultValue=""
+                control={control}
+                render={({ field }) => (
+                    <TextField
+                        {...field}
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        label="GST Number"
+                        error={errors?.gst_no?.message || ""}
+                        helperText={errors?.gst_no?.message || ""}
+                    />
+                )}
+            />
 
-        
         </div>
     )
 }

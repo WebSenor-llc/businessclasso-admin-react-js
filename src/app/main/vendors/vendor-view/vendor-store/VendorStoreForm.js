@@ -156,10 +156,10 @@ function VendorStoreForm() {
           }
           const parsed_first_shift = JSON.parse(
             res.data?.first_shift_working_time
-        );
-        const parsed_second_shift = JSON.parse(
+          );
+          const parsed_second_shift = JSON.parse(
             res.data?.second_shift_working_time
-        );
+          );
           setValue("pincode", res?.data?.address?.pincode || "");
           setValue('gst_verification_status', res?.data?.gst_verification_status)
           setValue("area", res?.data?.address?.area ? { id: res?.data?.address?.area, label: res?.data?.address?.area } : '');
@@ -173,7 +173,12 @@ function VendorStoreForm() {
           setValue("shop_no", res?.data?.address?.shop_no || "");
           setValue('street_name', res?.data?.address?.street_name || "");
           setValue('aadhar_no', res?.data?.vendor?.aadhar_no);
-          setValue('pancard_no', res?.data?.user?.pancard_no)
+          if (res?.data?.is_default == 1) {
+            setValue('pancard_no', res?.data?.vendor?.pancard_no)
+          } else {
+            setValue('pancard_no', res?.data?.user?.pancard_no)
+          }
+          setValue("gst_no", res?.data?.gst_no)
           setValue("street_no", res?.data?.address?.street_no || "");
           setValue("business_mobile", res?.data?.user?.mobile)
           setValue("business_name", res?.data?.business_name)
@@ -190,42 +195,41 @@ function VendorStoreForm() {
           setValue('account_holder_name', res?.data?.bank?.account_holder_name);
           setValue('ifsc_code', res?.data?.bank?.ifsc_code)
           setValue("long_description", res?.data?.long_description)
-          setValue('type_of_ownership', res?.data?.type_of_ownership ? { id: res?.data?.type_of_ownership, label: res?.data?.type_of_ownership } : "");
+          setValue('type_of_ownership', { id: res?.data?.type_of_ownership?.id || "", label: res?.data?.type_of_ownership?.name || "" });
           setValue('type_of_registered_ownership', res?.data?.type_of_registered_ownership ? { id: res?.data?.type_of_registered_ownership, label: res?.data?.type_of_registered_ownership } : "");
-          setValue('monthly_turnover', res?.data?.monthly_turnover.length > 0 ? { id: res?.data?.monthly_turnover[0].id, label: res?.data?.monthly_turnover[0].name } : '')
+          setValue('monthly_turnover', { id: res?.data?.monthly_turnover?.id || "", label: res?.data?.monthly_turnover?.name || "" })
           setlink(res?.data?.business_logo_src);
           setValue("first_shift_from", {
             id: parsed_first_shift?.from || "",
             label: parsed_first_shift?.from || "",
-        });
-        setValue("first_shift_to", {
+          });
+          setValue("first_shift_to", {
             id: parsed_first_shift?.to || "",
             label: parsed_first_shift?.to || "",
-        });
-        setValue("second_shift_from", {
+          });
+          setValue("second_shift_from", {
             id: parsed_second_shift?.from || "",
             label: parsed_second_shift?.from || "",
-        });
-        setValue("second_shift_to", {
+          });
+          setValue("second_shift_to", {
             id: parsed_second_shift?.to || "",
             label: parsed_second_shift?.to || "",
-        });
-        const updatedDayOptions = daysOptions.map((item) => {
-          const matchingSelectedDay = res?.data?.working_day?.find(
+          });
+          const updatedDayOptions = daysOptions.map((item) => {
+            const matchingSelectedDay = res?.data?.working_day?.find(
               (elem) => elem?.working_days === item?.label
-          );
-          if (matchingSelectedDay) {
+            );
+            if (matchingSelectedDay) {
               return {
-                  ...item,
-                  group_id: matchingSelectedDay?.id,
-                  selected: true,
+                ...item,
+                group_id: matchingSelectedDay?.id,
+                selected: true,
               };
-          } else {
+            } else {
               return item;
-          }
-      });
-      console.log(updatedDayOptions,'updatedDayOptions')
-      setDaysOption(updatedDayOptions);    
+            }
+          });
+          setDaysOption(updatedDayOptions);
           setValue('business_nature', res?.data?.business_nature ? { id: res?.data?.business_nature, label: res?.data?.business_nature } : "")
           setValue('business_work_category', res?.data?.business_work_category ? { id: res?.data?.business_work_category, label: res?.data?.business_work_category } : "")
           setValue('business_category', res?.data?.business_category ? { id: res?.data?.business_category, label: res?.data?.business_category } : "")
@@ -287,7 +291,7 @@ function VendorStoreForm() {
             temp[item.type] = child
           }
         })
-        temp.sort((a, b) => a?.label?.localeCompare(b?.label))
+        // temp.sort((a, b) => a?.label?.localeCompare(b?.label))
         setOptions(temp);
       }
       /* } */
@@ -338,7 +342,7 @@ function VendorStoreForm() {
         key === "second_shift_from" ||
         key === "second_shift_to"
       ) {
-      }else if (key === "working_days") {
+      } else if (key === "working_days") {
         const final = [...new Set(data[key])];
         final.map((item, index) => {
           _payload.append(`working_days[${index}][day]`, item);
@@ -385,32 +389,32 @@ function VendorStoreForm() {
   };
   const handleDaysChange = (item) => {
     if (item?.group_id) {
-        if (selectedDayIds.includes(item?.group_id)) {
-            removeWorkingDay(item?.group_id);
+      if (selectedDayIds.includes(item?.group_id)) {
+        removeWorkingDay(item?.group_id);
+      }
+      const updated = daysOptions.map((elem) => {
+        if (elem?.group_id === item?.group_id) {
+          return {
+            ...elem,
+            group_id: "",
+          };
         }
-        const updated = daysOptions.map((elem) => {
-            if (elem?.group_id === item?.group_id) {
-                return {
-                    ...elem,
-                    group_id: "",
-                };
-            }
-            return elem;
-        });
-        setDaysOption(updated);
+        return elem;
+      });
+      setDaysOption(updated);
     } else {
-        const updated = daysOptions.map((elem) => {
-            if (elem?.label === item?.label) {
-                return {
-                    ...elem,
-                    group_id: Math.random() * 10,
-                };
-            }
-            return elem;
-        });
-        setDaysOption(updated);
+      const updated = daysOptions.map((elem) => {
+        if (elem?.label === item?.label) {
+          return {
+            ...elem,
+            group_id: Math.random() * 10,
+          };
+        }
+        return elem;
+      });
+      setDaysOption(updated);
     }
-};
+  };
 
   return noDataFound ? (
     <FuseNoDataFound title={"Data"} />

@@ -179,7 +179,7 @@ function VendorStoreView() {
                             </div>
                             <div className="mb-16">
                               <Typography className="font-medium">
-                                Vendor User Name
+                                Partner User Name
                               </Typography>
                               <Typography>
                                 {storeData?.user?.name}
