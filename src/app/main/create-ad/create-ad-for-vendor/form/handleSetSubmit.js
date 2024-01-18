@@ -170,16 +170,16 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
     _form.append("gst_amount", (parseFloat(data?.gst_amount)).toFixed(2) || 0)
     _form.append("remaining_budget", data?.total_budget)
-    
+
     if (data?.isUpload) {
-        banners?.map((item, index)=>{
+        banners?.map((item, index) => {
             _form.append(`ad_file[${index}]`, item?.url)
         })
         // data?.ads_img_details?.map((item, index)=>{
         //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
         // })
         _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
-        if(data?.ad_type?.id == 'Video'){
+        if (data?.ad_type?.id == 'Video') {
             _form.append('thumbnail', data.ad_video_thumbnail);
         }
     }
@@ -317,7 +317,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     }
 
     other_platforms?.map((item, index) => {
-        if (item?.amount > 0 || item?.action == 'vote') {
+        if (item?.amount > 0 || item?.action == "call" || item?.action == "chat" || item?.action == 'vote') {
             _form.append(`advertising_platforms[${index}][link]`, item?.link);
             _form.append(`advertising_platforms[${index}][action]`, item?.action);
             _form.append(`advertising_platforms[${index}][amount]`, item?.amount);

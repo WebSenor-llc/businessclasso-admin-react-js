@@ -81,8 +81,6 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         primary_key: data?.support_type?.primary_key
     }
     other_platforms.push(support_type_platform)
-    
-    console.log('support_type_platform -> ', support_type_platform)
 
     const action_one_commission = {
         admin_fee: data?.action_one?.admin_fee,
@@ -178,7 +176,7 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     _form.append("vendor_id", 1);
     _form.append("gst_amount", (parseFloat(data?.gst_amount)).toFixed(2) || 0)
     _form.append("remaining_budget", data?.total_budget)
-    
+
     if (data?.isUpload) {
         banners?.map((item, index) => {
             _form.append(`ad_file[${index}]`, item?.url)
@@ -325,7 +323,7 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     }
 
     other_platforms?.map((item, index) => {
-        if (item?.amount > 0 || item?.action == 'vote') {
+        if (item?.amount > 0 || item?.action == "call" || item?.action == "chat" || item?.action == 'vote') {
             _form.append(`advertising_platforms[${index}][link]`, item?.link);
             _form.append(`advertising_platforms[${index}][action]`, item?.action);
             _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
