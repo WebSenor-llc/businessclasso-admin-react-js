@@ -8,6 +8,7 @@ import DialogForm from "./dialog-content/DialogForm";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import AppConfig from "src/utils/appConfig";
 
 const cols = [
     {
@@ -135,7 +136,12 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
         navigate(`/apps/advertisement/analytics/${rowData?.campaign_name}/${rowData?.id}`)
     }
 
-    useEffect(()=>{
+    function downloadInvoice() {
+        const formattedUrl = AppConfig?.apiUrl?.split("/admin")?.[0] + '/advertisement-invoice/' + modalData?.id
+        window.open(formattedUrl)
+    }
+
+    useEffect(() => {
         setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
     }, []);
 
@@ -193,6 +199,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 <div className="p-5">
                     <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
                     <MenuItem onClick={() => handleShowModal('Backout')}> Stop </MenuItem>
+                    <MenuItem onClick={downloadInvoice}> Download Invoice </MenuItem>
                 </div>
             </Popover>
 

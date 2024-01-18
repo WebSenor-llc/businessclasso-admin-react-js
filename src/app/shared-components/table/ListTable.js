@@ -2569,10 +2569,10 @@ const [filterData,setFilterData]=useState({
 
                                       if (props?.isWalletHistory && col?.id == 'amount') {
                                         value = Number(n[col?.id])/100
-                                      }
+                                     }
 
-                                      if (!props?.isWalletHistory && (col?.id?.includes("budget") || col?.id?.includes("amount") || col?.id?.includes("cost"))) {
-                                        value = n[col?.id] == null ? 0 : n[col?.id] 
+                                     if (!props?.isWalletHistory && (col?.id?.includes("budget") || col?.id?.includes("amount") || col?.id?.includes("cost")) || col?.id == "remaining_budget" || col?.id == "sale_due") {
+                                        value = n[col?.id] == null ? 0 : (parseFloat(n[col?.id]))?.toFixed(2) 
                                       }
 
                                       return (

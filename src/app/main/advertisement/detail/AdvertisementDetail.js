@@ -12,12 +12,15 @@ function AdvertisementDetail() {
     const { user } = store.getState()
     const [adData, setAdData] = useState(null)
     const [loading, setloading] = useState(false)
+    const [amount, setAmount] = useState(0)
 
     function getAdvertisementData() {
         setloading(true)
         apiService.getAdvertisementById(id).then(res => {
             if (res?.status == 200) {
                 setAdData(res?.data)
+                const amountWithTax = Number(res?.data?.gst_amount) + Number(res?.data?.total_budget)
+                setAmount(amountWithTax)
             }
         }).catch(error => console.log(error)).finally(() => setloading(false))
     }
@@ -93,7 +96,7 @@ function AdvertisementDetail() {
                                     Total Budget :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
-                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(adData?.total_budget)).toFixed(2)}
+                                    {user?.data?.selected_store?.currency_data?.symbol} {amount?.toFixed(2)}
                                 </Typography>
                             </div>
                             <div className="flex items-center gap-10 mt-10">
