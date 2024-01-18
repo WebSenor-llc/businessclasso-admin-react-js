@@ -123,20 +123,6 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 onGetTableData={onGetTableData}
                 resource={"advertisement?status=Publish&advertisement_type=Flash"}
                 actionLength={2}
-                // viewRowData={
-                //     hasActionPermission("flash_advertisement_update", allPermissions) ? (
-                //         <React.Fragment>
-                //             <Button
-                //                 size="small"
-                //                 color="secondary"
-                //                 variant="contained"
-                //                 onGetProps={handleDuplicateAd}
-                //             >
-                //                 Repeat Ad
-                //             </Button>
-                //         </React.Fragment>
-                //     ) : ""
-                // }
                 editRoleAction={
                     hasActionPermission("flash_advertisement_update", allPermissions) ? (
                         <IconButton aria-describedby={popoverId} onGetProps={pageEditProps} onClick={handleOpenMenu}>
@@ -158,7 +144,6 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 <div className="p-5">
                     <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
                     <MenuItem onClick={() => handleShowModal('Backout')}> Stop </MenuItem>
-                    <MenuItem onClick={handleViewAnalytics}> View Analytics </MenuItem>
                 </div>
             </Popover>
 

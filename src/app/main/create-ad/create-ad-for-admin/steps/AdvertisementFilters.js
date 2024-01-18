@@ -1476,9 +1476,9 @@ function AdvertisementFilters({
                   </div>
                 )}
 
-                <Typography className="font-medium mt-4">
+                {/* <Typography className="font-medium mt-4">
                   Minimum Budget is ₹{watch("minimum_amount")}
-                </Typography>
+                </Typography> */}
               </div>
             </CardContent>
           </Card>
