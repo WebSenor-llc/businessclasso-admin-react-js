@@ -25,12 +25,12 @@ function UserMenu(props) {
   };
 
   const userMenuClose = () => {
-    store.dispatch(
-      showMessage({
-        message: "Logout Successfully.",
-        variant: "success",
-      })
-    );
+    // store.dispatch(
+    //   showMessage({
+    //     message: "Logout Successfully.",
+    //     variant: "success",
+    //   })
+    // );
     setUserMenu(null);
   };
 

@@ -1,5 +1,8 @@
+import AppConfig from "src/utils/appConfig";
 import isValidUsername from "src/utils/isValidUsername";
 import * as yup from "yup";
+
+const role = localStorage.getItem(AppConfig.localRoleKey)
 
 export const CreateAdForAdminSchema = yup.object().shape({
   active_step: 0,
@@ -17,7 +20,19 @@ export const CreateAdForAdminSchema = yup.object().shape({
     ),
   campaign_name: yup.string().required("Capmaign name is required.")
     .test("isValid", "This is a registered title. You can't use it.", function (value) {
-      return isValidUsername(value)
+      if (role == 'super-admin') {
+        return true
+      } else {
+        return isValidUsername(value)
+      }
+    }),
+  captions: yup.string()
+    .test("isValid", "This is a registered title. You can't use it.", function (value) {
+      if (role == 'super-admin') {
+        return true
+      } else {
+        return isValidUsername(value)
+      }
     }),
   banners: yup.array().when(['ad_type'], (ad_type, schema) => {
     return ad_type[0]?.id === 'Banners'

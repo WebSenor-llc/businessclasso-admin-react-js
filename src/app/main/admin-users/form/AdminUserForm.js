@@ -31,6 +31,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 import isValidUsername from "src/utils/isValidUsername";
 
 export default function AdminUserForm(props) {
+  const { user } = store.getState()
   const value = store.getState().auth.states || [];
   const [stateOptions, setStateOptions] = useState([]);
 
@@ -179,7 +180,7 @@ export default function AdminUserForm(props) {
   }
 
   const handleChange = (e) => {
-    if ((e.target.name == "name" || e.target.name == "username") && !isValidUsername(e.target.value)) {
+    if ((e.target.name == "name" || e.target.name == "username") && !isValidUsername(e.target.value) && user?.role?.[0] != 'super-admin') {
       setErrors({ ...errors, [e.target.name]: "This is a registered title. You can't use it." })
     } else if (
       (e.target.name === "password_confirmation" ||
