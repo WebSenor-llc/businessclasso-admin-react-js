@@ -1,0 +1,74 @@
+import ListTable from "app/shared-components/table/ListTable";
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
+
+const cols = [
+    {
+        id: "feedback",
+        align: "left",
+        disablePadding: false,
+        label: "Feedback",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Created At",
+        sort: false,
+        showInFilter: true,
+    },
+]
+
+function FeedbackList() {
+    const navigate = useNavigate();
+    const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+    };
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    return (
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader
+                    title={"Feedback"}
+                    navigateBack={() => navigate(-1)}
+                    download={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
+                    downloadData={tableData?.data?.data}
+                    columns={["title", "slab", "status", "created_at"]}
+                    downloadPdf={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
+                />
+            }
+            content={
+                <div className="px-6">
+                    <ListTable
+                        propsFilter={true}
+                        isCheckbox={false}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"feedback-list"}
+                    />
+                </div>
+            }
+        />
+    )
+}
+
+export default FeedbackList

@@ -47,7 +47,7 @@ function ServicesForm() {
                     setImages(temp)
                     setValue("images", temp)
                     setValue("name", res?.data?.name)
-                    setValue("hsn_code", res?.data?.hsn_code)
+                    setValue("hsn_code", res?.data?.hsn_code || "")
                     setValue("short_name", res?.data?.short_name)
                     setValue("category_id", { id: res?.data?.category?.id||"", label: res?.data?.category?.name ||""})
                 }

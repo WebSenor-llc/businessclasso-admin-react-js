@@ -12,6 +12,7 @@ import CreateAdConfig from "../create-ad/createAdConfig";
 import CreateEmptyQRConfig from "../create-empty-qr/createEmptyQRConfig";
 import CreditManagementConfig from "../credit-management/creditManagementConfig";
 import CustomerConfig from "../customers/customerConfig";
+import FeedbackConfig from "../feedback/feedbackConfig";
 import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
 import IncomeManagementConfig from "../income-management/incomeManagementConfig";
 import LiabilityManagementConfig from "../liability-management/liabilityManagementConfig";
@@ -58,6 +59,7 @@ import PaymentConfig from "./payment/PaymentConfig";
 import SavingsConfig from "./savings/SavingsConfig";
 
 const appsConfigs = [
+  FeedbackConfig,
   CapitalManagementConfig,
   AllBusinessesConfig,
   ViewInvoiceConfig,

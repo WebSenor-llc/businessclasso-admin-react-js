@@ -18,6 +18,7 @@ const locale = {
   CUSTOMERS: "Customers",
   ALLBUSINESSES: "All Businesses",
   CAPITALMANAGEMENT: "Capital Management",
+  FEEDBACK: "View Feedback",
   CASHBACKREPORT: "Cashback Report",
   COMMISSIONREPORT: "Commission Report",
   EXPENSESREPORT: "Expenses Report",

@@ -1020,6 +1020,17 @@ const navigationConfig = [
         icon: "heroicons-outline:cog",
         url: "/apps/cms",
       },
+      {
+        id: "feedback",
+        title: "Feedback",
+        type: "item",
+        sub_title: "",
+        permission: ['admin_feedback_read'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        translate: "FEEDBACK",
+        icon: "heroicons-outline:meta-category",
+        url: "/apps/view-feedback/list",
+      },
     ],
   },
   {
