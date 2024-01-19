@@ -333,6 +333,7 @@ function ProductForm() {
                       label="Search Product By Barcode Number"
                       type="text"
                       variant="outlined"
+                      autoFocus
                       error={errors?.barcode_no || ""}
                       helperText={errors?.barcode_no?.message || ""}
                       InputProps={{

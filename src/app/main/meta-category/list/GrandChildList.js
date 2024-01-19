@@ -157,7 +157,8 @@ function GrandChildList() {
                     <CommonListHeader
                         title={child_name}
                         isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
-                        download={true}
+                        download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+                        downloadPdf={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
                         downloadData={tableData?.data?.data}
                         uploadButtonLabel="Upload Categrory"
                         setOpenModal={setOpenModal}

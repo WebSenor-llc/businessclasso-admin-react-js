@@ -83,12 +83,12 @@ function VendorForm() {
         if (res?.dob) {
           setValue("dob", dayjs(res?.dob))
         }
-        setValue('gender', res?.gender !== null ? { id: gender?.id, label: gender?.id } : "")
-        setValue('religion', res?.religion !== null ? { id: res?.religion, label: res?.religion } : "")
-        setValue('marital_status', res?.marital_status !== null ? { id: res?.marital_status, label: res?.marital_status } : "")
-        setValue('language', res?.language !== null ? { id: res?.language, label: res?.language } : "")
-        setValue('occupation', res?.occupation !== null ? { id: res?.occupation, label: res?.occupation } : "")
-        setValue('qualification', res?.qualification !== null ? { id: res?.qualification, label: res?.qualification } : "")
+        setValue('gender', { id: res?.gender?.id || "", label: res?.gender?.name || "" })
+        setValue('religion', { id: res?.religion || "", label: res?.religion || "" })
+        setValue('marital_status', { id: res?.marital_status || "", label: res?.marital_status || "" })
+        setValue('language', { id: res?.language || "", label: res?.language || "" })
+        setValue('occupation', { id: res?.occupation?.id || "", label: res?.occupation?.name || "" })
+        setValue('qualification', { id: res?.qualification?.id || "", label: res?.qualification?.name || "" })
         setlink(res.profile_src);
       })
       .catch(error => console.log(error))

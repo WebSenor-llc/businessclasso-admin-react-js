@@ -91,15 +91,11 @@ function CustomerForm() {
         setValue("account_number", res?.bank_detail?.account_number);
         setValue(
           "occupation",
-          res?.occupation !== null
-            ? { id: res?.occupation, label: res?.occupation }
-            : ""
+          { id: res?.occupation?.id || "", label: res?.occupation?.name || "" }
         );
         setValue(
           "religion",
-          res?.religion !== null
-            ? { id: res?.religion, label: res?.religion }
-            : ""
+          { id: res?.religion?.id || "", label: res?.religion?.name || "" }
         );
         setValue("account_holder_name", res?.bank_detail?.account_holder_name);
         setValue("ifsc_code", res?.bank_detail?.ifsc_code);
@@ -295,7 +291,7 @@ function CustomerForm() {
                       errors?.password ||
                       errors?.password_confirmation ||
                       errors?.dob) &&
-                      "text-red-600"
+                    "text-red-600"
                   )}
                   label="Basic Information"
                 />
@@ -306,13 +302,18 @@ function CustomerForm() {
                       errors?.area?.id ||
                       errors?.tehsil ||
                       errors?.ward_no) &&
-                      "text-red-600"
+                    "text-red-600"
                   )}
                   label="Address Information"
                 />
                 <Tab className="h-64" label="Avatar" />
                 <Tab className="h-64" label="Bank Information" />
-                <Tab className="h-64" label="KYC Information" />
+                <Tab
+                  className={(errors?.aadhar_no || errors?.pancard_no) &&
+                    "text-red-600"
+                  }
+                  label="KYC Information"
+                />
               </Tabs>
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy className="flex flex-col justify-center w-full">

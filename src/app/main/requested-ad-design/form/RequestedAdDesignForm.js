@@ -65,6 +65,7 @@ function RequestedAdDesignForm() {
                 setBanners(temp)
                 setValue("budget", res?.data?.budget)
                 setStatus(res?.data?.status)
+                setValue("status", { id: res?.data?.status, label: res?.data?.status })
                 setValue("remark", res?.data?.remark)
                 setValue("final_cost", res?.data?.final_cost)
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
@@ -154,7 +155,7 @@ function RequestedAdDesignForm() {
                                             onChange={(event, item) => {
                                                 onChange(item);
                                             }}
-                                            disabled
+                                            readOnly
                                             value={value}
                                             options={[]}
                                             renderInput={(params) => (
@@ -180,8 +181,8 @@ function RequestedAdDesignForm() {
                                             label="Budget (Optional)"
                                             type="number"
                                             variant="outlined"
-                                            disabled
                                             InputProps={{
+                                                readOnly: true,
                                                 inputProps: {
                                                     min: 0,
                                                     inputMode: 'numeric',
@@ -206,7 +207,9 @@ function RequestedAdDesignForm() {
                                         label="Description (Optional)"
                                         type="text"
                                         variant="outlined"
-                                        disabled
+                                        InputProps={{
+                                            readOnly: true
+                                        }}
                                         error={errors?.remark || ""}
                                         helperText={errors?.remark?.message || ""}
                                     />
@@ -255,7 +258,9 @@ function RequestedAdDesignForm() {
                                             }}
                                             value={value}
                                             options={status_options}
-                                            disabled={watch("isUploadSample") || watch("isFinalSample") ? true : false}
+                                            readOnly={
+                                                watch("isUploadSample") || watch("isFinalSample") ? true : false
+                                            }
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
@@ -279,6 +284,7 @@ function RequestedAdDesignForm() {
                                                 className="mx-4 mt-8 mb-16 w-full"
                                                 label="Final Cost"
                                                 InputProps={{
+                                                    readOnly: status === 'Accept' ? true : watch("isUploadSample") || watch("isFinalSample") ? true : false,
                                                     inputProps: {
                                                         min: 0,
                                                         inputMode: 'numeric',
@@ -287,7 +293,6 @@ function RequestedAdDesignForm() {
                                                 }}
                                                 type="number"
                                                 variant="outlined"
-                                                disabled={status === 'Accept' ? true : watch("isUploadSample") || watch("isFinalSample") ? true : false}
                                                 error={errors?.final_cost || ""}
                                                 helperText={errors?.final_cost?.message || ""}
                                             />

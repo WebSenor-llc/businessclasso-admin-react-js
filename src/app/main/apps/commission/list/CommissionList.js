@@ -46,14 +46,14 @@ const cols = [
     showInExcel: true
   },
   {
-    id:"other_model",
+    id: "other_model",
     align: 'left',
     disablePadding: false,
     label: 'Commission For',
     sort: false,
     showInFilter: false,
     showInExcel: true
-},
+  },
 
   {
     id: 'remark',
@@ -121,10 +121,10 @@ function CommissionList(props) {
               title={'Commission'}
               //   action={"/apps/customer/form"}
               navigateBack={() => { navigate(-1) }}
-              downloadExcel={true}
+              downloadExcel={hasActionPermission("admin_commission_report_download", allPermissions) ? true : false}
               cols={cols}
               downloadData={tableData?.data?.data}
-              downloadPdf={true}
+              downloadPdf={hasActionPermission("admin_commission_report_download", allPermissions) ? true : false}
             />
           </React.Fragment>
         }

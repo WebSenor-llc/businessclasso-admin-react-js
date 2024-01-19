@@ -179,7 +179,8 @@ function SubCategoryList() {
                         title={formattedHeading()}
                         action={`/apps/meta-category/${type}/${id}/form`}
                         redirectUrl={'/apps/meta-category/list'}
-                        download={true}
+                        download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+                        downloadPdf={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
                         uploadButtonLabel="Upload Categrory"
                         downloadData={tableData?.data?.data}
                         checkPermission={checkPermission}
