@@ -139,6 +139,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
     function downloadInvoice() {
         const formattedUrl = AppConfig?.apiUrl?.split("/admin")?.[0] + '/advertisement-invoice/' + modalData?.id
         window.open(formattedUrl)
+        handleCloseMenu()
     }
 
     useEffect(() => {

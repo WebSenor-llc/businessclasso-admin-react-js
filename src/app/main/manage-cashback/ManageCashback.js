@@ -274,7 +274,7 @@ export default function ManageCashback() {
                                                                     onKeyPress: handleKeyPress,
                                                                 }}
                                                                 variant="outlined"
-                                                                disabled={form[child.id] ? form[child.id]?.agent === 0 ? true : false : false}
+                                                                // disabled={form[child.id] ? form[child.id]?.agent === 0 ? true : false : false}
                                                                 label="Promoters Cashback (In %)"
                                                                 error={errors[child.id] ? errors[child.id]?.agent : ""}
                                                                 helperText={errors[child.id] ? errors[child.id]?.agent : ""}
