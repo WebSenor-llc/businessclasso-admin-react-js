@@ -151,7 +151,7 @@ class JwtService extends FuseUtils.EventEmitter {
               data: {
                 redirectUrl: "/",
                 displayName: response.data.user.name,
-                photoURL: response.data.user.profile_image,
+                photoURL: response.data.user.profile_src,
                 email: response.data.user.email,
                 id: response.data.user.id,
                 mobile: response.data?.user?.mobile ?? "",

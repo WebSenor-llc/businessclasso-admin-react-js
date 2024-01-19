@@ -59,6 +59,8 @@ function DashboardAppHeader(props) {
       navigate("/apps/promoters/overview/" + value?.id);
     } else if (value?.user_type == "vendor") {
       navigate("/apps/partner-view/" + value?.id);
+    } else {
+      navigate("/apps/customer-view/" + value?.id);
     }
   }
 

@@ -148,7 +148,7 @@ function CustomerView(props) {
                         <Typography className="font-medium">
                           Customer Name
                         </Typography>
-                        <Typography className="font-bold break-words text-[20px]">{customerData?.name + " " + customerData?.middle_name + " " + customerData?.last_name}</Typography>
+                        <Typography className="font-bold break-words text-[20px]">{customerData?.name + " " + (customerData?.middle_name || "") + " " + (customerData?.last_name || "")}</Typography>
                       </div>
                       <div className="col-span-2 grid sm:grid-cols-2 lg:grid-cols-3 gap-10 md:grid-cols-3 px-10">
 
