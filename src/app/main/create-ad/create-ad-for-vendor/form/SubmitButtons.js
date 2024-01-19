@@ -85,7 +85,8 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                         <Button
                             variant="contained"
                             color="secondary"
-                            onClick={() => setShowPaymentModal(true)}
+                            type="submit"
+                            name="upload"
                         >
                             Make Payment
                         </Button>

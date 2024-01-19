@@ -1,6 +1,6 @@
 import { Button, Typography } from "@mui/material"
 
-function SubmitButtons({ activeStep, handleBack, adStatus, watch, errors, control, setShowPaymentModal }) {
+function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
     return (
         <div className="grid sm:grid-cols-2">
             <div className="grid sm:grid-cols-4 gap-2">
@@ -83,7 +83,8 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch, errors, contro
                         <Button
                             variant="contained"
                             color="secondary"
-                            onClick={() => setShowPaymentModal(true)}
+                            type="submit"
+                            name="upload"
                         >
                             Make Payment
                         </Button>

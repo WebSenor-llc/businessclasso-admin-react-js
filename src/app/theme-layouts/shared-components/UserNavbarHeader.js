@@ -32,8 +32,8 @@ function UserNavbarHeader(props) {
     <Root className="user bg-white relative flex flex-col items-center justify-center p-16 pb-[3rem] shadow-0">
       <div className="flex flex-0 items-center justify-center ">
        <img
-        className="logo-icon h-120"
-        src="assets/images/logo/Logo.svg"
+        className="logo-icon"
+        src="assets/images/logo/Logo.png"
         alt="logo"
       />
       </div>

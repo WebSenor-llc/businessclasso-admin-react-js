@@ -285,6 +285,8 @@ function CreateAdForVendor() {
               setAdStatus(res?.data?.status);
               if (event?.nativeEvent.submitter.name == "draft") {
                 navigate("/apps/advertisement/partner/list");
+              } else {
+                setShowPaymentModal(true)
               }
             }
           })
@@ -303,6 +305,8 @@ function CreateAdForVendor() {
               setAdStatus(res?.data?.status);
               if (event?.nativeEvent.submitter.name == "draft") {
                 navigate("/apps/advertisement/partner/list");
+              } else {
+                setShowPaymentModal(true)
               }
             }
           })

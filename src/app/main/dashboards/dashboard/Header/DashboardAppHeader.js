@@ -21,22 +21,26 @@ function DashboardAppHeader(props) {
   function searchUsers(searchedText) {
     if (debounceTime) {
       clearTimeout(debounceTime);
-    }
-    const timer = setTimeout(() => {
-      if (!searchedText) {
-        setSearchOptions([]);
-        setUsersLoading(false);
-        return;
-      } else {
+    };
+    if (!searchedText) {
+      setSearchOptions([]);
+      setUsersLoading(false);
+      return;
+    } else {
+      setDebounceTime(setTimeout(() => {
         ApiService.getPartnerPromoter(searchedText)
           .then((response) => {
             const temp = [];
             response?.data?.data?.map((item) => {
-              let user_type = "";
-              if (item?.is_vendor == 1) {
+              let user_type
+              if (item?.is_vendor == 1 && item?.is_store == 1) {
                 user_type = "vendor";
               } else if (item?.is_agent == 1) {
                 user_type = "agent";
+              } else if (item?.is_store == 1 && item?.is_vendor == null) {
+                user_type = 'store'
+              } else {
+                user_type = 'customer'
               }
               temp.push({ id: item?.id, label: item?.name, user_type });
             });
@@ -48,10 +52,8 @@ function DashboardAppHeader(props) {
           .finally(() => {
             setUsersLoading(false);
           });
-        return;
-      }
-    }, 1000);
-    setDebounceTime(timer);
+      }, 1000));
+    }
   }
 
   function handleUserNavigation(value) {
@@ -59,6 +61,8 @@ function DashboardAppHeader(props) {
       navigate("/apps/promoters/overview/" + value?.id);
     } else if (value?.user_type == "vendor") {
       navigate("/apps/partner-view/" + value?.id);
+    } else if (value?.user_type == 'store') {
+      navigate("/apps/partner-store/" + value?.id);
     } else {
       navigate("/apps/customer-view/" + value?.id);
     }
@@ -77,29 +81,31 @@ function DashboardAppHeader(props) {
           </Avatar>
           <div className="flex flex-col min-w-0 mx-16">
             <Typography className="text-2xl md:text-5xl block font-400 tracking-tight leading-7 md:leading-snug truncate capitalize">
-                {`${t("WELCOME")},`}
-                <br/>
+              {`${t("WELCOME")},`}
+              <br />
               <span className="font-600">
-              {user?.data?.displayName}
-                </span> 
+                {user?.data?.displayName}
+              </span>
             </Typography>
           </div>
         </div>
         <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
           <Autocomplete
             id="dashboard-search"
-            className="w-[300px]"
+            className="w-[380px]"
             loading={usersLoading}
             options={searchOptions}
             onChange={(event, item) => handleUserNavigation(item)}
             onInputChange={(event, inputValue) => {
-              setUsersLoading(true);
-              searchUsers(inputValue);
+              if (event.target?.value == inputValue) {
+                setUsersLoading(true);
+                searchUsers(inputValue);
+              }
             }}
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Search Partner/Promoter/Customer"
+                label="Search Partner/Business/Promoter/Customer"
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "50px",

@@ -253,6 +253,8 @@ function CreateAdForAdmin() {
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
                 navigate("/apps/advertisement/admin/list");
+              } else {
+                setShowPaymentModal(true)
               }
             }
           })
@@ -271,6 +273,8 @@ function CreateAdForAdmin() {
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
                 navigate("/apps/advertisement/admin/list");
+              } else {
+                setShowPaymentModal(true)
               }
             }
           })

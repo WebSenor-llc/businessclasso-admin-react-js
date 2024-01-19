@@ -182,7 +182,7 @@ function VendorStoreView() {
                                 Partner User Name
                               </Typography>
                               <Typography>
-                                {storeData?.user?.name}
+                                {storeData?.user?.username}
                               </Typography>
                             </div>
 

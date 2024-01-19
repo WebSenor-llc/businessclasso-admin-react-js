@@ -62,7 +62,7 @@ function MyAssetsForm() {
         _form.append(key, data[key]?.id)
       } else if (key == 'date') {
         _form.append(key, dayjs(data[key]).format("YYYY-MM-DD"))
-      } else {
+      } else if (data[key]) {
         _form.append(key, data[key])
       }
     }

@@ -47,50 +47,55 @@ function VendorInfo({ vendorData }) {
                 )}
               </div> */}
 
-                {/* <div className="mb-16">
+              {/* <div className="mb-16">
                   <Typography className="font-medium">Partner ID</Typography>
                   <Typography>{vendorData?.id}</Typography>
                 </div> */}
 
-                <div className="mb-16">
-                  <Typography className="font-medium">Partner Name</Typography>
-                  <Typography className="font-bold text-[20px]">{vendorData?.name}</Typography>
-                </div>
+              <div className="mb-16">
+                <Typography className="font-medium">Partner Name</Typography>
+                <Typography className="font-bold text-[20px]">{vendorData?.name}</Typography>
+              </div>
 
-                <div className="mb-16">
-                  <Typography className="font-medium">DOB</Typography>
-                  <Typography>
-                    {vendorData?.dob
-                      ? moment(vendorData?.dob).format("DD-MM-YYYY")
-                      : ""}
-                  </Typography>
-                </div>
+              <div className="mb-16">
+                <Typography className="font-medium">DOB</Typography>
+                <Typography>
+                  {vendorData?.dob
+                    ? moment(vendorData?.dob).format("DD-MM-YYYY")
+                    : ""}
+                </Typography>
+              </div>
 
-                <div className="mb-16">
-                  <Typography className="font-medium">
-                    Registration Date
-                  </Typography>
-                  <Typography>
-                    {vendorData?.created_at
-                      ? moment(vendorData?.created_at).format("DD-MM-YYYY")
-                      : ""}
-                  </Typography>
-                </div>
+              <div className="mb-16">
+                <Typography className="font-medium">
+                  Registration Date
+                </Typography>
+                <Typography>
+                  {vendorData?.created_at
+                    ? moment(vendorData?.created_at).format("DD-MM-YYYY")
+                    : ""}
+                </Typography>
+              </div>
 
-                <div className="mb-16">
-                  <Typography className="font-medium">Email</Typography>
-                  <Typography>{vendorData?.email}</Typography>
-                </div>
+              <div className="mb-16">
+                <Typography className="font-medium">Email</Typography>
+                <Typography>{vendorData?.email}</Typography>
+              </div>
 
-                <div className="mb-16">
-                  <Typography className="font-medium">Mobile</Typography>
-                  <Typography>{vendorData?.mobile}</Typography>
-                </div>
+              <div className="mb-16">
+                <Typography className="font-medium">Mobile</Typography>
+                <Typography>{vendorData?.mobile}</Typography>
+              </div>
 
-                <div className="mb-16">
-                  <Typography className="font-medium">Address</Typography>
-                  <Typography>{vendorData?.address?.city}</Typography>
+              <div className="mb-16">
+                <Typography className="font-medium">Address</Typography>
+                <div className="flex flex-wrap gap-5">
+                  <Typography>{vendorData?.address?.area || ""}</Typography>
+                  <Typography>{vendorData?.address?.city || ""}</Typography>
+                  <Typography>{vendorData?.address?.state || ""}</Typography>
+                  <Typography>{vendorData?.address?.country || ""}</Typography>
                 </div>
+              </div>
             </div>
           </CardContent>
         </Card>

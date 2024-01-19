@@ -32,9 +32,10 @@ export const CreateAdForVendorSchema = yup.object().shape({
       return isValidUsername(value)
     }),
   banners: yup.array().when(['ad_type'], (ad_type, schema) => {
-    return ad_type[0]?.id === 'Banners'
-      ? schema.min(2, 'At least 2 Banners are required.')
-      : schema.min(1, 'At least 1 Banner is required.');
+    return ad_type[0]?.id === "Video" ? schema.min(1, "Please Upload Video.") :
+      ad_type[0]?.id === 'Banners'
+        ? schema.min(2, 'At least 2 Banners are required.')
+        : schema.min(1, 'At least 1 Banner is required.');
   }),
   selected_locations: yup
     .array()
