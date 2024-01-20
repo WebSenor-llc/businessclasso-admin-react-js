@@ -46,7 +46,7 @@ function FlashAdList() {
       .duplicateAdvertisement(payload)
       .then((res) => {
         if (res?.code == 200) {
-          navigate(`/apps/create-ad-for-admin/form/${res?.data}`);
+          navigate(`/apps/create-flash-ad/form/${res?.data}`);
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
           );

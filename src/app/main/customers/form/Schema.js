@@ -28,10 +28,8 @@ export const CustomerSchema = yup.object({
   }),
   tehsil: yup.string().required("Tehsil is required."),
   ward_no: yup.string().required("Ward number is required."),
-  account_number: yup.string().test('is-aadhaar', 'Account number should be 12 or 17 digit.', (value) => {
-    if (!value) return true; // Allow empty values
-    return /^\d{12,17}$/.test(value); // Check if Aadhaar is 12 digits
-  }),
+  account_number: yup.string().required("Account number is required.")
+  .max(17, "Account number cannot exceed 17 digits."),
   pancard_no: yup.string().test('is-aadhaar', 'Invalid pancard number.', (value) => {
     if (!value) return true; // Allow empty values
     return /^([A-Z]){5}([0-9]){4}([A-Z]){1}$/.test(value); // Check if Aadhaar is 12 digits

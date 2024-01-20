@@ -188,7 +188,7 @@ function ProfitAndLoss() {
                         )}
 
                         <div className="w-full overscroll-scroll mt-20" id="pdf-content">
-                            <table className="w-full">
+                            <table className="w-[60%] max-w-[650px]">
                                 <thead className="bg-[#132e57]">
                                     <tr align="left">
                                         <th className="px-20 pt-20">

@@ -20,7 +20,8 @@ export const VendorStoreSchema = yup.object({
     ward_no: yup.string().required("Ward number is required."),
     pincode: yup.string().required("Pincode is required."),
     bank_name: yup.string().required("Bank name is required."),
-    account_number: yup.string().required("Account number is required."),
+    account_number: yup.string().required("Account number is required.")
+    .max(17, "Account number cannot exceed 17 digits."),
     account_holder_name: yup.string().required("Account holder name is required."),
     ifsc_code: yup.string().required("IFSC code is required.")
 })
