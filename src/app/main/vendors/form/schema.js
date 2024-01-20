@@ -8,7 +8,7 @@ export const VendorSchema = yup.object({
             return isValidUsername(value)
         }),
     dob: yup.string().required("Date of birth is required."),
-    username: yup.string().required('User Name is required')
+    username: yup.string().required('Username is required')
         .test("isValid", "This is a registered title. You can't use it.", function (value) {
             return isValidUsername(value)
         }),

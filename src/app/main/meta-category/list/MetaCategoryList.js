@@ -153,8 +153,8 @@ function MetaCategoryList() {
             /* action={"/apps/meta-category/form"} */
             isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
             metaCategoryForm
-            setOpenModal={setOpenModal}
-            uploadButtonLabel="Upload Categrory"
+            // setOpenModal={setOpenModal}
+            // uploadButtonLabel="Upload Categrory"
             navigateBack={() => { navigate(-1) }}
             download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
             downloadData={tableData?.data?.data}

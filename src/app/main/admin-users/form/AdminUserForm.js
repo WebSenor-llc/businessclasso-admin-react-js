@@ -29,6 +29,7 @@ import { func, object } from "prop-types";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import isValidUsername from "src/utils/isValidUsername";
+import { username_reg } from "src/utils/regex";
 
 export default function AdminUserForm(props) {
   const { user } = store.getState()
@@ -182,6 +183,12 @@ export default function AdminUserForm(props) {
   const handleChange = (e) => {
     if ((e.target.name == "name" || e.target.name == "username") && !isValidUsername(e.target.value) && user?.role?.[0] != 'super-admin') {
       setErrors({ ...errors, [e.target.name]: "This is a registered title. You can't use it." })
+    } else if (e.target.name == "username") {
+      if (e.target.value == '') {
+        setErrors({ ...errors, [e.target.value]: "Please enter username." })
+      } else if (!username_reg.test(e.target.value)) {
+        setErrors({ ...errors, [e.target.name]: "Username can not contain space." })
+      }
     } else if (
       (e.target.name === "password_confirmation" ||
         e.target.name === "password") &&
@@ -470,7 +477,7 @@ export default function AdminUserForm(props) {
                           className="mx-4 mt-8 mb-16"
                           type="text"
                           name="username"
-                          label="User Name"
+                          label="Username"
                           value={form?.username}
                           variant="outlined"
                           serverError={errors?.username}

@@ -8,6 +8,22 @@ import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
+        id: "user.name",
+        align: "left",
+        disablePadding: false,
+        label: "Feedback By",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "user.mobile",
+        align: "left",
+        disablePadding: false,
+        label: "Mobile Number",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "feedback",
         align: "left",
         disablePadding: false,
@@ -52,7 +68,7 @@ function FeedbackList() {
                     navigateBack={() => navigate(-1)}
                     download={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
                     downloadData={tableData?.data?.data}
-                    columns={["title", "slab", "status", "created_at"]}
+                    columns={["user.name", "user.mobile","feedback", "created_at"]}
                     downloadPdf={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
                 />
             }

@@ -87,7 +87,7 @@ function AllTransactionsList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}${ledger_type ? `&transaction=${ledger_type}` : ""}`}
+            resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}${ledger_type ? `&ledger_type=${ledger_type}` : ""}`}
             actionLength={2}
           />
         </div>
