@@ -20,11 +20,17 @@ import { setUser } from "app/store/userSlice";
 import { showMessage } from "app/store/fuse/messageSlice";
 import SignInAuthModal from "./SignInAuthModal";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import PersonIcon from '@mui/icons-material/Person';
+import { username_reg } from "src/utils/regex";
 
 /**
  * Form Validation Schema
  */
 const schema = yup.object().shape({
+  username: yup
+    .string()
+    .required("You must enter a username.")
+    .matches(username_reg, "Space not allowed in username."),
   email: yup
     .string()
     .email("You must enter a valid email")
@@ -36,6 +42,7 @@ const schema = yup.object().shape({
 });
 
 const defaultValues = {
+  username: "",
   email: "",
   password: "",
   remember: true,
@@ -62,10 +69,10 @@ function SignInPage() {
 
   const { isValid, dirtyFields, errors } = formState;
 
-  function onSubmit({ email, password }) {
+  function onSubmit({ username, email, password }) {
     setLoading(true);
 
-    JwtService.signInWithEmailAndPassword(email, password)
+    JwtService.signInWithEmailAndPassword(username, email, password)
       .then((res) => {
         // let user = {
         //   role: [response?.data?.user?.roles[0]?.name],
@@ -116,185 +123,218 @@ function SignInPage() {
   }
  */
   return (
-    loginAuth?
-    <SignInAuthModal
-        loginAuth={loginAuth}        
+    loginAuth ?
+      <SignInAuthModal
+        loginAuth={loginAuth}
         setLoginAuth={setLoginAuth}
       />
-    :<div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
-      <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/3 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
-        <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
+      : <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
+        <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/3 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
+          <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
 
 
-          <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
-            Sign in
-          </Typography>
+            <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
+              Sign in
+            </Typography>
 
-          <form
-            name="loginForm"
-            noValidate
-            className="flex flex-col justify-center w-full mt-32"
-            onSubmit={handleSubmit(onSubmit)}
-          >
-            <Controller
-              name="email"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  className="mb-24"
-                  label="Email"
-                  autoFocus
-                  type="email"
-                  error={!!errors.email}
-                  helperText={errors?.email?.message}
-                  variant="outlined"
-                  required
-                  fullWidth
-                  InputProps={{
-                    endAdornment:(
-                      <InputAdornment position="end">
-                        <IconButton
-                          edge="end"
-                        >
-                          <EmailIcon className="text-20"/>
-                        </IconButton>
-                      </InputAdornment>
-                    )
-                  }}
-                />
-              )}
-            />
-
-            <Controller
-              name="password"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  className="mb-24"
-                  label="Password"
-                 
-                  error={!!errors.password}
-                  helperText={errors?.password?.message}
-                  variant="outlined"
-                  required
-                  fullWidth
-                  type={showPassword?"text":"password"}
-                  InputProps={{
-                    endAdornment:(
-                      <InputAdornment position="end">
-                        <IconButton
-                          aria-label="toggle password visibility"
-                          onClick={handleClickShowPassword}
-                          onMouseDown={handleMouseDownPassword}
-                          edge="end"
-                        >
-                         {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
-                        </IconButton>
-                      </InputAdornment>
-                    )
-                  }}
-                />
-              )}
-            />
-
-            {error && (
-              <div className="text-center">
-                <Typography className="mx-3 text-red-600 text-sm">
-                  {error}
-                </Typography>
-              </div>
-            )}
-
-            {!loading ? (
-              <Button
-                variant="contained"
-                color="secondary"
-                className=" w-full mt-16"
-                aria-label="Sign in"
-                disabled={_.isEmpty(dirtyFields) || !isValid}
-                type="submit"
-                size="large"
-              >
-                Sign in
-              </Button>
-            ) : (
-              <Button
-                variant="contained"
-                color="secondary"
-                className=" w-full mt-16"
-                size="large"
-              >
-                <CircularProgress color="inherit" size={22} />
-              </Button>
-            )}
-          </form>
-        </div>
-      </Paper>
-
-      <Box
-        className="relative hidden md:flex flex-auto items-center justify-center h-full p-64 lg:px-112 overflow-hidden"
-        sx={{ backgroundColor: "#86bcde" }}
-      >
-        <svg
-          className="absolute inset-0 pointer-events-none"
-          viewBox="0 0 960 540"
-          width="100%"
-          height="100%"
-          preserveAspectRatio="xMidYMax slice"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <Box
-            component="g"
-            sx={{ color: "primary.light" }}
-            className="opacity-20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="100"
-          >
-            <circle r="234" cx="196" cy="23" />
-            <circle r="234" cx="790" cy="491" />
-          </Box>
-        </svg>
-        <Box
-          component="svg"
-          className="absolute -top-64 -right-64 opacity-20"
-          sx={{ color: "primary.light" }}
-          viewBox="0 0 220 192"
-          width="220px"
-          height="192px"
-          fill="none"
-        >
-          <defs>
-            <pattern
-              id="837c3e70-6c3a-44e6-8854-cc48c737b659"
-              x="0"
-              y="0"
-              width="20"
-              height="20"
-              patternUnits="userSpaceOnUse"
+            <form
+              name="loginForm"
+              noValidate
+              className="flex flex-col justify-center w-full mt-32"
+              onSubmit={handleSubmit(onSubmit)}
             >
-              <rect x="0" y="0" width="4" height="4" fill="currentColor" />
-            </pattern>
-          </defs>
-          <rect
-            width="220"
-            height="192"
-            fill="url(#837c3e70-6c3a-44e6-8854-cc48c737b659)"
-          />
-        </Box>
+              <Controller
+                name="username"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    className="mb-24"
+                    label="Username"
+                    autoFocus
+                    type="text"
+                    onChange={(e) => {
+                      field.onChange(e)
+                      setValue("username", e.target?.value?.toLowerCase())
+                    }}
+                    error={!!errors.username}
+                    helperText={errors?.username?.message}
+                    variant="outlined"
+                    required
+                    fullWidth
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            edge="end"
+                          >
+                            <PersonIcon className="text-20" />
+                          </IconButton>
+                        </InputAdornment>
+                      )
+                    }}
+                  />
+                )}
+              />
 
-        <div className="z-10 bg-white rounded-md relative w-full max-w-2xl">
-          <div className="text-7xl relative font-bold leading-none  ">
-            <div className="absolute top-64 left-44">Welcome to</div>
-            <div className="">
-              <img className="w-full" src="assets/images/logo/Logo.png" alt="logo" />
+              <Controller
+                name="email"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    className="mb-24"
+                    label="Email"
+                    type="email"
+                    error={!!errors.email}
+                    helperText={errors?.email?.message}
+                    variant="outlined"
+                    required
+                    fullWidth
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            edge="end"
+                          >
+                            <EmailIcon className="text-20" />
+                          </IconButton>
+                        </InputAdornment>
+                      )
+                    }}
+                  />
+                )}
+              />
+
+              <Controller
+                name="password"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    className="mb-24"
+                    label="Password"
+
+                    error={!!errors.password}
+                    helperText={errors?.password?.message}
+                    variant="outlined"
+                    required
+                    fullWidth
+                    type={showPassword ? "text" : "password"}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            aria-label="toggle password visibility"
+                            onClick={handleClickShowPassword}
+                            onMouseDown={handleMouseDownPassword}
+                            edge="end"
+                          >
+                            {showPassword ? <VisibilityOff className="text-20" /> : <Visibility className="text-20" />}
+                          </IconButton>
+                        </InputAdornment>
+                      )
+                    }}
+                  />
+                )}
+              />
+
+              {error && (
+                <div className="text-center">
+                  <Typography className="mx-3 text-red-600 text-sm">
+                    {error}
+                  </Typography>
+                </div>
+              )}
+
+              {!loading ? (
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  className=" w-full mt-16"
+                  aria-label="Sign in"
+                  disabled={_.isEmpty(dirtyFields) || !isValid}
+                  type="submit"
+                  size="large"
+                >
+                  Sign in
+                </Button>
+              ) : (
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  className=" w-full mt-16"
+                  size="large"
+                >
+                  <CircularProgress color="inherit" size={22} />
+                </Button>
+              )}
+            </form>
+          </div>
+        </Paper>
+
+        <Box
+          className="relative hidden md:flex flex-auto items-center justify-center h-full p-64 lg:px-112 overflow-hidden"
+          sx={{ backgroundColor: "#86bcde" }}
+        >
+          <svg
+            className="absolute inset-0 pointer-events-none"
+            viewBox="0 0 960 540"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="xMidYMax slice"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <Box
+              component="g"
+              sx={{ color: "primary.light" }}
+              className="opacity-20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="100"
+            >
+              <circle r="234" cx="196" cy="23" />
+              <circle r="234" cx="790" cy="491" />
+            </Box>
+          </svg>
+          <Box
+            component="svg"
+            className="absolute -top-64 -right-64 opacity-20"
+            sx={{ color: "primary.light" }}
+            viewBox="0 0 220 192"
+            width="220px"
+            height="192px"
+            fill="none"
+          >
+            <defs>
+              <pattern
+                id="837c3e70-6c3a-44e6-8854-cc48c737b659"
+                x="0"
+                y="0"
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect x="0" y="0" width="4" height="4" fill="currentColor" />
+              </pattern>
+            </defs>
+            <rect
+              width="220"
+              height="192"
+              fill="url(#837c3e70-6c3a-44e6-8854-cc48c737b659)"
+            />
+          </Box>
+
+          <div className="z-10 bg-white rounded-md relative w-full max-w-2xl">
+            <div className="text-7xl relative font-bold leading-none  ">
+              <div className="absolute top-64 left-44">Welcome to</div>
+              <div className="">
+                <img className="w-full" src="assets/images/logo/Logo.png" alt="logo" />
+              </div>
             </div>
           </div>
-        </div>
-      </Box>
-    </div>
+        </Box>
+      </div>
   );
 }
 

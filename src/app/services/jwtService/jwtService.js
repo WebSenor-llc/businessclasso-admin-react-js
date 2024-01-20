@@ -84,10 +84,11 @@ class JwtService extends FuseUtils.EventEmitter {
     });
   };
 
-  signInWithEmailAndPassword = (email, password) => {
+  signInWithEmailAndPassword = (username, email, password) => {
     this.setInterseptorRequest();
     return new Promise((resolve, reject) => {
       let formData = new FormData();
+      formData.append("username", username);
       formData.append("email", email);
       formData.append("password", password);
       http.post("login", formData).then((response) => {

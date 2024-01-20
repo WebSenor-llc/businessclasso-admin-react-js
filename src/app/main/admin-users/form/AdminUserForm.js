@@ -184,8 +184,8 @@ export default function AdminUserForm(props) {
     if ((e.target.name == "name" || e.target.name == "username") && !isValidUsername(e.target.value) && user?.role?.[0] != 'super-admin') {
       setErrors({ ...errors, [e.target.name]: "This is a registered title. You can't use it." })
     } else if (e.target.name == "username") {
-      if (e.target.value == '') {
-        setErrors({ ...errors, [e.target.value]: "Please enter username." })
+      if (!e.target.value) {
+        setErrors({ ...errors, [e.target.value]: "Username is required." })
       } else if (!username_reg.test(e.target.value)) {
         setErrors({ ...errors, [e.target.name]: "Username can not contain space." })
       }
@@ -472,7 +472,7 @@ export default function AdminUserForm(props) {
                       />
                     </div>
                     <div className="grid gap-10 lg:grid-cols-2">
-                      {!user_id && (
+                      {/* {!user_id && ( */}
                         <TextFieldFormsy
                           className="mx-4 mt-8 mb-16"
                           type="text"
@@ -484,7 +484,7 @@ export default function AdminUserForm(props) {
                           required
                           onChange={handleChange}
                         />
-                      )}
+                      {/* )} */}
                       <TextFieldFormsy
                         className="mx-4 mt-8 mb-16"
                         type="number"
