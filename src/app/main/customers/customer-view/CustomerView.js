@@ -203,14 +203,14 @@ function CustomerView(props) {
                           <Typography className="font-medium">
                             Religion
                           </Typography>
-                          <Typography>{customerData?.religion}</Typography>
+                          <Typography>{customerData?.religion?.name}</Typography>
                         </div>
 
                         <div className="mb-16">
                           <Typography className="font-medium">
                             Occupation
                           </Typography>
-                          <Typography className="break-words">{customerData?.occupation}</Typography>
+                          <Typography className="break-words">{customerData?.occupation?.name}</Typography>
                         </div>
                       </div>
                     </div>
@@ -302,7 +302,7 @@ function CustomerView(props) {
                             Bank Name
                           </Typography>
                           <Typography>
-                            {customerData?.bank_detail?.bank_name}
+                            {customerData?.bank_detail?.bank_name || ''}
                           </Typography>
                         </div>
 
@@ -311,7 +311,7 @@ function CustomerView(props) {
                             Bank Account
                           </Typography>
                           <Typography>
-                            {customerData?.bank_detail?.account_number}
+                            {customerData?.bank_detail?.account_number || ''}
                           </Typography>
                         </div>
 
@@ -320,7 +320,7 @@ function CustomerView(props) {
                             IFSC Code
                           </Typography>
                           <Typography>
-                            {customerData?.bank_detail?.ifsc_code}
+                            {customerData?.bank_detail?.ifsc_code || ''}
                           </Typography>
                         </div>
 
@@ -329,7 +329,7 @@ function CustomerView(props) {
                             Account Holder Name
                           </Typography>
                           <Typography>
-                            {customerData?.bank_detail?.account_holder_name}
+                            {customerData?.bank_detail?.account_holder_name || ''}
                           </Typography>
                         </div>
                       </div>

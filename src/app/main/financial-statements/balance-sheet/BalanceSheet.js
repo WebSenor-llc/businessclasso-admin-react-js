@@ -65,9 +65,9 @@ function BalanceSheet() {
     }
 
     function handleNavigate(data) {
-        let ledger_type
-        ledger_type = data?.title.replace(/[\s-()]/g, '_')
-        navigate("/apps/all-transactions/list/" + ledger_type?.toLowerCase())
+        navigate(`/apps/all-transactions/list/${data?.key}`, {
+            state: { data }
+        })
     }
 
     return (
@@ -262,7 +262,7 @@ function BalanceSheet() {
                                                                     <Typography
                                                                         className="font-medium text-lg"
                                                                     >
-                                                                        {elem?.prev_amount}
+                                                                        {elem?.prev_amount || 0}
                                                                     </Typography>
                                                                 </td>
                                                                 <td align="right" className="p-20 font-bold bg-grey-100"
@@ -270,7 +270,7 @@ function BalanceSheet() {
                                                                     <Typography
                                                                         className="font-medium text-lg"
                                                                     >
-                                                                        {elem?.amount}
+                                                                        {elem?.amount || 0}
                                                                     </Typography>
                                                                 </td>
                                                             </tr>
@@ -293,7 +293,7 @@ function BalanceSheet() {
                                                                             <Typography
                                                                                 className="font-medium text-lg"
                                                                             >
-                                                                                {child?.prev_amount}
+                                                                                {child?.prev_amount || 0}
                                                                             </Typography>
                                                                         </td>
                                                                         <td align="right" className="p-20 font-medium pl-5"
@@ -301,7 +301,7 @@ function BalanceSheet() {
                                                                             <Typography
                                                                                 className="font-medium text-lg"
                                                                             >
-                                                                                {child?.amount}
+                                                                                {child?.amount || 0}
                                                                             </Typography>
                                                                         </td>
                                                                     </tr>
@@ -310,34 +310,6 @@ function BalanceSheet() {
                                                         </React.Fragment>
                                                     )
                                                 })}
-                                                <tr>
-                                                    <td
-                                                        className="p-20 font-bold"
-                                                        style={{ border: '1px solid' }}
-                                                    >
-                                                        <Typography className="font-bold text-lg">
-                                                            Total
-                                                        </Typography>
-                                                    </td>
-                                                    <td
-                                                        align="right"
-                                                        className="p-20 font-bold"
-                                                        style={{ border: '1px solid' }}
-                                                    >
-                                                        {item?.title?.toLowerCase().includes('assets') ?
-                                                            assetsTotal?.prev_amount || 0 : liabilityTotal?.prev_amount || 0
-                                                        }
-                                                    </td>
-                                                    <td
-                                                        align="right"
-                                                        className="p-20 font-bold"
-                                                        style={{ border: '1px solid' }}
-                                                    >
-                                                        {item?.title?.toLowerCase().includes('assets') ?
-                                                            assetsTotal?.amount || 0 : liabilityTotal?.amount || 0
-                                                        }
-                                                    </td>
-                                                </tr>
                                             </React.Fragment>
                                         )
                                     })}

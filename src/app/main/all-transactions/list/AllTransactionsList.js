@@ -2,7 +2,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
 const cols = [
@@ -50,10 +50,29 @@ const cols = [
 
 function AllTransactionsList() {
   const navigate = useNavigate();
-  const { ledger_type } = useParams()
   const { user } = store.getState();
+  const { key_type } = useParams()
+  const { state } = useLocation()
+  const [query, setQuery] = useState('')
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
+  const [refreshTable, setRefreshTable] = useState(false)
+
+  useEffect(() => {
+    if (state?.data) {
+      const params = state?.data
+      let url1 = ''
+      params?.data_key?.forEach((elem, index) => {
+        url1 += `${params?.key}[${index}]=${elem}&`
+      })
+      let url2 = ''
+      params?.data_key_two?.forEach((elem, index) => {
+        url1 += `${params?.key_two}[${index}]=${elem}&`
+      })
+      setQuery(url1 + url2)
+      setRefreshTable(true)
+    }
+  }, [])
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -87,7 +106,9 @@ function AllTransactionsList() {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}${ledger_type ? `&ledger_type=${ledger_type}` : ""}`}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
+            resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}&${query}`}
             actionLength={2}
           />
         </div>
