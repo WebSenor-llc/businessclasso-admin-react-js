@@ -741,7 +741,48 @@ function ManageCommission() {
                                                     Rs. ({Number(form?.Other_platforms?.[item?.id]?.customer_fee)?.toFixed(2)}% of {form?.Other_platforms?.[item?.id]?.amount} Rs.)
                                                 </Typography>
                                             </div>
-
+                                           {item.id==='share'&& <div className="mx-4 mt-8 mb-16">
+                                                            <Controller
+                                                                name="other_fee"
+                                                                defaultValue=""
+                                                                control={control}
+                                                                render={({ field }) => (
+                                                                    <TextField
+                                                                        {...field}
+                                                                        value={form.Other_platforms[item.id] ? form.Other_platforms[item.id]?.other_fee : ""}
+                                                                        onChange={(e) => {
+                                                                            delete errors?.Other_platforms[item.id]?.other_fee;
+                                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                            let tempValue = { ...form };
+                                                                            if (Number(e.target.value) <= 100&&(isValidInput||e.target.value===""||e.target.value===".")) {
+                                                                                tempValue.Other_platforms[item.id].other_fee = e.target.value;
+                                                                                setForm(tempValue)
+                                                                            }
+                                                                        }}
+                                                                        InputLabelProps={{
+                                                                            shrink: true,
+                                                                        }}
+                                                                        className="w-full"
+                                                                        type="number"
+                                                                        variant="outlined"
+                                                                        InputProps={{
+                                                                            inputProps: {
+                                                                                min: 0,
+                                                                                inputMode: 'numeric',
+                                                                            },
+                                                                            onKeyPress: handleKeyPress,
+                                                                        }}
+                                                                        label="Sharable Fee (In %)"
+                                                                        error={errors.Other_platforms[item.id] && errors.Other_platforms[item.id] ? errors.Other_platforms[item.id]?.other_fee : ""}
+                                                                        helperText={errors.Other_platforms[item.id] && errors.Other_platforms[item.id] ? errors.Other_platforms[item.id]?.other_fee : ""}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            <Typography className="mt-2 text-sm">
+                                                                {(Number((form?.Other_platforms[item.id]?.amount * form?.Other_platforms[item.id]?.customer_fee / 100) * Number(form?.Other_platforms[item.id]?.other_fee) / 100)).toFixed(2)}&nbsp;
+                                                                Rs. ({Number(form?.Other_platforms[item.id]?.other_fee)?.toFixed(2)}% of User commission.)
+                                                            </Typography>
+                                                        </div>}
                                             <Controller
                                                 name="status"
                                                 defaultValue=""

@@ -57,8 +57,10 @@ function ProfitAndLoss() {
         if (bold.includes(item?.title)) {
             return
         } else {
-            if (item?.ledger_type) {
-                navigate("/apps/all-transactions/list/" + item?.ledger_type)
+            if (item?.key) {
+                navigate(`/apps/all-transactions/list/${item?.key}`, {
+                    state: { data: item }
+                })
             }
         }
     }
@@ -249,7 +251,8 @@ function ProfitAndLoss() {
                                                             item?.sub?.map((el, key) => (
                                                                 <Typography
                                                                     key={key}
-                                                                    className="pl-10 mt-5"
+                                                                    className="pl-10 mt-5 cursor-pointer"
+                                                                    onClick={() => handleViewLedgerDetails(el)}
                                                                 >
                                                                     {key + 1}) {el?.title}
                                                                 </Typography>
@@ -263,7 +266,7 @@ function ProfitAndLoss() {
                                                             bold.includes(item?.title) ? "font-bold" : "font-medium"
                                                         )
                                                     }>
-                                                        {item?.prev_amount}
+                                                        {item?.prev_amount || 0}
                                                     </Typography>
                                                     {item?.sub?.length > 0 && (
                                                         item?.sub?.map((el, key) => (
@@ -271,7 +274,7 @@ function ProfitAndLoss() {
                                                                 key={key}
                                                                 className="text-lg font-medium mt-5"
                                                             >
-                                                                {el?.prev_amount}
+                                                                {el?.prev_amount || 0}
                                                             </Typography>
                                                         ))
                                                     )}
@@ -282,7 +285,7 @@ function ProfitAndLoss() {
                                                             bold.includes(item?.title) ? "font-bold" : "font-medium"
                                                         )
                                                     }>
-                                                        {item?.amount}
+                                                        {item?.amount || 0}
                                                     </Typography>
                                                     {item?.sub?.length > 0 && (
                                                         item?.sub?.map((el, key) => (
@@ -290,7 +293,7 @@ function ProfitAndLoss() {
                                                                 key={key}
                                                                 className="text-lg font-medium mt-5"
                                                             >
-                                                                {el?.amount}
+                                                                {el?.amount || 0}
                                                             </Typography>
                                                         ))
                                                     )}
