@@ -17,6 +17,7 @@ import { id } from "date-fns/locale";
 import AdsClickIcon from '@mui/icons-material/AdsClick';
 import hasActionPermission from "src/utils/hasActionPermission";
 import { useSelector } from "react-redux";
+import { showMessage } from "app/store/fuse/messageSlice";
 const defaultValues = {
     type: { id: "", label: "" },
     action_type: { id: "", label: "" },
@@ -112,7 +113,7 @@ function ManageCommission() {
             _form.append('action_type', action_type)
             _form.append('type', type)
             if (action_type == 'share') {
-                _form.append('other_fee', otherCommission)
+                _form.append('other_fee', data?.other_fee)
             }
             if (data.id) {
                 _form.append("_method", "PUT");
