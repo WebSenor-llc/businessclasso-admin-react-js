@@ -4,6 +4,7 @@ import tr from './i18n/tr';
 import i18next from 'i18next';
 import { authRoles } from 'src/app/auth';
 import PollsReportList from './list/PollsReportList';
+import PollDetailsList from './list/PollDetailsList';
 i18next.addResourceBundle('en', 'polls-report', en);
 i18next.addResourceBundle('tr', 'polls-report', tr)
 const pollsReportConfig = {
@@ -19,6 +20,11 @@ const pollsReportConfig = {
             path: "/apps/polls-report/list",
             element: <PollsReportList />
         },
+        {
+            permission: '',
+            path: '/apps/polls-report/detials/:poll_id',
+            element: <PollDetailsList />
+        }
     ],
 };
 

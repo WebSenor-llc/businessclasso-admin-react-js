@@ -45,28 +45,21 @@ const cols = [
 ];
 
 function PollsReportList() {
+    const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
-    const [openStatusModal, setOpenStatusModal] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [modalData, setModalData] = useState(null);
-    const navigate = useNavigate();
 
     const checkPermission = (childData) => {
         setPermission(childData);
     };
-
-    function pageEditProps(rowData) {
-        setModalData(rowData);
-        setOpenStatusModal(true);
-    }
 
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
 
     function pageViewProps(rowData) {
-        // viewRowData
+        navigate("/apps/polls-report/detials/" + rowData?.id)
     }
 
     return (
@@ -84,7 +77,7 @@ function PollsReportList() {
                             navigateBack={() => { navigate(-1) }}
                             download={true}
                             downloadData={tableData?.data?.data}
-                            columns={["campaign_name", "name", "polling_title"]}
+                            columns={["campaign_name", "ads_commission[0]polling_title", "total_polls"]}
                             downloadPdf={true}
                         />
                     </React.Fragment>
@@ -100,14 +93,7 @@ function PollsReportList() {
                                 cols={cols}
                                 onGetTableData={onGetTableData}
                                 resource={"polls-report"}
-                                editRoleAction={
-                                    <Create
-                                        id="edit"
-                                        className="cursor-pointer text-gray-800"
-                                        onGetProps={pageEditProps}
-                                    />
-                                }
-                                viewRowData={
+                               viewRowData={
                                     <React.Fragment>
                                         <Button
                                             size="small"
