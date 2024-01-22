@@ -220,8 +220,9 @@ function SaleReturnForm() {
                                                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                                                     <DemoContainer components={["DatePicker", "DatePicker"]}>
                                                         <DatePicker
-                                                            className="w-full"
                                                             {...field}
+                                                            className="w-full"
+                                                            disableFuture
                                                             format="DD-MM-YYYY"
                                                             label="Return Date"
                                                             slotProps={{
