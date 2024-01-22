@@ -50,9 +50,9 @@ function PaymentDialog({ show, setShow, data, watch }) {
   useEffect(() => {
     const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
       (
-        parseInt(watch('user_budget')) + parseInt(watch("addon_prepaid_budget"))
+        Number(watch('user_budget')) + Number(watch("addon_prepaid_budget"))
       ) : (
-        parseInt(watch("total_budget")) + parseInt(watch("addon_prepaid_budget"))
+        Number(watch("total_budget")) + Number(watch("addon_prepaid_budget"))
       )
     const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
     const total = subTotal + taxAmount
