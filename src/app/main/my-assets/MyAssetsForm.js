@@ -30,9 +30,9 @@ const nonCurrentAssetsTypeOptions = [
 
 const currentAssetsTypeOptions = [
   { id: 'current_investments', label: 'Current investments' },
-  { id: 'inventories', label: 'Inventories', },
-  { id: 'trade_receivables', label: 'Trade receivables', },
-  { id: 'cash_and_cash_equivalents', label: 'Cash and cash equivalents', },
+  // { id: 'inventories', label: 'Inventories', },
+  // { id: 'trade_receivables', label: 'Trade receivables', },
+  // { id: 'cash_and_cash_equivalents', label: 'Cash and cash equivalents', },
   { id: 'short_term_loans_and_advances', label: 'Short-term loans and advances', },
   { id: 'other_current_assets', label: 'Other current assets', },
 ]

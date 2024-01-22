@@ -5,6 +5,7 @@ import ListTable from 'app/shared-components/table/ListTable'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader'
+import { Button } from "@mui/material"
 
 const cols = [
     {
@@ -16,28 +17,30 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "name",
-        align: "left",
-        disablePadding: false,
-        label: "User Name",
-        sort: false,
-        showInFilter: true,
-    },
-    {
-        id: "polling_title",
+        id: "ads_commission[0]polling_title",
         align: "left",
         disablePadding: false,
         label: "Poll Title",
         sort: false,
         showInFilter: true,
+        vendorStore: true,
     },
     {
-        id: "poll_answer",
+        id: "total_polls",
         align: "left",
         disablePadding: false,
-        label: "Response",
+        label: "Number Of Votes",
         sort: false,
         showInFilter: true,
+    },
+    {
+        id: "action",
+        align: "left",
+        disablePadding: false,
+        label: "Action",
+        sort: false,
+        isAction: true,
+        showInFilter: false,
     },
 ];
 
@@ -47,7 +50,8 @@ function PollsReportList() {
     const [openStatusModal, setOpenStatusModal] = useState(false);
     const [loading, setLoading] = useState(false);
     const [modalData, setModalData] = useState(null);
-    const navigate=useNavigate();
+    const navigate = useNavigate();
+
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -61,6 +65,10 @@ function PollsReportList() {
         setTableData(childData);
     };
 
+    function pageViewProps(rowData) {
+        // viewRowData
+    }
+
     return (
         <React.Fragment>
             <FusePageCarded
@@ -71,8 +79,8 @@ function PollsReportList() {
                 }}
                 header={
                     <React.Fragment>
-                        <CommonListHeader 
-                            title={"Polls Report"} 
+                        <CommonListHeader
+                            title={"Polls Report"}
                             navigateBack={() => { navigate(-1) }}
                             download={true}
                             downloadData={tableData?.data?.data}
@@ -99,7 +107,18 @@ function PollsReportList() {
                                         onGetProps={pageEditProps}
                                     />
                                 }
-                                actionLength={2}
+                                viewRowData={
+                                    <React.Fragment>
+                                        <Button
+                                            size="small"
+                                            color="secondary"
+                                            variant="contained"
+                                            onGetProps={pageViewProps}
+                                        >
+                                            View
+                                        </Button>
+                                    </React.Fragment>
+                                }
                             />
                         </div>
                     )

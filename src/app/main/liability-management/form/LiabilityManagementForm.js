@@ -28,7 +28,7 @@ const nonCurrentLiabilityOptions = [
 
 const currentLiabilityOptions = [
     { id: 'short_term_borrowings', label: 'Short-term borrowings' },
-    { id: 'trade_payables', label: 'Trade payables' },
+    // { id: 'trade_payables', label: 'Trade payables' },
     { id: 'other_current_liabilities', label: 'Other current liabilities' },
 ]
 

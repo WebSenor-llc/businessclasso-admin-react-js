@@ -50,12 +50,12 @@ function PaymentDialog({ show, setShow, data, watch }) {
   useEffect(() => {
     const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
       (
-        Number(watch('user_budget')) + Number(watch("addon_prepaid_budget"))
+        (watch('user_budget') || 0) + (watch("addon_prepaid_budget") || 0)
       ) : (
-        Number(watch("total_budget")) + Number(watch("addon_prepaid_budget"))
+        (watch("total_budget") || 0) + (watch("addon_prepaid_budget") || 0)
       )
     const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
-    const total = subTotal + taxAmount
+    const total = subTotal + (watch("view_ad")?.amount || 0) + taxAmount
     setAmount(total)
   }, [watch("total_budget")])
 
@@ -181,7 +181,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             <div className="font-medium mt-4">
               Payable Amount :{" "}
               <span className="font-semibold">
-                {user?.data?.selected_store?.currency_data?.symbol} {amount}
+                {user?.data?.selected_store?.currency_data?.symbol} {amount?.toFixed(2)}
               </span>
             </div>
 
