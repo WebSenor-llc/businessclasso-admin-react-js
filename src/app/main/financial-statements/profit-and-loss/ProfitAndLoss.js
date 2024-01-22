@@ -57,7 +57,7 @@ function ProfitAndLoss() {
         if (bold.includes(item?.title)) {
             return
         } else {
-            if (item?.key) {
+            if (item?.key || item?.key_two) {
                 navigate(`/apps/all-transactions/list/${item?.key}`, {
                     state: { data: item }
                 })

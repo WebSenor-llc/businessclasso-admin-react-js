@@ -4,6 +4,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import React, { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
+import { reverseCalculate } from "src/utils/calculateGSTPrice";
 
 function Products({ user, setProducts, products, setValue, isSameState, isGstRequired }) {
     const [isDeleting, setIsDeleting] = useState(false)
@@ -99,12 +100,19 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                     }
                 }
 
-                const tax = parseFloat(updatedProduct.tax) || 0;
+                const tax = parseFloat(updatedProduct.tax?.id) || 0;
                 const qty = parseInt(updatedProduct.qty);
-                const amount = price * qty;
-                const taxAmount = (price * qty * tax) / 100;
-                updatedProduct.per_unit_selling_price = price;
-                updatedProduct.amount = amount + taxAmount;
+                
+                let subTotal = 0
+                if (updatedProduct?.tax_type == 'inclusive') {
+                    subTotal = price * qty
+                } else {
+                    const taxAmount = Number(updatedProduct?.price) * updatedProduct?.qty * tax / 100
+                    subTotal = (Number(price) * Number(qty)) + Number(taxAmount)
+                }
+
+                updatedProduct.amount = subTotal;
+                updatedProduct.per_unit_selling_price = price
                 const newProfit = parseFloat(price) - parseFloat(updatedProduct.purchase_price);
                 updatedProduct.profit = newProfit;
 
@@ -114,8 +122,8 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
         });
         let total = 0
         modifiedProducts?.map(item => total += Number(item?.amount))
-        setValue("total", total)
-        setValue("payable_amount", total)
+        setValue("total", (parseFloat(total))?.toFixed(2))
+        setValue("payable_amount", (parseFloat(total))?.toFixed(2))
         setProducts(modifiedProducts);
     }
 
@@ -128,17 +136,23 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
             productToUpdate.qty -= 1
         }
 
-        // const amount = parseInt(productToUpdate?.price) * parseInt(productToUpdate?.qty)
-        // const taxAmount = (productToUpdate?.price * productToUpdate?.qty * (productToUpdate?.tax?.id || 0)) / 100
-        const amount = parseInt(productToUpdate?.price) * parseInt(productToUpdate?.qty)
-        productToUpdate.amount = amount
+        const tax = Number(productToUpdate?.tax?.id) || 0
+        
+        let subTotal = 0
+        if (productToUpdate?.tax_type == 'inclusive') {
+            subTotal = productToUpdate?.price * productToUpdate?.qty
+        } else {
+            const taxAmount = Number(productToUpdate?.price) * Number(productToUpdate?.qty) * tax / 100
+            subTotal = (Number(productToUpdate?.price) * Number(productToUpdate?.qty)) + Number(taxAmount)
+        }
+        productToUpdate.amount = subTotal
 
         let total = 0
         updatedProducts?.map(item => {
             total += parseInt(item?.amount)
         })
-        setValue("total", total)
-        setValue('payable_amount', total)
+        setValue("total", (parseFloat(total))?.toFixed(2))
+        setValue('payable_amount', (parseFloat(total))?.toFixed(2))
         setProducts(updatedProducts)
         setValue("products", updatedProducts)
     }
@@ -168,6 +182,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                             <th className="p-10 border"><Typography className="font-medium">Unit</Typography></th>
                             {isGstRequired && (
                                 <React.Fragment>
+                                    <th className="p-10 border"><Typography className="font-medium">Tax Type</Typography></th>
                                     <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
                                     {isSameState ? (
                                         <React.Fragment>
@@ -200,7 +215,13 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                     </thead>
                     <tbody>
                         {products?.map((product, index) => {
-                            const igst = Number(product?.qty) * Number(product?.price) * Number(product?.tax?.id) / 100
+                            let igst = 0
+                            if (product?.tax_type == 'inclusive') {
+                                const price = reverseCalculate(Number(product?.price), product?.tax)
+                                igst = Number(product?.qty) * Number(price) * Number(product?.tax) / 100
+                            } else {
+                                igst = Number(product?.qty) * Number(product?.price) * (Number(product?.tax) || 0) / 100
+                            }
                             const cgst = Number(igst) / 2
 
                             return (
@@ -271,6 +292,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                     </td>
                                     {isGstRequired && (
                                         <React.Fragment>
+                                            <td className="border" align="center">
+                                                <Typography className="capitalize">{product?.tax_type}</Typography>
+                                            </td>
                                             <td className="border" align="center">
                                                 <Typography>{product?.tax?.id || 0}</Typography>
                                             </td>

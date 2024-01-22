@@ -99,7 +99,8 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 cashback_type: last_purchase?.cashback_type,
                                 stock: Number(product?.store_product?.[0]?.total_qty),
                                 unit: { id: last_purchase?.unit_data?.id, label: last_purchase?.unit_data?.name },
-                                item_type: product?.type
+                                item_type: product?.type,
+                                tax_type: last_purchase?.tax_type
                             })
                         })
                         setProductOptions(tempProducts)
@@ -120,6 +121,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                     stock: Number(res?.data?.[0]?.store_product?.[0]?.total_qty),
                                     unit: { id: last_purchase?.unit_data?.id || '', label: last_purchase?.unit_data?.name || '' },
                                     item_type: res?.data?.[0]?.type,
+                                    tax_type: last_purchase?.tax_type
                                 }
                                 handleSelectProduct(product)
                             }
@@ -139,12 +141,16 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
             const isProductExistIndex = products?.findIndex(p => p?.product?.id == data?.id)
             if (isProductExistIndex != -1) {
                 const tax = temp?.[isProductExistIndex]?.tax || 0
-                const taxPrice = (temp?.[isProductExistIndex]?.price * tax) / 100;
-                // const totalAmountWithTax = temp?.[isProductExistIndex]?.price + taxPrice;
-                const selling_price = calculateTotalSellPrice(temp?.[isProductExistIndex]?.price, temp?.[isProductExistIndex]?.tax, temp?.[isProductExistIndex]?.tax_type)
+                const selling_price = temp?.[isProductExistIndex]?.price
+                const taxAmount = selling_price * tax / 100
 
                 temp[isProductExistIndex].qty += 1
-                temp[isProductExistIndex].amount += selling_price
+                if (temp[isProductExistIndex]?.tax_type == 'inclusive') {
+                    temp[isProductExistIndex].amount = Number(selling_price) * temp?.[isProductExistIndex]?.qty
+                    console.log(temp[isProductExistIndex])
+                } else {
+                    temp[isProductExistIndex].amount += Number(temp?.[isProductExistIndex]?.price) + Number(taxAmount)
+                }
             } else {
                 const last_purchase = data?.purchase_item?.[data?.purchase_item?.length - 1]
                 const tax = last_purchase?.tax || 0
@@ -157,7 +163,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 temp.push({
                     product: { id: data?.id, label: data?.label },
                     // price: last_purchase?.selling_price,
-                    price: last_purchase?.tax_type == 'inclusive' ? selling_price?.toFixed(2) : totalAmountWithTax,
+                    price: selling_price?.toFixed(2),
                     per_unit_selling_price: last_purchase?.selling_price,
                     // purchase_price: last_purchase?.per_product_price,
                     purchase_price: purchase_price?.toFixed(2),
@@ -170,6 +176,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                     cashback_type: last_purchase?.cashback_type,
                     cashback: last_purchase?.fix_cashback_amount != 0 ? last_purchase?.fix_cashback_amount : '',
                     tax: last_purchase?.tax || 0,
+                    tax_type: last_purchase?.tax_type,
                     isTaxEditable: last_purchase?.tax ? false : true,
                     unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
                     item_type: data?.item_type
@@ -179,8 +186,8 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
             temp.map(item => total += Number(item?.amount))
             setProducts(temp)
             setPrevValue("products", temp)
-            setPrevValue("sale_total", total)
-            setPrevValue("payable_amount", total)
+            setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
+            setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
             setProductOptions([])
             reset()
         } else {
@@ -237,8 +244,8 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 tempProducts?.map(product => {
                     total += Number(product?.amount)
                 })
-                setPrevValue("sale_total", total)
-                setPrevValue("payable_amount", total)
+                setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
+                setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
                 setPrevValue("products", tempProducts)
                 setProducts(tempProducts)
                 setValue("product", { id: '', label: '' })

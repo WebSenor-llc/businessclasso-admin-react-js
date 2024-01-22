@@ -2,6 +2,7 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { IconButton, Typography } from "@mui/material";
 import React, { useState } from "react";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
+import { reverseCalculate } from "src/utils/calculateGSTPrice";
 
 function Products({ user, setProducts, products, setValue, isSameState, isTaxRequired }) {
     const [priceErrors, setPriceErrors] = useState(Array(products?.length).fill(''));
@@ -30,17 +31,22 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
             productToUpdate.qty -= 1
         }
 
-        // const amount = parseInt(productToUpdate.price) * parseInt(productToUpdate.qty)
-        // const taxAmount = (productToUpdate.price * productToUpdate.qty * (productToUpdate.tax || 0)) / 100
-        const amount = parseInt(productToUpdate?.price) * parseInt(productToUpdate?.qty)
-        productToUpdate.amount = amount
+        const tax = Number(productToUpdate?.tax) || 0
+        let subTotal = 0
+        if (productToUpdate?.tax_type == 'inclusive') {
+            subTotal = productToUpdate?.price * productToUpdate?.qty
+        } else {
+            const taxAmount = Number(productToUpdate?.price) * Number(productToUpdate?.qty) * tax / 100
+            subTotal = (Number(productToUpdate?.price) * Number(productToUpdate?.qty)) + Number(taxAmount)
+        }
+        productToUpdate.amount = subTotal
 
         let total = 0
         updatedProducts?.map(item => {
             total += parseInt(item?.amount)
         })
-        setValue("sale_total", total)
-        setValue('payable_amount', total)
+        setValue("sale_total", (parseFloat(total))?.toFixed(2))
+        setValue('payable_amount', (parseFloat(total))?.toFixed(2))
         setProducts(updatedProducts)
         setValue("products", updatedProducts)
     }
@@ -114,10 +120,17 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
 
                 const tax = parseFloat(updatedProduct.tax) || 0;
                 const qty = parseInt(updatedProduct.qty);
-                const amount = price * qty;
+
+                let subTotal = 0
+                if (updatedProduct?.tax_type == 'inclusive') {
+                    subTotal = price * qty
+                } else {
+                    const taxAmount = Number(updatedProduct?.price) * updatedProduct?.qty * tax / 100
+                    subTotal = (Number(price) * Number(qty)) + Number(taxAmount)
+                }
                 // const taxAmount = (price * qty * tax) / 100;
+                updatedProduct.amount = subTotal
                 updatedProduct.per_unit_selling_price = price;
-                updatedProduct.amount = amount
                 const newProfit = parseFloat(price) - parseFloat(updatedProduct.purchase_price);
                 updatedProduct.profit = newProfit;
 
@@ -127,8 +140,8 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
         });
         let total = 0
         modifiedProducts?.map(item => total += Number(item?.amount))
-        setValue("sale_total", total)
-        setValue("payable_amount", total)
+        setValue("sale_total", (parseFloat(total))?.toFixed(2))
+        setValue("payable_amount", (parseFloat(total))?.toFixed(2))
         setProducts(modifiedProducts);
         setValue("products", modifiedProducts)
     }
@@ -181,7 +194,10 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                             <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
                             <th className="p-10 border"><Typography className="font-medium">Unit</Typography></th>
                             {isTaxRequired && (
-                                <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
+                                <React.Fragment>
+                                    <th className="p-10 border"><Typography className="font-medium">Tax Type</Typography></th>
+                                    <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
+                                </React.Fragment>
                             )}
                             {isTaxRequired && (
                                 <React.Fragment>
@@ -215,7 +231,13 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                     </thead>
                     <tbody>
                         {products?.map((product, index) => {
-                            const igst = Number(product?.qty) * Number(product?.price) * Number(product?.tax) / 100
+                            let igst = 0
+                            if (product?.tax_type == 'inclusive') {
+                                const price = reverseCalculate(Number(product?.price), product?.tax)
+                                igst = Number(product?.qty) * Number(price) * Number(product?.tax) / 100
+                            } else {
+                                igst = Number(product?.qty) * Number(product?.price) * (Number(product?.tax) || 0) / 100
+                            }
                             const cgst = Number(igst) / 2
 
                             return (
@@ -295,6 +317,11 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                                         )}
                                     </td>
                                     {isTaxRequired && (
+                                        <td className="border" align="center">
+                                            <Typography className="capitalize">{product?.tax_type}</Typography>
+                                        </td>
+                                    )}
+                                    {isTaxRequired && (
                                         <td className="border p-10" align="center">
                                             {product?.isTaxEditable ? (
                                                 <React.Fragment>
@@ -337,34 +364,34 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                                         </React.Fragment>
                                     )}
                                     <td className="border p-10" align="center">
-                                            <React.Fragment>
-                                                <input
-                                                    type="number"
-                                                    className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                    placeholder="Cashback"
-                                                    value={product?.cashback || ''}
-                                                    onChange={(e) => handleChange(e.target.value, 'cashback', index)}
-                                                />
-                                                {cashbackErrors?.[index] && (
-                                                    <Typography className="text-sm text-red-600 mt-2">
-                                                        {cashbackErrors?.[index]}
-                                                    </Typography>
-                                                )}
-                                            </React.Fragment>
+                                        <React.Fragment>
+                                            <input
+                                                type="number"
+                                                className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                placeholder="Cashback"
+                                                value={product?.cashback || ''}
+                                                onChange={(e) => handleChange(e.target.value, 'cashback', index)}
+                                            />
+                                            {cashbackErrors?.[index] && (
+                                                <Typography className="text-sm text-red-600 mt-2">
+                                                    {cashbackErrors?.[index]}
+                                                </Typography>
+                                            )}
+                                        </React.Fragment>
                                     </td>
                                     <td className="border" align="center">
-                                            <select
-                                                className="p-[5px] text-[14px]"
-                                                value={product?.cashback_type}
-                                                onChange={(e) => handleCashbackTypeChange(e.target.value, index)}
-                                            >
-                                                <option value="Fixed">
-                                                    Fixed
-                                                </option>
-                                                <option value="Percent">
-                                                    In Percent
-                                                </option>
-                                            </select>
+                                        <select
+                                            className="p-[5px] text-[14px]"
+                                            value={product?.cashback_type}
+                                            onChange={(e) => handleCashbackTypeChange(e.target.value, index)}
+                                        >
+                                            <option value="Fixed">
+                                                Fixed
+                                            </option>
+                                            <option value="Percent">
+                                                In Percent
+                                            </option>
+                                        </select>
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>{(parseFloat(product?.amount))?.toFixed(2)}</Typography>
