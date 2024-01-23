@@ -3,7 +3,7 @@ import store from "app/store/index";
 import dayjs from "dayjs";
 import React, { useEffect, useState } from "react";
 
-const cols = ["Action", "Budget", "Rate", "Viewers", "No of View Per User Per day", "Number of days"];
+const cols = ["Action", "Rate", "Viewers", "Budget", "No of View Per User Per day", "Number of days"];
 
 function Preview({ watch, setValue }) {
   const { user, userConfig } = store.getState()
@@ -96,7 +96,9 @@ function Preview({ watch, setValue }) {
                   <TableCell component="th" scope="row">
                     View (Prepaid)
                   </TableCell>
-                  <TableCell align="left">{watch("commission")}</TableCell>
+                  <TableCell align="left">
+                    {watch("commission")}
+                  </TableCell>
                   <TableCell align="left">
                     {watch("user_view_limit") != 0 &&
                       watch("user_view_limit") != ''

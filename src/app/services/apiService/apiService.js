@@ -2448,15 +2448,11 @@ class ApiService extends FuseUtils.EventEmitter {
   updateAdvertisement = (id, form) => {
     return new Promise((resolve, reject) => {
       http.post('advertisement/' + id, form).then((response) => {
-        if (response) {
           if (response.code === 200) {
             resolve(response.data);
-          } else if (response.code === 504) {
-            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
             store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
-          }
         }
       });
     });
@@ -2549,15 +2545,11 @@ class ApiService extends FuseUtils.EventEmitter {
   createAdvertisement = (form) => {
     return new Promise((resolve, reject) => {
       http.post('advertisement', form).then((response) => {
-        if (response) {
           if (response.code === 200) {
             resolve(response.data);
-          } else if (response.code === 504) {
-            store.dispatch(showMessage({ message: response.message, variant: 'error' }));
           } else {
             store.dispatch(showMessage({ message: response.message, variant: 'error' }));
             reject(response);
-          }
         }
       });
     });

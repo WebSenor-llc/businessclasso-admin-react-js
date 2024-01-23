@@ -15,7 +15,7 @@ export const CreateAdForVendorSchema = yup.object().shape({
     id: yup.string().required("Ad Type is required."),
     label: yup.string().required("Ad Type is required."),
   }),
-  commission: yup.number().min(0, "Commission is required."),
+  commission: yup.number().typeError("Commission is required.").min(0, "Commission is required."),
   admin_fee: yup
     .mixed()
     .test(
