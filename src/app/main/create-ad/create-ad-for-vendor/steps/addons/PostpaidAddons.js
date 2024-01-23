@@ -6,11 +6,11 @@ import { Controller } from "react-hook-form";
 function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="mt-10">
             <div className="flex justify-between">
@@ -33,7 +33,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
             <div className="text-sm flex items-center gap-5 mt-2">
                 Set Views Target
                 <Tooltip title="This is additional budget that advertiser wants to put on to target additional viewers. The amount will be deducted from the advertisers wallet after the ads campaign gets over.">
-                    <InfoOutlinedIcon className="cursor-pointer"/>
+                    <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
             </div>
             <div className="grid grid-cols-2">
@@ -64,7 +64,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 setValue("postpaid_budget", newAmount)
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                 let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit')||1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
                                 setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.qty || ""}
@@ -82,19 +82,19 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
                             type="number"
-                            // InputProps={{
-                            //     inputProps: {
-                            //         min: 0,
-                            //         inputMode: 'numeric',
-                            //     },
-                            //     onKeyPress: handleKeyPress,
-                            // }}
+                            InputProps={{
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("view_ad.customer_commission", 0);
-                                setValue("view_ad.admin_fee", 0);
+                                setValue("view_ad.customer_commission", '');
+                                setValue("view_ad.admin_fee", '');
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
@@ -116,17 +116,23 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Customer Commission"
                             type="number"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("view_ad.admin_fee", 0);
+                                if (Number(e.target.value) > Number(watch("view_ad.rate"))) {
+                                    setValue("view_ad.customer_commission", watch("view_ad.rate"))
+                                    setValue("view_ad.admin_fee", 0);
+                                } else {
+                                    const admin_fee = watch("view_ad.rate") - e.target.value
+                                    setValue("view_ad.admin_fee", admin_fee);
+                                }
                             }}
                             error={errors?.view_ad?.customer_commission || ""}
                             helperText={errors?.view_ad?.customer_commission?.message || ""}
@@ -144,10 +150,10 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Admin Fee"
                             type="number"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"
@@ -169,10 +175,10 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             label="Amount"
                             type="number"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"

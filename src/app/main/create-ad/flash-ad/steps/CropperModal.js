@@ -154,19 +154,19 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                 <>
                     <Button
                         variant="contained"
-                        className="mr-4 mt-8"
-                        color="secondary"
-                        onClick={() => onCrop(watch("ad_type")?.id == "Banner" ? "single" : "multi")}
-                    >
-                        Crop
-                    </Button>
-                    <Button
-                        variant="contained"
                         className="mr-4 mt-8 primary-color"
                         color="secondary"
                         onClick={() => handleRemoveMedia(singleBanner?.[0], 0)}
                     >
-                        Remove
+                        Cancel
+                    </Button>
+                    <Button
+                        variant="contained"
+                        className="mr-4 mt-8"
+                        color="secondary"
+                        onClick={() => onCrop(watch("ad_type")?.id == "Banner" ? "single" : "multi")}
+                    >
+                        Done
                     </Button>
                 </>
             }

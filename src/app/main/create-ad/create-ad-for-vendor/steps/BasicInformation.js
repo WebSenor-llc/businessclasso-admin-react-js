@@ -357,13 +357,13 @@ function BasicInformation({
                   className="mx-4 mb-16"
                   label="Ad Rate (Cost per view)*"
                   type="number"
-                  // InputProps={{
-                  //   inputProps: {
-                  //     min: 0,
-                  //     inputMode: 'decimal',
-                  //   },
-                  //   onKeyPress: handleKeyPress,
-                  // }}
+                  InputProps={{
+                    // inputProps: {
+                    //   min: 0,
+                      // inputMode: 'decimal',
+                    // },
+                    onKeyPress: handleKeyPress,
+                  }}
                   variant="outlined"
                   onChange={(e) => {
                     onChange(e.target.value);
@@ -424,13 +424,13 @@ function BasicInformation({
                     }
                   }}
                   value={value}
-                  // InputProps={{
-                  //   inputProps: {
-                  //     min: 0,
-                  //     inputMode: "numeric",
-                  //   },
-                  //   onKeyPress: handleKeyPress,
-                  // }}
+                  InputProps={{
+                    // inputProps: {
+                    //   min: 0,
+                    //   inputMode: "numeric",
+                    // },
+                    onKeyPress: handleKeyPress,
+                  }}
                   error={errors?.customer_commission || ""}
                   helperText={errors?.customer_commission?.message || ""}
                 />
@@ -448,10 +448,10 @@ function BasicInformation({
                   label="Admin Fee"
                   type="number"
                   InputProps={{
-                    inputProps: {
-                      min: 0,
-                      inputMode: "numeric",
-                    },
+                    // inputProps: {
+                    //   min: 0,
+                    //   inputMode: "numeric",
+                    // },
                     onKeyPress: handleKeyPress,
                   }}
                   disabled

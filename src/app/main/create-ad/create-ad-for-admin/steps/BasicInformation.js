@@ -319,17 +319,16 @@ function BasicInformation({
                   label="Ad Rate (Cost per view)"
                   type="number"
                   variant="outlined"
-                  //InputProps={{
+                  InputProps={{
                   //  inputProps: {
                   //    min: 0,
                   //    inputMode: "numeric",
                   //  },
-                  //  onKeyPress: handleKeyPress,
-                  //}}
+                   onKeyPress: handleKeyPress,
+                  }}
                   onChange={(e) => {
                     onChange(e.target.value);
-                    setValue("customer_commission", 0);
-                    setValue("admin_fee", 0);
+                    setValue("customer_commission", '');
                     const total_budget =
                       e.target.value * watch("viewers");
                     setValue("total_budget", total_budget);
@@ -351,53 +350,21 @@ function BasicInformation({
                   className="mx-4 mt-8 mb-16"
                   label="Customer Commission"
                   type="number"
-                  // InputProps={{
-                  //   inputProps: {
-                  //     min: 0,
-                  //     inputMode: "numeric",
-                  //   },
-                  //   onKeyPress: handleKeyPress,
-                  // }}
+                  InputProps={{
+                    // inputProps: {
+                    //   min: 0,
+                      // inputMode: "numeric",
+                    // },
+                    onKeyPress: handleKeyPress,
+                  }}
                   variant="outlined"
                   onChange={(e) => {
                     onChange(e.target.value);
                     handleCustomerCommission(e.target.value);
-                    if (e.target.value <= Number(watch("commission"))) {
-                      const admin_fee =
-                        parseFloat(watch("commission")) - parseFloat(e.target.value) || 0;
-                      setValue("admin_fee", admin_fee?.toFixed(2));
-                    } else {
-                      setValue("admin_fee", Number(watch("commission"))?.toFixed(2));
-                    }
                   }}
                   value={value}
                   error={errors?.customer_commission || ""}
                   helperText={errors?.customer_commission?.message || ""}
-                />
-              )}
-            />
-
-            <Controller
-              name="admin_fee"
-              defaultValue=""
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  className="mx-4 mt-8 mb-16"
-                  label="Admin Fee"
-                  type="number"
-                  // InputProps={{
-                  //   inputProps: {
-                  //     min: 0,
-                  //     inputMode: "numeric",
-                  //   },
-                  //   onKeyPress: handleKeyPress,
-                  // }}
-                  disabled
-                  variant="outlined"
-                  error={errors?.admin_fee || ""}
-                  helperText={errors?.admin_fee?.message || ""}
                 />
               )}
             />

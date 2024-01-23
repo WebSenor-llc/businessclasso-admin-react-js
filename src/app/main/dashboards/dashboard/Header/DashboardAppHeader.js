@@ -32,17 +32,7 @@ function DashboardAppHeader(props) {
           .then((response) => {
             const temp = [];
             response?.data?.data?.map((item) => {
-              let user_type
-              if (item?.is_vendor == 1 && item?.is_store == 1) {
-                user_type = "vendor";
-              } else if (item?.is_agent == 1) {
-                user_type = "agent";
-              } else if (item?.is_store == 1 && item?.is_vendor == null) {
-                user_type = 'store'
-              } else {
-                user_type = 'customer'
-              }
-              temp.push({ id: item?.id, label: item?.name, user_type });
+              temp.push({ id: item?.id, label: item?.name, role_name: item?.role_name });
             });
             setSearchOptions(temp);
           })
@@ -57,11 +47,11 @@ function DashboardAppHeader(props) {
   }
 
   function handleUserNavigation(value) {
-    if (value?.user_type == "agent") {
+    if (value?.role_name == "agent") {
       navigate("/apps/promoters/overview/" + value?.id);
-    } else if (value?.user_type == "vendor") {
+    } else if (value?.role_name == "vendor") {
       navigate("/apps/partner-view/" + value?.id);
-    } else if (value?.user_type == 'store') {
+    } else if (value?.role_name == 'store') {
       navigate("/apps/partner-store/" + value?.id);
     } else {
       navigate("/apps/customer-view/" + value?.id);

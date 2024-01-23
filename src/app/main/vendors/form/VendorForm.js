@@ -83,8 +83,9 @@ function VendorForm() {
         if (res?.dob) {
           setValue("dob", dayjs(res?.dob))
         }
+        setValue("business_name", res?.selected_store?.business_name)
         setValue('gender', { id: res?.gender?.id || "", label: res?.gender?.name || "" })
-        setValue('religion', { id: res?.religion || "", label: res?.religion || "" })
+        setValue('religion', { id: res?.religion?.id || "", label: res?.religion?.name || "" })
         setValue('marital_status', { id: res?.marital_status || "", label: res?.marital_status || "" })
         setValue('language', { id: res?.language || "", label: res?.language || "" })
         setValue('occupation', { id: res?.occupation?.id || "", label: res?.occupation?.name || "" })
