@@ -1123,6 +1123,19 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
+  pollStaticalData = (adv_id) => {
+    return new Promise((resolve, reject) => {
+      http.get("poll-statical-data/" + adv_id).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response)
+        }
+      })
+    })
+  }
+
   productUnitUpdate = (form) => {
     return new Promise((resolve, reject) => {
       http.post('product-unit-update', form).then((response) => {

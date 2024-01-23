@@ -78,7 +78,8 @@ function AccountingSell() {
                             phone: item?.mobile,
                             state: item?.address?.state,
                             is_vendor: item?.is_vendor,
-                            store_id: item?.store_id
+                            store_id: item?.store_id,
+                            address: item?.address
                         })
                     })
                     setCustomers(temp)
@@ -92,6 +93,17 @@ function AccountingSell() {
         setValue("phone", customer?.phone || '--')
         setValue("state", { id: customer?.state || '', label: customer?.state || '' })
         setSelectedCustomer(customer)
+        const area = customer?.address?.area ? customer?.address?.area + ", " : ""
+        const city = customer?.address?.city ? customer?.address?.city + ", " : ""
+        const state = customer?.address?.state ? customer?.address?.state + ", " : ""
+        const country = customer?.address?.country ? customer?.address?.country + ", " : ""
+        const pincode = customer?.address?.pincode ? customer?.address?.pincode : ""
+        const fullAddress = area + city + state + country + pincode
+        if (customer?.address?.state) {
+            setValue("full_address", fullAddress || "")
+        } else {
+            setValue("full_address", "")
+        }
         if (customer?.state == user?.data?.selected_store?.state) {
             setIsSameState(true)
         }
@@ -189,6 +201,7 @@ function AccountingSell() {
         _payload.append("remark", data?.remark)
         _payload.append('delivery_status', selectedDelivery)
         _payload.append("supply_state", data?.state?.label)
+        _payload.append("delivery_address", data?.full_address)
         if (selectedCustomer?.store_id) {
             _payload.append("to_store_id", selectedCustomer?.store_id)
         }
@@ -404,6 +417,21 @@ function AccountingSell() {
                                             />
                                         </React.Fragment>
                                     )}
+
+                                    <Controller
+                                        name="full_address"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field }) => (
+                                            <TextField
+                                                {...field}
+                                                type="text"
+                                                label="Delivery Address"
+                                                error={errors?.full_address?.message || ""}
+                                                helperText={errors?.full_address?.message || ""}
+                                            />
+                                        )}
+                                    />
                                 </div>
 
                                 <SearchProducts

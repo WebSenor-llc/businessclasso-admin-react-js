@@ -294,8 +294,9 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                                     <DemoContainer components={["DatePicker", "DatePicker"]}>
                                         <DatePicker
-                                            className="w-full"
                                             {...field}
+                                            minDate={dayjs()}
+                                            className="w-full"
                                             format="DD-MM-YYYY"
                                             label="Start Date"
                                             slotProps={{

@@ -2,16 +2,17 @@ import React from 'react';
 // import FuseAnimate from '.';
 import Lottie from "react-lottie";
 import FuseAnimate from '../FuseAnimate/FuseAnimate';
-import NoDataFound from "./animation/NoDataFound.json";
+// import NoDataFound from "./animation/NoDataFound.json";
+import NoDataFound from "./NoDataFound.jpg"
 
-const options = {
-    loop: true,
-    autoplay: true,
-    animationData: NoDataFound,
-    rendererSettings: {
-        preserveAspectRatio: "xMidYMid slice",
-    },
-};
+// const options = {
+//     loop: true,
+//     autoplay: true,
+//     animationData: NoDataFound,
+//     rendererSettings: {
+//         preserveAspectRatio: "xMidYMid slice",
+//     },
+// };
 
 function FuseNoDataFound(props) {
     return (
@@ -23,7 +24,8 @@ function FuseNoDataFound(props) {
                     </Typography>
                 </div> */}
                 <div className="md:w-[50%] my-0 mx-auto">
-                    <Lottie options={options} />
+                    {/* <Lottie options={options} /> */}
+                    <img src={NoDataFound} />
                 </div>
             </FuseAnimate>
         </React.Fragment>

@@ -100,6 +100,7 @@ function NewQuickSaleForm() {
                             phone: item?.mobile,
                             state: item?.address?.state,
                             store_id: item?.store_id,
+                            address: item?.address,
                             isRegistered: true
                         })
                     })
@@ -121,6 +122,17 @@ function NewQuickSaleForm() {
         setValue("phone", customer?.phone || '')
         setValue("state", { id: '', label: customer?.state || '' })
         setSelectedCustomer(customer)
+        const area = customer?.address?.area ? customer?.address?.area + ", " : ""
+        const city = customer?.address?.city ? customer?.address?.city + ", " : ""
+        const state = customer?.address?.state ? customer?.address?.state + ", " : ""
+        const country = customer?.address?.country ? customer?.address?.country + ", " : ""
+        const pincode = customer?.address?.pincode ? customer?.address?.pincode : ""
+        const fullAddress = area + city + state + country + pincode
+        if (customer?.address?.state) {
+            setValue("full_address", fullAddress || "")
+        } else {
+            setValue("full_address", "")
+        }
     }
 
     function getStates() {
@@ -205,6 +217,7 @@ function NewQuickSaleForm() {
         _payload.append("payable_amount", data?.payable_amount || 0)
         _payload.append("payment_method", selectedPayment)
         _payload.append("delivery_status", selectedDelivery)
+        _payload.append("delivery_address", data?.full_address)
         if (data?.remark) {
             _payload.append("remark", data?.remark)
         }
@@ -388,6 +401,21 @@ function NewQuickSaleForm() {
                                             )}
                                         />
                                     )}
+
+                                    <Controller
+                                        name="full_address"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field }) => (
+                                            <TextField
+                                                {...field}
+                                                type="text"
+                                                label="Delivery Address"
+                                                error={errors?.full_address?.message || ""}
+                                                helperText={errors?.full_address?.message || ""}
+                                            />
+                                        )}
+                                    />
                                 </div>
 
                                 <FormControl className="mt-10">

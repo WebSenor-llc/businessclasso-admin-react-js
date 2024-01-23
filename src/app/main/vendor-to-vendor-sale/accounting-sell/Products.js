@@ -217,10 +217,10 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                         {products?.map((product, index) => {
                             let igst = 0
                             if (product?.tax_type == 'inclusive') {
-                                const price = reverseCalculate(Number(product?.price), product?.tax)
-                                igst = Number(product?.qty) * Number(price) * Number(product?.tax) / 100
+                                const price = reverseCalculate(Number(product?.price), Number(product?.tax?.id))
+                                igst = Number(product?.qty) * Number(price) * Number(product?.tax?.id) / 100
                             } else {
-                                igst = Number(product?.qty) * Number(product?.price) * (Number(product?.tax) || 0) / 100
+                                igst = Number(product?.qty) * Number(product?.price) * (Number(product?.tax?.id) || 0) / 100
                             }
                             const cgst = Number(igst) / 2
 
