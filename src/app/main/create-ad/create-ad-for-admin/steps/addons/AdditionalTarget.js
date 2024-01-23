@@ -134,8 +134,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     variant="outlined"
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_one.customer_commission", 0);
-                                        setValue("action_one.admin_fee", 0);
+                                        setValue("action_one.customer_commission", '');
                                         const total_amount =
                                             Number(e.target.value) *
                                             Number(watch("action_one.qty"));
@@ -175,37 +174,11 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_one.admin_fee", 0);
                                     }}
                                     error={errors?.action_one?.customer_commission || ""}
                                     helperText={
                                         errors?.action_one?.customer_commission?.message || ""
                                     }
-                                />
-                            )}
-                        />
-
-                        <Controller
-                            name="action_one.admin_fee"
-                            defaultValue=""
-                            control={control}
-                            render={({ field: { value } }) => (
-                                <TextField
-                                    className="mx-4 mt-8 mb-16"
-                                    label="Admin Fee"
-                                    type="number"
-                                    // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
-                                    // }}
-                                    variant="outlined"
-                                    disabled
-                                    value={value}
-                                    error={errors?.action_one?.admin_fee || ""}
-                                    helperText={errors?.action_one?.admin_fee?.message || ""}
                                 />
                             )}
                         />

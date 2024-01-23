@@ -328,8 +328,7 @@ function BasicInformation({
                   //}}
                   onChange={(e) => {
                     onChange(e.target.value);
-                    setValue("customer_commission", 0);
-                    setValue("admin_fee", 0);
+                    setValue("customer_commission", '');
                     const total_budget =
                       e.target.value * watch("viewers");
                     setValue("total_budget", total_budget);
@@ -362,13 +361,6 @@ function BasicInformation({
                   onChange={(e) => {
                     onChange(e.target.value);
                     handleCustomerCommission(e.target.value);
-                    if (e.target.value <= Number(watch("commission"))) {
-                      const admin_fee =
-                        parseFloat(watch("commission")) - parseFloat(e.target.value) || 0;
-                      setValue("admin_fee", admin_fee?.toFixed(2));
-                    } else {
-                      setValue("admin_fee", Number(watch("commission"))?.toFixed(2));
-                    }
                   }}
                   value={value}
                   error={errors?.customer_commission || ""}

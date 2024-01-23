@@ -87,8 +87,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             variant="outlined"
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("share_ad.customer_commission", 0);
-                                setValue("share_ad.admin_fee", 0);
+                                setValue("share_ad.customer_commission", '');
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("share_ad.qty"));
                                 setValue("share_ad.amount", total_amount);
@@ -120,37 +119,11 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("share_ad.admin_fee", 0);
                             }}
                             error={errors?.share_ad?.customer_commission || ""}
                             helperText={
                                 errors?.share_ad?.customer_commission?.message || ""
                             }
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="share_ad.admin_fee"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { value } }) => (
-                        <TextField
-                            className="mx-4 mt-8 mb-16"
-                            label="Admin Fee"
-                            type="number"
-                            // InputProps={{
-                            //     inputProps: {
-                            //         min: 0,
-                            //         inputMode: 'numeric',
-                            //     },
-                            //     onKeyPress: handleKeyPress,
-                            // }}
-                            variant="outlined"
-                            disabled
-                            value={value}
-                            error={errors?.share_ad?.admin_fee || ""}
-                            helperText={errors?.share_ad?.admin_fee?.message || ""}
                         />
                     )}
                 />

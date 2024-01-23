@@ -91,8 +91,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("view_ad.customer_commission", 0);
-                                setValue("view_ad.admin_fee", 0);
+                                setValue("view_ad.customer_commission", '');
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
@@ -124,35 +123,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("view_ad.admin_fee", 0);
                             }}
                             error={errors?.view_ad?.customer_commission || ""}
                             helperText={errors?.view_ad?.customer_commission?.message || ""}
-                        />
-                    )}
-                />
-
-                <Controller
-                    name="view_ad.admin_fee"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { value } }) => (
-                        <TextField
-                            className="mx-4 mt-8 mb-16"
-                            label="Admin Fee"
-                            type="number"
-                            variant="outlined"
-                            disabled
-                            // InputProps={{
-                            //     inputProps: {
-                            //         min: 0,
-                            //         inputMode: 'numeric',
-                            //     },
-                            //     onKeyPress: handleKeyPress,
-                            // }}
-                            value={value}
-                            error={errors?.view_ad?.admin_fee || ""}
-                            helperText={errors?.view_ad?.admin_fee?.message || ""}
                         />
                     )}
                 />

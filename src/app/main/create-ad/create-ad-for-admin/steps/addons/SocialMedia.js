@@ -175,7 +175,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_two.customer_commission", 0);
-                                        setValue("action_two.admin_fee", 0);
                                         const total_amount =
                                             Number(e.target.value) *
                                             Number(watch("action_two.qty"));
@@ -208,37 +207,11 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_two.admin_fee", 0);
                                     }}
                                     error={errors?.action_two?.customer_commission || ""}
                                     helperText={
                                         errors?.action_two?.customer_commission?.message || ""
                                     }
-                                />
-                            )}
-                        />
-
-                        <Controller
-                            name="action_two.admin_fee"
-                            defaultValue=""
-                            control={control}
-                            render={({ field: { value } }) => (
-                                <TextField
-                                    className="mx-4 mt-8 mb-16"
-                                    label="Admin Fee"
-                                    type="number"
-                                    // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
-                                    // }}
-                                    variant="outlined"
-                                    disabled
-                                    value={value}
-                                    error={errors?.action_two?.admin_fee || ""}
-                                    helperText={errors?.action_two?.admin_fee?.message || ""}
                                 />
                             )}
                         />
@@ -367,7 +340,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     onChange={(e) => {
                                         onChange(e.target.value);
                                         setValue("action_three.customer_commission", 0);
-                                        setValue("action_three.admin_fee", 0);
                                         const total_amount =
                                             Number(e.target.value) *
                                             Number(watch("action_three.qty"));
@@ -400,7 +372,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_three.admin_fee", 0);
                                     }}
                                     error={errors?.action_three?.customer_commission || ""}
                                     helperText={
@@ -409,32 +380,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 />
                             )}
                         />
-
-                        <Controller
-                            name="action_three.admin_fee"
-                            defaultValue=""
-                            control={control}
-                            render={({ field: { value } }) => (
-                                <TextField
-                                    className="mx-4 mt-8 mb-16"
-                                    label="Admin Fee"
-                                    type="number"
-                                    // InputProps={{
-                                    //     inputProps: {
-                                    //         min: 0,
-                                    //         inputMode: 'numeric',
-                                    //     },
-                                    //     onKeyPress: handleKeyPress,
-                                    // }}
-                                    variant="outlined"
-                                    disabled
-                                    value={value}
-                                    error={errors?.action_three?.admin_fee || ""}
-                                    helperText={errors?.action_three?.admin_fee?.message || ""}
-                                />
-                            )}
-                        />
-
+                        
                         <Controller
                             name="action_three.amount"
                             defaultValue=""

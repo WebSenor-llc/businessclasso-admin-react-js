@@ -28,7 +28,6 @@ function AddOns({ control, errors, setValue, watch }) {
 
           setValue("action_one.rate", data?.amount);
           setValue("action_one.customer_commission", data?.customer_fee)
-          setValue("action_one.admin_fee",Number(data?.admin_fee))
           setValue("action_one.type", type);
         }
       })
@@ -46,7 +45,6 @@ function AddOns({ control, errors, setValue, watch }) {
 
           setValue("action_two.rate", data?.amount);
           setValue("action_two.customer_commission", data?.customer_fee)
-          setValue("action_two.admin_fee", Number(data?.admin_fee))
           setValue("action_two.type", type);
         }
       })
@@ -64,7 +62,6 @@ function AddOns({ control, errors, setValue, watch }) {
 
           setValue("action_three.rate", data?.amount);
           setValue("action_three.customer_commission", data?.customer_fee)
-          setValue("action_three.admin_fee", Number(data?.admin_fee))
           setValue("action_three.type", type);
         }
       })
