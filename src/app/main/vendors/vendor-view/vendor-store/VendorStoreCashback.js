@@ -6,23 +6,23 @@ const VendorStoreCashback = () => {
   const {store_id} = useParams();
 
   return (
-    <div className="flex flex-wrap items-center gap-10">
+    <div className="flex flex-wrap items-center mt-20 ml-10 gap-10">
       <Button
-        className="primary-color"
+        className="primary-color rounded-md"
         variant="contained"
         onClick={()=>navigate('/apps/partner-all-cashback-list/'+store_id)}
       >
         All CashBack
       </Button>
       <Button
-        className="primary-color"
+        className="primary-color rounded-md"
         variant="contained"
         onClick={()=>navigate('/apps/partner-pending-cashback-list/'+store_id)}
       >
         Pending CashBack
       </Button>
       <Button
-        className="primary-color"
+        className="primary-color rounded-md"
         variant="contained"
         onClick={()=>navigate('/apps/partner-reviews-list/'+store_id)}
       >

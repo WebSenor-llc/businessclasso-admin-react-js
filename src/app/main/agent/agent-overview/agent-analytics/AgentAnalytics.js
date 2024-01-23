@@ -37,7 +37,7 @@ function AgentAnalytics({ promter_id }) {
     }, [])
 
     return data?.length > 0 && (
-        <div className="mb-20">
+        <div className="mb-20 flex items-center h-full">
             <motion.div
                 className="grid grid-cols-1 md:grid-cols-2 gap-24 w-full min-w-0"
                 variants={container}

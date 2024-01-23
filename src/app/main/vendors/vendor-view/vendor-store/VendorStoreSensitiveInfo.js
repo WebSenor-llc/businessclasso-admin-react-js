@@ -23,24 +23,24 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
         <Card>
           <CardHeader
             title="KYC Information"
-            className="bg-[#f1f5f9] text-gray-800 font-medium"
+            className="bg-primary-color font-medium"
             action={
               <IconButton onClick={() => handleNavigate(storeData?.id)}>
-                <Create id="edit" className="cursor-pointer text-gray-800" />
+                <Create id="edit" className="cursor-pointer text-white" />
               </IconButton>
             }
           />
           <CardContent>
-            <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-1">
+            <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-2">
               <div className="mb-16">
                 <Typography className="font-medium">
                   Aadhar Number{" "}
                   {storeData?.vendor?.aadhar_verification_status == 1 ? (
-                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                    <span className=" border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-4 px-8 rounded-md">
                       verified
                     </span>
                   ) : (
-                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                    <span className=" border-[#f44336] bg-[#f44336] text-white text-[12px] py-4 px-8 rounded-md">
                       Not verified
                     </span>
                   )}
@@ -54,11 +54,11 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
                 <Typography className="font-medium">
                   PAN Number{" "}
                   {storeData?.vendor?.pancard_verification_status == 1 ? (
-                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                    <span className=" border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-4 px-8 rounded-md">
                       verified
                     </span>
                   ) : (
-                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                    <span className=" border-[#f44336] bg-[#f44336] text-white text-[12px] py-4 px-8 rounded-md">
                       Not verified
                     </span>
                   )}
@@ -72,11 +72,11 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
                 <Typography className="font-medium">
                   GST Number{" "}
                   {storeData?.gst_verification_status == 1 ? (
-                    <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                    <span className=" border-[#36a72e] bg-[#36a72e] text-white text-[12px] py-4 px-8 rounded-md">
                       verified
                     </span>
                   ) : (
-                    <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                    <span className=" border-[#f44336] bg-[#f44336] text-white text-[12px] py-4 px-8 rounded-md">
                       Not verified
                     </span>
                   )}
@@ -88,14 +88,14 @@ const VendorStoreSensitiveInfo = ({ storeData }) => {
         </Card>
       </div>
 
-      <div>
+      <div className='mt-10'>
         <Card>
           <CardHeader
             title="Bank Information"
-            className="bg-[#f1f5f9] text-gray-800 font-medium"
+            className="bg-primary-color font-medium"
             action={
               <IconButton onClick={() => handleNavigate(storeData?.id)}>
-                <Create id="edit" className="cursor-pointer text-gray-800" />
+                <Create id="edit" className="cursor-pointer text-white" />
               </IconButton>
             }
           />

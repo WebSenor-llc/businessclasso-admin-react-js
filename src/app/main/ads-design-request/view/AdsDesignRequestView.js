@@ -121,7 +121,7 @@ function AdsDesignRequestView() {
                     <Card>
                       <CardHeader
                         title="Basic Information"
-                        className="bg-[#f1f5f9] text-gray-800 font-medium"
+                        className="bg-primary-color  font-medium"
                         // action={
                         //   <IconButton
                         //   //onClick={() => handleNavigate(customerData?.id)}
@@ -216,7 +216,7 @@ function AdsDesignRequestView() {
 
                     <CardHeader
                       title="Status Update"
-                      className="bg-[#f1f5f9] text-gray-800 font-medium"
+                      className="bg-primary-color  font-medium"
 
                     />
                     <CardContent>

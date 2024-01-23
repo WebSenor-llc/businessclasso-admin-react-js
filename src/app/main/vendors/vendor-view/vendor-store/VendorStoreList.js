@@ -2,7 +2,7 @@ import {
   Card, CardContent, Typography, Dialog,
   DialogActions,
   DialogContent,
-  DialogContentText, Button, AppBar, Toolbar
+  DialogContentText, Button, AppBar, Toolbar, CardHeader, IconButton
 } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
@@ -142,23 +142,19 @@ function VendorStoreList() {
       </Dialog>
 
       <Card>
-        <CardContent>
-          <div className="flex justify-between items-center">
-            <Typography variant="h5" component="div">
-              Partner Business
-            </Typography>
-
-            <div
-              role="button"
-              onClick={() => {
+      <CardHeader
+            title="Partner Business"
+            className="bg-primary-color font-medium"
+            action={
+              <IconButton  onClick={() => {
                 navigate("/apps/partner-store-form");
                 localStorage.setItem("current_vendor_id", vendor_id);
-              }}
-            >
-              <Create id="edit" className="cursor-pointer text-gray-800" />
-            </div>
-          </div>
-
+              }}>
+                 <Create id="edit" className="cursor-pointer text-white" />
+              </IconButton>
+            }
+          />
+        <CardContent>
           <div>
             <ListTable
               propsFilter={true}

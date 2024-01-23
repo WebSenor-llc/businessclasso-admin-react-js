@@ -222,6 +222,7 @@ input:-webkit-autofill:active {
 /* for appbar color */
 .bg-primary-color{
     background-color:  #134697;
+    color: white;
 }
 
 /* button primary color In Themes config also need to change button color*/

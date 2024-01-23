@@ -15,7 +15,7 @@ const MaskInfo = ({data}) => {
         {/* {storeData?.vendor?.aadhar_no} */}
       </Typography>
       <IconButton onClick={() => setShowInfo(!showInfo)}>
-        {showInfo ? <Visibility /> : <VisibilityOff />}
+        {showInfo ? <Visibility className="" style={{width:16,height:16}}/> : <VisibilityOff className="" style={{width:16,height:16}}/>}
       </IconButton>
     </div>
   );

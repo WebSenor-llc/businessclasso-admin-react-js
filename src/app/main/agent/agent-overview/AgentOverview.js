@@ -58,7 +58,7 @@ function AgentOverview() {
                 <Card>
                   <CardHeader
                     title="Promoter Information"
-                    className="bg-[#f1f5f9] text-gray-800 font-medium"
+                    className="bg-primary-color text-white font-medium"
                   />
                   <CardContent>
                     <div className="col-span-2 grid lg:grid-cols-3 md:grid-cols-3 px-10">

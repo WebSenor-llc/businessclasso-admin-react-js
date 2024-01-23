@@ -59,7 +59,7 @@ function AgentCommissionList({ promter_id }) {
 
     return (
         <Card className="w-full mb-16 rounded-8 ">
-            <AppBar position="static" elevation={0} color="secondary">
+            <AppBar position="static" elevation={0} className="bg-primary-color">
                 <Toolbar className="px-8">
                     <Typography variant="subtitle1" color="inherit" className="flex-1 px-12 text-xl font-semibold">
                         Promoter Commission

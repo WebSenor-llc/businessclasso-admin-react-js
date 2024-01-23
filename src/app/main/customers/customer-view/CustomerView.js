@@ -45,6 +45,29 @@ function CustomerView(props) {
   }, []);
 
   return (
+    <div className="relative">
+        <div className="mb-10 px-10 z-999 absolute right-32 top-40">
+      <div className="flex items-center gap-10 pl-10  mt-20">
+              <Button
+                className="primary-color rounded-md"
+                variant="contained"
+                onClick={() =>
+                  navigate("/apps/customer-cashback-list/" + customer_id)
+                }
+              >
+                CashBack
+              </Button>
+              <Button
+                className="primary-color rounded-md"
+                variant="contained"
+                onClick={() =>
+                  navigate("/apps/customer-commission-list/" + customer_id)
+                }
+              >
+                Commission
+              </Button>
+            </div>
+      </div>
     <FusePageCarded
       classes={{
         content: "flex",
@@ -89,26 +112,7 @@ function CustomerView(props) {
           <FuseLoading />
         ) : (
           <div>
-            <div className="flex items-center gap-10 px-20 mt-20">
-              <Button
-                className="primary-color"
-                variant="contained"
-                onClick={() =>
-                  navigate("/apps/customer-cashback-list/" + customer_id)
-                }
-              >
-                CashBack
-              </Button>
-              <Button
-                className="primary-color"
-                variant="contained"
-                onClick={() =>
-                  navigate("/apps/customer-commission-list/" + customer_id)
-                }
-              >
-                Commission
-              </Button>
-            </div>
+       
             {/* <Card>
               <CardContent> */}
             <div className="flex flex-col md:flex-row gap-20 mt-20">
@@ -116,14 +120,14 @@ function CustomerView(props) {
                 <Card>
                   <CardHeader
                     title="Customer Information"
-                    className="bg-[#f1f5f9] text-gray-800 font-medium"
+                    className="bg-primary-color  font-medium"
                     action={
                       <IconButton
                         onClick={() => handleNavigate(customerData?.id)}
                       >
                         <Create
                           id="edit"
-                          className="cursor-pointer text-gray-800"
+                          className="cursor-pointer text-white"
                         />
                       </IconButton>
                     }
@@ -223,29 +227,29 @@ function CustomerView(props) {
                   <Card>
                     <CardHeader
                       title="KYC Information"
-                      className="bg-[#f1f5f9] text-gray-800 font-medium"
+                      className="bg-primary-color font-medium"
                       action={
                         <IconButton
                           onClick={() => handleNavigate(customerData?.id)}
                         >
                           <Create
                             id="edit"
-                            className="cursor-pointer text-gray-800"
+                            className="cursor-pointer text-white"
                           />
                         </IconButton>
                       }
                     />
                     <CardContent>
-                      <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-1">
+                      <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-2">
                         <div className="mb-16">
                           <Typography className="font-medium">
                             Aadhar Number{" "}
                             {customerData?.aadhar_verification_status ? (
-                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                              <span className=" border-[#36a72e] bg-[#36a72e] text-white text-[12px] mx-3 py-4 px-8 rounded-md">
                                 verified
                               </span>
                             ) : (
-                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                              <span className=" border-[#f44336] bg-[#f44336] text-white text-[12px] mx-3 py-4 px-8 rounded-md">
                                 Not verified
                               </span>
                             )}
@@ -259,11 +263,11 @@ function CustomerView(props) {
                           <Typography className="font-medium">
                             PAN Number{" "}
                             {customerData?.pancard_verification_status ? (
-                              <span className="border-[1px] border-[#36a72e] bg-[#36a72e] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                              <span className=" border-[#36a72e] bg-[#36a72e] text-white text-[12px] mx-3 py-4 px-8 rounded-md">
                                 verified
                               </span>
                             ) : (
-                              <span className="border-[1px] border-[#f44336] bg-[#f44336] text-white text-[10px] py-2 px-8 rounded-[20px]">
+                              <span className=" border-[#f44336] bg-[#f44336] text-white text-[12px] mx-3 py-4 px-8 rounded-md">
                                 Not verified
                               </span>
                             )}
@@ -283,14 +287,14 @@ function CustomerView(props) {
                   <Card>
                     <CardHeader
                       title="Bank Information"
-                      className="bg-[#f1f5f9] text-gray-800 font-medium"
+                      className="bg-primary-color font-medium"
                       action={
                         <IconButton
                           onClick={() => handleNavigate(customerData?.id)}
                         >
                           <Create
                             id="edit"
-                            className="cursor-pointer text-gray-800"
+                            className="cursor-pointer text-white"
                           />
                         </IconButton>
                       }
@@ -344,6 +348,7 @@ function CustomerView(props) {
         )
       }
     />
+    </div>
   );
 }
 

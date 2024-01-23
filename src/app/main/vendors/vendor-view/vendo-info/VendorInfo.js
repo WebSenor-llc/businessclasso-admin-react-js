@@ -23,10 +23,10 @@ function VendorInfo({ vendorData }) {
         <Card>
           <CardHeader
             title="Personal Information"
-            className="bg-[#f1f5f9] text-gray-800 font-medium"
+            className="bg-primary-color font-medium"
             action={
               <IconButton onClick={() => handleNavigate(vendorData?.id)}>
-                <Create id="edit" className="cursor-pointer text-gray-800" />
+                <Create id="edit" className="cursor-pointer text-white" />
               </IconButton>
             }
           />
