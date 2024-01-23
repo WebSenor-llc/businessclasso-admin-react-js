@@ -78,10 +78,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             label="Rate"
                             type="number"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                    // inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"
@@ -109,10 +109,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             label="Customer Commission"
                             type="number"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     // inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"
@@ -137,10 +137,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                    // inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             type="number"

@@ -320,10 +320,10 @@ function BasicInformation({
                   type="number"
                   variant="outlined"
                   InputProps={{
-                   inputProps: {
-                     min: 0,
-                     inputMode: "numeric",
-                   },
+                  //  inputProps: {
+                  //    min: 0,
+                  //    inputMode: "numeric",
+                  //  },
                    onKeyPress: handleKeyPress,
                   }}
                   onChange={(e) => {
@@ -351,10 +351,10 @@ function BasicInformation({
                   label="Customer Commission"
                   type="number"
                   InputProps={{
-                    inputProps: {
-                      min: 0,
-                      inputMode: "numeric",
-                    },
+                    // inputProps: {
+                    //   min: 0,
+                      // inputMode: "numeric",
+                    // },
                     onKeyPress: handleKeyPress,
                   }}
                   variant="outlined"

@@ -9,7 +9,7 @@ import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
-    id: "username",
+    id: "name",
     align: "left",
     disablePadding: false,
     label: "User Name",

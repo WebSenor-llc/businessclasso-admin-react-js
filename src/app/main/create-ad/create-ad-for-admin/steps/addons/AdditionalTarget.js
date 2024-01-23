@@ -141,10 +141,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         setValue("action_one.amount", total_amount);
                                     }}
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     value={value}
@@ -165,10 +165,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     value={value}
@@ -195,10 +195,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     disabled

@@ -6,11 +6,11 @@ import { Controller } from "react-hook-form";
 function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="mt-10">
             <div className="flex justify-between">
@@ -33,7 +33,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
             <div className="text-sm flex items-center gap-5 mt-2">
                 Set Share Target
                 <Tooltip title="Advertiser can set additional budget for the Sharing of their ads by end users to target additional viewers. This will be add-on budget and calculated in prepaid mode.">
-                    <InfoOutlinedIcon className=""/>
+                    <InfoOutlinedIcon className="" />
                 </Tooltip>
             </div>
             <div className="grid grid-cols-2">
@@ -62,7 +62,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                 setValue("share_ad.amount", newAmount);
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                 let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit')||1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + newAmount;
+                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + newAmount;
                                 setValue("total_budget", total_budget);
                             }}
                             error={errors?.share_ad?.qty || ""}
@@ -80,18 +80,18 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Rate"
                             type="number"
-                            // InputProps={{
-                            //     inputProps: {
-                            //         min: 0,
-                            //         inputMode: 'numeric',
-                            //     },
-                            //     onKeyPress: handleKeyPress,
-                            // }}
+                            InputProps={{
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
+                                onKeyPress: handleKeyPress,
+                            }}
                             variant="outlined"
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("share_ad.customer_commission", 0);
-                                setValue("share_ad.admin_fee", 0);
+                                setValue("share_ad.customer_commission", '');
+                                setValue("share_ad.admin_fee", '');
                                 const total_amount =
                                     Number(e.target.value) * Number(watch("share_ad.qty"));
                                 setValue("share_ad.amount", total_amount);
@@ -112,10 +112,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Customer Commission"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             type="number"
@@ -123,7 +123,13 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                setValue("share_ad.admin_fee", 0);
+                                if (Number(e.target.value) > Number(watch("share_ad.rate"))) {
+                                    setValue("share_ad.customer_commission", watch("share_ad.rate"))
+                                    setValue("share_ad.admin_fee", 0)
+                                } else {
+                                    const admin_fee = watch("share_ad.rate") - e.target.value
+                                    setValue("share_ad.admin_fee", admin_fee)
+                                }
                             }}
                             error={errors?.share_ad?.customer_commission || ""}
                             helperText={
@@ -144,10 +150,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             type="number"
                             variant="outlined"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             disabled
@@ -167,10 +173,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             className="mx-4 mt-8 mb-16"
                             label="Amount"
                             InputProps={{
-                                inputProps: {
-                                    min: 0,
-                                    inputMode: 'numeric',
-                                },
+                                // inputProps: {
+                                //     min: 0,
+                                //     inputMode: 'numeric',
+                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             type="number"

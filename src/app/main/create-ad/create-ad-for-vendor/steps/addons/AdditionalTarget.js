@@ -24,7 +24,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
             <div className="font-600 text-18 flex items-center gap-5">
                 Additional Target
                 <Tooltip title="Advertiser can target to either of the following i.e Visit  Website, Follow Youtube channel, Buy from Website or Install the apps. This will be add-on budget and calculated in prepaid mode. ">
-                    <InfoOutlinedIcon className="cursor-pointer"/>
+                    <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
                 <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={handleReset}>Reset</div>
             </div>
@@ -115,7 +115,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         setValue("action_one.amount", newAmount);
                                         const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                         let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit')||1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
                                         setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_one?.qty || ""}
@@ -134,10 +134,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Rate"
                                     type="number"
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
@@ -167,17 +167,23 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Customer Commission"
                                     type="number"
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
                                     value={value}
                                     onChange={(e) => {
                                         onChange(e.target.value);
-                                        setValue("action_one.admin_fee", 0);
+                                        if (Number(e.target.value) > Number(watch("action_one.rate"))) {
+                                            setValue("action_one.customer_commission", watch("action_one.rate"))
+                                            setValue("action_one.admin_fee", 0);
+                                        } else {
+                                            const admin_fee = watch("action_one.rate") - e.target.value
+                                            setValue("action_one.admin_fee", admin_fee)
+                                        }
                                     }}
                                     error={errors?.action_one?.customer_commission || ""}
                                     helperText={
@@ -197,10 +203,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     label="Admin Fee"
                                     type="number"
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
@@ -224,10 +230,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        inputProps: {
-                                            min: 0,
-                                            inputMode: 'numeric',
-                                        },
+                                        // inputProps: {
+                                        //     min: 0,
+                                        //     inputMode: 'numeric',
+                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     disabled

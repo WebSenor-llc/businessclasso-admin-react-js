@@ -188,6 +188,8 @@ export default function AdminUserForm(props) {
         setErrors({ ...errors, [e.target.value]: "Username is required." })
       } else if (!username_reg.test(e.target.value)) {
         setErrors({ ...errors, [e.target.name]: "Username can not contain space." })
+      } else {
+        setForm({ ...form, [e.target.name]: e.target.value })
       }
     } else if (
       (e.target.name === "password_confirmation" ||
@@ -353,7 +355,7 @@ export default function AdminUserForm(props) {
     }
     // _form.append('username', 'WS-Vimal');
 
-    if (valid) {
+    // if (valid) {
       if (user_id && user_id !== undefined) {
         _form.append("_method", "PUT");
         await apiService
@@ -383,12 +385,12 @@ export default function AdminUserForm(props) {
           })
           .finally(() => setLoading(false));
       }
-    } else {
-      setLoading(false);
-      store.dispatch(
-        showMessage({ message: "Please fill all the required fields" })
-      );
-    }
+    // } else {
+    //   setLoading(false);
+    //   store.dispatch(
+    //     showMessage({ message: "Please fill all the required fields" })
+    //   );
+    // }
   }
 
   return noDataFound ? (
@@ -473,17 +475,17 @@ export default function AdminUserForm(props) {
                     </div>
                     <div className="grid gap-10 lg:grid-cols-2">
                       {/* {!user_id && ( */}
-                        <TextFieldFormsy
-                          className="mx-4 mt-8 mb-16"
-                          type="text"
-                          name="username"
-                          label="Username"
-                          value={form?.username}
-                          variant="outlined"
-                          serverError={errors?.username}
-                          required
-                          onChange={handleChange}
-                        />
+                      <TextFieldFormsy
+                        className="mx-4 mt-8 mb-16"
+                        type="text"
+                        name="username"
+                        label="Username"
+                        value={form?.username}
+                        variant="outlined"
+                        serverError={errors?.username}
+                        required
+                        onChange={handleChange}
+                      />
                       {/* )} */}
                       <TextFieldFormsy
                         className="mx-4 mt-8 mb-16"
