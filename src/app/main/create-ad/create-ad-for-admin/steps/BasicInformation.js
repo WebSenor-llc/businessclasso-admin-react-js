@@ -378,31 +378,6 @@ function BasicInformation({
             />
 
             <Controller
-              name="admin_fee"
-              defaultValue=""
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  className="mx-4 mt-8 mb-16"
-                  label="Admin Fee"
-                  type="number"
-                  // InputProps={{
-                  //   inputProps: {
-                  //     min: 0,
-                  //     inputMode: "numeric",
-                  //   },
-                  //   onKeyPress: handleKeyPress,
-                  // }}
-                  disabled
-                  variant="outlined"
-                  error={errors?.admin_fee || ""}
-                  helperText={errors?.admin_fee?.message || ""}
-                />
-              )}
-            />
-
-            <Controller
               name="campaign_name"
               defaultValue=""
               control={control}

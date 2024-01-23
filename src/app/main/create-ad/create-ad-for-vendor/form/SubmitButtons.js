@@ -11,11 +11,11 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                         {watch("campaign_name") && (
                             <div className="flex items-center">
                                 <div className="block text-center">
-                                    <Typography className="text-md">
-                                        Campaign Name
-                                    </Typography>
                                     <Typography className=" ">
                                         <span className="font-600">{watch('campaign_name')}</span>
+                                    </Typography>
+                                    <Typography className="text-md">
+                                        Campaign Name
                                     </Typography>
                                 </div>
                             </div>
