@@ -319,13 +319,13 @@ function BasicInformation({
                   label="Ad Rate (Cost per view)"
                   type="number"
                   variant="outlined"
-                  //InputProps={{
-                  //  inputProps: {
-                  //    min: 0,
-                  //    inputMode: "numeric",
-                  //  },
-                  //  onKeyPress: handleKeyPress,
-                  //}}
+                  InputProps={{
+                   inputProps: {
+                     min: 0,
+                     inputMode: "numeric",
+                   },
+                   onKeyPress: handleKeyPress,
+                  }}
                   onChange={(e) => {
                     onChange(e.target.value);
                     setValue("customer_commission", '');
@@ -350,13 +350,13 @@ function BasicInformation({
                   className="mx-4 mt-8 mb-16"
                   label="Customer Commission"
                   type="number"
-                  // InputProps={{
-                  //   inputProps: {
-                  //     min: 0,
-                  //     inputMode: "numeric",
-                  //   },
-                  //   onKeyPress: handleKeyPress,
-                  // }}
+                  InputProps={{
+                    inputProps: {
+                      min: 0,
+                      inputMode: "numeric",
+                    },
+                    onKeyPress: handleKeyPress,
+                  }}
                   variant="outlined"
                   onChange={(e) => {
                     onChange(e.target.value);
