@@ -3,12 +3,14 @@ import { IconButton, Typography } from "@mui/material";
 import React, { useState } from "react";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
 import { reverseCalculate } from "src/utils/calculateGSTPrice";
+import apiService from "src/app/services/apiService/apiService";
 
 function Products({ user, setProducts, products, setValue, isSameState, isTaxRequired }) {
     const [priceErrors, setPriceErrors] = useState(Array(products?.length).fill(''));
     const [unitErrors, setUnitErrors] = useState(Array(products?.length).fill(''))
     const [cashbackErrors, setCashbackErrors] = useState(Array(products?.length).fill(''))
     const [taxErrors, setTaxErrors] = useState(Array(products?.length).fill(''))
+    const [productUpdating, setProductUpdating] = useState(false)
 
     function removeProduct(index) {
         const updated = products?.filter((item, key) => key != index && item)
@@ -149,9 +151,17 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
     function handleUnitChange(value, index) {
         const updatedProducts = [...products]
         const productToUpdate = updatedProducts?.[index]
-        productToUpdate.unit = value
-        setProducts(updatedProducts)
-        setValue("products", updatedProducts)
+        setProductUpdating(true)
+        const _payload = new FormData()
+        _payload.append("product_id", productToUpdate?.product?.id)
+        _payload.append("unit_id", value?.id)
+        apiService.productUnitUpdate(_payload).then(res => {
+            if (res?.code == 200) {
+                productToUpdate.unit = value
+                setProducts(updatedProducts)
+                setValue("products", updatedProducts)
+            }
+        }).catch(error => console.log(error)).finally(() => setProductUpdating(false))
     }
 
     function createUnit(value, index) {
@@ -293,14 +303,15 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                                             <React.Fragment>
                                                 <DropdownPagination
                                                     label={"Select Unit"}
-                                                    freeSolo
                                                     onChange={(event, item) => {
                                                         handleUnitChange(item, index)
                                                     }}
-                                                    onInputChange={(newInputValue) => {
-                                                        createUnit(newInputValue, index)
-                                                    }}
+                                                    // freeSolo
+                                                    // onInputChange={(newInputValue) => {
+                                                    //     createUnit(newInputValue, index)
+                                                    // }}
                                                     disablePortal
+                                                    disabled={Boolean(productUpdating)}
                                                     value={product?.unit}
                                                     filterOptions={(options) => options}
                                                     resource="unit"

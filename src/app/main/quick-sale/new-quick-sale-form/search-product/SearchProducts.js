@@ -209,16 +209,14 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
         setValue("amount", total)
     }
 
-    function onSubmit(data) {
-        setIsProductAdding(true)
+    function handleUnitUpdate(response, data) {
         const _payload = new FormData()
-        _payload.append("type", itemType)
-        _payload.append("name", data?.product?.label)
-        _payload.append("store_id", user?.data?.selected_store?.id)
-        apiService.createProduct(_payload).then(res => {
+        _payload.append("product_id", response?.id)
+        _payload.append("unit_id", data?.unit?.id)
+        apiService.productUnitUpdate(_payload).then(res => {
             if (res?.code == 200) {
                 let tempProducts = [...products]
-                let foundIndex = tempProducts?.findIndex(product => product?.product?.id == res?.data?.id);
+                let foundIndex = tempProducts?.findIndex(product => product?.product?.id == response?.id);
                 if (foundIndex !== -1) {
                     // Product with same ID found, update quantity and amount
                     tempProducts[foundIndex].qty += data?.qty;
@@ -234,7 +232,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                         purchase_price: 0,
                         item_type: itemType,
                         product: {
-                            id: res?.data?.id,
+                            id: response?.id,
                             label: data?.product?.label
                         },
                         isTaxEditable: true
@@ -256,6 +254,22 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 setValue("unit", { id: '', label: '' })
             }
         }).catch(error => console.log(error)).finally(() => setIsProductAdding(false))
+    }
+
+    function onSubmit(data) {
+        setIsProductAdding(true)
+        const _payload = new FormData()
+        _payload.append("type", itemType)
+        _payload.append("name", data?.product?.label)
+        _payload.append("store_id", user?.data?.selected_store?.id)
+        apiService.createProduct(_payload).then(res => {
+            if (res?.code == 200) {
+                handleUnitUpdate(res?.data, data)
+            }
+        }).catch(error => {
+            console.log(error)
+            setIsProductAdding(false)
+        })
     }
 
     return (

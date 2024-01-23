@@ -188,6 +188,7 @@ function AccountingSell() {
         _payload.append('ledger_type', selectedPayment == 'Cash' ? "Cash" : "Bank")
         _payload.append("remark", data?.remark)
         _payload.append('delivery_status', selectedDelivery)
+        _payload.append("supply_state", data?.state?.label)
         if (selectedCustomer?.store_id) {
             _payload.append("to_store_id", selectedCustomer?.store_id)
         }

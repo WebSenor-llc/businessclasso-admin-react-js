@@ -158,6 +158,7 @@ function NewQuickSaleForm() {
         _payload.append("sale_type", "quick_sale")
         _payload.append('ledger_type', data?.payment_method == 'Cash' ? "Cash" : "Bank")
         _payload.append("user_id", createdCustomer?.id || selectedCustomer?.id)
+        _payload.append("supply_state", data?.state?.label)
         if (selectedCustomer?.store_id) {
             _payload.append("to_store_id", selectedCustomer?.store_id)
         }
