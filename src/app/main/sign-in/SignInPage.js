@@ -153,7 +153,37 @@ useEffect(()=>{
               className="flex flex-col justify-center w-full mt-32"
               onSubmit={handleSubmit(onSubmit)}
             >
+             
               <Controller
+                name="email"
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    className="mb-24"
+                    label="Email"
+                    type="email"
+                    error={!!errors.email}
+                    helperText={errors?.email?.message}
+                    variant="outlined"
+                    required
+                    autoFocus
+                    fullWidth
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            edge="end"
+                          >
+                            <EmailIcon className="text-20" />
+                          </IconButton>
+                        </InputAdornment>
+                      )
+                    }}
+                  />
+                )}
+              />
+                <Controller
                 name="username"
                 control={control}
                 render={({ field }) => (
@@ -161,7 +191,7 @@ useEffect(()=>{
                     {...field}
                     className="mb-24"
                     label="Username"
-                    autoFocus
+                    
                     type="text"
                     onChange={(e) => {
                       field.onChange(e)
@@ -179,35 +209,6 @@ useEffect(()=>{
                             edge="end"
                           >
                             <PersonIcon className="text-20" />
-                          </IconButton>
-                        </InputAdornment>
-                      )
-                    }}
-                  />
-                )}
-              />
-
-              <Controller
-                name="email"
-                control={control}
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    className="mb-24"
-                    label="Email"
-                    type="email"
-                    error={!!errors.email}
-                    helperText={errors?.email?.message}
-                    variant="outlined"
-                    required
-                    fullWidth
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton
-                            edge="end"
-                          >
-                            <EmailIcon className="text-20" />
                           </IconButton>
                         </InputAdornment>
                       )
