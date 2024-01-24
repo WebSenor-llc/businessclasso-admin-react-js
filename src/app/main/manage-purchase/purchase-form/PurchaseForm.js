@@ -123,7 +123,7 @@ function PurchaseForm() {
                             per_product_price: Number(item?.qty) * Number(item?.price),
                             cashback_type: item?.cashback_type || 'Fixed',
                             fix_cashback_amount: item?.cashback,
-                            tax: { id: item?.tax || 0, label: item?.tax || 0 },
+                            tax: { id: item?.product?.tax || 0, label: item?.product?.tax || 0 },
                             unit_id: { id: item?.product?.unit?.id || '', label: item?.product?.unit?.name || '' },
                             tax_type: 'inclusive',
                             hsn_code: { id: item?.product?.hsn_code || '', label: item?.product?.hsn_code || '' },

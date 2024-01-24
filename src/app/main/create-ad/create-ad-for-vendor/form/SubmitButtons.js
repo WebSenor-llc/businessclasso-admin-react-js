@@ -5,7 +5,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
 
     return (
         <div className="grid sm:grid-cols-2">
-            <div className="grid sm:grid-cols-4 gap-2">
+            <div className="flex gap-28">
                 {watch("ad_type")?.id !== "" &&
                     <>
                         {watch("campaign_name") && (
@@ -33,7 +33,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                             </div>
                         )}
                         <div className="flex items-center">
-                            <div className="block text-center w-fit">
+                            <div className="block text-center">
 
                                 <Typography className="text-md">
                                     {parseFloat(watch("total_budget"))?.toFixed(2)}

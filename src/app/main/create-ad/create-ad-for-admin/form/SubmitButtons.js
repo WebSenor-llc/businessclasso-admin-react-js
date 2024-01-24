@@ -3,7 +3,7 @@ import { Button, Typography } from "@mui/material"
 function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
     return (
         <div className="grid sm:grid-cols-2">
-            <div className="grid sm:grid-cols-4 gap-2">
+            <div className="flex gap-28">
                 {watch("ad_type")?.id !== "" &&
                     <>
                         {watch("campaign_name") && (

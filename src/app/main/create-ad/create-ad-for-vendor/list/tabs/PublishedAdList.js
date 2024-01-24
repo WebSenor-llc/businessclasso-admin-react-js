@@ -163,6 +163,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 onGetTableData={onGetTableData}
                 resource={"advertisement?status=Publish&created_for=vendor"}
                 actionLength={2}
+                partnerPublishAd
                 viewRowData={
                     hasActionPermission("partner_advertisement_update", allPermissions) ? (
                         <React.Fragment>

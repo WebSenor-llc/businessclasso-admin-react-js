@@ -2695,10 +2695,11 @@ const [filterData,setFilterData]=useState({
                                                 <React.Fragment>
                                                   <TableCell
                                                     key={key}
-                                                    className="p-4 md:p-4 flex items-center gap-10 flex-wrap"
+                                                    className="p-4 md:p-4"
                                                     component="th"
                                                     scope="row"
                                                   >
+                                                    <div className="flex items-center gap-10">
                                                     {props.editAction && (
                                                       <slot onClick={() => onProps(n, 'edit')}>
                                                         {props.editAction}
@@ -2809,10 +2810,15 @@ const [filterData,setFilterData]=useState({
                                                       </Button>
                                                       </span>
                                                     )}
-
-                                                   
+                                                    </div>
                                                     
-                                                    
+                                                    {props?.partnerPublishAd && (
+                                                      (n?.remaining_budget < 1 && n?.postpaid_remaining_budget < 1) && (
+                                                        <Typography className="mt-5 text-center text-sm text-red-600">
+                                                            Ads has been paused now because budget is consumed.
+                                                        </Typography>
+                                                      )
+                                                    )}
                                                   </TableCell>
                                                 </React.Fragment>
                                               )}
