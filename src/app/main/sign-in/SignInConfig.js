@@ -34,6 +34,11 @@ const SignInConfig = {
       path: 'sign-in',
       element: <SignInPage />,
     },
+    {
+      permission: '',
+      path: '/super-admin/sign-in',
+      element: <SignInPage />,
+    },
   ],
 };
 

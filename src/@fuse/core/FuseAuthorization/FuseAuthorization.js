@@ -49,13 +49,13 @@ class FuseAuthorization extends Component {
     const { location, userRole } = this.props;
     const { pathname } = location;
     const redirectUrl = loginRedirectUrl || this.defaultLoginRedirectUrl;
-    console.log(pathname)
+    console.log(pathname,userRole)
     /*
         User is guest
         Redirect to Login Page
         */
     if (!userRole || userRole.length === 0) {
-      setTimeout(() => history.push('/sign-in'), 0);
+      setTimeout(() => history.push(sessionStorage.getItem('authPath')==='super-admin'?'/super-admin/sign-in':'/sign-in'), 0);
       loginRedirectUrl = pathname;
     } else {
       /*

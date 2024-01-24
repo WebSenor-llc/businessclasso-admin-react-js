@@ -6,12 +6,12 @@ import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import _ from "@lodash";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EmailIcon from '@mui/icons-material/Email';
 import { useDispatch } from "react-redux";
 import { CircularProgress, IconButton, InputAdornment } from "@mui/material";
@@ -51,6 +51,7 @@ const defaultValues = {
 function SignInPage() {
   const navigate = useNavigate()
   const dispatch = useDispatch();
+  const location=useLocation();
   const [loading, setLoading] = useState(false);
   const [loginAuth, setLoginAuth] = useState(true);
   const [error, setError] = useState("");
@@ -122,8 +123,17 @@ function SignInPage() {
     )
   }
  */
+useEffect(()=>{
+  if(location.pathname.includes('super-admin')){
+    localStorage.setItem('authPath','super-admin')
+    sessionStorage.setItem('authPath','super-admin')
+  }else{
+    localStorage.setItem('authPath','admin');
+    sessionStorage.setItem('authPath','admin')
+  }
+},[])
   return (
-    loginAuth ?
+    loginAuth&&location.pathname.includes('super-admin') ?
       <SignInAuthModal
         loginAuth={loginAuth}
         setLoginAuth={setLoginAuth}
