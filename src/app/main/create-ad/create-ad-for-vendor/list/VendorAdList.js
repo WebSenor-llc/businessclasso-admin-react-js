@@ -13,6 +13,8 @@ import { useNavigate } from "react-router-dom";
 import PausedAdList from "./tabs/PausedAdList";
 import StoppedAdList from "./tabs/StoppedAdList";
 import { useSelector } from "react-redux";
+import AppConfig from "src/utils/appConfig";
+import UnApprovedAdList from "./tabs/UnApprovedAdList";
 
 function VendorAdList() {
   const navigate = useNavigate();
@@ -23,6 +25,7 @@ function VendorAdList() {
   const [permission, setPermission] = useState(false);
   const [columns, setColumns] = useState([]);
   const [tableData, setTableData] = useState([]);
+  const userRole = localStorage.getItem(AppConfig.localRoleKey)
   const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   const checkPermission = (childData) => {
@@ -115,6 +118,9 @@ function VendorAdList() {
             <Tab className="h-64" label="Paused Ad" />
             <Tab className="h-64" label="Stopped Ad" />
             <Tab className="h-64" label="Unpublished Ad" />
+            {userRole == 'super-admin' && (
+              <Tab className="h-64" label="Unapproved Ad" />
+            )}
           </Tabs>
 
           <div className="px-6">
@@ -153,6 +159,10 @@ function VendorAdList() {
 
             {tabValue == 4 && (
               <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
+            )}
+
+            {tabValue == 5 && (
+              <UnApprovedAdList />
             )}
           </div>
         </div>

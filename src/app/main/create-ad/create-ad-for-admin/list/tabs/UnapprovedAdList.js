@@ -100,7 +100,6 @@ const cols = [
     },
 ];
 
-
 function UnapprovedAdList() {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
