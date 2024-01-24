@@ -170,7 +170,7 @@ function CommonListHeader(props) {
           <>
             {props.downloadPdf && (
               <Button
-                className="text-white primary-color "
+                className="text-white rounded-md primary-color "
                 variant="contained"
                 onClick={()=>handleDownloadPDF()}
               >
@@ -184,8 +184,9 @@ function CommonListHeader(props) {
             {props.download && (
               <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
                 <Button
-                  className="text-white primary-color "
-                  variant="contained"
+                  className="text-white rounded-md  "
+                  variant="outlined"
+                  style={{background:"#134697"}}
                 >
                   {t('EXPORTCSV')}
                 </Button>
@@ -197,7 +198,7 @@ function CommonListHeader(props) {
         {props.downloadExcel && (
           <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={excelData}>
             <Button
-              className="text-white primary-color "
+              className="text-white rounded-md primary-color "
               variant="contained"
             >
               {t("DOWNLOADREPORT")}
@@ -211,8 +212,8 @@ function CommonListHeader(props) {
             animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
           >
             <Button
-              className="primary-color"
-              variant="contained"
+              className="primary-color rounded-md"
+              variant="outlined"
               onClick={() => {
                 if (props.setOpenModal) {
                   props.setOpenModal(true);
@@ -232,7 +233,7 @@ function CommonListHeader(props) {
                 animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
               >
                 <Button
-                  className="primary-color"
+                  className="primary-color rounded-md"
                   component={Link}
                   to={props?.action}
                   variant="contained"
@@ -252,8 +253,8 @@ function CommonListHeader(props) {
             animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
           >
             <Button
-              className="primary-color"
-              variant="contained"
+              className="primary-color rounded-md"
+              variant="outlined"
               
               onClick={props?.popupAction}
               disabled={props?.disabled}

@@ -249,6 +249,7 @@ input:-webkit-autofill:active {
 .MuiButton-root{
     background-color:  #F96438 !important;
     color: white !important;
+    border-radius: .6rem;
 }
 
 
@@ -293,4 +294,16 @@ input:-webkit-autofill:active {
 .hover-border{
     /* border-color: #FFBE2C !important; */
     border-color: #134697 !important;
+}
+
+
+.MuiButton-contained{
+    background-color:  #134697  !important;
+    color: white;
+    border-radius: .6rem !important;
+}
+
+.MuiButton-contained:hover{
+    background-color:  #134697 !important;
+    color: white !important;
 }

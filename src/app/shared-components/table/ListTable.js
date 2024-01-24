@@ -1681,7 +1681,7 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className=" primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handleNotificationModalClose}
            
@@ -1690,7 +1690,7 @@ const [filterData,setFilterData]=useState({
           </Button>
           <Button
             onClick={handleNotificationModalSuccess}
-            className="primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             
           >
@@ -1723,7 +1723,7 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className=" primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handleModalClose}
            
@@ -1732,7 +1732,7 @@ const [filterData,setFilterData]=useState({
           </Button>
           <Button
             onClick={()=>{ if(promoterId?.id!==''){downloadQR()}}}
-            className="primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             
             disabled={loading}
@@ -1758,7 +1758,7 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className=" primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={()=>setDeleteRowModal(false)}
            
@@ -1767,7 +1767,7 @@ const [filterData,setFilterData]=useState({
           </Button>
           <Button
             onClick={()=>{ deleteRowData()}}
-            className="primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             
             disabled={loading}
@@ -1855,7 +1855,7 @@ const [filterData,setFilterData]=useState({
         </DialogContent>
         <DialogActions>
           <Button
-            className=" primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handlePdfModalClose}
            
@@ -1865,7 +1865,7 @@ const [filterData,setFilterData]=useState({
           <Button
             disabled={hideExport}
             onClick={() => generatePdf(pdfCols, pdfData)}
-            className="primary-color normal-case whitespace-no-wrap"
+            className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             
           >
@@ -1906,7 +1906,7 @@ const [filterData,setFilterData]=useState({
                   </Formsy>
                   <div className='flex gap-14 ml-14 mt-10'>
                   <Button
-                        className="primary-color h-32 mx-4  normal-case whitespace-no-wrap"
+                        className="rounded-md primary-color h-32 mx-4  normal-case whitespace-no-wrap"
                         variant="contained"
                         
                         onClick={() => handleApplyFilter('apply')}
@@ -1915,7 +1915,7 @@ const [filterData,setFilterData]=useState({
                         Apply
                       </Button>
                       <Button
-                        className="h-32 mx-4  text-white normal-case whitespace-no-wrap bg-gray-900 hover:bg-gray-900 hover:text-white"
+                        className="h-32 mx-4 rounded-md  text-white normal-case whitespace-no-wrap bg-gray-900 hover:bg-gray-900 hover:text-white"
                         variant="contained"
                         onClick={() => {handleApplyFilter('clear');setFilterData({from_id:"",to_id:""})}}
                         value="legacy"
@@ -1944,7 +1944,7 @@ const [filterData,setFilterData]=useState({
                       {!isShowFilter && (
                         <React.Fragment>
                           <Button
-                            className="primary-color float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
+                            className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
                             
                             onClick={() => showFilter(true)}
@@ -1957,7 +1957,7 @@ const [filterData,setFilterData]=useState({
                       {isShowFilter && (
                         <React.Fragment>
                           <Button
-                            className="primary-color float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
+                            className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
                             
                             onClick={() => showFilter(false)}
@@ -1976,7 +1976,7 @@ const [filterData,setFilterData]=useState({
                   {!isShowCharges && (
                     <React.Fragment>
                       <Button
-                        className="primary-color float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="outlined"
                         
                         onClick={() => showCharges(true)}
@@ -1989,7 +1989,7 @@ const [filterData,setFilterData]=useState({
                   {isShowCharges && (
                     <React.Fragment>
                       <Button
-                        className="primary-color float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="outlined"
                         
                         onClick={() => showCharges(false)}
@@ -2012,7 +2012,7 @@ const [filterData,setFilterData]=useState({
                   {data?.data?.length > 0 && (
                     <React.Fragment>
                       <Button
-                        className="primary-color float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color rounded-md float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="contained"
                         
                         disabled={showProgressBar}
@@ -2042,7 +2042,7 @@ const [filterData,setFilterData]=useState({
                   {data?.data?.length > 0 && (
                     <React.Fragment>
                       <Button
-                        className="primary-color float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
+                        className="primary-color rounded-md float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="contained"
                        
                         disabled={showProgressBar}
@@ -2695,7 +2695,7 @@ const [filterData,setFilterData]=useState({
                                                 <React.Fragment>
                                                   <TableCell
                                                     key={key}
-                                                    className="p-4 md:p-4 flex items-center gap-10 flex-wrap"
+                                                    className="p-4  flex items-center md:py-16 gap-10 flex-wrap"
                                                     component="th"
                                                     scope="row"
                                                   >
@@ -2802,7 +2802,7 @@ const [filterData,setFilterData]=useState({
                                                       <span className="ml-3">
                                                       <Button
                                                           size="small"
-                                                          className='bg-red-500 text-white'
+                                                          className='bg-red-500 rounded-md text-white'
                                                           onClick={() =>{setRowData(n);setDeleteRowModal(true)}}
                                                       >
                                                           Delete
