@@ -118,8 +118,11 @@ function ProductForm() {
     const _form = new FormData();
     _form.append('store_id', user?.data?.selected_store?.id)
     _form.append("type", "Product")
-    _form.append('is_barcode', isBarcode ? 1 : 0)
+    _form.append('is_barcode', (data?.barcode_no || isBarcode) ? 1 : 0)
     _form.append("status", "Active")
+    if(data?.barcode_no){
+      _form.append("barcode_no", data?.barcode_no)
+    }
     productImages?.map((item, index) => {
       if (!item?.primary_key) {
         _form.append(`image[${index}]`, item?.url)

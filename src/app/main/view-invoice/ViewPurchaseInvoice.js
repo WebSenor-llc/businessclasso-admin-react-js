@@ -22,11 +22,11 @@ function ViewPurchaseInvoice() {
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
                     const price = calculateInclusivePrice(product?.purchase_price, product?.tax)
-                    subTotal = product?.qty * price
+                    subTotal = product?.qty_stock * price
                     total += subTotal
                 } else {
                     const price = calculateExclusivePrice(product?.purchase_price, product?.tax)
-                    subTotal = product?.qty * price
+                    subTotal = product?.qty_stock * price
                     total += subTotal
                 }
             })
@@ -81,10 +81,10 @@ function ViewPurchaseInvoice() {
                                         let subTotal = 0
                                         if (product?.tax_type == 'inclusive') {
                                             const price = calculateInclusivePrice(product?.purchase_price, product?.tax)
-                                            subTotal = product?.qty * price
+                                            subTotal = product?.qty_stock * price
                                         } else {
                                             const price = calculateExclusivePrice(product?.purchase_price, product?.tax)
-                                            subTotal = product?.qty * price
+                                            subTotal = product?.qty_stock * price
                                         }
 
                                         return (
@@ -98,7 +98,7 @@ function ViewPurchaseInvoice() {
                                                     {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.purchase_price))?.toFixed(2)}
                                                 </TableCell>
                                                 <TableCell align="center">
-                                                    {product?.qty}
+                                                    {product?.qty_stock}
                                                 </TableCell>
                                                 <TableCell align="center">
                                                     {product?.tax}(%)
