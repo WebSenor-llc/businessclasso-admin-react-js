@@ -16,6 +16,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();
   const { userConfig } = store.getState()
   const { user } = useSelector((state) => state?.auth);
+  const userRole = localStorage.getItem(AppConfig.localRoleKey)
   const [paymentMethod, setPaymentMethod] = useState("wallet");
   const [paymentMethods, setPaymentMethods] = useState([])
   const [loading, setLoading] = useState(false);
@@ -112,12 +113,21 @@ function PaymentDialog({ show, setShow, data, watch }) {
     apiService.orderComplete(order_complete_payload).then((complete_res) => {
       if (complete_res?.code == 200) {
         setLoading(false);
-        store.dispatch(
-          showMessage({
-            message: complete_res?.message,
-            variant: "success",
-          })
-        );
+        if (userRole != 'super-admin' && (watch('action_one.type') == 'visit_website' || watch('action_one.type') == 'buy_now') && watch('action_one.link')) {
+          store.dispatch(
+            showMessage({
+              message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+              variant: "success",
+            })
+          );
+        } else {
+          store.dispatch(
+            showMessage({
+              message: complete_res?.message,
+              variant: "success",
+            })
+          );
+        }
         navigate("/apps/advertisement/admin/list");
       }
     }).catch((error) => {

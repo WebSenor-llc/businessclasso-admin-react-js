@@ -1,8 +1,11 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip } from "@mui/material";
+import { Button, FormControl, FormControlLabel, Typography, Radio, RadioGroup, TextField, Tooltip } from "@mui/material";
 import { Controller } from "react-hook-form";
+import AppConfig from 'src/utils/appConfig';
 
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
+    const userRole = localStorage.getItem(AppConfig.localRoleKey)
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
@@ -207,28 +210,37 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 />
                             )}
                         />
-                        <Controller
-                            name="action_one.link"
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    className="mx-4 mt-8 mb-16"
-                                    label={
-                                        watch("action_one.type") === "install_app"
-                                            ? "Add Android Link"
-                                            : watch("action_one.type") === "subscribe"
-                                                ? "https://www.youtube.com/....."
-                                                : "Add Link"
-                                    }
-                                    type="text"
-                                    variant="outlined"
-                                    error={errors?.action_one?.link || ""}
-                                    helperText={errors?.action_one?.link?.message || ""}
-                                />
+
+                        <div className="mx-4 mt-8 mb-16">
+                            <Controller
+                                name="action_one.link"
+                                defaultValue=""
+                                control={control}
+                                render={({ field }) => (
+                                    <TextField
+                                        {...field}
+                                        className='w-full'
+                                        label={
+                                            watch("action_one.type") === "install_app"
+                                                ? "Add Android Link"
+                                                : watch("action_one.type") === "subscribe"
+                                                    ? "https://www.youtube.com/....."
+                                                    : "Add Link"
+                                        }
+                                        type="text"
+                                        variant="outlined"
+                                        error={errors?.action_one?.link || ""}
+                                        helperText={errors?.action_one?.link?.message || ""}
+                                    />
+                                )}
+                            />
+                            {userRole != 'super-admin' && (watch("action_one.type") == 'buy_now' || watch("action_one.type") == 'visit_website') && watch("action_one.link") != '' && (
+                                <Typography className="text-sm mt-5 font-medium">
+                                    Links will be submitted to admin for approval and will take at least 24 hours.
+                                </Typography>
                             )}
-                        />
+                        </div>
+
                         {watch("action_one.type") && watch("action_one.type") === "install_app" && <Controller
                             name="action_one.link_two"
                             defaultValue=""

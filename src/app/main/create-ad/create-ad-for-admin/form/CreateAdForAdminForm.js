@@ -21,6 +21,7 @@ import handleGetValues from "./handleGetValues";
 import handleSetSubmit from "./handleSetSubmit";
 import setAudienceQueries from "./setAudienceQueries";
 import PaymentDialog from "../steps/PaymentDialog";
+import AppConfig from "src/utils/appConfig";
 
 const steps = [
   "Basic Information",
@@ -46,6 +47,7 @@ const meta_options = [
 function CreateAdForAdmin() {
   const navigate = useNavigate();
   const { admin_ad_id } = useParams();
+  const userRole = localStorage.getItem(AppConfig.localRoleKey)
   const [loading, setLoading] = useState(false);
   const [noDataFound, setNoDataFound] = useState(false);
   const [adStatus, setAdStatus] = useState(null);
@@ -246,13 +248,22 @@ function CreateAdForAdmin() {
           .createAdvertisement(_form)
           .then((res) => {
             if (res?.code == 200) {
-              store.dispatch(
-                showMessage({ message: res?.message, variant: "success" })
-              );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
                 navigate("/apps/advertisement/admin/list");
+                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type=='buy_now') && data?.action_one?.link) {
+                  store.dispatch(
+                    showMessage({
+                      message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+                      variant: "success"
+                    })
+                  );
+                } else {
+                  store.dispatch(
+                    showMessage({ message: res?.message, variant: "success" })
+                  );
+                }
               } else {
                 setShowPaymentModal(true)
               }
@@ -273,6 +284,18 @@ function CreateAdForAdmin() {
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
                 navigate("/apps/advertisement/admin/list");
+                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type=='buy_now') && data?.action_one?.link) {
+                  store.dispatch(
+                    showMessage({
+                      message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+                      variant: "success"
+                    })
+                  );
+                } else {
+                  store.dispatch(
+                    showMessage({ message: res?.message, variant: "success" })
+                  );
+                }
               } else {
                 setShowPaymentModal(true)
               }

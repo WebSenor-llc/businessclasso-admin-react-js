@@ -13,6 +13,7 @@ import PublishedAdList from "./tabs/PublishedAdList";
 import StoppedAdList from "./tabs/StoppedAdList";
 import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import UnapprovedAdList from "./tabs/UnapprovedAdList";
+import AppConfig from "src/utils/appConfig";
 
 function AdminAdList() {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ function AdminAdList() {
   const [permission, setPermission] = useState(false);
   const [columns, setColumns] = useState([]);
   const [tableData, setTableData] = useState([]);
+  const userRole = localStorage.getItem(AppConfig.localRoleKey)
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -113,8 +115,10 @@ function AdminAdList() {
             <Tab className="h-64" label="Draft Ad" />
             <Tab className="h-64" label="Paused Ad" />
             <Tab className="h-64" label="Stopped Ad" />
-            <Tab className="h-64" label="Unapproved Ad" />
             <Tab className="h-64" label="Unpublished Ad" />
+            {userRole == 'super-admin' && (
+              <Tab className="h-64" label="Unapproved Ad" />
+            )}
           </Tabs>
           <div className="px-6">
             {tabValue == 0 && (
@@ -151,11 +155,11 @@ function AdminAdList() {
             )}
 
             {tabValue == 4 && (
-              <UnapprovedAdList />
+              <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
             )}
 
             {tabValue == 5 && (
-              <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
+              <UnapprovedAdList />
             )}
           </div>
         </div>

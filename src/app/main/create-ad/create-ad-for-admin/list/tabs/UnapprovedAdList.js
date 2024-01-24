@@ -4,6 +4,7 @@ import { Button, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import store from "app/store/index";
 import apiService from "src/app/services/apiService/apiService";
+import { showMessage } from "app/store/fuse/messageSlice";
 
 const cols = [
     {
@@ -121,10 +122,10 @@ function UnapprovedAdList() {
         setShowModal(true)
     }
 
-    function handlSubmit() {
+    function handlSubmit(status) {
         setLoading(true)
         const _payload = new FormData()
-        _payload.append('status', "Approved")
+        _payload.append('status', status)
         _payload.append('id', modalData?.id)
         apiService.updateAdStatus(_payload).then(res => {
             if (res?.code == 200) {
@@ -174,7 +175,8 @@ function UnapprovedAdList() {
                             <Button
                                 size="small"
                                 variant="contained"
-                                onClick={() => setShowModal(false)}
+                                disabled={Boolean(loading)}
+                                onClick={() => handlSubmit("Unapproved")}
                             >
                                 Reject
                             </Button>
@@ -182,8 +184,8 @@ function UnapprovedAdList() {
                                 size="small"
                                 variant="contained"
                                 className="primary-color"
-                                onClick={handlSubmit}
                                 disabled={Boolean(loading)}
+                                onClick={() => handlSubmit("Approved")}
                             >
                                 Approve
                             </Button>
