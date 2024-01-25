@@ -16,6 +16,7 @@ import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
 import FuseInformation from "src/app/common/information/FuseInformation";
+import ProductImages from "./ProductImages";
 
 const defaultValues = {
   product_id: "",
@@ -33,7 +34,6 @@ function ProductForm() {
   const [productData, setProductData] = useState(null)
   const [noDataFound, setNoDataFound] = useState(false);
   const [productImages, setProductImages] = useState([]);
-  const [isImageDeleting, setIsImageDeleting] = useState(false)
   const [productsLoading, setProductsLoading] = useState(false)
   const [debounceTime, setDebounceTime] = useState(null)
   const [isProductSearched, setIsProductSearched] = useState(false)
@@ -78,40 +78,6 @@ function ProductForm() {
       setValue("product_id", product_id);
     }
   }, [])
-
-  const handleFileChange = (e) => {
-    if (e.target.files[0]) {
-      const file = e.target.files[0]
-      const temp = [...productImages]
-      if (productImages.length < 5) {
-        temp.push({ url: file, primary_key: '' })
-        setProductImages(temp)
-        setValue("productImages", temp)
-      } else {
-        store.dispatch(
-          showMessage({ message: "You can upload maximum 5 images of product", variant: 'error' })
-        )
-      }
-    }
-  };
-
-  const handleRemoveImage = (item, index) => {
-    if (!item?.primary_key) {
-      const updated = productImages.filter((element, key) => index != key && element)
-      setProductImages(updated)
-    } else {
-      setIsImageDeleting(true)
-      apiService.deleteProductImage(item?.primary_key).then(res => {
-        if (res?.code == 200) {
-          const updated = productImages.filter((element, key) => index != key && element)
-          setProductImages(updated)
-          store.dispatch(
-            showMessage({ message: res?.message, variant: 'success' })
-          )
-        }
-      }).catch(error => console.log(error)).finally(() => setIsImageDeleting(false))
-    }
-  }
 
   const onSubmit = (data) => {
     setLoading(true);
@@ -165,7 +131,7 @@ function ProductForm() {
         .catch((error) => {
           console.log(error);
         })
-        .finally(() => setIsImageDeleting(false));
+        .finally(() => setLoading(false));
     }
   };
 
@@ -239,86 +205,12 @@ function ProductForm() {
             <FuseLoading />
           ) : (
             <div className="p-16 sm:p-24">
-              {productImages?.length == 0 && (
-                <Box
-                  sx={{
-                    backgroundColor: (theme) =>
-                      theme.palette.mode === "light"
-                        ? lighten(theme.palette.background.default, 0.4)
-                        : lighten(theme.palette.background.default, 0.02),
-                  }}
-                  component="label"
-                  htmlFor="button-file"
-                  className="productImageUpload flex items-center justify-center relative 
-                  min-w-128 w-128 h-128 rounded-16 mx-12 overflow-hidden cursor-pointer 
-                  shadow hover:shadow-lg"
-                >
-                  <input
-                    accept={"image/*"}
-                    className="hidden"
-                    id="button-file"
-                    type="file"
-                    onChange={handleFileChange}
-                  />
-
-                  <FuseSvgIcon size={32} color="action">
-                    heroicons-outline:upload
-                  </FuseSvgIcon>
-                </Box>
-              )}
-
-              <div className="flex items-center gap-10 flex-wrap">
-                {productImages?.map((item, index) => (
-                  <div key={index}>
-                    <img
-                      src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
-                      className="h-[160px] w-[160px] object-cover rounded-md ml-4"
-                    />
-
-                    <Button
-                      color="secondary"
-                      disabled={isImageDeleting}
-                      onClick={() => handleRemoveImage(item, index)}
-                    >
-                      Remove
-                    </Button>
-                  </div>
-                ))}
-
-                {productImages?.length > 0 && productImages?.length < 5 && (
-                  <Box
-                    sx={{
-                      backgroundColor: (theme) =>
-                        theme.palette.mode === "light"
-                          ? lighten(theme.palette.background.default, 0.4)
-                          : lighten(theme.palette.background.default, 0.02),
-                    }}
-                    component="label"
-                    htmlFor="button-file"
-                    className="productImageUpload flex items-center justify-center relative 
-                    rounded-16 overflow-hidden cursor-pointer shadow hover:shadow-lg"
-                  >
-                    <input
-                      accept="image/*"
-                      className="hidden"
-                      id="button-file"
-                      type="file"
-                      onChange={handleFileChange}
-                    />
-
-                    <Typography className="p-10 font-medium">
-                      + Add
-                    </Typography>
-                  </Box>
-                )}
-              </div>
-              {productImages?.length == 0 && errors?.productImages && (
-                <FormHelperText className="text-red-600"> {errors?.productImages?.message} </FormHelperText>
-              )}
-
-              <div className="mt-10">
-                <FuseInformation content={"You can upload upto 5 images of product."} />
-              </div>
+              <ProductImages
+                errors={errors}
+                setValue={setValue}
+                productImages={productImages}
+                setProductImages={setProductImages}
+              />
 
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
                 <Controller

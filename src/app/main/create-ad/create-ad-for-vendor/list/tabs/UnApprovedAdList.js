@@ -135,7 +135,7 @@ function UnApprovedAdList() {
                 isCheckbox={false}
                 cols={cols}
                 onGetTableData={onGetTableData}
-                resource={"advertisement-list?verification_status=Unapproved&created_for=vendor"}
+                resource={"advertisement?verification_status=Unapproved&created_for=vendor"}
                 actionLength={2}
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
