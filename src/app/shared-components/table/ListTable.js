@@ -112,6 +112,7 @@ const [filterData,setFilterData]=useState({
   const [showPdfAction, setPdfAction] = useState(false);
   const [showNotificationAction, setNotificationAction] = useState(false);
   const [deletableRow, setDeletableRow] = useState(true);
+  const [notificationSending, setNotificationSending] = useState(false)
   let myTabelRef = useRef();
   const { form, handleChange, setForm } = useForm({});
   const [data, setData] = useState([]);
@@ -717,6 +718,7 @@ const [filterData,setFilterData]=useState({
       title: '',
       message: '',
     });
+    setNotificationImg(null)
     setNotificationModal(false);
   };
 
@@ -835,23 +837,22 @@ const [filterData,setFilterData]=useState({
   };
 
   const handleNotificationModalSuccess = async () => {
-    // setLoading(true);
+    setNotificationSending(true)
     let _form = new FormData();
     _form.append('title', form?.title ?? "");
     _form.append('message', form?.message ?? "");
     selected?.map((item, index)=>{
       _form.append(`ids[${index}]`, item);
     })
-    _form.append('image_url', notificationImg ?? "");
-
+    if(notificationImg){
+      _form.append('image_url', notificationImg ?? "");
+    }
     await ApiService.sendNotifications(_form).then((response)=>{
+      handleNotificationModalClose()
       store.dispatch(showMessage({message: response?.data?.message, variant: "success"}));
     }).catch((error)=>{
-      
-      store.dispatch(showMessage({message: "Notification not sent.", variant: "error"}));
-    }).finally(()=>{
-      setNotificationModal(false);
-    })
+      console.log(error)
+    }).finally(()=> setNotificationSending(false))
   };
 
   function hasActionPermission(permission, permissions) {
@@ -1084,6 +1085,7 @@ const [filterData,setFilterData]=useState({
 
   const pushNotification = () => {
     setNotificationModal(true);
+    closeSelectedProductsMenu()
   };
 
   const generatePdf = (cols, data) => {
@@ -1671,11 +1673,26 @@ const [filterData,setFilterData]=useState({
                   type="file"
                   onChange={handleFileChange}
                 />
+                <div className="text-center">
                 <FuseSvgIcon size={32} color="action">
                   heroicons-outline:upload
                 </FuseSvgIcon>
+                <Typography className="text-sm mt-2"> Upload Image </Typography>
+                </div>
               </Box> : 
-              <img src={URL.createObjectURL(notificationImg)} alt="notification Image" className='w-auto h-[150px]' />}
+              (
+                <div>
+                  <img src={URL.createObjectURL(notificationImg)} alt="notification Image" className='w-auto h-[150px]' />
+                  
+                  <Button
+                   size="small" 
+                   className="mt-5" 
+                   onClick={() => setNotificationImg(null)}
+                  >
+                    Remove
+                  </Button>
+                </div>
+              )}
             </div>
           </Formsy>
         </DialogContent>
@@ -1692,9 +1709,9 @@ const [filterData,setFilterData]=useState({
             onClick={handleNotificationModalSuccess}
             className="primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            
+            disabled={(!form?.title && !form?.message || notificationSending) ? true : false}
           >
-            Send
+            {notificationSending ? "Please wait" : "Send"}
           </Button>
         </DialogActions>
       </Dialog>
