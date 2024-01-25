@@ -71,7 +71,10 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                         className="primary-color"
                         type="submit"
                         disabled={
-                            (activeStep == 1 && watch("viewers") == 0) ? true : false
+                            (
+                                (activeStep == 1 && watch("viewers") == 0) ||
+                                (activeStep == 2 && (watch("link_one_error") || watch("link_two_error") || watch("link_three_error")))
+                            ) ? true : false
                         }
                     >
                         Next

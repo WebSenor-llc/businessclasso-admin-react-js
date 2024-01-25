@@ -2,8 +2,12 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip } from "@mui/material";
 import dayjs from 'dayjs';
 import { Controller } from "react-hook-form";
+import { useState } from 'react';
+import { android_link_reg, youtube_link_reg } from 'src/utils/regex';
 
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
+    const [linkError, setLinkError] = useState(null)
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
@@ -17,6 +21,26 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         setValue("action_one.link", "")
         setValue("action_one.link_two", "")
         setValue("action_one.customer_commission", "")
+    }
+
+    function handleLinkChange(value) {
+        const type = watch("action_one.type")
+        if (!value) {
+            setLinkError(null)
+            setValue("link_one_error", false)
+        } else if (type == 'install_app' && !android_link_reg.test(value)) {
+            setLinkError("Invalid link.")
+            setValue("link_one_error", true)
+        } else if ((type == 'visit_website' || type == 'buy_now') && value?.toLowerCase()?.includes("www.businessclasso.com")) {
+            setLinkError("This is a registered title. You can't use it.")
+            setValue("link_one_error", true)
+        } else if (type == 'subscribe' && !youtube_link_reg.test(value)) {
+            setLinkError("Invalid link.")
+            setValue("link_one_error", true)
+        } else {
+            setLinkError(null)
+            setValue("link_one_error", false)
+        }
     }
 
     return (
@@ -249,6 +273,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                             render={({ field }) => (
                                 <TextField
                                     {...field}
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleLinkChange(e.target.value)
+                                    }}
                                     className="mx-4 mt-8 mb-16"
                                     label={
                                         watch("action_one.type") === "install_app"
@@ -259,8 +287,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                     }
                                     type="text"
                                     variant="outlined"
-                                    error={errors?.action_one?.link || ""}
-                                    helperText={errors?.action_one?.link?.message || ""}
+                                    // error={errors?.action_one?.link || ""}
+                                        // helperText={errors?.action_one?.link?.message || ""}
+                                        error={Boolean(linkError)}
+                                        helperText={linkError || ""}
                                 />
                             )}
                         />

@@ -1,9 +1,15 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
 import { Controller } from "react-hook-form";
-
+import { facebook_link_reg, instagram_link_reg, linkedin_link_reg, twitter_link_reg } from 'src/utils/regex';
+import { useState } from 'react';
+import AppConfig from 'src/utils/appConfig';
 
 function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
+    const userRole = localStorage.getItem(AppConfig.localRoleKey)
+    const [linkTwoError, setLinkTwoError] = useState(null)
+    const [linkThreeError, setLinkThreeError] = useState(null)
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
@@ -17,6 +23,66 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
         setValue(`action_${type}.link`, "")
         setValue(`action_${type}.link_two`, "")
         setValue(`action_${type}.customer_commission`, "")
+    }
+
+    function handleLinkTwoChange(value) {
+        const type = watch("action_two.type")
+        if (!value) {
+            setLinkTwoError(null)
+            setValue("link_two_error", false)
+        } else if (type == 'follow_twitter') {
+            if (!twitter_link_reg.test(value)) {
+                setLinkTwoError("Input should always start with 'https://twitter.com/'")
+                setValue("link_two_error", true)
+            } else if (value?.toLowerCase()?.includes("https://twitter.com/business_Classo") && userRole != 'super-admin') {
+                setLinkTwoError("This is a registered title. You can't use it.")
+                setValue("link_two_error", true)
+            } else {
+                setLinkTwoError(null)
+                setValue("link_two_error", false)
+            }
+        } else if (type == "linkedin") {
+            if (!linkedin_link_reg.test(value)) {
+                setLinkTwoError("Input should always start with 'https://in.linkedin.com/'")
+                setValue("link_two_error", true)
+            } else if (value?.toLowerCase()?.includes("https://www.linkedin.com/company/101124123/admin/feed/posts/") && userRole != 'super-admin') {
+                setLinkTwoError("This is a registered title. You can't use it.")
+                setValue("link_two_error", true)
+            } else {
+                setLinkTwoError(null)
+                setValue("link_two_error", false)
+            }
+        }
+    }
+
+    function handleLinkThreeChange(value) {
+        const type = watch("action_three.type")
+        if (!value) {
+            setLinkThreeError(null)
+            setValue("link_three_error", false)
+        } else if (type == 'follow_insta') {
+            if (!instagram_link_reg.test(value)) {
+                setLinkThreeError("Input should always start with 'https://www.instagram.com/'")
+                setValue("link_three_error", true)
+            } else if (value?.toLowerCase()?.includes("https://www.instagram.com/businessclasso/") && userRole != 'super-admin') {
+                setLinkThreeError("This is a registered title. You can't use it.")
+                setValue("link_three_error", true)
+            } else {
+                setLinkThreeError(null)
+                setValue("link_three_error", false)
+            }
+        } else if (type == "follow_fb") {
+            if (!facebook_link_reg.test(value)) {
+                setLinkThreeError("Input should always start with 'https://www.facebook.com/'")
+                setValue("link_three_error", true)
+            } else if (value?.toLowerCase()?.includes('https://www.facebook.com/people/Business-Classo/61554423405576/') && userRole != 'super-admin') {
+                setLinkThreeError("This is a registered title. You can't use it.")
+                setValue("link_three_error", true)
+            } else {
+                setLinkThreeError(null)
+                setValue("link_three_error", false)
+            }
+        }
     }
 
     return (
@@ -248,12 +314,18 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             render={({ field }) => (
                                 <TextField
                                     {...field}
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleLinkTwoChange(e.target.value)
+                                    }}
                                     className="mx-4 mt-8 mb-16"
                                     label={watch("action_two.type") == "follow_twitter" ? "https://twitter.com/" : "https://in.linkedin.com/in/profilePage"}
                                     type="text"
                                     variant="outlined"
-                                    error={errors?.action_two?.link || ""}
-                                    helperText={errors?.action_two?.link?.message || ""}
+                                    // error={errors?.action_two?.link || ""}
+                                    // helperText={errors?.action_two?.link?.message || ""}
+                                    error={Boolean(linkTwoError)}
+                                    helperText={linkTwoError}
                                 />
                             )}
                         />
@@ -380,7 +452,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 />
                             )}
                         />
-                        
+
                         <Controller
                             name="action_three.amount"
                             defaultValue=""
@@ -413,12 +485,18 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             render={({ field }) => (
                                 <TextField
                                     {...field}
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleLinkThreeChange(e.target.value)
+                                    }}
                                     className="mx-4 mt-8 mb-16"
                                     label={watch("action_three.type") == "follow_fb" ? "https://www.facebook.com/" : "https://www.instagram.com/"}
                                     type="text"
                                     variant="outlined"
-                                    error={errors?.action_three?.link || ""}
-                                    helperText={errors?.action_three?.link?.message || ""}
+                                    // error={errors?.action_three?.link || ""}
+                                    // helperText={errors?.action_three?.link?.message || ""}
+                                    error={Boolean(linkThreeError)}
+                                    helperText={linkThreeError}
                                 />
                             )}
                         />

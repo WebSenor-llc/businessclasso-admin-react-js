@@ -2,9 +2,13 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
 import dayjs from 'dayjs';
 import { Controller } from "react-hook-form";
-
+import { facebook_link_reg, instagram_link_reg, linkedin_link_reg, twitter_link_reg } from 'src/utils/regex';
+import { useState } from 'react';
 
 function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
+    const [linkTwoError, setLinkTwoError] = useState(null)
+    const [linkThreeError, setLinkThreeError] = useState(null)
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
@@ -18,6 +22,66 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
         setValue(`action_${type}.link`, "")
         setValue(`action_${type}.link_two`, "")
         setValue(`action_${type}.customer_commission`, "")
+    }
+
+    function handleLinkTwoChange(value) {
+        const type = watch("action_two.type")
+        if (!value) {
+            setLinkTwoError(null)
+            setValue("link_two_error", false)
+        } else if (type == 'follow_twitter') {
+            if (!twitter_link_reg.test(value)) {
+                setLinkTwoError("Input should always start with 'https://twitter.com/'")
+                setValue("link_two_error", true)
+            } else if (value?.toLowerCase()?.includes("https://twitter.com/business_Classo")) {
+                setLinkTwoError("This is a registered title. You can't use it.")
+                setValue("link_two_error", true)
+            } else {
+                setLinkTwoError(null)
+                setValue("link_two_error", false)
+            }
+        } else if (type == "linkedin") {
+            if (!linkedin_link_reg.test(value)) {
+                setLinkTwoError("Input should always start with 'https://in.linkedin.com/'")
+                setValue("link_two_error", true)
+            } else if (value?.toLowerCase()?.includes("https://www.linkedin.com/company/101124123/admin/feed/posts/")) {
+                setLinkTwoError("This is a registered title. You can't use it.")
+                setValue("link_two_error", true)
+            } else {
+                setLinkTwoError(null)
+                setValue("link_two_error", false)
+            }
+        }
+    }
+
+    function handleLinkThreeChange(value) {
+        const type = watch("action_three.type")
+        if (!value) {
+            setLinkThreeError(null)
+            setValue("link_three_error", false)
+        } else if (type == 'follow_insta') {
+            if (!instagram_link_reg.test(value)) {
+                setLinkThreeError("Input should always start with 'https://www.instagram.com/'")
+                setValue("link_three_error", true)
+            } else if (value?.toLowerCase()?.includes("https://www.instagram.com/businessclasso/")) {
+                setLinkThreeError("This is a registered title. You can't use it.")
+                setValue("link_three_error", true)
+            } else {
+                setLinkThreeError(null)
+                setValue("link_three_error", false)
+            }
+        } else if (type == "follow_fb") {
+            if (!facebook_link_reg.test(value)) {
+                setLinkThreeError("Input should always start with 'https://www.facebook.com/'")
+                setValue("link_three_error", true)
+            } else if (value?.toLowerCase()?.includes('https://www.facebook.com/people/Business-Classo/61554423405576/')) {
+                setLinkThreeError("This is a registered title. You can't use it.")
+                setValue("link_three_error", true)
+            } else {
+                setLinkThreeError(null)
+                setValue("link_three_error", false)
+            }
+        }
     }
 
     return (
