@@ -80,7 +80,7 @@ function AgentOverview() {
                         <Typography className="font-medium">
                           Email
                         </Typography>
-                        <Typography>{promoterData?.email}</Typography>
+                        <Typography className="break-all">{promoterData?.email}</Typography>
                       </div>
 
                       <div className="mb-16">

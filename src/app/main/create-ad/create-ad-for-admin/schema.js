@@ -167,32 +167,32 @@ export const CreateAdForAdminSchema = yup.object().shape({
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),
-        link: yup
-          .string()
-          .nullable()
-          .when('type', {
-            is: (type) => type === 'follow_twitter',
-            then: () => yup
-              .string()
-              .required('Twitter Link is required')
-              .matches(
-                /http(?:s)?:\/\/(?:www\.)?twitter\.com\/([a-zA-Z0-9_]+)/,
-                "Input should always start with 'https://www.twitter.com/'"
-              ),
-            otherwise: () => yup
-              .string()
-              .when("type", {
-                is: (type) => type === "follow_linkedin",
-                then: () => yup
-                  .string()
-                  .required('LinkedIn Link is required')
-                  .matches(
-                    /^https?:\/\/(in\.)?linkedin\.com\/.*$/,
-                    "Input should always start with 'https://in.linkedin.com/'"
-                  ),
-              })
+        // link: yup
+        //   .string()
+        //   .nullable()
+        //   .when('type', {
+        //     is: (type) => type === 'follow_twitter',
+        //     then: () => yup
+        //       .string()
+        //       .required('Twitter Link is required')
+        //       .matches(
+        //         /http(?:s)?:\/\/(?:www\.)?twitter\.com\/([a-zA-Z0-9_]+)/,
+        //         "Input should always start with 'https://www.twitter.com/'"
+        //       ),
+        //     otherwise: () => yup
+        //       .string()
+        //       .when("type", {
+        //         is: (type) => type === "follow_linkedin",
+        //         then: () => yup
+        //           .string()
+        //           .required('LinkedIn Link is required')
+        //           .matches(
+        //             /^https?:\/\/(in\.)?linkedin\.com\/.*$/,
+        //             "Input should always start with 'https://in.linkedin.com/'"
+        //           ),
+        //       })
 
-          }),
+        //   }),
         admin_fee: yup
           .mixed()
           .test(
@@ -232,33 +232,33 @@ export const CreateAdForAdminSchema = yup.object().shape({
           then: () => yup.string().required('Amount is required'),
           otherwise: () => yup.string().nullable()
         }),
-        link: yup
-          .string()
-          .nullable()
-          .when('type', {
-            is: (type) => type === "follow_insta",
-            then: () => yup
-              .string()
-              .required('Instagram Link is required')
-              .matches(
-                /^https?:\/\/(www\.)?instagram\.com\/.*$/,
-                "Input should always start with 'https://www.instagram.com/'"
-              ),
-            otherwise: () => yup
-              .string()
-              .when("type", {
-                is: (type) => type === 'follow_fb',
-                then: () => yup
-                  .string()
-                  .required('Facebook Link is required')
-                  .matches(
-                    /^https?:\/\/(www\.)?facebook\.com\/.*$/,
-                    "Input should always start with 'https://www.facebook.com/'"
-                  )
-              })
-            ,
-          })
-        ,
+        // link: yup
+        //   .string()
+        //   .nullable()
+        //   .when('type', {
+        //     is: (type) => type === "follow_insta",
+        //     then: () => yup
+        //       .string()
+        //       .required('Instagram Link is required')
+        //       .matches(
+        //         /^https?:\/\/(www\.)?instagram\.com\/.*$/,
+        //         "Input should always start with 'https://www.instagram.com/'"
+        //       ),
+        //     otherwise: () => yup
+        //       .string()
+        //       .when("type", {
+        //         is: (type) => type === 'follow_fb',
+        //         then: () => yup
+        //           .string()
+        //           .required('Facebook Link is required')
+        //           .matches(
+        //             /^https?:\/\/(www\.)?facebook\.com\/.*$/,
+        //             "Input should always start with 'https://www.facebook.com/'"
+        //           )
+        //       })
+        //     ,
+        //   })
+        // ,
         admin_fee: yup
           .mixed()
           .test(

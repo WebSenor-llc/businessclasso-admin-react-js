@@ -10,8 +10,7 @@ import { useSelector } from "react-redux";
 
 const payment_methods = ["Cash", "Bank", "Pay by Partner"]
 
-function PaymentDialog({ show, setShow, data, watch }) {
-  const { userConfig } = store.getState()
+function PaymentDialog({ show, setShow, data }) {
   const { user } = useSelector((state) => state?.auth);
   const navigate = useNavigate();
   const [paymentMethod, setPaymentMethod] = useState("Cash");
@@ -19,16 +18,14 @@ function PaymentDialog({ show, setShow, data, watch }) {
   const [amount, setAmount] = useState(0)
 
   useEffect(() => {
-    const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
-      (
-        parseFloat(watch('user_budget')) + parseFloat(watch("addon_prepaid_budget"))
-      ) : (
-        parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget"))
-      )
-    const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
-    const total = subTotal + (watch("view_ad")?.amount || 0) + taxAmount
-    setAmount(total)
-  }, [watch("total_budget")])
+    if (data) {
+      const subTotal = parseFloat(data?.remaining_budget) || 0
+      const gstAmount = parseFloat(data?.gst_amount) || 0
+      const postPaidBudget = parseFloat(data?.postpaid_budget) || 0
+      const total = subTotal + gstAmount + postPaidBudget
+      setAmount(total)
+    }
+  }, [data])
 
   function handleCreatePaymentOrder(res) {
     const _payload = new FormData()
@@ -64,10 +61,10 @@ function PaymentDialog({ show, setShow, data, watch }) {
     });
   }
 
-  function handleSendPaymentRequest(){
+  function handleSendPaymentRequest() {
     apiService.sendAdvertisementRequest(data?.id).then(res => {
-      if(res?.code == 200){
-        store.dispatch(showMessage({message:res?.message, variant:'success'}))
+      if (res?.code == 200) {
+        store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
         navigate("/apps/advertisement/partner/list")
       }
     }).catch(error => console.log(error)).finally(() => setLoading(false))
@@ -80,6 +77,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
       _payload.append("item_id", data?.id)
       _payload.append("price", amount)
       _payload.append("payment_method", paymentMethod)
+      _payload.append("model_type", "advertisements")
       apiService.createOrder(_payload).then((res) => {
         if (res?.code == 200) {
           handleCreatePaymentOrder(res)

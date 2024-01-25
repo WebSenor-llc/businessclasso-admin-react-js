@@ -49,16 +49,14 @@ function PaymentDialog({ show, setShow, data, watch }) {
   }, [])
 
   useEffect(() => {
-    const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
-      (
-        (watch('user_budget') || 0) + (watch("addon_prepaid_budget") || 0)
-      ) : (
-        (watch("total_budget") || 0) + (watch("addon_prepaid_budget") || 0)
-      )
-    const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
-    const total = subTotal + (watch("view_ad")?.amount || 0) + taxAmount
-    setAmount(total)
-  }, [watch("total_budget")])
+    if (data) {
+      const subTotal = parseFloat(data?.remaining_budget) || 0
+      const gstAmount = parseFloat(data?.gst_amount) || 0
+      const postPaidBudget = parseFloat(data?.postpaid_budget) || 0
+      const total = subTotal + gstAmount + postPaidBudget
+      setAmount(total)
+    }
+  }, [data])
 
   function handlePaymentListner(order_id) {
     const channel = echo.channel(`CcavenueStatus.${order_id}`)

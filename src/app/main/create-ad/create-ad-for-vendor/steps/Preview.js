@@ -16,6 +16,7 @@ function Preview({ watch, setValue }) {
       parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget")) + parseFloat(watch("postpaid_budget"))
     )
   const taxAmount = subTotal * userConfig?.data?.services_tax / 100
+  const total = subTotal + taxAmount
   setValue("gst_amount", taxAmount)
 
   useEffect(() => {
@@ -81,9 +82,8 @@ function Preview({ watch, setValue }) {
               <TableHead>
                 <TableRow>
                   {cols.map((item) => (
-                    // watch("showEarnCommission") ?"":item.includes("No of View Per User Per day")||item.includes("Number of days")?"" :
                     <TableCell key={item} sx={{ borderBottom: 1 }}>
-                      {watch("showEarnCommission") ? item : item.includes("No of View Per User Per day") || item.includes("Number of days") ? "" : item}
+                      {item}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -96,7 +96,9 @@ function Preview({ watch, setValue }) {
                   <TableCell component="th" scope="row">
                     View (Prepaid)
                   </TableCell>
-                  <TableCell align="left">{watch("commission")}</TableCell>
+                  <TableCell align="left">
+                    {watch("commission")}
+                  </TableCell>
                   <TableCell align="left">
                     {watch("user_view_limit") != 0 &&
                       watch("user_view_limit") != ''
@@ -172,39 +174,46 @@ function Preview({ watch, setValue }) {
                     );
                   })}
 
-                <TableRow
-                  hover
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row" className="font-semibold">
-                    Prepaid Amount
-                  </TableCell>
-                  <TableCell align="left"></TableCell>
-                  <TableCell align="left"></TableCell>
-                  <TableCell align="left"></TableCell>
-                  <TableCell align="left" className="font-semibold">
-                    {(watch("user_view_limit") != 0 || watch("user_view_limit") != '') ? (
-                      (parseFloat(watch("user_budget")) + parseFloat(watch("addon_prepaid_budget")))?.toFixed(2)
-                    ) : (
-                      (parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget")))?.toFixed(2)
-                    )}
-                  </TableCell>
-                </TableRow>
+                {watch("share_ad.qty") > 0 && (
+                  <TableRow
+                    hover
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      Share
+                    </TableCell>
+                    <TableCell align="left">
+                      {(parseFloat(watch("share_ad.rate"))).toFixed(2) || 0}
+                    </TableCell>
+                    <TableCell align="left">
+                      {watch("share_ad.qty")}
+                    </TableCell>
+                    <TableCell align="left">
+                      {(parseFloat(watch("share_ad.amount"))).toFixed(2) || 0}
+                    </TableCell>
+                  </TableRow>
 
-                <TableRow
-                  hover
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row" className="font-semibold">
-                    Postpaid Amount
-                  </TableCell>
-                  <TableCell align="left"></TableCell>
-                  <TableCell align="left"></TableCell>
-                  <TableCell align="left"></TableCell>
-                  <TableCell align="left" className="font-semibold">
-                    {parseInt(watch("postpaid_budget"))}
-                  </TableCell>
-                </TableRow>
+                )}
+
+                {watch("view_ad.qty") > 0 && (
+                  <TableRow
+                    hover
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      View (Postpaid)
+                    </TableCell>
+                    <TableCell align="left">
+                      {(parseFloat(watch("commission"))).toFixed(2)}
+                    </TableCell>
+                    <TableCell align="left">
+                      {watch("view_ad.qty")}
+                    </TableCell>
+                    <TableCell align="left">
+                      {(parseFloat(watch("view_ad.amount"))).toFixed(2) || 0}
+                    </TableCell>
+                  </TableRow>
+                )}
 
                 <TableRow
                   hover
@@ -217,7 +226,8 @@ function Preview({ watch, setValue }) {
                   <TableCell align="left"></TableCell>
                   <TableCell align="left"></TableCell>
                   <TableCell align="left" className="font-semibold">
-                    {subTotal}
+                    {user?.data?.selected_store?.currency_data?.symbol}
+                    {parseFloat(subTotal)?.toFixed(2)}
                   </TableCell>
                 </TableRow>
 
@@ -232,7 +242,7 @@ function Preview({ watch, setValue }) {
                   <TableCell align="left"></TableCell>
                   <TableCell align="left"></TableCell>
                   <TableCell align="left" className="font-semibold">
-                    {taxAmount?.toFixed(2)}
+                    {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2)}
                   </TableCell>
                 </TableRow>
 
@@ -247,7 +257,7 @@ function Preview({ watch, setValue }) {
                   <TableCell align="left"></TableCell>
                   <TableCell align="left"></TableCell>
                   <TableCell align="left" className="font-semibold">
-                    {(subTotal + taxAmount)?.toFixed(2)}
+                    {user?.data?.selected_store?.currency_data?.symbol} {total?.toFixed(2)}
                   </TableCell>
                 </TableRow>
               </TableBody>
