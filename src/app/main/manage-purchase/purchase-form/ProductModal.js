@@ -25,6 +25,11 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
     const [debounceTime, setDebounceTime] = useState(null)
     const [hsnCodeOptions, setHsnCodeOptions] = useState([])
     const [hsnCodeLoading, setHsnCodeLoading] = useState(false)
+    const [productOptions, setProductOptions] = useState([])
+    const [productsLoading, setProductsLoading] = useState(false)
+    const [page, setPage] = useState(1)
+    const [totalPage, setTotalPage] = useState(0)
+    const [productSearchedText, setProductSearchedText] = useState('')
     const { handleSubmit, control, setValue, getValues, watch, formState: { errors } }
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
 
@@ -206,6 +211,44 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         )
     }
 
+    function handleGetProducts() {
+        const query = `?store_id=${user?.data?.selected_store?.id}&item_type=Product&page=${page}&search=${productSearchedText ?? ""}`
+        if (debounceTime) {
+            clearTimeout(debounceTime)
+        }
+        setDebounceTime(
+            setTimeout(() => {
+                apiService.getStoresProducts(query).then(res => {
+                    if (res?.code == 200) {
+                        const temp = []
+                        res?.data?.data?.forEach(elem => {
+                            temp.push({ id: elem?.id, label: elem?.name, price: elem?.price, selling_price: elem?.selling_price, tax: elem?.tax, stock: elem?.product_stock?.total_qty || 0, purchase_item_id: elem?.purchase_item_id, hsn_code: elem?.hsn_code || '', barcode_no: elem?.master_product?.barcode_no, product_master: elem?.master_product, unit: elem?.unit })
+                        })
+                        setProductOptions(temp)
+                        setTotalPage(res?.data?.last_page)
+                    }
+                }).catch(error => console.log(error)).finally(() => setProductsLoading(false))
+            }, 1000)
+        )
+    }
+
+    useEffect(() => {
+        handleGetProducts()
+    }, [page, productSearchedText])
+
+    function loadMoreProducts() {
+        const listboxNode = event.currentTarget;
+        if (listboxNode.scrollTop + listboxNode.clientHeight === listboxNode.scrollHeight) {
+            if (page < totalPage) {
+                setPage(page + 1)
+            }
+        } else if (listboxNode.scrollTop === 0) {
+            if (page > 1) {
+                setPage(page - 1);
+            }
+        }
+    }
+
     return (
         <Dialog
             open={show}
@@ -233,23 +276,43 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 <div className="grid md:grid-cols-3 gap-10 py-10">
                     <div className="w-full">
                         <Controller
-                            name={"product_id"}
+                            name="product_id"
                             defaultValue=""
                             control={control}
                             render={({ field: { onChange, value } }) => (
-                                <DropdownPagination
-                                    label={"Product"}
+                                <Autocomplete
+                                    ListboxProps={{
+                                        onScroll: (event) => loadMoreProducts(event),
+                                        style: {
+                                            maxHeight: 200,
+                                            overflowY: 'auto'
+                                        }
+                                    }}
+                                    className="w-full"
+                                    loading={productsLoading}
+                                    options={productOptions}
                                     onChange={(event, item) => {
-                                        onChange(item);
+                                        onChange(item)
                                         handleProductSelect(item)
                                     }}
                                     readOnly={(purchase_id || sell_id) ? true : false}
+                                    onInputChange={(event, newInputValue) => {
+                                        setProductsLoading(true)
+                                        setPage(1)
+                                        if (event?.target?.value == newInputValue) {
+                                            setProductSearchedText(newInputValue)
+                                        }
+                                    }}
                                     value={value}
-                                    onSearch={handleSearchOption}
-                                    resource="product"
-                                    item_type="Product"
-                                    errors={Boolean(errors?.product_id)}
-                                    helperText={errors?.product_id?.id?.message}
+                                    filterOptions={(options) => options}
+                                    renderInput={(params) => (
+                                        <TextField
+                                            {...params}
+                                            label={"Product"}
+                                            errors={Boolean(errors?.product_id)}
+                                            helperText={errors?.product_id?.id?.message}
+                                        />
+                                    )}
                                 />
                             )}
                         />

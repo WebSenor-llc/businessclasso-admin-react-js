@@ -2685,6 +2685,21 @@ class ApiService extends FuseUtils.EventEmitter {
       })
     })
   }
+
+  getStoresProducts = (query) => {
+    return new Promise((resolve, reject) => {
+      http.get('product' + query).then(response => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+      })
+    })
+  }
   
   searchMasterProduct = (store_id, search, itemType) => {
     return new Promise((resolve, reject) => {
