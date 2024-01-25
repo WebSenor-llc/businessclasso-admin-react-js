@@ -23,7 +23,7 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         platform_name: data?.ad_type?.id,
         link: '',
         quantity: data?.viewers,
-        amount: data?.total_budget + (data?.addon_prepaid_budget || 0),
+        amount: data?.total_budget,
         ads_type: 'Prepaid',
         commission: data?.commission,
         commission_percentage: JSON.stringify(view_prepaid_commission),
@@ -176,7 +176,10 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     _form.append("vendor_id", 1);
     _form.append("gst_amount", (parseFloat(data?.gst_amount)).toFixed(2) || 0)
     _form.append("remaining_budget", data?.total_budget)
-
+    if (data?.video_duration) {
+        _form.append("video_duration", data?.video_duration)
+    }
+    
     if (data?.isUpload) {
         banners?.map((item, index) => {
             _form.append(`ad_file[${index}]`, item?.url)

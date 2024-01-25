@@ -74,8 +74,15 @@ function BasicInformation({
           const view_ad_rate = res?.data?.data?.find(
             (item) => item?.action_type == "view"
           );
-          setValue("commission", view_ad_rate?.amount);
-          setValue("view_ad.rate", view_ad_rate?.amount);
+          if (adType == 'Video') {
+            const duration = watch("video_duration")
+            const commission = view_ad_rate?.amount * duration
+            setValue("commission", commission?.toFixed(2) || 0);
+            setValue("view_ad.rate", commission?.toFixed(2) || 0);
+          } else {
+            setValue("commission", view_ad_rate?.amount);
+            setValue("view_ad.rate", view_ad_rate?.amount);
+          }
 
           const share_ad_rate = res?.data?.data?.find(
             (item) => item?.action_type == "share"
@@ -132,6 +139,7 @@ function BasicInformation({
         videoElement.onloadedmetadata = () => {
           const videoDuration = Math.round(videoElement.duration);
           setValue("video_duration", videoDuration);
+          getAdRate("Video")
           if (videoDuration < 6) {
             store.dispatch(
               showMessage({

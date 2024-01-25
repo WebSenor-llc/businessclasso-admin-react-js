@@ -6,6 +6,8 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
   setValue("captions", data?.captions || "");
   setValue("total_budget", Number(data?.total_budget));
   setValue("ads_size", data?.ads_size);
+  setValue("video_duration", data?.video_duration || 0)
+  
   const tempBanners = [];
   data?.images?.map((item) => {
     tempBanners.push({ url: item?.image_src, primary_key: item?.id });

@@ -46,21 +46,21 @@ function BasicInformation({
   const [showCropperModal, setShowCropperModal] = useState(false)
 
   const searchStores = (searchedText) => {
-    if(!searchedText){
+    if (!searchedText) {
       setStoreLoading(false)
       setStoreOptions([])
       return
-    }else{
-      if(debounceTime){
+    } else {
+      if (debounceTime) {
         clearTimeout(debounceTime)
       }
       setDebounceTime(
         setTimeout(() => {
           apiService.searchStores(searchedText).then(res => {
-            if ( res?.code == 200){
+            if (res?.code == 200) {
               const temp = []
               res?.data?.forEach(item => {
-                temp.push({id : item?.id, label: item?.business_name })
+                temp.push({ id: item?.id, label: item?.business_name })
               })
               setStoreOptions(temp)
             }
@@ -118,11 +118,18 @@ function BasicInformation({
           const view_ad_rate = res?.data?.data?.find(
             (item) => item?.action_type == "view"
           );
-          setValue("commission", view_ad_rate?.amount);
+          if (adType == 'Video') {
+            const duration = watch("video_duration")
+            const commission = view_ad_rate?.amount * duration
+            setValue("commission", commission?.toFixed(2) || 0);
+            setValue("view_ad.rate", commission?.toFixed(2) || 0);
+          } else {
+            setValue("commission", view_ad_rate?.amount);
+            setValue("view_ad.rate", view_ad_rate?.amount);
+          }
           setValue("customer_commission", view_ad_rate?.customer_fee);
           setValue('admin_fee', Number(view_ad_rate?.admin_fee));
 
-          setValue("view_ad.rate", view_ad_rate?.amount);
 
           const share_ad_rate = res?.data?.data?.find(
             (item) => item?.action_type == "share"
@@ -185,6 +192,7 @@ function BasicInformation({
           videoElement.onloadedmetadata = () => {
             const videoDuration = Math.round(videoElement.duration);
             setValue("video_duration", videoDuration);
+            getAdRate("Video")
             // if (videoDuration > 6) {
             //   store.dispatch(
             //     showMessage({
@@ -360,7 +368,7 @@ function BasicInformation({
                   InputProps={{
                     // inputProps: {
                     //   min: 0,
-                      // inputMode: 'decimal',
+                    // inputMode: 'decimal',
                     // },
                     onKeyPress: handleKeyPress,
                   }}

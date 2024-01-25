@@ -15,7 +15,7 @@ function Preview({ watch, setValue }) {
     ) : (
       parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget")) + parseFloat(watch("postpaid_budget"))
     )
-  const taxAmount = subTotal * userConfig?.data?.services_tax / 100
+  const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
   const total = subTotal + taxAmount
   setValue("gst_amount", taxAmount)
 
