@@ -59,9 +59,10 @@ function DashboardAppHeader(props) {
   }
 
   return (
-    <div className="flex flex-col w-full px-24 sm:px-32">
-      <div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 my-32 sm:my-48">
-        <div className="flex flex-auto items-center min-w-0">
+    <div className="flex flex-col w-full px-24 sm:px-12">
+      <div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 ">
+        <div className="flex-auto"></div>
+        {/* <div className="flex flex-auto items-center min-w-0">
           <Avatar
             className="flex-0 w-64 h-64 uppercase"
             alt="user photo"
@@ -78,8 +79,8 @@ function DashboardAppHeader(props) {
               </span>
             </Typography>
           </div>
-        </div>
-        <div className="flex items-center mt-24 sm:mt-0 sm:mx-8 space-x-12">
+        </div> */}
+        <div className="flex items-center mt-10 sm:mt-10 sm:mx-8 space-x-12">
           <Autocomplete
             id="dashboard-search"
             className="w-[380px]"

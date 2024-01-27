@@ -15,7 +15,7 @@ import DashboardStatistics from './DashboardStatistics';
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
     backgroundColor: theme.palette.background.paper,
-    boxShadow: `inset 0 0 0 1px  ${theme.palette.divider}`,
+   // boxShadow: `inset 0 0 0 1px  ${theme.palette.divider}`,
   },
 }));
 
@@ -71,7 +71,7 @@ function DashboardApp() {
         loading ? (
           <FuseLoading />
         ) : (
-          <div className="w-full bg-white p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
+          <div className="w-full bg-white p-10 lg:ltr:pr-0 lg:rtl:pl-0">
             <DashboardStatistics dashboardData={dashboardData} />
             <DashboardQuickPanel />
           </div>
