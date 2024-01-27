@@ -412,7 +412,8 @@ const [filterData,setFilterData]=useState({
           setLoadingMain(false);
         });
     } else {
-      await ApiService.getProjects(props.resource, query, props.resourceId ? props.resourceId : '')
+      const final_query=props?.advanceFilterApplied?{...query,...props?.finalFilters}:{...query}
+      await ApiService.getProjects(props.resource, final_query, props.resourceId ? props.resourceId : '')
         .then((res) => {
           if (res) {
             if (props.hideRemovePlot) {
@@ -541,6 +542,13 @@ const [filterData,setFilterData]=useState({
     }
   }, [props.resource]);
 
+
+  useEffect(()=>{
+    if(props?.advanceFilterApplied!==undefined){
+      getTableData(1);
+    }
+  },[props?.advanceFilterApplied])
+
   const [role, setRole] = useState();
   const [permissions, setPermissions] = useState([]);
 
@@ -605,7 +613,7 @@ const [filterData,setFilterData]=useState({
     if (props.autoShowDate === true) {
       showFilter(true);
     }
-    if (!props?.isCategories) {
+    if (!props?.isCategories&&props?.advanceFilterApplied===undefined) {
       getTableData(1);
     }
   }, []);
