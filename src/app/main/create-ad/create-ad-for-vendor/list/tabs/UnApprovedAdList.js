@@ -125,7 +125,7 @@ function UnApprovedAdList() {
     function handleSubmit() {
         setLoading(true)
         const _payload = new FormData()
-        _payload.append('status', status)
+        _payload.append('status', adStatus)
         _payload.append('id', modalData?.id)
         if (adStatus == "Rejected") {
             _payload.append("backout_reason", reason)
@@ -135,6 +135,8 @@ function UnApprovedAdList() {
                 setRefreshTable(true)
                 setShowModal(false)
                 setModalData(null)
+                setAdStatus(null)
+                setReason('')
                 store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
