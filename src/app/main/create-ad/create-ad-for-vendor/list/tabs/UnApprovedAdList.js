@@ -3,7 +3,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
-import { Button, Typography } from "@mui/material"
+import { Button, TextField, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 
 const cols = [
@@ -97,7 +97,9 @@ function UnApprovedAdList() {
     const [permission, setPermission] = useState(false);
     const [showModal, setShowModal] = useState(false)
     const [modalData, setModalData] = useState(null)
+    const [reason, setReason] = useState('')
     const [loading, setLoading] = useState(false)
+    const [adStatus, setAdStatus] = useState(null)
     const [refreshTable, setRefreshTable] = useState(false)
 
     const checkPermission = (childData) => {
@@ -108,16 +110,26 @@ function UnApprovedAdList() {
         setTableData(childData);
     };
 
-    function handleEditAd(rowData) {
+    function handleApprovAd(rowData) {
         setModalData(rowData)
+        setAdStatus("Approved")
         setShowModal(true)
     }
 
-    function handlSubmit(status) {
+    function handleRejectAd(rowData) {
+        setModalData(rowData)
+        setAdStatus("Rejected")
+        setShowModal(true)
+    }
+
+    function handleSubmit() {
         setLoading(true)
         const _payload = new FormData()
         _payload.append('status', status)
         _payload.append('id', modalData?.id)
+        if (adStatus == "Rejected") {
+            _payload.append("backout_reason", reason)
+        }
         apiService.updateAdStatus(_payload).then(res => {
             if (res?.code == 200) {
                 setRefreshTable(true)
@@ -144,9 +156,19 @@ function UnApprovedAdList() {
                         size="small"
                         className="primary-color"
                         variant="contained"
-                        onGetProps={handleEditAd}
+                        onGetProps={handleApprovAd}
                     >
-                        Edit
+                        Approve
+                    </Button>
+                }
+                rejectAdv={
+                    <Button
+                        size="small"
+                        className="primary-color"
+                        variant="contained"
+                        onGetProps={handleRejectAd}
+                    >
+                        Reject
                     </Button>
                 }
             />
@@ -158,7 +180,19 @@ function UnApprovedAdList() {
                     title={"Approve Advertisement"}
                     content={
                         <div>
-                            <Typography>Are you sure you want to approve this advertisement?</Typography>
+                            <Typography>Are you sure you want to {adStatus == "Approved" ? "approve" : "reject"} this advertisement?</Typography>
+                            {adStatus == "Rejected" && (
+                                <TextField
+                                    className="mx-4 mt-10 mb-16 w-full"
+                                    label="Reason"
+                                    type="text"
+                                    variant="outlined"
+                                    multiline
+                                    minRows={4}
+                                    value={reason}
+                                    onChange={(e) => setReason(e.target.value)}
+                                />
+                            )}
                         </div>
                     }
                     actions={
@@ -167,18 +201,18 @@ function UnApprovedAdList() {
                                 size="small"
                                 variant="contained"
                                 disabled={Boolean(loading)}
-                                onClick={() => handlSubmit("Unapproved")}
+                                onClick={() => setShowModal(false)}
                             >
-                                Reject
+                                Cancel
                             </Button>
                             <Button
                                 size="small"
                                 variant="contained"
                                 className="primary-color"
-                                disabled={Boolean(loading)}
-                                onClick={() => handlSubmit("Approved")}
+                                disabled={(Boolean(loading) || (adStatus == "Rejected" && !reason))}
+                                onClick={handleSubmit}
                             >
-                                Approve
+                                Yes
                             </Button>
                         </>
                     }
