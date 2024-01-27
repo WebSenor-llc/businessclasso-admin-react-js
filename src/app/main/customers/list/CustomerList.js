@@ -28,14 +28,6 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: "email",
-  //   align: "left",
-  //   disablePadding: false,
-  //   label: "Email",
-  //   sort: false,
-  //   showInFilter: true,
-  // },
   {
     id: "mobile",
     align: "left",
@@ -43,6 +35,132 @@ const cols = [
     label: "Mobile",
     sort: false,
     showInFilter: true,
+  },
+  {
+    id: "address.area",
+    align: "left",
+    disablePadding: false,
+    label: "Area",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.city",
+    align: "left",
+    disablePadding: false,
+    label: "City",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.pincode",
+    align: "left",
+    disablePadding: false,
+    label: "Pincode",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.state",
+    align: "left",
+    disablePadding: false,
+    label: "State",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.street_name",
+    align: "left",
+    disablePadding: false,
+    label: "Street Name",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.street_no",
+    align: "left",
+    disablePadding: false,
+    label: "Street No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.tehsil",
+    align: "left",
+    disablePadding: false,
+    label: "Tehsil",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address?.ward_no",
+    align: "left",
+    disablePadding: false,
+    label: "Ward No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.shop_no",
+    align: "left",
+    disablePadding: false,
+    label: "Shop No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.sector",
+    align: "left",
+    disablePadding: false,
+    label: "Sector",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "mobile",
+    align: "left",
+    disablePadding: false,
+    label: "Mobile",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "gender.name",
+    align: "left",
+    disablePadding: false,
+    label: "Gender",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "occupation.name",
+    align: "left",
+    disablePadding: false,
+    label: "Occupation",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "religion.name",
+    align: "left",
+    disablePadding: false,
+    label: "Religion",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
   },
   {
     id: "created_at",
@@ -75,9 +193,9 @@ function CustomerList(props) {
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
   const [tabValue, setTabValue] = useState(0);
-  const [showFilter,setShowFilter]=useState(false);
   const allPermissions = useSelector(({ auth }) => auth.permissions);
   const [finalFilters,setFinalFilters]=useState({});
+  const [showFilter,setShowFilter]=useState(false);
   
   function handleChangeTab(event, value) {
     setTabValue(value);
@@ -151,14 +269,14 @@ function CustomerList(props) {
               <Tab className="h-64" label="Active" />
               <Tab className="h-64" label="Inactive" />
             </Tabs>
-            <Button className="rounded-md  w-144" style={{background:"#134697"}} onClick={()=>setShowFilter(!showFilter)}>Advance Filters</Button>
+          {/*   <Button className="rounded-md  w-144" style={{background:"#134697"}} onClick={()=>setShowFilter(!showFilter)}>Advance Filters</Button> */}
           </div>
           <div className="flex flex-auto flex-row gap-20">
             <div className="flex-auto">
             {tabValue === 0 && (
               <ListTable
-                advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
-                finalFilters={finalFilters}
+                /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                finalFilters={finalFilters} */
                 propsFilter={true}
                 cols={cols}
                 isCheckbox={true}
@@ -206,8 +324,8 @@ function CustomerList(props) {
 
             {tabValue === 1 && (
               <ListTable
-                 advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
-                finalFilters={finalFilters}
+                 /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                finalFilters={finalFilters} */
                 propsFilter={true}
                 cols={cols}
                 isCheckbox={true}
@@ -255,8 +373,8 @@ function CustomerList(props) {
 
             {tabValue === 2 && (
               <ListTable
-                 advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
-                finalFilters={finalFilters}
+                 /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                finalFilters={finalFilters} */
                 propsFilter={true}
                 cols={cols}
                 isCheckbox={true}
@@ -302,11 +420,11 @@ function CustomerList(props) {
               />
             )}
             </div>
-            {showFilter&&(
+           {/*  {showFilter&&(
               <div className="w-[30%] ">
                <AdvanceFilter view={['occupation','religion']} setFinalFilters={setFinalFilters}/>
               </div>
-            )}
+            )} */}
             </div>
           </React.Fragment>
         }

@@ -19,7 +19,7 @@ const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
 
-export default function AdvanceFilter({ view, setFinalFilters }) {
+export default function AdvanceFilter({ isBusinessName, view, setFinalFilters }) {
     const [data, setData] = useState({});
     const [selectedFilter, setSelectedFilter] = useState({});
 
@@ -36,9 +36,10 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
     });
     const handleSelectCheckbox = (type, e) => {
         const value = e.target.value;
-        const checked = JSON.stringify(selectedFilter[type]?.find((el) => el.id === Number(value)))==="{}" ? true : false;
+        const checked =selectedFilter[type]===undefined?true:selectedFilter[type]?.find((el) => el.id === Number(value)) === undefined? true : false;
         const parent = data[type]?.find((el) => el.id === Number(value));
-        console.log(value, checked, parent, type,data[type]?.find((el) => el.id === Number(value)))
+        console.log(value, checked, parent, type, selectedFilter[type]?.find((el) => el.id === Number(value)))
+        if(parent!==undefined){
         if (checked) {
             const temp = selectedFilter[type] || [];
             temp.push(parent);
@@ -48,7 +49,7 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
                 (item) => item?.id != e.target.value
             );
             setSelectedFilter({ ...selectedFilter, [type]: updated });
-        }
+        }}
     };
     const resetFilter = () => {
         resetField('occupation');
@@ -61,7 +62,7 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
             if (res.code === 200) {
                 let temp = {};
                 res.data?.data?.map(({ type, childrens }) => {
-                    temp[`${type}`] = childrens.map(({ id, name }) => ({ id: id, title: name }))
+                    temp[`${type}`] = childrens.map(({ id, name }) => ({ id: id, label: name }))
                 })
                 setData(temp);
             }
@@ -70,7 +71,7 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
 
     const onSubmit = (input) => {
         const formattedFilter = {}
-        Object.entries(selectedFilter).map(([key, value], index) => formattedFilter[`${key}`] = JSON.stringify(value.map(({ id, label }) => (id))))
+        Object.entries(selectedFilter).map(([key, value], index) => formattedFilter[`${key}`] = typeof value === "string" ? value : JSON.stringify(value.map(({ id, label }) => (id))))
         console.log(selectedFilter, '***********', formattedFilter)
         setFinalFilters(formattedFilter);
         console.log(input, '-------', getValues('occupation'))
@@ -85,17 +86,31 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
                         className="border-b-1 flex mx-auto my-0"
                     />
                     <CardContent>
+                        {isBusinessName !== undefined && isBusinessName && (
+                            <>
+                                <Typography className='mb-16'>Business Name</Typography>
+                                <TextField
+
+                                    className="mx-4 mt-10 w-full"
+                                    type="text"
+                                    name="name"
+                                    label="Name"
+                                    value={selectedFilter['business_name'] ?? ""}
+                                    onChange={(e) => setSelectedFilter({ ...selectedFilter, ['business_name']: e.target.value })}
+                                /></>
+                        )}
                         {view.includes('occupation') && <div>
-                            <Typography>Occupation</Typography>
+                            <Typography className='mb-16'>Occupation</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-occupation"
                                     options={data?.occupation}
+                                    onClose={(e)=>{console.log(e)}}
                                     name={'occupation'}
                                     value={selectedFilter['occupation'] ?? []}
                                     disableCloseOnSelect
-                                    getOptionLabel={(option) => option.title}
+                                    getOptionLabel={(option) => option?.label}
                                     onChange={(e) => {
                                         if (e.target.value !== undefined)
                                             handleSelectCheckbox("occupation", { target: { value: e.target.value } })
@@ -111,7 +126,7 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
                                                 style={{ marginRight: 8 }}
                                                 checked={selected}
                                             />
-                                            {option.title}
+                                            {option?.label}
                                         </li>
                                     )}
 
@@ -124,473 +139,401 @@ export default function AdvanceFilter({ view, setFinalFilters }) {
                         </div>}
 
                         {view.includes('religion') && <div className="mt-10">
-                            <Typography>Religion</Typography>
+                            <Typography className='mb-16'>Religion</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-religion"
                                     options={data?.religion}
+                                    name={'religion'}
+                                    value={selectedFilter['religion'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["religion"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("religion", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'religion'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'religion'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["religion"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("religion", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("religion", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Religion" placeholder="Search" />
+                                        <TextField {...params} label="Religion" placeholder="Religion" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('income_group') && <div className="mt-10">
-                            <Typography>Yearly Income</Typography>
+                            <Typography className='mb-16'>Yearly Income</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-income_group"
                                     options={data?.income_group}
+                                    name={'income_group'}
+                                    value={selectedFilter['income_group'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["income_group"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                   
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("income_group", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'income_group'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'income_group'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["income_group"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("income_group", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("income_group", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Yearly Income" placeholder="Search" />
+                                        <TextField {...params} label="Yearly Income" placeholder="Yearly Income" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('type_of_ownership') && <div className="mt-10">
-                            <Typography>Type Of Ownership</Typography>
+                            <Typography className='mb-16'>Type Of Ownership</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-type_of_ownership"
                                     options={data?.type_of_ownership}
+                                    name={'type_of_ownership'}
+                                    value={selectedFilter['type_of_ownership'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["type_of_ownership"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("type_of_ownership", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'type_of_ownership'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'type_of_ownership'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["type_of_ownership"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("type_of_ownership", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Type Of Ownership" placeholder="Search" />
+                                        <TextField {...params} label="Type Of Ownership" placeholder="Type Of Ownership" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('type_of_registered_ownership') && <div className="mt-10">
-                            <Typography>Type Of Registered Ownership</Typography>
+                            <Typography className='mb-16'>Type Of Registered Ownership</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-type_of_registered_ownership"
                                     options={data?.type_of_registered_ownership}
+                                    name={'type_of_registered_ownership'}
+                                    value={selectedFilter['type_of_registered_ownership'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["type_of_registered_ownership"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("type_of_registered_ownership", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'type_of_registered_ownership'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'type_of_registered_ownership'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["type_of_registered_ownership"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("type_of_registered_ownership", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_registered_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Type Of Registered Ownership" placeholder="Search" />
+                                        <TextField {...params} label="Type Of Registered Ownership" placeholder="Type Of Registered Ownership" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('qualification') && <div className="mt-10">
-                            <Typography>Qualification</Typography>
+                            <Typography className='mb-16'>Qualification</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-qualification"
                                     options={data?.qualification}
+                                    name={'qualification'}
+                                    value={selectedFilter['qualification'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["qualification"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("qualification", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'qualification'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'qualification'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["qualification"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("qualification", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("qualification", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Qualification" placeholder="Search" />
+                                        <TextField {...params} label="Qualification" placeholder="Qualification" />
                                     )}
                                 />
+
                             </div>
                         </div>}
                         {view.includes('monthly_turnover') && <div className="mt-10">
-                            <Typography>Monthly Turnover</Typography>
+                            <Typography className='mb-16'>Monthly Turnover</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
-                                    options={data?.monthly_turnover ?? []}
+                                    id="checkboxes-monthly_turnover"
+                                    options={data?.monthly_turnover}
+                                    name={'monthly_turnover'}
+                                    value={selectedFilter['monthly_turnover'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["monthly_turnover"]}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("monthly_turnover", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'monthly_turnover'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'monthly_turnover'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["monthly_turnover"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("monthly_turnover", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("monthly_turnover", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Monthly Turnover" placeholder="Search" />
+                                        <TextField {...params} label="Monthly Turnover" placeholder="Monthly Turnover" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('interests') && <div className="mt-10">
-                            <Typography>Interests</Typography>
+                            <Typography className='mb-16'>Interests</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-interests"
                                     options={data?.interests}
+                                    name={'interests'}
+                                    value={selectedFilter['interests'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["interests"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("interests", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'interests'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'interests'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["interests"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("interests", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("interests", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Interests" placeholder="Search" />
+                                        <TextField {...params} label="Interests" placeholder="Interests" />
                                     )}
                                 />
+
                             </div>
                         </div>}
                         {view.includes('gender') && <div className="mt-10">
-                            <Typography>Gender</Typography>
+                            <Typography className='mb-16'>Gender</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-gender"
                                     options={data?.gender}
+                                    name={'gender'}
+                                    value={selectedFilter['gender'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["gender"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("gender", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'gender'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'gender'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["gender"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("gender", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("gender", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Gender" placeholder="Search" />
+                                        <TextField {...params} label="Gender" placeholder="Gender" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('business_work_category') && <div className="mt-10">
-                            <Typography>Business Work Category</Typography>
+                            <Typography className='mb-16'>Business Work Category</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-business_work_category"
                                     options={data?.business_work_category}
+                                    name={'business_work_category'}
+                                    value={selectedFilter['business_work_category'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["business_work_category"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("business_work_category", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'business_work_category'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'business_work_category'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["business_work_category"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("business_work_category", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_work_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Business Work Category" placeholder="Search" />
+                                        <TextField {...params} label="Business Work Category" placeholder="Business Work Category" />
                                     )}
                                 />
+
                             </div>
                         </div>}
                         {view.includes('business_nature') && <div className="mt-10">
-                            <Typography>Business Nature</Typography>
+                            <Typography className='mb-16'>Business Nature</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-business_nature"
                                     options={data?.business_nature}
+                                    name={'business_nature'}
+                                    value={selectedFilter['business_nature'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["business_nature"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("business_nature", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'business_nature'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'business_nature'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["business_nature"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("business_nature", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_nature", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Business Nature" placeholder="Search" />
+                                        <TextField {...params} label="Business Nature" placeholder="Business Nature" />
                                     )}
                                 />
                             </div>
                         </div>}
                         {view.includes('business_category') && <div className="mt-10">
-                            <Typography>Business Category</Typography>
+                            <Typography className='mb-16'>Business Category</Typography>
                             <div className="mt-10">
                                 <Autocomplete
                                     multiple
-                                    limitTags={2}
-
-                                    id="checkboxes-tags-demo"
+                                    id="checkboxes-business_category"
                                     options={data?.business_category}
+                                    name={'business_category'}
+                                    value={selectedFilter['business_category'] ?? []}
                                     disableCloseOnSelect
-                                    value={selectedFilter["business_category"] ?? []}
-                                    disablePortal={true}
-                                    getOptionLabel={(option) => option.label}
+                                    getOptionLabel={(option) => option?.label}
+                                    onChange={(e) => {
+                                        if (e.target.value !== undefined)
+                                            handleSelectCheckbox("business_category", { target: { value: e.target.value } })
+                                    }}
                                     renderOption={(props, option, { selected }) => (
-                                        <li {...props}>
+                                        <li {...props} name={'business_category'}
+                                            value={option.id}>
                                             <Checkbox
                                                 icon={icon}
+                                                name={'business_category'}
+                                                value={option.id}
                                                 checkedIcon={checkedIcon}
                                                 style={{ marginRight: 8 }}
-                                                checked={selectedFilter["business_category"]?.find(
-                                                    (elem) => elem?.id == option?.id
-                                                )}
-                                                name={option.label}
-                                                value={option?.id}
-                                                onChange={(e) => handleSelectCheckbox("business_category", e)}
+                                                checked={selected}
                                             />
-                                            {option.label}
+                                            {option?.label}
                                         </li>
                                     )}
-                                    renderTags={(value, getTagProps) =>
-                                        <div className="max-h-[10rem] overflow-y-scroll">
-                                            {value.map((option, index) => (
-                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                                            ))}
-                                        </div>
-                                    }
 
                                     renderInput={(params) => (
-                                        <TextField {...params} label="Business Category" placeholder="Search" />
+                                        <TextField {...params} label="Business Category" placeholder="Business Category" />
                                     )}
                                 />
                             </div>
