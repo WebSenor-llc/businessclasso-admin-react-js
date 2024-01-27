@@ -898,6 +898,8 @@ const [filterData,setFilterData]=useState({
       props.viewInvoice.props.onGetProps(rowData);
     } else if (type === 'delete-table-row-data') {
       props.deleteTableRowDataAction.props.onGetProps(rowData);
+    } else if (type == 'send-ad-pay-request') {
+      props.sendAdPaymetRequest.props.onGetProps(rowData)
     } else if (type == 'settle-liability') {
       props?.settleLiability?.props?.onGetProps(rowData)
     } else if (type === 'edit-business') {
@@ -1452,6 +1454,18 @@ const [filterData,setFilterData]=useState({
       );
     }
   };
+
+  const sendAdPaymetRequest = (data) => {
+   return (
+    <React.Fragment>
+          {props.sendAdPaymetRequest && (
+            <React.Fragment>
+              <slot onClick={() => onProps(data, 'send-ad-pay-request')}>{props.sendAdPaymetRequest}</slot>
+            </React.Fragment>
+          )}
+      </React.Fragment>
+   )
+  }
 
   const editBusinessAction=(data)=>{
     return (
@@ -2764,6 +2778,8 @@ const [filterData,setFilterData]=useState({
                                                     {viewInvoice(n)}
 
                                                     {deleteTableRow(n)}
+
+                                                    {sendAdPaymetRequest(n)}
                                                     
                                                     {chatInitiate(n)}
 

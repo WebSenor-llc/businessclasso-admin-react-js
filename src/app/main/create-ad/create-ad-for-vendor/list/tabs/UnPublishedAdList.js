@@ -109,9 +109,10 @@ function UnpublishedAdList({ handleDuplicateAd }) {
     const [showModal, setShowModal] = useState(false);
     const [isAdDeleting, setIsAdDeleting] = useState(false);
     const [refreshTable, setRefreshTable] = useState(false);
+    const [sendingPayRequest, setSendingPayRequest] = useState(false)
     const [rowId, setRowID] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
-    
+
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -145,6 +146,15 @@ function UnpublishedAdList({ handleDuplicateAd }) {
             .finally(() => {
                 setIsAdDeleting(false);
             })
+    }
+
+    function handleSendPayRequest(rowData) {
+        setSendingPayRequest(true)
+        apiService.sendAdvertisementRequest(rowData?.id).then(res => {
+            if (res?.code == 200) {
+              store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+            }
+          }).catch(error => console.log(error)).finally(() => setSendingPayRequest(false))
     }
 
     return (
@@ -190,6 +200,17 @@ function UnpublishedAdList({ handleDuplicateAd }) {
                             Delete
                         </Button>
                     ) : ""
+                }
+                sendAdPaymetRequest={
+                    <Button
+                        variant="contained"
+                        color="error"
+                        size="small"
+                        onGetProps={handleSendPayRequest}
+                        disabled={Boolean(sendingPayRequest)}
+                    >
+                        {sendingPayRequest ? "Please wait" : "Send Pay Request"}
+                    </Button>
                 }
             />
 
