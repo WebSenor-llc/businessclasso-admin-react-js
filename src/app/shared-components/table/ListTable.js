@@ -892,6 +892,8 @@ const [filterData,setFilterData]=useState({
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type == 'reject-ad') {
+      props.rejectAdv.props.onGetProps(rowData)
     } else if (type == 'view-ad-analytics') {
       props?.viewAdAnalytics?.props?.onGetProps(rowData)
     } else if (type == 'view-invoice') {
@@ -1397,6 +1399,18 @@ const [filterData,setFilterData]=useState({
     // 	}
     // }
   };
+
+  const rejectAdv = (data) => {
+    return (
+      <React.Fragment>
+        {props.rejectAdv && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'reject-ad')}>{props.rejectAdv}</slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
 
   const deleteRowDataAction = (data) => {
     return (
@@ -2772,6 +2786,8 @@ const [filterData,setFilterData]=useState({
 
                                                     {props?.isPringingRequest && n?.status != 'Cancel'
                                                     && (editRole(n))}
+
+                                                    {rejectAdv(n)}
 
                                                     {viewAdAnalytics(n)}
 

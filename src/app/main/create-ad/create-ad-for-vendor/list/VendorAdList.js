@@ -119,7 +119,7 @@ function VendorAdList() {
             <Tab className="h-64" label="Stopped Ad" />
             <Tab className="h-64" label="Unpublished Ad" />
             {userRole == 'super-admin' && (
-              <Tab className="h-64" label="Unapproved Ad" />
+              <Tab className="h-64" label="Pending Approval" />
             )}
           </Tabs>
 
