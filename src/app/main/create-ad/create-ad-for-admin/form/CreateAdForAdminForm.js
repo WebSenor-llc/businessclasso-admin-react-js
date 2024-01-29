@@ -22,11 +22,12 @@ import handleSetSubmit from "./handleSetSubmit";
 import setAudienceQueries from "./setAudienceQueries";
 import PaymentDialog from "../steps/PaymentDialog";
 import AppConfig from "src/utils/appConfig";
+import RepeatAds from "../steps/RepeatAds";
 
 const steps = [
   "Basic Information",
   "Advertisement Filters",
-  // "Repeat Ads (Optional)",
+  "Repeat Ads (Optional)",
   "Select Add Ons (Optional)",
   "Preview",
 ];
@@ -237,7 +238,7 @@ function CreateAdForAdmin() {
   ]);
 
   const onSubmit = (data, event) => {
-    if (activeStep != 3) {
+    if (activeStep != 4) {
       handleNext();
     } else {
       setLoading(true);
@@ -252,7 +253,7 @@ function CreateAdForAdmin() {
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
                 navigate("/apps/advertisement/admin/list");
-                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type=='buy_now') && data?.action_one?.link) {
+                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
                   store.dispatch(
                     showMessage({
                       message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
@@ -284,7 +285,7 @@ function CreateAdForAdmin() {
               setAdStatus(res?.data?.status);
               if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
                 navigate("/apps/advertisement/admin/list");
-                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type=='buy_now') && data?.action_one?.link) {
+                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
                   store.dispatch(
                     showMessage({
                       message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
@@ -412,16 +413,16 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {/*  {activeStep == 2 && (
+                    {activeStep == 2 && (
                       <RepeatAds
                         control={control}
                         errors={errors}
                         setValue={setValue}
                         watch={watch}
                       />
-                    )} */}
+                    )}
 
-                    {activeStep == 2 && (
+                    {activeStep == 3 && (
                       <AddOns
                         control={control}
                         errors={errors}
@@ -430,7 +431,7 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 3 && <Preview watch={watch} setValue={setValue} />}
+                    {activeStep == 4 && <Preview watch={watch} setValue={setValue} />}
                   </div>
                   <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
                     <SubmitButtons

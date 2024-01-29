@@ -1,5 +1,6 @@
 import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography, } from "@mui/material";
 import store from "app/store/index";
+import dayjs from "dayjs";
 import React, { useEffect, useState } from "react";
 
 const cols = ["Action", "Rate", "Viewers", "Budget", "No of View Per User Per day", "Number of days"];
@@ -105,6 +106,12 @@ function Preview({ watch, setValue }) {
                       ? parseFloat(watch("user_budget"))?.toFixed(2)
                       : parseFloat(watch("total_budget"))?.toFixed(2)}
                   </TableCell>
+                  {watch("showEarnCommission") && <TableCell align="left">
+                    {watch('view_limit')}
+                  </TableCell>}
+                  {watch("showEarnCommission") && <TableCell align="left">
+                    {watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? dayjs(watch('end_date'), 'DD-MM-YYYY').diff(dayjs(watch('start_date'), 'DD-MM-YYYY'), 'day') + 2 : ''}
+                  </TableCell>}
                 </TableRow>
 
                 {postpaidData?.length > 0 &&
@@ -253,7 +260,7 @@ function Preview({ watch, setValue }) {
           </div>
         </CardContent>
       </Card>
-    </React.Fragment>
+    </React.Fragment >
   );
 }
 

@@ -65,7 +65,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                         Back
                     </Button>
                 ) : null}
-                {activeStep !== 3 ? (
+                {activeStep !== 4 ? (
                     <Button
                         variant="contained"
                         className="primary-color"
@@ -73,7 +73,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                         disabled={
                             (
                                 (activeStep == 1 && watch("viewers") == 0) ||
-                                (activeStep == 2 && (watch("link_one_error") || watch("link_two_error") || watch("link_three_error")))
+                                (activeStep == 3 && (watch("link_one_error") || watch("link_two_error") || watch("link_three_error")))
                             ) ? true : false
                         }
                     >
@@ -82,7 +82,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                 ) : null}
 
                 {adStatus == "Unpublish" ? (
-                    activeStep == 3 ? (
+                    activeStep == 4 ? (
                         <Button
                             variant="contained"
                             color="secondary"
@@ -94,7 +94,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                     ) : null
                 ) : (
                     <>
-                        {activeStep == 3 ? (
+                        {activeStep == 4 ? (
                             <Button
                                 variant="contained"
                                 className="primary-color"
@@ -105,7 +105,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                             </Button>
                         ) : null}
 
-                        {activeStep == 3 ? (
+                        {activeStep == 4 ? (
                             <Button
                                 variant="contained"
                                 className="primary-color"

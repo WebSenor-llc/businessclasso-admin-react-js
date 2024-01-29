@@ -49,21 +49,21 @@ export const CreateAdForAdminSchema = yup.object().shape({
       }
       return true;
     }),
-  question: yup.string().when(["active_step", "isVote"], {
-    is: (active_step, isVote) => active_step === 2 && isVote,
-    then: () => yup.string().required("Poll question is required.")
-  }),
-  answers: yup.array().when(["active_step", "isVote"], {
-    is: (active_step, isVote) => active_step === 2 && isVote,
-    then: () => yup.array().of(
-      yup.object().shape({
-        option: yup.string().required("Option is required.")
-      })
-    )
-  }),
+    question: yup.string().when(["active_step", "isVote"], {
+      is: (active_step, isVote) => active_step === 2 && isVote,
+      then: () => yup.string().required("Poll question is required.")
+    }),
+    answers: yup.array().when(["active_step", "isVote"], {
+      is: (active_step, isVote) => active_step === 2 && isVote,
+      then: () => yup.array().of(
+        yup.object().shape({
+          option: yup.string().required("Option is required.")
+        })
+      )
+    }),
 
   action_one: yup.object().when("active_step", {
-    is: 2,
+    is: 3,
     then: () =>
       yup.object().shape({
         type: yup.string(),
@@ -138,7 +138,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
       }),
   }),
   action_two: yup.object().when("active_step", {
-    is: 2,
+    is: 3,
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
@@ -203,7 +203,7 @@ export const CreateAdForAdminSchema = yup.object().shape({
       }),
   }),
   action_three: yup.object().when("active_step", {
-    is: 2,
+    is: 3,
     then: () =>
       yup.object().shape({
         type: yup.string().nullable(),
