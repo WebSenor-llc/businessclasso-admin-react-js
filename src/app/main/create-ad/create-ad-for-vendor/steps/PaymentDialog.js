@@ -21,8 +21,7 @@ function PaymentDialog({ show, setShow, data }) {
     if (data) {
       const subTotal = parseFloat(data?.remaining_budget) || 0
       const gstAmount = parseFloat(data?.gst_amount) || 0
-      const postPaidBudget = parseFloat(data?.postpaid_budget) || 0
-      const total = subTotal + gstAmount + postPaidBudget
+      const total = subTotal + gstAmount
       setAmount(total)
     }
   }, [data])
