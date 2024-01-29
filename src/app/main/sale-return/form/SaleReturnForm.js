@@ -1,57 +1,33 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Autocomplete, Button, TextField, TextareaAutosize, Typography } from "@mui/material"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
-import { showMessage } from "app/store/fuse/messageSlice"
-import store from "app/store/index"
-import dayjs from "dayjs"
-import React, { useEffect, useState } from "react"
-import { Controller, useForm } from "react-hook-form"
+import React, { useState, useEffect } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import apiService from "src/app/services/apiService/apiService"
-import ProductFields from "./ProductFields"
+import { Autocomplete, Button, TextField, Typography } from "@mui/material"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
+import dayjs from "dayjs"
+import store from "app/store/index"
+import { showMessage } from "app/store/fuse/messageSlice"
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
+import Products from "./Products"
 
-const defaultValues = {
-    payment_method: { id: "", label: "" },
-    dynamicFields: [
-        {
-            product_id: { id: "", label: "" },
-            price: '',
-            quantity: '',
-            amount: '',
-            return_qty: '',
-        }
-    ],
-    total: 0,
-    sale_type: { id: "Overall", label: "Overall" },
-}
-
-const return_types = [
-    { id: "Overall", label: "Overall" },
-    { id: "Partially", label: "Partially" },
-]
+const return_types = [{ id: "Overall", label: "Overall" }, { id: "Partially", label: "Partially" }]
 
 function SaleReturnForm() {
     const { id } = useParams()
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
-    const [noDataFound, setNoDataFound] = useState(false)
+    const [products, setProducts] = useState([])
     const [saleData, setSaleData] = useState(null)
-    const [data, setData] = useState(null)
+    const [errors, setErrors] = useState(null)
+    const [noDataFound, setNoDataFound] = useState(false)
     const [confirmModal, setConfirmModal] = useState(false)
-    const {
-        handleSubmit, control, watch, setValue,
-        getValues, setError, clearErrors, formState: { errors }
-    } = useForm({
-        mode: "onChange",
-        defaultValues,
-    })
+    const [form, setForm] = useState({ return_type: { id: '', label: '' }, return_date: '' })
 
     const getSaleDetails = () => {
         setLoading(true)
@@ -60,7 +36,6 @@ function SaleReturnForm() {
                 if (!res?.data) {
                     setNoDataFound(true)
                 }
-
                 const tempProducts = []
                 let total = 0
                 res?.data?.saleitem?.map(item => {
@@ -68,74 +43,84 @@ function SaleReturnForm() {
                         product_id: { id: item?.product?.id || "", label: item?.product?.name || "" },
                         price: item?.per_product_price,
                         quantity: item?.qty,
+                        return_qty: item?.qty,
                         amount: parseInt(item?.per_product_price) * parseInt(item?.qty),
                         purchase_item_id: item?.purchase_item_id,
                         sale_item_id: item?.id,
-                        store_id: item?.store_id
+                        store_id: item?.store_id,
+                        selling_price: item?.product?.selling_price
                     }
                     tempProducts.push(obj)
                     total += parseInt(item?.per_product_price) * parseInt(item?.qty)
                 })
-                setValue("invoice_no", res?.data?.invoice_no)
-                setValue("dynamicFields", tempProducts)
-                setValue("total", total)
+                setProducts(tempProducts)
                 setSaleData(res?.data)
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
     useEffect(() => {
+        if (!user?.data?.selected_store?.kyc_status) {
+            navigate('/')
+        }
         getSaleDetails()
     }, [])
 
-    const onSubmit = (data) => {
-        if (data?.sale_type?.id == 'Partially') {
-            data?.dynamicFields?.map((item, index) => {
-                const { quantity, return_qty } = item
-                if (return_qty == '' || return_qty == 0) {
-                    setError(`dynamicFields[${index}].return_qty`, { message: "Return quantity is required." })
-                } else if (return_qty < 1) {
-                    setError(`dynamicFields[${index}].return_qty`, { message: 'Return quantity should not less than 1.' })
-                } else if (parseInt(return_qty) > parseInt(quantity)) {
-                    setError(`dynamicFields[${index}].return_qty`, { message: 'Return quantity should not greater than quantity.' })
-                } else {
-                    clearErrors()
-                    setConfirmModal(true)
-                    setData(data)
-                }
-            })
+    function handleChange(name, value) {
+        setForm({ ...form, [name]: value })
+        const newErrors = { ...errors }
+        delete newErrors?.[name]
+        setErrors(newErrors)
+    }
+
+    function isFormValid() {
+        const newErrors = { ...errors }
+        if (form?.return_type?.id == "") {
+            newErrors.return_type = "Please select sell return type."
+        }
+        if (form?.return_date == "") {
+            newErrors.return_date = "Please enter return date."
+        }
+        setErrors(newErrors)
+        if (!form?.return_date || !form?.return_type?.id) {
+            return false
         } else {
-            setConfirmModal(true)
-            setData(data)
+            return true
         }
     }
 
-    const handleReturnSale = () => {
-        setConfirmModal(false)
+    function onSubmit() {
+        if (isFormValid()) {
+            setConfirmModal(true)
+        }
+    }
+
+    function handleReturnSale() {
         setLoading(true)
         const _form = new FormData()
         _form.append("sale_id", id)
-        _form.append("return_date", dayjs(data?.return_date).format("YYYY-MM-DD"))
+        _form.append("return_date", dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", saleData?.payment_status)
-        _form.append("overallreturn", data?.sale_type?.id == 'Overall' ? 1 : 0)
+        _form.append("overallreturn", form?.return_type?.id == 'Overall' ? 1 : 0)
         _form.append("invoice_no", saleData?.invoice_no)
-        _form.append('remark', data?.remark)
         _form.append('store_id', user?.data?.selected_store?.id)
-        if (data?.sale_type?.id != 'Overall') {
-            data?.dynamicFields?.map((item, index) => {
-                if (item?.return_qty > 0) {
-                    _form.append(`product[${index}][product_id]`, item?.product_id?.id)
-                    _form.append(`product[${index}][per_product_price]`, item?.price)
-                    _form.append(`product[${index}][qty]`, item?.return_qty)
-                    _form.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
-                    _form.append(`product[${index}][sale_item_id]`, item?.sale_item_id)
-                    _form.append(`product[${index}][store_id]`, item?.store_id)
-                }
+        if (form?.remark) {
+            _form.append('remark', data?.remark)
+        }
+        if (form?.return_type?.id != "Overall") {
+            products?.forEach((product, index) => {
+                _form.append(`product[${index}][product_id]`, product?.product_id?.id)
+                _form.append(`product[${index}][per_product_price]`, product?.price)
+                _form.append(`product[${index}][qty]`, product?.return_qty)
+                _form.append(`product[${index}][purchase_item_id]`, product?.purchase_item_id)
+                _form.append(`product[${index}][sale_item_id]`, product?.sale_item_id)
+                _form.append(`product[${index}][store_id]`, product?.store_id)
+                _form.append(`product[${index}][selling_price]`, product?.selling_price)
             })
         }
-
         apiService.saleReturn(_form).then(res => {
             if (res?.code == 200) {
+                setConfirmModal(false)
                 navigate("/apps/sale-return/list")
                 store.dispatch(showMessage({ message: res?.message, variant: "success" }))
             }
@@ -164,115 +149,86 @@ function SaleReturnForm() {
                                 variant="contained"
                                 color="secondary"
                                 autoFocus
+                                disabled={Boolean(loading)}
                                 onClick={handleReturnSale}
                             >
-                                Yes
+                                {loading ? "Please wait" : "Yes"}
                             </Button>
                         </>
                     }
                 />
 
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <FusePageCarded
-                        header={
-                            <CommonFormHeader
-                                navigateBack={() => navigate(-1)}
-                                title={"Sell Return"}
-                                loading={loading}
-                                hidePreText={true}
-                            />
-                        }
-                        content={
-                            loading ? (
-                                <FuseLoading />
-                            ) : (
-                                <div className="p-16 sm:p-24">
-                                    <div className="grid lg:grid-cols-3 gap-10">
-                                        <Controller
-                                            name="sale_type"
-                                            defaultValue=""
-                                            control={control}
-                                            render={({ field: { onChange, value } }) => (
-                                                <Autocomplete
-                                                    options={return_types}
-                                                    onChange={(event, item) => {
-                                                        onChange(item);
-                                                        setValue("sale_type", item)
-                                                    }}
-                                                    value={value}
-                                                    renderInput={(params) => (
-                                                        <TextField
-                                                            {...params}
-                                                            label="Sell Return Type"
-                                                            error={errors?.sale_type?.id || ""}
-                                                            helperText={errors?.sale_type?.id?.message || ""}
-                                                        />
-                                                    )}
-                                                />
-                                            )}
-                                        />
+                <FusePageCarded
+                    header={
+                        <CommonFormHeader
+                            navigateBack={() => navigate(-1)}
+                            title={"Sell Return"}
+                            hidePreText={true}
+                            handleSubmit={onSubmit}
+                            disabled={Boolean(loading)}
+                        />
+                    }
+                    content={
+                        loading ? (
+                            <FuseLoading />
+                        ) : (
+                            <div className="p-16 sm:p-24 min-h-[80vh]">
+                                <div className="grid lg:grid-cols-3 gap-10">
+                                    <Autocomplete
+                                        className="mt-8"
+                                        options={return_types}
+                                        value={form?.return_type}
+                                        onChange={(event, value) => handleChange("return_type", value)}
+                                        renderInput={(params) => (
+                                            <TextField
+                                                {...params}
+                                                label="Sell Return Type"
+                                                error={errors?.return_type || ""}
+                                                helperText={errors?.return_type || ""}
+                                            />
+                                        )}
+                                    />
 
-                                        <Controller
-                                            name="return_date"
-                                            control={control}
-                                            defaultValue={dayjs()}
-                                            render={({ field }) => (
-                                                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                                    <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                                        <DatePicker
-                                                            {...field}
-                                                            className="w-full"
-                                                            disableFuture
-                                                            format="DD-MM-YYYY"
-                                                            label="Return Date"
-                                                            slotProps={{
-                                                                textField: {
-                                                                    helperText: errors?.return_date?.message || "",
-                                                                    error: errors?.return_date?.message || "",
-                                                                },
-                                                            }}
-                                                        />
-                                                    </DemoContainer>
-                                                </LocalizationProvider>
-                                            )}
-                                        />
+                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                        <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                            <DatePicker
+                                                disableFuture
+                                                className="w-full"
+                                                format="DD-MM-YYYY"
+                                                label="Return Date"
+                                                onChange={date => handleChange("return_date", date)}
+                                                slotProps={{
+                                                    textField: {
+                                                        helperText: errors?.return_date || "",
+                                                        error: errors?.return_date || "",
+                                                    },
+                                                }}
+                                            />
+                                        </DemoContainer>
+                                    </LocalizationProvider>
 
-                                        <Controller
-                                            name="remark"
-                                            control={control}
-                                            defaultValue=""
-                                            render={({ field }) => (
-                                                <TextField
-                                                    {...field}
-                                                    fullWidth
-                                                    multiline
-                                                    label="Sell Return Note"
-                                                    InputProps={{
-                                                        inputComponent: TextareaAutosize,
-                                                        rows: 4
-                                                    }}
-                                                />
-                                            )}
-                                        />
-                                    </div>
-
-                                    <Typography className="mx-4 mt-10 font-medium text-lg">
-                                        Sold Items
-                                    </Typography>
-
-                                    <ProductFields
-                                        control={control}
-                                        errors={errors}
-                                        setValue={setValue}
-                                        getValues={getValues}
-                                        productOptions={[]}
-                                        watch={watch}
+                                    <TextField
+                                        fullWidth
+                                        name="remark"
+                                        className="mt-8"
+                                        label="Sell Return Note (Optional)"
+                                        onChange={(ev) => handleChange("remark", ev?.target?.value)}
                                     />
                                 </div>
-                            )
-                        }
-                    />
-                </form>
+
+                                <Typography className="mx-4 mt-20 font-medium text-xl">
+                                    Sold Items
+                                </Typography>
+
+                                <Products
+                                    form={form}
+                                    products={products}
+                                    setProducts={setProducts}
+                                />
+                            </div>
+                        )
+                    }
+                />
             </React.Fragment>
         )
 }

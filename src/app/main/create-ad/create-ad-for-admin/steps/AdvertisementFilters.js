@@ -116,7 +116,7 @@ function AdvertisementFilters({
               res?.data?.data?.map((item) => {
                 let concatenatedString = "";
                 for (const key in item) {
-                  if (key !== "id" && item[key] !== null) {
+                  if (key !== "id" && item[key] !== null && key != "full_address") {
                     concatenatedString += item[key] + " ";
                   }
                 }
