@@ -36,20 +36,21 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
     });
     const handleSelectCheckbox = (type, e) => {
         const value = e.target.value;
-        const checked =selectedFilter[type]===undefined?true:selectedFilter[type]?.find((el) => el.id === Number(value)) === undefined? true : false;
+        const checked = selectedFilter[type] === undefined ? true : selectedFilter[type]?.find((el) => el.id === Number(value)) === undefined ? true : false;
         const parent = data[type]?.find((el) => el.id === Number(value));
-        console.log(value, checked, parent, type, selectedFilter[type]?.find((el) => el.id === Number(value)))
-        if(parent!==undefined){
-        if (checked) {
-            const temp = selectedFilter[type] || [];
-            temp.push(parent);
-            setSelectedFilter({ ...selectedFilter, [type]: temp });
-        } else {
-            const updated = selectedFilter[type]?.filter(
-                (item) => item?.id != e.target.value
-            );
-            setSelectedFilter({ ...selectedFilter, [type]: updated });
-        }}
+        console.log(value, checked, parent, type,selectedFilter[type], selectedFilter[type]?.find((el) => el.id === Number(value)))
+        if (parent !== undefined) {
+            if (checked) {
+                const temp = selectedFilter[type] || [];
+                temp.push(parent);
+                setSelectedFilter({ ...selectedFilter, [type]: temp });
+            } else {
+                const updated = selectedFilter[type]?.filter(
+                    (item) => item?.id != e.target.value
+                );
+                setSelectedFilter({ ...selectedFilter, [type]: updated });
+            }
+        }
     };
     const resetFilter = () => {
         resetField('occupation');
@@ -90,7 +91,6 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                             <>
                                 <Typography className='mb-16'>Business Name</Typography>
                                 <TextField
-
                                     className="mx-4 mt-10 w-full"
                                     type="text"
                                     name="name"
@@ -106,7 +106,7 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                     multiple
                                     id="checkboxes-occupation"
                                     options={data?.occupation}
-                                    onClose={(e)=>{console.log(e)}}
+                                    onClose={(e) => { console.log(e) }}
                                     name={'occupation'}
                                     value={selectedFilter['occupation'] ?? []}
                                     disableCloseOnSelect
@@ -129,6 +129,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("occupation", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
 
                                     renderInput={(params) => (
                                         <TextField {...params} label="Occupation" placeholder="Occupation" />
@@ -167,6 +174,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("religion", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
 
                                     renderInput={(params) => (
                                         <TextField {...params} label="Religion" placeholder="Religion" />
@@ -204,11 +218,18 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("income_group", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Yearly Income" placeholder="Yearly Income" />
                                     )}
                                 />
+                                
                             </div>
                         </div>}
                         {view.includes('type_of_ownership') && <div className="mt-10">
@@ -240,7 +261,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Type Of Ownership" placeholder="Type Of Ownership" />
                                     )}
@@ -276,7 +303,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_registered_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Type Of Registered Ownership" placeholder="Type Of Registered Ownership" />
                                     )}
@@ -312,7 +345,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("qualification", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Qualification" placeholder="Qualification" />
                                     )}
@@ -349,7 +388,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("monthly_turnover", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Monthly Turnover" placeholder="Monthly Turnover" />
                                     )}
@@ -385,7 +430,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("interests", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Interests" placeholder="Interests" />
                                     )}
@@ -422,7 +473,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("gender", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Gender" placeholder="Gender" />
                                     )}
@@ -458,6 +515,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_work_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
 
                                     renderInput={(params) => (
                                         <TextField {...params} label="Business Work Category" placeholder="Business Work Category" />
@@ -495,7 +559,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_nature", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Business Nature" placeholder="Business Nature" />
                                     )}
@@ -531,7 +601,13 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                             {option?.label}
                                         </li>
                                     )}
-
+                                    renderTags={(value, getTagProps) =>
+                                        <div className="max-h-[10rem] overflow-y-scroll">
+                                            {value.map((option, index) => (
+                                                <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                            ))}
+                                        </div>
+                                    }
                                     renderInput={(params) => (
                                         <TextField {...params} label="Business Category" placeholder="Business Category" />
                                     )}
