@@ -18,3 +18,5 @@ export const linkedin_link_reg = /^https?:\/\/(www\.)?linkedin\.com\/.*$/
 export const instagram_link_reg = /^https?:\/\/(www\.)?instagram\.com\/.*$/
 
 export const facebook_link_reg = /^https?:\/\/(www\.)?facebook\.com\/.*$/
+
+export const valid_link = /^(http:\/\/www\.|https:\/\/www\.|www\.)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,5}(:[0-9]{1,5})?(\/.*)?$/;

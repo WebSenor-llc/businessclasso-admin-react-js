@@ -3,7 +3,7 @@ import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, To
 import dayjs from 'dayjs';
 import { Controller } from "react-hook-form";
 import { useState } from 'react';
-import { android_link_reg, youtube_link_reg } from 'src/utils/regex';
+import { android_link_reg, valid_link, youtube_link_reg } from 'src/utils/regex';
 
 function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
     const [linkError, setLinkError] = useState(null)
@@ -31,9 +31,17 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         } else if (type == 'install_app' && !android_link_reg.test(value)) {
             setLinkError("Invalid link.")
             setValue("link_one_error", true)
-        } else if ((type == 'visit_website' || type == 'buy_now') && value?.toLowerCase()?.includes("www.businessclasso.com")) {
-            setLinkError("This is a registered title. You can't use it.")
-            setValue("link_one_error", true)
+        } else if (type == "visit_website" || type == "buy_now") {
+            if (!valid_link.test(value)) {
+                setLinkError("Please enter valid link.")
+                setValue("link_one_error", true)
+            } else if (value?.toLowerCase()?.includes("www.businessclasso.com") && userRole != 'super-admin') {
+                setLinkError("This is a registered title. You can't use it.")
+                setValue("link_one_error", true)
+            } else {
+                setLinkError(null)
+                setValue("link_one_error", false)
+            }
         } else if (type == 'subscribe' && !youtube_link_reg.test(value)) {
             setLinkError("Invalid link.")
             setValue("link_one_error", true)
