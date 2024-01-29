@@ -102,10 +102,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         }).catch(error => console.log(error)).finally(() => setBarcodeUpdating(false))
     }
 
-    const handleSearchOption = (query) => {
-        setSearchedText(query)
-    }
-
     function handleProductSelect(item) {
         setValue("amount", item?.price)
         setValue("selling_price", item?.selling_price)

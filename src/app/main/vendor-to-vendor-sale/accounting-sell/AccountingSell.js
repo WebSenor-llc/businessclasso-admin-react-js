@@ -192,7 +192,6 @@ function AccountingSell() {
         const _payload = new FormData()
         _payload.append("sale_type", "sale")
         _payload.append("user_id", selectedCustomer?.id)
-        _payload.append("state", selectedCustomer?.state)
         _payload.append("quotation_id", id)
         _payload.append("sale_total", total)
         _payload.append("payable_amount", data?.payable_amount)

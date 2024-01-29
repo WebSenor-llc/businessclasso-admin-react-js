@@ -2744,7 +2744,7 @@ const [filterData,setFilterData]=useState({
                                                     component="th"
                                                     scope="row"
                                                   >
-                                                    <div className="flex items-center gap-10">
+                                                    <div className="flex items-center gap-10 flex-wrap">
                                                     {props.editAction && (
                                                       <slot onClick={() => onProps(n, 'edit')}>
                                                         {props.editAction}

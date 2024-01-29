@@ -2688,7 +2688,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getStoresProducts = (query) => {
     return new Promise((resolve, reject) => {
-      http.get('product' + query).then(response => {
+      http.get('products' + query).then(response => {
           if (response.code === 200) {
             resolve(response.data);
           } else {
