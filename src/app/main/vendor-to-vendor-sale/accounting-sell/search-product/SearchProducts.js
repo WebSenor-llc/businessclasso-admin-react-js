@@ -325,6 +325,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                 {...params}
                                 label={"Search Product/Service"}
                                 fullWidth
+                                autoFocus
                                 error={!!prevErrors?.products?.message}
                                 helperText={prevErrors?.products?.message ? prevErrors?.products?.message : null}
                             />

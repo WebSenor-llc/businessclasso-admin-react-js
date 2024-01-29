@@ -302,6 +302,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                         {...params}
                                         label={"Search " + itemType}
                                         fullWidth
+                                        autoFocus
                                         error={!!errors?.product?.label}
                                         helperText={errors?.product?.label ? errors?.product?.label?.message : null}
                                     />

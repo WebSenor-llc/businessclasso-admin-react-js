@@ -311,6 +311,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                             label={"Product"}
                                             errors={Boolean(errors?.product_id)}
                                             helperText={errors?.product_id?.id?.message}
+                                            autoFocus
                                         />
                                     )}
                                 />
