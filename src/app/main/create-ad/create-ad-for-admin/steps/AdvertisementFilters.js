@@ -449,6 +449,7 @@ function AdvertisementFilters({
                     handleSearchLocation(event, value)
                   }
                   onChange={(event, value) => handleSelectLocation(value)}
+                  filterOptions={(option) => option}
                   renderInput={(params) => (
                     <TextField
                       {...params}

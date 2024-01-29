@@ -351,6 +351,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 getOptionLabel={(option) => option?.label}
                                 onInputChange={(event, value) => handleSearchLocation(event, value)}
                                 onChange={(event, value) => handleSelectLocation(value)}
+                                filterOptions={(option) => option}
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}

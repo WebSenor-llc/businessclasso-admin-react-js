@@ -60,9 +60,6 @@ function SaleReturnForm() {
     }
 
     useEffect(() => {
-        if (!user?.data?.selected_store?.kyc_status) {
-            navigate('/')
-        }
         getSaleDetails()
     }, [])
 
