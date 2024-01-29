@@ -62,7 +62,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                 setValue("share_ad.amount", newAmount);
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                 let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + newAmount;
+                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission")) * parseFloat(watch('view_limit') || 1) * parseFloat(end_day)) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("postpaid_budget")) || 0) + newAmount;
                                 setValue("total_budget", total_budget);
                             }}
                             error={errors?.share_ad?.qty || ""}
@@ -93,8 +93,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                 setValue("share_ad.customer_commission", '');
                                 setValue("share_ad.admin_fee", '');
                                 const total_amount =
-                                    Number(e.target.value) * Number(watch("share_ad.qty"));
+                                    parseFloat(e.target.value) * parseFloat(watch("share_ad.qty"));
                                 setValue("share_ad.amount", total_amount);
+                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission"))) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("postpaid_budget")) || 0) + total_amount;
+                                setValue("total_budget", total_budget);
                             }}
                             value={value}
                             error={errors?.share_ad?.amount || ""}
@@ -123,7 +125,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                if (Number(e.target.value) > Number(watch("share_ad.rate"))) {
+                                if (parseFloat(e.target.value) > parseFloat(watch("share_ad.rate"))) {
                                     setValue("share_ad.customer_commission", watch("share_ad.rate"))
                                     setValue("share_ad.admin_fee", 0)
                                 } else {

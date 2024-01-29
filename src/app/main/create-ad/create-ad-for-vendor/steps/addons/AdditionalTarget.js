@@ -35,7 +35,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
             if (!valid_link.test(value)) {
                 setLinkError("Please enter valid link.")
                 setValue("link_one_error", true)
-            } else if (value?.toLowerCase()?.includes("www.businessclasso.com") && userRole != 'super-admin') {
+            } else if (value?.toLowerCase()?.includes("www.businessclasso.com")) {
                 setLinkError("This is a registered title. You can't use it.")
                 setValue("link_one_error", true)
             } else {

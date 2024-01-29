@@ -1,6 +1,5 @@
 import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography, } from "@mui/material";
 import store from "app/store/index";
-import dayjs from "dayjs";
 import React, { useEffect, useState } from "react";
 
 const cols = ["Action", "Rate", "Viewers", "Budget", "No of View Per User Per day", "Number of days"];
@@ -9,12 +8,7 @@ function Preview({ watch, setValue }) {
   const { user, userConfig } = store.getState()
   const [banners, setBanners] = useState(watch("banners"));
   const [postpaidData, setePostPadData] = useState([]);
-  const subTotal = (watch('user_view_limit') != 0 || watch("user_view_limit") != '') ?
-    (
-      parseFloat(watch('user_budget')) + parseFloat(watch("addon_prepaid_budget")) + parseFloat(watch("postpaid_budget"))
-    ) : (
-      parseFloat(watch("total_budget")) + parseFloat(watch("addon_prepaid_budget")) + parseFloat(watch("postpaid_budget"))
-    )
+  const subTotal = parseFloat(watch("total_budget"))
   const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
   const total = subTotal + taxAmount
   setValue("gst_amount", taxAmount)
@@ -198,7 +192,7 @@ function Preview({ watch, setValue }) {
                       View (Postpaid)
                     </TableCell>
                     <TableCell align="left">
-                      {(parseFloat(watch("commission"))).toFixed(2)}
+                      {(parseFloat(watch("view_ad.rate"))).toFixed(2)}
                     </TableCell>
                     <TableCell align="left">
                       {watch("view_ad.qty")}

@@ -62,7 +62,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                     parseFloat(watch("view_ad.rate")) || 0;
                                 setValue("view_ad.amount", newAmount);
                                 setValue("postpaid_budget", newAmount)
-                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission"))) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + newAmount;
                                 setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.qty || ""}
@@ -93,9 +93,12 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 onChange(e.target.value);
                                 setValue("view_ad.customer_commission", '');
                                 const total_amount =
-                                    Number(e.target.value) * Number(watch("view_ad.qty"));
+                                    parseFloat(e.target.value) * parseFloat(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
-                                
+
+                                setValue("postpaid_budget", total_amount)
+                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission"))) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + total_amount;
+                                setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.rate || ""}
                             helperText={errors?.view_ad?.rate?.message || ""}

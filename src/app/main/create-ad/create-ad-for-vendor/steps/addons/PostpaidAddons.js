@@ -64,7 +64,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 setValue("postpaid_budget", newAmount)
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                 let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("action_one.amount")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission")) * parseFloat(watch('view_limit') || 1) * parseFloat(end_day)) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + newAmount;
                                 setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.qty || ""}
@@ -99,6 +99,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                     Number(e.target.value) * Number(watch("view_ad.qty"));
                                 setValue("view_ad.amount", total_amount);
                                 // setValue("postpaid_budget", newAmount)
+                                setValue("postpaid_budget", total_amount)
+                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission"))) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + total_amount;
+                                setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.rate || ""}
                             helperText={errors?.view_ad?.rate?.message || ""}
@@ -126,7 +129,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                             value={value}
                             onChange={(e) => {
                                 onChange(e.target.value);
-                                if (Number(e.target.value) > Number(watch("view_ad.rate"))) {
+                                if (parseFloat(e.target.value) > parseFloat(watch("view_ad.rate"))) {
                                     setValue("view_ad.customer_commission", watch("view_ad.rate"))
                                     setValue("view_ad.admin_fee", 0);
                                 } else {
