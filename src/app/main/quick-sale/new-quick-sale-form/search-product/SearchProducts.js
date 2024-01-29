@@ -146,10 +146,9 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
 
                 temp[isProductExistIndex].qty += 1
                 if (temp[isProductExistIndex]?.tax_type == 'inclusive') {
-                    temp[isProductExistIndex].amount = Number(selling_price) * temp?.[isProductExistIndex]?.qty
-                    console.log(temp[isProductExistIndex])
+                    temp[isProductExistIndex].amount = temp[isProductExistIndex].qty * selling_price
                 } else {
-                    temp[isProductExistIndex].amount += Number(temp?.[isProductExistIndex]?.price) + Number(taxAmount)
+                    temp[isProductExistIndex].amount += parseFloat(temp?.[isProductExistIndex]?.price) + parseFloat(taxAmount)
                 }
             } else {
                 const last_purchase = data?.purchase_item?.[data?.purchase_item?.length - 1]

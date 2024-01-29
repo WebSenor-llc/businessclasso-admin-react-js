@@ -123,9 +123,9 @@ function AdvertisementFilters({
 
   const handleSearchLocation = (event,searchValue) => {
     if (event?.target?.value===searchValue) {
-    /*   if (debounceTimeout) {
+       if (debounceTimeout) {
         clearTimeout(debounceTimeout);
-      } */
+      } 
       setDebounceTimeout(
         setTimeout(() => {
           fetchLocations(searchValue);

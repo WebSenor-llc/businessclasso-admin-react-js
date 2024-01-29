@@ -107,9 +107,9 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
 
     const handleSearchLocation = (event, searchValue) => {
         if (searchValue === event.target.value) {
-            /*  if (debounceTimeout) {
-                 clearTimeout(debounceTimeout);
-             } */
+            if (debounceTimeout) {
+                clearTimeout(debounceTimeout);
+            }
             setDebounceTimeout(
                 setTimeout(() => {
                     fetchLocations(searchValue);

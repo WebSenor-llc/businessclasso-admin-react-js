@@ -108,36 +108,34 @@ function AdvertisementFilters({
 
   const fetchLocations = (query) => {
     setLocationLoading(true);
-    apiService
-      .getLocations(query)
-      .then((res) => {
-        if (res?.data?.code === 200) {
-          const temp = [];
-          res?.data?.data?.map((item) => {
-            let concatenatedString = "";
-            for (const key in item) {
-              if (key !== "id" && item[key] !== null) {
-                concatenatedString += item[key] + " ";
-              }
+        apiService
+          .getLocations(query)
+          .then((res) => {
+            if (res?.data?.code === 200) {
+              const temp = [];
+              res?.data?.data?.map((item) => {
+                let concatenatedString = "";
+                for (const key in item) {
+                  if (key !== "id" && item[key] !== null) {
+                    concatenatedString += item[key] + " ";
+                  }
+                }
+                temp.push({
+                  id: item?.id,
+                  label: concatenatedString?.trim(),
+                  values: item,
+                });
+              });
+              setLocationOptions(temp);
             }
-            temp.push({
-              id: item?.id,
-              label: concatenatedString?.trim(),
-              values: item,
-            });
-          });
-          setLocationOptions(temp);
-        }
-      })
-      .catch((error) => console.log(error))
-      .finally(() => setLocationLoading(false));
+          }).catch((error) => console.log(error)).finally(() => setLocationLoading(false));
   };
 
   const handleSearchLocation = (event, searchValue) => {
     if (event?.target?.value === searchValue) {
-      /*   if (debounceTimeout) {
+         if (debounceTimeout) {
           clearTimeout(debounceTimeout);
-        } */
+        } 
       setDebounceTimeout(
         setTimeout(() => {
           fetchLocations(searchValue);

@@ -132,13 +132,13 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                         const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
 
                                         temp[existingProductIndex].qty += addToCart
-                                        
+
                                         temp[existingProductIndex].price = selling_price
                                         if (temp[existingProductIndex]?.tax_type == 'inclusive') {
-                                            temp[existingProductIndex].amount += selling_price
+                                            temp[existingProductIndex].amount = temp[existingProductIndex].qty * selling_price
                                         } else {
                                             const taxAmount = selling_price * item?.tax / 100
-                                            temp[existingProductIndex].amount += Number(temp?.[existingProductIndex]?.price) + Number(taxAmount)
+                                            temp[existingProductIndex].amount += parseFloat(temp?.[existingProductIndex]?.price) + parseFloat(taxAmount)
                                         }
 
                                         temp[existingProductIndex]['tax'] = { id: item?.tax || 0, label: item?.tax || 0 }
