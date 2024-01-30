@@ -244,7 +244,7 @@ function CreateAdForAdmin() {
       setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender);
 
-      if (!admin_ad_id) {
+      if (!admin_ad_id && !adData?.id) {
         apiService
           .createAdvertisement(_form)
           .then((res) => {

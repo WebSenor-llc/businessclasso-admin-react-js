@@ -273,7 +273,7 @@ function CreateAdForVendor() {
     } else {
       setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender);
-      if (!vendor_ad_id) {
+      if (!vendor_ad_id && !adData?.id) {
         apiService
           .createAdvertisement(_form)
           .then((res) => {
