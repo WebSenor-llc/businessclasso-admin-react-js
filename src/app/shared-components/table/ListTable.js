@@ -892,6 +892,8 @@ const [filterData,setFilterData]=useState({
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type === "create-purchase") {
+      props.createPurchase.props.onGetProps(rowData);
     } else if (type == 'reject-ad') {
       props.rejectAdv.props.onGetProps(rowData)
     } else if (type == 'view-ad-analytics') {
@@ -1399,6 +1401,20 @@ const [filterData,setFilterData]=useState({
     // 	}
     // }
   };
+
+  const createPurchase = (data) => {
+    return (
+      <React.Fragment>
+        {props?.createPurchase && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, 'create-purchase')}>
+              {props?.createPurchase}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    )
+  }
 
   const rejectAdv = (data) => {
     return (
@@ -2783,6 +2799,17 @@ const [filterData,setFilterData]=useState({
                                                     
 
                                                     {!props?.isPringingRequest && editRole(n)}
+
+                                                    {props?.isCompletedSell && n?.is_purchase == 0 &&
+                                                     n?.sale_type == "sale" && n?.store_id != user?.data?.selected_store?.id && (
+                                                        createPurchase(n)  
+                                                    )}
+
+                                                    {props?.isCompletedSell && (
+                                                      n?.is_purchase == 0 && n?.sale_type == "quick_sale" && (
+                                                        createPurchase(n)
+                                                      )
+                                                    )}
 
                                                     {props?.isPringingRequest && n?.status != 'Cancel'
                                                     && (editRole(n))}

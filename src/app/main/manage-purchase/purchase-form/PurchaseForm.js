@@ -168,8 +168,8 @@ function PurchaseForm() {
         _payload.append('date', dayjs(data?.date).format('YYYY-MM-DD') || '')
         _payload.append('supplier_id', data?.supplier_id?.id)
         _payload.append('store_id', user?.data?.selected_store?.id)
-        _payload.append('purchase_paid', data?.purchase_paid || 0)
-        _payload.append('purchase_total', data?.total)
+        _payload.append('purchase_paid', (parseFloat(data?.purchase_paid))?.toFixed(2) || 0)
+        _payload.append('purchase_total', (parseFloat(data?.total))?.toFixed(2) || 0)
         _payload.append("payment_method", selectedPayment)
         _payload.append('ledger_type', selectedPayment == 'Cash' ? "Cash" : "Bank")
         _payload.append("remark", data?.remark)
@@ -203,13 +203,13 @@ function PurchaseForm() {
             }
             _payload.append(`${key}[${index}][id]`, item?.product_id?.id)
             if (item?.tax_type == 'inclusive') {
-                _payload.append(`${key}[${index}][purchase_price]`, item?.per_unit_purchase_price || 0)
-                _payload.append(`${key}[${index}][per_product_price]`, item?.per_unit_purchase_price || 0)
-                _payload.append(`${key}[${index}][selling_price]`, item?.per_unit_selling_price || 0)
+                _payload.append(`${key}[${index}][purchase_price]`, (parseFloat(item?.per_unit_purchase_price))?.toFixed(2) || 0)
+                _payload.append(`${key}[${index}][per_product_price]`, (parseFloat(item?.per_unit_purchase_price))?.toFixed(2) || 0)
+                _payload.append(`${key}[${index}][selling_price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2) || 0)
             } else {
-                _payload.append(`${key}[${index}][purchase_price]`, item?.amount || 0)
-                _payload.append(`${key}[${index}][per_product_price]`, item?.amount || 0)
-                _payload.append(`${key}[${index}][selling_price]`, item?.selling_price || 0)
+                _payload.append(`${key}[${index}][purchase_price]`, (parseFloat(item?.amount))?.toFixed(2) || 0)
+                _payload.append(`${key}[${index}][per_product_price]`, (parseFloat(item?.amount))?.toFixed(2) || 0)
+                _payload.append(`${key}[${index}][selling_price]`, (parseFloat(item?.selling_price))?.toFixed(2) || 0)
             }
             _payload.append(`${key}[${index}][unit_id]`, item?.unit_id?.id)
             _payload.append(`${key}[${index}][alert_stock]`, item?.alert_stock || 0)

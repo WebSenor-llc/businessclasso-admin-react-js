@@ -13,7 +13,7 @@ function Summary({ watch, user, errors, control }) {
                             Total Amount
                         </Typography>
                         <Typography className="font-medium">
-                            {user?.data?.selected_store?.currency_data?.symbol} {watch("total")}
+                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("total")))?.toFixed(2)}
                         </Typography>
                     </div>
                     <div className="flex items-center justify-between gap-10 mt-10">

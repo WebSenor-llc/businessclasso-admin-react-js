@@ -10,7 +10,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
         const updated = products?.filter((item, key) => key != index)
         let total = 0
         updated?.map(item => {
-            total += parseInt(item?.amount) * item?.qty
+            total += parseFloat(item?.amount) * item?.qty
         })
         setValue("total", total)
         setValue("purchase_paid", total)
@@ -30,7 +30,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
         if (productToUpdate?.tax_type == 'exclusive') {
             productToUpdate.per_product_price = (parseFloat(productToUpdate?.amount) * (productToUpdate?.qty))
         } else {
-            productToUpdate.per_product_price = reverseCalculate(parseFloat(productToUpdate?.amount), parseInt(productToUpdate?.tax?.id))
+            productToUpdate.per_product_price = reverseCalculate(parseFloat(productToUpdate?.amount), parseFloat(productToUpdate?.tax?.id))
         }
 
         let total = 0
@@ -38,7 +38,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
             if (item?.tax_type == 'inclusive') {
                 total += item?.amount * item?.qty
             } else {
-                total += calculateExclusivePrice(parseFloat(item?.amount) * item?.qty, parseInt(item?.tax?.id))
+                total += calculateExclusivePrice(parseFloat(item?.amount) * item?.qty, parseFloat(item?.tax?.id))
             }
         })
         setValue("total", total)
@@ -72,11 +72,13 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                             let tax = 0
                             let subtotal = 0
                             if (product?.tax_type == 'inclusive') {
+                                const price = calculateInclusivePrice(parseFloat(product?.per_unit_purchase_price), parseFloat(product?.tax?.id))
                                 tax = (product?.per_unit_purchase_price * product?.qty * (product?.tax?.id / 100))
-                                subtotal = calculateInclusivePrice(parseFloat(product?.per_unit_purchase_price) * product?.qty, parseInt(product?.tax?.id))
+                                subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
                             } else {
+                                const price = calculateExclusivePrice(parseFloat(product?.per_unit_purchase_price), parseFloat(product?.tax?.id))
                                 tax = (product?.amount * product?.qty * (product?.tax?.id / 100))
-                                subtotal = calculateExclusivePrice(parseFloat(product?.amount) * product?.qty, parseInt(product?.tax?.id))
+                                subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
                             }
 
                             return (

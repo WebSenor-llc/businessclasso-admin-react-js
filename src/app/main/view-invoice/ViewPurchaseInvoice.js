@@ -80,10 +80,10 @@ function ViewPurchaseInvoice() {
                                     {products?.map((product, index) => {
                                         let subTotal = 0
                                         if (product?.tax_type == 'inclusive') {
-                                            const price = calculateInclusivePrice(product?.purchase_price, product?.tax)
+                                            const price = calculateInclusivePrice((parseFloat(product?.purchase_price)), (parseFloat(product?.tax)))
                                             subTotal = product?.qty_stock * price
                                         } else {
-                                            const price = calculateExclusivePrice(product?.purchase_price, product?.tax)
+                                            const price = calculateExclusivePrice((parseFloat(product?.purchase_price)), (parseFloat(product?.tax)))
                                             subTotal = product?.qty_stock * price
                                         }
 
@@ -156,7 +156,7 @@ function ViewPurchaseInvoice() {
                                                     className="font-normal"
                                                     color="text.secondary"
                                                 >
-                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.purchase_paid))?.toFixed(2)}
+                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}
                                                 </Typography>
                                             </TableCell>
                                         </TableRow>
@@ -174,7 +174,7 @@ function ViewPurchaseInvoice() {
                                                     className="font-normal"
                                                     color="text.secondary"
                                                 >
-                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.purchase_due))?.toFixed(2)}
+                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.purchase_due))?.toFixed(2) || 0}
                                                 </Typography>
                                             </TableCell>
                                         </TableRow>

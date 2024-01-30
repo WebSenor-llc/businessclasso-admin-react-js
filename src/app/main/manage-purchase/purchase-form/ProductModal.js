@@ -43,13 +43,13 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             let purchase_price = 0
             let selling_price = 0
             if (editProduct?.product?.tax_type == 'inclusive') {
-                purchase_price = calculateInclusivePrice(parseFloat(editProduct?.product?.amount), parseInt(editProduct?.product?.tax?.id))
+                purchase_price = calculateInclusivePrice(parseFloat(editProduct?.product?.amount), parseFloat(editProduct?.product?.tax?.id))
                 setValue("amount", purchase_price?.toFixed(2))
             } else {
                 setValue("amount", editProduct?.product?.amount)
             }
             if (editProduct?.product?.tax_type == 'inclusive') {
-                selling_price = calculateInclusivePrice(parseFloat(editProduct?.product?.selling_price), parseInt(editProduct?.product?.tax?.id))
+                selling_price = calculateInclusivePrice(parseFloat(editProduct?.product?.selling_price), parseFloat(editProduct?.product?.tax?.id))
                 setValue("selling_price", selling_price?.toFixed(2))
             } else {
                 setValue("selling_price", editProduct?.product?.amount)
@@ -60,8 +60,8 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             let per_unit_purchase_price = editProduct?.product?.per_unit_purchase_price
             let per_unit_selling_price = editProduct?.product?.per_unit_selling_price
             if (editProduct?.product?.tax_type == 'exclusive') {
-                per_unit_purchase_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_purchase_price), parseInt(editProduct?.product?.tax?.id))
-                per_unit_selling_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_selling_price), parseInt(editProduct?.product?.tax?.id))
+                per_unit_purchase_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_purchase_price), parseFloat(editProduct?.product?.tax?.id))
+                per_unit_selling_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_selling_price), parseFloat(editProduct?.product?.tax?.id))
             }
             setValue("per_unit_purchase_price", (parseFloat(per_unit_purchase_price))?.toFixed(2))
             setValue("per_unit_selling_price", (parseFloat(per_unit_selling_price))?.toFixed(2))
@@ -154,7 +154,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 if (item?.tax_type == 'inclusive') {
                     total += item?.amount * item?.qty
                 } else {
-                    total + calculateExclusivePrice(item?.amount * item?.qty, (parseInt(item?.tax?.id) || 0))
+                    total + calculateExclusivePrice(item?.amount * item?.qty, (parseFloat(item?.tax?.id) || 0))
                 }
             })
             setPrevValue("total", total)
@@ -170,7 +170,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 if (item?.tax_type == 'inclusive') {
                     total += item?.amount * item?.qty
                 } else {
-                    total += calculateExclusivePrice(item?.amount * item?.qty, (parseInt(item?.tax?.id) || 0))
+                    total += calculateExclusivePrice(item?.amount * item?.qty, (parseFloat(item?.tax?.id) || 0))
                 }
             })
             setPrevValue("total", total)
