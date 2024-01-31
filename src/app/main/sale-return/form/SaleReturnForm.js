@@ -33,25 +33,26 @@ function SaleReturnForm() {
         setLoading(true)
         apiService.getSaleById(id).then(res => {
             if (res?.code == 200) {
-                if (!res?.data) {
-                    setNoDataFound(true)
-                }
                 const tempProducts = []
                 let total = 0
                 res?.data?.saleitem?.map(item => {
-                    const obj = {
-                        product_id: { id: item?.product?.id || "", label: item?.product?.name || "" },
-                        price: item?.per_product_price,
-                        quantity: item?.qty,
-                        return_qty: item?.qty,
-                        amount: parseInt(item?.per_product_price) * parseInt(item?.qty),
-                        purchase_item_id: item?.purchase_item_id,
-                        sale_item_id: item?.id,
-                        store_id: item?.store_id,
-                        selling_price: item?.product?.selling_price
+                    if (item?.qty > 0) {
+                        const obj = {
+                            product_id: { id: item?.product?.id || "", label: item?.product?.name || "" },
+                            price: item?.per_product_price,
+                            quantity: item?.qty,
+                            return_qty: item?.qty,
+                            amount: parseFloat(item?.per_product_price) * parseFloat(item?.qty),
+                            purchase_item_id: item?.purchase_item_id,
+                            sale_item_id: item?.id,
+                            store_id: item?.store_id,
+                            tax: item?.tax || 0,
+                            tax_type: item?.tax_type,
+                            selling_price: item?.product?.selling_price
+                        }
+                        tempProducts.push(obj)
+                        total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)
                     }
-                    tempProducts.push(obj)
-                    total += parseInt(item?.per_product_price) * parseInt(item?.qty)
                 })
                 setProducts(tempProducts)
                 setSaleData(res?.data)
@@ -124,9 +125,7 @@ function SaleReturnForm() {
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
-    return noDataFound ?
-        <FuseNoDataFound title={"Data"} />
-        : (
+    return (
             <React.Fragment>
                 <CommonActionModal
                     open={confirmModal}
@@ -162,7 +161,7 @@ function SaleReturnForm() {
                             title={"Sell Return"}
                             hidePreText={true}
                             handleSubmit={onSubmit}
-                            disabled={Boolean(loading)}
+                            disabled={Boolean(loading) || products?.length < 1}
                         />
                     }
                     content={
@@ -217,11 +216,15 @@ function SaleReturnForm() {
                                     Sold Items
                                 </Typography>
 
-                                <Products
-                                    form={form}
-                                    products={products}
-                                    setProducts={setProducts}
-                                />
+                                {products?.length > 0 ? (
+                                    <Products
+                                        form={form}
+                                        products={products}
+                                        setProducts={setProducts}
+                                    />
+                                ) : (
+                                    <FuseNoDataFound />
+                                )}
                             </div>
                         )
                     }

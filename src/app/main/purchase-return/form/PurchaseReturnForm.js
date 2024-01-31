@@ -42,17 +42,21 @@ function PurchaseReturnForm() {
                 const tempProducts = []
                 let total = 0
                 res?.data?.purchaseitem?.map(item => {
-                    const obj = {
-                        product_id: { id: item?.product?.id || '', label: item?.product?.name || "" },
-                        price: item?.per_product_price,
-                        quantity: item?.qty,
-                        return_qty: item?.qty,
-                        amount: parseInt(item?.per_product_price) * parseInt(item?.qty),
-                        purchase_item_id: item?.id,
-                        store_id: item?.store_id
+                    if (item?.qty > 0) {
+                        const obj = {
+                            product_id: { id: item?.product?.id || '', label: item?.product?.name || "" },
+                            price: item?.per_product_price,
+                            quantity: item?.qty,
+                            return_qty: item?.qty,
+                            amount: parseFloat(item?.per_product_price) * parseFloat(item?.qty),
+                            purchase_item_id: item?.id,
+                            store_id: item?.store_id,
+                            tax: item?.tax || 0,
+                            tax_type: item?.tax_type
+                        }
+                        tempProducts.push(obj)
+                        total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)
                     }
-                    tempProducts.push(obj)
-                    total += parseInt(item?.per_product_price) * parseInt(item?.qty)
                 })
                 setProducts(tempProducts)
                 setPurchaseData(res?.data)
@@ -100,7 +104,7 @@ function PurchaseReturnForm() {
         _form.append("invoice_no", purchaseData?.invoice_no)
         _form.append('return_date', dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
-        _form.append("overallreturn", form?.purchase_type?.id == 'Overall' ? 1 : 0)
+        _form.append("overallreturn", form?.return_type?.id == 'Overall' ? 1 : 0)
         _form.append('store_id', user?.data?.selected_store?.id)
         if (form?.remark) {
             _form.append('remark', form?.remark)
@@ -159,7 +163,7 @@ function PurchaseReturnForm() {
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
                         title={"Purchase Return"}
-                        loading={loading}
+                        disabled={Boolean(loading) || products?.length < 1}
                         hidePreText={true}
                         handleSubmit={onSubmit}
                     />
@@ -216,11 +220,15 @@ function PurchaseReturnForm() {
                                 Purchased Items
                             </Typography>
 
-                            <Products
-                                form={form}
-                                products={products}
-                                setProducts={setProducts}
-                            />
+                            {products?.length > 0 ? (
+                                <Products
+                                    form={form}
+                                    products={products}
+                                    setProducts={setProducts}
+                                />
+                            ) : (
+                                <FuseNoDataFound />
+                            )}
                         </div>
                     )
                 }

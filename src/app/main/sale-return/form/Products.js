@@ -27,6 +27,7 @@ function Products({ products, setProducts, form }) {
                     <tr>
                         <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
                         <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
                         <th className="p-10 border"><Typography className="font-medium">Sold Quantity</Typography></th>
                         {form?.return_type?.id == "Partially" && (
                             <th className="p-10 border"><Typography className="font-medium">Return Quantity</Typography></th>
@@ -39,9 +40,13 @@ function Products({ products, setProducts, form }) {
                 </thead>
                 <tbody>
                     {products?.map((product, index) => {
+                        const taxAmount = product?.price * product?.tax / 100
+                        const after = parseFloat(taxAmount) + parseFloat(product?.price)
+                        const subtotal = (parseFloat(after))?.toFixed(2) * product?.quantity
+
                         return (
                             <tr key={index}>
-                                <td className="border" align="center">
+                                <td className="border p-[15px]" align="center">
                                     <Typography className="font-semibold">
                                         #{index + 1} {product?.product_id?.label}
                                     </Typography>
@@ -49,6 +54,11 @@ function Products({ products, setProducts, form }) {
                                 <td className="border" align="center">
                                     <Typography>
                                         {(parseFloat(product?.price))?.toFixed(2) || ""}
+                                    </Typography>
+                                </td>
+                                <td className="border" align="center">
+                                    <Typography>
+                                        {product?.tax || 0}
                                     </Typography>
                                 </td>
                                 <td className="border" align="center">
@@ -89,14 +99,14 @@ function Products({ products, setProducts, form }) {
                                 )}
                                 <td className="border" align="center">
                                     <Typography>
-                                        {(parseFloat(product?.amount))?.toFixed(2) || ""}
+                                    {(parseFloat(subtotal))?.toFixed(2) || ""}
                                     </Typography>
                                 </td>
                                 {form?.return_type?.id == "Partially" && products?.length != 1 && (
                                     <td className="border" align="center">
                                         <IconButton
                                             disabled={Boolean(products?.length == 1)}
-                                            onClick={() => removeProduct(product, index)}
+                                            onClick={() => removeProduct(index)}
                                         >
                                             <DeleteOutlinedIcon sx={{ color: 'red' }} />
                                         </IconButton>
