@@ -11,7 +11,7 @@ function Summary({ watch, user, errors, control }) {
                             Total Amount
                         </Typography>
                         <Typography className="font-medium">
-                            {user?.data?.selected_store?.currency_data?.symbol} {watch("sale_total")}
+                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("sale_total")))?.toFixed(2)}
                         </Typography>
                     </div>
                     <div className="flex items-center justify-between gap-10 mt-10">
@@ -44,7 +44,7 @@ function Summary({ watch, user, errors, control }) {
                             Due Amount
                         </Typography>
                         <Typography className="font-medium text-green-400">
-                            {user?.data?.selected_store?.currency_data?.symbol} {Number(watch("sale_total")) - (Number(watch("payable_amount") || 0))}
+                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("sale_total")) - parseFloat(watch("payable_amount") || 0))?.toFixed(2)}
                         </Typography>
                     </div>
                 </Box>

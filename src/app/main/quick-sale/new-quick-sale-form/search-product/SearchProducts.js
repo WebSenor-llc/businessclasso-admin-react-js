@@ -156,7 +156,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 const taxPrice = (last_purchase?.selling_price * tax) / 100;
                 const totalAmountWithTax = last_purchase?.selling_price + taxPrice
 
-                const purchase_price = calculateTotalSellPrice(Number(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
+                const purchase_price = calculateTotalSellPrice(parseFloat(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
                 const selling_price = calculateTotalSellPrice(last_purchase?.selling_price, last_purchase?.tax, last_purchase?.tax_type)
 
                 temp.push({
@@ -182,7 +182,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 })
             }
             let total = 0
-            temp.map(item => total += Number(item?.amount))
+            temp.map(item => total += parseFloat(item?.amount))
             setProducts(temp)
             setPrevValue("products", temp)
             setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
@@ -196,8 +196,8 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
 
     function handleAmountCalculate() {
         const qty = Number(getValues("qty"))
-        const price = Number(getValues("price"))
-        const tax = Number(getValues("tax")) || 0
+        const price = parseFloat(getValues("price"))
+        const tax = parseFloat(getValues("tax")) || 0
         let total = 0
         if (tax) {
             const taxAmount = price * qty * tax / 100
@@ -239,7 +239,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 }
                 let total = 0
                 tempProducts?.map(product => {
-                    total += Number(product?.amount)
+                    total += parseFloat(product?.amount)
                 })
                 setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
                 setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))

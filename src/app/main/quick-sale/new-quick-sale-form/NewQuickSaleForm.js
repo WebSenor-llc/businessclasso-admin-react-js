@@ -184,7 +184,7 @@ function NewQuickSaleForm() {
 
     function createQuotation(_payload, data, createdCustomer) {
         _payload.append("description", data?.remark)
-        _payload.append("total", data.sale_total)
+        _payload.append("total", (parseFloat(data.sale_total))?.toFixed(2) || 0)
         apiService.createQuotation(_payload).then(res => {
             if (res?.code == 200) {
                 createSale(res?.data?.id, _payload, data, createdCustomer)
@@ -214,7 +214,7 @@ function NewQuickSaleForm() {
         const _payload = new FormData()
         _payload.append("store_id", user?.data?.selected_store?.id)
         _payload.append("sale_total", data?.sale_total)
-        _payload.append("payable_amount", data?.payable_amount || 0)
+        _payload.append("payable_amount", (parseFloat(data?.payable_amount))?.toFixed(2) || 0)
         _payload.append("payment_method", selectedPayment)
         _payload.append("delivery_status", selectedDelivery)
         _payload.append("delivery_address", data?.full_address)
