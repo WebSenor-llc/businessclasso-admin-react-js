@@ -14,6 +14,8 @@ import apiService from "src/app/services/apiService/apiService";
 import AppConfig from "src/utils/appConfig";
 import { calculateExclusivePrice, calculateInclusivePrice, reverseCalculate } from "src/utils/calculateGSTPrice";
 import { ProductDefaultValues, productSchema } from "./options";
+import { Link } from "react-router-dom"
+import FuseInformation from "src/app/common/information/FuseInformation";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -30,6 +32,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
     const [page, setPage] = useState(1)
     const [totalPage, setTotalPage] = useState(0)
     const [productSearchedText, setProductSearchedText] = useState('')
+    const [isUnsettledPurchase, setIsUnsettledPurchase] = useState(false)
     const { handleSubmit, control, setValue, getValues, watch, formState: { errors } }
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
 
@@ -38,7 +41,6 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         if (selectedStore?.is_exempted != 1 && selectedStore?.type_of_ownership == AppConfig.store_register_id) {
             setValue("isGstRequired", true)
         }
-
         if (editProduct?.product) {
             let purchase_price = 0
             let selling_price = 0
@@ -108,6 +110,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         setValue("hsn_code", item?.hsn_code || '')
         setValue("barcode_no", item?.product_master?.barcode_no)
         setValue("unit_id", { id: item?.unit?.id || '', label: item?.unit?.name || '' })
+        setIsUnsettledPurchase(item?.purchase_status ? false : true)
     }
 
     function calculatePerProductPrice() {
@@ -218,7 +221,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                     if (res?.code == 200) {
                         const temp = []
                         res?.data?.data?.forEach(elem => {
-                            temp.push({ id: elem?.id, label: elem?.name, price: elem?.price, selling_price: elem?.selling_price, tax: elem?.tax, stock: elem?.product_stock?.total_qty || 0, purchase_item_id: elem?.purchase_item_id, hsn_code: elem?.hsn_code || '', barcode_no: elem?.master_product?.barcode_no, product_master: elem?.master_product, unit: elem?.unit })
+                            temp.push({ id: elem?.id, label: elem?.name, price: elem?.price, selling_price: elem?.selling_price, tax: elem?.tax, stock: elem?.product_stock?.total_qty || 0, purchase_item_id: elem?.purchase_item_id, hsn_code: elem?.hsn_code || '', barcode_no: elem?.master_product?.barcode_no, product_master: elem?.master_product, unit: elem?.unit, purchase_status: elem?.purchase_status })
                         })
                         setProductOptions(temp)
                         setTotalPage(res?.data?.last_page)
@@ -749,6 +752,22 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                         )}
                     />
                 </div>
+
+                {isUnsettledPurchase && (
+                    <FuseInformation
+                        content={
+                            <>
+                                This product is already exist in your unsettled purchase history.
+                                <Link
+                                    to="/apps/manage-purchase/list"
+                                    className="ml-4 text-primary-500 hover:underline"
+                                >
+                                    Click here
+                                </Link> to settle.
+                            </>
+                        }
+                    />
+                )}
             </DialogContent>
             <DialogActions>
                 <Button onClick={() => {
@@ -763,6 +782,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 <Button
                     variant="contained"
                     color="secondary"
+                    disabled={Boolean(isUnsettledPurchase)}
                     onClick={handleSubmit(onSubmit)}
                 >
                     Add

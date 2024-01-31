@@ -53,6 +53,7 @@ import ApiService from "src/app/services/apiService";
 import apiService from "src/app/services/apiService/apiService";
 import http from "src/utils/http";
 import permissionUtils from "src/utils/permissionUtils";
+import formattedTitle from "src/utils/formattedTitle";
 import { globalSearchService } from "src/utils/subscribe";
 import GenerateQR from "../../main/create-empty-qr/list/GenerateQR";
 import TableDropDown from "../tabledropdown/TableDropDown";
@@ -2634,7 +2635,11 @@ const [filterData,setFilterData]=useState({
 
                                      if (!props?.isWalletHistory && (col?.id?.includes("budget") || col?.id?.includes("amount") || col?.id?.includes("cost")) || col?.id == "remaining_budget" || col?.id == "sale_due") {
                                         value = n[col?.id] == null ? 0 : (parseFloat(n[col?.id]))?.toFixed(2) 
-                                      }
+                                     }
+
+                                     if (col?.formatTitle) {
+                                        value = formattedTitle(n[col?.id])
+                                     }
 
                                       return (
                                         <React.Fragment key={key}>

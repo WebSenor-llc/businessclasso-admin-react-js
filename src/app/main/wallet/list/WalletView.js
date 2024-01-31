@@ -24,6 +24,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "meta.description",
+        align: "left",
+        disablePadding: false,
+        label: "Description",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "amount",
         align: "left",
         disablePadding: false,

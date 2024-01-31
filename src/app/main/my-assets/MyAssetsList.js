@@ -29,12 +29,13 @@ const cols = [
     showInFilter: true,
   },
   {
-    id: "type",
+    id: "assets_type",
     align: "left",
     disablePadding: false,
     label: "Type",
     sort: false,
     showInFilter: true,
+    formatTitle: true
   },
   {
     id: "ledger_type",

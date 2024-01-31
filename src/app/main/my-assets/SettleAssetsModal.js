@@ -135,7 +135,7 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
                             Depreciation : {data?.depreciation || 0}%
                         </Typography>
                         <Typography className="mt-5 font-medium">
-                            Difference in days : {difference || 1}
+                        Difference in days : {difference}
                         </Typography>
                         <Typography className="mt-5 font-medium">
                             Value after depreciation : Amount * Depreciation / 100 * Difference Of Days / 365
