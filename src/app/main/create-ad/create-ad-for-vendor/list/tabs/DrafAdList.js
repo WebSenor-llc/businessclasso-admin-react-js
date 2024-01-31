@@ -31,6 +31,14 @@ const cols = [
         isImageSrc: true,
     },
     {
+        id: "store.business_name",
+        align: "lef",
+        disablePadding: false,
+        label: "Business Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "remaining_budget",
         align: "left",
         disablePadding: false,

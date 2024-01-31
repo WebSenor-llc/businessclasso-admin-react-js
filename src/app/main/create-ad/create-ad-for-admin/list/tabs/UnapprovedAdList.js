@@ -1,10 +1,11 @@
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Button, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import store from "app/store/index";
 import apiService from "src/app/services/apiService/apiService";
 import { showMessage } from "app/store/fuse/messageSlice";
+import ViewUnApprovedAd from "../../../create-ad-for-vendor/list/tabs/ViewUnApprovedAd";
 
 const cols = [
     {
@@ -107,6 +108,8 @@ function UnapprovedAdList() {
     const [modalData, setModalData] = useState(null)
     const [loading, setLoading] = useState(false)
     const [refreshTable, setRefreshTable] = useState(false)
+    const [viewAdData, setViewAdData] = useState(null)
+    const [showViewAdModal, setShowViewAdModal] = useState(false)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -115,6 +118,11 @@ function UnapprovedAdList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
+
+    function handleViewAd(rowData) {
+        setViewAdData(rowData)
+        setShowViewAdModal(true)
+    }
 
     function handleEditAd(rowData) {
         setModalData(rowData)
@@ -143,10 +151,22 @@ function UnapprovedAdList() {
                 isCheckbox={false}
                 cols={cols}
                 onGetTableData={onGetTableData}
-                resource={"advertisement?verification_status=Unapproved"}
+                resource={"advertisement?verification_status=Unapproved&created_for=admin"}
                 actionLength={2}
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
+                viewRowData={
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            onGetProps={handleViewAd}
+                        >
+                            View Details
+                        </Button>
+                    </React.Fragment>
+                }
                 editRoleAction={
                     <Button
                         size="small"
@@ -157,6 +177,12 @@ function UnapprovedAdList() {
                         Edit
                     </Button>
                 }
+            />
+
+            <ViewUnApprovedAd
+                adData={viewAdData}
+                show={showViewAdModal}
+                setShow={setShowViewAdModal}
             />
 
             {showModal && (

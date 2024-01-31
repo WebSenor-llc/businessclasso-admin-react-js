@@ -2856,19 +2856,19 @@ const [filterData,setFilterData]=useState({
 
                                                     {moreOptions(n)}
 
-                                                        <span className="ml-3">
+                                                        <span>
                                                           {viewRowData(n)}
                                                         </span>
 
                                                         {deleteRowDataAction(n)}
                                                         
-                                                        <span  className='ml-3'>
+                                                        <span>
                                                           {businessRowData(n)}
                                                         </span>
-                                                        <span className='ml-3'>
+                                                        <span>
                                                           {editBusinessAction(n)}
                                                         </span>
-                                                        <span className='ml-3'>
+                                                        <span>
                                                           {downloadBusinessAction(n)}
                                                         </span>
                                                     {/* {!props?.isSubCategoryList && (

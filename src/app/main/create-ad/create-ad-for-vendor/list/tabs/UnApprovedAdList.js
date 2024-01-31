@@ -1,10 +1,11 @@
 import ListTable from "app/shared-components/table/ListTable";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
-import { useState } from "react";
+import React, { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import { Button, TextField, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import ViewUnApprovedAd from "./ViewUnApprovedAd";
 
 const cols = [
     {
@@ -26,10 +27,26 @@ const cols = [
         isImageSrc: true,
     },
     {
-        id: "remaining_budget",
+        id: "store.business_name",
+        align: "lef",
+        disablePadding: false,
+        label: "Business Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "total_budget",
         align: "left",
         disablePadding: false,
         label: "Prepaid Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "remaining_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Prepaid Remaining Budget",
         sort: false,
         showInFilter: true,
     },
@@ -101,6 +118,8 @@ function UnApprovedAdList() {
     const [loading, setLoading] = useState(false)
     const [adStatus, setAdStatus] = useState(null)
     const [refreshTable, setRefreshTable] = useState(false)
+    const [viewAdData, setViewAdData] = useState(null)
+    const [showViewAdModal, setShowViewAdModal] = useState(false)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -109,6 +128,11 @@ function UnApprovedAdList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
+
+    function handleViewAd(rowData) {
+        setViewAdData(rowData)
+        setShowViewAdModal(true)
+    }
 
     function handleApprovAd(rowData) {
         setModalData(rowData)
@@ -153,6 +177,18 @@ function UnApprovedAdList() {
                 actionLength={2}
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
+                viewRowData={
+                    <React.Fragment>
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            onGetProps={handleViewAd}
+                        >
+                            View Details
+                        </Button>
+                    </React.Fragment>
+                }
                 editRoleAction={
                     <Button
                         size="small"
@@ -173,6 +209,12 @@ function UnApprovedAdList() {
                         Reject
                     </Button>
                 }
+            />
+
+            <ViewUnApprovedAd
+                adData={viewAdData}
+                show={showViewAdModal}
+                setShow={setShowViewAdModal}
             />
 
             {showModal && (

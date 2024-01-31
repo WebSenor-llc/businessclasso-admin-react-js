@@ -151,7 +151,7 @@ function MetaCategoryList() {
           <CommonListHeader
             title={"Meta Category"}
             /* action={"/apps/meta-category/form"} */
-            isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
+            // isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
             metaCategoryForm
             // setOpenModal={setOpenModal}
             // uploadButtonLabel="Upload Categrory"
