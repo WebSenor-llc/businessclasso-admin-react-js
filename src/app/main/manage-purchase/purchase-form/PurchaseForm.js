@@ -211,6 +211,7 @@ function PurchaseForm() {
                 _payload.append(`${key}[${index}][per_product_price]`, (parseFloat(item?.amount))?.toFixed(2) || 0)
                 _payload.append(`${key}[${index}][selling_price]`, (parseFloat(item?.selling_price))?.toFixed(2) || 0)
             }
+            _payload.append(`${key}[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
             _payload.append(`${key}[${index}][unit_id]`, item?.unit_id?.id)
             _payload.append(`${key}[${index}][alert_stock]`, item?.alert_stock || 0)
             _payload.append(`${key}[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)

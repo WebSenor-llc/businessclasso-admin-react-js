@@ -123,16 +123,20 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         let per_product_price = 0;
         let per_unit_purchase_price = 0;
         let per_unit_selling_price = 0;
+        let tax_value =0
         if (taxType == 'exclusive') {
             per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : calculateExclusivePrice(parsedAmount * parsedQty, parsedTax)
             per_unit_purchase_price = isNaN(parsedAmount) ? 0 : calculateExclusivePrice(parsedAmount, parsedTax)
             per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : calculateExclusivePrice(parsedSellingPrice, parsedTax)
+            tax_value = parsedAmount * parsedTax / 100
         } else {
             per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : reverseCalculate(parsedAmount * parsedQty, parsedTax)
             per_unit_purchase_price = isNaN(parsedAmount) ? 0 : reverseCalculate(parsedAmount, parsedTax)
             per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : reverseCalculate(parsedSellingPrice, parsedTax)
+            tax_value = per_unit_purchase_price * parsedTax / 100
         }
 
+        setValue("tax_value", tax_value || 0)
         setValue("per_product_price", (parseFloat(per_product_price))?.toFixed(2));
         setValue("per_unit_purchase_price", (parseFloat(per_unit_purchase_price))?.toFixed(2))
         setValue("per_unit_selling_price", (parseFloat(per_unit_selling_price))?.toFixed(2))
