@@ -24,6 +24,14 @@ const cols = [
         isImageSrc: true,
     },
     {
+        id: "user.name",
+        align: "lef",
+        disablePadding: false,
+        label: "Created By",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "total_budget",
         align: "left",
         disablePadding: false,
