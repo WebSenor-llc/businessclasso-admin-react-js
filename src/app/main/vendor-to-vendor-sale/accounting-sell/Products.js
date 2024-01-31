@@ -17,7 +17,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
             const updated = products?.filter((item, key) => key != index)
             let total = 0
             updated?.map(item => {
-                total += parseInt(item?.amount)
+                total += parseFloat(item?.amount)
             })
             setValue("total", total)
             setValue("payable_amount", total)
@@ -35,7 +35,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                 const updated = products?.filter(item => item?.quotation_product_id != deleteModal?.quotation_product_id)
                 let total = 0
                 updated?.map(item => {
-                    total += parseInt(item?.amount)
+                    total += parseFloat(item?.amount)
                 })
                 setValue("total", total)
                 setValue("payable_amount", total)
@@ -102,13 +102,13 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
 
                 const tax = parseFloat(updatedProduct.tax?.id) || 0;
                 const qty = parseInt(updatedProduct.qty);
-                
+
                 let subTotal = 0
                 if (updatedProduct?.tax_type == 'inclusive') {
                     subTotal = price * qty
                 } else {
-                    const taxAmount = Number(updatedProduct?.price) * updatedProduct?.qty * tax / 100
-                    subTotal = (Number(price) * Number(qty)) + Number(taxAmount)
+                    const taxAmount = parseFloat(updatedProduct?.price) * updatedProduct?.qty * tax / 100
+                    subTotal = (parseFloat(price) * Number(qty)) + parseFloat(taxAmount)
                 }
 
                 updatedProduct.amount = subTotal;
@@ -121,7 +121,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
             return product;
         });
         let total = 0
-        modifiedProducts?.map(item => total += Number(item?.amount))
+        modifiedProducts?.map(item => total += parseFloat(item?.amount))
         setValue("total", (parseFloat(total))?.toFixed(2))
         setValue("payable_amount", (parseFloat(total))?.toFixed(2))
         setProducts(modifiedProducts);
@@ -136,20 +136,20 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
             productToUpdate.qty -= 1
         }
 
-        const tax = Number(productToUpdate?.tax?.id) || 0
-        
+        const tax = parseFloat(productToUpdate?.tax?.id) || 0
+
         let subTotal = 0
         if (productToUpdate?.tax_type == 'inclusive') {
             subTotal = productToUpdate?.price * productToUpdate?.qty
         } else {
-            const taxAmount = Number(productToUpdate?.price) * Number(productToUpdate?.qty) * tax / 100
-            subTotal = (Number(productToUpdate?.price) * Number(productToUpdate?.qty)) + Number(taxAmount)
+            const taxAmount = parseFloat(productToUpdate?.price) * Number(productToUpdate?.qty) * tax / 100
+            subTotal = (parseFloat(productToUpdate?.price) * Number(productToUpdate?.qty)) + parseFloat(taxAmount)
         }
         productToUpdate.amount = subTotal
 
         let total = 0
         updatedProducts?.map(item => {
-            total += parseInt(item?.amount)
+            total += parseFloat(item?.amount)
         })
         setValue("total", (parseFloat(total))?.toFixed(2))
         setValue('payable_amount', (parseFloat(total))?.toFixed(2))
@@ -217,12 +217,12 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                         {products?.map((product, index) => {
                             let igst = 0
                             if (product?.tax_type == 'inclusive') {
-                                const price = reverseCalculate(Number(product?.price), Number(product?.tax?.id))
-                                igst = Number(product?.qty) * Number(price) * Number(product?.tax?.id) / 100
+                                const price = reverseCalculate(parseFloat(product?.price), parseFloat(product?.tax?.id))
+                                igst = Number(product?.qty) * parseFloat(price) * parseFloat(product?.tax?.id) / 100
                             } else {
-                                igst = Number(product?.qty) * Number(product?.price) * (Number(product?.tax?.id) || 0) / 100
+                                igst = Number(product?.qty) * parseFloat(product?.price) * (parseFloat(product?.tax?.id) || 0) / 100
                             }
-                            const cgst = Number(igst) / 2
+                            const cgst = parseFloat(igst) / 2
 
                             return (
                                 <tr key={index}>

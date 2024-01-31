@@ -21,8 +21,9 @@ function ViewQuickSellInvoice() {
             products?.forEach(product => {
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
-                    const price = calculateInclusivePrice(parseFloat(product?.price), (product?.tax || 0))
-                    subTotal = product?.qty * price
+                    const taxAmount = product?.price * product?.tax / 100
+                    const after = parseFloat(taxAmount) + parseFloat(product?.price)
+                    subTotal = (parseFloat(after))?.toFixed(2) * product?.qty
                     total += subTotal
                 } else {
                     const price = calculateExclusivePrice(parseFloat(product?.price), (product?.tax || 0))
@@ -79,12 +80,15 @@ function ViewQuickSellInvoice() {
                                 <TableBody>
                                     {products?.map((product, index) => {
                                         let subTotal = 0
-                                        let price = 0
+                                        // let price = 0
                                         if (product?.tax_type == 'inclusive') {
-                                            price = calculateInclusivePrice(parseFloat(product?.price), (product?.tax || 0))
-                                            subTotal = product?.qty * price
+                                            // price = calculateInclusivePrice(parseFloat(product?.price), product?.tax)
+                                            // subTotal = product?.qty * price
+                                            const taxAmount = product?.price * product?.tax / 100
+                                            const after = parseFloat(taxAmount) + parseFloat(product?.price)
+                                            subTotal = (parseFloat(after))?.toFixed(2) * product?.qty
                                         } else {
-                                            price = calculateExclusivePrice(parseFloat(product?.price), (product?.tax || 0))
+                                            const price = calculateExclusivePrice(parseFloat(product?.price), product?.tax)
                                             subTotal = product?.qty * price
                                         }
 
