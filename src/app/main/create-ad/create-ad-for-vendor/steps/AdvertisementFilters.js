@@ -1259,13 +1259,16 @@ function AdvertisementFilters({
                     Reduce Budget: {watch("user_budget")?watch("user_budget")?.toFixed(2):watch("total_budget").toFixed(2)}
                   </Typography>
                 </div>
-                {watch("ad_type")?.id == 'Video' && (
+                {watch("ad_type")?.id == "Video" && (
                   <div className="text-gray-800 mx-4">
                     <Typography className="font-medium">
                       Video Duration: {watch("video_duration")} seconds
                     </Typography>
                     <Typography className="font-medium mt-2">
-                      Rate: ₹{watch("video_duration") * watch("commission")} per view @ ₹{watch("commission")} per second.
+                      Rate: {user?.data?.selected_store?.currency_data?.symbol}
+                      {(parseFloat(watch("commission")))?.toFixed(2)}
+                      per view @ {user?.data?.selected_store?.currency_data?.symbol}
+                      {(parseFloat(watch("view_ad_amount")))?.toFixed(2)} per second.
                     </Typography>
                   </div>
                 )}

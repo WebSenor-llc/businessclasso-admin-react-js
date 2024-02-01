@@ -108,34 +108,34 @@ function AdvertisementFilters({
 
   const fetchLocations = (query) => {
     setLocationLoading(true);
-        apiService
-          .getLocations(query)
-          .then((res) => {
-            if (res?.data?.code === 200) {
-              const temp = [];
-              res?.data?.data?.map((item) => {
-                let concatenatedString = "";
-                for (const key in item) {
-                  if (key !== "id" && item[key] !== null && key != "full_address") {
-                    concatenatedString += item[key] + " ";
-                  }
-                }
-                temp.push({
-                  id: item?.id,
-                  label: concatenatedString?.trim(),
-                  values: item,
-                });
-              });
-              setLocationOptions(temp);
+    apiService
+      .getLocations(query)
+      .then((res) => {
+        if (res?.data?.code === 200) {
+          const temp = [];
+          res?.data?.data?.map((item) => {
+            let concatenatedString = "";
+            for (const key in item) {
+              if (key !== "id" && item[key] !== null && key != "full_address") {
+                concatenatedString += item[key] + " ";
+              }
             }
-          }).catch((error) => console.log(error)).finally(() => setLocationLoading(false));
+            temp.push({
+              id: item?.id,
+              label: concatenatedString?.trim(),
+              values: item,
+            });
+          });
+          setLocationOptions(temp);
+        }
+      }).catch((error) => console.log(error)).finally(() => setLocationLoading(false));
   };
 
   const handleSearchLocation = (event, searchValue) => {
     if (event?.target?.value === searchValue) {
-         if (debounceTimeout) {
-          clearTimeout(debounceTimeout);
-        } 
+      if (debounceTimeout) {
+        clearTimeout(debounceTimeout);
+      }
       setDebounceTimeout(
         setTimeout(() => {
           fetchLocations(searchValue);
@@ -189,12 +189,12 @@ function AdvertisementFilters({
   const handleSelectCheckbox = (type, e) => {
     const value = e.target.value;
     const checked = e.target.checked;
-    const parent=metaData?.occupation.find((el)=>el.id===Number(value));
+    const parent = metaData?.occupation.find((el) => el.id === Number(value));
     setUncheckId(value);
     if (checked) {
       const temp = [...watch(type)];
-      if(parent?.childrens?.length>0){
-        parent?.childrens?.map((item,index)=>{
+      if (parent?.childrens?.length > 0) {
+        parent?.childrens?.map((item, index) => {
           temp.push({ id: item.id?.toString(), label: item.name, isSelected: false });
         })
       }
@@ -557,42 +557,42 @@ function AdvertisementFilters({
         </div>
 
         <div className="grid gap-10 mt-20">
-        {watch("showBusinessFilters") && (
-          <Card>
-          <CardContent>
-            <div className="grid gap-4 mt-10">
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={Boolean(isPartnerFilters)}
-                    onChange={(e) => setIsPartnerFilters(e?.target?.checked)}
+          {watch("showBusinessFilters") && (
+            <Card>
+              <CardContent>
+                <div className="grid gap-4 mt-10">
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={Boolean(isPartnerFilters)}
+                        onChange={(e) => setIsPartnerFilters(e?.target?.checked)}
+                      />
+                    }
+                    label={<Typography className="font-600 text-lg">Enable Business Partner Filter</Typography>}
                   />
-                }
-                label={<Typography className="font-600 text-lg">Enable Business Partner Filter</Typography>}
-              />
-              {isPartnerFilters && (
-                <div className="grid sm:grid-cols-2 gap-10">
+                  {isPartnerFilters && (
+                    <div className="grid sm:grid-cols-2 gap-10">
 
-                  {/* Ownership */}
-                  <div>
-                    {metaData?.type_of_ownership?.length > 0 && (
-                      <>
-                        {/* <Typography className="font-semibold">Type of Registration</Typography> */}
-                        <div className="mt-5">
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                value={"All"}
-                                onChange={(e) => handleSelectAll("type_of_ownership", e)}
+                      {/* Ownership */}
+                      <div>
+                        {metaData?.type_of_ownership?.length > 0 && (
+                          <>
+                            {/* <Typography className="font-semibold">Type of Registration</Typography> */}
+                            <div className="mt-5">
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    value={"All"}
+                                    onChange={(e) => handleSelectAll("type_of_ownership", e)}
+                                  />
+                                }
+                                label={"Select All"}
                               />
-                            }
-                            label={"Select All"}
-                          />
-                        </div>
-                      </>
-                    )}
-                    <div className="grid gap-5 mt-5">
-                      {/* {metaData?.type_of_ownership?.map((item, index) => {
+                            </div>
+                          </>
+                        )}
+                        <div className="grid gap-5 mt-5">
+                          {/* {metaData?.type_of_ownership?.map((item, index) => {
                         const isChecked = watch("type_of_ownership")?.find(
                           (elem) => elem?.id == item?.id
                         );
@@ -611,319 +611,14 @@ function AdvertisementFilters({
                           />
                         )
                       })} */}
-                      <Autocomplete
-                        multiple
-                        limitTags={2}
-
-                        id="checkboxes-tags-demo"
-                        options={metaData?.type_of_ownership}
-                        disableCloseOnSelect
-                        value={watch("type_of_ownership")}
-                        disablePortal={true}
-                        getOptionLabel={(option) => option.label}
-                        renderOption={(props, option, { selected }) => (
-                          <li {...props}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={watch("type_of_ownership")?.find(
-                                (elem) => elem?.id == option?.id
-                              )}
-                              name={option.label}
-                              value={option?.id}
-                              onChange={(e) => handleSelectCheckbox("type_of_ownership", e)}
-                            />
-                            {option.label}
-                          </li>
-                        )}
-                        renderTags={(value, getTagProps) =>
-                          <div className="max-h-[10rem] overflow-y-scroll">
-                            {value.map((option, index) => (
-                              <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                            ))}
-                          </div>
-                        }
-                       
-                        renderInput={(params) => (
-                          <TextField {...params} label="Type of Registration" placeholder="Search" />
-                        )}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Ownership */}
-                  <div>
-                    {metaData?.type_of_registered_ownership?.length > 0 && (
-                      <>
-                        {/* <Typography className="font-semibold">Type of Registered Ownership</Typography> */}
-                        <div className="mt-5">
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                value={"All"}
-                                onChange={(e) => handleSelectAll("type_of_registered_ownership", e)}
-                              />
-                            }
-                            label={"Select All"}
-                          />
-                        </div>
-                      </>
-                    )}
-                    <div className=" gap-5 mt-5">
-
-                      <Autocomplete
-                        multiple
-                        limitTags={2}
-
-                        id="checkboxes-tags-demo"
-                        options={metaData?.type_of_registered_ownership}
-                        disableCloseOnSelect
-                        value={watch("type_of_registered_ownership")}
-                        disablePortal={true}
-                        getOptionLabel={(option) => option.label}
-                        renderOption={(props, option, { selected }) => (
-                          <li {...props}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={watch("type_of_registered_ownership")?.find(
-                                (elem) => elem?.id == option?.id
-                              )}
-                              name={option.label}
-                              value={option?.id}
-                              onChange={(e) => handleSelectCheckbox("type_of_registered_ownership", e)}
-                            />
-                            {option.label}
-                          </li>
-                        )}
-                        renderTags={(value, getTagProps) =>
-                          <div className="max-h-[10rem] overflow-y-scroll">
-                            {value.map((option, index) => (
-                              <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_registered_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                            ))}
-                          </div>
-                        }
-                       
-                        renderInput={(params) => (
-                          <TextField {...params} label="Registered Ownership" placeholder="Search" />
-                        )}
-                      />
-                    </div>
-                  </div>
-                  {/* Nature of business */}
-                  <div>
-                    {!admin_ad_id && metaData?.business_nature?.length > 0 && (
-                      <>
-                        {/* <Typography className="font-semibold">Business Nature</Typography> */}
-                        <div className="mt-5">
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                value={"All"}
-                                onChange={(e) => handleSelectAll("business_nature", e)}
-                              />
-                            }
-                            label={"Select All"}
-                          />
-                        </div>
-                      </>
-                    )}
-                    <div className="   mt-5">
-
-                      <Autocomplete
-
-                        multiple
-                        limitTags={2}
-                        id="checkboxes-tags-demo"
-                        options={metaData?.business_nature}
-                        disableCloseOnSelect
-                        value={watch("business_nature")}
-                        disablePortal={true}
-                        getOptionLabel={(option) => option.label}
-                        renderOption={(props, option, { selected }) => (
-                          <li {...props}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={watch("business_nature")?.find(
-                                (elem) => elem?.id == option?.id
-                              )}
-                              name={option.label}
-                              value={option?.id}
-                              onChange={(e) => handleSelectCheckbox("business_nature", e)}
-                            />
-                            {option.label}
-                          </li>
-                        )}
-                        renderTags={(value, getTagProps) =>
-                          <div className="max-h-[10rem] overflow-y-scroll">
-                            {value.map((option, index) => (
-                              <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_nature", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                            ))}
-                          </div>
-                        }
-                       
-                        renderInput={(params) => (
-                          <TextField {...params} label="Business Nature" placeholder="Search" />
-                        )}
-                      />
-
-                    </div>
-
-                  </div>
-                  {/* business Category */}
-                  <div>
-                    {!admin_ad_id && metaData?.business_category?.length > 0 && (
-                      <>
-                        {/* <Typography className="font-semibold">Business Category</Typography> */}
-                        <div className="mt-5">
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                value={"All"}
-                                onChange={(e) => handleSelectAll("business_category", e)}
-                              />
-                            }
-                            label={"Select All"}
-                          />
-                        </div>
-                      </>
-                    )}
-                    <div className=" mt-5">
-
-                      <Autocomplete
-                        multiple
-                        limitTags={2}
-
-                        id="checkboxes-tags-demo"
-                        options={metaData?.business_category}
-                        disableCloseOnSelect
-                        value={watch("business_category")}
-                        disablePortal={true}
-                        getOptionLabel={(option) => option.label}
-                        renderOption={(props, option, { selected }) => (
-                          <li {...props}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={watch("business_category")?.find(
-                                (elem) => elem?.id == option?.id
-                              )}
-                              name={option.label}
-                              value={option?.id}
-                              onChange={(e) => handleSelectCheckbox("business_category", e)}
-                            />
-                            {option.label}
-                          </li>
-                        )}
-                        renderTags={(value, getTagProps) =>
-                          <div className="max-h-[10rem] overflow-y-scroll">
-                            {value.map((option, index) => (
-                              <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                            ))}
-                          </div>
-                        }
-                       
-                        renderInput={(params) => (
-                          <TextField {...params} label="Business Category" placeholder="Search" />
-                        )}
-                      />
-                    </div>
-                  </div>
-                  {/* work Category */}
-                  <div>
-                    {!admin_ad_id && metaData?.business_work_category?.length > 0 && (
-                      <>
-                        {/* <Typography className="font-semibold">Business Work Category</Typography> */}
-                        <div className="mt-5">
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                value={"All"}
-                                onChange={(e) => handleSelectAll("business_work_category", e)}
-                              />
-                            }
-                            label={"Select All"}
-                          />
-                        </div>
-                      </>
-                    )}
-                    <div className=" mt-5">
-
-                      <Autocomplete
-                        multiple
-                        limitTags={2}
-                        id="checkboxes-tags-demo"
-                        options={metaData?.business_work_category}
-                        disableCloseOnSelect
-                        value={watch("business_work_category")}
-                        disablePortal={true}
-                        getOptionLabel={(option) => option.label}
-                        renderOption={(props, option, { selected }) => (
-                          <li {...props}>
-                            <Checkbox
-                              icon={icon}
-                              checkedIcon={checkedIcon}
-                              style={{ marginRight: 8 }}
-                              checked={watch("business_work_category")?.find(
-                                (elem) => elem?.id == option?.id
-                              )}
-                              name={option.label}
-                              value={option?.id}
-                              onChange={(e) => handleSelectCheckbox("business_work_category", e)}
-                            />
-                            {option.label}
-                          </li>
-                        )}
-                        renderTags={(value, getTagProps) =>
-                          <div className="max-h-[10rem] overflow-y-scroll">
-                            {value.map((option, index) => (
-                              <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_work_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
-                            ))}
-                          </div>
-                        }
-                       
-                        renderInput={(params) => (
-                          <TextField {...params} label="Business Work Category" placeholder="Search" />
-                        )}
-                      />
-                    </div>
-                  </div>
-                  {/* Monthly Turnover */}
-                  <div>
-                    {metaData?.income_group?.length > 0 && (
-                      <div className="mt-10">
-                        {!admin_ad_id && (
-                          <>
-                            {/* <Typography className="font-600 text-lg">Monthly Turnover</Typography> */}
-                            <div className="mt-5">
-                              <FormControlLabel
-                                control={
-                                  <Checkbox
-                                    value={"All"}
-                                    onChange={(e) => handleSelectAll("income_group", e)}
-                                  />
-                                }
-                                label={"Select All"}
-                              />
-                            </div>
-                          </>
-                        )}
-
-                        <div className="mt-5 ">
-
                           <Autocomplete
                             multiple
                             limitTags={2}
 
                             id="checkboxes-tags-demo"
-                            options={metaData?.income_group}
+                            options={metaData?.type_of_ownership}
                             disableCloseOnSelect
-                            value={watch("income_group")}
+                            value={watch("type_of_ownership")}
                             disablePortal={true}
                             getOptionLabel={(option) => option.label}
                             renderOption={(props, option, { selected }) => (
@@ -932,12 +627,12 @@ function AdvertisementFilters({
                                   icon={icon}
                                   checkedIcon={checkedIcon}
                                   style={{ marginRight: 8 }}
-                                  checked={watch("income_group")?.find(
+                                  checked={watch("type_of_ownership")?.find(
                                     (elem) => elem?.id == option?.id
                                   )}
                                   name={option.label}
                                   value={option?.id}
-                                  onChange={(e) => handleSelectCheckbox("income_group", e)}
+                                  onChange={(e) => handleSelectCheckbox("type_of_ownership", e)}
                                 />
                                 {option.label}
                               </li>
@@ -945,27 +640,332 @@ function AdvertisementFilters({
                             renderTags={(value, getTagProps) =>
                               <div className="max-h-[10rem] overflow-y-scroll">
                                 {value.map((option, index) => (
-                                  <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("income_group", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                  <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
                                 ))}
                               </div>
                             }
-                           
+
                             renderInput={(params) => (
-                              <TextField {...params} label="Monthly Turnover" placeholder="Search" />
+                              <TextField {...params} label="Type of Registration" placeholder="Search" />
                             )}
                           />
                         </div>
                       </div>
-                    )}
-                  </div>
+
+                      {/* Ownership */}
+                      <div>
+                        {metaData?.type_of_registered_ownership?.length > 0 && (
+                          <>
+                            {/* <Typography className="font-semibold">Type of Registered Ownership</Typography> */}
+                            <div className="mt-5">
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    value={"All"}
+                                    onChange={(e) => handleSelectAll("type_of_registered_ownership", e)}
+                                  />
+                                }
+                                label={"Select All"}
+                              />
+                            </div>
+                          </>
+                        )}
+                        <div className=" gap-5 mt-5">
+
+                          <Autocomplete
+                            multiple
+                            limitTags={2}
+
+                            id="checkboxes-tags-demo"
+                            options={metaData?.type_of_registered_ownership}
+                            disableCloseOnSelect
+                            value={watch("type_of_registered_ownership")}
+                            disablePortal={true}
+                            getOptionLabel={(option) => option.label}
+                            renderOption={(props, option, { selected }) => (
+                              <li {...props}>
+                                <Checkbox
+                                  icon={icon}
+                                  checkedIcon={checkedIcon}
+                                  style={{ marginRight: 8 }}
+                                  checked={watch("type_of_registered_ownership")?.find(
+                                    (elem) => elem?.id == option?.id
+                                  )}
+                                  name={option.label}
+                                  value={option?.id}
+                                  onChange={(e) => handleSelectCheckbox("type_of_registered_ownership", e)}
+                                />
+                                {option.label}
+                              </li>
+                            )}
+                            renderTags={(value, getTagProps) =>
+                              <div className="max-h-[10rem] overflow-y-scroll">
+                                {value.map((option, index) => (
+                                  <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("type_of_registered_ownership", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                ))}
+                              </div>
+                            }
+
+                            renderInput={(params) => (
+                              <TextField {...params} label="Registered Ownership" placeholder="Search" />
+                            )}
+                          />
+                        </div>
+                      </div>
+                      {/* Nature of business */}
+                      <div>
+                        {!admin_ad_id && metaData?.business_nature?.length > 0 && (
+                          <>
+                            {/* <Typography className="font-semibold">Business Nature</Typography> */}
+                            <div className="mt-5">
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    value={"All"}
+                                    onChange={(e) => handleSelectAll("business_nature", e)}
+                                  />
+                                }
+                                label={"Select All"}
+                              />
+                            </div>
+                          </>
+                        )}
+                        <div className="   mt-5">
+
+                          <Autocomplete
+
+                            multiple
+                            limitTags={2}
+                            id="checkboxes-tags-demo"
+                            options={metaData?.business_nature}
+                            disableCloseOnSelect
+                            value={watch("business_nature")}
+                            disablePortal={true}
+                            getOptionLabel={(option) => option.label}
+                            renderOption={(props, option, { selected }) => (
+                              <li {...props}>
+                                <Checkbox
+                                  icon={icon}
+                                  checkedIcon={checkedIcon}
+                                  style={{ marginRight: 8 }}
+                                  checked={watch("business_nature")?.find(
+                                    (elem) => elem?.id == option?.id
+                                  )}
+                                  name={option.label}
+                                  value={option?.id}
+                                  onChange={(e) => handleSelectCheckbox("business_nature", e)}
+                                />
+                                {option.label}
+                              </li>
+                            )}
+                            renderTags={(value, getTagProps) =>
+                              <div className="max-h-[10rem] overflow-y-scroll">
+                                {value.map((option, index) => (
+                                  <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_nature", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                ))}
+                              </div>
+                            }
+
+                            renderInput={(params) => (
+                              <TextField {...params} label="Business Nature" placeholder="Search" />
+                            )}
+                          />
+
+                        </div>
+
+                      </div>
+                      {/* business Category */}
+                      <div>
+                        {!admin_ad_id && metaData?.business_category?.length > 0 && (
+                          <>
+                            {/* <Typography className="font-semibold">Business Category</Typography> */}
+                            <div className="mt-5">
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    value={"All"}
+                                    onChange={(e) => handleSelectAll("business_category", e)}
+                                  />
+                                }
+                                label={"Select All"}
+                              />
+                            </div>
+                          </>
+                        )}
+                        <div className=" mt-5">
+
+                          <Autocomplete
+                            multiple
+                            limitTags={2}
+
+                            id="checkboxes-tags-demo"
+                            options={metaData?.business_category}
+                            disableCloseOnSelect
+                            value={watch("business_category")}
+                            disablePortal={true}
+                            getOptionLabel={(option) => option.label}
+                            renderOption={(props, option, { selected }) => (
+                              <li {...props}>
+                                <Checkbox
+                                  icon={icon}
+                                  checkedIcon={checkedIcon}
+                                  style={{ marginRight: 8 }}
+                                  checked={watch("business_category")?.find(
+                                    (elem) => elem?.id == option?.id
+                                  )}
+                                  name={option.label}
+                                  value={option?.id}
+                                  onChange={(e) => handleSelectCheckbox("business_category", e)}
+                                />
+                                {option.label}
+                              </li>
+                            )}
+                            renderTags={(value, getTagProps) =>
+                              <div className="max-h-[10rem] overflow-y-scroll">
+                                {value.map((option, index) => (
+                                  <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                ))}
+                              </div>
+                            }
+
+                            renderInput={(params) => (
+                              <TextField {...params} label="Business Category" placeholder="Search" />
+                            )}
+                          />
+                        </div>
+                      </div>
+                      {/* work Category */}
+                      <div>
+                        {!admin_ad_id && metaData?.business_work_category?.length > 0 && (
+                          <>
+                            {/* <Typography className="font-semibold">Business Work Category</Typography> */}
+                            <div className="mt-5">
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    value={"All"}
+                                    onChange={(e) => handleSelectAll("business_work_category", e)}
+                                  />
+                                }
+                                label={"Select All"}
+                              />
+                            </div>
+                          </>
+                        )}
+                        <div className=" mt-5">
+
+                          <Autocomplete
+                            multiple
+                            limitTags={2}
+                            id="checkboxes-tags-demo"
+                            options={metaData?.business_work_category}
+                            disableCloseOnSelect
+                            value={watch("business_work_category")}
+                            disablePortal={true}
+                            getOptionLabel={(option) => option.label}
+                            renderOption={(props, option, { selected }) => (
+                              <li {...props}>
+                                <Checkbox
+                                  icon={icon}
+                                  checkedIcon={checkedIcon}
+                                  style={{ marginRight: 8 }}
+                                  checked={watch("business_work_category")?.find(
+                                    (elem) => elem?.id == option?.id
+                                  )}
+                                  name={option.label}
+                                  value={option?.id}
+                                  onChange={(e) => handleSelectCheckbox("business_work_category", e)}
+                                />
+                                {option.label}
+                              </li>
+                            )}
+                            renderTags={(value, getTagProps) =>
+                              <div className="max-h-[10rem] overflow-y-scroll">
+                                {value.map((option, index) => (
+                                  <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("business_work_category", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                ))}
+                              </div>
+                            }
+
+                            renderInput={(params) => (
+                              <TextField {...params} label="Business Work Category" placeholder="Search" />
+                            )}
+                          />
+                        </div>
+                      </div>
+                      {/* Monthly Turnover */}
+                      <div>
+                        {metaData?.income_group?.length > 0 && (
+                          <div className="mt-10">
+                            {!admin_ad_id && (
+                              <>
+                                {/* <Typography className="font-600 text-lg">Monthly Turnover</Typography> */}
+                                <div className="mt-5">
+                                  <FormControlLabel
+                                    control={
+                                      <Checkbox
+                                        value={"All"}
+                                        onChange={(e) => handleSelectAll("income_group", e)}
+                                      />
+                                    }
+                                    label={"Select All"}
+                                  />
+                                </div>
+                              </>
+                            )}
+
+                            <div className="mt-5 ">
+
+                              <Autocomplete
+                                multiple
+                                limitTags={2}
+
+                                id="checkboxes-tags-demo"
+                                options={metaData?.income_group}
+                                disableCloseOnSelect
+                                value={watch("income_group")}
+                                disablePortal={true}
+                                getOptionLabel={(option) => option.label}
+                                renderOption={(props, option, { selected }) => (
+                                  <li {...props}>
+                                    <Checkbox
+                                      icon={icon}
+                                      checkedIcon={checkedIcon}
+                                      style={{ marginRight: 8 }}
+                                      checked={watch("income_group")?.find(
+                                        (elem) => elem?.id == option?.id
+                                      )}
+                                      name={option.label}
+                                      value={option?.id}
+                                      onChange={(e) => handleSelectCheckbox("income_group", e)}
+                                    />
+                                    {option.label}
+                                  </li>
+                                )}
+                                renderTags={(value, getTagProps) =>
+                                  <div className="max-h-[10rem] overflow-y-scroll">
+                                    {value.map((option, index) => (
+                                      <Chip variant="filled" label={option.label} deleteIcon={<MySVGComponent onclick={() => handleSelectCheckbox("income_group", { target: { value: option.id, checked: false } })} />}   {...getTagProps({ index })} />
+                                    ))}
+                                  </div>
+                                }
+
+                                renderInput={(params) => (
+                                  <TextField {...params} label="Monthly Turnover" placeholder="Search" />
+                                )}
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+
                 </div>
-              )}
-
-
-            </div>
-          </CardContent>
-        </Card>
-        )}
+              </CardContent>
+            </Card>
+          )}
 
           <Card className="mt-20 ">
             <CardContent>
@@ -1469,8 +1469,10 @@ function AdvertisementFilters({
                       Video Duration: {watch("video_duration")} seconds
                     </Typography>
                     <Typography className="font-medium mt-2">
-                      Rate: ₹{parseFloat(watch("video_duration") * watch("commission"))?.toFixed(2)} per
-                      view @ ₹{watch("commission")} per second.
+                      Rate: {user?.data?.selected_store?.currency_data?.symbol}
+                      {(parseFloat(watch("commission")))?.toFixed(2)}
+                      per view @ {user?.data?.selected_store?.currency_data?.symbol}
+                      {(parseFloat(watch("view_ad_amount")))?.toFixed(2)} per second.
                     </Typography>
                   </div>
                 )}

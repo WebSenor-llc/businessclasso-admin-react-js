@@ -262,7 +262,7 @@ function AccountingSell() {
             _payload.append(`product[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
             _payload.append(`product[${index}][cashback_type]`, item?.cashback_type || '')
             _payload.append(`product[${index}][item_type]`, item?.item_type)
-            _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed || 0)
+            _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
             if (item?.unit?.label) {
                 _payload.append(`product[${index}][unit]`, item?.unit?.id || item?.unit?.label)
             }

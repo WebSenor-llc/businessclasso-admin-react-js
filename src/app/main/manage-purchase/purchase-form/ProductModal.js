@@ -123,7 +123,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
         let per_product_price = 0;
         let per_unit_purchase_price = 0;
         let per_unit_selling_price = 0;
-        let tax_value =0
+        let tax_value = 0
         if (taxType == 'exclusive') {
             per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : calculateExclusivePrice(parsedAmount * parsedQty, parsedTax)
             per_unit_purchase_price = isNaN(parsedAmount) ? 0 : calculateExclusivePrice(parsedAmount, parsedTax)
@@ -758,19 +758,15 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 </div>
 
                 {isUnsettledPurchase && (
-                    <FuseInformation
-                        content={
-                            <>
-                                This product is already exist in your unsettled purchase history.
-                                <Link
-                                    to="/apps/manage-purchase/list"
-                                    className="ml-4 text-primary-500 hover:underline"
-                                >
-                                    Click here
-                                </Link> to settle.
-                            </>
-                        }
-                    />
+                    <Typography className="mt-5 text-red-600">
+                        This product already exists in your unsettled purchase history.
+                        <Link
+                            to="/apps/manage-purchase/list"
+                            className="ml-4 text-primary-500 hover:underline"
+                        >
+                            Click here
+                        </Link> to settle.
+                    </Typography>
                 )}
             </DialogContent>
             <DialogActions>

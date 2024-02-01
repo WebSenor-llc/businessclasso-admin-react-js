@@ -79,6 +79,7 @@ function BasicInformation({
             const commission = view_ad_rate?.amount * duration
             setValue("commission", commission?.toFixed(2) || 0);
             setValue("view_ad.rate", commission?.toFixed(2) || 0);
+            setValue("view_ad_amount", view_ad_rate?.amount)
           } else {
             setValue("commission", view_ad_rate?.amount);
             setValue("view_ad.rate", view_ad_rate?.amount);

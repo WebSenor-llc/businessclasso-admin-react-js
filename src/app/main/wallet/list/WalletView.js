@@ -118,7 +118,7 @@ function WalletHistory() {
 
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={true}
+                        isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
                         resource={`wallet-transaction?store_id=${user?.data?.selected_store?.id}`}
