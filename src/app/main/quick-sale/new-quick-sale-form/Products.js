@@ -62,6 +62,12 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                     [field]: value
                 };
                 const price = parseFloat(updatedProduct.price) || 0;
+                let per_unit_selling_price = 0
+                if (updatedProduct?.tax_type == "inclusive") {
+                    per_unit_selling_price = reverseCalculate(price, updatedProduct?.tax)
+                } else {
+                    per_unit_selling_price = price
+                }
                 if (isNaN(price) || price <= 0) {
                     const newErrors = [...priceErrors];
                     newErrors[index] = 'Price must be a valid positive number';
@@ -133,7 +139,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isTaxReq
                 }
                 // const taxAmount = (price * qty * tax) / 100;
                 updatedProduct.amount = subTotal
-                updatedProduct.per_unit_selling_price = price;
+                updatedProduct.per_unit_selling_price = per_unit_selling_price
+                const tax_value = per_unit_selling_price * tax / 100
+                updatedProduct.tax_value = tax_value
                 const newProfit = parseFloat(price) - parseFloat(updatedProduct.purchase_price);
                 updatedProduct.profit = newProfit;
 

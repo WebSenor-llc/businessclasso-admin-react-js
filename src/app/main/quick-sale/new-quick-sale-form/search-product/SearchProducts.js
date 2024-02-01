@@ -158,6 +158,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
 
                 const purchase_price = calculateTotalSellPrice(parseFloat(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
                 const selling_price = calculateTotalSellPrice(last_purchase?.selling_price, last_purchase?.tax, last_purchase?.tax_type)
+                const tax_value = last_purchase?.selling_price * tax / 100
 
                 temp.push({
                     product: { id: data?.id, label: data?.label },
@@ -176,6 +177,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                     cashback: last_purchase?.fix_cashback_amount != 0 ? last_purchase?.fix_cashback_amount : '',
                     tax: last_purchase?.tax || 0,
                     tax_type: last_purchase?.tax_type,
+                    tax_value,
                     isTaxEditable: last_purchase?.tax ? false : true,
                     unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
                     item_type: data?.item_type

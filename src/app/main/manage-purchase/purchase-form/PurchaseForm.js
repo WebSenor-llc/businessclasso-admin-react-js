@@ -83,6 +83,7 @@ function PurchaseForm() {
                         expiry_date: item?.expiry_date ? dayjs(item?.expiry_date) : '',
                         fix_cashback_amount: item?.fix_cashback_amount,
                         tax_type: item?.tax_type,
+                        tax_value: item?.tax_value || 0,
                         rack_no: item?.rack_no,
                         hsn_code: { id: item?.hsn_code || '', label: item?.hsn_code || '' },
                         cashback_type: item?.cashback_type,

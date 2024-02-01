@@ -156,6 +156,8 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                     const purchase_price = calculateTotalSellPrice(parseFloat(item?.per_product_price), item?.tax, item?.tax_type)
                                     const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
 
+                                    const tax_value = item?.selling_price * (item?.tax || 0) / 100
+
                                     temp.push({
                                         product: { id: data?.id, label: data?.label },
                                         purchase_id: item?.id,
@@ -178,6 +180,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                         item_type: data?.item_type,
                                         tax: { id: item?.tax || 0, label: item?.tax || 0 },
                                         tax_type: item?.tax_type,
+                                        tax_value,
                                         unit: { id: item?.unit_data?.id || '', label: item?.unit_data?.name || '' },
                                     })
                                     remainingQuantity -= addToCart
@@ -203,6 +206,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
 
                     const purchase_price = calculateTotalSellPrice(parseFloat(firstPurchaseItem?.per_product_price), firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
                     const selling_price = calculateTotalSellPrice(firstPurchaseItem?.selling_price, firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
+                    const tax_value = firstPurchaseItem?.selling_price * (firstPurchaseItem?.tax || 0) / 100
 
                     temp.push({
                         product: { id: data?.id, label: data?.label },
@@ -226,6 +230,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                         amount: firstPurchaseItem?.tax_type == "inclusive" ? selling_price?.toFixed(2) : totalAmountWithTax,
                         tax: { id: firstPurchaseItem?.tax || 0, label: firstPurchaseItem?.tax || 0 },
                         tax_type: firstPurchaseItem?.tax_type,
+                        tax_value,
                         unit: { id: firstPurchaseItem?.unit_data?.id || '', label: firstPurchaseItem?.unit_data?.name || '' },
                     })
                     let total = 0
