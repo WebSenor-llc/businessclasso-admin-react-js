@@ -4,7 +4,7 @@ import { showMessage } from "app/store/fuse/messageSlice"
 import store from "app/store/index"
 import { setPaymentMessageData, setShowPaymentMessageModal } from "app/store/paymentMessageSlice"
 import { setUser } from "app/store/userSlice"
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import apiService from "src/app/services/apiService/apiService"
@@ -60,6 +60,10 @@ function TopupWalletDialog(props) {
             }
         }).catch(error => console.log(error))
     }
+
+    useEffect(() => {
+        getPaymentConfigData()
+    }, [])
 
     function handlePaymentListner(order_id) {
         const channel = echo.channel(`CcavenueStatus.${order_id}`)
@@ -127,7 +131,7 @@ function TopupWalletDialog(props) {
         rzp1.open()
     }
 
-    function handleCreatePaymentOrder(paymentable_id) {
+    function handleCreatePaymentOrder(paymentable_id, amount) {
         const _payload = new FormData()
         _payload.append("paymentable_id", paymentable_id)
         apiService.createPaymentOrder(_payload).then(res => {

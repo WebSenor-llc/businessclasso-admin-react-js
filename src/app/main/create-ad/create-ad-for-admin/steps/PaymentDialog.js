@@ -14,7 +14,6 @@ import PaymentIcon from "./PaymentIcon";
 
 function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();
-  const { userConfig } = store.getState()
   const { user } = useSelector((state) => state?.auth);
   const userRole = localStorage.getItem(AppConfig.localRoleKey)
   const [paymentMethod, setPaymentMethod] = useState("wallet");
@@ -22,30 +21,32 @@ function PaymentDialog({ show, setShow, data, watch }) {
   const [loading, setLoading] = useState(false);
   const [amount, setAmount] = useState(0)
   const [Razorpay] = useRazorpay()
-  const [advWalletBalance, setAdvWalletBalance] = useState(0)
+  const [razorpaykey, setRazorpaykey] = useState('')
 
   const getPaymentConfigData = () => {
     setLoading(true)
     apiService.getPaymentConfig().then(res => {
       if (res?.code == 200) {
-        const filtered = res?.data?.filter(item => item?.slug != 'advertisement_wallet')
-        setPaymentMethods(filtered)
-      }
-    }).catch(error => console.log(error)).finally(() => setLoading(false))
-  }
-
-  function getWalletBalance() {
-    setLoading(true)
-    apiService.getWalletBalance(user?.data?.selected_store?.id).then(res => {
-      if (res?.code == 200) {
-        setAdvWalletBalance(res?.data?.advertisement_wallet)
+        const temp = []
+        res?.data?.forEach(item => {
+          if (item?.slug != "advertisement_wallet") {
+            temp.push(item)
+          }
+          if (item?.slug == "razorpay") {
+            if (item?.is_test_mode == 1) {
+              setRazorpaykey(item?.test_mode_key)
+            } else {
+              setRazorpaykey(item?.live_mode_key)
+            }
+          }
+        })
+        setPaymentMethods(temp)
       }
     }).catch(error => console.log(error)).finally(() => setLoading(false))
   }
 
   useEffect(() => {
     getPaymentConfigData()
-    getWalletBalance()
   }, [])
 
   useEffect(() => {
@@ -85,12 +86,12 @@ function PaymentDialog({ show, setShow, data, watch }) {
           if (pay_res?.code == 200) {
             if (paymentMethod == 'wallet') {
               handleOrderComplete(pay_res?.data?.paymentable_id, amount)
-            } else {
+            } else if (paymentMethod == "ccavenue") {
               const url = AppConfig.apiUrl?.split("api/")
               window.open(url?.[0] + "payment/" + res?.data?.id)
               handlePaymentListner(res?.data?.id)
-
-              // handleRazorPay(pay_res, amount)
+            } else {
+              handleRazorPay(pay_res?.data, amount)
             }
           }
         }).catch((error) => {
@@ -136,14 +137,15 @@ function PaymentDialog({ show, setShow, data, watch }) {
   const handleRazorPay = (params, amount) => {
     setShow(false)
     const options = {
-      key: AppConfig.razorPayKey,
+      key: razorpaykey,
       amount: amount * 100,
       currency: user?.data?.selected_store?.currency_data?.code,
-      name: 'Advertisement Razorpay Test',
-      order_id: params?.data?.payment_gateway_order_id,
+      name: 'Advertisement Payment',
+      order_id: params?.payment_gateway_order_id,
       handler: function (response) {
         store.dispatch(showMessage({ message: "Payment successfully!", variant: 'success' }))
-        handleOrderComplete(params?.data?.paymentable_id)
+        // handleOrderComplete(params?.paymentable_id)
+        navigate("/apps/advertisement/admin/list");
         setLoading(false)
       },
       modal: {
