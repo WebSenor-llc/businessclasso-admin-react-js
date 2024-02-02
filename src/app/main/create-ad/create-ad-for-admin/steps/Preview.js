@@ -199,7 +199,7 @@ function Preview({ watch, setValue }) {
                       View (Postpaid)
                     </TableCell>
                     <TableCell align="left">
-                      {(parseFloat(watch("view_ad.rate"))).toFixed(2)}
+                      {(parseFloat(watch("view_ad.rate"))).toFixed(2) || 0}
                     </TableCell>
                     <TableCell align="left">
                       {watch("view_ad.qty")}

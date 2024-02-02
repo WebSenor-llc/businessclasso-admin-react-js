@@ -62,17 +62,13 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                     </thead>
                     <tbody>
                         {products?.map((product, index) => {
-                            let tax = 0
+                            const taxAmount = product?.tax_value * product?.qty
                             let subtotal = 0
-                            if (product?.tax_type == 'inclusive') {
-                                const price = parseFloat(product?.per_unit_purchase_price) + parseFloat(product?.tax_value)
-                                tax = product?.qty * parseFloat(product?.tax_value)
-                                subtotal = Math.round(price * product?.qty)
-                            } else {
-                                const price = product?.amount + parseFloat(product?.tax_value)
-                                tax = product?.qty * parseFloat(product?.tax_value)
-                                subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
+                            let price = product?.per_unit_purchase_price
+                            if (product?.tax_type == "inclusive") {
+                                price = parseFloat(product?.per_unit_purchase_price) + parseFloat(product?.tax_value)
                             }
+                            subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
 
                             return (
                                 <tr key={index}>
@@ -126,15 +122,15 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>
-                                            {user?.data?.selected_store?.currency_data?.symbol} {tax?.toFixed(2) || 0} @GST {product?.tax?.id}%
+                                            {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {product?.tax?.id}%
                                         </Typography>
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>
-                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subtotal)?.toFixed(2)) || 0}
+                                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subtotal)?.toFixed(2)) || 0}
                                         </Typography>
                                         <Typography className="mt-2 italic text-sm">
-                                            ({user?.data?.selected_store?.currency_data?.symbol} {product?.tax_type == 'inclusive' ? (parseFloat(product?.per_unit_purchase_price))?.toFixed(2) : product?.amount?.toFixed(2)} x {product?.qty} + {tax?.toFixed(2) || 0})
+                                            ({user?.data?.selected_store?.currency_data?.symbol} {product?.tax_type == 'inclusive' ? (parseFloat(product?.per_unit_purchase_price))?.toFixed(2) : product?.amount?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
                                         </Typography>
                                     </td>
                                     {(!purchase_id) && (

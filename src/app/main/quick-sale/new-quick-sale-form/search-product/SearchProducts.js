@@ -15,14 +15,14 @@ const schema = yup.object().shape({
         typeError("Quantity is required.").min(1, "Quantity should not be in negative."),
     price: yup.number().required("Selling price is required.").
         typeError("Selling price is required.").min(1, "Selling price should not be in negative."),
-    // tax: yup.number().nullable().transform((value, orignalValue) => (orignalValue === '' ? null : value))
-    //     .min(0, "Tax can not be negative.").max(100, "Tax can not be greater than 100."),
-    tax: yup.number().when("isTaxRequired", {
-        is: true,
-        then: () => yup.number().required("Tax is required.").typeError("Tax is required.")
-            .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
-        otherwise: () => yup.number()
-    }),
+        tax: yup.number().required("Tax is required.").typeError("Tax is required.")
+        .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
+    // tax: yup.number().when("isTaxRequired", {
+    //     is: true,
+    //     then: () => yup.number().required("Tax is required.").typeError("Tax is required.")
+    //         .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
+    //     otherwise: () => yup.number()
+    // }),
     unit: yup.object().when("isUnitRequired", {
         is: true,
         then: () => yup.object({
@@ -54,7 +54,8 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
     const { handleSubmit, control, watch, reset, getValues, setValue, formState: { errors } } =
         useForm({
             mode: 'onChange', defaultValues: {
-                product: { id: '', label: '' }, unit: { id: '', label: '' }, cashback_type: 'Fixed'
+                product: { id: '', label: '' }, unit: { id: '', label: '' },
+                tax_type: "exclusive", cashback_type: 'Fixed'
             }, resolver: yupResolver(schema)
         })
 
@@ -204,6 +205,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
         const qty = Number(getValues("qty"))
         const price = parseFloat(getValues("price"))
         const tax = parseFloat(getValues("tax")) || 0
+        const tax_value = price * tax / 100
         let total = 0
         if (tax) {
             const taxAmount = price * qty * tax / 100
@@ -212,6 +214,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
             total = price * qty
         }
         setValue("amount", total)
+        setValue("tax_value", tax_value)
     }
 
     function handleUnitUpdate(response, data) {
@@ -369,7 +372,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 />
                             )}
                         />
-                        {isTaxRequired && (
+                        {/* {isTaxRequired && ( */}
                             <Controller
                                 name="tax"
                                 defaultValue=""
@@ -389,7 +392,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                     />
                                 )}
                             />
-                        )}
+                         {/* )} */}
                         {itemType == "Product" && (
                             <Controller
                                 name={"unit"}
