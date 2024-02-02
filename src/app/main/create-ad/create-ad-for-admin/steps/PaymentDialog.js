@@ -51,8 +51,8 @@ function PaymentDialog({ show, setShow, data, watch }) {
 
   useEffect(() => {
     if (data) {
-      const subTotal = parseFloat(data?.remaining_budget) || 0
-      const gstAmount = parseFloat(data?.gst_amount) || 0
+      const subTotal = Number(data?.remaining_budget) || 0
+      const gstAmount = Number(data?.gst_amount) || 0
       const total = subTotal + gstAmount
       setAmount(total)
     }
@@ -190,7 +190,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             <div className="font-medium mt-4">
               Payable Amount :{" "}
               <span className="font-semibold">
-                {user?.data?.selected_store?.currency_data?.symbol} {amount?.toFixed(2)}
+                {user?.data?.selected_store?.currency_data?.symbol} {Number(amount)?.toFixed(2)}
               </span>
             </div>
 
@@ -245,7 +245,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             autoFocus
             onClick={handleSubmit}
           >
-            {loading ? "Please wait" : ("Pay " + amount?.toFixed(2))}
+            {loading ? "Please wait" : ("Pay " + Number(amount)?.toFixed(2))}
           </Button>
         </>
       }
