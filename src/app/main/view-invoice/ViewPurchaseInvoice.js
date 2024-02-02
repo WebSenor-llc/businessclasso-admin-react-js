@@ -21,12 +21,8 @@ function ViewPurchaseInvoice() {
             products?.forEach(product => {
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
-                    // const price = calculateInclusivePrice(product?.purchase_price, product?.tax)
-                    // subTotal = product?.qty_stock * price
-                    // total += subTotal
-                    const taxAmount = product?.purchase_price * product?.tax / 100
-                    const after = parseFloat(taxAmount) + parseFloat(product?.purchase_price)
-                    subTotal = (parseFloat(after))?.toFixed(2) * product?.qty_stock
+                    const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value)
+                    subTotal = price * product?.qty_stock
                     total += subTotal
                 } else {
                     const price = calculateExclusivePrice(product?.purchase_price, product?.tax)
@@ -84,11 +80,8 @@ function ViewPurchaseInvoice() {
                                     {products?.map((product, index) => {
                                         let subTotal = 0
                                         if (product?.tax_type == 'inclusive') {
-                                            // const price = calculateInclusivePrice((parseFloat(product?.purchase_price)), (parseFloat(product?.tax)))
-                                            // subTotal = product?.qty_stock * price
-                                            const taxAmount = product?.purchase_price * product?.tax / 100
-                                            const after = parseFloat(taxAmount) + parseFloat(product?.purchase_price)
-                                            subTotal = (parseFloat(after))?.toFixed(2) * product?.qty_stock
+                                            const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value)
+                                            subTotal = product?.qty_stock * price
                                         } else {
                                             const price = calculateExclusivePrice((parseFloat(product?.purchase_price)), (parseFloat(product?.tax)))
                                             subTotal = product?.qty_stock * price

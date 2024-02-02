@@ -4,8 +4,6 @@ import { IconButton, Typography } from "@mui/material";
 import { calculateExclusivePrice, calculateInclusivePrice, reverseCalculate } from "src/utils/calculateGSTPrice";
 
 function Products({ user, setProducts, products, setValue, purchase_id, sell_id, setEditProduct }) {
-    const selected_store = user?.data?.selected_store
-
     function removeProduct(index) {
         const updated = products?.filter((item, key) => key != index)
         let total = 0
@@ -21,16 +19,11 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
     function handleChangeQty(type, index) {
         const updatedProducts = [...products]
         const productToUpdate = updatedProducts[index]
-        if (type == 'increment') {
+
+        if (type == "increment") {
             productToUpdate.qty += 1
         } else {
             productToUpdate.qty -= 1
-        }
-
-        if (productToUpdate?.tax_type == 'exclusive') {
-            productToUpdate.per_product_price = (parseFloat(productToUpdate?.amount) * (productToUpdate?.qty))
-        } else {
-            productToUpdate.per_product_price = reverseCalculate(parseFloat(productToUpdate?.amount), parseFloat(productToUpdate?.tax?.id))
         }
 
         let total = 0
@@ -72,12 +65,12 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                             let tax = 0
                             let subtotal = 0
                             if (product?.tax_type == 'inclusive') {
-                                const price = calculateInclusivePrice(parseFloat(product?.per_unit_purchase_price), parseFloat(product?.tax?.id))
-                                tax = (product?.per_unit_purchase_price * product?.qty * (product?.tax?.id / 100))
-                                subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
+                                const price = parseFloat(product?.per_unit_purchase_price) + parseFloat(product?.tax_value)
+                                tax = product?.qty * parseFloat(product?.tax_value)
+                                subtotal = Math.round(price * product?.qty)
                             } else {
-                                const price = calculateExclusivePrice(parseFloat(product?.per_unit_purchase_price), parseFloat(product?.tax?.id))
-                                tax = (product?.amount * product?.qty * (product?.tax?.id / 100))
+                                const price = product?.amount + parseFloat(product?.tax_value)
+                                tax = product?.qty * parseFloat(product?.tax_value)
                                 subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
                             }
 
@@ -138,7 +131,7 @@ function Products({ user, setProducts, products, setValue, purchase_id, sell_id,
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>
-                                            {user?.data?.selected_store?.currency_data?.symbol} {subtotal?.toFixed(2)}
+                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subtotal)?.toFixed(2)) || 0}
                                         </Typography>
                                         <Typography className="mt-2 italic text-sm">
                                             ({user?.data?.selected_store?.currency_data?.symbol} {product?.tax_type == 'inclusive' ? (parseFloat(product?.per_unit_purchase_price))?.toFixed(2) : product?.amount?.toFixed(2)} x {product?.qty} + {tax?.toFixed(2) || 0})
