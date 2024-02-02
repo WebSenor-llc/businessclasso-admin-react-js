@@ -254,7 +254,7 @@ function AccountingSell() {
         _payload.append("total", (parseFloat(data?.total))?.toFixed(2) || 0)
         products?.map((item, index) => {
             _payload.append(`product[${index}][id]`, item?.product?.id)
-            _payload.append(`product[${index}][price]`, item?.per_unit_selling_price)
+            _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
             _payload.append(`product[${index}][tax]`, item?.tax?.id || 0)

@@ -156,9 +156,13 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 const taxPrice = (last_purchase?.selling_price * tax) / 100;
                 const totalAmountWithTax = last_purchase?.selling_price + taxPrice
 
+                const tax_value = last_purchase?.sell_tax_value || 0
                 const purchase_price = calculateTotalSellPrice(parseFloat(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
-                const selling_price = calculateTotalSellPrice(last_purchase?.selling_price, last_purchase?.tax, last_purchase?.tax_type)
-                const tax_value = last_purchase?.selling_price * tax / 100
+                // const selling_price = calculateTotalSellPrice(last_purchase?.selling_price, last_purchase?.tax, last_purchase?.tax_type)
+                let selling_price = last_purchase?.selling_price
+                if (last_purchase?.tax_type == "inclusive") {
+                    selling_price = parseFloat(last_purchase?.selling_price) + parseFloat(tax_value)
+                }
 
                 temp.push({
                     product: { id: data?.id, label: data?.label },

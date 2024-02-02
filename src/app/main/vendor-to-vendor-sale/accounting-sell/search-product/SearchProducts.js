@@ -129,10 +129,14 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                                     if (availableQty > 0) {
                                         const addToCart = Math.min(remainingQuantity, availableQty)
 
-                                        const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
-
+                                        // const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
+                                        const tax_value = item?.sell_tax_value || 0
+                                        let selling_price = item?.selling_price
+                                        if (item?.tax_type == "inclusive") {
+                                            selling_price = parseFloat(item?.selling_price) + parseFloat(tax_value)
+                                        }
+                                        
                                         temp[existingProductIndex].qty += addToCart
-
                                         temp[existingProductIndex].price = selling_price
                                         if (temp[existingProductIndex]?.tax_type == 'inclusive') {
                                             temp[existingProductIndex].amount = temp[existingProductIndex].qty * selling_price
@@ -204,9 +208,13 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                     const taxPrice = (firstPurchaseItem?.selling_price * tax) / 100;
                     const totalAmountWithTax = firstPurchaseItem?.selling_price + taxPrice
 
+                    const tax_value = firstPurchaseItem?.sell_tax_value
                     const purchase_price = calculateTotalSellPrice(parseFloat(firstPurchaseItem?.per_product_price), firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
-                    const selling_price = calculateTotalSellPrice(firstPurchaseItem?.selling_price, firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
-                    const tax_value = firstPurchaseItem?.selling_price * (firstPurchaseItem?.tax || 0) / 100
+                    // const selling_price = calculateTotalSellPrice(firstPurchaseItem?.selling_price, firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
+                    let selling_price = firstPurchaseItem?.selling_price
+                    if (firstPurchaseItem?.tax_type == "inclusive") {
+                        selling_price = parseFloat(firstPurchaseItem?.selling_price) + parseFloat(tax_value)
+                    }
 
                     temp.push({
                         product: { id: data?.id, label: data?.label },

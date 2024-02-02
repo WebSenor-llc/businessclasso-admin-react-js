@@ -248,13 +248,14 @@ function NewQuickSaleForm() {
             _payload.append(`product[${index}][id]`, item?.product?.id)
             _payload.append(`product[${index}][product_name]`, item?.product?.label)
             _payload.append(`product[${index}][qty]`, item?.qty)
-            _payload.append(`product[${index}][price]`, item?.per_unit_selling_price)
+            _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
             _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
             if (data?.gst_category?.id != 'GST') {
                 _payload.append(`product[${index}][tax]`, 0)
             } else {
                 _payload.append(`product[${index}][tax]`, item?.tax || 0)
             }
+            _payload.append(`product[${index}][tax_type]`, item?.tax_type || 0)
             _payload.append(`product[${index}][cashback]`, item?.cashback || 0)
             _payload.append(`product[${index}][cashback_type]`, item?.cashback_type || '')
             _payload.append(`product[${index}][item_type]`, item?.item_type)
