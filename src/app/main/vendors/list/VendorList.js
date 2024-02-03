@@ -1,12 +1,13 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Button, Tab, Tabs } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import hasActionPermission from "src/utils/hasActionPermission";
 import AdvanceFilter from "../../customers/list/AdvanceFilters";
+import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
   {
@@ -188,6 +189,7 @@ const cols = [
 ];
 
 function VendorList(props) {
+  const [data, setData] = useState({});
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
@@ -219,6 +221,17 @@ function VendorList(props) {
     setTableData(childData);
   };
 
+  useEffect(() => {
+    apiService.getMetaCategory('custom').then(res => {
+        if (res.code === 200) {
+            let temp = {};
+            res.data?.data?.map(({ type, childrens }) => {
+                temp[`${type}`] = childrens.map(({ id, name }) => ({ id: id, label: name }))
+            })
+            setData(temp);
+        }
+    })
+}, [])
   return (
     <React.Fragment>
       <FusePageCarded
@@ -400,7 +413,7 @@ function VendorList(props) {
             </div>
              {showFilter&&(
               <div className="w-[30%] ">
-               <AdvanceFilter isBusinessName={true} view={['type_of_ownership','type_of_registered_ownership','business_category','business_nature','business_type','business_work_category','monthly_turnover','income_group','interest']} setFinalFilters={setFinalFilters}/>
+               <AdvanceFilter isBusinessName={true} data={data} setShowFilter={()=>setShowFilter(false)} view={['type_of_ownership','type_of_registered_ownership','business_category','business_nature','business_type','business_work_category','monthly_turnover','interest']} setFinalFilters={setFinalFilters}/>
               </div>
             )}
             </div>

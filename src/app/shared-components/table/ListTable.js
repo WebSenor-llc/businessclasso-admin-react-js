@@ -59,18 +59,18 @@ import TableDropDown from "../tabledropdown/TableDropDown";
 import TableFilter from "./TableFilter";
 import DownloadStoreQR from "../../main/all-businesses/DownloadStoreQr"
 
-const links=[
-  {id:"follow_fb",name:"Follow Facebook"},
-  {id:"install_app",name:"Install App"},
-  {id:"buy_now",name:"Buy Now"},
-  {id:"visit_website",name:"Visit Website"},
-  {id:"follow_insta",name:"Follow Insta"},
-  {id:"follow_twitter",name:"Follow Twitter"},
-  {id:"linkedin",name:"LinkedIn"},
-  {id:"subscribe",name:"Subscribe"},
-  {id:"share",name:"Share"},
-  {id:"view",name:"View"},
-  {id:"download",name:"Download"}
+const links = [
+  { id: "follow_fb", name: "Follow Facebook" },
+  { id: "install_app", name: "Install App" },
+  { id: "buy_now", name: "Buy Now" },
+  { id: "visit_website", name: "Visit Website" },
+  { id: "follow_insta", name: "Follow Insta" },
+  { id: "follow_twitter", name: "Follow Twitter" },
+  { id: "linkedin", name: "LinkedIn" },
+  { id: "subscribe", name: "Subscribe" },
+  { id: "share", name: "Share" },
+  { id: "view", name: "View" },
+  { id: "download", name: "Download" }
 ]
 function ListTable(props) {
   // const dispatch = useDispatch();
@@ -80,10 +80,10 @@ function ListTable(props) {
   // 		background: theme.palette.background.paper
   // 	}
   // }));
-  const [promoterId,setPromoterId]=useState({id:"",label:""});
-const [filterData,setFilterData]=useState({
-  from_id:"",to_id:""
-})
+  const [promoterId, setPromoterId] = useState({ id: "", label: "" });
+  const [filterData, setFilterData] = useState({
+    from_id: "", to_id: ""
+  })
   const history = useHistory();
   const [loadingMain, setLoadingMain] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -91,7 +91,7 @@ const [filterData,setFilterData]=useState({
   const [pdfData, setPdfData] = useState([]);
   const [tableObjectCols, setTableObjectCols] = useState(null);
   const [openDeleteModal, setDeleteModal] = React.useState(false);
-  const [deleteModal,setDeleteRowModal]=React.useState(false);
+  const [deleteModal, setDeleteRowModal] = React.useState(false);
   const [openNotificationModal, setNotificationModal] = React.useState(false);
   const [openPdfModal, setPdfModal] = React.useState(false);
   const [selected, setSelected] = useState([]);
@@ -99,7 +99,7 @@ const [filterData,setFilterData]=useState({
   const [isShowFilter, showFilter] = useState(false);
   const [hideExport, setHideExport] = useState(false);
   const [pdfPage, setPdfPage] = useState([]);
-  const [rowDatas,setRowData]=useState(null)
+  const [rowDatas, setRowData] = useState(null)
   const [isShowCharges, showCharges] = useState(false);
   const [propsFilter, setPropsFilter] = useState(false);
   const [filterCols, setColFilter] = useState([]);
@@ -137,7 +137,7 @@ const [filterData,setFilterData]=useState({
     to: '',
   });
   // const classes = useStyles(props);
-  
+
   const [selectedProductsMenu, setSelectedProductsMenu] = useState(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(25);
@@ -151,12 +151,12 @@ const [filterData,setFilterData]=useState({
   const createSortHandler = (property) => {
     console.log('clicked')
     const propertyNotation = property;
-    console.log(propertyNotation,order);
+    console.log(propertyNotation, order);
 
-    if (order?.direction === 'asc' ) {
+    if (order?.direction === 'asc') {
       const sorted = [...data.data].sort((a, b) => {
         console.log(propertyNotation);
-          if (property.includes('created_at') || property.includes('updated_at')) {
+        if (property.includes('created_at') || property.includes('updated_at')) {
           let date1 = new Date(eval(`a?.${propertyNotation}`));
           let date2 = new Date(eval(`b?.${propertyNotation}`));
           return date1 - date2;
@@ -185,10 +185,10 @@ const [filterData,setFilterData]=useState({
       setData({ ...data, data: sorted });
       setOrder({ direction: 'desc', id: property });
     }
-    if (order?.direction === 'desc' ) {
+    if (order?.direction === 'desc') {
       const sorted = [...data.data].sort((a, b) => {
         console.log(propertyNotation);
-          if (property?.includes('created_at') || property?.includes('updated_at')) {
+        if (property?.includes('created_at') || property?.includes('updated_at')) {
           let date1 = new Date(eval(`a?.${propertyNotation}`));
           let date2 = new Date(eval(`b?.${propertyNotation}`));
           return date2 - date1;
@@ -217,13 +217,13 @@ const [filterData,setFilterData]=useState({
       setData({ ...data, data: sorted });
       setOrder({ direction: 'asc', id: property });
     }
-  
-   
+
+
   };
 
-   function openSelectedProductsMenu(event) {
-     setSelectedProductsMenu(event.currentTarget);
-   }
+  function openSelectedProductsMenu(event) {
+    setSelectedProductsMenu(event.currentTarget);
+  }
 
   function closeSelectedProductsMenu() {
     setSelectedProductsMenu(null);
@@ -286,16 +286,16 @@ const [filterData,setFilterData]=useState({
     _query.sortBy = sortBy ? sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = null;
-    _query.from_date = filter!==null ? filter.from : '';
-    _query.to_date = filter!==null ? filter.to : '';
-    if(filter===null){
-      query.from_date="";
-      query.to_date='';
+    _query.from_date = filter !== null ? filter.from : '';
+    _query.to_date = filter !== null ? filter.to : '';
+    if (filter === null) {
+      query.from_date = "";
+      query.to_date = '';
     }
     delete query.from;
     delete query.to;
     setQuery(_query);
-    console.log(_query,filter)
+    console.log(_query, filter)
     if (props.resource.includes('offer-list')) {
       await ApiService.getOfferProjects(props.resource).then((res) => {
         if (res) {
@@ -336,27 +336,27 @@ const [filterData,setFilterData]=useState({
     }
 
     let _query = query;
-    
+
     _query.page = page;
-    _query.search=props?.advanceSearch || '';
+    _query.search = props?.advanceSearch || '';
     _query.rowsPerPage = rowsPerPage ? rowsPerPage : 25;
     _query.sortBy = _sortBy ? _sortBy : '';
     _query.descending = descending ? descending : false;
     _query.query = filter?.query;
-    _query.from_date = filter!==null ? filter.from : '';
-    _query.to_date = filter!==null ? filter.to : '';
+    _query.from_date = filter !== null ? filter.from : '';
+    _query.to_date = filter !== null ? filter.to : '';
     _query.type = filter ? filter.type : '';
     setQuery(_query);
     delete query.from;
     delete query.to;
-    if(filter===null){
-      query.from_date="";
-      query.to_date='';
+    if (filter === null) {
+      query.from_date = "";
+      query.to_date = '';
     }
     setPdfQuery(_query);
     if (props.resource === "admin-user" || props.resource === "admin-user?type=agent") {
       await ApiService.getProjects(
-        props.resource,query ,
+        props.resource, query,
         props.resourceId ? props.resourceId : ""
       ).then((res) => {
         if (res) {
@@ -370,49 +370,60 @@ const [filterData,setFilterData]=useState({
             }
           }
 
-            if (props.hideAgreementButton) {
-              if (props.resource.search('getcustomerplot') === 0) {
-                if (res.data.Agreementsrc) {
-                  props.hideAgreementButton(false);
-                } else {
-                  props.hideAgreementButton(true);
-                }
+          if (props.hideAgreementButton) {
+            if (props.resource.search('getcustomerplot') === 0) {
+              if (res.data.Agreementsrc) {
+                props.hideAgreementButton(false);
+              } else {
+                props.hideAgreementButton(true);
               }
             }
-            if (props.resource.search('getNotification') === 0) {
-              let _apiResponse = res;
-              let _data = [];
-              res.data.forEach((element) => {
-                _data.push(JSON.parse(element.data));
-              });
-              _apiResponse.data = _data;
-              setData(_apiResponse);
-            } else {
-              let _pages = [];
-              let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
-              for (var i = 0; i < pageCount; i++) {
-                _pages.push(i + 1);
-              }
-              setPdfPage(_pages);
-              setPageDropdown(true);
-              setPdfData(res.data);
-              setHideExport(false);
-              setData(res);
-              if (props.onGetTableData) {
-                props.onGetTableData(res);
-              }
-            }
-            setLoading(false);
-            setLoadingMain(false);
           }
-        })
+          if (props.resource.search('getNotification') === 0) {
+            let _apiResponse = res;
+            let _data = [];
+            res.data.forEach((element) => {
+              _data.push(JSON.parse(element.data));
+            });
+            _apiResponse.data = _data;
+            setData(_apiResponse);
+          } else {
+            let _pages = [];
+            let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
+            for (var i = 0; i < pageCount; i++) {
+              _pages.push(i + 1);
+            }
+            setPdfPage(_pages);
+            setPageDropdown(true);
+            setPdfData(res.data);
+            setHideExport(false);
+            setData(res);
+            if (props.onGetTableData) {
+              props.onGetTableData(res);
+            }
+          }
+          setLoading(false);
+          setLoadingMain(false);
+        }
+      })
         .catch((error) => console.log(error))
         .finally(() => {
           setLoading(false);
           setLoadingMain(false);
         });
     } else {
-      const final_query=props?.advanceFilterApplied?{...query,...props?.finalFilters}:{...query}
+      const filter = {};
+      for (const [key, value] of Object.entries(props?.finalFilters)) {
+        if (typeof value === 'string') {
+          filter[`${key}`] = value;
+        }
+        else {
+          value.map((item, index) => {
+            filter[`${key}[${index}]`] = item;
+          })
+        }
+      }
+      const final_query = props?.advanceFilterApplied ? { ...query, ...filter } : { ...query }
       await ApiService.getProjects(props.resource, final_query, props.resourceId ? props.resourceId : '')
         .then((res) => {
           if (res) {
@@ -452,9 +463,9 @@ const [filterData,setFilterData]=useState({
               setPageDropdown(true);
               setPdfData(res.data);
               setHideExport(false);
-              if(props?.vendorReviewList){
+              if (props?.vendorReviewList) {
                 setData(res?.data?.list)
-              }else{
+              } else {
                 setData(res.data);
               }
               if (props.onGetTableData) {
@@ -475,66 +486,66 @@ const [filterData,setFilterData]=useState({
     // }
   };
 
-  const handleApplyFilter=async(type)=>{
-    const queryNew={...query,from_id:filterData.from_id,to_id:filterData.to_id}
-    if(type==='clear'){
+  const handleApplyFilter = async (type) => {
+    const queryNew = { ...query, from_id: filterData.from_id, to_id: filterData.to_id }
+    if (type === 'clear') {
       delete queryNew.from_id;
       delete queryNew.to_id;
-     
+
     }
     await ApiService.getProjects(props.resource, queryNew, props.resourceId ? props.resourceId : '')
-    .then((res) => {
-      if (res) {
-        if (props.hideRemovePlot) {
-          if (props.resource.search('getcustomerplot') === 0) {
-            if (res.data.length === 0) {
-              props.hideRemovePlot(false);
-            } else {
-              props.hideRemovePlot(true);
+      .then((res) => {
+        if (res) {
+          if (props.hideRemovePlot) {
+            if (props.resource.search('getcustomerplot') === 0) {
+              if (res.data.length === 0) {
+                props.hideRemovePlot(false);
+              } else {
+                props.hideRemovePlot(true);
+              }
             }
           }
-        }
-        if (props.hideAgreementButton) {
-          if (props.resource.search('getcustomerplot') === 0) {
-            if (res.data.Agreementsrc) {
-              props.hideAgreementButton(false);
-            } else {
-              props.hideAgreementButton(true);
+          if (props.hideAgreementButton) {
+            if (props.resource.search('getcustomerplot') === 0) {
+              if (res.data.Agreementsrc) {
+                props.hideAgreementButton(false);
+              } else {
+                props.hideAgreementButton(true);
+              }
             }
           }
-        }
-        if (props.resource.search('getNotification') === 0) {
-          let _apiResponse = res;
-          let _data = [];
-          res.data.forEach((element) => {
-            _data.push(JSON.parse(element.data));
-          });
-          _apiResponse.data = _data;
-          setData(_apiResponse);
-        } else {
-          let _pages = [];
-          let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
-          for (var i = 0; i < pageCount; i++) {
-            _pages.push(i + 1);
+          if (props.resource.search('getNotification') === 0) {
+            let _apiResponse = res;
+            let _data = [];
+            res.data.forEach((element) => {
+              _data.push(JSON.parse(element.data));
+            });
+            _apiResponse.data = _data;
+            setData(_apiResponse);
+          } else {
+            let _pages = [];
+            let pageCount = Math.ceil(parseInt(res.total) / parseInt(res.per_page));
+            for (var i = 0; i < pageCount; i++) {
+              _pages.push(i + 1);
+            }
+            setPdfPage(_pages);
+            setPageDropdown(true);
+            setPdfData(res.data);
+            setHideExport(false);
+            setData(res.data);
+            if (props.onGetTableData) {
+              props.onGetTableData(res);
+            }
           }
-          setPdfPage(_pages);
-          setPageDropdown(true);
-          setPdfData(res.data);
-          setHideExport(false);
-          setData(res.data);
-          if (props.onGetTableData) {
-            props.onGetTableData(res);
-          }
+          setLoading(false);
+          setLoadingMain(false);
         }
+      })
+      .catch((error) => console.log(error))
+      .finally(() => {
         setLoading(false);
         setLoadingMain(false);
-      }
-    })
-    .catch((error) => console.log(error))
-    .finally(() => {
-      setLoading(false);
-      setLoadingMain(false);
-    });
+      });
   }
   useEffect(() => {
     if (props?.isCategories) {
@@ -543,11 +554,11 @@ const [filterData,setFilterData]=useState({
   }, [props.resource]);
 
 
-  useEffect(()=>{
-    if(props?.advanceFilterApplied!==undefined){
+  useEffect(() => {
+    if (props?.advanceFilterApplied !== undefined) {
       getTableData(1);
     }
-  },[props?.advanceFilterApplied])
+  }, [props?.finalFilters])
 
   const [role, setRole] = useState();
   const [permissions, setPermissions] = useState([]);
@@ -613,7 +624,7 @@ const [filterData,setFilterData]=useState({
     if (props.autoShowDate === true) {
       showFilter(true);
     }
-    if (!props?.isCategories&&props?.advanceFilterApplied===undefined) {
+    if (!props?.isCategories && props?.advanceFilterApplied === undefined) {
       getTableData(1);
     }
   }, []);
@@ -644,19 +655,19 @@ const [filterData,setFilterData]=useState({
       props.resetRefresh(false);
     }
   }, [props.isRefresh]);
-  
+
   let newSelected = [];
 
   function handleCheck(event, id) {
-      if(event.target.checked){
-        const tempQr = [...selectedQr]
-        const selected_qr = data?.data?.find(item=>item?.id == id)
-        tempQr.push(selected_qr)
-        setSelectedQr(tempQr)
-      } else {
-        const updated = selectedQr?.filter(item => item?.id != id)
-        setSelectedQr(updated)
-      }
+    if (event.target.checked) {
+      const tempQr = [...selectedQr]
+      const selected_qr = data?.data?.find(item => item?.id == id)
+      tempQr.push(selected_qr)
+      setSelectedQr(tempQr)
+    } else {
+      const updated = selectedQr?.filter(item => item?.id != id)
+      setSelectedQr(updated)
+    }
 
     const selectedIndex = selected.indexOf(id);
 
@@ -700,23 +711,23 @@ const [filterData,setFilterData]=useState({
   function onDeleteRow() {
     setDeleteModal(true);
   }
-   function downloadQR(){
-    let _form=new FormData();
-    selected.forEach(item=>{
-      _form.append(`empty_qr_id[]`,item);
+  function downloadQR() {
+    let _form = new FormData();
+    selected.forEach(item => {
+      _form.append(`empty_qr_id[]`, item);
     })
-    _form.append('promoter_id',promoterId?.id)
-    apiService.downloadQR(_form).then(res=>{
+    _form.append('promoter_id', promoterId?.id)
+    apiService.downloadQR(_form).then(res => {
       // commonUtils.fileDownload(res?.data?.data?.pdf);
       setDeleteModal(false)
-      setPromoterId({id:"",label:""})
+      setPromoterId({ id: "", label: "" })
       setSelected([]);
       handleApplyFilter();
     })
   }
 
   const handleModalClose = () => {
-    setPromoterId({id:'',label:""})
+    setPromoterId({ id: '', label: "" })
     setDeleteModal(false);
     setSelected([])
   };
@@ -847,17 +858,17 @@ const [filterData,setFilterData]=useState({
     let _form = new FormData();
     _form.append('title', form?.title ?? "");
     _form.append('message', form?.message ?? "");
-    selected?.map((item, index)=>{
+    selected?.map((item, index) => {
       _form.append(`ids[${index}]`, item);
     })
     _form.append('image_url', notificationImg ?? "");
 
-    await ApiService.sendNotifications(_form).then((response)=>{
-      store.dispatch(showMessage({message: response?.data?.message, variant: "success"}));
-    }).catch((error)=>{
-      
-      store.dispatch(showMessage({message: "Notification not sent.", variant: "error"}));
-    }).finally(()=>{
+    await ApiService.sendNotifications(_form).then((response) => {
+      store.dispatch(showMessage({ message: response?.data?.message, variant: "success" }));
+    }).catch((error) => {
+
+      store.dispatch(showMessage({ message: "Notification not sent.", variant: "error" }));
+    }).finally(() => {
       setNotificationModal(false);
     })
   };
@@ -913,7 +924,7 @@ const [filterData,setFilterData]=useState({
     else if (type === 'download-business') {
       props.downloadBusinessAction.props.onGetProps(rowData);
     }
-    
+
     else if (type == 'more-options') {
       props?.moreOptions?.props?.onGetProps(rowData);
     } else if (type === 'edit-plot-cancel') {
@@ -1058,7 +1069,7 @@ const [filterData,setFilterData]=useState({
       props.reactivatePlotAction.props.onGetProps(rowData);
     } else if (type === 'download-invoice-src') {
       props.downloadInvoiceAction.props.children.props.onGetProps(rowData);
-    } else if (type == 'download-invoice'){
+    } else if (type == 'download-invoice') {
       props?.downloadInvoice?.props?.onGetProps(rowData)
     } else if (type == 'e-way-bill') {
       props?.generateEWayBill.props.onGetProps(rowData)
@@ -1081,7 +1092,7 @@ const [filterData,setFilterData]=useState({
     }
   }
 
- 
+
 
   const openPdfConfirmModal = (cols, data) => {
     setPdfCols(cols);
@@ -1417,28 +1428,28 @@ const [filterData,setFilterData]=useState({
   const viewAdAnalytics = (data) => {
     return (
       <React.Fragment>
-          {props.viewAdAnalytics && (
-            <React.Fragment>
-              <slot onClick={() => onProps(data, "view-ad-analytics")}>
-                {props.viewAdAnalytics}
-              </slot>
-            </React.Fragment>
-          )}
-        </React.Fragment>
+        {props.viewAdAnalytics && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "view-ad-analytics")}>
+              {props.viewAdAnalytics}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
     )
   }
 
   const viewInvoice = (data) => {
     return (
       <React.Fragment>
-          {props.viewInvoice && (
-            <React.Fragment>
-              <slot onClick={() => onProps(data, "view-invoice")}>
-                {props.viewInvoice}
-              </slot>
-            </React.Fragment>
-          )}
-        </React.Fragment>
+        {props.viewInvoice && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "view-invoice")}>
+              {props.viewInvoice}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
     )
   }
 
@@ -1459,7 +1470,7 @@ const [filterData,setFilterData]=useState({
     }
   };
 
-  const editBusinessAction=(data)=>{
+  const editBusinessAction = (data) => {
     return (
       <React.Fragment>
         {props.editBusinessAction && (
@@ -1470,7 +1481,7 @@ const [filterData,setFilterData]=useState({
       </React.Fragment>
     );
   }
-  const downloadBusinessAction=(data)=>{
+  const downloadBusinessAction = (data) => {
     return (
       <React.Fragment>
         {props.downloadBusinessAction && (
@@ -1492,7 +1503,7 @@ const [filterData,setFilterData]=useState({
       </React.Fragment>
     );
   };
-  const businessRowData= (data) => {
+  const businessRowData = (data) => {
     return (
       <React.Fragment>
         {props.businessRowData && (
@@ -1531,56 +1542,56 @@ const [filterData,setFilterData]=useState({
   const downloadInvoice = (data) => {
     return (
       <React.Fragment>
-      {props.downloadInvoice && (
-        <React.Fragment>
-          <slot onClick={() => onProps(data, "download-invoice")}>
-            {props.downloadInvoice}
-          </slot>
-        </React.Fragment>
-      )}
-    </React.Fragment>
+        {props.downloadInvoice && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "download-invoice")}>
+              {props.downloadInvoice}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
     )
   }
 
   const generateEWayBill = (data) => {
     return (
       <React.Fragment>
-      {props.generateEWayBill && (
-        <React.Fragment>
-          <slot onClick={() => onProps(data, "e-way-bill")}>
-            {props.generateEWayBill}
-          </slot>
-        </React.Fragment>
-      )}
-    </React.Fragment>
+        {props.generateEWayBill && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "e-way-bill")}>
+              {props.generateEWayBill}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
     )
   }
 
   const generateEInvoice = (data) => {
     return (
       <React.Fragment>
-      {props.generateEInvoice && (
-        <React.Fragment>
-          <slot onClick={() => onProps(data, "e-invoice")}>
-            {props.generateEInvoice}
-          </slot>
-        </React.Fragment>
-      )}
-    </React.Fragment>
+        {props.generateEInvoice && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "e-invoice")}>
+              {props.generateEInvoice}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
     )
   }
 
   const purchaseReturnAction = (data) => {
     return (
       <React.Fragment>
-      {props.purchaseReturnAction && (
-        <React.Fragment>
-          <slot onClick={() => onProps(data, "purchase-return")}>
-            {props.purchaseReturnAction}
-          </slot>
-        </React.Fragment>
-      )}
-    </React.Fragment>
+        {props.purchaseReturnAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "purchase-return")}>
+              {props.purchaseReturnAction}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
     )
   }
 
@@ -1588,35 +1599,35 @@ const [filterData,setFilterData]=useState({
     setLoading(true);
     if (props?.deleteMethod == 'get') {
       http.get(props?.deleteResource + rowDatas?.id).then(res => {
-        if(res?.code ==200){
+        if (res?.code == 200) {
           getTableData(1)
           store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
-        }else{
+        } else {
           console.log(res)
           store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
         }
-      }).finally(() => {setLoading(false);  setDeleteRowModal(false);})
-    } else if(props.deleteMethod==='DELETE'){
-      http.delete(props?.resource.split('?')[0] + '/'+rowDatas?.id).then(res => {
-        if(res?.code ==200){
+      }).finally(() => { setLoading(false); setDeleteRowModal(false); })
+    } else if (props.deleteMethod === 'DELETE') {
+      http.delete(props?.resource.split('?')[0] + '/' + rowDatas?.id).then(res => {
+        if (res?.code == 200) {
           getTableData(1);
           setDeleteRowModal(false);
           store.dispatch(showMessage({ message: res?.data?.message, variant: 'success' }));
-        }else{
+        } else {
           console.log(res)
           store.dispatch(showMessage({ message: res?.data?.message, variant: 'error' }));
         }
-      }).finally(() =>{ setLoading(false);  setDeleteRowModal(false);})
+      }).finally(() => { setLoading(false); setDeleteRowModal(false); })
     }
   }
 
   const handleFileChange = (e) => {
-    if(e?.target?.files[0]){
+    if (e?.target?.files[0]) {
       const file = e?.target?.files[0];
       setNotificationImg(file)
     }
   }
- 
+
   let allData = [];
   return (
     <div className="flex flex-col w-full">
@@ -1658,32 +1669,32 @@ const [filterData,setFilterData]=useState({
                 multiline
                 rows={4}
               />
-              {notificationImg == null ? 
-              <Box
-                sx={{
-                  backgroundColor: (theme) =>
-                    theme.palette.mode === "light"
-                      ? lighten(theme.palette.background.default, 0.4)
-                      : lighten(theme.palette.background.default, 0.02),
-                }}
-                component="label"
-                htmlFor="button-file"
-                className="mt-5 productImageUpload flex items-center justify-center relative 
+              {notificationImg == null ?
+                <Box
+                  sx={{
+                    backgroundColor: (theme) =>
+                      theme.palette.mode === "light"
+                        ? lighten(theme.palette.background.default, 0.4)
+                        : lighten(theme.palette.background.default, 0.02),
+                  }}
+                  component="label"
+                  htmlFor="button-file"
+                  className="mt-5 productImageUpload flex items-center justify-center relative 
                  min-w-128 w-128 h-128 rounded-16 mx-12 mb-24 overflow-hidden cursor-pointer 
                  shadow hover:shadow-lg"
-              >
-                <input
-                  accept={"image/*"}
-                  className="hidden"
-                  id="button-file"
-                  type="file"
-                  onChange={handleFileChange}
-                />
-                <FuseSvgIcon size={32} color="action">
-                  heroicons-outline:upload
-                </FuseSvgIcon>
-              </Box> : 
-              <img src={URL.createObjectURL(notificationImg)} alt="notification Image" className='w-auto h-[150px]' />}
+                >
+                  <input
+                    accept={"image/*"}
+                    className="hidden"
+                    id="button-file"
+                    type="file"
+                    onChange={handleFileChange}
+                  />
+                  <FuseSvgIcon size={32} color="action">
+                    heroicons-outline:upload
+                  </FuseSvgIcon>
+                </Box> :
+                <img src={URL.createObjectURL(notificationImg)} alt="notification Image" className='w-auto h-[150px]' />}
             </div>
           </Formsy>
         </DialogContent>
@@ -1692,7 +1703,7 @@ const [filterData,setFilterData]=useState({
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handleNotificationModalClose}
-           
+
           >
             Close
           </Button>
@@ -1700,7 +1711,7 @@ const [filterData,setFilterData]=useState({
             onClick={handleNotificationModalSuccess}
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            
+
           >
             Send
           </Button>
@@ -1710,74 +1721,74 @@ const [filterData,setFilterData]=useState({
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-             Assign QR To Business
+              Assign QR To Business
             </Typography>
           </Toolbar>
         </AppBar>
 
         <DialogContent classes={{ root: 'p-20' }}>
-        
-                                        <DropdownPagination
-                                            label={"Promoter"}
-                                            onChange={(event, item) => {
-                                                setPromoterId(item)
-                                            }}
-                                            value={promoterId}
-                                            resource="promoter-list"
-                                            /* errors={Boolean(errors?.agent?.id)}
-                                            helperText={errors?.agent?.id?.message} */
-                                        />
-        
+
+          <DropdownPagination
+            label={"Promoter"}
+            onChange={(event, item) => {
+              setPromoterId(item)
+            }}
+            value={promoterId}
+            resource="promoter-list"
+          /* errors={Boolean(errors?.agent?.id)}
+          helperText={errors?.agent?.id?.message} */
+          />
+
         </DialogContent>
         <DialogActions>
           <Button
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handleModalClose}
-           
+
           >
             Close
           </Button>
           <Button
-            onClick={()=>{ if(promoterId?.id!==''){downloadQR()}}}
+            onClick={() => { if (promoterId?.id !== '') { downloadQR() } }}
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            
+
             disabled={loading}
           >
             Assign
           </Button>
         </DialogActions>
       </Dialog>
-      <Dialog open={deleteModal} onClose={()=>{setDeleteRowModal(false)}} fullWidth maxWidth="sm">
+      <Dialog open={deleteModal} onClose={() => { setDeleteRowModal(false) }} fullWidth maxWidth="sm">
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-             Delete Confirmation
+              Delete Confirmation
             </Typography>
           </Toolbar>
         </AppBar>
 
         <DialogContent classes={{ root: 'p-20' }}>
-        <Typography variant="subtitle1" color="inherit">
+          <Typography variant="subtitle1" color="inherit">
             Are you sure you want to delete?
-            </Typography>
-        
+          </Typography>
+
         </DialogContent>
         <DialogActions>
           <Button
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            onClick={()=>setDeleteRowModal(false)}
-           
+            onClick={() => setDeleteRowModal(false)}
+
           >
             Close
           </Button>
           <Button
-            onClick={()=>{ deleteRowData()}}
+            onClick={() => { deleteRowData() }}
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            
+
             disabled={loading}
           >
             Delete
@@ -1866,7 +1877,7 @@ const [filterData,setFilterData]=useState({
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
             onClick={handlePdfModalClose}
-           
+
           >
             Close
           </Button>
@@ -1875,7 +1886,7 @@ const [filterData,setFilterData]=useState({
             onClick={() => generatePdf(pdfCols, pdfData)}
             className="rounded-md primary-color normal-case whitespace-no-wrap"
             variant="contained"
-            
+
           >
             Export
           </Button>
@@ -1887,62 +1898,62 @@ const [filterData,setFilterData]=useState({
             <CardContent className="p-5 h-[500px] md:h-full overflow-auto">
               {isShowFilter && (
                 <React.Fragment>
-                {props?.isQR?
-                  <>
-                  <div className='flex mt-14'>
-                  <Formsy>
-                      <TextFieldFormsy
-                              className="mx-4 mb-8"
-                              type="text"
-                              name={'from_id'}
-                              label="From ID"
-                              onChange={(event) => setFilterData({...filterData,from_id:event.target.value})}
-                              value={filterData.from_id}
-                              variant="outlined"
-                              required
-                            />
-                      <TextFieldFormsy
-                              className="mx-4 mb-8"
-                              type="text"
-                              name={'to_id'}
-                              label="To ID"
-                              onChange={(event) => setFilterData({...filterData,to_id:event.target.value})}
-                              value={filterData.to_id}
-                              variant="outlined"
-                              required
-                            />
-                  </Formsy>
-                  <div className='flex gap-14 ml-14 mt-10'>
-                  <Button
-                        className="rounded-md primary-color h-32 mx-4  normal-case whitespace-no-wrap"
-                        variant="contained"
-                        
-                        onClick={() => handleApplyFilter('apply')}
-                        value="legacy"
-                      >
-                        Apply
-                      </Button>
-                      <Button
-                        className="h-32 mx-4 rounded-md  text-white normal-case whitespace-no-wrap bg-gray-900 hover:bg-gray-900 hover:text-white"
-                        variant="contained"
-                        onClick={() => {handleApplyFilter('clear');setFilterData({from_id:"",to_id:""})}}
-                        value="legacy"
-                      >
-                        Clear
-                      </Button>
-                  </div>
-                  </div>
-                  </>
-                  
-                :  <TableFilter
-                    showInAccountReport={props?.monthly}
-                    resource={props.resource}
-                    clearFilter={clearFilter}
-                    applyFilter={applyFilter}
-                    showCurrentDate={props.autoShowDate === true && true}
-                    cols={tableCols}
-                    documentShow={props.isDocumentReport ? props.isDocumentReport : null}
-                  />}
+                  {props?.isQR ?
+                    <>
+                      <div className='flex mt-14'>
+                        <Formsy>
+                          <TextFieldFormsy
+                            className="mx-4 mb-8"
+                            type="text"
+                            name={'from_id'}
+                            label="From ID"
+                            onChange={(event) => setFilterData({ ...filterData, from_id: event.target.value })}
+                            value={filterData.from_id}
+                            variant="outlined"
+                            required
+                          />
+                          <TextFieldFormsy
+                            className="mx-4 mb-8"
+                            type="text"
+                            name={'to_id'}
+                            label="To ID"
+                            onChange={(event) => setFilterData({ ...filterData, to_id: event.target.value })}
+                            value={filterData.to_id}
+                            variant="outlined"
+                            required
+                          />
+                        </Formsy>
+                        <div className='flex gap-14 ml-14 mt-10'>
+                          <Button
+                            className="rounded-md primary-color h-32 mx-4  normal-case whitespace-no-wrap"
+                            variant="contained"
+
+                            onClick={() => handleApplyFilter('apply')}
+                            value="legacy"
+                          >
+                            Apply
+                          </Button>
+                          <Button
+                            className="h-32 mx-4 rounded-md  text-white normal-case whitespace-no-wrap bg-gray-900 hover:bg-gray-900 hover:text-white"
+                            variant="contained"
+                            onClick={() => { handleApplyFilter('clear'); setFilterData({ from_id: "", to_id: "" }) }}
+                            value="legacy"
+                          >
+                            Clear
+                          </Button>
+                        </div>
+                      </div>
+                    </>
+
+                    : <TableFilter
+                      showInAccountReport={props?.monthly}
+                      resource={props.resource}
+                      clearFilter={clearFilter}
+                      applyFilter={applyFilter}
+                      showCurrentDate={props.autoShowDate === true && true}
+                      cols={tableCols}
+                      documentShow={props.isDocumentReport ? props.isDocumentReport : null}
+                    />}
                 </React.Fragment>
               )}
               {data?.data?.length > 0 && (
@@ -1954,7 +1965,7 @@ const [filterData,setFilterData]=useState({
                           <Button
                             className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
-                            
+
                             onClick={() => showFilter(true)}
                             value="legacy"
                           >
@@ -1967,7 +1978,7 @@ const [filterData,setFilterData]=useState({
                           <Button
                             className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 text-white normal-case whitespace-no-wrap"
                             variant="outlined"
-                            
+
                             onClick={() => showFilter(false)}
                             value="legacy"
                           >
@@ -1986,7 +1997,7 @@ const [filterData,setFilterData]=useState({
                       <Button
                         className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="outlined"
-                        
+
                         onClick={() => showCharges(true)}
                         value="legacy"
                       >
@@ -1999,7 +2010,7 @@ const [filterData,setFilterData]=useState({
                       <Button
                         className="primary-color rounded-md float-left h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="outlined"
-                        
+
                         onClick={() => showCharges(false)}
                         value="legacy"
                       >
@@ -2022,7 +2033,7 @@ const [filterData,setFilterData]=useState({
                       <Button
                         className="primary-color rounded-md float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="contained"
-                        
+
                         disabled={showProgressBar}
                         onClick={() => openPdfConfirmModal(tableCols, data.data)}
                         value="legacy"
@@ -2052,7 +2063,7 @@ const [filterData,setFilterData]=useState({
                       <Button
                         className="primary-color rounded-md float-right h-32 mx-4 mt-16 mb-16 normal-case whitespace-no-wrap"
                         variant="contained"
-                       
+
                         disabled={showProgressBar}
                         onClick={pushNotification}
                         value="legacy"
@@ -2077,7 +2088,7 @@ const [filterData,setFilterData]=useState({
 
               {data?.data?.length > 0 && (
                 <Table
-                   ref={myTabelRef}
+                  ref={myTabelRef}
                   id='table1'
                   stickyHeader
                   className="min-w-xl"
@@ -2140,14 +2151,14 @@ const [filterData,setFilterData]=useState({
                                               onClick={downloadQR}
                                               primary="Download QR"
                                             /> */}
-                                             <PDFDownloadLink 
-                                              document={<GenerateQR selectedQr={selectedQr} />} 
+                                            <PDFDownloadLink
+                                              document={<GenerateQR selectedQr={selectedQr} />}
                                               fileName="qr_template.pdf"
-                                              style={{textDecoration:'none'}}
-                                             >
-                                                {({ blob, url, loading, error }) => (
-                                                    loading ? "Please wait..." : "Download Now!"
-                                                )}
+                                              style={{ textDecoration: 'none' }}
+                                            >
+                                              {({ blob, url, loading, error }) => (
+                                                loading ? "Please wait..." : "Download Now!"
+                                              )}
                                             </PDFDownloadLink>
                                           </MenuItem>}
                                           {props?.isAddPromoter && <MenuItem
@@ -2218,8 +2229,8 @@ const [filterData,setFilterData]=useState({
                                     <TableSortLabel
                                       key={row.id}
                                       active={order.id === row.id}
-                                      direction={order.direction? order.direction : 'asc'}
-                                      onClick={()=> createSortHandler(row.id)}
+                                      direction={order.direction ? order.direction : 'asc'}
+                                      onClick={() => createSortHandler(row.id)}
                                     >
                                       {row.label}
                                     </TableSortLabel>
@@ -2343,7 +2354,7 @@ const [filterData,setFilterData]=useState({
                                       {
                                         /* if (!name.includes('update')) { */
                                       }
-                                     
+
                                       if (name === 'callsessions.recording_date') {
                                         let data = name.split('.');
                                         value = n[data[0]][data[1]];
@@ -2510,7 +2521,7 @@ const [filterData,setFilterData]=useState({
 
                                           if (fields?.length === 2) {
                                             value = n?.[fields?.[0]] ? n?.[fields?.[0]]?.[0]?.[fields?.[1]] : '';
-                                            if(value?.includes('.mp4') || value?.includes(".webm")){
+                                            if (value?.includes('.mp4') || value?.includes(".webm")) {
                                               value = n?.['thumbnail_src'];
                                             }
                                           } else if (fields?.length === 3) {
@@ -2522,10 +2533,10 @@ const [filterData,setFilterData]=useState({
                                           }
                                         }
                                       }
-                                      if(name==="action_type"&&col.isChange){
-                                      value= links.find((el)=>el.id===n[col.id]).name;
+                                      if (name === "action_type" && col.isChange) {
+                                        value = links.find((el) => el.id === n[col.id]).name;
                                       }
-                                      if(name === "amount"){
+                                      if (name === "amount") {
                                         value = parseFloat(value)?.toFixed(2);
                                       }
                                       if (
@@ -2542,7 +2553,7 @@ const [filterData,setFilterData]=useState({
                                           name.indexOf('.') < 0 &&
                                           typeof n[name] !== 'undefined'
                                         ) {
-                                          
+
                                           if (n[name] !== null && n[name].includes(' ')) {
                                             value = n[name];
                                           } else {
@@ -2553,7 +2564,7 @@ const [filterData,setFilterData]=useState({
                                                 value = moment(n[name]).format('DD-MM-YYYY');
                                               }
                                             }
-                                           
+
                                           }
                                         } else {
                                           let fields = name.split('.');
@@ -2576,11 +2587,11 @@ const [filterData,setFilterData]=useState({
                                       }
 
                                       if (props?.isWalletHistory && col?.id == 'amount') {
-                                        value = Number(n[col?.id])/100
-                                     }
+                                        value = Number(n[col?.id]) / 100
+                                      }
 
-                                     if (!props?.isWalletHistory && (col?.id?.includes("budget") || col?.id?.includes("amount") || col?.id?.includes("cost")) || col?.id == "remaining_budget" || col?.id == "sale_due") {
-                                        value = n[col?.id] == null ? 0 : (parseFloat(n[col?.id]))?.toFixed(2) 
+                                      if (!props?.isWalletHistory && (col?.id?.includes("budget") || col?.id?.includes("amount") || col?.id?.includes("cost")) || col?.id == "remaining_budget" || col?.id == "sale_due") {
+                                        value = n[col?.id] == null ? 0 : (parseFloat(n[col?.id]))?.toFixed(2)
                                       }
 
                                       return (
@@ -2606,9 +2617,9 @@ const [filterData,setFilterData]=useState({
                                                                           component="th"
                                                                           scope="row"
                                                                         >
-                                                                         
+
                                                                           {value === '0' ||
-                                                                          value === 0
+                                                                            value === 0
                                                                             ? 0
                                                                             : value}
                                                                         </TableCell>
@@ -2698,7 +2709,7 @@ const [filterData,setFilterData]=useState({
                                                 </React.Fragment>
                                               )}
 
-                                             
+
                                               {col.isAction && (
                                                 <React.Fragment>
                                                   <TableCell
@@ -2731,30 +2742,30 @@ const [filterData,setFilterData]=useState({
                                                           'admin_project_level_commission_update',
                                                           props.permissions
                                                         ) && (
-                                                          <slot
-                                                            onClick={() =>
-                                                              onProps(n, 'model-project-level')
-                                                            }
-                                                          >
-                                                            {props.projectLevelModalAction}
-                                                          </slot>
-                                                        )}
+                                                            <slot
+                                                              onClick={() =>
+                                                                onProps(n, 'model-project-level')
+                                                              }
+                                                            >
+                                                              {props.projectLevelModalAction}
+                                                            </slot>
+                                                          )}
                                                       </React.Fragment>
                                                     )}
 
-                                                    
+
 
                                                     {!props?.isPringingRequest && editRole(n)}
 
                                                     {props?.isPringingRequest && n?.status != 'Cancel'
-                                                    && (editRole(n))}
+                                                      && (editRole(n))}
 
                                                     {viewAdAnalytics(n)}
 
                                                     {viewInvoice(n)}
 
                                                     {deleteTableRow(n)}
-                                                    
+
                                                     {chatInitiate(n)}
 
                                                     {props?.downloadStoreQR && (
@@ -2763,16 +2774,16 @@ const [filterData,setFilterData]=useState({
                                                         color="secondary"
                                                         size="small"
                                                       >
-                                                        <PDFDownloadLink 
-                                                        document={<DownloadStoreQR data={n} />} 
-                                                        fileName="qr_template.pdf"
-                                                        style={{textDecoration:'none',color:'white'}}
-                                                      >
+                                                        <PDFDownloadLink
+                                                          document={<DownloadStoreQR data={n} />}
+                                                          fileName="qr_template.pdf"
+                                                          style={{ textDecoration: 'none', color: 'white' }}
+                                                        >
                                                           {({ blob, url, loading, error }) => (
-                                                              loading ? "Please wait..." : "Download QR"
+                                                            loading ? "Please wait..." : "Download QR"
                                                           )}
-                                                      </PDFDownloadLink>
-                                                    </Button>
+                                                        </PDFDownloadLink>
+                                                      </Button>
                                                     )}
 
                                                     {downloadInvoice(n)}
@@ -2787,40 +2798,40 @@ const [filterData,setFilterData]=useState({
 
                                                     {moreOptions(n)}
 
-                                                        <span className="ml-3">
-                                                          {viewRowData(n)}
-                                                        </span>
+                                                    <span className="ml-3">
+                                                      {viewRowData(n)}
+                                                    </span>
 
-                                                        {deleteRowDataAction(n)}
-                                                        
-                                                        <span  className='ml-3'>
-                                                          {businessRowData(n)}
-                                                        </span>
-                                                        <span className='ml-3'>
-                                                          {editBusinessAction(n)}
-                                                        </span>
-                                                        <span className='ml-3'>
-                                                          {downloadBusinessAction(n)}
-                                                        </span>
+                                                    {deleteRowDataAction(n)}
+
+                                                    <span className='ml-3'>
+                                                      {businessRowData(n)}
+                                                    </span>
+                                                    <span className='ml-3'>
+                                                      {editBusinessAction(n)}
+                                                    </span>
+                                                    <span className='ml-3'>
+                                                      {downloadBusinessAction(n)}
+                                                    </span>
                                                     {/* {!props?.isSubCategoryList && (
                                                       <span className="ml-3">{viewRowData(n)}</span>
                                                     )} */}
 
                                                     {n?.is_default != 1 && props?.isDeletable && (
                                                       <span className="ml-3">
-                                                      <Button
+                                                        <Button
                                                           size="small"
                                                           className='bg-red-500 rounded-md text-white'
-                                                          onClick={() =>{setRowData(n);setDeleteRowModal(true)}}
-                                                      >
+                                                          onClick={() => { setRowData(n); setDeleteRowModal(true) }}
+                                                        >
                                                           Delete
-                                                      </Button>
+                                                        </Button>
                                                       </span>
                                                     )}
 
-                                                   
-                                                    
-                                                    
+
+
+
                                                   </TableCell>
                                                 </React.Fragment>
                                               )}

@@ -19,8 +19,8 @@ const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
 
-export default function AdvanceFilter({ isBusinessName, view, setFinalFilters }) {
-    const [data, setData] = useState({});
+export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilters, setShowFilter }) {
+
     const [selectedFilter, setSelectedFilter] = useState({});
 
     const {
@@ -38,7 +38,6 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
         const value = e.target.value;
         const checked = selectedFilter[type] === undefined ? true : selectedFilter[type]?.find((el) => el.id === Number(value)) === undefined ? true : false;
         const parent = data[type]?.find((el) => el.id === Number(value));
-        console.log(value, checked, parent, type,selectedFilter[type], selectedFilter[type]?.find((el) => el.id === Number(value)))
         if (parent !== undefined) {
             if (checked) {
                 const temp = selectedFilter[type] || [];
@@ -58,24 +57,12 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
         setSelectedFilter({});
     }
 
-    useEffect(() => {
-        apiService.getMetaCategory('custom').then(res => {
-            if (res.code === 200) {
-                let temp = {};
-                res.data?.data?.map(({ type, childrens }) => {
-                    temp[`${type}`] = childrens.map(({ id, name }) => ({ id: id, label: name }))
-                })
-                setData(temp);
-            }
-        })
-    }, [])
+
 
     const onSubmit = (input) => {
         const formattedFilter = {}
-        Object.entries(selectedFilter).map(([key, value], index) => formattedFilter[`${key}`] = typeof value === "string" ? value : JSON.stringify(value.map(({ id, label }) => (id))))
-        console.log(selectedFilter, '***********', formattedFilter)
+        Object.entries(selectedFilter).map(([key, value], index) => formattedFilter[`${key}`] = typeof value === "string" ? value : value.map(({ id, label }) => (id)))
         setFinalFilters(formattedFilter);
-        console.log(input, '-------', getValues('occupation'))
     }
 
     return (
@@ -85,6 +72,9 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                     <CardHeader
                         title="Advance Filters"
                         className="border-b-1 flex mx-auto my-0"
+                        action={
+                            <Button variant="outlined" className="rounded-md " type="submit" >Filter</Button>
+                        }
                     />
                     <CardContent>
                         {isBusinessName !== undefined && isBusinessName && (
@@ -198,7 +188,7 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                     name={'income_group'}
                                     value={selectedFilter['income_group'] ?? []}
                                     disableCloseOnSelect
-                                   
+
                                     getOptionLabel={(option) => option?.label}
                                     onChange={(e) => {
                                         if (e.target.value !== undefined)
@@ -229,7 +219,7 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
                                         <TextField {...params} label="Yearly Income" placeholder="Yearly Income" />
                                     )}
                                 />
-                                
+
                             </div>
                         </div>}
                         {view.includes('type_of_ownership') && <div className="mt-10">
@@ -617,7 +607,11 @@ export default function AdvanceFilter({ isBusinessName, view, setFinalFilters })
 
                     </CardContent>
                     <CardActions className="flex justify-center gap-10">
-                        <Button variant="outlined" className="rounded-md " onClick={() => { setShowFilter(false) }}>Close</Button>
+                        <Button variant="outlined" className="rounded-md " onClick={() => {
+                            setShowFilter(false); resetField('occupation');
+                            setFinalFilters({})
+                            setSelectedFilter({});
+                        }}>Close</Button>
                         <Button variant="contained" className="rounded-md p-8 " style={{ background: "#134697" }} onClick={() => { resetFilter() }}>Reset</Button>
                         <Button variant="outlined" className="rounded-md " type="submit" >Filter</Button>
                     </CardActions>
