@@ -176,7 +176,7 @@ function OTPVerification() {
 
                             <Typography className="mt-32 text-md font-medium" color="text.secondary">
                                 <span>Back to</span>
-                                <Link className="ml-4" to="/sign-in">
+                                <Link className="ml-4" to={localStorage.getItem('authPath')==='super-admin'?'/super-admin/sign-in':"/sign-in"}>
                                     Sign In
                                 </Link>
                             </Typography>
