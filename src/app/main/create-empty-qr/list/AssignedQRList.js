@@ -1,59 +1,29 @@
-import FusePageCarded from "@fuse/core/FusePageCarded";
-import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { Tabs, Tab } from "@mui/material"
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom"
+import FusePageCarded from "@fuse/core/FusePageCarded";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import SelfRegistered from "./tabs/SelfRegistered";
+import ThroughPromoter from "./tabs/ThroughPromoter";
 
-const cols = [
-    {
-        id: "id",
-        align: "left",
-        disablePadding: false,
-        label: "Id",
-        sort: false,
-        showInFilter: true,
-    },
-    {
-        id: "image_src",
-        align: "left",
-        disablePadding: false,
-        label: "QR Image",
-        sort: false,
-        showInFilter: true,
-        isImageSrc: true,
-    },
-    {
-        id: "store.business_name",
-        align: "left",
-        disablePadding: false,
-        label: "Business Name",
-        sort: false,
-        showInFilter: true,
-    },
-    {
-        id: "created_at",
-        align: "left",
-        disablePadding: false,
-        label: "Created At",
-        sort: false,
-        showInFilter: true,
-    },
-]
+const self_registered_col = ["id", "image_src", "store.business_name", "created_at"]
+const through_promoter_col = ["id", "image_src", "promoter.name", "store.business_name", "created_at"]
 
 function AssignedQRList() {
     const navigate = useNavigate();
+    const [tabValue, setTabValue] = useState(0)
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
 
+    function handleChangeTab(event, value) {
+        setTabValue(value);
+    }
+
     const checkPermission = (childData) => {
         setPermission(childData);
     };
-
-    const onGetTableData = (childData) => {
-        setTableData(childData);
-    }
 
     return (
         <FusePageCarded
@@ -72,25 +42,33 @@ function AssignedQRList() {
                     permission={'admin_empty_qr_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
-                    columns={["id", "image_src", "store.business_name", "created_at"]}
+                    columns={tabValue == 0 ? self_registered_col : through_promoter_col}
                     downloadPdf={true}
                 />
             }
             content={
-                <>
-                    {/* <PDFViewer style={{ height: '100%', width: '100%' }}>
-                        <GenerateQR selectedQr={[12, 123]} />
-                    </PDFViewer> */}
-                    <ListTable
-                        isQR={true}
-                        propsFilter={true}
-                        isCheckbox={true}
-                        isQRDownload={true}
-                        cols={cols}
-                        onGetTableData={onGetTableData}
-                        resource={"empty_qr-list?qrtype=assigned"}
-                    />
-                </>
+                <div>
+                    <Tabs
+                        value={tabValue}
+                        onChange={handleChangeTab}
+                        indicatorColor="secondary"
+                        textColor="secondary"
+                        variant="scrollable"
+                        scrollButtons="auto"
+                        classes={{ root: "w-full h-64 border-b-1" }}
+                    >
+                        <Tab className="h-64" label="Self Registered" />
+                        <Tab className="h-64" label="Through Promoter" />
+                    </Tabs>
+
+                    {tabValue == 0 && (
+                        <SelfRegistered setTableData={setTableData} />
+                    )}
+
+                    {tabValue == 1 && (
+                        <ThroughPromoter setTableData={setTableData} />
+                    )}
+                </div>
             }
         />
     )
