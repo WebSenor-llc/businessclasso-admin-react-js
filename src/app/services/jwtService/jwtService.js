@@ -91,7 +91,7 @@ class JwtService extends FuseUtils.EventEmitter {
       formData.append("username", username);
       formData.append("email", email);
       formData.append("password", password);
-      formData.append("login_type", "super-admin")
+      formData.append("login_type", location.pathname.includes('super-admin') ?"super-admin":'admin')
       http.post("login", formData).then((response) => {
         if (response.data?.status === 200) {
           // this.setSession(response.data.token);

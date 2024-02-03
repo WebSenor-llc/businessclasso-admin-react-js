@@ -1,11 +1,13 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import { Button, Tab, Tabs } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import hasActionPermission from "src/utils/hasActionPermission";
+import AdvanceFilter from "../../customers/list/AdvanceFilters";
+import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
   {
@@ -16,21 +18,13 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: 'email',
-  //   align: 'left',
-  //   disablePadding: false,
-  //   label: 'Email',
-  //   sort: false,
-  //   showInFilter: true,
-  // },
   {
     id: "selected_store.business_name",
     align: "left",
     disablePadding: false,
     label: "Business Name",
     sort: false,
-    showInFilter: true,
+    showInFilter: false,
   },
   {
     id: "mobile",
@@ -40,6 +34,133 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
+  {
+    id: "address.area",
+    align: "left",
+    disablePadding: false,
+    label: "Area",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.city",
+    align: "left",
+    disablePadding: false,
+    label: "City",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.pincode",
+    align: "left",
+    disablePadding: false,
+    label: "Pincode",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.state",
+    align: "left",
+    disablePadding: false,
+    label: "State",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.street_name",
+    align: "left",
+    disablePadding: false,
+    label: "Street Name",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.street_no",
+    align: "left",
+    disablePadding: false,
+    label: "Street No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.tehsil",
+    align: "left",
+    disablePadding: false,
+    label: "Tehsil",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address?.ward_no",
+    align: "left",
+    disablePadding: false,
+    label: "Ward No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.shop_no",
+    align: "left",
+    disablePadding: false,
+    label: "Shop No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.sector",
+    align: "left",
+    disablePadding: false,
+    label: "Sector",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "gender.name",
+    align: "left",
+    disablePadding: false,
+    label: "Gender",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "occupation.name",
+    align: "left",
+    disablePadding: false,
+    label: "Occupation",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "religion.name",
+    align: "left",
+    disablePadding: false,
+    label: "Religion",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "qualification.name",
+    align: "left",
+    disablePadding: false,
+    label: "Qualification",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+
   {
     id: "created_at",
     align: "left",
@@ -68,11 +189,14 @@ const cols = [
 ];
 
 function VendorList(props) {
+  const [data, setData] = useState({});
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
   const [tabValue, setTabValue] = useState(0);
   const allPermissions = useSelector(({ auth }) => auth.permissions);
+  const [finalFilters, setFinalFilters] = useState({});
+  const [showFilter, setShowFilter] = useState(false);
 
   function handleChangeTab(event, value) {
     setTabValue(value);
@@ -97,178 +221,208 @@ function VendorList(props) {
     setTableData(childData);
   };
 
+  useEffect(() => {
+    apiService.getMetaCategory('custom').then(res => {
+      if (res.code === 200) {
+        let temp = {};
+        res.data?.data?.map(({ type, childrens }) => {
+          temp[`${type}`] = childrens.map(({ id, name }) => ({ id: id, label: name }))
+        })
+        setData(temp);
+      }
+    })
+  }, [])
   return (
     <React.Fragment>
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-          <React.Fragment>
-            <CommonListHeader
-              title="Partners"
-              action="/apps/partner/form"
-              navigateBack={() => {
-                navigate(-1);
-              }}
-              checkPermission={checkPermission}
-              visibleButton={permission}
-              permission={"partner_user_create"}
-              download={true}
-              downloadData={tableData?.data?.data}
-              columns={["username", "mobile", "created_at", "status"]}
-              downloadPdf={true}
-            />
-          </React.Fragment>
-        }
-        content={
-          <React.Fragment>
-            <Tabs
-              value={tabValue}
-              onChange={handleChangeTab}
-              indicatorColor="secondary"
-              textColor="secondary"
-              variant="scrollable"
-              scrollButtons="auto"
-              classes={{ root: "w-full h-64 border-b-1" }}
-            >
-              <Tab className="h-64" label="All" />
-              <Tab className="h-64" label="Active" />
-              <Tab className="h-64" label="Inactive" />
-            </Tabs>
+      <div className={`grid ${showFilter?"sm:grid-cols-4":""}  grid-cols-1 gap-20`}>
+        <div className="col-span-3">
+        <FusePageCarded
+          classes={{
+            content: "flex",
+            contentCard: "overflow-hidden",
+            header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+          }}
+          header={
+            <React.Fragment>
+              <CommonListHeader
+                title="Partners"
+                action="/apps/partner/form"
+                navigateBack={() => {
+                  navigate(-1);
+                }}
+                checkPermission={checkPermission}
+                visibleButton={permission}
+                permission={"partner_user_create"}
+                download={true}
+                downloadData={tableData?.data?.data}
+                columns={["username", "mobile", "created_at", "status"]}
+                downloadPdf={true}
+              />
+            </React.Fragment>
+          }
+          content={
+            <React.Fragment>
+              <div className="flex gap-20 items-center">
+                <Tabs
+                  value={tabValue}
+                  onChange={handleChangeTab}
+                  indicatorColor="secondary"
+                  textColor="secondary"
+                  variant="scrollable"
+                  scrollButtons="auto"
+                  classes={{ root: "w-full h-64 border-b-1" }}
+                >
+                  <Tab className="h-64" label="All" />
+                  <Tab className="h-64" label="Active" />
+                  <Tab className="h-64" label="Inactive" />
 
-            {tabValue === 0 && (
-              <ListTable
-                propsFilter
-                cols={cols}
-                isCheckbox={true}
-                sendNotification={true}
-                onGetTableData={onGetTableData}
-                resource="vendor"
-                editRoleAction={
-                  hasActionPermission("partner_user_update", allPermissions) ? (
-                    <Button
-                      size="small"
-                      color="secondary"
-                      variant="contained"
-                      onGetProps={pageEditProps}
-                    >
-                      Edit
-                    </Button>
-                  ) : (
-                    ""
-                  )
-                }
-                viewRowData={
-                  hasActionPermission("partner_user_view", allPermissions) ? (
-                    <React.Fragment>
+                </Tabs>
+                <Button className="rounded-md  w-144" style={{ background: "#134697" }} onClick={() => setShowFilter(!showFilter)}>Advance Filters</Button>
+              </div>
+
+              {tabValue === 0 && (
+                <ListTable
+                  advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
+                  finalFilters={finalFilters}
+                  propsFilter
+                  cols={cols}
+                  isCheckbox={true}
+                  sendNotification={true}
+                  onGetTableData={onGetTableData}
+                  resource="vendor"
+                  editRoleAction={
+                    hasActionPermission("partner_user_update", allPermissions) ? (
                       <Button
                         size="small"
                         color="secondary"
                         variant="contained"
-                        onGetProps={pageViewProps}
+                        onGetProps={pageEditProps}
                       >
-                        View
+                        Edit
                       </Button>
-                    </React.Fragment>
-                  ) : (
-                    ""
-                  )
-                }
-                actionLength={2}
-              />
-            )}
+                    ) : (
+                      ""
+                    )
+                  }
+                  viewRowData={
+                    hasActionPermission("partner_user_view", allPermissions) ? (
+                      <React.Fragment>
+                        <Button
+                          size="small"
+                          color="secondary"
+                          variant="outlined"
+                          onGetProps={pageViewProps}
+                        >
+                          View
+                        </Button>
+                      </React.Fragment>
+                    ) : (
+                      ""
+                    )
+                  }
+                  actionLength={2}
+                />
+              )}
 
-            {tabValue === 1 && (
-              <ListTable
-                propsFilter
-                cols={cols}
-                isCheckbox={true}
-                sendNotification={true}
-                onGetTableData={onGetTableData}
-                resource="vendor?status=active"
-                editRoleAction={
-                  hasActionPermission("partner_user_update", allPermissions) ? (
-                    <Button
-                      size="small"
-                      color="secondary"
-                      variant="contained"
-                      onGetProps={pageEditProps}
-                    >
-                      Edit
-                    </Button>
-                  ) : (
-                    ""
-                  )
-                }
-                viewRowData={
-                  hasActionPermission("partner_user_view", allPermissions) ? (
-                    <React.Fragment>
+              {tabValue === 1 && (
+                <ListTable
+                  advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
+                  finalFilters={finalFilters}
+                  propsFilter
+                  cols={cols}
+                  isCheckbox={true}
+                  sendNotification={true}
+                  onGetTableData={onGetTableData}
+                  resource="vendor?status=active"
+                  editRoleAction={
+                    hasActionPermission("partner_user_update", allPermissions) ? (
                       <Button
                         size="small"
                         color="secondary"
                         variant="contained"
-                        onGetProps={pageViewProps}
+                        onGetProps={pageEditProps}
                       >
-                        View
+                        Edit
                       </Button>
-                    </React.Fragment>
-                  ) : (
-                    ""
-                  )
-                }
-                actionLength={2}
-              />
-            )}
+                    ) : (
+                      ""
+                    )
+                  }
+                  viewRowData={
+                    hasActionPermission("partner_user_view", allPermissions) ? (
+                      <React.Fragment>
+                        <Button
+                          size="small"
+                          color="secondary"
+                          variant="outlined"
+                          onGetProps={pageViewProps}
+                        >
+                          View
+                        </Button>
+                      </React.Fragment>
+                    ) : (
+                      ""
+                    )
+                  }
+                  actionLength={2}
+                />
+              )}
 
-            {tabValue === 2 && (
-              <ListTable
-                propsFilter
-                cols={cols}
-                isCheckbox={true}
-                sendNotification={true}
-                onGetTableData={onGetTableData}
-                resource="vendor?status=inactive"
-                editRoleAction={
-                  hasActionPermission("partner_user_update", allPermissions) ? (
-                    <Button
-                      size="small"
-                      color="secondary"
-                      variant="contained"
-                      onGetProps={pageEditProps}
-                    >
-                      Edit
-                    </Button>
-                  ) : (
-                    ""
-                  )
-                }
-                viewRowData={
-                  hasActionPermission("partner_user_view", allPermissions) ? (
-                    <React.Fragment>
+              {tabValue === 2 && (
+                <ListTable
+                  advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
+                  finalFilters={finalFilters}
+                  propsFilter
+                  cols={cols}
+                  isCheckbox={true}
+                  sendNotification={true}
+                  onGetTableData={onGetTableData}
+                  resource="vendor?status=inactive"
+                  editRoleAction={
+                    hasActionPermission("partner_user_update", allPermissions) ? (
                       <Button
                         size="small"
                         color="secondary"
                         variant="contained"
-                        onGetProps={pageViewProps}
+                        onGetProps={pageEditProps}
                       >
-                        View
+                        Edit
                       </Button>
-                    </React.Fragment>
-                  ) : (
-                    ""
-                  )
-                }
-                actionLength={2}
-              />
-            )}
-          </React.Fragment>
-        }
-        innerScroll
-      />
-    </React.Fragment>
+                    ) : (
+                      ""
+                    )
+                  }
+                  viewRowData={
+                    hasActionPermission("partner_user_view", allPermissions) ? (
+                      <React.Fragment>
+                        <Button
+                          size="small"
+                          color="secondary"
+                          variant="outlined"
+                          onGetProps={pageViewProps}
+                        >
+                          View
+                        </Button>
+                      </React.Fragment>
+                    ) : (
+                      ""
+                    )
+                  }
+                  actionLength={2}
+                />
+              )}
+            </React.Fragment>
+          }
+          innerScroll
+        />
+      </div>
+      {showFilter && (
+        <div className="w-[20%] fixed right-[2rem] h-full flex items-center ">
+          <AdvanceFilter isBusinessName={true} data={data} setShowFilter={() => setShowFilter(false)} view={['type_of_ownership', 'type_of_registered_ownership', 'business_category', 'business_nature', 'business_type', 'business_work_category', 'monthly_turnover', 'interest']} setFinalFilters={setFinalFilters} />
+        </div>
+      )}
+    </div>
+    </React.Fragment >
   );
 }
 

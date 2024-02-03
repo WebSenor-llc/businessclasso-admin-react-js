@@ -21,7 +21,7 @@ function AuthProvider({ children }) {
   useEffect(() => {
     new Promise((resolve) => {
       JwtService.on('onAutoLogin', () => {
-        dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
+      //  dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
         /**
          * Sign in and retrieve user data from Api
          */
@@ -34,7 +34,7 @@ function AuthProvider({ children }) {
             setIsAuthenticated(true);
             dispatch(setPermissions(user?.permissions))
             resolve();
-            dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
+         //   dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
           })
           .catch((error) => {
             dispatch(showMessage({ message: error.message }));

@@ -1,11 +1,15 @@
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Button, Tab, Tabs } from "@mui/material";
+import { Autocomplete, Button, Card, CardActions, CardContent, CardHeader, Checkbox, Chip, SvgIcon, Tab, Tabs, TextField, Typography } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import hasActionPermission from "src/utils/hasActionPermission";
+import AdvanceFilter from "./AdvanceFilters";
 
 const cols = [
   {
@@ -24,14 +28,6 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: "email",
-  //   align: "left",
-  //   disablePadding: false,
-  //   label: "Email",
-  //   sort: false,
-  //   showInFilter: true,
-  // },
   {
     id: "mobile",
     align: "left",
@@ -39,6 +35,132 @@ const cols = [
     label: "Mobile",
     sort: false,
     showInFilter: true,
+  },
+  {
+    id: "address.area",
+    align: "left",
+    disablePadding: false,
+    label: "Area",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.city",
+    align: "left",
+    disablePadding: false,
+    label: "City",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.pincode",
+    align: "left",
+    disablePadding: false,
+    label: "Pincode",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.state",
+    align: "left",
+    disablePadding: false,
+    label: "State",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.street_name",
+    align: "left",
+    disablePadding: false,
+    label: "Street Name",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.street_no",
+    align: "left",
+    disablePadding: false,
+    label: "Street No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.tehsil",
+    align: "left",
+    disablePadding: false,
+    label: "Tehsil",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address?.ward_no",
+    align: "left",
+    disablePadding: false,
+    label: "Ward No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.shop_no",
+    align: "left",
+    disablePadding: false,
+    label: "Shop No",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "address.sector",
+    align: "left",
+    disablePadding: false,
+    label: "Sector",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "mobile",
+    align: "left",
+    disablePadding: false,
+    label: "Mobile",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "gender.name",
+    align: "left",
+    disablePadding: false,
+    label: "Gender",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "occupation.name",
+    align: "left",
+    disablePadding: false,
+    label: "Occupation",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
+  },
+  {
+    id: "religion.name",
+    align: "left",
+    disablePadding: false,
+    label: "Religion",
+    sort: false,
+    showInFilter: true,
+    showInTable: false,
   },
   {
     id: "created_at",
@@ -66,14 +188,15 @@ const cols = [
     showInFilter: false,
   },
 ];
-
 function CustomerList(props) {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
   const [tabValue, setTabValue] = useState(0);
   const allPermissions = useSelector(({ auth }) => auth.permissions);
-
+  const [finalFilters,setFinalFilters]=useState({});
+  const [showFilter,setShowFilter]=useState(false);
+  
   function handleChangeTab(event, value) {
     setTabValue(value);
   }
@@ -94,8 +217,11 @@ function CustomerList(props) {
     setTableData(childData);
   };
 
+  
+
   return (
-    <React.Fragment>
+    <div className="relative">
+      
       <FusePageCarded
         classes={{
           content: "flex",
@@ -128,6 +254,8 @@ function CustomerList(props) {
         }
         content={
           <React.Fragment>
+           <div className="flex gap-20 items-center">
+
             <Tabs
               value={tabValue}
               onChange={handleChangeTab}
@@ -141,9 +269,14 @@ function CustomerList(props) {
               <Tab className="h-64" label="Active" />
               <Tab className="h-64" label="Inactive" />
             </Tabs>
-
+          {/*   <Button className="rounded-md  w-144" style={{background:"#134697"}} onClick={()=>setShowFilter(!showFilter)}>Advance Filters</Button> */}
+          </div>
+          <div className="flex flex-auto flex-row gap-20">
+            <div className="flex-auto">
             {tabValue === 0 && (
               <ListTable
+                /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                finalFilters={finalFilters} */
                 propsFilter={true}
                 cols={cols}
                 isCheckbox={true}
@@ -157,6 +290,7 @@ function CustomerList(props) {
                   ) ? (
                     <Button
                       size="small"
+                      className="rounded-md"
                       color="secondary"
                       variant="contained"
                       onGetProps={pageEditProps}
@@ -173,7 +307,8 @@ function CustomerList(props) {
                       <Button
                         size="small"
                         color="secondary"
-                        variant="contained"
+                        className="rounded-md"
+                        variant="outlined"
                         onGetProps={pageViewProps}
                       >
                         View
@@ -189,6 +324,8 @@ function CustomerList(props) {
 
             {tabValue === 1 && (
               <ListTable
+                 /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                finalFilters={finalFilters} */
                 propsFilter={true}
                 cols={cols}
                 isCheckbox={true}
@@ -202,6 +339,7 @@ function CustomerList(props) {
                   ) ? (
                     <Button
                       size="small"
+                      className="rounded-md"
                       color="secondary"
                       variant="contained"
                       onGetProps={pageEditProps}
@@ -217,8 +355,9 @@ function CustomerList(props) {
                     <React.Fragment>
                       <Button
                         size="small"
+                        className="rounded-md"
                         color="secondary"
-                        variant="contained"
+                        variant="outlined"
                         onGetProps={pageViewProps}
                       >
                         View
@@ -234,6 +373,8 @@ function CustomerList(props) {
 
             {tabValue === 2 && (
               <ListTable
+                 /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                finalFilters={finalFilters} */
                 propsFilter={true}
                 cols={cols}
                 isCheckbox={true}
@@ -248,6 +389,7 @@ function CustomerList(props) {
                     <Button
                       size="small"
                       color="secondary"
+                      className="rounded-md"
                       variant="contained"
                       onGetProps={pageEditProps}
                     >
@@ -262,8 +404,9 @@ function CustomerList(props) {
                     <React.Fragment>
                       <Button
                         size="small"
+                        className="rounded-md"
                         color="secondary"
-                        variant="contained"
+                        variant="outlined"
                         onGetProps={pageViewProps}
                       >
                         View
@@ -276,11 +419,18 @@ function CustomerList(props) {
                 actionLength={2}
               />
             )}
+            </div>
+           {/*  {showFilter&&(
+              <div className="w-[30%] ">
+               <AdvanceFilter view={['occupation','religion']} setFinalFilters={setFinalFilters}/>
+              </div>
+            )} */}
+            </div>
           </React.Fragment>
         }
         innerScroll
       />
-    </React.Fragment>
+    </div>
   );
 }
 
