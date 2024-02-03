@@ -39,9 +39,10 @@ function PurchaseReturnForm() {
                 if (!res?.data) {
                     setNoDataFound(true)
                 }
+                const productArr = res?.data?.purchaseitem
                 const tempProducts = []
                 let total = 0
-                res?.data?.purchaseitem?.map(item => {
+                productArr?.map(item => {
                     if (item?.qty > 0) {
                         const obj = {
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || "" },
@@ -58,6 +59,9 @@ function PurchaseReturnForm() {
                         total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)
                     }
                 })
+                if (productArr?.length == 1 && productArr?.[0]?.qty == 1) {
+                    setForm({ ...form, return_type: { id: "Overall", label: "Overall" } })
+                }
                 setProducts(tempProducts)
                 setPurchaseData(res?.data)
             }
@@ -178,6 +182,7 @@ function PurchaseReturnForm() {
                                     className="mt-8"
                                     options={return_types}
                                     value={form?.return_type}
+                                    readOnly={products?.length == 1 && products?.[0]?.quantity == 1}
                                     onChange={(event, value) => handleChange("return_type", value)}
                                     renderInput={(params) => (
                                         <TextField
