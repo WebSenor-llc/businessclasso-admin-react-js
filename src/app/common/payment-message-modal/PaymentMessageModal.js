@@ -36,12 +36,6 @@ function PaymentMessageModal() {
                         <PaymentFailed />
                     )}
 
-                    {modalData?.tracking_id && (
-                        <Typography className="mb-10 font-medium text-center">
-                            Tracking ID: {modalData?.tracking_id}
-                        </Typography>
-                    )}
-
                     <div className="text-center flex justify-center mt-10">
                         <Button
                             color="secondary"

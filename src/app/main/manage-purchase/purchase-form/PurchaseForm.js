@@ -119,21 +119,36 @@ function PurchaseForm() {
                 product_array?.map(item => {
                     if (item?.item_type == 'Product') {
                         temp.push({
+                            sell_item_id: item?.id,
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
-                            qty: Number(item?.qty),
-                            amount: item?.price,
-                            per_product_price: Number(item?.qty) * Number(item?.price),
+                            qty: parseFloat(item?.qty),
+                            amount: item?.per_product_price * item?.qty,
+                            per_product_price: parseFloat(item?.per_product_price) || 0,
+                            per_unit_purchase_price: item?.per_product_price || 0,
+                            selling_price: parseFloat(item?.per_product_price) || 0,
+                            per_unit_selling_price: parseFloat(item?.per_product_price) || 0,
                             cashback_type: item?.cashback_type || 'Fixed',
                             fix_cashback_amount: item?.cashback,
                             tax: { id: item?.product?.tax || 0, label: item?.product?.tax || 0 },
                             unit_id: { id: item?.product?.unit?.id || '', label: item?.product?.unit?.name || '' },
-                            tax_type: 'inclusive',
+                            tax_type: item?.tax_type || 'inclusive',
+                            tax_value: item?.tax_value || 0,
+                            sell_tax_value: item?.tax_value || 0,
                             hsn_code: { id: item?.product?.hsn_code || '', label: item?.product?.hsn_code || '' },
                             barcode_no: item?.product?.barcode_no,
-                            orignal_qty: Number(item?.qty)
+                            orignal_qty: parseFloat(item?.qty)
                         })
+                        let price = 0
+                        if (item?.tax_type == "exclusive") {
+                            price = item?.per_product_price
+                        } else {
+                            price = parseFloat(item?.per_product_price) + (parseFloat(item?.tax_value) || 0)
+                        }
+                        total += parseFloat(price) * item?.qty
                     }
                 })
+                setValue("total", (parseFloat(total))?.toFixed(2))
+                setValue('purchase_paid', (parseFloat(total))?.toFixed(2) || 0)
                 setProducts(temp)
                 setValue("products", temp)
             }
