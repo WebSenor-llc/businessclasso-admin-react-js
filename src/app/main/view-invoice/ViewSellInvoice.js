@@ -1,3 +1,4 @@
+import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material"
 import store from "app/store/index"
@@ -12,6 +13,7 @@ function ViewSellInvoice() {
     const navigate = useNavigate()
     const location = useLocation()
     const { user } = store.getState()
+    const [loading, setloading] = useState(false)
     const { data, products } = location?.state || {}
     const [totalAmount, setTotalAmount] = useState(0)
 
@@ -48,7 +50,10 @@ function ViewSellInvoice() {
             header={
                 <CommonListHeader
                     title={"Sell Invoice"}
-                    navigateBack={() => navigate(-1)}
+                    navigateBack={() => {
+                        navigate(-1)
+                        setloading(true)
+                    }}
                     hideActionIcon
                     popupAction={downloadInvoice}
                     popupActionTitle={"Download Invoice"}
@@ -56,133 +61,137 @@ function ViewSellInvoice() {
             }
             content={
                 <Card className="md:w-[80%] w-auto px-10 mx-auto shadow-0">
-                    <CardContent className="p-20 print:p-0">
-                        <Typography className="text-[18px] font-medium">
-                            Invoice No: #{data?.invoice_no}
-                        </Typography>
-                        <Typography className="mt-5" color="text.secondary">
-                            {dayjs(data?.created_at).format('DD-MM-YYYY HH:mm A')}
-                        </Typography>
+                    {loading ? (
+                        <FuseLoading />
+                    ) : (
+                        <CardContent className="p-20 print:p-0">
+                            <Typography className="text-[18px] font-medium">
+                                Invoice No: #{data?.invoice_no}
+                            </Typography>
+                            <Typography className="mt-5" color="text.secondary">
+                                {dayjs(data?.created_at).format('DD-MM-YYYY HH:mm A')}
+                            </Typography>
 
-                        <div className="mt-20">
-                            <Table className="simple">
-                                <TableHead>
-                                    <TableRow>
-                                        <TableCell>PRODUCT NAME</TableCell>
-                                        <TableCell align="center">PRICE</TableCell>
-                                        <TableCell align="center">QUANTITY</TableCell>
-                                        <TableCell align="center">TAX</TableCell>
-                                        <TableCell align="center">TOTAL</TableCell>
-                                    </TableRow>
-                                </TableHead>
-
-                                <TableBody>
-                                    {products?.map((product, index) => {
-                                        let subTotal = 0
-                                        if (product?.tax_type == 'exclusive') {
-                                            const price = calculateExclusivePrice(parseFloat(product?.per_product_price), product?.tax)
-                                            subTotal = product?.qty * price
-                                        } else {
-                                            const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value)
-                                            subTotal = price * product?.qty
-                                        }
-
-                                        return (
-                                            <TableRow key={index}>
-                                                <TableCell>
-                                                    <Typography variant="subtitle1">
-                                                        {product?.product?.name}
-                                                    </Typography>
-                                                </TableCell>
-                                                <TableCell align="center">
-                                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
-                                                </TableCell>
-                                                <TableCell align="center">
-                                                    {product?.qty}
-                                                </TableCell>
-                                                <TableCell align="center">
-                                                    {product?.tax || 0}(%)
-                                                </TableCell>
-                                                <TableCell align="center">
-                                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
-                                                </TableCell>
-                                            </TableRow>
-                                        )
-                                    })}
-                                </TableBody>
-                            </Table>
-
-                            <div className="grid md:grid-cols-2 mt-32 gap-20">
-                                <div>
-                                    <Typography className="font-medium" color="text.secondary">
-                                        Payment Info.
-                                    </Typography>
-                                    <Typography className="font-normal mt-5" color="text.secondary">
-                                        {data?.payment_method}
-                                    </Typography>
-                                </div>
-
+                            <div className="mt-20">
                                 <Table className="simple">
+                                    <TableHead>
+                                        <TableRow>
+                                            <TableCell>PRODUCT NAME</TableCell>
+                                            <TableCell align="center">PRICE</TableCell>
+                                            <TableCell align="center">QUANTITY</TableCell>
+                                            <TableCell align="center">TAX</TableCell>
+                                            <TableCell align="center">TOTAL</TableCell>
+                                        </TableRow>
+                                    </TableHead>
+
                                     <TableBody>
-                                        <TableRow>
-                                            <TableCell>
-                                                <Typography
-                                                    className="font-normal"
-                                                    color="text.secondary"
-                                                >
-                                                    TOTAL AMOUNT
-                                                </Typography>
-                                            </TableCell>
-                                            <TableCell align="right">
-                                                <Typography
-                                                    className="font-normal"
-                                                    color="text.secondary"
-                                                >
-                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(totalAmount))?.toFixed(2)}
-                                                </Typography>
-                                            </TableCell>
-                                        </TableRow>
-                                        <TableRow>
-                                            <TableCell>
-                                                <Typography
-                                                    className="font-normal"
-                                                    color="text.secondary"
-                                                >
-                                                    RECEIVED AMOUNT
-                                                </Typography>
-                                            </TableCell>
-                                            <TableCell align="right">
-                                                <Typography
-                                                    className="font-normal"
-                                                    color="text.secondary"
-                                                >
-                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_paid))?.toFixed(2)}
-                                                </Typography>
-                                            </TableCell>
-                                        </TableRow>
-                                        <TableRow>
-                                            <TableCell>
-                                                <Typography
-                                                    className="font-normal"
-                                                    color="text.secondary"
-                                                >
-                                                    DUE AMOUNT
-                                                </Typography>
-                                            </TableCell>
-                                            <TableCell align="right">
-                                                <Typography
-                                                    className="font-normal"
-                                                    color="text.secondary"
-                                                >
-                                                    {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_due))?.toFixed(2)}
-                                                </Typography>
-                                            </TableCell>
-                                        </TableRow>
+                                        {products?.map((product, index) => {
+                                            let subTotal = 0
+                                            if (product?.tax_type == 'exclusive') {
+                                                const price = calculateExclusivePrice(parseFloat(product?.per_product_price), product?.tax)
+                                                subTotal = product?.qty * price
+                                            } else {
+                                                const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value)
+                                                subTotal = price * product?.qty
+                                            }
+
+                                            return (
+                                                <TableRow key={index}>
+                                                    <TableCell>
+                                                        <Typography variant="subtitle1">
+                                                            {product?.product?.name}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell align="center">
+                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
+                                                    </TableCell>
+                                                    <TableCell align="center">
+                                                        {product?.qty}
+                                                    </TableCell>
+                                                    <TableCell align="center">
+                                                        {product?.tax || 0}(%)
+                                                    </TableCell>
+                                                    <TableCell align="center">
+                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                                    </TableCell>
+                                                </TableRow>
+                                            )
+                                        })}
                                     </TableBody>
                                 </Table>
+
+                                <div className="grid md:grid-cols-2 mt-32 gap-20">
+                                    <div>
+                                        <Typography className="font-medium" color="text.secondary">
+                                            Payment Info.
+                                        </Typography>
+                                        <Typography className="font-normal mt-5" color="text.secondary">
+                                            {data?.payment_method}
+                                        </Typography>
+                                    </div>
+
+                                    <Table className="simple">
+                                        <TableBody>
+                                            <TableRow>
+                                                <TableCell>
+                                                    <Typography
+                                                        className="font-normal"
+                                                        color="text.secondary"
+                                                    >
+                                                        TOTAL AMOUNT
+                                                    </Typography>
+                                                </TableCell>
+                                                <TableCell align="right">
+                                                    <Typography
+                                                        className="font-normal"
+                                                        color="text.secondary"
+                                                    >
+                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(totalAmount))?.toFixed(2)}
+                                                    </Typography>
+                                                </TableCell>
+                                            </TableRow>
+                                            <TableRow>
+                                                <TableCell>
+                                                    <Typography
+                                                        className="font-normal"
+                                                        color="text.secondary"
+                                                    >
+                                                        RECEIVED AMOUNT
+                                                    </Typography>
+                                                </TableCell>
+                                                <TableCell align="right">
+                                                    <Typography
+                                                        className="font-normal"
+                                                        color="text.secondary"
+                                                    >
+                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_paid))?.toFixed(2)}
+                                                    </Typography>
+                                                </TableCell>
+                                            </TableRow>
+                                            <TableRow>
+                                                <TableCell>
+                                                    <Typography
+                                                        className="font-normal"
+                                                        color="text.secondary"
+                                                    >
+                                                        DUE AMOUNT
+                                                    </Typography>
+                                                </TableCell>
+                                                <TableCell align="right">
+                                                    <Typography
+                                                        className="font-normal"
+                                                        color="text.secondary"
+                                                    >
+                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_due))?.toFixed(2)}
+                                                    </Typography>
+                                                </TableCell>
+                                            </TableRow>
+                                        </TableBody>
+                                    </Table>
+                                </div>
                             </div>
-                        </div>
-                    </CardContent>
+                        </CardContent>
+                    )}
                 </Card>
             }
         />
