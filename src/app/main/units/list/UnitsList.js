@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import hasActionPermission from "src/utils/hasActionPermission";
+import store from "app/store/index";
 
 const cols = [
     {
@@ -53,6 +54,7 @@ const cols = [
 
 function UnitsList() {
     const navigate = useNavigate();
+    const { user } = store.getState()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
@@ -97,7 +99,7 @@ function UnitsList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"unit"}
+                        resource={"unit?store_id=" + user?.data?.selected_store?.id}
                         editRoleAction={
                             hasActionPermission("accounting_units_update", allPermissions) ? (
                                 <Button
