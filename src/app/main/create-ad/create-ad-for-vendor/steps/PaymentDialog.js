@@ -7,6 +7,7 @@ import apiService from "src/app/services/apiService/apiService";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { setPaymentMessageData, setShowPaymentMessageModal } from "app/store/paymentMessageSlice";
 
 const payment_methods = ["Cash", "Bank", "Pay by Partner"]
 
@@ -63,6 +64,8 @@ function PaymentDialog({ show, setShow, data }) {
   function handleSendPaymentRequest() {
     apiService.sendAdvertisementRequest(data?.id).then(res => {
       if (res?.code == 200) {
+        store.dispatch(setShowPaymentMessageModal(true))
+        store.dispatch(setPaymentMessageData({ order_status: "Success" }))
         store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
         navigate("/apps/advertisement/partner/list")
       }

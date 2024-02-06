@@ -145,6 +145,8 @@ function PaymentDialog({ show, setShow, data, watch }) {
       handler: function (response) {
         store.dispatch(showMessage({ message: "Payment successfully!", variant: 'success' }))
         // handleOrderComplete(params?.paymentable_id)
+        store.dispatch(setShowPaymentMessageModal(true))
+        store.dispatch(setPaymentMessageData({ order_status: "Success", tracking_id: response?.razorpay_order_id }))
         navigate("/apps/advertisement/admin/list");
         setLoading(false)
       },
@@ -161,8 +163,10 @@ function PaymentDialog({ show, setShow, data, watch }) {
     const rzp1 = new Razorpay(options)
     rzp1.on("payment.failed", function (response) {
       console.log('Razorpay failed -> ', response)
-      setLoading(false)
       store.dispatch(showMessage({ message: "Something went wrong!", variant: 'error' }))
+      store.dispatch(setShowPaymentMessageModal(true))
+      store.dispatch(setPaymentMessageData({ order_status: "Failure", tracking_id: response?.razorpay_order_id }))
+      setLoading(false)
     })
     rzp1.open()
   }

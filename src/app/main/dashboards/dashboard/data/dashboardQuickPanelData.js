@@ -86,11 +86,11 @@ export const dashboard_quick_panel_data = [
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
-  {
-    title: 'Today List Dashboard',
-    path: '',
-    icon: <BarChart sx={{ fontSize: 30 }} />
-  },
+  // {
+  //   title: 'Today List Dashboard',
+  //   path: '',
+  //   icon: <BarChart sx={{ fontSize: 30 }} />
+  // },
   {
     title: 'Left User Dashboard',
     path: '',

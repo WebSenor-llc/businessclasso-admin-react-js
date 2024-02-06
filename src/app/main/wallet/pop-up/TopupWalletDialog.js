@@ -108,6 +108,8 @@ function TopupWalletDialog(props) {
             handler: function (response) {
                 store.dispatch(showMessage({ message: "Payment successfully!", variant: 'success' }))
                 // handleOrderComplete(params?.paymentable_id)
+                store.dispatch(setShowPaymentMessageModal(true))
+                store.dispatch(setPaymentMessageData({ order_status: "Success", tracking_id: response?.razorpay_order_id }))
                 setRefreshTable(true)
                 setLoading(false)
                 setShow(false)
@@ -125,8 +127,10 @@ function TopupWalletDialog(props) {
         const rzp1 = new Razorpay(options)
         rzp1.on("payment.failed", function (response) {
             console.log('Razorpay failed -> ', response)
-            setLoading(false)
+            store.dispatch(setShowPaymentMessageModal(true))
+            store.dispatch(setPaymentMessageData({ order_status: "Failure", tracking_id: response?.razorpay_order_id }))
             store.dispatch(showMessage({ message: "Something went wrong!", variant: 'error' }))
+            setLoading(false)
         })
         rzp1.open()
     }
