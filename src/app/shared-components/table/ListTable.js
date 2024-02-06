@@ -415,6 +415,7 @@ function ListTable(props) {
         });
     } else {
       const filter = {};
+      if(props?.finalFilters){
       for (const [key, value] of Object.entries(props?.finalFilters)) {
         if (typeof value === 'string') {
           filter[`${key}`] = value;
@@ -425,7 +426,8 @@ function ListTable(props) {
           })
         }
       }
-      const final_query = props?.advanceFilterApplied ? { ...query, ...filter } : { ...query }
+    }
+      const final_query =props?.finalFilters? props?.advanceFilterApplied ? { ...query, ...filter } : { ...query }:{...query}
       await ApiService.getProjects(props.resource, final_query, props.resourceId ? props.resourceId : '')
         .then((res) => {
           if (res) {
