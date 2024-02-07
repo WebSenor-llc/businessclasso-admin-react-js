@@ -60,8 +60,8 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 const newAmount =
                                     parseFloat(e.target.value) *
                                     parseFloat(watch("view_ad.rate")) || 0;
-                                setValue("view_ad.amount", newAmount);
-                                setValue("postpaid_budget", newAmount)
+                                setValue("view_ad.amount", newAmount || 0);
+                                setValue("postpaid_budget", newAmount || 0)
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                 let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
                                 const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission")) * parseFloat(watch('view_limit') || 1) * parseFloat(end_day)) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + newAmount;

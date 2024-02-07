@@ -85,6 +85,7 @@ function AdvertisementFilters({
   setIsPartnerFilters,
   isPartnerFilters,
 }) {
+  const {user} = store.getState()
   const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
   const [locationOptions, setLocationOptions] = useState([]);
   const [locationLoading, setLocationLoading] = useState(false);

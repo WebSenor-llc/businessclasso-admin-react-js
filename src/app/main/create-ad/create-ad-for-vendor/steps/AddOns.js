@@ -201,10 +201,10 @@ function AddOns({ control, errors, setValue, watch }) {
             <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> <b>Wallet Balance:</b> ₹{user?.wallet_balance}
           </div>
           <div>
-            <b>Postpaid Budget:</b> {watch('postpaid_budget')}
+            <b>Postpaid Budget:</b> {(parseFloat(watch('postpaid_budget')))?.toFixed(2) || 0}
           </div>
           <div>
-            <b>Prepaid Budget:</b> {watch('addon_prepaid_budget')}
+            <b>Prepaid Budget:</b> {(parseFloat(watch('addon_prepaid_budget')))?.toFixed(2) || 0}
           </div>
         </div>
         {/* <div className="my-5 grid gap-10 lg:grid-cols-2">
