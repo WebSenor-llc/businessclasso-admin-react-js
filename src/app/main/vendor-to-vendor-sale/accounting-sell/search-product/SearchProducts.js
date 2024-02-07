@@ -11,6 +11,8 @@ import calculateTotalSellPrice from "src/utils/calculateTotalSellPrice"
 
 const schema = yup.object().shape({
     isGstRequired: yup.boolean(),
+    qty: yup.number().required("Quantity is required.").typeError("Quantity is required.")
+        .min(1, "Qauntity cannot be less than 1"),
     price: yup.number().required("Selling price is required.").typeError("Selling price is required.")
         .min(1, "Selling price should not be in negative."),
     tax: yup.object().when("isGstRequired", {
@@ -262,14 +264,14 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
         const qty = Number(getValues("qty"))
         const price = parseFloat(getValues("price"))
         const tax = parseFloat(getValues("tax")?.id) || 0
+        const taxAmount = price * qty * tax / 100
         let total = 0
         if (tax) {
-            const taxAmount = price * qty * tax / 100
             total = price * qty + taxAmount
         } else {
             total = price * qty
         }
-        setValue("amount", total)
+        setValue("amount", (parseFloat(total)).toFixed(2) || 0)
     }
 
     function onSubmit(data) {
@@ -280,16 +282,15 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
             const taxAmount = temp?.[foundIndex]?.qty * temp?.[foundIndex]?.price + (parseFloat(temp?.[foundIndex]?.tax) || 0) / 100
             temp[foundIndex].amount = temp?.[foundIndex]?.qty * temp?.[foundIndex]?.price + taxAmount
         } else {
-            const amountWithTax = data?.qty * data?.price;
             const tax = data?.tax?.id || 0;
-            const taxPrice = (amountWithTax * tax) / 100;
-            // const totalAmountWithTax = data?.tax_type == 'exclusive' ? amountWithTax + taxPrice : data?.price;
+            const tax_value = data?.price * tax / 100
+            
             temp.push({
                 product: { id: selectedProduct?.id, label: selectedProduct?.label },
                 purchase_id: '',
                 qty: Number(data?.qty),
                 // amount: totalAmountWithTax,
-                amount: Number(data?.qty) * parseFloat(data?.price),
+                amount: Number(data?.qty) * parseFloat(data?.price) + parseFloat(tax_value),
                 purchase_item_id: '',
                 price: parseFloat(data?.price),
                 purchase_price: 0,
@@ -297,6 +298,7 @@ function SearchProducts({ products, setProducts, setPrevValue, prevErrors, isGst
                 per_unit_selling_price: parseFloat(data?.price),
                 tax: { id: parseFloat(data?.tax?.id), label: parseFloat(data?.tax?.id) },
                 tax_type: data?.tax_type,
+                tax_value: parseFloat(tax_value) || 0,
                 cashback: data?.cashback != 0 ? data?.cashback : '',
                 cashback_type: data?.cashback_type,
                 unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },

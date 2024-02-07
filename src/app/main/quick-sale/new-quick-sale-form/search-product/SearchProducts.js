@@ -15,7 +15,7 @@ const schema = yup.object().shape({
         typeError("Quantity is required.").min(1, "Quantity should not be in negative."),
     price: yup.number().required("Selling price is required.").
         typeError("Selling price is required.").min(1, "Selling price should not be in negative."),
-        tax: yup.number().required("Tax is required.").typeError("Tax is required.")
+    tax: yup.number().required("Tax is required.").typeError("Tax is required.")
         .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
     // tax: yup.number().when("isTaxRequired", {
     //     is: true,
@@ -90,7 +90,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             const purchase_item_length = product?.store_product?.[0]?.purchase_item_all?.length
                             const last_purchase = product?.store_product?.[0]?.purchase_item_all?.[purchase_item_length - 1]
                             tempProducts.push({
-                                id: last_purchase?.product_id,
+                                id: product?.type == "Product" ? last_purchase?.product_id : product?.id,
                                 label: product?.name,
                                 qty: 1,
                                 tax: last_purchase?.tax || 0,
@@ -111,7 +111,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             const last_purchase = res?.data?.[0]?.store_product?.[0].purchase_item_all?.[purchase_item_length - 1]
                             if (last_purchase?.product_id) {
                                 const product = {
-                                    id: last_purchase?.product_id,
+                                    id: res?.data?.[0]?.type == "Product" ? last_purchase?.product_id : res?.data?.[0]?.id,
                                     label: res?.data?.[0]?.name,
                                     qty: 1,
                                     tax: last_purchase?.tax || 0,
@@ -265,19 +265,33 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
     }
 
     function onSubmit(data) {
-        setIsProductAdding(true)
-        const _payload = new FormData()
-        _payload.append("type", itemType)
-        _payload.append("name", data?.product?.label)
-        _payload.append("store_id", user?.data?.selected_store?.id)
-        apiService.createProduct(_payload).then(res => {
-            if (res?.code == 200) {
-                handleUnitUpdate(res?.data, data)
-            }
-        }).catch(error => {
-            console.log(error)
-            setIsProductAdding(false)
-        })
+        if (itemType == "Product") {
+            setIsProductAdding(true)
+            const _payload = new FormData()
+            _payload.append("type", itemType)
+            _payload.append("name", data?.product?.label)
+            _payload.append("store_id", user?.data?.selected_store?.id)
+            apiService.createProduct(_payload).then(res => {
+                if (res?.code == 200) {
+                    handleUnitUpdate(res?.data, data)
+                }
+            }).catch(error => {
+                console.log(error)
+                setIsProductAdding(false)
+            })
+        } else {
+            const temp = []
+            temp.push({ ...data, item_type: "Service", per_unit_selling_price: data?.price })
+            let total = 0
+            temp?.map(product => {
+                total += parseFloat(product?.amount)
+            })
+            setProducts(temp)
+            setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
+            setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
+            setPrevValue("products", temp)
+            reset()
+        }
     }
 
     return (
@@ -373,26 +387,26 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             )}
                         />
                         {/* {isTaxRequired && ( */}
-                            <Controller
-                                name="tax"
-                                defaultValue=""
-                                control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        label="Tax (%)"
-                                        type="number"
-                                        variant="outlined"
-                                        onChange={(e) => {
-                                            field.onChange(e)
-                                            handleAmountCalculate()
-                                        }}
-                                        error={errors?.tax?.message || ""}
-                                        helperText={errors?.tax?.message || ""}
-                                    />
-                                )}
-                            />
-                         {/* )} */}
+                        <Controller
+                            name="tax"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label="Tax (%)"
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleAmountCalculate()
+                                    }}
+                                    error={errors?.tax?.message || ""}
+                                    helperText={errors?.tax?.message || ""}
+                                />
+                            )}
+                        />
+                        {/* )} */}
                         {itemType == "Product" && (
                             <Controller
                                 name={"unit"}
