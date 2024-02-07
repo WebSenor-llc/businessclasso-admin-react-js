@@ -2,8 +2,10 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { Button } from "@mui/material"
+import OtherLedgerType from "../details/OtherLedgerType";
 
 const cols = [
   {
@@ -48,15 +50,18 @@ const cols = [
   },
 ];
 
+const otherTransactionTypes = ["Other_Income", "Expenses", "Capital", "current_assets", "non_current_assets", "fixed_assets", "non_current_investments", "deferred_tax_assets_net", 'long_term_loans_and_advances', "other_non_current_assets", "current_investments", "short_term_loans_and_advances", "other_current_assets", "current_liabilities", "non_current_liabilities", "current_liabilities", "deferred_tax_liabilities_net", "other_long_term_liabilities", "short_term_borrowings", "other_current_liabilities"]
+
 function AllTransactionsList() {
   const navigate = useNavigate();
   const { user } = store.getState();
-  const { key_type } = useParams()
   const { state } = useLocation()
   const [query, setQuery] = useState('')
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
   const [refreshTable, setRefreshTable] = useState(false)
+  const [showModal, setShowModal] = useState(false)
+  const [modalData, setModalData] = useState(null)
 
   useEffect(() => {
     if (state?.data) {
@@ -81,6 +86,15 @@ function AllTransactionsList() {
   const onGetTableData = (childData) => {
     setTableData(childData);
   };
+
+  function pageEditProps(rowData) {
+    if (otherTransactionTypes?.includes(rowData?.transaction_type)) {
+      setModalData(rowData)
+      setShowModal(true)
+    } else {
+      navigate(`/apps/all-transactions/details/${rowData?.other_id}/${rowData?.transaction_type}`)
+    }
+  }
 
   return (
     <FusePageCarded
@@ -110,7 +124,21 @@ function AllTransactionsList() {
             resetRefresh={setRefreshTable}
             resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}&${query}`}
             actionLength={2}
+            editRoleAction={
+              <Button
+                size="small"
+                variant="contained"
+                color="secondary"
+                onGetProps={pageEditProps}
+              >
+                View Details
+              </Button>
+            }
           />
+
+          {showModal && (
+            <OtherLedgerType show={showModal} setShow={setShowModal} params={modalData} user={user} />
+          )}
         </div>
       }
     />
