@@ -17,12 +17,13 @@ function BalanceSheet() {
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
     const [balanceSheet, setBalanceSheet] = useState([])
-    const [assetsTotal, setAssetsTotal] = useState(null)
-    const [liabilityTotal, setLiabilityTotal] = useState(null)
     const [showFilters, setShowFilters] = useState(false)
     const [fromDate, setFromDate] = useState(null)
     const [toDate, setToDate] = useState(null)
     const [date, setDate] = useState(dayjs().format("DD MMMM YYYY"))
+    const [rupeesInWords, setRupeesInWords] = useState(0)
+    const [liabilityTotal, setLiabilityTotal] = useState(0)
+    const [assetsTotal, setAssetsTotal] = useState(0)
 
     function getBalanceSheetData(filterType) {
         setLoading(true)
@@ -35,19 +36,12 @@ function BalanceSheet() {
         }
         apiService.getBalanceSheet(user?.data?.selected_store?.id, query).then(res => {
             if (res?.code == 200) {
-                let liability_total = { amount: 0, prev_amount: 0 }
-                let assets_total = { amount: 0, prev_amount: 0 }
-                res?.data?.[0]?.sub?.map(el => {
-                    liability_total.amount += Number(el?.amount)
-                    liability_total.prev_amount += Number(el?.prev_amount)
-                })
-                res?.data?.[1]?.sub?.map(el => {
-                    assets_total.amount += Number(el?.amount)
-                    assets_total.prev_amount += Number(el?.prev_amount)
-                })
-                setAssetsTotal(assets_total)
-                setLiabilityTotal(liability_total)
+                const net_loss = res?.data?.[0]?.sub?.find(item => item?.title == 'Net Loss')
+                const net_profit = res?.data?.[1]?.sub?.find(item => item?.title == 'Net Profit')
+                setRupeesInWords(net_loss?.amount || net_profit?.amount)
                 setBalanceSheet(res?.data)
+                setLiabilityTotal(res?.data?.[0]?.amount)
+                setAssetsTotal(res?.data?.[1]?.amount)
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
@@ -200,7 +194,7 @@ function BalanceSheet() {
                                             colSpan={2}
                                             className="p-20 font-medium text-lg"
                                             style={{ border: '1px solid' }}>
-                                            {numberToWords(liabilityTotal?.amount || 0) || "--"}
+                                            {numberToWords(rupeesInWords) || "--"}
                                         </td>
                                     </tr>
                                     <tr>
@@ -310,6 +304,34 @@ function BalanceSheet() {
                                                         </React.Fragment>
                                                     )
                                                 })}
+                                                <tr>
+                                                    <td
+                                                        className="p-20 font-medium pl-5"
+                                                        style={{ border: '1px solid' }}
+                                                    >
+                                                        <Typography
+                                                            className="pl-[30px] font-semibold text-lg cursor-pointer"
+                                                        >
+                                                            Total
+                                                        </Typography>
+                                                    </td>
+                                                    <td align="right" className="p-20 font-medium pl-5"
+                                                        style={{ border: '1px solid' }}>
+                                                        <Typography
+                                                            className="font-semibold text-lg"
+                                                        >
+                                                            ₹0
+                                                        </Typography>
+                                                    </td>
+                                                    <td align="right" className="p-20 font-medium pl-5"
+                                                        style={{ border: '1px solid' }}>
+                                                        <Typography
+                                                            className="font-semibold text-lg"
+                                                        >
+                                                            ₹{item?.title == "ASSETS" ? ((parseFloat(assetsTotal))?.toFixed(2) || 0) : ((parseFloat(liabilityTotal)).toFixed(2) || 0)}
+                                                        </Typography>
+                                                    </td>
+                                                </tr>
                                             </React.Fragment>
                                         )
                                     })}
