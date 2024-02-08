@@ -58,6 +58,7 @@ const locale = {
   ACCOUNTSINVENTORY: 'Accounts & Inventory',
   MANAGEWALLET: "Manage Wallet",
   WALLET: "Wallet",
+  PAYOUTREQUESTS:'Payout Requests',
   OPENINGBALANCE: 'Opening Balance',
   MANAGEPRODUCTS: 'Manage Products',
   PRODUCTS: 'Products',

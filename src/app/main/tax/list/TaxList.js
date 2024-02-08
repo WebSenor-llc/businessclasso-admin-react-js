@@ -2,7 +2,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";

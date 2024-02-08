@@ -462,7 +462,18 @@ const navigationConfig = [
         permission: ['admin_wallet_management'],
         role: [localStorage.getItem(AppConfig.localRoleKey)],
         url: "/apps/wallet-history"
-      }
+      },
+      {
+        id: "wallet.payout",
+        title: "Payout Requests",
+        type: "item",
+        icon: "heroicons-outline:currency-rupee",
+        sub_title: "",
+        translate: "PAYOUTREQUESTS",
+        permission: ['admin_payout_requests_read'],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        url: "/apps/payout-requests/list"
+      },
     ]
   },
   {

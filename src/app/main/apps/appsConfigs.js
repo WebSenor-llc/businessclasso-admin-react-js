@@ -28,6 +28,7 @@ import MyCustomerConfigs from "../my-customer/myCustomerConfig";
 import MyEarningsConfig from "../my-earnings/myEarningsConfig";
 import MySupplierConfig from "../my-supplier/mySupplierConfig";
 import OpeningBalanceConfig from "../opening-blance/openingBalanceConfig";
+import PayoutRequestsConfig from "../payout-requests/payoutRequestsConfig";
 import pollsReportConfig from "../polls-report/pollsReportConfig";
 import ProductCategoryConfig from "../products-category/productCategoryConfig";
 import ProductsConfig from "../products/productsConfig";
@@ -59,6 +60,7 @@ import PaymentConfig from "./payment/PaymentConfig";
 import SavingsConfig from "./savings/SavingsConfig";
 
 const appsConfigs = [
+  PayoutRequestsConfig,
   FeedbackConfig,
   CapitalManagementConfig,
   AllBusinessesConfig,
