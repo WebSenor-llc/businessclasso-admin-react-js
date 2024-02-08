@@ -55,7 +55,7 @@ function setAudienceQueries(watch, selectedGender) {
     });
 
     let ageQuery = ''
-    if (watch("min_age") > 0 && watch("max_age") < 100) {
+    if (watch("min_age") > 0 || watch("max_age") < 100) {
         ageQuery = `start_age=${watch('min_age')}&end_age=${watch("max_age")}&`
     }
 

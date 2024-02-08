@@ -89,10 +89,18 @@ function AdvertisementFilters({
   const [clearAgeFilter, setClearAgeFilter] = useState(false)
 
   const handleRangeChange = (event, newValue) => {
-    setRangeValue(newValue);
-    setValue("min_age", newValue[0]);
-    setValue("max_age", newValue[1]);
-    setClearAgeFilter(true)
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout)
+    }
+    setDebounceTimeout(
+      setTimeout(() => {
+        if (type == "min") {
+          setValue("min_age", newValue)
+        } else {
+          setValue("max_age", newValue)
+        }
+      }, 1000)
+    )
   };
 
   const fetchLocations = (query) => {
@@ -475,25 +483,34 @@ function AdvertisementFilters({
                   <Typography className="mt-3"><span className="font-600 text-md"> Maximum Age :</span> {rangeValue[1]} </Typography>
                 </div>
                 <div className="flex py-16 px-32 justify-between">
-
-                  <Controller
-                    name="age"
+                <Controller
+                    name="min_age"
                     control={control}
-                    defaultValue={0}
-                    render={({ field }) => (
-                      <Slider
-                        {...field}
-                        getAriaLabel={() => "Temperature range"}
-                        min={0}
-                        max={100}
-                        value={rangeValue}
-                        onChange={handleRangeChange}
-                        valueLabelDisplay="auto"
+                    defaultValue=""
+                    render={({field})=>(
+                      <TextField 
+                        type="number"
+                        label="Min Age"
+                        onChange={(e) => {
+                          handleRangeChange("min", e.target.value)
+                        }}
                       />
                     )}
                   />
-
-
+                  <Controller
+                    name="max_age"
+                    control={control}
+                    defaultValue=""
+                    render={({field})=>(
+                      <TextField 
+                        type="number"
+                        label="Max Age"
+                        onChange={(e) => {
+                          handleRangeChange("max", e.target.value)
+                        }}
+                      />
+                    )}
+                  />
                 </div>
                 <div className="flex justify-end">
                   {clearAgeFilter && (

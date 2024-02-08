@@ -57,6 +57,7 @@ function UpdatePayoutRequest({ modalData, show, setShow, setRefresh }) {
                 <React.Fragment>
                     <Button
                         size="small"
+                        onClick={() => setShow(false)}
                     >
                         Cancel
                     </Button>

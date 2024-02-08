@@ -216,10 +216,8 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         _form.append("view_limit", data?.view_limit);
     }
 
-    if (data?.min_age && data?.max_age) {
         _form.append("start_age", data?.min_age);
         _form.append("end_age", data?.max_age);
-    }
 
     if (data?.ad_for?.id) {
         _form.append("ads_create_for", data?.ad_for?.id);

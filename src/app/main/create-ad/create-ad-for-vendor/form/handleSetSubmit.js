@@ -210,10 +210,8 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         _form.append("view_limit", data?.view_limit);
     }
 
-    if (data?.min_age && data?.max_age) {
         _form.append("start_age", data?.min_age);
         _form.append("end_age", data?.max_age);
-    }
 
     if (data?.vendor_id?.id) {
         _form.append("vendor_id", data?.vendor_id?.id);
