@@ -569,6 +569,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("type_of_ownership")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("type_of_ownership", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -638,7 +648,7 @@ function AdvertisementFilters({
                       {metaData?.type_of_registered_ownership?.length > 0 && (
                         <>
                           {/* <Typography className="font-semibold">Type of Registered Ownership</Typography> */}
-                          <div className="mt-5">
+                          <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -648,6 +658,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("type_of_ownership")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("type_of_ownership", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -698,7 +718,7 @@ function AdvertisementFilters({
                       {!vendor_ad_id && metaData?.business_nature?.length > 0 && (
                         <>
                           {/* <Typography className="font-semibold">Business Nature</Typography> */}
-                          <div className="mt-5">
+                          <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -708,6 +728,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("type_of_ownership")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("type_of_ownership", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -770,6 +800,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("business_category")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("business_category", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -830,6 +870,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("business_work_category")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("business_work_category", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -881,7 +931,7 @@ function AdvertisementFilters({
                           {!vendor_ad_id && (
                             <>
                               {/* <Typography className="font-600 text-lg">Monthly Turnover</Typography> */}
-                              <div className="mt-5">
+                              <div className="mt-5 flex gap-10">
                                 <FormControlLabel
                                   control={
                                     <Checkbox
@@ -891,6 +941,16 @@ function AdvertisementFilters({
                                   }
                                   label={"Select All"}
                                 />
+                                {(!vendor_ad_id && watch("income_group")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("income_group", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                               </div>
                             </>
                           )}
@@ -991,6 +1051,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("occupation")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("occupation", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -1075,6 +1145,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("religion")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("religion", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -1156,6 +1236,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!vendor_ad_id && watch("interest")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("interest", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}

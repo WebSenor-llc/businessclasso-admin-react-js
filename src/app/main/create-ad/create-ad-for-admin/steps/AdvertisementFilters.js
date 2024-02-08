@@ -1029,7 +1029,7 @@ function AdvertisementFilters({
                           <Typography className="font-600 text-lg">
                             Occupations
                           </Typography>
-                          <div className="mt-5">
+                          <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -1041,6 +1041,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!admin_ad_id && watch("occupation")?.length > 0) && (
+                                <Button
+                                  size="small"
+                                  color="secondary"
+                                  variant="contained"
+                                  onClick={() => setValue("occupation", [])}
+                                >
+                                Reset
+                              </Button>
+                            )}
                           </div>
                         </>
                       )}
@@ -1139,7 +1149,7 @@ function AdvertisementFilters({
                           <Typography className="font-600 text-lg">
                             Religion
                           </Typography>
-                          <div className="mt-5">
+                          <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -1151,6 +1161,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!admin_ad_id && watch("religion")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("religion", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -1244,7 +1264,7 @@ function AdvertisementFilters({
                           <Typography className="font-600 text-lg">
                             Interests
                           </Typography>
-                          <div className="mt-5">
+                          <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -1256,6 +1276,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!admin_ad_id && watch("interest")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("interest", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
@@ -1350,7 +1380,7 @@ function AdvertisementFilters({
                           <Typography className="font-600 text-lg">
                             Monthly Turnover
                           </Typography>
-                          <div className="mt-5">
+                          <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -1362,6 +1392,16 @@ function AdvertisementFilters({
                               }
                               label={"Select All"}
                             />
+                            {(!admin_ad_id && watch("income_group")?.length > 0) && (
+                              <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onClick={() => setValue("income_group", [])}
+                              >
+                              Reset
+                            </Button>
+                          )}
                           </div>
                         </>
                       )}
