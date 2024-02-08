@@ -8,22 +8,26 @@ function PurchaseAndPurchseRerturn({ user, data }) {
             <Typography className="font-semibold text-[40px]">INVOICE</Typography>
             <Divider className="my-10" />
 
-            <div className="mt-20 grid gap-10">
-                <Typography className="font-medium text-[14px]">
-                    Invoice Number : <span className="font-semibold">#{data?.invoice_no}</span>
-                </Typography>
-                <Typography className="font-medium text-[14px]">
-                    Date : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
-                </Typography>
-                <Typography className="font-medium text-[14px]">
-                    Purchase Paid : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}</span>
-                </Typography>
-                <Typography className="font-medium text-[14px]">
-                    Payment Status : <span className="font-semibold">{data?.payment_status}</span>
-                </Typography>
-                <Typography className="font-medium text-[14px]">
-                    Payment Method : <span className="font-semibold">{data?.payment_method}</span>
-                </Typography>
+            <div className="mt-20 grid md:grid-cols-2 gap-10">
+                <div>
+                    <Typography className="font-medium mt-5 text-[14px]">
+                        Invoice Number : <span className="font-semibold">#{data?.invoice_no}</span>
+                    </Typography>
+                    <Typography className="font-medium mt-5 text-[14px]">
+                        Date : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
+                    </Typography>
+                    <Typography className="font-medium mt-5 text-[14px]">
+                        Purchase Paid : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}</span>
+                    </Typography>
+                </div>
+                <div>
+                    <Typography className="font-medium mt-5 text-[14px]">
+                        Payment Status : <span className="font-semibold">{data?.payment_status}</span>
+                    </Typography>
+                    <Typography className="font-medium mt-5 text-[14px]">
+                        Payment Method : <span className="font-semibold">{data?.payment_method}</span>
+                    </Typography>
+                </div>
             </div>
 
             <div className="mt-24">
@@ -42,7 +46,7 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                         {data?.purchaseitem?.map((product, index) => {
                             let subTotal = 0
                             if (!product?.tax_type || product?.tax_type == "inclusive") {
-                                const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value)
+                                const price = parseFloat(product?.purchase_price) + (parseFloat(product?.tax_value) || 0)
                                 subTotal = price * product?.qty
                             } else {
                                 subTotal = product?.purchase_price * product?.qty

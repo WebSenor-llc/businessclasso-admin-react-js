@@ -4,6 +4,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService"
 import formattedTitle from "src/utils/formattedTitle"
 import { Typography } from "@mui/material"
+import dayjs from "dayjs"
 
 function OtherLedgerType({ user, params, show, setShow }) {
     const [data, setData] = useState([])
@@ -45,6 +46,8 @@ function OtherLedgerType({ user, params, show, setShow }) {
                 ) : (
                     <div className="grid grid-cols-2 gap-20">
                         {data?.map((item, index) => {
+                            const date = item?.title == "Date" && dayjs(item?.value)
+
                             return (
                                 <div key={index}>
                                     <Typography className="font-semibold">
@@ -54,7 +57,7 @@ function OtherLedgerType({ user, params, show, setShow }) {
                                         {item?.key?.includes("amount") && (
                                             <span> {user?.data?.selected_store?.currency_data?.symbol} </span>
                                         )}
-                                        {item?.value}
+                                        {item?.title == "Date" ? dayjs(date).format("DD-MM-YYYY") : item?.value}
                                         {item?.key?.includes("depreciation") && (
                                             <span> % </span>
                                         )}
