@@ -25,7 +25,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
 
   const getPaymentConfigData = () => {
     setLoading(true)
-    apiService.getPaymentConfig().then(res => {
+    apiService.getPaymentConfig(user?.data?.selected_store?.id).then(res => {
       if (res?.code == 200) {
         const temp = []
         res?.data?.forEach(item => {

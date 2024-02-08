@@ -1033,9 +1033,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getPaymentConfig = () => {
+  getPaymentConfig = (store_id) => {
     return new Promise((resolve, reject) => {
-      http.get('payment-config').then(response => {
+      http.get('payment-config?store_id=' + store_id).then(response => {
         if (response.code == 200) {
           resolve(response.data)
         } else {

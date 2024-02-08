@@ -41,7 +41,7 @@ function TopupWalletDialog(props) {
         = useForm({ mode: 'onChange', defaultValues: { isOTPSent: false }, resolver: yupResolver(schema) })
 
     function getPaymentConfigData() {
-        apiService.getPaymentConfig().then(res => {
+        apiService.getPaymentConfig(user?.data?.selected_store?.id).then(res => {
             if (res?.code == 200) {
                 const tempMethods = []
                 res?.data?.forEach(item => {
