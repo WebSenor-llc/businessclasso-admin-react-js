@@ -323,8 +323,9 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         }
     }
 
+    
     other_platforms?.map((item, index) => {
-        if (item?.amount > 0 || item?.action == "call" || item?.action == "chat" || item?.action == 'vote') {
+        if (item?.amount > 0 || item?.action == "call" || item?.action == "chat" || item?.action == 'vote' || (item?.action == "view" && item?.ads_type == "Prepaid")) {
             _form.append(`advertising_platforms[${index}][link]`, item?.link);
             _form.append(`advertising_platforms[${index}][action]`, item?.action);
             _form.append(`advertising_platforms[${index}][amount]`, item?.amount);
