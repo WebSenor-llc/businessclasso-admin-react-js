@@ -64,8 +64,10 @@ function PaymentDialog({ show, setShow, data }) {
   function handleSendPaymentRequest() {
     apiService.sendAdvertisementRequest(data?.id).then(res => {
       if (res?.code == 200) {
-        store.dispatch(setShowPaymentMessageModal(true))
-        store.dispatch(setPaymentMessageData({ order_status: "Success" }))
+        if (paymentMethod == 'Cash' || paymentMethod == 'Bank') {
+          store.dispatch(setShowPaymentMessageModal(true))
+          store.dispatch(setPaymentMessageData({ order_status: "Success" }))
+        }
         store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
         navigate("/apps/advertisement/partner/list")
       }

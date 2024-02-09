@@ -87,6 +87,7 @@ function PrintingSizeList() {
             content={
                 <ListTable
                     propsFilter={true}
+                    isCheckbox={false}
                     cols={cols}
                     onGetTableData={onGetTableData}
                     resource={"printing-size?id=" + category_id}

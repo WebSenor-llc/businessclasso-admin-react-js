@@ -5,11 +5,11 @@ function PriceFields({ control, errors, }) {
     const { fields } = useFieldArray({ control, name: 'dynamicFields' })
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         fields?.map((field, index) => (
             <div className="grid lg:grid-cols-2 gap-20 mt-32" key={field?.id}>
@@ -23,7 +23,7 @@ function PriceFields({ control, errors, }) {
                             label="Feature"
                             type="text"
                             variant="outlined"
-                            disabled
+                            InputProps={{ readOnly: true }}
                         />
                     )}
                 />
@@ -38,7 +38,7 @@ function PriceFields({ control, errors, }) {
                             label="Material"
                             type="text"
                             variant="outlined"
-                            disabled
+                            InputProps={{ readOnly: true }}
                         />
                     )}
                 />
@@ -53,7 +53,7 @@ function PriceFields({ control, errors, }) {
                             label="Product Quality"
                             type="text"
                             variant="outlined"
-                            disabled
+                            InputProps={{ readOnly: true }}
                         />
                     )}
                 />
@@ -68,7 +68,7 @@ function PriceFields({ control, errors, }) {
                             label="Size"
                             type="text"
                             variant="outlined"
-                            disabled
+                            InputProps={{ readOnly: true }}
                         />
                     )}
                 />

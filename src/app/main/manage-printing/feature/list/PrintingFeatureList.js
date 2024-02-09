@@ -96,6 +96,7 @@ function PrintingFeatureList() {
             content={
                 <ListTable
                     propsFilter={true}
+                    isCheckbox={false}
                     cols={cols}
                     onGetTableData={onGetTableData}
                     resource={"printing-features?id=" + category_id}
