@@ -35,7 +35,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
                         </div>
                         <div className="grid grid-cols-2 gap-10">
                             <Typography className="font-medium">Prepaid Budget: {(parseFloat(adData?.total_budget))?.toFixed(2)}</Typography>
-                            <Typography className="font-medium">Postpaid Budget: {(parseFloat(adData?.postpaid_budget))?.toFixed(2)}</Typography>
+                            <Typography className="font-medium">Postpaid Budget: {adData?.postpaid_budget ? (parseFloat(adData?.postpaid_budget))?.toFixed(2) : 0}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
                             <Typography className="font-medium">Created By: {adData?.store?.business_name}</Typography>

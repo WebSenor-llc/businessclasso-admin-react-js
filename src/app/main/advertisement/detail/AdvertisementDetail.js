@@ -104,7 +104,7 @@ function AdvertisementDetail() {
                                     Postpaid Budget :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
-                                    {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(adData?.postpaid_budget)).toFixed(2)}
+                                    {user?.data?.selected_store?.currency_data?.symbol} {adData?.postpaid_budget ? (parseFloat(adData?.postpaid_budget)).toFixed(2) : 0}
                                 </Typography>
                             </div>
                             <div className="flex items-center gap-10 mt-10">
