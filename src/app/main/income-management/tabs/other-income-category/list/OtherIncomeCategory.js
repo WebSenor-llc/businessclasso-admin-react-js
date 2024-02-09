@@ -4,6 +4,7 @@ import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import OtherIncomeCategoryForm from "../form/OtherIncomeCategoryForm";
+import store from "app/store/index";
 
 const cols = [
     {
@@ -41,6 +42,7 @@ const cols = [
 ];
 
 function OtherIncomeCategoryList() {
+    const { user } = store.getState()
     const [refreshTable, setRefreshTable] = useState(false)
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -85,7 +87,7 @@ function OtherIncomeCategoryList() {
                         isCheckbox={false}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"get-all-expenses?item_type=Income"}
+                        resource={"get-all-expenses?item_type=Income&store_id=" + user?.data?.selected_store?.id}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}
