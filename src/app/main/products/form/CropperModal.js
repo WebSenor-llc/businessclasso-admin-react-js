@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Button } from "@mui/material"
 import { Cropper } from "react-cropper";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
+import defaultImageCropped from "src/utils/defaultImageCropped";
 
 function CropperModal({ show, setShow, cropperImg, setValue, setProductImages, productImages }) {
     const cropperRef = useRef(null);
@@ -36,10 +37,13 @@ function CropperModal({ show, setShow, cropperImg, setValue, setProductImages, p
                     <Cropper
                         ref={cropperRef}
                         src={cropperImg?.url && URL.createObjectURL(cropperImg?.url)}
-                        style={{ height: 400, width: "100%" }}
+                        style={{ width: "100%", height: "100%" }}
                         guides={true}
                         scale={1}
-                        viewMode={2}
+                        viewMode={1}
+                        aspectRatio={null} // Allow free aspect ratio
+                        autoCropArea={1}
+                        readOnly={() => defaultImageCropped(cropperRef)}
                     />
                 </div>
             }

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Cropper } from "react-cropper";
 import { Button } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
+import defaultImageCropped from "src/utils/defaultImageCropped";
 
 function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setValue, setBanners, croppedImg, setCroppedImg, selectedAspectRatio, setSelectedAspectRatio, bannerStyles, setBannerStyles, setSingleBanner, singleBanner }) {
     const cropperRef = useRef(null);
@@ -117,12 +118,14 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                                     ? banners?.[0]?.url
                                     : URL.createObjectURL(banners?.[0]?.url)
                             }
-                            style={{ height: 400, width: "100%" }}
-                            //aspectRatio={selectedAspectRatio}
+                            crop={crop}
+                            style={{ width: "100%", height: "100%" }}
                             guides={true}
                             scale={1}
-                            viewMode={2}
-                            crop={crop}
+                            viewMode={1}
+                            aspectRatio={null} // Allow free aspect ratio
+                            autoCropArea={1}
+                            readOnly={() => defaultImageCropped(cropperRef)}
                         />
                     )}
 
@@ -133,19 +136,14 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                                 singleBanner?.[0]?.url &&
                                 URL.createObjectURL(singleBanner?.[0]?.url)
                             }
-                            style={{ height: 450, width: "100%" }}
-                            /*   aspectRatio={"2:2"}
-                            initialAspectRatio={'2:2'} */
-                            guides={true}
-                            cropBoxResizable={false}
-                            aspectRatio={
-                                selectedAspectRatio.width / selectedAspectRatio.height
-                            } // Adjust the ratio as needed
-                            autoCropArea={1}
-                            dragMode="move"
-                            scalable={true}
-                            cropBoxMovable={true}
                             crop={crop}
+                            style={{ width: "100%", height: "100%" }}
+                            guides={true}
+                            scale={1}
+                            viewMode={1}
+                            aspectRatio={null} // Allow free aspect ratio
+                            autoCropArea={1}
+                            readOnly={() => defaultImageCropped(cropperRef)}
                         />
                     )}
                 </div>
