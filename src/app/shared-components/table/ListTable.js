@@ -2624,6 +2624,10 @@ function ListTable(props) {
                                             if (n[name]) {
                                               if (moment(n[name], 'DD-MM-YYYY', true).isValid()) {
                                                 value = n[name];
+                                              } else if (col?.showTime) {
+                                                value = moment(n[name]).format(
+                                                  "DD-MM-yyyy HH:mm A"
+                                                )
                                               } else {
                                                 value = moment(n[name]).format('DD-MM-YYYY');
                                               }

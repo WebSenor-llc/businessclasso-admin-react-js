@@ -40,6 +40,7 @@ const cols = [
         label: "Created At",
         sort: false,
         showInFilter: true,
+        showTime: true,
     },
     {
         id: "action",

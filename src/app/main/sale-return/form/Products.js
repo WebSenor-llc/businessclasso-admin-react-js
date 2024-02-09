@@ -40,9 +40,8 @@ function Products({ products, setProducts, form }) {
                 </thead>
                 <tbody>
                     {products?.map((product, index) => {
-                        const taxAmount = product?.price * product?.tax / 100
-                        const after = parseFloat(taxAmount) + parseFloat(product?.price)
-                        const subtotal = (parseFloat(after))?.toFixed(2) * product?.quantity
+                        const price = parseFloat(product?.price) + parseFloat(product?.tax_value)
+                        const subtotal = price * product?.quantity
 
                         return (
                             <tr key={index}>
