@@ -223,7 +223,7 @@ function CreateAdForVendor() {
           setValue("total_budget", total_budget);
           setValue("user_budget", total_budget);
           setValue("user_view_limit", res?.data?.data);
-          if (activeStep == 1 && total_budget < watch("minimum_amount")) {
+          if (total_budget < watch("minimum_amount")) {
             setError("total_budget", {
               message: `Budget should be greater than ${watch(
                 "minimum_amount"

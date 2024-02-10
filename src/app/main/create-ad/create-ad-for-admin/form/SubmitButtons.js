@@ -18,7 +18,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
         })
         const total_amount = total_budget + postpaid_amount + share_amount
         setTotal(total_amount)
-    }, [watch("action_one"), watch("action_two"), watch("action_three"), watch("view_ad.amount"), watch("share_ad.amount")])
+    }, [watch("action_one"), watch("action_two"), watch("action_three"), watch("view_ad.amount"), watch("share_ad.amount"), watch("total_budget")])
 
     return (
         <div className="grid sm:grid-cols-2">
