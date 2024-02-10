@@ -52,6 +52,7 @@ function DashboardApp() {
       appId: userConfig?.data?.ONESIGNAL_ADMIN_APPID || AppConfig.oneSignalAppId,
       allowLocalhostAsSecureOrigin: true
     });
+    OneSignal.Notifications.requestPermission(true)
     OneSignal.login(localStorage.getItem(AppConfig.userUuid))
     OneSignal.Slidedown.promptPush()
     OneSignal.Notifications.addEventListener('foregroundWillDisplay', (event) => {

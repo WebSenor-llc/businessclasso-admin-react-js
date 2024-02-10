@@ -27,7 +27,7 @@ function UserMenu(props) {
   };
 
   const userMenuClose = () => {
-    OneSignal.logout(localStorage.getItem(AppConfig.userUuid));
+    OneSignal.logout();
     setUserMenu(null);
   };
 
