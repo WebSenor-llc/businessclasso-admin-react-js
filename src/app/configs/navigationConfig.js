@@ -358,8 +358,8 @@ const navigationConfig = [
           },
           {
             id: "create-ad.admin",
-            title: "Create Ads For Admin",
-            translate: "ADMINADVERTISEMENT",
+            title: "Admin Advertisements",
+            translate: "ADMINADVERTISEMENTS",
             sub_title: "",
             type: "item",
             permission: ['admin_advertisement_read'],
@@ -368,8 +368,8 @@ const navigationConfig = [
           },
           {
             id: "create-ad.vendor",
-            title: "Create Ads For Partner",
-            translate: "PARTNERADVERTISEMENT",
+            title: "Partner Advertisements",
+            translate: "PARTNERADVERTISEMENTS",
             sub_title: "",
             type: "item",
             permission: ['partner_advertisement_read'],
@@ -378,7 +378,7 @@ const navigationConfig = [
           },
           {
             id: "create-ad.flash",
-            title: "Create Flash Ads",
+            title: "Flash Advertisements",
             sub_title: "",
             translate: "FLASHADS",
             type: "item",
