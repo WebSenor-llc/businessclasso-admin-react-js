@@ -310,15 +310,15 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                             {isSameState ? (
                                                 <React.Fragment>
                                                     <td className="border" align="center">
-                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(2) || 0}</Typography>
+                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(3) || 0}</Typography>
                                                     </td>
                                                     <td className="border" align="center">
-                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(2) || 0}</Typography>
+                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(3) || 0}</Typography>
                                                     </td>
                                                 </React.Fragment>
                                             ) : (
                                                 <td className="border" align="center">
-                                                    <Typography className="min-w-[100px]">{igst?.toFixed(2) || 0}</Typography>
+                                                    <Typography className="min-w-[100px]">{igst?.toFixed(3) || 0}</Typography>
                                                 </td>
                                             )}
                                         </React.Fragment>
