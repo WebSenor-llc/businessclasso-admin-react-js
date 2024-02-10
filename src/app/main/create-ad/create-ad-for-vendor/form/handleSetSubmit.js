@@ -174,9 +174,9 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         _form.append("video_duration", data?.video_duration)
     }
     
-    if (data?.isUpload) {
+    // if (data?.isUpload) {
         banners?.map((item, index) => {
-            _form.append(`ad_file[${index}]`, item?.url)
+            _form.append(`ad_file[${index}]`, item?.primary_key ? item?.primary_key : item?.url)
         })
         // data?.ads_img_details?.map((item, index)=>{
         //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
@@ -185,7 +185,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
         if (data?.ad_type?.id == 'Video') {
             _form.append('thumbnail', data.ad_video_thumbnail);
         }
-    }
+    // }
 
     if (data?.ad_type?.id == 'Banners') {
         _form.append("ads_size", data?.ads_size)

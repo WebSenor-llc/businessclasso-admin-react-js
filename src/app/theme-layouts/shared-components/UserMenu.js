@@ -27,7 +27,6 @@ function UserMenu(props) {
   };
 
   const userMenuClose = () => {
-    OneSignal.logout();
     setUserMenu(null);
   };
 
@@ -103,6 +102,7 @@ function UserMenu(props) {
               onClick={() => {
                 setSignOut(true);
                 setTimeout(() => {
+                  OneSignal.logout();
                   JwtService.logout();
                   userMenuClose();
                 }, 2000);
