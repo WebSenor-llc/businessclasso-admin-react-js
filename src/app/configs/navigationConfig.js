@@ -359,7 +359,7 @@ const navigationConfig = [
           {
             id: "create-ad.admin",
             title: "Admin Advertisements",
-            translate: "ADMINADVERTISEMENTS",
+            translate: "ADMINADVERTISEMNTS",
             sub_title: "",
             type: "item",
             permission: ['admin_advertisement_read'],
