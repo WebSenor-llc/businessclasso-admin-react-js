@@ -1,6 +1,25 @@
 import { Button, Typography } from "@mui/material"
+import { useEffect, useState } from "react";
 
 function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
+    const [total, setTotal] = useState(0)
+
+    useEffect(() => {
+        const temp = [
+            watch("action_one"),
+            watch("action_two"),
+            watch("action_three"),
+        ];
+        const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
+        const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
+        let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
+        temp?.forEach(item => {
+            total_budget += item?.amount ? Number(item?.amount) : 0
+        })
+        const total_amount = total_budget + postpaid_amount + share_amount
+        setTotal(total_amount)
+    }, [watch("action_one"), watch("action_two"), watch("action_three"), watch("view_ad.amount"), watch("share_ad.amount")])
+
     return (
         <div className="grid sm:grid-cols-2">
             <div className="flex gap-28">
@@ -34,7 +53,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                             <div className="block text-center">
 
                                 <Typography className="text-md">
-                                    {parseFloat(watch("total_budget"))?.toFixed(2)}
+                                    {Number(total)?.toFixed(2)}
                                 </Typography>
                                 <Typography className=" ">
                                     <span className="font-600">Total Budget(exclude tax)</span>

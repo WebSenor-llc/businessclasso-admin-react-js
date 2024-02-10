@@ -9,10 +9,13 @@ function Preview({ watch, setValue }) {
   const { user, userConfig } = store.getState()
   const [banners, setBanners] = useState(watch("banners"));
   const [postpaidData, setePostPadData] = useState([]);
-  const subTotal = parseFloat(watch("total_budget"))
-  const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
-  const total = subTotal + taxAmount
-  setValue("gst_amount", taxAmount)
+  const [subTotal, setSubTotal] = useState(0)
+  const [total, setTotal] = useState(0)
+  const [taxAmount, setTaxAmount] = useState(0)
+  // const subTotal = parseFloat(watch("total_budget"))
+  // const taxAmount = userConfig?.data?.services_tax ? subTotal * userConfig?.data?.services_tax / 100 : 0
+  // const total = subTotal + taxAmount
+  // setValue("gst_amount", taxAmount)
 
   useEffect(() => {
     const temp = [
@@ -20,6 +23,26 @@ function Preview({ watch, setValue }) {
       watch("action_two"),
       watch("action_three"),
     ];
+
+    const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
+    const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
+    let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
+
+    temp?.forEach(item => {
+      total_budget += item?.amount ? Number(item?.amount) : 0
+    })
+    setValue("total_budget", total_budget)
+
+    const sub_total = total_budget + postpaid_amount + share_amount
+    setSubTotal(sub_total)
+    
+    const tax_amount = userConfig?.data?.services_tax ? sub_total * userConfig?.data?.services_tax / 100 : 0
+    setTaxAmount(tax_amount)
+    setValue("gst_amount", tax_amount)
+    
+    const total_amount = Number(sub_total) + Number(tax_amount)
+    setTotal(total_amount)
+    
     setePostPadData(temp);
   }, [watch("action_one"), watch("action_two"), watch("action_three")]);
 

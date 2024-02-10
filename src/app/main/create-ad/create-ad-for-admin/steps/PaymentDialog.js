@@ -15,6 +15,7 @@ import PaymentIcon from "./PaymentIcon";
 function PaymentDialog({ show, setShow, data, watch }) {
   const navigate = useNavigate();
   const { user } = useSelector((state) => state?.auth);
+  const { userConfig } = store.getState()
   const userRole = localStorage.getItem(AppConfig.localRoleKey)
   const [paymentMethod, setPaymentMethod] = useState("wallet");
   const [paymentMethods, setPaymentMethods] = useState([])
@@ -50,13 +51,26 @@ function PaymentDialog({ show, setShow, data, watch }) {
   }, [])
 
   useEffect(() => {
-    if (data) {
-      const subTotal = Number(data?.remaining_budget) || 0
-      const gstAmount = Number(data?.gst_amount) || 0
-      const total = subTotal + gstAmount
-      setAmount(total)
-    }
-  }, [data])
+    // if (data) {
+    const temp = [
+      watch("action_one"),
+      watch("action_two"),
+      watch("action_three"),
+    ];
+
+    const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
+    const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
+    let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
+
+    temp?.forEach(item => {
+      total_budget += item?.amount ? Number(item?.amount) : 0
+    })
+    const sub_total = total_budget + postpaid_amount + share_amount
+    const tax_amount = userConfig?.data?.services_tax ? sub_total * userConfig?.data?.services_tax / 100 : 0
+    const total_amount = Number(sub_total) + Number(tax_amount)
+    setAmount(total_amount)
+    // }
+  }, [])
 
   function handlePaymentListner(order_id) {
     const channel = echo.channel(`CcavenueStatus.${order_id}`)

@@ -212,8 +212,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                             parseFloat(e.target.value) * watch("action_two.rate") ||
                                             0;
                                         setValue("action_two.amount", newAmount);
-                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
-                                        setValue("total_budget", total_budget);
+                                        // const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        // setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_two?.qty || ""}
                                     helperText={errors?.action_two?.qty?.message || ""}
@@ -383,8 +383,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                             parseFloat(e.target.value) *
                                             watch("action_three.rate") || 0;
                                         setValue("action_three.amount", newAmount);
-                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_two.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
-                                        setValue("total_budget", total_budget);
+                                        // const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_two.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        // setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_three?.qty || ""}
                                     helperText={errors?.action_three?.qty?.message || ""}

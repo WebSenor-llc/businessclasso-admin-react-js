@@ -62,8 +62,8 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                 setValue("share_ad.amount", newAmount);
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                 let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission")) * parseFloat(watch('view_limit') || 1) * parseFloat(end_day)) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("postpaid_budget")) || 0) + newAmount;
-                                setValue("total_budget", total_budget);
+                                // const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission")) * parseFloat(watch('view_limit') || 1) * parseFloat(end_day)) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("postpaid_budget")) || 0) + newAmount;
+                                // setValue("total_budget", total_budget);
                             }}
                             error={errors?.share_ad?.qty || ""}
                             helperText={errors?.share_ad?.qty?.message || ""}

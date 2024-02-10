@@ -192,10 +192,10 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     }
 
     if (data?.user_view_limit && data?.user_view_limit != 0) {
-        _form.append("total_budget", data?.user_budget + (data?.addon_prepaid_budget || 0));
+        _form.append("total_budget", data?.user_budget);
         _form.append('total_viewers', data?.user_view_limit)
     } else {
-        _form.append("total_budget", data?.total_budget + (data?.addon_prepaid_budget || 0));
+        _form.append("total_budget", data?.total_budget);
         _form.append('total_viewers', data?.viewers)
     }
 

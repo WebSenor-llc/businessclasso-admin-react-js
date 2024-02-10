@@ -147,8 +147,8 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         setValue("action_one.amount", newAmount);
                                         const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
                                         let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                        const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
-                                        setValue("total_budget", total_budget);
+                                        // const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission")) * Number(watch('view_limit') || 1) * Number(end_day)) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
+                                        // setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_one?.qty || ""}
                                     helperText={errors?.action_one?.qty?.message || ""}
