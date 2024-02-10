@@ -14,10 +14,12 @@ import JwtService from 'src/app/services/jwtService';
 import store from 'app/store/index';
 import { showMessage } from 'app/store/fuse/messageSlice';
 import SignOutPage from 'src/app/main/sign-out/SignOutPage';
+import AppConfig from 'src/utils/appConfig';
+import OneSignal from "react-onesignal"
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
-  const [signOut,setSignOut]=useState(false);
+  const [signOut, setSignOut] = useState(false);
   const [userMenu, setUserMenu] = useState(null);
 
   const userMenuClick = (event) => {
@@ -25,18 +27,13 @@ function UserMenu(props) {
   };
 
   const userMenuClose = () => {
-    // store.dispatch(
-    //   showMessage({
-    //     message: "Logout Successfully.",
-    //     variant: "success",
-    //   })
-    // );
+    OneSignal.logout(localStorage.getItem(AppConfig.userUuid));
     setUserMenu(null);
   };
 
   return (
     <>
-    <SignOutPage signOut={signOut}/>
+      <SignOutPage signOut={signOut} />
       <div
         className="min-h-40 min-w-40 px-0 md:px-16 py-0 md:py-6 flex cursor-pointer"
         onClick={userMenuClick}
@@ -102,14 +99,14 @@ function UserMenu(props) {
             </MenuItem> */}
             <MenuItem
               component={NavLink}
-             // to="/sign-out"
+              // to="/sign-out"
               onClick={() => {
                 setSignOut(true);
                 setTimeout(() => {
                   JwtService.logout();
                   userMenuClose();
                 }, 2000);
-               /*   */
+                /*   */
               }}
             >
               <ListItemIcon className="min-w-40">

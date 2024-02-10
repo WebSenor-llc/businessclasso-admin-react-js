@@ -49,7 +49,7 @@ function DashboardApp() {
 
   const runOneSignal = async () => {
     await OneSignal.init({
-      appId: userConfig?.data?.ONESIGNAL_APPID || AppConfig.oneSignalAppId,
+      appId: userConfig?.data?.ONESIGNAL_ADMIN_APPID || AppConfig.oneSignalAppId,
       allowLocalhostAsSecureOrigin: true
     });
     OneSignal.login(localStorage.getItem(AppConfig.userUuid))
