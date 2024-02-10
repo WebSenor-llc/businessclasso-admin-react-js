@@ -148,11 +148,16 @@ function BasicInformation({
   };
 
   const handleChangeAdType = (item) => {
-    setValue("minimum_amount", item?.minimum_amount);
-    setValue("ad_type", item);
-    setValue("banners", []);
-    setBanners([]);
-    getAdRate(item?.id);
+    const is_exist = banners?.some(banner => banner?.primary_key)
+    if (is_exist) {
+      setShowDeleteAlert(true)
+    } else {
+      setValue("minimum_amount", item?.minimum_amount);
+      setValue("ad_type", item);
+      setValue("banners", []);
+      setBanners([]);
+      getAdRate(item?.id);
+    }
   };
 
   const handleFileChange = (e) => {
@@ -292,6 +297,28 @@ function BasicInformation({
         }
       />
 
+      <CommonActionModal
+        open={showDeleteAlert}
+        handleClose={() => setShowDeleteAlert(false)}
+        content={
+          <div>
+            <Typography className="text-center text-lg font-medium">
+              Please delete the previous banners to change the advertisement type.
+            </Typography>
+            <div className="mt-20 flex justify-center">
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onClick={() => setShowDeleteAlert(false)}
+              >
+                OK
+              </Button>
+            </div>
+          </div>
+        }
+      />
+
       <Card className="py-16">
         <CardContent>
           <div className="grid sm:grid-cols-2 pt-28 gap-10">
@@ -337,7 +364,7 @@ function BasicInformation({
                 render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     onChange={(event, item) => {
-                      onChange(item);
+                      // onChange(item);
                       handleChangeAdType(item);
                       getAudience();
                     }}

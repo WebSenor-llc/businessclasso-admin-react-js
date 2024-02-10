@@ -33,6 +33,7 @@ const defaultValues = {
 
 function FlashAdForm() {
     const navigate = useNavigate()
+    const { user } = store.getState()
     const { flash_ad_id } = useParams()
     const [loading, setLoading] = useState(false)
     const [noDataFound, setNoDataFound] = useState(false)
@@ -157,6 +158,7 @@ function FlashAdForm() {
             _form.append("captions", data?.captions);
             _form.append('advertisement_type', "Flash")
             _form.append("total_budget", 0)
+            _form.append("store_id", user?.data?.selected_store?.id)
 
             if (event.nativeEvent.submitter.name == "draft") {
                 _form.append("status", "Draft");

@@ -47,6 +47,7 @@ const meta_options = [
 
 function CreateAdForAdmin() {
   const navigate = useNavigate();
+  const { user } = store.getState()
   const { admin_ad_id } = useParams();
   const userRole = localStorage.getItem(AppConfig.localRoleKey)
   const [loading, setLoading] = useState(false);
@@ -242,7 +243,7 @@ function CreateAdForAdmin() {
       handleNext();
     } else {
       setLoading(true);
-      const _form = handleSetSubmit(data, event, banners, selectedGender);
+      const _form = handleSetSubmit(data, event, banners, selectedGender, user);
       
       if (!admin_ad_id) {
         apiService

@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
+function handleSetSubmit(data, event, banners, selectedGender, user) {
     const _form = new FormData()
     _form.append("created_for", "admin")
 
@@ -172,25 +172,29 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
     _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
-    _form.append("store_id", 1);
+    _form.append("store_id", user?.data?.selected_store?.id);
     _form.append("vendor_id", 1);
     _form.append("gst_amount", (parseFloat(data?.gst_amount)).toFixed(2) || 0)
     _form.append("remaining_budget", data?.total_budget)
     if (data?.video_duration) {
         _form.append("video_duration", data?.video_duration)
     }
-    
+
     // if (data?.isUpload) {
-        banners?.map((item, index) => {
-            _form.append(`ad_file[${index}]`, item?.primary_key ? item?.primary_key : item?.url)
-        })
-        // data?.ads_img_details?.map((item, index)=>{
-        //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
-        // })
-        _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
-        if (data?.ad_type?.id == 'Video') {
-            _form.append('thumbnail', data.ad_video_thumbnail);
+    banners?.map((item, index) => {
+        if (item?.primary_key) {
+            _form.append(`ad_file[${index}][id]`, item?.primary_key)
+        } else {
+            _form.append(`ad_file[${index}][image]`, item?.url)
         }
+    })
+    // data?.ads_img_details?.map((item, index)=>{
+    //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
+    // })
+    _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
+    if (data?.ad_type?.id == 'Video') {
+        _form.append('thumbnail', data.ad_video_thumbnail);
+    }
     // }
 
     if (data?.ad_type?.id == 'Banners') {
@@ -216,8 +220,8 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         _form.append("view_limit", data?.view_limit);
     }
 
-        _form.append("start_age", data?.min_age);
-        _form.append("end_age", data?.max_age);
+    _form.append("start_age", data?.min_age);
+    _form.append("end_age", data?.max_age);
 
     if (data?.ad_for?.id) {
         _form.append("ads_create_for", data?.ad_for?.id);
@@ -323,7 +327,7 @@ function handleSetSubmit(data, event, banners, selectedGender, imgResolution) {
         }
     }
 
-    
+
     other_platforms?.map((item, index) => {
         if (item?.amount > 0 || item?.action == "call" || item?.action == "chat" || item?.action == 'vote' || (item?.action == "view" && item?.ads_type == "Prepaid")) {
             _form.append(`advertising_platforms[${index}][link]`, item?.link);

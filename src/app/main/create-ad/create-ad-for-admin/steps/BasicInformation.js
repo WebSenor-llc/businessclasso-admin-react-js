@@ -46,6 +46,7 @@ function BasicInformation({
   const [bannerStyles, setBannerStyles] = useState();
   const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
   const [showCropperModal, setShowCropperModal] = useState(false)
+  const [showDeleteAlert, setShowDeleteAlert] = useState(false)
 
   const getAdvertisementType = () => {
     apiService
@@ -104,11 +105,16 @@ function BasicInformation({
   }, [watch("ad_type")]);
 
   const handleChangeAdType = (item) => {
-    setValue("minimum_amount", item?.minimum_amount);
-    setValue("ad_type", item);
-    setValue("banners", []);
-    setBanners([]);
-    getAdRate(item?.id);
+    const is_exist = banners?.some(banner => banner?.primary_key)
+    if (is_exist) {
+      setShowDeleteAlert(true)
+    } else {
+      setValue("minimum_amount", item?.minimum_amount);
+      setValue("ad_type", item);
+      setValue("banners", []);
+      setBanners([]);
+      getAdRate(item?.id);
+    }
   };
 
   const handleFileChange = (e) => {
@@ -239,6 +245,28 @@ function BasicInformation({
         }
       />
 
+      <CommonActionModal
+        open={showDeleteAlert}
+        handleClose={() => setShowDeleteAlert(false)}
+        content={
+          <div>
+            <Typography className="text-center text-lg font-medium">
+              Please delete the previous banners to change the advertisement type.
+            </Typography>
+            <div className="mt-20 flex justify-center">
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onClick={() => setShowDeleteAlert(false)}
+              >
+                OK
+              </Button>
+            </div>
+          </div>
+        }
+      />
+
       <Card className="py-16">
         <CardContent>
           <div className="grid gap-10 lg:grid-cols-2">
@@ -252,7 +280,7 @@ function BasicInformation({
                   onChange={(event, item) => {
                     onChange(item);
                     setValue("ad_for", item);
-                    if(item?.id != 'Customer'){
+                    if (item?.id != 'Customer') {
                       setValue("showBusinessFilters", true)
                     }
                   }}
@@ -278,7 +306,7 @@ function BasicInformation({
                 render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     onChange={(event, item) => {
-                      onChange(item);
+                      // onChange(item);
                       handleChangeAdType(item);
                       getAudience();
                     }}
@@ -329,11 +357,11 @@ function BasicInformation({
                   type="number"
                   variant="outlined"
                   InputProps={{
-                  //  inputProps: {
-                  //    min: 0,
-                  //    inputMode: "numeric",
-                  //  },
-                   onKeyPress: handleKeyPress,
+                    //  inputProps: {
+                    //    min: 0,
+                    //    inputMode: "numeric",
+                    //  },
+                    onKeyPress: handleKeyPress,
                   }}
                   onChange={(e) => {
                     onChange(e.target.value);
@@ -362,7 +390,7 @@ function BasicInformation({
                   InputProps={{
                     // inputProps: {
                     //   min: 0,
-                      // inputMode: "numeric",
+                    // inputMode: "numeric",
                     // },
                     onKeyPress: handleKeyPress,
                   }}
