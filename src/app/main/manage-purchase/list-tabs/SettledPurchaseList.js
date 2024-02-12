@@ -24,6 +24,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "purchase_total",
+        align: "left",
+        disablePadding: false,
+        label: "Paid Total",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "purchase_paid",
         align: "left",
         disablePadding: false,

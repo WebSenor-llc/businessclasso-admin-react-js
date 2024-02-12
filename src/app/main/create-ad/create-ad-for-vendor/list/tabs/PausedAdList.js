@@ -100,6 +100,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "pause_date",
+        align: "left",
+        disablePadding: false,
+        label: "Resume Date",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "action",
         align: "left",
         disablePadding: false,

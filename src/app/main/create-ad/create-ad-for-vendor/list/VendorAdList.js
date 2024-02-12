@@ -113,11 +113,11 @@ function VendorAdList() {
             scrollButtons="auto"
             classes={{ root: "w-full h-64 border-b-1" }}
           >
-            <Tab className="h-64" label="Published Ad" />
-            <Tab className="h-64" label="Draft Ad" />
-            <Tab className="h-64" label="Paused Ad" />
-            <Tab className="h-64" label="Stopped Ad" />
-            <Tab className="h-64" label="Unpublished Ad" />
+            <Tab className="h-64" label="Published" />
+            <Tab className="h-64" label="Draft" />
+            <Tab className="h-64" label="Paused" />
+            <Tab className="h-64" label="Stopped" />
+            <Tab className="h-64" label="Unpublished" />
             {userRole == 'super-admin' && (
               <Tab className="h-64" label="Pending Approval" />
             )}

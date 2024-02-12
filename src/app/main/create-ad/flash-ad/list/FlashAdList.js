@@ -110,10 +110,10 @@ function FlashAdList() {
             scrollButtons="auto"
             classes={{ root: "w-full h-64 border-b-1" }}
           >
-            <Tab className="h-64" label="Published Ad" />
-            <Tab className="h-64" label="Draft Ad" />
-            <Tab className="h-64" label="Paused Ad" />
-            <Tab className="h-64" label="Stopped Ad" />
+            <Tab className="h-64" label="Published" />
+            <Tab className="h-64" label="Draft" />
+            <Tab className="h-64" label="Paused" />
+            <Tab className="h-64" label="Stopped" />
           </Tabs>
           <div className="px-6">
             {tabValue == 0 && (
