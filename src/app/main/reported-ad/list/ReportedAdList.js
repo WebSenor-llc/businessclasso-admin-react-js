@@ -2,22 +2,13 @@ import React, { useState } from "react";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ListTable from "app/shared-components/table/ListTable";
-import { Create } from "@mui/icons-material";
-import {
-  AppBar,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  Toolbar,
-  Typography,
-} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import ViewUnApprovedAd from "../../create-ad/create-ad-for-vendor/list/tabs/ViewUnApprovedAd";
+import { Button } from "@mui/material"
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice";
-import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
-import { useNavigate } from "react-router-dom";
+import { showMessage } from "app/store/fuse/messageSlice"
 
 const cols = [
   {
@@ -32,167 +23,165 @@ const cols = [
     id: "user.name",
     align: "left",
     disablePadding: false,
-    label: "User Name",
+    label: "Reported By",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "comment",
+    id: "type",
     align: "left",
     disablePadding: false,
-    label: "Reason",
+    label: "Reported Type",
     sort: false,
     showInFilter: true,
   },
   {
-    id: "status",
+    id: "created_at",
     align: "left",
     disablePadding: false,
-    label: "Status",
+    label: "Reported On",
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: "action",
-  //   align: "left",
-  //   disablePadding: false,
-  //   label: "Action",
-  //   sort: false,
-  //   isAction: true,
-  //   showInFilter: false,
-  // },
+  {
+    id: "action",
+    align: "left",
+    disablePadding: false,
+    label: "Action",
+    sort: false,
+    isAction: true,
+    showInFilter: false,
+  },
 ];
 
 function ReportedAdList() {
-  const [permission, setPermission] = useState(false);
+  const navigate = useNavigate();
   const [tableData, setTableData] = useState(null);
-  const [openStatusModal, setOpenStatusModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [modalData, setModalData] = useState(null);
-const navigate=useNavigate();
+  const [permission, setPermission] = useState(false);
+  const [refreshTable, setRefreshTable] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [deleteModalData, setDeleteModalData] = useState(null)
+  const [showViewAdModal, setShowViewAdModal] = useState(false)
+  const [viewAdData, setViewAdData] = useState(null)
+
   const checkPermission = (childData) => {
     setPermission(childData);
   };
-
-  function pageEditProps(rowData) {
-    setModalData(rowData);
-    setOpenStatusModal(true);
-  }
 
   const onGetTableData = (childData) => {
     setTableData(childData);
   };
 
-  const handleApproveReport = () => {
-    setLoading(true);
-    const _form = new FormData();
-    _form.append("id", modalData?.id);
-    _form.append("status", "Approved");
+  function handleViewAd(rowData) {
+    setViewAdData(rowData?.ads)
+    setShowViewAdModal(true)
+  }
 
-    apiService
-      .updateReportedAd(_form)
-      .then((res) => {
-        if (res.data.code === 200) {
-          setOpenStatusModal(false);
-          store.dispatch(
-            showMessage({
-              message: "Report Approved Successfully",
-              variant: "success",
-            })
-          );
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      })
-      .finally(() => setLoading(false));
-  };
+  function handleDeleteAd(rowData) {
+    setDeleteModalData(rowData)
+    setShowDeleteModal(true)
+  }
+
+  function handleDeleteSubmit() {
+    setDeleting(true)
+    apiService.deleteReportedAd(deleteModalData?.id).then(res => {
+      if (res?.code == 200) {
+        setRefreshTable(true)
+        setShowDeleteModal(false)
+        store.dispatch(showMessage({ message: res?.message, variant: "success" }))
+      }
+    }).catch(error => console.log(error)).finally(() => setDeleting(false))
+  }
 
   return (
-    <React.Fragment>
-      {/* <Dialog
-        open={openStatusModal}
-        onClose={() => setOpenStatusModal(false)}
-        fullWidth
-        maxWidth="sm"
-      >
-        <AppBar position="static" elevation={1}>
-          <Toolbar className="flex w-full">
-            <Typography variant="subtitle1" color="inherit">
-              Approve Report
-            </Typography>
-          </Toolbar>
-        </AppBar>
+    <FusePageCarded
+      classes={{
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+      }}
+      header={
+        <CommonListHeader
+          title={"Reported Advertisements"}
+          navigateBack={() => { navigate(-1) }}
+          download={true}
+          downloadData={tableData?.data?.data}
+          columns={["ads.campaign_name", "user.name", "type", "comment", "created_at"]}
+          downloadPdf={true}
+        />
+      }
+      content={
+        <div className="px-6">
+          <ListTable
+            propsFilter={true}
+            isCheckbox={false}
+            cols={cols}
+            onGetTableData={onGetTableData}
+            resource={"reported-ads"}
+            actionLength={2}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
+            viewRowData={
+              <React.Fragment>
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
+                  onGetProps={handleViewAd}
+                >
+                  View Details
+                </Button>
+              </React.Fragment>
+            }
+            editRoleAction={
+              <Button
+                size="small"
+                variant="outlined"
+                className="text-white rounded-md  "
+                style={{ background: "#134697" }}
+                onGetProps={handleDeleteAd}
+              >
+                Delete
+              </Button>
+            }
+          />
 
-        <DialogContent classes={{ root: "p-20" }}>
-          <DialogContentText id="alert-dialog-slide-description">
-            Are you sure you want to Approve?
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button
-            className="normal-case whitespace-no-wrap"
-            variant="contained"
-            onClick={() => setOpenStatusModal(false)}
-            color="primary"
-          >
-            Close
-          </Button>
-          <Button
-            onClick={handleApproveReport}
-            className="normal-case whitespace-no-wrap"
-            variant="contained"
-            color="secondary"
-            disabled={loading}
-          >
-            Approve
-          </Button>
-        </DialogActions>
-      </Dialog> */}
+          <ViewUnApprovedAd
+            adData={viewAdData}
+            show={showViewAdModal}
+            setShow={setShowViewAdModal}
+          />
 
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-          <React.Fragment>
-            <CommonListHeader 
-              title={"Reported Advertisements"} 
-              navigateBack={() => { navigate(-1) }}
-              download={true}
-              downloadData={tableData?.data?.data}
-              columns={["ads.campaign_name", "user.name", "comment", "status"]}
-              downloadPdf={true}
+          {showDeleteModal && (
+            <CommonActionModal
+              open={showDeleteModal}
+              title="Delete Confirmation"
+              content="Are you sure you want to delete this report?"
+              actions={
+                <React.Fragment>
+                  <Button
+                    size="small"
+                    onClick={() => setShowDeleteModal(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
+                    disabled={Boolean(deleting)}
+                    onClick={handleDeleteSubmit}
+                  >
+                    {deleting ? "Please wait" : "Yes"}
+                  </Button>
+                </React.Fragment>
+              }
             />
-          </React.Fragment>
-        }
-        content={
-          loading ? (
-            <FuseLoading />
-          ) : (
-            <div className="px-6">
-              <ListTable
-                propsFilter={true}
-                isCheckbox={false}
-                cols={cols}
-                onGetTableData={onGetTableData}
-                resource={"reported-ads"}
-                editRoleAction={
-                  <Create
-                    id="edit"
-                    className="cursor-pointer text-gray-800"
-                    onGetProps={pageEditProps}
-                  />
-                }
-                actionLength={2}
-              />
-            </div>
-          )
-        }
-      />
-    </React.Fragment>
+          )}
+        </div>
+      }
+    />
   );
 }
 

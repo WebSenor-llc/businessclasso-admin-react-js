@@ -2246,6 +2246,19 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  deleteReportedAd = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('reported-ads-delete/' + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    })
+  }
+
   updateMasterCashback = (id, form) => {
     return new Promise((resolve, reject) => {
       http.post('cashback/' + id, form).then((response) => {

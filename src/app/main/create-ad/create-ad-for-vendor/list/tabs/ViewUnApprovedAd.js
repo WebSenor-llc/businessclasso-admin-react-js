@@ -43,7 +43,9 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
                         </div>
                     </div>
 
-                    <Typography className="font-semibold mt-10">Other Platforms</Typography>
+                    {adData?.other_advertising_platforms?.length > 0 && (
+                        <Typography className="font-semibold mt-10">Other Platforms</Typography>
+                    )}
                     <ul className="mt-10 grid gap-10">
                         {adData?.other_advertising_platforms?.map((item, index) => {
                             return (item?.action_type != "call" && item?.action_type != "chat" && item?.action_type != "share" && item?.action_type != "view") && (
