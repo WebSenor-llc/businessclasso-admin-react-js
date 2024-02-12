@@ -1,6 +1,7 @@
 import { Paper, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import clsx from "clsx"
 
 const container = {
   show: {
@@ -21,28 +22,28 @@ function DashboardStatistics({ dashboardData }) {
   return (
     dashboardData && (
       <div className="px-24 pb-24">
-         <Typography variant="h5" className="mb-10">
-            Statistics
-          </Typography>
+        <Typography variant="h5" className="mb-10">
+          Statistics
+        </Typography>
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  w-full min-w-0 "
           variants={container}
           initial="hidden"
           animate="show"
         >
-         
+
           {dashboardData?.top?.map((item, index) => {
             return (
               <motion.div variants={animate} initial="hidden" animate="show">
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className={`cursor-pointer flex flex-col bg-primary-new  ${item.herf!==null&&"hover:border"} border-2 hover-border flex-auto shadow rounded-md py-8 overflow-hidden`}
+                  className={`cursor-pointer flex flex-col bg-primary-new  ${item.herf !== null && "hover:border"} border-2 hover-border flex-auto shadow rounded-md py-8 overflow-hidden`}
                 >
                   <div className="text-center">
                     <Typography
                       className={`text-4xl  font-medium text-icon-secondary-new`}
-                      
+
                     >
                       {item?.value}
                     </Typography>
@@ -66,8 +67,8 @@ function DashboardStatistics({ dashboardData }) {
               </motion.div>
             );
           })}
-        
-         
+
+
         </motion.div>
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-4  w-full min-w-0"
@@ -76,19 +77,23 @@ function DashboardStatistics({ dashboardData }) {
           animate="show"
         >
           {dashboardData?.middle?.map((item, index) => {
+            const small_font = item?.title == "Total Monthly Turn Over" || item?.title == "Total Monthly Income"
+
             return (
               <motion.div variants={animate} initial="hidden" animate="show">
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className={`cursor-pointer flex flex-col bg-primary-new flex-auto   ${item.herf!==null&&"hover:border"} hover-border  border-2 py-8 shadow rounded-md overflow-hidden`}
+                  className={`h-full cursor-pointer flex flex-col bg-primary-new flex-auto   ${item.herf !== null && "hover:border"} hover-border  border-2 py-8 shadow rounded-md overflow-hidden`}
                 >
-                  <div className="text-center ">
+                  <div className="text-center flex flex-col justify-center h-full">
                     <Typography
-                      className="text-4xl  font-medium text-icon-secondary-new"
-                      
+                      className={clsx(
+                        "font-medium text-icon-secondary-new",
+                        small_font ? "text-xl" : "text-4xl"
+                      )}
                     >
-                      {Number(item?.value).toFixed(2)}
+                      {item?.value}
                     </Typography>
                     <Typography className="text-md font-600 tracking-tight  text-primary-new">
                       {item?.title}
@@ -109,7 +114,7 @@ function DashboardStatistics({ dashboardData }) {
                 </Paper>
               </motion.div>
             );
-          })}  
+          })}
         </motion.div>
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4  w-full min-w-0"
@@ -117,18 +122,18 @@ function DashboardStatistics({ dashboardData }) {
           initial="hidden"
           animate="show"
         >
-           {dashboardData?.last?.map((item, index) => {
+          {dashboardData?.last?.map((item, index) => {
             return (
               <motion.div variants={animate} initial="hidden" animate="show">
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className={`cursor-pointer flex flex-col bg-primary-new  after:flex-auto ${item.herf!==null&&"hover:border"} hover-border border-2 py-8 shadow rounded-md overflow-hidden`}
+                  className={`cursor-pointer flex flex-col bg-primary-new  after:flex-auto ${item.herf !== null && "hover:border"} hover-border border-2 py-8 shadow rounded-md overflow-hidden`}
                 >
                   <div className="text-center ">
                     <Typography
                       className="text-4xl font-medium text-icon-secondary-new"
-                      
+
                     >
                       {item?.value}
                     </Typography>
