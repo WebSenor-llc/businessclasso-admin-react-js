@@ -44,6 +44,7 @@ function BasicInformation({
   const [bannerStyles, setBannerStyles] = useState();
   const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
   const [showCropperModal, setShowCropperModal] = useState(false)
+  const [showDeleteAlert, setShowDeleteAlert] = useState(false)
 
   const searchStores = (searchedText) => {
     if (!searchedText) {

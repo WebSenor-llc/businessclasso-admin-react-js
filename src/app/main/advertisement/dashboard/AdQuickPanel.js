@@ -1,7 +1,7 @@
 import FuseNoDataFound from '@fuse/core/FuseNoDataFound/FuseNoDataFound';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Paper, Typography, Card, CardContent, Tooltip } from '@mui/material';
+import { Typography, Card, CardContent, Tooltip } from '@mui/material';
 import { adv_dashboard_options } from './adv_dashboard_options';
 
 const container = {

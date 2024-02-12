@@ -15,14 +15,14 @@ export const adv_dashboard_options = [
         icon: <AddCircleOutlineIcon sx={{ fontSize: 30 }} />
     },
     {
-        title: "Advertisements",
-        path: '/apps/advertisement/list',
+        title: "Admin Advertisements",
+        path: '/apps/advertisement/admin/list',
         icon: <CampaignIcon sx={{ fontSize: 30 }} />
     },
     {
-        title: "Advertisement History",
-        path: '/apps/ad-history/list',
-        icon: <HistoryIcon sx={{ fontSize: 30 }} />
+        title: "Partner Advertisements",
+        path: '/apps/advertisement/partner/list',
+        icon: <CampaignIcon sx={{ fontSize: 30 }} />
     },
     {
         title: "Requested Ads Design",
