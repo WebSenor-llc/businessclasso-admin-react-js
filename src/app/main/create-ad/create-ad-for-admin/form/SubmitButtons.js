@@ -12,13 +12,15 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
         ];
         const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
         const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
+        
         let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
         temp?.forEach(item => {
             total_budget += item?.amount ? Number(item?.amount) : 0
         })
+
         const total_amount = total_budget + postpaid_amount + share_amount
         setTotal(total_amount)
-    }, [watch("action_one"), watch("action_two"), watch("action_three"), watch("view_ad.amount"), watch("share_ad.amount"), watch("total_budget")])
+    }, [watch("action_one.qty"), watch("action_two.qty"), watch("action_three.qty"), watch("view_ad.amount"), watch("share_ad.amount"), watch("total_budget")])
 
     return (
         <div className="grid sm:grid-cols-2">

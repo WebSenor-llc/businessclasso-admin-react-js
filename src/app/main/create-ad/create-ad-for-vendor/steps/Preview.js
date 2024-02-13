@@ -31,7 +31,7 @@ function Preview({ watch, setValue }) {
     temp?.forEach(item => {
       total_budget += item?.amount ? Number(item?.amount) : 0
     })
-    setValue("total_budget", total_budget)
+    // setValue("total_budget", total_budget)
 
     const sub_total = total_budget + postpaid_amount + share_amount
     setSubTotal(sub_total)
