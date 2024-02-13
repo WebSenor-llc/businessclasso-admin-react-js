@@ -75,7 +75,7 @@ function Layout2(props) {
         </main>
       </div>
 
-      {/* {config.rightSidePanel.display && <RightSideLayout2 />} */}
+      {config.rightSidePanel.display && <RightSideLayout2 />}
       <FuseMessage />
     </Root>
   );

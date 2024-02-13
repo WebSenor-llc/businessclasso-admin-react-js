@@ -67,7 +67,7 @@ function ToolbarLayout2(props) {
 
             {/* <QuickPanelToggleButton /> */}
 
-            {/* <NotificationPanelToggleButton /> */}
+            <NotificationPanelToggleButton />
 
             <SettingsPanel />
 

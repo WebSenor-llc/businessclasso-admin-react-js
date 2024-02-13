@@ -1,0 +1,126 @@
+import ListTable from "app/shared-components/table/ListTable";
+import { useEffect, useState } from "react";
+
+const cols = [
+    {
+        id: "campaign_name",
+        align: "left",
+        disablePadding: false,
+        label: "Capaign Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "images[0]image_src",
+        align: "lef",
+        disablePadding: false,
+        label: "Banner",
+        vendorStore: true,
+        sort: false,
+        showInFilter: true,
+        isImageSrc: true,
+    },
+    {
+        id: "user.name",
+        align: "lef",
+        disablePadding: false,
+        label: "Created By",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "total_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Prepaid Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "remaining_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Prepaid Remaining Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "postpaid_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Postpaid Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "postpaid_remaining_budget",
+        align: "left",
+        disablePadding: false,
+        label: "Postpaid Remaining Budget",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "total_viewers",
+        align: "left",
+        disablePadding: false,
+        label: "Number Of Views",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "ads_total_view",
+        align: "left",
+        disablePadding: false,
+        label: "Total Visitors",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "ad_type",
+        align: "left",
+        disablePadding: false,
+        label: "Ad Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Date",
+        sort: false,
+        showInFilter: true,
+    },
+];
+
+function AdminReportedAd({ setDownloadData, setColumns }) {
+    const [tableData, setTableData] = useState(null);
+    const [permission, setPermission] = useState(false);
+    
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
+
+    const onGetTableData = (childData) => {
+        setTableData(childData);
+        setDownloadData(childData);
+    };
+
+    useEffect(()=>{
+        setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, [])
+
+    return (
+        <ListTable
+            propsFilter={true}
+            isCheckbox={false}
+            cols={cols}
+            onGetTableData={onGetTableData}
+            resource={"advertisement?status=Pause-Temporarily&created_for=admin"}
+            actionLength={2}
+        />
+    )
+}
+
+export default AdminReportedAd

@@ -18,7 +18,7 @@ function NotificationPanelToggleButton(props) {
       onClick={(ev) => dispatch(toggleNotificationPanel())}
       size="large"
     >
-      <Badge color="secondary" variant="dot" invisible={notifications.length === 0}>
+      <Badge color="secondary" variant="dot">
         {props.children}
       </Badge>
     </IconButton>

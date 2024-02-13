@@ -14,6 +14,7 @@ import StoppedAdList from "./tabs/StoppedAdList";
 import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import UnapprovedAdList from "./tabs/UnapprovedAdList";
 import AppConfig from "src/utils/appConfig";
+import AdminReportedAd from "./tabs/AdminReportedAd";
 
 function AdminAdList() {
   const navigate = useNavigate();
@@ -119,6 +120,9 @@ function AdminAdList() {
             {userRole == 'super-admin' && (
               <Tab className="h-64" label="Pending Approval" />
             )}
+            {userRole == 'super-admin' && (
+              <Tab className="h-64" label="Reported Ad" />
+            )}
           </Tabs>
           <div className="px-6">
             {tabValue == 0 && (
@@ -160,6 +164,13 @@ function AdminAdList() {
 
             {tabValue == 5 && (
               <UnapprovedAdList />
+            )}
+
+            {tabValue == 6 && (
+              <AdminReportedAd
+                setDownloadData={setTableData}
+                setColumns={setColumns}
+              />
             )}
           </div>
         </div>

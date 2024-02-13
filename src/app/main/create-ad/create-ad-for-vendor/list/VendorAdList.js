@@ -15,6 +15,7 @@ import StoppedAdList from "./tabs/StoppedAdList";
 import { useSelector } from "react-redux";
 import AppConfig from "src/utils/appConfig";
 import UnApprovedAdList from "./tabs/UnApprovedAdList";
+import VendorReportedAd from "./tabs/VendorReportedAd";
 
 function VendorAdList() {
   const navigate = useNavigate();
@@ -121,6 +122,9 @@ function VendorAdList() {
             {userRole == 'super-admin' && (
               <Tab className="h-64" label="Pending Approval" />
             )}
+            {userRole == 'super-admin' && (
+              <Tab className="h-64" label="Reported Ad" />
+            )}
           </Tabs>
 
           <div className="px-6">
@@ -163,6 +167,13 @@ function VendorAdList() {
 
             {tabValue == 5 && (
               <UnApprovedAdList />
+            )}
+
+            {tabValue == 6 && (
+              <VendorReportedAd
+                setDownloadData={setTableData}
+                setColumns={setColumns}
+              />
             )}
           </div>
         </div>

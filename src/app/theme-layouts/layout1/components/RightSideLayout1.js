@@ -6,9 +6,9 @@ import NotificationPanel from '../../shared-components/notificationPanel/Notific
 function RightSideLayout1(props) {
   return (
     <>
-      <ChatPanel />
+      {/* <ChatPanel />
 
-      <QuickPanel />
+      <QuickPanel /> */}
 
       <NotificationPanel />
     </>
