@@ -21,7 +21,7 @@ function TerminateContent({ control, errors }) {
                     <TextField
                         {...field}
                         className="w-full"
-                        label="Reason"
+                        label="Enter Reason"
                         type="text"
                         variant="outlined"
                         error={Boolean(errors?.reason?.message)}

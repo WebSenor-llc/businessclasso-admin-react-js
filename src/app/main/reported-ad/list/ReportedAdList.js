@@ -5,10 +5,8 @@ import ListTable from "app/shared-components/table/ListTable";
 import { useNavigate } from "react-router-dom";
 import ViewUnApprovedAd from "../../create-ad/create-ad-for-vendor/list/tabs/ViewUnApprovedAd";
 import { Button } from "@mui/material"
-import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import apiService from "src/app/services/apiService/apiService";
-import store from "app/store/index";
-import { showMessage } from "app/store/fuse/messageSlice"
+import DeleteReport from "./dialogs/DeleteReport";
+import PauseAndDelete from "./dialogs/PauseAndDelete";
 
 const cols = [
   {
@@ -36,6 +34,14 @@ const cols = [
     showInFilter: true,
   },
   {
+    id: "comment",
+    align: "left",
+    disablePadding: false,
+    label: "Comment",
+    sort: false,
+    showInFilter: true,
+  },
+  {
     id: "created_at",
     align: "left",
     disablePadding: false,
@@ -59,11 +65,10 @@ function ReportedAdList() {
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
   const [refreshTable, setRefreshTable] = useState(false)
-  const [deleting, setDeleting] = useState(false)
   const [showDeleteModal, setShowDeleteModal] = useState(false)
-  const [deleteModalData, setDeleteModalData] = useState(null)
   const [showViewAdModal, setShowViewAdModal] = useState(false)
-  const [viewAdData, setViewAdData] = useState(null)
+  const [showPauseModal, setShowPauseModal] = useState(false)
+  const [modalData, setModalData] = useState(null)
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -74,24 +79,23 @@ function ReportedAdList() {
   };
 
   function handleViewAd(rowData) {
-    setViewAdData(rowData?.ads)
+    setModalData(rowData?.ads)
     setShowViewAdModal(true)
   }
 
-  function handleDeleteAd(rowData) {
-    setDeleteModalData(rowData)
+  function handleDeleteReport(rowData) {
+    setModalData(rowData)
     setShowDeleteModal(true)
   }
 
-  function handleDeleteSubmit() {
-    setDeleting(true)
-    apiService.deleteReportedAd(deleteModalData?.id).then(res => {
-      if (res?.code == 200) {
-        setRefreshTable(true)
-        setShowDeleteModal(false)
-        store.dispatch(showMessage({ message: res?.message, variant: "success" }))
-      }
-    }).catch(error => console.log(error)).finally(() => setDeleting(false))
+  function handlePauseAd(rowData) {
+    setModalData({ ...rowData, modalAction: "pause" })
+    setShowPauseModal(true)
+  }
+
+  function handleStopAd(rowData) {
+    setModalData({ ...rowData, modalAction: "stop" })
+    setShowPauseModal(true)
   }
 
   return (
@@ -122,17 +126,38 @@ function ReportedAdList() {
             actionLength={2}
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
+            viewAdAnalytics={
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={handleViewAd}
+              >
+                View Details
+              </Button>
+            }
             viewRowData={
               <React.Fragment>
                 <Button
                   size="small"
                   color="secondary"
                   variant="contained"
-                  onGetProps={handleViewAd}
+                  onGetProps={handlePauseAd}
                 >
-                  View Details
+                  Temporarily Pause
                 </Button>
               </React.Fragment>
+            }
+            deleteRowDataAction={
+              <Button
+                size="small"
+                variant="outlined"
+                className="text-white rounded-md  "
+                style={{ background: "#134697" }}
+                onGetProps={handleStopAd}
+              >
+                Stop Ad
+              </Button>
             }
             editRoleAction={
               <Button
@@ -140,43 +165,34 @@ function ReportedAdList() {
                 variant="outlined"
                 className="text-white rounded-md  "
                 style={{ background: "#134697" }}
-                onGetProps={handleDeleteAd}
+                onGetProps={handleDeleteReport}
               >
-                Delete
+                Delete Report
               </Button>
             }
           />
 
           <ViewUnApprovedAd
-            adData={viewAdData}
+            adData={modalData}
             show={showViewAdModal}
             setShow={setShowViewAdModal}
           />
 
           {showDeleteModal && (
-            <CommonActionModal
-              open={showDeleteModal}
-              title="Delete Confirmation"
-              content="Are you sure you want to delete this report?"
-              actions={
-                <React.Fragment>
-                  <Button
-                    size="small"
-                    onClick={() => setShowDeleteModal(false)}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    disabled={Boolean(deleting)}
-                    onClick={handleDeleteSubmit}
-                  >
-                    {deleting ? "Please wait" : "Yes"}
-                  </Button>
-                </React.Fragment>
-              }
+            <DeleteReport
+              modalData={modalData}
+              showDeleteModal={showDeleteModal}
+              setRefreshTable={setRefreshTable}
+              setShowDeleteModal={setShowDeleteModal}
+            />
+          )}
+
+          {showPauseModal && (
+            <PauseAndDelete
+              modalData={modalData}
+              showPauseModal={showPauseModal}
+              setRefreshTable={setRefreshTable}
+              setShowPauseModal={setShowPauseModal}
             />
           )}
         </div>
