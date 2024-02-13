@@ -14,6 +14,17 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         }
     };
 
+    function handleChange(value) {
+        getActionOneRate(value)
+        setValue("action_one.qty", "")
+        setValue("action_one.amount", "")
+        setValue("action_one.link", "")
+        setValue("action_one.link_two", "")
+        setValue("action_one.customer_commission", "")
+        setLinkError(null)
+        setValue("link_one_error", false)
+    }
+
     function handleReset() {
         setValue("action_one.type", '')
         setValue("action_one.qty", "")
@@ -21,6 +32,8 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
         setValue("action_one.link", "")
         setValue("action_one.link_two", "")
         setValue("action_one.customer_commission", "")
+        setLinkError(null)
+        setValue("link_one_error", false)
     }
 
     function handleLinkChange(value) {
@@ -67,7 +80,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                         aria-labelledby="demo-radio-buttons-group-label"
                         name="radio-buttons-group"
                         className="grid grid-cols-2"
-                        onChange={(e) => getActionOneRate(e.target.value)}
+                        onChange={(e) => handleChange(e.target.value)}
                         value={watch("action_one.type")}
                     >
 

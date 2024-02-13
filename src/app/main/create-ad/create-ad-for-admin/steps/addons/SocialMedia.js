@@ -1,7 +1,7 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
 import { Controller } from "react-hook-form";
-import { facebook_link_reg, instagram_link_reg, linkedin_link_reg, twitter_link_reg } from 'src/utils/regex';
+import { bc_facebook_reg, bc_instagram_reg, bc_linkedin_reg, bc_twitter_reg, facebook_link_reg, instagram_link_reg, linkedin_link_reg, twitter_link_reg } from 'src/utils/regex';
 import { useState } from 'react';
 import AppConfig from 'src/utils/appConfig';
 
@@ -15,6 +15,26 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             event.preventDefault();
         }
     };
+
+    function handleActionTwoChange(value) {
+        getActionTwoRate(value)
+        setValue("action_two.qty", "")
+        setValue("action_two.amount", "")
+        setValue("action_two.link", "")
+        setValue("action_two.customer_commission", "")
+        setLinkTwoError(null)
+        setValue("link_two_error", false)
+    }
+
+    function handleActionThreeChange(value) {
+        getActionThreeRate(value)
+        setValue("action_three.qty", "")
+        setValue("action_three.amount", "")
+        setValue("action_three.link", "")
+        setValue("action_three.customer_commission", "")
+        setLinkThreeError(null)
+        setValue("link_three_error", false)
+    }
 
     function handleReset(type) {
         setValue(`action_${type}.type`, '')
@@ -31,10 +51,10 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             setLinkTwoError(null)
             setValue("link_two_error", false)
         } else if (type == 'follow_twitter') {
-            if (!twitter_link_reg.test(value)) {
-                setLinkTwoError("Input should always start with 'https://twitter.com/'")
+            if (!value?.startsWith(twitter_link_reg)) {
+                setLinkTwoError(`Input should always start with ${twitter_link_reg}`)
                 setValue("link_two_error", true)
-            } else if (value?.toLowerCase()?.includes("https://twitter.com/business_Classo") && userRole != 'super-admin') {
+            } else if (value?.toLowerCase() == bc_twitter_reg?.toLowerCase() && userRole != 'super-admin') {
                 setLinkTwoError("This is a registered title. You can't use it.")
                 setValue("link_two_error", true)
             } else {
@@ -42,10 +62,10 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                 setValue("link_two_error", false)
             }
         } else if (type == "linkedin") {
-            if (!linkedin_link_reg.test(value)) {
-                setLinkTwoError("Input should always start with 'https://in.linkedin.com/'")
+            if (!value?.startsWith(linkedin_link_reg)) {
+                setLinkTwoError(`Input should always start with ${linkedin_link_reg}`)
                 setValue("link_two_error", true)
-            } else if (value?.toLowerCase()?.includes("https://www.linkedin.com/company/101124123/admin/feed/posts/") && userRole != 'super-admin') {
+            } else if (value?.toLowerCase() == bc_linkedin_reg?.toLowerCase() && userRole != 'super-admin') {
                 setLinkTwoError("This is a registered title. You can't use it.")
                 setValue("link_two_error", true)
             } else {
@@ -61,10 +81,10 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             setLinkThreeError(null)
             setValue("link_three_error", false)
         } else if (type == 'follow_insta') {
-            if (!instagram_link_reg.test(value)) {
-                setLinkThreeError("Input should always start with 'https://www.instagram.com/'")
+            if (!value?.startsWith(instagram_link_reg)) {
+                setLinkThreeError(`Input should always start with ${instagram_link_reg}`)
                 setValue("link_three_error", true)
-            } else if (value?.toLowerCase()?.includes("https://www.instagram.com/businessclasso/") && userRole != 'super-admin') {
+            } else if (value?.toLowerCase() == bc_instagram_reg?.toLowerCase() && userRole != 'super-admin') {
                 setLinkThreeError("This is a registered title. You can't use it.")
                 setValue("link_three_error", true)
             } else {
@@ -72,10 +92,10 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                 setValue("link_three_error", false)
             }
         } else if (type == "follow_fb") {
-            if (!facebook_link_reg.test(value)) {
-                setLinkThreeError("Input should always start with 'https://www.facebook.com/'")
+            if (!value?.startsWith(facebook_link_reg)) {
+                setLinkThreeError(`Input should always start with ${facebook_link_reg}`)
                 setValue("link_three_error", true)
-            } else if (value?.toLowerCase()?.includes('https://www.facebook.com/people/Business-Classo/61554423405576/') && userRole != 'super-admin') {
+            } else if (value?.toLowerCase() == bc_facebook_reg?.toLowerCase() && userRole != 'super-admin') {
                 setLinkThreeError("This is a registered title. You can't use it.")
                 setValue("link_three_error", true)
             } else {
@@ -100,7 +120,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                         aria-labelledby="demo-radio-buttons-group-label"
                         name="radio-buttons-group"
                         className="grid grid-cols-2 w-3/4"
-                        onChange={(e) => getActionTwoRate(e.target.value)}
+                        onChange={(e) => handleActionTwoChange(e.target.value)}
                         value={watch("action_two.type") !== undefined ? watch("action_two.type") : ""}
                     >
                         <FormControlLabel
@@ -130,7 +150,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                 <FormControl className="flex " style={{ flexDirection: "inherit" }}>
                     <RadioGroup
                         className="grid grid-cols-2 w-3/4"
-                        onChange={(e) => getActionThreeRate(e.target.value)}
+                        onChange={(e) => handleActionThreeChange(e.target.value)}
                         value={watch("action_three.type") !== undefined ? watch("action_three.type") : ""}
                     >
                         <FormControlLabel

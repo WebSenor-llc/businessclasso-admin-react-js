@@ -11,12 +11,16 @@ export const youtube_link_reg = /^https?:\/\/(?:www\.)?(?:youtube\.com\/(?:[^\/\
 
 export const ios_link_reg = /^https:\/\/apps\.apple\.com\//i
 
-export const twitter_link_reg = /http(?:s)?:\/\/(?:www\.)?twitter\.com\/([a-zA-Z0-9_]+)/
+export const twitter_link_reg = "https://twitter.com/"
+export const bc_twitter_reg = "https://twitter.com/business_Classo"
 
-export const linkedin_link_reg = /^https?:\/\/(www\.)?linkedin\.com\/.*$/
+export const linkedin_link_reg = "https://in.linkedin.com/"
+export const bc_linkedin_reg = ""
 
-export const instagram_link_reg = /^https?:\/\/(www\.)?instagram\.com\/.*$/
+export const instagram_link_reg = "https://www.instagram.com/"
+export const bc_instagram_reg = "https://www.instagram.com/businessclasso/"
 
-export const facebook_link_reg = /^https?:\/\/(www\.)?facebook\.com\/.*$/
+export const facebook_link_reg = "https://www.facebook.com/"
+export const bc_facebook_reg = "https://www.facebook.com/people/Business-Classo/61554423405576/"
 
 export const valid_link = /^(http:\/\/www\.|https:\/\/www\.|www\.)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,5}(:[0-9]{1,5})?(\/.*)?$/;
