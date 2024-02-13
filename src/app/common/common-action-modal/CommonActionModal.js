@@ -21,7 +21,8 @@ function CommonActionModal(props) {
       aria-labelledby="responsive-dialog-title"
       PaperProps={{
         style: {
-          minWidth: "40%",
+          minWidth: props?.minWidth ? props?.minWidth : "40%",
+          height: props?.height ? props?.height : 'auto'
         },
       }}
     >
