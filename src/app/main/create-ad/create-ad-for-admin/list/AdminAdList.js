@@ -121,7 +121,7 @@ function AdminAdList() {
               <Tab className="h-64" label="Pending Approval" />
             )}
             {userRole == 'super-admin' && (
-              <Tab className="h-64" label="Reported Ad" />
+              <Tab className="h-64" label="Paused By Admin" />
             )}
           </Tabs>
           <div className="px-6">

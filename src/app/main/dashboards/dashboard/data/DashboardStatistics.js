@@ -26,7 +26,7 @@ function DashboardStatistics({ dashboardData }) {
           Statistics
         </Typography>
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  w-full min-w-0 "
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 w-full min-w-0 "
           variants={container}
           initial="hidden"
           animate="show"
@@ -38,7 +38,7 @@ function DashboardStatistics({ dashboardData }) {
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className={`cursor-pointer flex flex-col bg-primary-new  ${item.herf !== null && "hover:border"} border-2 hover-border flex-auto shadow rounded-md py-8 overflow-hidden`}
+                  className={`cursor-pointer flex flex-col bg-primary-new flex-auto shadow rounded-md py-8 overflow-hidden`}
                 >
                   <div className="text-center">
                     <Typography
@@ -70,8 +70,9 @@ function DashboardStatistics({ dashboardData }) {
 
 
         </motion.div>
+      
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-4  w-full min-w-0"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-10 w-full min-w-0"
           variants={container}
           initial="hidden"
           animate="show"
@@ -84,13 +85,13 @@ function DashboardStatistics({ dashboardData }) {
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className={`h-full cursor-pointer flex flex-col bg-primary-new flex-auto   ${item.herf !== null && "hover:border"} hover-border  border-2 py-8 shadow rounded-md overflow-hidden`}
+                  className={`h-full cursor-pointer flex flex-col bg-primary-new flex-auto py-8 shadow rounded-md overflow-hidden`}
                 >
-                  <div className="text-center flex flex-col justify-center h-full">
+                  <div className="text-center flex flex-col h-full">
                     <Typography
                       className={clsx(
-                        "font-medium text-icon-secondary-new",
-                        small_font ? "text-xl" : "text-4xl"
+                        "font-medium text-icon-secondary-new text-3xl",
+                        // small_font ? "text-xl" : "text-4xl"
                       )}
                     >
                       {item?.value}
@@ -116,8 +117,9 @@ function DashboardStatistics({ dashboardData }) {
             );
           })}
         </motion.div>
+      
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4  w-full min-w-0"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mt-10 w-full min-w-0"
           variants={container}
           initial="hidden"
           animate="show"
@@ -128,7 +130,7 @@ function DashboardStatistics({ dashboardData }) {
                 <Paper
                   key={index}
                   onClick={() => navigate(item?.herf)}
-                  className={`cursor-pointer flex flex-col bg-primary-new  after:flex-auto ${item.herf !== null && "hover:border"} hover-border border-2 py-8 shadow rounded-md overflow-hidden`}
+                  className={`cursor-pointer flex flex-col bg-primary-new  after:flex-auto py-8 shadow rounded-md overflow-hidden`}
                 >
                   <div className="text-center ">
                     <Typography
