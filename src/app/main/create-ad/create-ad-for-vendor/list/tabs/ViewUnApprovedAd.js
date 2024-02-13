@@ -54,7 +54,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
                             <Typography className="font-medium">Postpaid Budget: {adData?.postpaid_budget ? (parseFloat(adData?.postpaid_budget))?.toFixed(2) : 0}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
-                            <Typography className="font-medium">Created By: {adData?.store?.business_name}</Typography>
+                            <Typography className="font-medium">Created By: {adData?.store?.business_name ? adData?.store?.business_name : adData?.user?.name}</Typography>
                             <Typography className="font-medium">Created On: {dayjs(adData?.create_at).format("DD MM YYYY HH:mm A")}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">

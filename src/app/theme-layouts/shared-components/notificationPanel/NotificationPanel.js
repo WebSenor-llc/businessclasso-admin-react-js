@@ -18,7 +18,7 @@ import FuseLoading from '@fuse/core/FuseLoading';
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
   '& .MuiDrawer-paper': {
     backgroundColor: theme.palette.background.default,
-    width: 320,
+    width: 400,
   },
 }));
 
