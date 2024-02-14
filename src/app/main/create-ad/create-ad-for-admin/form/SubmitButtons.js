@@ -12,7 +12,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
         ];
         const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
         const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
-        
+
         let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
         temp?.forEach(item => {
             total_budget += item?.amount ? Number(item?.amount) : 0

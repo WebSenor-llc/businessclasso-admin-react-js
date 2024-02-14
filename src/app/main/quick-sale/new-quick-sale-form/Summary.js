@@ -16,7 +16,7 @@ function Summary({ watch, user, errors, control }) {
                     </div>
                     <div className="flex items-center justify-between gap-10 mt-10">
                         <Typography className="font-semibold">
-                            Received Amount
+                            Received Amount (editable)
                         </Typography>
                         <Controller
                             name="payable_amount"

@@ -322,7 +322,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
-                                        label={"Search " + itemType}
+                                        label={itemType == "Service" ? "Search Service" : "Product/Scan Barcode"}
                                         fullWidth
                                         autoFocus
                                         error={!!errors?.product?.label}

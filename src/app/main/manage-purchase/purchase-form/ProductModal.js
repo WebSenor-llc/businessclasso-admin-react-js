@@ -315,7 +315,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            label={"Product"}
+                                            label={"Product/Scan Barcode"}
                                             errors={Boolean(errors?.product_id)}
                                             helperText={errors?.product_id?.id?.message}
                                             autoFocus

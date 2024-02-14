@@ -167,7 +167,7 @@ function ReportedAdList() {
                 style={{ background: "#134697" }}
                 onGetProps={handleDeleteReport}
               >
-                Delete Report
+                Continue
               </Button>
             }
           />
