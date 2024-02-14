@@ -6,6 +6,7 @@ import FuseLoading from "@fuse/core/FuseLoading"
 import dayjs from "dayjs"
 import store from "app/store/index"
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import formattedTitle from "src/utils/formattedTitle"
 
 function AdvertisementDetail() {
     const { id } = useParams()

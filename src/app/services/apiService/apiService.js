@@ -2261,11 +2261,26 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getNotificationList = () => {
     return new Promise((resolve, reject) => {
-      http.get('notifications').then((response) => {
+      http.get('get-notifications').then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else {
           store.dispatch(showMessage({ message: response.message, variant: 'error' }));
+          reject(response);
+        }
+      });
+    })
+  }
+
+  readNotificationById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.post('read-notifications/' + id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
           reject(response);
         }
       });

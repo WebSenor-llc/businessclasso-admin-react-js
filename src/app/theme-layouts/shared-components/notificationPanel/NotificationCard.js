@@ -1,25 +1,42 @@
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
-import formatDistanceToNow from 'date-fns/formatDistanceToNow';
 import dayjs from 'dayjs';
+import store from 'app/store/index';
+import apiService from 'src/app/services/apiService/apiService';
+import { useState } from 'react';
+import { setUser } from 'app/store/userSlice';
 
 function NotificationCard(props) {
-  const { item, className } = props;
+  const { user } = store.getState()
+  const { item, className, notifications, setNotifications } = props;
   const variant = item?.variant || '';
+  const [unreading, setUnreading] = useState(false)
 
-  const handleClose = (ev) => {
-    ev.preventDefault();
-    ev.stopPropagation();
-
-    if (props.onClose) {
-      props.onClose(item.id);
-    }
-  };
+  function handleUnreadNotification(id) {
+    setUnreading(true)
+    apiService.readNotificationById(id).then(res => {
+      if (res?.code == 200) {
+        const updatedNotifications = notifications?.map(elem => {
+          if (elem?.id == id) {
+            return {
+              ...elem,
+              read_at: Math.random() * 123
+            }
+          }
+          return elem
+        })
+        const tempUser = { ...user }
+        tempUser.notificationCounts -= 1
+        store.dispatch(setUser(tempUser))
+        setNotifications(updatedNotifications)
+      }
+    }).catch(error => console.log(error)).finally(() => setUnreading(false))
+  }
 
   return (
     <Card
@@ -47,13 +64,11 @@ function NotificationCard(props) {
         </Box>
       )}
 
-      {/* {item?.image && ( */}
       <img
         className="shrink-0 w-32 h-32 mr-12 rounded-full overflow-hidden object-cover object-center"
         src={"assets/images/logo/Logo.png"}
         alt="Notification"
       />
-      {/* )} */}
 
       <div className="flex flex-col flex-auto">
         {item?.data?.title && <Typography className="font-semibold line-clamp-1">{item?.data?.title}</Typography>}
@@ -69,9 +84,22 @@ function NotificationCard(props) {
             {dayjs(item?.created_at).format("DD-MM-YYYY HH:mm A")}
           </Typography>
         )}
+
+        {!item?.read_at && (
+          <Button
+            size="small"
+            variant='text'
+            color="secondary"
+            className='w-fit mt-5 bg-transparent'
+            disabled={Boolean(unreading)}
+            onClick={() => handleUnreadNotification(item?.id)}
+          >
+            Mark as unread
+          </Button>
+        )}
       </div>
 
-      <IconButton
+      {/* <IconButton
         disableRipple
         className="top-0 right-0 absolute p-8"
         color="inherit"
@@ -81,7 +109,7 @@ function NotificationCard(props) {
         <FuseSvgIcon size={12} className="opacity-75" color="inherit">
           heroicons-solid:x
         </FuseSvgIcon>
-      </IconButton>
+      </IconButton> */}
       {item.children}
     </Card>
   );

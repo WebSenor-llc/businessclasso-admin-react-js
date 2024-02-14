@@ -11,6 +11,7 @@ import queryBuilder from 'src/utils/queryBuilder';
 import apiService from '../services/apiService/apiService';
 import { setUserConfig } from 'app/store/userConfigSlice';
 import { setPermissions, setPermissionsData } from './store/permissionSlice';
+import { useSelector } from 'react-redux';
 const AuthContext = React.createContext();
 
 function AuthProvider({ children }) {
@@ -18,10 +19,18 @@ function AuthProvider({ children }) {
   const [waitAuthCheck, setWaitAuthCheck] = useState(true);
   const dispatch = useDispatch();
 
+  const getUserConfig = () => {
+    apiService.getUserConfig().then(res => {
+      if (res?.code == 200) {
+        dispatch(setUserConfig(res?.data))
+      }
+    }).catch(error => console.log('user config -> ', error))
+  }
+
   useEffect(() => {
     new Promise((resolve) => {
       JwtService.on('onAutoLogin', () => {
-      //  dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
+        //  dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
         /**
          * Sign in and retrieve user data from Api
          */
@@ -33,20 +42,15 @@ function AuthProvider({ children }) {
             setWaitAuthCheck(false);
             setIsAuthenticated(true);
             dispatch(setPermissions(user?.permissions))
+            // set user configs -->
+            getUserConfig()
             resolve();
-         //   dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
+            //   dispatch(showMessage({ message: 'Logged in with JWT', variant: 'success' }));
           })
           .catch((error) => {
             dispatch(showMessage({ message: error.message }));
             resolve();
           });
-
-        // set user configs -->
-        apiService.getUserConfig().then(res => {
-          if (res?.code == 200) {
-            dispatch(setUserConfig(res?.data))
-          }
-        }).catch(error => console.log('user config -> ', error))
       });
       JwtService.on('onLogin', (user) => {
         success(user, 'Signed in');

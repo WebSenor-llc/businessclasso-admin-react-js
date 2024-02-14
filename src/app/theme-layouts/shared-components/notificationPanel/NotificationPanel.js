@@ -6,14 +6,13 @@ import Typography from '@mui/material/Typography';
 import withReducer from 'app/store/withReducer';
 import React, { memo, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import Button from '@mui/material/Button';
 import NotificationCard from './NotificationCard';
 import reducer from './store';
 import { closeNotificationPanel, selectNotificationPanelState, toggleNotificationPanel } from './store/stateSlice';
 import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
+import { setUser } from 'app/store/userSlice';
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
   '& .MuiDrawer-paper': {
@@ -24,6 +23,7 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
 
 function NotificationPanel() {
   const dispatch = useDispatch();
+  const user = useSelector((state) => state?.user)
   const state = useSelector(selectNotificationPanelState);
   const [loading, setloading] = useState(false)
   const [notifications, setNotifications] = useState([])
@@ -33,16 +33,19 @@ function NotificationPanel() {
     apiService.getNotificationList().then(res => {
       if (res?.code == 200) {
         const temp = []
-        res?.notifications?.data?.forEach(item => {
+        res?.data?.data?.forEach(item => {
           temp.push({ ...item, data: item?.data ? JSON.parse(item?.data) : null })
         })
         setNotifications(temp)
+        const tempUser = { ...user }
+        tempUser.notificationCounts = res?.notification_count
+        dispatch(setUser(tempUser))
       }
     }).catch(error => console.log(error)).finally(() => setloading(false))
   }
 
   useEffect(() => {
-    // getNotifications()
+    getNotifications()
   }, [])
 
   function handleClose() {
@@ -68,7 +71,7 @@ function NotificationPanel() {
           {notifications?.length > 0 ? (
             <FuseScrollbars className="p-16">
               <div className="flex flex-col">
-                <div className="flex justify-between items-end pt-136 mb-36">
+                <div className="flex justify-between items-end mb-36">
                   <Typography className="text-28 font-semibold leading-none">Notifications</Typography>
                 </div>
                 {notifications?.map((item) => (
@@ -76,6 +79,8 @@ function NotificationPanel() {
                     key={item?.id}
                     className="mb-16"
                     item={item}
+                    notifications={notifications}
+                    setNotifications={setNotifications}
                   />
                 ))}
               </div>

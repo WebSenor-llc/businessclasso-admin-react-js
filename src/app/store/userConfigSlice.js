@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit"
 
 const initialState = {
-    data: null
+    data: null,
 }
 
 const userConfigSlice = createSlice({
@@ -10,7 +10,7 @@ const userConfigSlice = createSlice({
     reducers: {
         setUserConfig: (state, action) => {
             state.data = action.payload
-        }
+        },
     }
 })
 
