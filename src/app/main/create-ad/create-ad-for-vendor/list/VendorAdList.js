@@ -162,7 +162,7 @@ function VendorAdList() {
             )}
 
             {tabValue == 4 && (
-              <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
+              <UnpublishedAdList handleDuplicateAd={handleOpenModal} />
             )}
 
             {tabValue == 5 && (
@@ -173,6 +173,7 @@ function VendorAdList() {
               <VendorReportedAd
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                setTabValue={setTabValue}
               />
             )}
           </div>

@@ -154,12 +154,14 @@ function AdminAdList() {
               <StoppedAdList
                 setDownloadData={setTableData}
                 setColumns={setColumns}
-                handleDuplicateAd={handleDuplicateAd}
+                handleDuplicateAd={handleOpenModal}
               />
             )}
 
             {tabValue == 4 && (
-              <UnpublishedAdList handleDuplicateAd={handleDuplicateAd} />
+              <UnpublishedAdList
+                handleDuplicateAd={handleOpenModal}
+              />
             )}
 
             {tabValue == 5 && (
@@ -170,6 +172,7 @@ function AdminAdList() {
               <AdminReportedAd
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                setTabValue={setTabValue}
               />
             )}
           </div>

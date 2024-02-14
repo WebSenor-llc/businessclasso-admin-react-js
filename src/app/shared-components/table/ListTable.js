@@ -97,7 +97,7 @@ function ListTable(props) {
   const [openPdfModal, setPdfModal] = React.useState(false);
   const [selected, setSelected] = useState([]);
   const [isShowPageDropdown, setPageDropdown] = useState(false);
-  const [isShowFilter, showFilter] = useState(true);
+  const [isShowFilter, showFilter] = useState(false);
   const [hideExport, setHideExport] = useState(false);
   const [pdfPage, setPdfPage] = useState([]);
   const [rowDatas, setRowData] = useState(null)
