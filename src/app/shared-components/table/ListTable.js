@@ -2597,6 +2597,13 @@ function ListTable(props) {
                                           }
                                         }
                                       }
+
+                                      if (col?.ad_type) {
+                                        if (n?.[col?.id] == "Banners") {
+                                          value = "Double Banners"
+                                        }
+                                      }
+
                                       if (name === "action_type" && col.isChange) {
                                         value = links.find((el) => el.id === n[col.id]).name;
                                       }

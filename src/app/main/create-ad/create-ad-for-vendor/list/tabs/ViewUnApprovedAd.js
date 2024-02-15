@@ -47,7 +47,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
                     <div className="mt-10 grid gap-10">
                         <div className="grid grid-cols-2 gap-10">
                             <Typography className="font-medium">Campaign Name: {adData?.campaign_name}</Typography>
-                            <Typography className="font-medium">Advertisement Type: {adData?.ad_type}</Typography>
+                            <Typography className="font-medium">Advertisement Type: {adData?.ad_type == "Banners" ? "Double Banners" : adData?.ad_type}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
                             <Typography className="font-medium">Prepaid Budget: {(parseFloat(adData?.total_budget))?.toFixed(2)}</Typography>

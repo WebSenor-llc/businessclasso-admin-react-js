@@ -91,6 +91,7 @@ const cols = [
         label: "Ad Type",
         sort: false,
         showInFilter: true,
+        ad_type: true
     },
     {
         id: "created_at",
