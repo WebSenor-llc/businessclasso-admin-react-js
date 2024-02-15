@@ -271,7 +271,7 @@ function ServicesForm() {
                                     <TextField
                                         {...field}
                                         className="mx-4 mt-8 mb-16"
-                                        label="Service Short Name (Optional)"
+                                        label="Additional Service Information (Optional)"
                                         type="text"
                                         variant="outlined"
                                         error={errors?.short_name || ""}

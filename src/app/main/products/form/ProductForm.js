@@ -292,7 +292,7 @@ function ProductForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Product Short Name (Optional)"
+                      label="Additional Product Information (Optional)"
                       type="text"
                       variant="outlined"
                       error={errors?.short_name || ""}

@@ -74,7 +74,7 @@ function FlashAdForm() {
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
                 setValue("campaign_name", res?.data?.campaign_name)
                 setValue("captions", res?.data?.captions || '')
-                setValue("campaign_description", res?.data?.campaign_description)
+                setValue("campaign_description", res?.data?.campaign_description || "")
                 if (res?.data?.start_date) {
                     setValue("start_date", dayjs(res?.data?.start_date))
                 }
@@ -154,7 +154,7 @@ function FlashAdForm() {
             const _form = new FormData();
             _form.append("ad_type", data?.ad_type?.id)
             _form.append("campaign_name", data?.campaign_name);
-            _form.append("campaign_description", data?.campaign_description);
+            _form.append("campaign_description", data?.campaign_description || "");
             _form.append("captions", data?.captions);
             _form.append('advertisement_type', "Flash")
             _form.append("total_budget", 0)
@@ -172,8 +172,10 @@ function FlashAdForm() {
                 _form.append('end_date', dayjs(data?.end_date).format("YYYY-MM-DD"))
             }
             data?.banners?.map((item, index) => {
-                if (typeof item?.url !== 'string') {
-                    _form.append(`ad_file[${index}]`, item?.url);
+                if (item?.primary_key){
+                    _form.append(`ad_file[${index}][id]`, item?.primary_key);
+                } else {
+                    _form.append(`ad_file[${index}][image]`, item?.url);
                 }
             });
             // data?.ads_img_details?.map((item, index)=>{
