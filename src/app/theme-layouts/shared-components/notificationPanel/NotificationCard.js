@@ -9,10 +9,8 @@ import dayjs from 'dayjs';
 import store from 'app/store/index';
 import apiService from 'src/app/services/apiService/apiService';
 import { useState } from 'react';
-import { setUser } from 'app/store/userSlice';
 
 function NotificationCard(props) {
-  const { user } = store.getState()
   const { item, className, notifications, setNotifications } = props;
   const variant = item?.variant || '';
   const [unreading, setUnreading] = useState(false)
@@ -30,9 +28,9 @@ function NotificationCard(props) {
           }
           return elem
         })
-        const tempUser = { ...user }
-        tempUser.notificationCounts -= 1
-        store.dispatch(setUser(tempUser))
+        let notificationCount = parseInt(localStorage.getItem("notificationCount"))
+        notificationCount -= 1
+        localStorage.setItem("notificationCount", notificationCount)
         setNotifications(updatedNotifications)
       }
     }).catch(error => console.log(error)).finally(() => setUnreading(false))

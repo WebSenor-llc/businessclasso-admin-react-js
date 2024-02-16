@@ -23,7 +23,6 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
 
 function NotificationPanel() {
   const dispatch = useDispatch();
-  const user = useSelector((state) => state?.user)
   const state = useSelector(selectNotificationPanelState);
   const [loading, setloading] = useState(false)
   const [notifications, setNotifications] = useState([])
@@ -37,9 +36,7 @@ function NotificationPanel() {
           temp.push({ ...item, data: item?.data ? JSON.parse(item?.data) : null })
         })
         setNotifications(temp)
-        const tempUser = { ...user }
-        tempUser.notificationCounts = res?.notification_count
-        dispatch(setUser(tempUser))
+        localStorage.setItem("notificationCount", res?.notification_count || 0)
       }
     }).catch(error => console.log(error)).finally(() => setloading(false))
   }

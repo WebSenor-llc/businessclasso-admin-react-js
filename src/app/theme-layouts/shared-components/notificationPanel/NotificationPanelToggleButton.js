@@ -8,7 +8,7 @@ import { toggleNotificationPanel } from './store/stateSlice';
 
 function NotificationPanelToggleButton(props) {
   const dispatch = useDispatch();
-  const { notificationCounts } = useSelector((state) => state?.user)
+  const notificationCount = localStorage.getItem("notificationCount")
 
   return (
     <IconButton
@@ -16,7 +16,7 @@ function NotificationPanelToggleButton(props) {
       onClick={(ev) => dispatch(toggleNotificationPanel())}
       size="large"
     >
-      <Badge badgeContent={notificationCounts} color="secondary">
+      <Badge badgeContent={notificationCount} color="secondary">
         {props.children}
       </Badge>
     </IconButton>
