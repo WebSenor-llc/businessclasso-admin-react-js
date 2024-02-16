@@ -65,6 +65,9 @@ function ProductForm() {
             label: res?.data?.category?.name || "",
           });
           setValue("name", res?.data?.name);
+          if (res?.data?.master_product?.barcode_no) {
+            setValue("barcode_no", res?.data?.master_product?.barcode_no)
+          }
         }
       }
     }).catch((error) => {
@@ -84,9 +87,9 @@ function ProductForm() {
     const _form = new FormData();
     _form.append('store_id', user?.data?.selected_store?.id)
     _form.append("type", "Product")
-    _form.append('is_barcode', (data?.barcode_no || isBarcode) ? 1 : 0)
     _form.append("status", "Active")
-    if(data?.barcode_no){
+    _form.append('is_barcode', (data?.barcode_no || isBarcode) ? 1 : 0)
+    if (data?.barcode_no && !product_id) {
       _form.append("barcode_no", data?.barcode_no)
     }
     productImages?.map((item, index) => {
@@ -97,7 +100,7 @@ function ProductForm() {
     for (const key of Object.keys(data)) {
       if (key === "category_id" || key == 'hsn_code' || key == 'unit_id') {
         _form.append(key, data[key]?.id);
-      } else if (key != 'isUpload' && key !== 'productImages') {
+      } else if (key != 'isUpload' && key !== 'productImages' && key != "barcode_no") {
         _form.append(key, data[key]);
       }
     }
@@ -213,36 +216,58 @@ function ProductForm() {
               />
 
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
-                <Controller
-                  name="barcode_no"
-                  defaultValue=""
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      onChange={(e) => {
-                        field.onChange(e)
-                        handleSearchProduct(e.target.value)
-                      }}
-                      className="mx-4 mt-8 mb-16"
-                      label="Search Product By Barcode Number"
-                      type="text"
-                      variant="outlined"
-                      autoFocus
-                      error={errors?.barcode_no || ""}
-                      helperText={errors?.barcode_no?.message || ""}
-                      InputProps={{
-                        endAdornment: (
-                          <React.Fragment>
-                            {productsLoading ? (
-                              <CircularProgress color="inherit" size={20} />
-                            ) : null}
-                          </React.Fragment>
-                        )
-                      }}
-                    />
-                  )}
-                />
+                {product_id && productData?.master_product?.barcode_no && (
+                  <Controller
+                    name="barcode_no"
+                    defaultValue=""
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        className="mx-4 mt-8 mb-16"
+                        label="Barcode Number"
+                        type="text"
+                        variant="outlined"
+                        InputProps={{
+                          readOnly: true
+                        }}
+                      />
+                    )}
+                  />
+                )}
+
+                {!product_id && (
+                  <Controller
+                    name="barcode_no"
+                    defaultValue=""
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        onChange={(e) => {
+                          field.onChange(e)
+                          handleSearchProduct(e.target.value)
+                        }}
+                        className="mx-4 mt-8 mb-16"
+                        label="Search Product By Barcode Number"
+                        type="text"
+                        variant="outlined"
+                        autoFocus
+                        error={errors?.barcode_no || ""}
+                        helperText={errors?.barcode_no?.message || ""}
+                        InputProps={{
+                          endAdornment: (
+                            <React.Fragment>
+                              {productsLoading ? (
+                                <CircularProgress color="inherit" size={20} />
+                              ) : null}
+                            </React.Fragment>
+                          )
+                        }}
+                      />
+                    )}
+                  />
+                )}
 
                 <div className="mx-4 mt-8 mb-16">
                   <Controller

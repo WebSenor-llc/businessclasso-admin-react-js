@@ -2588,6 +2588,11 @@ function ListTable(props) {
                                             if (value?.includes('.mp4') || value?.includes(".webm")) {
                                               value = n?.['thumbnail_src'];
                                             }
+                                           
+                                            if (col?.product_field) {
+                                              value = n?.[fields?.[0]]?.[0]?.product?.name
+                                            }
+
                                           } else if (fields?.length === 3) {
                                             if (n?.[fields?.[0]]) {
                                               value = n?.[fields?.[0]]?.[fields?.[1]]

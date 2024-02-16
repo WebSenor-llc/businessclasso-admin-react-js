@@ -24,6 +24,16 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "purchaseitem[0]product.name",
+        align: "left",
+        disablePadding: false,
+        label: "Product Name",
+        sort: false,
+        showInFilter: true,
+        vendorStore: true,
+        product_field: true
+    },
+    {
         id: "purchase_total",
         align: "left",
         disablePadding: false,
