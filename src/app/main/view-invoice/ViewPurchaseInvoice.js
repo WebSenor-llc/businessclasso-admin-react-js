@@ -23,7 +23,7 @@ function ViewPurchaseInvoice() {
             products?.forEach(product => {
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
-                    const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value)
+                    const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value || 0)
                     subTotal = price * product?.qty_stock
                     total += subTotal
                 } else {
@@ -88,7 +88,7 @@ function ViewPurchaseInvoice() {
                                         {products?.map((product, index) => {
                                             let subTotal = 0
                                             if (product?.tax_type == 'inclusive') {
-                                                const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value)
+                                                const price = parseFloat(product?.purchase_price) + parseFloat(product?.tax_value || 0)
                                                 subTotal = product?.qty_stock * price
                                             } else {
                                                 const price = calculateExclusivePrice((parseFloat(product?.purchase_price)), (parseFloat(product?.tax)))

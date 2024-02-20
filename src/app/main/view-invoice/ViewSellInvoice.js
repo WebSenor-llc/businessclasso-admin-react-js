@@ -27,7 +27,7 @@ function ViewSellInvoice() {
                     subTotal = product?.qty * price
                     total += subTotal
                 } else {
-                    const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value)
+                    const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value || 0)
                     subTotal = price * product?.qty
                     total += subTotal
                 }
@@ -91,7 +91,7 @@ function ViewSellInvoice() {
                                                 const price = calculateExclusivePrice(parseFloat(product?.per_product_price), product?.tax)
                                                 subTotal = product?.qty * price
                                             } else {
-                                                const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value)
+                                                const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value || 0)
                                                 subTotal = price * product?.qty
                                             }
 
