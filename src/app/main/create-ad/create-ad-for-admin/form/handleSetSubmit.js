@@ -209,6 +209,15 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
         _form.append('total_viewers', data?.viewers)
     }
 
+    if (data?.ads_multi_view_time?.length > 0) {
+        data?.ads_multi_view_time?.forEach((item, index) => {
+            if (item?.primary_key) {
+                _form.append(`ads_multi_view_time[${index}][id]`, item?.primary_key)
+            }
+            _form.append(`ads_multi_view_time[${index}][time]`, dayjs(item?.time).format("HH:mm:ss"))
+        })
+    }
+
     if (data?.max_day_type == "date") {
         _form.append("end_date", data?.end_date);
         _form.append("ads_view_per_day", data?.total_days);

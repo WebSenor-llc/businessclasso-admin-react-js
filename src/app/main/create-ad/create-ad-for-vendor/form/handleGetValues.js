@@ -18,7 +18,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     setValue("captions", data?.captions || "");
     setValue("ads_size", data?.ads_size)
     setValue("video_duration", data?.video_duration || 0)
-    
+
     const tempBanners = [];
     data?.images?.map((item) => {
         tempBanners.push({ url: item?.image_src, primary_key: item?.id });
@@ -167,6 +167,11 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
     if (data?.view_limit) {
         setValue("showEarnCommission", true);
         setValue("view_limit", data?.view_limit);
+        const temp = []
+        data?.multi_view_time?.forEach(item => {
+            temp.push({ primary_key: item?.id, time: dayjs(item?.ads_time, "HH:mm:ss"), })
+        })
+        setValue("ads_multi_view_time", temp)
     }
 
     if (data?.start_date) {

@@ -1,5 +1,6 @@
 export const defaultValues = {
     isVote: false,
+    ads_multi_view_time: [],
     question: '',
     answers: [{ option: '' }, { option: '' }],
     minimum_amount: '',

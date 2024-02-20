@@ -6,7 +6,7 @@ import {
     FormGroup,
     TextField
 } from "@mui/material";
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DatePicker, TimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
@@ -34,7 +34,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
         const day = watch("total_days");
         let banner_rate = watch('commission');
         let total_viewers = watch('viewers');
-        let no_of_view = watch('view_limit')||1;
+        let no_of_view = watch('view_limit') || 1;
         const start = dayjs(watch('start_date'), 'DD-MM-YYYY');
         const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
         let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
@@ -51,10 +51,11 @@ function RepeatAds({ control, errors, setValue, watch }) {
             setValue("total_budget", total_budget);
             setValue("user_budget", total_budget)
         }
-        if (watch('ads_view_per_day')===""&&no_of_view === "" && (end === "" || end === null)) {
+        if (watch('ads_view_per_day') === "" && no_of_view === "" && (end === "" || end === null)) {
             setValue('total_budget', old_budget);
         }
     }, [watch('view_limit'), watch('ads_view_per_day'), watch('end_date')])
+
     return (
         <React.Fragment>
             <div className="py-16 pb-28">
@@ -135,6 +136,14 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                 render={({ field }) => (
                                                     <TextField
                                                         {...field}
+                                                        onChange={(e) => {
+                                                            field.onChange(e)
+                                                            const multiTimeArr = new Array(Number(e.target.value)).fill("").map(() => ({
+                                                                primary_key: "",
+                                                                time: dayjs()
+                                                            }));
+                                                            setValue("ads_multi_view_time", multiTimeArr)
+                                                        }}
                                                         className="mx-4 w-full mt-8 mb-16"
                                                         label="Number of Views Per User Per Day"
                                                         type="number"
@@ -181,7 +190,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                         </div>
                                     </div>
 
-                                    <div className="grid gap-16 my-16 sm:grid-cols-2 grid-cols-1">
+                                    <div className="grid gap-16 mt-16 sm:grid-cols-2 grid-cols-1">
                                         <Controller
                                             name="ads_view_per_day"
                                             defaultValue=""
@@ -251,7 +260,35 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                             </div>
                                         )}
                                     </div>
-                                    <div className="text-gray-500  text-sm">*Select either of 'Number of days' or 'End date'</div>
+                                    <div className="text-gray-500 mt-5 text-sm">*Select either of 'Number of days' or 'End date'</div>
+
+                                    {watch("view_limit") > 0 && (
+                                        <div className="mt-10 flex gap-10 flex-wrap">
+                                            {watch("ads_multi_view_time").map((_, index) => (
+                                                <Controller
+                                                    key={index}
+                                                    name={`ads_multi_view_time[${index}][time]`}
+                                                    control={control}
+                                                    defaultValue=""
+                                                    render={({ field: { onChange, value } }) => (
+                                                        <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                            <DemoContainer components={["TimePicker"]}>
+                                                                <TimePicker
+                                                                    onChange={(e) => {
+                                                                        onChange(e)
+                                                                        setValue(`ads_multi_view_time[${index}][time]`, e)
+                                                                    }}
+                                                                    value={value || null}
+                                                                    label="Select Time"
+                                                                    ampm={false}
+                                                                />
+                                                            </DemoContainer>
+                                                        </LocalizationProvider>
+                                                    )}
+                                                />
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             )
                         }
