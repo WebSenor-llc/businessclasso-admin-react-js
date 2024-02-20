@@ -132,7 +132,9 @@ function CreateAdForAdmin() {
           }
         })
         setCroppedImg(tempImgArr);
-        setValue('ads_img_details', res?.data?.ads_style);
+        if (res?.data?.ads_style) {
+          setValue('ads_img_details', JSON.parse(res?.data?.ads_style));
+        }
       })
       .catch((error) => console.log(error))
       .finally(() => setLoading(false));
@@ -244,7 +246,7 @@ function CreateAdForAdmin() {
     } else {
       setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender, user);
-      
+
       if (!admin_ad_id) {
         apiService
           .createAdvertisement(_form)

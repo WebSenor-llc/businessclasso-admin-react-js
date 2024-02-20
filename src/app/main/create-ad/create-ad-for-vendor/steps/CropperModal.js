@@ -22,10 +22,9 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
         setSelectedAspectRatio(aspectRatio);
     };
 
-    let imgRes;
     const crop = (e) => {
         const { detail } = e;
-        imgRes = {
+        const imgRes = {
             width: Math.ceil(detail?.width),
             height: Math.ceil(detail?.height),
         };
@@ -61,10 +60,10 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                 setBanners([...croppedImg, { url: newImg }]);
                 setValue("banners", [...croppedImg, { url: newImg }]);
             });
-        if (croppedImg?.length == 0) {
-            setBannerStyles(imgRes);
-        }
-        setSingleBanner([]);
+        // if (croppedImg?.length == 0) {
+        //     setBannerStyles(imgRes);
+        // }
+        // setSingleBanner([]);
     };
 
     function handleClose() {

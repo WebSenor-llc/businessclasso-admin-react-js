@@ -191,6 +191,7 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
     // data?.ads_img_details?.map((item, index)=>{
     //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
     // })
+    console.log(data?.ads_img_details)
     _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
     if (data?.ad_type?.id == 'Video') {
         _form.append('thumbnail', data.ad_video_thumbnail);

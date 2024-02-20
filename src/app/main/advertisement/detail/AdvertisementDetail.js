@@ -7,6 +7,7 @@ import dayjs from "dayjs"
 import store from "app/store/index"
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import formattedTitle from "src/utils/formattedTitle"
+import AccessAlarmIcon from '@mui/icons-material/AccessAlarm';
 
 function AdvertisementDetail() {
     const { id } = useParams()
@@ -255,6 +256,21 @@ function AdvertisementDetail() {
                     </div>
 
                     <div className="mt-20 md:w-[60%] w-full">
+                        {adData?.multi_view_time?.length > 0 && (
+                            <Typography className="font-semibold mt-10">Multiple View Time</Typography>
+                        )}
+                        <ul className="mt-10 flex flex-wrap gap-20">
+                            {adData?.multi_view_time?.map((item, index) => {
+                                return (
+                                    <li key={index}>
+                                        <Typography className="font-medium">
+                                            <AccessAlarmIcon className="text-gray-600" /> {(item?.ads_time)}
+                                        </Typography>
+                                    </li>
+                                )
+                            })}
+                        </ul>
+
                         {adData?.other_advertising_platforms?.length > 0 && (
                             <Typography className="font-semibold mt-10">Other Platforms</Typography>
                         )}
