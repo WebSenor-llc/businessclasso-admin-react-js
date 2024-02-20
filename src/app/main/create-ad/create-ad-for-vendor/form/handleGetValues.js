@@ -168,7 +168,7 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
         setValue("showEarnCommission", true);
         setValue("view_limit", data?.view_limit);
         const temp = []
-        data?.multi_view_time?.forEach(item => {
+        data?.multi_time_view?.forEach(item => {
             temp.push({ primary_key: item?.id, time: dayjs(item?.ads_time, "HH:mm:ss"), })
         })
         setValue("ads_multi_view_time", temp)

@@ -256,11 +256,11 @@ function AdvertisementDetail() {
                     </div>
 
                     <div className="mt-20 md:w-[60%] w-full">
-                        {adData?.multi_view_time?.length > 0 && (
+                        {adData?.multi_time_view?.length > 0 && (
                             <Typography className="font-semibold mt-10">Multiple View Time</Typography>
                         )}
                         <ul className="mt-10 flex flex-wrap gap-20">
-                            {adData?.multi_view_time?.map((item, index) => {
+                            {adData?.multi_time_view?.map((item, index) => {
                                 return (
                                     <li key={index}>
                                         <Typography className="font-medium">

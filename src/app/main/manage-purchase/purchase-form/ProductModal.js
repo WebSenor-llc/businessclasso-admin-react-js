@@ -165,7 +165,7 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                 if (item?.tax_type == 'inclusive') {
                     total += item?.amount * item?.qty
                 } else {
-                    total + calculateExclusivePrice(item?.amount * item?.qty, (parseFloat(item?.tax?.id) || 0))
+                    total += calculateExclusivePrice(item?.amount * item?.qty, (parseFloat(item?.tax?.id) || 0))
                 }
             })
             setPrevValue("total", total)
