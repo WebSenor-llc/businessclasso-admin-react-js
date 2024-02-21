@@ -1,5 +1,5 @@
 import { Card, CardHeader, CardContent, Typography } from "@mui/material"
-import { useEffect, useState } from "react"
+import React, { useEffect, useState } from "react"
 import apiService from "src/app/services/apiService/apiService"
 import { useParams } from "react-router-dom"
 import FuseLoading from "@fuse/core/FuseLoading"
@@ -8,6 +8,8 @@ import store from "app/store/index"
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import formattedTitle from "src/utils/formattedTitle"
 import AccessAlarmIcon from '@mui/icons-material/AccessAlarm';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 
 function AdvertisementDetail() {
     const { id } = useParams()
@@ -111,7 +113,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    Created On :
+                                    <CalendarMonthOutlinedIcon className="text-gray-600" /> Created On :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {dayjs(adData?.created_at).format("DD-MM-YYYY HH:mm A")}
@@ -146,7 +148,9 @@ function AdvertisementDetail() {
                         </div>
                         {adData?.location?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Locations</Typography>
+                                <Typography className="md:text-18 font-medium">
+                                    <LocationOnOutlinedIcon className="text-gray-600" /> Locations
+                                </Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.location?.map((location, index) => {
                                         let concatedString = ''
@@ -256,31 +260,36 @@ function AdvertisementDetail() {
                     </div>
 
                     <div className="mt-20 md:w-[60%] w-full">
-                        {adData?.multi_time_view?.length > 0 && (
-                            <Typography className="font-semibold mt-10">Multiple View Time</Typography>
+                        {adData?.multi_view_time && (
+                            <React.Fragment>
+                                <Typography className="font-semibold mt-10">Multiple View Time</Typography>
+                                <div className="mt-10 flex gap-10">
+                                    <Typography className="font-medium">
+                                        <CalendarMonthOutlinedIcon className="text-gray-600" /> Start Date: {dayjs(adData?.start_date).format("DD-MM-YYYY")}
+                                    </Typography>
+                                    <Typography className="font-medium">
+                                        <AccessAlarmIcon className="text-gray-600" /> Time: {(adData?.multi_view_time)}
+                                    </Typography>
+                                </div>
+                            </React.Fragment>
                         )}
-                        <ul className="mt-10 flex flex-wrap gap-20">
-                            {adData?.multi_time_view?.map((item, index) => {
-                                return (
-                                    <li key={index}>
-                                        <Typography className="font-medium">
-                                            <AccessAlarmIcon className="text-gray-600" /> {(item?.ads_time)}
-                                        </Typography>
-                                    </li>
-                                )
-                            })}
-                        </ul>
 
                         {adData?.other_advertising_platforms?.length > 0 && (
-                            <Typography className="font-semibold mt-10">Other Platforms</Typography>
+                            <Typography className="font-semibold mt-20">Other Platforms</Typography>
                         )}
                         <ul className="mt-10 grid gap-10">
                             {adData?.other_advertising_platforms?.map((item, index) => {
                                 return (item?.action_type != "call" && item?.action_type != "chat" && item?.action_type != "share" && item?.action_type != "view") && (
                                     <li key={index}>
-                                        <Typography className="font-medium">
-                                            {formattedTitle(item?.action_type)}: {item?.link}
-                                        </Typography>
+                                        {item?.action_type == "vote" ? (
+                                            <Typography className="font-medium">
+                                                Enabled for vote.
+                                            </Typography>
+                                        ) : (
+                                            <Typography className="font-medium">
+                                                {formattedTitle(item?.action_type)}: {item?.link}
+                                            </Typography>
+                                        )}
                                     </li>
                                 )
                             })}
