@@ -40,10 +40,10 @@ function RepeatAds({ control, errors, setValue, watch }) {
         const endDate = watch("end_date")
         const noOfDays = watch("ads_view_per_day")
         if (type == "end_date") {
-            const diff = dayjs(endDate).diff(dayjs(startDate), "day") + 1;
+            const diff = dayjs(endDate).diff(dayjs(startDate), "day") + 2;
             setValue("ads_view_per_day", diff);
         } else {
-            const updated_end = dayjs(startDate).add(noOfDays, 'day');
+            const updated_end = dayjs(startDate).add(noOfDays - 1, 'day');
             setValue("end_date", updated_end);
         }
     }
