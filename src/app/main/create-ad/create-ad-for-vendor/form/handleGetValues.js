@@ -166,26 +166,16 @@ function handleGetValues(data, setValue, setBanners, setSelectedGender, setIsPar
 
     if (data?.view_limit) {
         setValue("showEarnCommission", true);
-        setValue("view_limit", data?.view_limit);
+        setValue("view_limit", Number(data?.view_limit));
+        setValue("ads_view_per_day", Number(data?.total_days))
+        setValue("start_date", dayjs(data?.start_date));
+        setValue("end_date", dayjs(data?.end_date));
+
         const temp = []
         data?.multi_time_view?.forEach(item => {
             temp.push({ primary_key: item?.id, time: dayjs(item?.ads_time, "HH:mm:ss"), })
         })
         setValue("ads_multi_view_time", temp)
-    }
-
-    if (data?.start_date) {
-        setValue("start_date", dayjs(data?.start_date));
-    }
-
-    if (data?.end_date) {
-        setValue("total_days", data?.ads_view_per_day);
-        setValue("max_day_type", "date");
-        setValue("end_date", dayjs(data?.end_date));
-    }
-
-    if (data?.total_days) {
-        setValue("total_days", Number(data?.total_days));
     }
 
     const vote_data = data?.ads_commission?.find(

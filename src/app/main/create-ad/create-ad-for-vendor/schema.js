@@ -198,6 +198,22 @@ export const CreateAdForVendorSchema = yup.object().shape({
           ),
       }),
   }),
+
+  showEarnCommission: yup.boolean(),
+  end_date: yup.string().when(["active_step", "showEarnCommission"], {
+    is: (activeStep, showEarnCommission) => activeStep === 2 && showEarnCommission,
+    then: () => yup.string().required("Please select end date.")
+  }),
+
+  ads_multi_view_time: yup.array().when(["active_step", "showEarnCommission"], {
+    is: (activeStep, showEarnCommission) => activeStep === 2 && showEarnCommission,
+    then: () => yup.array().of(
+      yup.object({
+        time: yup.string().required("Time is required.")
+      })
+    )
+  }),
+
   action_three: yup.object().when("active_step", {
     is: 3,
     then: () =>

@@ -1,13 +1,13 @@
 
 export const defaultValues = {
     isVote: false,
-    ads_multi_view_time: [],
+    ads_multi_view_time: [{ primary_key: "", time: null }],
     question: '',
     answers: [{ option: '' }, { option: '' }],
     showEarnCommission: false,
     showMaxDayLimit: false,
     max_day_type: "input",
-    view_limit: 0,
+    view_limit: "",
     ads_view_per_day: "",
     end_date: "",
     total_days: 0,

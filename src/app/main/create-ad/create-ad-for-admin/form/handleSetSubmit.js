@@ -3,6 +3,8 @@ import dayjs from "dayjs";
 function handleSetSubmit(data, event, banners, selectedGender, user) {
     const _form = new FormData()
     _form.append("created_for", "admin")
+    _form.append('total_viewers', data?.viewers)
+    _form.append("total_budget", data?.total_budget);
 
     selectedGender?.map((item, index) => {
         if (item?.id && !item?.primary_key) {
@@ -171,7 +173,6 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
     _form.append("captions", data?.captions);
     _form.append("ad_type", data?.ad_type?.id);
     _form.append("postpaid_budget", data?.postpaid_budget);
-    _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"));
     _form.append("store_id", user?.data?.selected_store?.id);
     _form.append("vendor_id", 1);
     _form.append("gst_amount", (parseFloat(data?.gst_amount)).toFixed(2) || 0)
@@ -202,32 +203,22 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
         _form.append("ads_size", data?.ads_size)
     }
 
-    if (data?.user_view_limit && data?.user_view_limit != 0) {
-        _form.append("total_budget", data?.user_budget);
+    if (data?.showEarnCommission) {
+        // _form.append("ads_view_per_day", data?.total_days);
         _form.append('total_viewers', data?.user_view_limit)
-    } else {
-        _form.append("total_budget", data?.total_budget);
-        _form.append('total_viewers', data?.viewers)
+        _form.append("start_date", dayjs(data?.start_date).format("YYYY-MM-DD"))
+        _form.append("end_date", dayjs(data?.end_date).format("YYYY-MM-DD"));
+        _form.append("total_days", data?.ads_view_per_day);
+        _form.append("view_limit", data?.ads_multi_view_time?.length);
     }
 
-    if (data?.ads_multi_view_time?.length > 0) {
+    if (data?.showEarnCommission) {
         data?.ads_multi_view_time?.forEach((item, index) => {
             if (item?.primary_key) {
                 _form.append(`ads_multi_view_time[${index}][id]`, item?.primary_key)
             }
             _form.append(`ads_multi_view_time[${index}][time]`, dayjs(item?.time).format("HH:mm:ss"))
         })
-    }
-
-    if (data?.max_day_type == "date") {
-        _form.append("end_date", data?.end_date);
-        _form.append("ads_view_per_day", data?.total_days);
-    }
-    if (data?.total_days) {
-        _form.append("total_days", data?.total_days);
-    }
-    if (data?.view_limit) {
-        _form.append("view_limit", data?.view_limit);
     }
 
     _form.append("start_age", data?.min_age);
@@ -362,9 +353,6 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
                         item?.polling_title
                     );
                 }
-                _form.append(
-                    `advertising_platforms[${index}][advertising_platforms_id]`, data?.isVote_primary_key
-                );
             }
             if (item?.primary_key) {
                 _form.append(
