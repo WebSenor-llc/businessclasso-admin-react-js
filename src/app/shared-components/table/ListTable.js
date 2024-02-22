@@ -914,6 +914,8 @@ function ListTable(props) {
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type === "view-product-details") {
+      props.viewProductDetails.props.onGetProps(rowData);
     } else if (type === "create-purchase") {
       props.createPurchase.props.onGetProps(rowData);
     } else if (type == 'reject-ad') {
@@ -1423,6 +1425,20 @@ function ListTable(props) {
     // 	}
     // }
   };
+
+  const viewProductDetails = (data) => {
+    return (
+      <React.Fragment>
+        {props.viewProductDetails && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "view-product-details")}>
+              {props.viewProductDetails}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+};
 
   const createPurchase = (data) => {
     return (
@@ -2849,6 +2865,8 @@ function ListTable(props) {
 
 
                                                     {!props?.isPringingRequest && editRole(n)}
+
+                                                    {viewProductDetails(n)}
 
                                                     {props?.isCompletedSell && n?.is_purchase == 0 &&
                                                      n?.sale_type == "sale" && n?.store_id != user?.data?.selected_store?.id && (

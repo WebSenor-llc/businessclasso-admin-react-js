@@ -72,6 +72,7 @@ function ProductList() {
     const [debounceTimeout, setDebounceTimeout] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
     const user = useSelector(selectUser);
+   
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -79,6 +80,14 @@ function ProductList() {
     function pageEditProps(rowData) {
         navigate("/apps/product/form/" + rowData?.uuid);
     }
+
+    function viewDetails(rowData) {
+        navigate("/apps/product/details/" + rowData?.id, {
+          state: {
+            product_name: rowData?.name
+          }
+        })
+      }
 
     const onGetTableData = (childData) => {
         setTableData(childData);
@@ -151,6 +160,16 @@ function ProductList() {
                                 </Button>
                             ) : ""
                         }
+                        viewProductDetails={
+                            <Button
+                              color="secondary"
+                              variant="contained"
+                              size="small"
+                              onGetProps={viewDetails}
+                            >
+                              View Details
+                            </Button>
+                          }
                     />
                 </div>
             }

@@ -3,6 +3,7 @@ import ProductList from "./list/ProductList";
 import ProductForm from "./form/ProductForm";
 import TrendingProductsList from "./list/TrendingProductsList";
 import OutOfStockProductList from "./list/OutOfStockProductList";
+import ViewProductsPurchase from "./list/ViewProductsPurchase";
 
 const ProductsConfig = {
     settings: {
@@ -31,12 +32,17 @@ const ProductsConfig = {
             permission: '',
             path: "/apps/trending-products/list",
             element: <TrendingProductsList />
-          },
-          {
+        },
+        {
             permission: '',
             path: '/apps/out-of-stock-products/list',
             element: <OutOfStockProductList />
-          }
+        },
+        {
+            permission: '',
+            path: '/apps/product/details/:product_id',
+            element: <ViewProductsPurchase />
+        }
     ],
 };
 
