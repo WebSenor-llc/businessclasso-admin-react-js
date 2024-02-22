@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { TextField, Autocomplete, Typography, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio } from "@mui/material"
+import { TextField, Autocomplete } from "@mui/material"
 import { yupResolver } from "@hookform/resolvers/yup";
 import apiService from "src/app/services/apiService/apiService";
 import { schema, defaultValues } from "./options";
@@ -22,7 +22,7 @@ const liabilityTypeOptions = [
 
 const nonCurrentLiabilityOptions = [
     { id: 'current_liabilities', label: 'Long-term borrowings' },
-    { id: 'deferred_tax_liabilities_net', label: 'Deferred tax liabilities (Net)' },
+    // { id: 'deferred_tax_liabilities_net', label: 'Deferred tax liabilities (Net)' },
     { id: 'other_long_term_liabilities', label: 'Other long term liabilities' },
 ]
 
@@ -38,7 +38,10 @@ function LiabilityManagementForm() {
     const [loading, setLoading] = useState(false);
     const [liabilityTypes, setLiabilityTypes] = useState([])
     const { handleSubmit, control, setValue, watch, clearErrors, formState: { errors } }
-        = useForm({ mode: 'onChange', defaultValues, resolver: yupResolver(schema) })
+        = useForm({
+            mode: 'onChange', defaultValues,
+            resolver: yupResolver(schema)
+        })
 
     function getMetaCategoryData() {
         setLoading(true)
@@ -65,8 +68,9 @@ function LiabilityManagementForm() {
         _payload.append("liability_sub_type", data?.liability_sub_type?.id)
         _payload.append("date", dayjs(data?.date).format("YYYY-MM-DD"))
         _payload.append("type", data?.type?.label)
+        _payload.append("note", data?.title)
         _payload.append("amount", data?.amount)
-        _payload.append("ledger_types", data?.ledger_type)
+        _payload.append("ledger_types", data?.ledger_type?.id)
         apiService.createLiability(_payload).then(res => {
             if (res?.code == 200) {
                 navigate('/apps/liability-management/list')
@@ -88,7 +92,31 @@ function LiabilityManagementForm() {
                 content={
                     loading ? <FuseLoading /> : (
                         <div className="p-16 sm:p-24">
-                            <div className="grid md:grid-cols-3 gap-20">
+                            <div className="grid md:grid-cols-3 gap-20 mt-10">
+                                <Controller
+                                    name="ledger_type"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            className="mx-4 mt-8 mb-16"
+                                            onChange={(event, item) => {
+                                                onChange(item);
+                                            }}
+                                            value={value}
+                                            options={[{ id: 'Cash', label: "Cash" }, { id: "Bank", label: "Bank" }]}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label="Select Ledger Type"
+                                                    error={errors?.ledger_type?.id?.message || ""}
+                                                    helperText={errors?.ledger_type?.id?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                    )}
+                                />
+
                                 <Controller
                                     name="liability_type"
                                     defaultValue=""
@@ -145,9 +173,13 @@ function LiabilityManagementForm() {
                                     render={({ field: { onChange, value } }) => (
                                         <Autocomplete
                                             className="mx-4 mt-8 mb-16"
-                                            onChange={(event, item) => onChange(item)}
+                                            freeSolo
                                             value={value}
                                             options={liabilityTypes}
+                                            onChange={(event, item) => onChange(item)}
+                                            onInputChange={(ev, newValue) => {
+                                                setValue("type", { id: newValue, label: newValue })
+                                            }}
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
@@ -159,6 +191,25 @@ function LiabilityManagementForm() {
                                         />
                                     )}
                                 />
+
+                                <Controller
+                                    name="title"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            type="text"
+                                            label="Title"
+                                            className="mx-4 mt-8 mb-16"
+                                            variant="outlined"
+                                            error={errors?.title?.message || ""}
+                                            helperText={errors?.title?.message || ""}
+                                        />
+                                    )}
+                                />
+
+
                                 <Controller
                                     name={"amount"}
                                     defaultValue=""
@@ -198,32 +249,6 @@ function LiabilityManagementForm() {
                                         </LocalizationProvider>
                                     )}
                                 />
-                            </div>
-                            <div>
-                                <FormControl>
-                                    <FormLabel component="legend">Choose Ledger Type</FormLabel>
-                                    <RadioGroup
-                                        row
-                                        aria-labelledby="demo-row-radio-buttons-group-label"
-                                        name="row-radio-buttons-group"
-                                        onChange={(e) => {
-                                            clearErrors("ledger_type")
-                                            setValue("ledger_type", e.target.value)
-                                        }}
-                                    >
-                                        <FormControlLabel
-                                            value={"Cash"}
-                                            control={<Radio />}
-                                            label={"Cash"}
-                                        />
-                                        <FormControlLabel
-                                            value={"Bank"}
-                                            control={<Radio />}
-                                            label={"Bank"}
-                                        />
-                                    </RadioGroup>
-                                </FormControl>
-                                {errors?.ledger_type?.message && <Typography className="text-red-600 text-sm mt-2"> {errors?.ledger_type?.message} </Typography>}
                             </div>
                         </div>
                     )
