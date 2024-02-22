@@ -2,7 +2,7 @@ import FuseScrollbars from '@fuse/core/FuseScrollbars';
 import { styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
-import Typography from '@mui/material/Typography';
+import { Typography, Pagination } from '@mui/material';
 import withReducer from 'app/store/withReducer';
 import React, { memo, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -12,7 +12,6 @@ import reducer from './store';
 import { closeNotificationPanel, selectNotificationPanelState, toggleNotificationPanel } from './store/stateSlice';
 import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
-import { setUser } from 'app/store/userSlice';
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
   '& .MuiDrawer-paper': {
@@ -25,16 +24,23 @@ function NotificationPanel() {
   const dispatch = useDispatch();
   const state = useSelector(selectNotificationPanelState);
   const [loading, setloading] = useState(false)
+  const [page, setPage] = useState(1)
+  const [totalPage, setTotalPage] = useState(1)
   const [notifications, setNotifications] = useState([])
+
+  function handleClose() {
+    dispatch(closeNotificationPanel());
+  }
 
   function getNotifications() {
     setloading(true)
-    apiService.getNotificationList().then(res => {
+    apiService.getNotificationList(page).then(res => {
       if (res?.code == 200) {
         const temp = []
         res?.data?.data?.forEach(item => {
           temp.push({ ...item, data: item?.data ? JSON.parse(item?.data) : null })
         })
+        setTotalPage(res?.data?.last_page)
         setNotifications(temp)
         localStorage.setItem("notificationCount", res?.notification_count || 0)
       }
@@ -43,10 +49,10 @@ function NotificationPanel() {
 
   useEffect(() => {
     getNotifications()
-  }, [])
+  }, [page])
 
-  function handleClose() {
-    dispatch(closeNotificationPanel());
+  function handleChangePage(ev, value) {
+    setPage(value);
   }
 
   return (
@@ -81,6 +87,12 @@ function NotificationPanel() {
                   />
                 ))}
               </div>
+
+              {totalPage > 1 && (
+                <div className='flex justify-center mt-5 mb-10'>
+                  <Pagination count={totalPage} page={page} onChange={handleChangePage} />
+                </div>
+              )}
             </FuseScrollbars>
           ) : (
             <div className="flex flex-1 items-center justify-center p-16">

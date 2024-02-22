@@ -2259,9 +2259,9 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
-  getNotificationList = () => {
+  getNotificationList = (page) => {
     return new Promise((resolve, reject) => {
-      http.get('get-notifications').then((response) => {
+      http.get('get-notifications?page=' + page).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else {
