@@ -134,15 +134,6 @@ const cols = [
     showInTable: false,
   },
   {
-    id: "occupation.name",
-    align: "left",
-    disablePadding: false,
-    label: "Occupation",
-    sort: false,
-    showInFilter: true,
-    showInTable: false,
-  },
-  {
     id: "religion.name",
     align: "left",
     disablePadding: false,

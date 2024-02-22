@@ -129,7 +129,7 @@ function PurchaseForm() {
                             per_unit_selling_price: parseFloat(item?.per_product_price) || 0,
                             cashback_type: item?.cashback_type || 'Fixed',
                             fix_cashback_amount: item?.cashback,
-                            tax: { id: item?.product?.tax || 0, label: item?.product?.tax || 0 },
+                            tax: { id: item?.tax || item?.product?.tax || 0, label: item?.tax || item?.product?.tax || 0 },
                             unit_id: { id: item?.product?.unit?.id || '', label: item?.product?.unit?.name || '' },
                             tax_type: item?.tax_type || 'inclusive',
                             tax_value: item?.tax_value || 0,

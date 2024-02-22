@@ -41,7 +41,6 @@ function VendorForm() {
     qualification: [],
     religion: [],
     gender: [],
-    occupation: [],
     income_group: [],
   });
   const { vendor_id } = useParams();
@@ -88,7 +87,6 @@ function VendorForm() {
         setValue('religion', { id: res?.religion?.id || "", label: res?.religion?.name || "" })
         setValue('marital_status', { id: res?.marital_status || "", label: res?.marital_status || "" })
         setValue('language', { id: res?.language || "", label: res?.language || "" })
-        setValue('occupation', { id: res?.occupation?.id || "", label: res?.occupation?.name || "" })
         setValue('qualification', { id: res?.qualification?.id || "", label: res?.qualification?.name || "" })
         setlink(res.profile_src);
       })
@@ -107,7 +105,7 @@ function VendorForm() {
 
   const getMetadata = async () => {
     try {
-      for (const option of ['qualification', 'religion', 'gender', 'occupation', 'income_group']) {
+      for (const option of ['qualification', 'religion', 'gender', 'income_group']) {
         const res = await apiService.getMetaCategory(option);
         if (res?.data?.status === 200) {
           const temp = []
@@ -178,7 +176,7 @@ function VendorForm() {
     const _form = new FormData()
     _form.append("whatsapp_mobile", data?.mobile);
     for (const key in data) {
-      if (key == 'status' || key == 'area' || key === 'qualification' || key === 'gender' || key === 'occupation' || key === 'marital_status' || key === 'language' || key === 'religion') {
+      if (key == 'status' || key == 'area' || key === 'qualification' || key === 'gender' || key === 'marital_status' || key === 'language' || key === 'religion') {
         _form.append(key, data[key]?.id)
       } else if (key == 'profile_image' && isUpload) {
         _form.append(key, data[key])

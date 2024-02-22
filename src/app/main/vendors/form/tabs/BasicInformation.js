@@ -343,30 +343,6 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
             />
 
             <Controller
-                name="occupation"
-                defaultValue=""
-                control={control}
-                render={({ field: { onChange, value } }) => (
-                    <Autocomplete
-                        className="mx-4 mt-8 mb-16"
-                        onChange={(event, item) => {
-                            onChange(item);
-                            setValue("occupation", item);
-                        }}
-                        value={value}
-                        options={metaData?.occupation}
-                        renderInput={(params) => (
-                            <TextField
-                                {...params}
-                                label="Occupation"
-                                error={errors?.occupation || ""}
-                                helperText={errors?.occupation?.id?.message || ""}
-                            />
-                        )}
-                    />
-                )}
-            />
-            <Controller
                 name="qualification"
                 defaultValue=""
                 control={control}

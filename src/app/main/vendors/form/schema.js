@@ -49,10 +49,6 @@ export const VendorSchema = yup.object({
         label: yup.string().required("Religion is required."),
     }),
 
-    occupation: yup.object({
-        id: yup.string().required("Occupation is required."),
-        label: yup.string().required("Occupation is required."),
-    }),
     qualification: yup.object({
         id: yup.string().required("qualification is required."),
         label: yup.string().required("qualification is required."),

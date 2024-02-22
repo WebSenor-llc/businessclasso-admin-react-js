@@ -271,6 +271,9 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
             _payload.append("type", itemType)
             _payload.append("name", data?.product?.label)
             _payload.append("store_id", user?.data?.selected_store?.id)
+            if (data?.tax) {
+                _payload.append("tax", data?.tax)
+            }
             apiService.createProduct(_payload).then(res => {
                 if (res?.code == 200) {
                     handleUnitUpdate(res?.data, data)
