@@ -2739,11 +2739,19 @@ function ListTable(props) {
                                                                 component="th"
                                                                 scope="row"
                                                               >
-                                                                <img
-                                                                  src={value}
-                                                                  alt=""
-                                                                  className="h-[40px] w-[40px]"
-                                                                />
+                                                                {value ? (
+                                                                  <img 
+                                                                    src={value}
+                                                                    alt="" 
+                                                                    className="h-[100px] w-[100px] object-contain"
+                                                                  />
+                                                                ):(
+                                                                  <img 
+                                                                    src={"assets/images/NoImage.png"}
+                                                                    alt="" 
+                                                                    className="h-[100px] w-[100px] object-contain"
+                                                                  />
+                                                                )}
                                                               </TableCell>
                                                             </React.Fragment>
                                                           )}

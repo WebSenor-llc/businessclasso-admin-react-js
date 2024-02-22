@@ -102,42 +102,27 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                     </Button>
                 ) : null}
 
-                {adStatus == "Unpublish" ? (
-                    activeStep == 4 ? (
-                        <Button
-                            variant="contained"
-                            color="secondary"
-                            type="submit"
-                            name="upload"
-                        >
-                            Make Payment
-                        </Button>
-                    ) : null
-                ) : (
-                    <>
-                        {activeStep == 4 ? (
-                            <Button
-                                variant="contained"
-                                className="primary-color"
-                                type="submit"
-                                name="draft"
-                            >
-                                Save as Draft
-                            </Button>
-                        ) : null}
+                {activeStep == 4 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        type="submit"
+                        name="draft"
+                    >
+                        Save as Draft
+                    </Button>
+                ) : null}
 
-                        {activeStep == 4 ? (
-                            <Button
-                                variant="contained"
-                                className="primary-color"
-                                type="submit"
-                                name="upload"
-                            >
-                                Next
-                            </Button>
-                        ) : null}
-                    </>
-                )}
+                {activeStep == 4 ? (
+                    <Button
+                        variant="contained"
+                        className="primary-color"
+                        type="submit"
+                        name="upload"
+                    >
+                        Publish
+                    </Button>
+                ) : null}
             </div>
         </div>
     )

@@ -254,22 +254,18 @@ function CreateAdForAdmin() {
             if (res?.code == 200) {
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
-                navigate("/apps/advertisement/admin/list");
-                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
-                  store.dispatch(
-                    showMessage({
-                      message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
-                      variant: "success"
-                    })
-                  );
-                } else {
-                  store.dispatch(
-                    showMessage({ message: res?.message, variant: "success" })
-                  );
-                }
+              navigate("/apps/advertisement/admin/list");
+              if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
+                store.dispatch(
+                  showMessage({
+                    message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+                    variant: "success"
+                  })
+                );
               } else {
-                setShowPaymentModal(true)
+                store.dispatch(
+                  showMessage({ message: res?.message, variant: "success" })
+                );
               }
             }
           })
@@ -286,22 +282,18 @@ function CreateAdForAdmin() {
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
-              if (event.nativeEvent.submitter.name == "draft" || data?.total_budget == 0 || data?.total_budget < 0) {
-                navigate("/apps/advertisement/admin/list");
-                if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
-                  store.dispatch(
-                    showMessage({
-                      message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
-                      variant: "success"
-                    })
-                  );
-                } else {
-                  store.dispatch(
-                    showMessage({ message: res?.message, variant: "success" })
-                  );
-                }
+              navigate("/apps/advertisement/admin/list");
+              if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
+                store.dispatch(
+                  showMessage({
+                    message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+                    variant: "success"
+                  })
+                );
               } else {
-                setShowPaymentModal(true)
+                store.dispatch(
+                  showMessage({ message: res?.message, variant: "success" })
+                );
               }
             }
           })

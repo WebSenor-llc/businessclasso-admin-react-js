@@ -228,62 +228,64 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                 </div>
 
                                 <div className="mt-10">
-                                    <div className="text-gray-800 font-medium">
+                                    <div className="text-gray-600 text-sm">
+                                        * Add different time at which ads will be displayed to the users.
+                                    </div>
+
+                                    <div className="text-gray-800 font-medium mt-5">
                                         Number of Views Per User Per Day: {fields?.length}
                                     </div>
 
-                                    <div className="mt-10">
-                                        {fields?.length > 0 && (
-                                            <div className="grid gap-10 mb-10">
-                                                {fields?.map((field, index) => (
-                                                    <div className="flex items-baseline gap-10" key={field?.id}>
-                                                        <Controller
-                                                            name={`ads_multi_view_time[${index}].time`}
-                                                            control={control}
-                                                            defaultValue=""
-                                                            render={({ field }) => (
-                                                                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                                                    <DemoContainer components={["TimePicker"]}>
-                                                                        <TimePicker
-                                                                            {...field}
-                                                                            label="Select Time"
-                                                                            ampm={false}
-                                                                            slotProps={{
-                                                                                textField: {
-                                                                                    error: Boolean(errors?.ads_multi_view_time?.[index]?.time?.message),
-                                                                                    helperText: errors?.ads_multi_view_time?.[index]?.time?.message
-                                                                                }
-                                                                            }}
-                                                                        />
-                                                                    </DemoContainer>
-                                                                </LocalizationProvider>
-                                                            )}
-                                                        />
-
-                                                        {index != 0 && (
-                                                            <Button
-                                                                size="small"
-                                                                variant="contained"
-                                                                disabled={Boolean(isDeleting)}
-                                                                style={{ backgroundColor: "#F96438" }}
-                                                                onClick={() => handleRemove(field, index)}
-                                                            >
-                                                                {isDeleting ? "Please wait" : "Remove"}
-                                                            </Button>
+                                    {fields?.length > 0 && (
+                                        <div className="grid gap-10 mb-10">
+                                            {fields?.map((field, index) => (
+                                                <div className="flex items-baseline gap-10" key={field?.id}>
+                                                    <Controller
+                                                        name={`ads_multi_view_time[${index}].time`}
+                                                        control={control}
+                                                        defaultValue=""
+                                                        render={({ field }) => (
+                                                            <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                                <DemoContainer components={["TimePicker"]}>
+                                                                    <TimePicker
+                                                                        {...field}
+                                                                        label="Select Time"
+                                                                        ampm={false}
+                                                                        slotProps={{
+                                                                            textField: {
+                                                                                error: Boolean(errors?.ads_multi_view_time?.[index]?.time?.message),
+                                                                                helperText: errors?.ads_multi_view_time?.[index]?.time?.message
+                                                                            }
+                                                                        }}
+                                                                    />
+                                                                </DemoContainer>
+                                                            </LocalizationProvider>
                                                         )}
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
+                                                    />
 
-                                        <Button
-                                            size="small"
-                                            variant="contained"
-                                            onClick={handleAppend}
-                                        >
-                                            + Add {fields?.length > 0 ? "more" : "Time"}
-                                        </Button>
-                                    </div>
+                                                    {index != 0 && (
+                                                        <Button
+                                                            size="small"
+                                                            variant="contained"
+                                                            disabled={Boolean(isDeleting)}
+                                                            style={{ backgroundColor: "#F96438" }}
+                                                            onClick={() => handleRemove(field, index)}
+                                                        >
+                                                            {isDeleting ? "Please wait" : "Remove"}
+                                                        </Button>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    <Button
+                                        size="small"
+                                        variant="contained"
+                                        onClick={handleAppend}
+                                    >
+                                        + Add {fields?.length > 0 ? "more" : "Time"}
+                                    </Button>
                                 </div>
                             </div>
                         )}
