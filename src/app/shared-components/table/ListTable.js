@@ -55,7 +55,8 @@ import http from "src/utils/http";
 import permissionUtils from "src/utils/permissionUtils";
 import formattedTitle from "src/utils/formattedTitle";
 import { globalSearchService } from "src/utils/subscribe";
-import GenerateQR from "../../main/create-empty-qr/list/GenerateQR";
+// import GenerateQR from "../../main/create-empty-qr/list/GenerateQR";
+import NewQRTemplate from "src/app/main/create-empty-qr/list/NewQRTemplate";
 import TableDropDown from "../tabledropdown/TableDropDown";
 import TableFilter from "./TableFilter";
 import DownloadStoreQR from "../../main/all-businesses/DownloadStoreQr"
@@ -2232,7 +2233,7 @@ function ListTable(props) {
                                               primary="Download QR"
                                             /> */}
                                             <PDFDownloadLink
-                                              document={<GenerateQR selectedQr={selectedQr} />}
+                                              document={<NewQRTemplate selectedQr={selectedQr} />}
                                               fileName="qr_template.pdf"
                                               style={{ textDecoration: 'none' }}
                                             >
