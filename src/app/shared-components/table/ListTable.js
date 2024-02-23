@@ -2827,7 +2827,7 @@ function ListTable(props) {
                                                     component="th"
                                                     scope="row"
                                                   >
-                                                    <div className="flex items-center gap-10 flex-wrap">
+                                                    <div className="flex items-center gap-10 w-max">
                                                     {props.editAction && (
                                                       <slot onClick={() => onProps(n, 'edit')}>
                                                         {props.editAction}
