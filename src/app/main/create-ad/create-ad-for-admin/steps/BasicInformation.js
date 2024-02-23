@@ -47,6 +47,7 @@ function BasicInformation({
   const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
   const [showCropperModal, setShowCropperModal] = useState(false)
   const [showDeleteAlert, setShowDeleteAlert] = useState(false)
+  const [bannerLoaded, setBannerLoaded] = useState(false)
 
   const getAdvertisementType = () => {
     apiService
@@ -131,6 +132,7 @@ function BasicInformation({
         let temp = [{ url: file }];
         setBanners(temp);
         setValue("banners", temp);
+        setBannerLoaded(false)
         setShowCropperModal(true)
       } else if (adType == "Banners") {
         let temp = [...banners];
@@ -139,6 +141,7 @@ function BasicInformation({
         setBanners(temp);
         setSingleBanner(tempData);
         setValue("banners", temp);
+        setBannerLoaded(false)
         setShowCropperModal(true)
       } else {
         const videoElement = document.createElement("video");
@@ -160,12 +163,12 @@ function BasicInformation({
             let temp = [{ url: file }];
             setBanners(temp);
             setValue("banners", temp);
-            let videoRes = [
-              {
-                width: Math.ceil(videoElement.videoWidth),
-                height: Math.ceil(videoElement.videoHeight),
-              },
-            ];
+            setBannerLoaded(false)
+            let videoRes = {
+              width: Math.ceil(videoElement.videoWidth),
+              height: Math.ceil(videoElement.videoHeight),
+            }
+
             setValue("ads_img_details", videoRes);
           }
 
@@ -222,6 +225,18 @@ function BasicInformation({
   function handleCustomerCommission(inputValue) {
     if (inputValue > Number(watch("commission"))) {
       setValue("customer_commission", Number(watch("commission"))?.toFixed(2));
+    }
+  }
+
+  function handleLoadImage(event) {
+    if (!bannerLoaded) {
+      const { naturalWidth, naturalHeight } = event?.target
+      const obj = {
+        width: naturalWidth,
+        height: naturalHeight
+      }
+      setValue("ads_img_details", obj)
+      setBannerLoaded(true)
     }
   }
 
@@ -601,6 +616,7 @@ function BasicInformation({
                                 key={index}
                                 src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
                                 className="h-[20rem]   w-[20rem] border mt-6 object-contain rounded-md ml-4"
+                                onLoad={handleLoadImage}
                               />
                               <Button
                                 variant="contained"
@@ -698,6 +714,7 @@ function BasicInformation({
                                 key={index}
                                 src={item?.primary_key ? item?.url : URL.createObjectURL(item?.url)}
                                 className="h-auto w-auto rounded-md ml-4 my-4"
+                                onLoad={handleLoadImage}
                               />
                               <Button
                                 variant="contained"

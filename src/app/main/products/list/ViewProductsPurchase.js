@@ -102,7 +102,7 @@ function ViewProductsPurchase() {
             }}
             header={
                 <CommonListHeader
-                    title={`${location?.state?.product_name || "Product"}'s Purchase List`}
+                    title={`Product's Purchase List`}
                     navigateBack={() => navigate(-1)}
                 />
             }

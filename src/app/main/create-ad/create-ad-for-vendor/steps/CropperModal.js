@@ -28,7 +28,7 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
             width: Math.ceil(detail?.width),
             height: Math.ceil(detail?.height),
         };
-        setValue("ads_img_details", imgRes);
+        // setValue("ads_img_details", imgRes);
     };
 
     const onCrop = (type) => {
@@ -59,6 +59,7 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                 setCroppedImg([...croppedImg, { url: newImg }]);
                 setBanners([...croppedImg, { url: newImg }]);
                 setValue("banners", [...croppedImg, { url: newImg }]);
+                setShow(false)
             });
         // if (croppedImg?.length == 0) {
         //     setBannerStyles(imgRes);
