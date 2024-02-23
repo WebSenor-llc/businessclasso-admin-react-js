@@ -3,7 +3,11 @@ import dayjs from "dayjs";
 function handleSetSubmit(data, event, banners, selectedGender) {
     const _form = new FormData()
     _form.append("created_for", "vendor")
-    _form.append('total_viewers', data?.viewers)
+    if (data?.user_view_limit){
+        _form.append('total_viewers', data?.user_view_limit)
+    } else {
+        _form.append('total_viewers', data?.viewers)
+    }
     _form.append("total_budget", data?.total_budget);
 
     selectedGender?.map((item, index) => {
