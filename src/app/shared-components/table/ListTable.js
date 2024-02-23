@@ -2626,7 +2626,7 @@ function ListTable(props) {
                                       }
 
                                       if (name === "action_type" && col.isChange) {
-                                        value = links.find((el) => el.id === n[col.id]).name;
+                                        value = links?.find((el) => el?.id === n?.[col?.id])?.name
                                       }
                                       if (name === "amount") {
                                         value = parseFloat(value)?.toFixed(2);

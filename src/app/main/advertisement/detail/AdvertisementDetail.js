@@ -40,7 +40,7 @@ function AdvertisementDetail() {
                     title={<Typography className="text-[24px] font-semibold">More Information</Typography>}
                 />
                 <CardContent>
-                    <div className="md:flex block gap-20">
+                    <div className="lg:flex block gap-20">
                         <div className="w-full md:max-w-[50%] flex gap-10">
                             {(adData?.ad_type == "Banner" || adData?.ad_type == "Banners") && (
                                 adData?.images?.map((banner, index) => {
@@ -62,7 +62,7 @@ function AdvertisementDetail() {
                                 />
                             )}
                         </div>
-                        <div className="md:w-[50%] text-[darkslategray] w-full mt-10 md:mt-0">
+                        <div className="md:w-[50%] text-[darkslategray] w-full mt-10 lg:mt-0">
                             <div className="flex items-center gap-10">
                                 <Typography className="font-medium md:text-[20px]">
                                     Campaign Name :

@@ -145,14 +145,14 @@ function VendorStoreList() {
       <CardHeader
             title="Partner Business"
             className="bg-primary-color font-medium"
-            action={
-              <IconButton  onClick={() => {
-                navigate("/apps/partner-store-form");
-                localStorage.setItem("current_vendor_id", vendor_id);
-              }}>
-                 <Create id="edit" className="cursor-pointer text-white" />
-              </IconButton>
-            }
+            // action={
+            //   <IconButton  onClick={() => {
+            //     navigate("/apps/partner-store-form");
+            //     localStorage.setItem("current_vendor_id", vendor_id);
+            //   }}>
+            //      <Create id="edit" className="cursor-pointer text-white" />
+            //   </IconButton>
+            // }
           />
         <CardContent>
           <div>

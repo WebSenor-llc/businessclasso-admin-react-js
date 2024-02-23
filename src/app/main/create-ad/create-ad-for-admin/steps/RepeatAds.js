@@ -58,7 +58,10 @@ function RepeatAds({ control, errors, setValue, watch }) {
             const viewPerDay = fields?.length
 
             let total_budget = bannerRate * (reduced_users || viewers)
-            const new_budget = total_budget * noOfDays * viewPerDay
+            let new_budget = total_budget
+            if (noOfDays && viewPerDay) {
+                new_budget = total_budget * noOfDays * viewPerDay
+            }
             setValue("total_budget", new_budget)
         }
     }, [watch("showEarnCommission"), watch("ads_view_per_day"), fields?.length])
