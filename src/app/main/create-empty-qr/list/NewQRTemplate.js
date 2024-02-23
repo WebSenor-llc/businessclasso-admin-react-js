@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
         width: 4 * 72, // 4 inches width
         height: 6 * 72, // 6 inches height
         position: 'relative',
+        border: "0.1px solid lightgray"
     },
     backgroundImage: {
         width: '100%',
