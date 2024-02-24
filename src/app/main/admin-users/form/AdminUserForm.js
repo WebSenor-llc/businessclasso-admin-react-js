@@ -362,10 +362,11 @@ export default function AdminUserForm(props) {
           .updateAdminUser(user_id, _form)
           .then((res) => {
             if (res.code === 200) {
+              navigate(-1)
               // eslint-disable-next-line no-unused-expressions
-              form?.role?.id === "agent"
-                ? navigate("/apps/promoters/list")
-                : navigate("/apps/admin-role/list");
+              // form?.role?.id === "agent"
+              //   ? navigate("/apps/promoters/list")
+              //   : navigate("/apps/admin-role/list");
             } else if (res.code === 422) {
               setErrors(res.errors);
             }
@@ -376,9 +377,7 @@ export default function AdminUserForm(props) {
           .addAdminUser(_form)
           .then((res) => {
             if (res.code === 200) {
-              form?.role?.id === "Agent"
-                ? navigate("/apps/promoters/list")
-                : navigate("/apps/admin-role/list");
+              navigate(-1)
             } else if (res.code === 422) {
               setErrors(res.errors);
             }

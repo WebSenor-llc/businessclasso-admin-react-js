@@ -31,6 +31,7 @@ function NotificationCard(props) {
         let notificationCount = parseInt(localStorage.getItem("notificationCount"))
         notificationCount -= 1
         localStorage.setItem("notificationCount", notificationCount)
+        window.dispatchEvent(new Event("localStorageUpdated"))
         setNotifications(updatedNotifications)
       }
     }).catch(error => console.log(error)).finally(() => setUnreading(false))
@@ -92,22 +93,11 @@ function NotificationCard(props) {
             disabled={Boolean(unreading)}
             onClick={() => handleUnreadNotification(item?.id)}
           >
-            Mark as unread
+            Mark as read
           </Button>
         )}
       </div>
-
-      {/* <IconButton
-        disableRipple
-        className="top-0 right-0 absolute p-8"
-        color="inherit"
-        size="small"
-        onClick={handleClose}
-      >
-        <FuseSvgIcon size={12} className="opacity-75" color="inherit">
-          heroicons-solid:x
-        </FuseSvgIcon>
-      </IconButton> */}
+      
       {item.children}
     </Card>
   );

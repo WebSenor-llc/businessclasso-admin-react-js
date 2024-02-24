@@ -1,14 +1,27 @@
 import Badge from '@mui/material/Badge';
 import IconButton from '@mui/material/IconButton';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import withReducer from 'app/store/withReducer';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import reducer from './store';
 import { toggleNotificationPanel } from './store/stateSlice';
+import { useEffect, useState } from 'react';
 
 function NotificationPanelToggleButton(props) {
   const dispatch = useDispatch();
-  const notificationCount = localStorage.getItem("notificationCount")
+  const [notificationCount, setNotificationCount] = useState(localStorage.getItem("notificationCount") || 0)
+
+  useEffect(() => {
+    const handleStorageChange = () => {
+      setNotificationCount((prev) => prev - 1)
+    };
+
+    window.addEventListener("localStorageUpdated", handleStorageChange)
+
+    return () => {
+      window.removeEventListener("localStorageUpdated", handleStorageChange)
+    }
+  }, [])
 
   return (
     <IconButton
