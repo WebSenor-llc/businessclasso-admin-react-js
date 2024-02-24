@@ -59,13 +59,20 @@ function setAudienceQueries(watch, selectedGender) {
         ageQuery = `start_age=${watch('min_age')}&end_age=${watch("max_age")}&`
     }
 
+    let ads_for = ""
+    if (watch("ad_for")?.id == "Customer" || watch("ad_for")?.id == "Vendor") {
+        ads_for = `ads_for=${watch("ad_for")?.id}`
+    }
+
     const query =
         combineLocationQry?.join("") +
         genderQry +
         occupationQry +
         incomeQry +
         religionQry +
-        interestQry + ageQuery;
+        interestQry +
+        ageQuery +
+        ads_for;
 
     return query
 }

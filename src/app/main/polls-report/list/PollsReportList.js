@@ -1,6 +1,5 @@
 import FuseLoading from '@fuse/core/FuseLoading'
 import FusePageCarded from '@fuse/core/FusePageCarded'
-import { Create } from '@mui/icons-material'
 import ListTable from 'app/shared-components/table/ListTable'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'

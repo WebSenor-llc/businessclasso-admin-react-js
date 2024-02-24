@@ -1,27 +1,55 @@
 import Button from "@mui/material/Button";
-import Input from "@mui/material/Input";
-import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { motion } from "framer-motion";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import FuseAnimate from "@fuse/core/FuseAnimate";
 import { Icon, useTheme } from "@mui/material";
 import { CSVLink } from "react-csv";
-import { useEffect, useState } from "react";
-import moment from "moment";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import permissionUtils from "src/utils/permissionUtils";
 import jsPDF from "jspdf";
+import formattedTitle from "src/utils/formattedTitle";
 
 function CommonListHeader(props) {
   const theme = useTheme();
-  const [downloadData, setDownloadData] = useState([]);
-  const [excelData, setExcelData] = useState([]);
-  const [header, setHeader] = useState([])
   const { t } = useTranslation('role');
+  const [header, setHeader] = useState([])
+  const [excelData, setExcelData] = useState([]);
   const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+  function formatExcelData() {
+    const headerData = []
+    const key = props?.columns ?? props?.cols
+    key?.forEach(col => headerData.push({ label: formattedTitle(col), key: col }))
+    setHeader(headerData)
+
+    const formattedData = props?.downloadData?.map(row => {
+      const cols = props?.columns ?? props?.cols
+      const formattedRow = {};
+
+      cols?.forEach(col => {
+        if (col?.includes(".")) {
+          const keys = col?.split(".");
+          let nestedValue = row;
+          keys?.forEach(key => {
+            nestedValue = nestedValue?.[key];
+          });
+          formattedRow[col] = nestedValue;
+        } else if (col?.includes("[0]")) {
+          const [parent, child] = col?.split("[0]");
+          formattedRow[col] = row?.[parent]?.[0]?.[child];
+        } else {
+          formattedRow[col] = row?.[col];
+        }
+      });
+      return formattedRow;
+    });
+
+    setExcelData(formattedData)
+  }
 
   useEffect(() => {
     if (props?.checkPermission) {
@@ -30,85 +58,38 @@ function CommonListHeader(props) {
         props?.checkPermission(hasPermission)
       }
     }
-  }, [])
 
-  useEffect(() => {
-    if (props?.columns?.length > 0 && props?.downloadData?.length > 0) {
-      const headerRow = props?.columns
-      const dataRows = props?.downloadData?.map(dataItem => {
-        return headerRow?.map((columName) => dataItem?.[columName])
-      })
-      setDownloadData(dataRows);
+    if (props?.downloadData?.length > 0) {
+      formatExcelData()
     }
-    if (props.downloadExcel && props?.cols) {
-      const column = []
-      props?.cols?.forEach(element => {
-        if (element.showInExcel) {
-          column.push({ id: element.id, label: element.label });
-        }
-      })
-      setHeader(column)
-      const rows = []
-      props.downloadData?.forEach((ele) => {
-        let final = [];
-        column.map(child => {
-          if (child.id.includes('.')) {
-            let first = child.id.split('.');
-            if (first.length === 2) {
-              if (ele?.[first?.[0]] && ele?.[first?.[0]]?.[first?.[1]]) {
-                final.push(ele?.[first?.[0]]?.[first?.[1]])
-              } else {
-                final.push('')
-              }
-            }
-          } else if (child?.id.includes('created')) {
-            final.push(moment(ele?.[child?.id]).format('YYYY-MM-DD'))
-          } else {
-            final.push(ele?.[child?.id])
-          }
-        })
-        rows.push(final)
-      })
-      const header = column.map(({ label, id }) => label)
-      const finalData = [header, ...rows]
-      setExcelData(finalData)
-    }
-  }, [props?.downloadData])
+  }, [props?.downloadData?.length])
 
   const handleDownloadPDF = () => {
-    let rows;
-    let columns = [];
-    if(props?.columns){
-      columns = props?.columns;
-      rows = props?.downloadData?.map((ele)=>{
-        let data = [];
-        props?.columns?.map((item)=>{
-          if(item.includes('.')){
-            let splitedItem = item.split('.');
-            data.push(ele[splitedItem[0]][splitedItem[1]]);
-          } else {
-            data.push(ele[item]);
-          }
-        });
-        return data;
+    const rows = []
+    const columns = [];
+    const key = props?.columns ?? props?.cols
+
+    props?.columns?.forEach(col => {
+      columns.push(formattedTitle(col));
+    });
+
+    props?.downloadData?.forEach(row => {
+      const rowData = []
+      key?.forEach(col => {
+        let value;
+        if (col.includes("[0]")) {
+          const [parent, child] = col?.split("[0]");
+          value = row?.[parent]?.[0]?.[child];
+        } else if (col?.includes(".")) {
+          const [parent, child] = col?.split(".");
+          value = row?.[parent]?.[child];
+        } else {
+          value = row?.[col];
+        }
+        rowData.push(value);
       })
-    } else if(props?.cols){
-      let colNames = [];
-      props?.cols?.map((col)=>colNames.push(col?.id));
-      columns = colNames;
-      rows = props?.downloadData?.map((ele)=>{
-        let data = [];
-        colNames?.map((item)=>{
-          if(item.includes('.')){
-            let splitedItem = item.split('.');
-            data.push(ele[splitedItem[0]][splitedItem[1]])
-          } else {
-            data.push(ele[item] || "")
-          }
-        });
-        return data;
-      })
-    }
+      rows.push(rowData)
+    })
 
     const pdfDoc = new jsPDF("l");
     pdfDoc.setFontSize(20);
@@ -122,8 +103,8 @@ function CommonListHeader(props) {
       pageBreak: "auto",
       rowPageBreak: "avoid",
       headStyles: {
-          fillColor: "#ffffff",
-          textColor: "#333333",
+        fillColor: "#ffffff",
+        textColor: "#333333",
       },
     });
     pdfDoc.save(props?.title + ".pdf")
@@ -150,7 +131,6 @@ function CommonListHeader(props) {
           </FuseAnimate>
         ) : null}
         <div>
-
           <Typography
             component={motion.span}
             initial={{ x: -20 }}
@@ -160,50 +140,43 @@ function CommonListHeader(props) {
           >
             {props.title}
           </Typography>
-
-
         </div>
       </div>
 
       <div className="flex flex-col w-full sm:w-auto sm:flex-row space-y-16 sm:space-y-0 flex-1 items-center justify-end space-x-8">
-      {props?.downloadData?.length > 0 && (
-          <>
+        {props?.downloadData?.length > 0 && (
+          <React.Fragment>
             {props.downloadPdf && (
               <Button
                 className="text-white rounded-md primary-color "
                 variant="contained"
-                onClick={()=>handleDownloadPDF()}
+                onClick={() => handleDownloadPDF()}
               >
                 {t('EXPORTPDF')}
               </Button>
             )}
-          </>
+          </React.Fragment>
         )}
+
         {props?.downloadData?.length > 0 && (
-          <>
-            {props.download && (
-              <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={downloadData}>
+          <React.Fragment>
+            {(props?.download || props?.downloadExcel) && (
+              <CSVLink
+                headers={header}
+                data={excelData}
+                filename={`${props.title}.csv`}
+                className="downloadbtn text-white"
+              >
                 <Button
                   className="text-white rounded-md  "
                   variant="outlined"
-                  style={{background:"#134697"}}
+                  style={{ background: "#134697" }}
                 >
                   {t('EXPORTCSV')}
                 </Button>
               </CSVLink>
             )}
-          </>
-        )}
-
-        {props.downloadExcel && (
-          <CSVLink className="downloadbtn  text-white" filename={`${props.title}.csv`} data={excelData}>
-            <Button
-              className="text-white rounded-md primary-color "
-              variant="contained"
-            >
-              {t("DOWNLOADREPORT")}
-            </Button>
-          </CSVLink>
+          </React.Fragment>
         )}
 
         {props?.downloadData?.length > 0 && props.isMetaCategory && (
@@ -226,7 +199,7 @@ function CommonListHeader(props) {
         )}
 
         {props?.visibleButton && (
-          <>
+          <React.Fragment>
             {props?.action && (
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
@@ -237,14 +210,14 @@ function CommonListHeader(props) {
                   component={Link}
                   to={props?.action}
                   variant="contained"
-                  
+
                   startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
                 >
                   {props?.actionTitle || props.title.includes('QR') ? "Generate" : "Add"}
                 </Button>
               </motion.div>
             )}
-          </>
+          </React.Fragment>
         )}
 
         {props?.popupAction && (
@@ -255,7 +228,7 @@ function CommonListHeader(props) {
             <Button
               className="primary-color rounded-md"
               variant="outlined"
-              
+
               onClick={props?.popupAction}
               disabled={props?.disabled}
               startIcon={!props?.hideActionIcon && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
