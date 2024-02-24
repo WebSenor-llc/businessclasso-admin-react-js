@@ -1,7 +1,6 @@
 import { Button, IconButton, MenuItem, Popover, Tooltip } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
 import React, { useEffect, useState } from "react";
-import FileCopyOutlinedIcon from '@mui/icons-material/FileCopyOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import DialogForm from "./dialog-content/DialogForm";
@@ -23,7 +22,7 @@ const cols = [
         vendorStore: true,
         label: "Banner",
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
         isImageSrc: true,
     },
     {

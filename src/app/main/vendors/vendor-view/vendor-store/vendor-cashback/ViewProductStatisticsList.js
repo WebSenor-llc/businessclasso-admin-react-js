@@ -13,7 +13,7 @@ const cols = [
     isImageSrc: true,
     label: "Product Image",
     sort: false,
-    showInFilter: true,
+    showInFilter: false,
   },
   {
     id: "name",

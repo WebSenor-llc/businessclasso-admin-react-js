@@ -15,7 +15,7 @@ const cols = [
         disablePadding: false,
         label: "Image",
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
         vendorStore: true,
         isImageSrc: true,
     },

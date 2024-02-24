@@ -32,7 +32,7 @@ const cols = [
         label: "Image",
         sort: false,
         isImageSrc: true,
-        showInFilter: true,
+        showInFilter: false,
     },
     {
         id: "created_at",

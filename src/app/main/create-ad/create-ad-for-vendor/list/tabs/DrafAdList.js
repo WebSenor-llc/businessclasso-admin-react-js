@@ -27,7 +27,7 @@ const cols = [
         label: "Banner",
         vendorStore: true,
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
         isImageSrc: true,
     },
     {

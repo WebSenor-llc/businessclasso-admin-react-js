@@ -15,7 +15,7 @@ const cols = [
         disablePadding: false,
         label: "QR Image",
         sort: false,
-        showInFilter: true,
+        showInFilter: false,
         isImageSrc: true,
     },
     {

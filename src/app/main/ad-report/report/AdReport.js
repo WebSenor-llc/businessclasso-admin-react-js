@@ -81,7 +81,7 @@ function AdReport() {
             <Root
                 header={
                     <CommonFormHeader
-                        redirectUrl={"/apps/advertisement/list"}
+                        // redirectUrl={"/apps/advertisement/list"}
                         title={"Advertisement Report"}
                         hideSaveButton
                     />

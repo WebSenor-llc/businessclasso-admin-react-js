@@ -12,7 +12,7 @@ const cols = [
     disablePadding: false,
     label: "Profile",
     sort: false,
-    showInFilter: true,
+    showInFilter: false,
     isImageSrc: true,
   },
   {
