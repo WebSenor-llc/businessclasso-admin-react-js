@@ -6,7 +6,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
+function BasicInformation({ t, control, errors, setValue, vendor_id, metaData }) {
     const [showPassword, setShowPassword] = useState(false);
     const [cshowPassword, setCShowPassword] = useState(false);
     const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -30,7 +30,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="name"
-                        label="Name"
+                        label={t("NAME")}
                         error={errors?.name?.message || ""}
                         helperText={errors?.name?.message || ""}
                     />
@@ -47,7 +47,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="username"
-                        label="User Name"
+                        label={t("USERNAME")}
                         error={errors?.username?.message || ""}
                         helperText={errors?.username?.message || ""}
                     />
@@ -63,7 +63,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Email"
+                        label={t("EMAIL")}
                         error={errors?.email?.message || ""}
                         helperText={errors?.email?.message || ""}
                     />
@@ -79,7 +79,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
-                        label="Mobile"
+                        label={t("MOBILE")}
                         InputProps={{
                             inputProps: {
                                 min: 0,
@@ -104,7 +104,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                                 className="w-full"
                                 {...field}
                                 format="DD-MM-YYYY"
-                                label="Date of Birth"
+                                label={t("DOB")}
                                 slotProps={{
                                     textField: {
                                         helperText: errors?.dob?.message || "",
@@ -126,7 +126,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Password"
+                            label={t("PASSWORD")}
                             error={errors?.password?.message || ""}
                             helperText={errors?.password?.message || ""}
                             type={showPassword ? "text" : "password"}
@@ -158,7 +158,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Password Confirmation"
+                            label={t("CONFIRMPASSWORD")}
                             error={errors?.password_confirmation?.message || ""}
                             helperText={errors?.password_confirmation?.message || ""}
                             type={cshowPassword ? "text" : "password"}
@@ -190,7 +190,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Business Name"
+                        label={t("BUSINESSNAME")}
                         error={errors?.business_name?.message || ""}
                         helperText={errors?.business_name?.message || ""}
                     />
@@ -216,7 +216,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Status"
+                                label={t("STATUS")}
                                 error={errors?.status || ""}
                                 helperText={errors?.status?.id?.message || ""}
                             />
@@ -233,7 +233,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Aadhar Card Number"
+                        label={t("AADHARCARDNO")}
                         error={errors?.aadhar_no?.message || ""}
                         helperText={errors?.aadhar_no?.message || ""}
                     />
@@ -255,7 +255,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Gender"
+                                label={t("GENDER")}
                                 error={errors?.gender || ""}
                                 helperText={errors?.gender?.id?.message || ""}
                             />
@@ -279,7 +279,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Religion"
+                                label={t("RELIGION")}
                                 error={errors?.religion || ""}
                                 helperText={errors?.religion?.id?.message || ""}
                             />
@@ -306,7 +306,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Marital Status"
+                                label={t("MARITALSTATUS")}
                                 error={errors?.marital_status || ""}
                                 helperText={errors?.marital_status?.id?.message || ""}
                             />
@@ -333,7 +333,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Prefered Language"
+                                label={t("PREFEREDLANGUAGE")}
                                 error={errors?.language || ""}
                                 helperText={errors?.language?.id?.message || ""}
                             />
@@ -358,7 +358,7 @@ function BasicInformation({ control, errors, setValue, vendor_id, metaData }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Qualification"
+                                label={t("QUALIFICATION")}
                                 error={errors?.qualification || ""}
                                 helperText={errors?.qualification?.id?.message || ""}
                             />

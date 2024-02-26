@@ -2,7 +2,7 @@ import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
 import VendorForm from "./form/VendorForm";
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import VendorList from "./list/VendorList";
 import VendorStoreList from "./list/VendorStoreList";
 import VendorView from "./vendor-view/VendorView";
@@ -14,8 +14,10 @@ import VendorPendingCashback from "./vendor-view/vendor-store/vendor-cashback/Ve
 import ViewCustomerStatisticsList from './vendor-view/vendor-store/vendor-cashback/ViewCustomerStatisticsList';
 import ViewProductStatisticsList from './vendor-view/vendor-store/vendor-cashback/ViewProductStatisticsList';
 import ViewSuppliersStatisticsList from './vendor-view/vendor-store/vendor-cashback/ViewSuppliersStatisticsList';
+
 i18next.addResourceBundle('en', 'vendor', en);
-i18next.addResourceBundle('tr', 'vendor', tr);
+i18next.addResourceBundle('tr', 'vendor', hi);
+
 const VendorConfig = {
   settings: {
     layout: {

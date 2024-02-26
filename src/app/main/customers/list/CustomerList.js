@@ -10,6 +10,7 @@ import apiService from "src/app/services/apiService/apiService";
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import hasActionPermission from "src/utils/hasActionPermission";
 import AdvanceFilter from "./AdvanceFilters";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -188,15 +189,15 @@ const cols = [
     showInFilter: false,
   },
 ];
-function CustomerList(props) {
+
+function CustomerList() {
+  const { t } = useTranslation("customer")
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
   const [tabValue, setTabValue] = useState(0);
   const allPermissions = useSelector(({ auth }) => auth.permissions);
-  const [finalFilters,setFinalFilters]=useState({});
-  const [showFilter,setShowFilter]=useState(false);
-  
+
   function handleChangeTab(event, value) {
     setTabValue(value);
   }
@@ -217,11 +218,11 @@ function CustomerList(props) {
     setTableData(childData);
   };
 
-  
+
 
   return (
     <div className="relative">
-      
+
       <FusePageCarded
         classes={{
           content: "flex",
@@ -231,7 +232,7 @@ function CustomerList(props) {
         header={
           <React.Fragment>
             <CommonListHeader
-              title={"Customer"}
+              title={t("CUSTOMER")}
               action={"/apps/customer/form"}
               navigateBack={() => {
                 navigate(-1);
@@ -254,173 +255,170 @@ function CustomerList(props) {
         }
         content={
           <React.Fragment>
-           <div className="flex gap-20 items-center">
-
-            <Tabs
-              value={tabValue}
-              onChange={handleChangeTab}
-              indicatorColor="secondary"
-              textColor="secondary"
-              variant="scrollable"
-              scrollButtons="auto"
-              classes={{ root: "w-full h-64 border-b-1" }}
-            >
-              <Tab className="h-64" label="All" />
-              <Tab className="h-64" label="Active" />
-              <Tab className="h-64" label="Inactive" />
-            </Tabs>
-          {/*   <Button className="rounded-md  w-144" style={{background:"#134697"}} onClick={()=>setShowFilter(!showFilter)}>Advance Filters</Button> */}
-          </div>
-          <div className="flex flex-auto flex-row gap-20">
-            <div className="flex-auto">
-            {tabValue === 0 && (
-              <ListTable
-                /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
-                finalFilters={finalFilters} */
-                propsFilter={true}
-                cols={cols}
-                isCheckbox={true}
-                sendNotification={true}
-                onGetTableData={onGetTableData}
-                resource={"customer"}
-                editRoleAction={
-                  hasActionPermission(
-                    "admin_customer_update",
-                    allPermissions
-                  ) ? (
-                    <Button
-                      size="small"
-                      className="rounded-md"
-                      color="secondary"
-                      variant="contained"
-                      onGetProps={pageEditProps}
-                    >
-                      Edit
-                    </Button>
-                  ) : (
-                    ""
-                  )
-                }
-                viewRowData={
-                  hasActionPermission("admin_customer_view", allPermissions) ? (
-                    <React.Fragment>
-                      <Button
-                        size="small"
-                        color="secondary"
-                        className="rounded-md"
-                        variant="outlined"
-                        onGetProps={pageViewProps}
-                      >
-                        View
-                      </Button>
-                    </React.Fragment>
-                  ) : (
-                    ""
-                  )
-                }
-                actionLength={2}
-              />
-            )}
-
-            {tabValue === 1 && (
-              <ListTable
-                 /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
-                finalFilters={finalFilters} */
-                propsFilter={true}
-                cols={cols}
-                isCheckbox={true}
-                sendNotification={true}
-                onGetTableData={onGetTableData}
-                resource={"customer?status=active"}
-                editRoleAction={
-                  hasActionPermission(
-                    "admin_customer_update",
-                    allPermissions
-                  ) ? (
-                    <Button
-                      size="small"
-                      className="rounded-md"
-                      color="secondary"
-                      variant="contained"
-                      onGetProps={pageEditProps}
-                    >
-                      Edit
-                    </Button>
-                  ) : (
-                    ""
-                  )
-                }
-                viewRowData={
-                  hasActionPermission("admin_customer_view", allPermissions) ? (
-                    <React.Fragment>
-                      <Button
-                        size="small"
-                        className="rounded-md"
-                        color="secondary"
-                        variant="outlined"
-                        onGetProps={pageViewProps}
-                      >
-                        View
-                      </Button>
-                    </React.Fragment>
-                  ) : (
-                    ""
-                  )
-                }
-                actionLength={2}
-              />
-            )}
-
-            {tabValue === 2 && (
-              <ListTable
-                 /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
-                finalFilters={finalFilters} */
-                propsFilter={true}
-                cols={cols}
-                isCheckbox={true}
-                sendNotification={true}
-                onGetTableData={onGetTableData}
-                resource={"customer?status=inactive"}
-                editRoleAction={
-                  hasActionPermission(
-                    "admin_customer_update",
-                    allPermissions
-                  ) ? (
-                    <Button
-                      size="small"
-                      color="secondary"
-                      className="rounded-md"
-                      variant="contained"
-                      onGetProps={pageEditProps}
-                    >
-                      Edit
-                    </Button>
-                  ) : (
-                    ""
-                  )
-                }
-                viewRowData={
-                  hasActionPermission("admin_customer_view", allPermissions) ? (
-                    <React.Fragment>
-                      <Button
-                        size="small"
-                        className="rounded-md"
-                        color="secondary"
-                        variant="outlined"
-                        onGetProps={pageViewProps}
-                      >
-                        View
-                      </Button>
-                    </React.Fragment>
-                  ) : (
-                    ""
-                  )
-                }
-                actionLength={2}
-              />
-            )}
+            <div className="flex gap-20 items-center">
+              <Tabs
+                value={tabValue}
+                onChange={handleChangeTab}
+                indicatorColor="secondary"
+                textColor="secondary"
+                variant="scrollable"
+                scrollButtons="auto"
+                classes={{ root: "w-full h-64 border-b-1" }}
+              >
+                <Tab className="h-64" label={t("ALL")} />
+                <Tab className="h-64" label={t("ACTIVE")} />
+                <Tab className="h-64" label={t("INACTIVE")} />
+              </Tabs>
             </div>
-           {/*  {showFilter&&(
+
+            <div className="flex flex-auto flex-row gap-20">
+              <div className="flex-auto">
+                {tabValue === 0 && (
+                  <ListTable
+                    propsFilter={true}
+                    cols={cols}
+                    isCheckbox={true}
+                    sendNotification={true}
+                    onGetTableData={onGetTableData}
+                    resource={"customer"}
+                    editRoleAction={
+                      hasActionPermission(
+                        "admin_customer_update",
+                        allPermissions
+                      ) ? (
+                        <Button
+                          size="small"
+                          className="rounded-md"
+                          color="secondary"
+                          variant="contained"
+                          onGetProps={pageEditProps}
+                        >
+                          {t("EDIT")}
+                        </Button>
+                      ) : (
+                        ""
+                      )
+                    }
+                    viewRowData={
+                      hasActionPermission("admin_customer_view", allPermissions) ? (
+                        <React.Fragment>
+                          <Button
+                            size="small"
+                            color="secondary"
+                            className="rounded-md"
+                            variant="outlined"
+                            onGetProps={pageViewProps}
+                          >
+                            {t("VIEW")}
+                          </Button>
+                        </React.Fragment>
+                      ) : (
+                        ""
+                      )
+                    }
+                    actionLength={2}
+                  />
+                )}
+
+                {tabValue === 1 && (
+                  <ListTable
+                    /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                   finalFilters={finalFilters} */
+                    propsFilter={true}
+                    cols={cols}
+                    isCheckbox={true}
+                    sendNotification={true}
+                    onGetTableData={onGetTableData}
+                    resource={"customer?status=active"}
+                    editRoleAction={
+                      hasActionPermission(
+                        "admin_customer_update",
+                        allPermissions
+                      ) ? (
+                        <Button
+                          size="small"
+                          className="rounded-md"
+                          color="secondary"
+                          variant="contained"
+                          onGetProps={pageEditProps}
+                        >
+                          {t("EDIT")}
+                        </Button>
+                      ) : (
+                        ""
+                      )
+                    }
+                    viewRowData={
+                      hasActionPermission("admin_customer_view", allPermissions) ? (
+                        <React.Fragment>
+                          <Button
+                            size="small"
+                            className="rounded-md"
+                            color="secondary"
+                            variant="outlined"
+                            onGetProps={pageViewProps}
+                          >
+                            {t("VIEW")}
+                          </Button>
+                        </React.Fragment>
+                      ) : (
+                        ""
+                      )
+                    }
+                    actionLength={2}
+                  />
+                )}
+
+                {tabValue === 2 && (
+                  <ListTable
+                    /* advanceFilterApplied={JSON.stringify(finalFilters)!=="{}"}
+                   finalFilters={finalFilters} */
+                    propsFilter={true}
+                    cols={cols}
+                    isCheckbox={true}
+                    sendNotification={true}
+                    onGetTableData={onGetTableData}
+                    resource={"customer?status=inactive"}
+                    editRoleAction={
+                      hasActionPermission(
+                        "admin_customer_update",
+                        allPermissions
+                      ) ? (
+                        <Button
+                          size="small"
+                          color="secondary"
+                          className="rounded-md"
+                          variant="contained"
+                          onGetProps={pageEditProps}
+                        >
+                          {t("EDIT")}
+                        </Button>
+                      ) : (
+                        ""
+                      )
+                    }
+                    viewRowData={
+                      hasActionPermission("admin_customer_view", allPermissions) ? (
+                        <React.Fragment>
+                          <Button
+                            size="small"
+                            className="rounded-md"
+                            color="secondary"
+                            variant="outlined"
+                            onGetProps={pageViewProps}
+                          >
+                            {t("VIEW")}
+                          </Button>
+                        </React.Fragment>
+                      ) : (
+                        ""
+                      )
+                    }
+                    actionLength={2}
+                  />
+                )}
+              </div>
+              {/*  {showFilter&&(
               <div className="w-[30%] ">
                <AdvanceFilter view={['occupation','religion']} setFinalFilters={setFinalFilters}/>
               </div>

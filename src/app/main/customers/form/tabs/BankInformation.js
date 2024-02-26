@@ -1,14 +1,14 @@
 import { TextField } from "@mui/material"
 import { Controller } from "react-hook-form"
 
-function BankInformation({ errors, control }) {
+function BankInformation({ t, errors, control }) {
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -20,7 +20,7 @@ function BankInformation({ errors, control }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Bank Name"
+                        label={t("BANKNAME")}
                         error={errors?.bank_name?.message || ""}
                         helperText={errors?.bank_name?.message || ""}
                     />
@@ -43,7 +43,7 @@ function BankInformation({ errors, control }) {
                             },
                             onKeyPress: handleKeyPress,
                         }}
-                        label="Bank Account Number"
+                        label={t("BANKACCOUNTNUMBER")}
                         error={errors?.account_number?.message || ""}
                         helperText={errors?.account_number?.message || ""}
                     />
@@ -59,7 +59,7 @@ function BankInformation({ errors, control }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Account Holder Name"
+                        label={t("ACCOUNTHOLDERNAME")}
                         error={errors?.account_holder_name?.message || ""}
                         helperText={errors?.account_holder_name?.message || ""}
                     />
@@ -75,7 +75,7 @@ function BankInformation({ errors, control }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="IFSC Code"
+                        label={t("IFSCCODE")}
                         error={errors?.ifsc_code?.message || ""}
                         helperText={errors?.ifsc_code?.message || ""}
                     />

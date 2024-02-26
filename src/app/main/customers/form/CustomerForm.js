@@ -21,6 +21,7 @@ import AddressInformation from "./tabs/AddressInformation";
 import BankInformation from "./tabs/BankInformation";
 import KYCInformation from "./tabs/KYCInformation";
 import clsx from "clsx";
+import { useTranslation } from "react-i18next";
 
 const defaultValues = {
   status: { id: "Active", label: "Active" },
@@ -28,6 +29,7 @@ const defaultValues = {
 };
 
 function CustomerForm() {
+  const { t } = useTranslation("customer")
   const navigate = useNavigate();
   const { customer_id } = useParams();
   const [metaData, setMetaData] = useState({
@@ -264,7 +266,7 @@ function CustomerForm() {
           <CommonFormHeader
             handleSubmit={handleSubmit}
             redirectUrl={"/apps/customer/list"}
-            title={"Customer"}
+            title={t("CUSTOMER")}
             id={customer_id}
           />
         }
@@ -293,7 +295,7 @@ function CustomerForm() {
                       errors?.dob) &&
                     "text-red-600"
                   )}
-                  label="Basic Information"
+                  label={t("BASICINFORMATION")}
                 />
                 <Tab
                   className={clsx(
@@ -304,21 +306,22 @@ function CustomerForm() {
                       errors?.ward_no) &&
                     "text-red-600"
                   )}
-                  label="Address Information"
+                  label={t("ADDRESSINFORMATION")}
                 />
-                <Tab className="h-64" label="Avatar" />
-                <Tab className="h-64" label="Bank Information" />
+                <Tab className="h-64" label={t("AVATAR")} />
+                <Tab className="h-64" label={t("BANKINFORMATION")} />
                 <Tab
                   className={(errors?.aadhar_no || errors?.pancard_no) &&
                     "text-red-600"
                   }
-                  label="KYC Information"
+                  label={t("KYCINFORMATION")}
                 />
               </Tabs>
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy className="flex flex-col justify-center w-full">
                   <div className={tabValue !== 0 ? "hidden" : ""}>
                     <BasicInformation
+                      t={t}
                       metaData={metaData}
                       errors={errors}
                       control={control}
@@ -329,6 +332,7 @@ function CustomerForm() {
 
                   <div className={tabValue !== 1 ? "hidden" : ""}>
                     <AddressInformation
+                      t={t}
                       setValue={setValue}
                       errors={errors}
                       control={control}
@@ -355,11 +359,11 @@ function CustomerForm() {
                   </div>
 
                   <div className={tabValue !== 3 ? "hidden" : ""}>
-                    <BankInformation control={control} errors={errors} />
+                    <BankInformation t={t} control={control} errors={errors} />
                   </div>
 
                   <div className={tabValue !== 4 ? "hidden" : ""}>
-                    <KYCInformation errors={errors} control={control} />
+                    <KYCInformation t={t} errors={errors} control={control} />
                   </div>
                 </Formsy>
               </div>

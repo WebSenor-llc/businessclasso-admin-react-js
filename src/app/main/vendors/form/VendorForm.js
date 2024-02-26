@@ -1,15 +1,8 @@
 import FuseLoading from "@fuse/core/FuseLoading/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import FuseWebCam from "@fuse/core/FuseWebcam/FuseWebcam";
-import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import { useForm } from "react-hook-form";
-import {
-  Tab,
-  Tabs,
-  TextField,
-  Autocomplete,
-} from "@mui/material";
+import { Tab, Tabs } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import Formsy from "formsy-react";
@@ -18,17 +11,11 @@ import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import apiService from "src/app/services/apiService/apiService";
 import commonUtils from "src/utils/commonUtils";
-import { Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { VendorSchema } from "./schema";
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
 import BasicInformation from "./tabs/BasicInformation";
-import AddressInformation from "./tabs/AddressInformation";
-import BankInformation from "./tabs/BankInformation";
-import KYCInformation from "./tabs/KYCInformation";
+import { useTranslation } from "react-i18next";
 
 const defaultValues = {
   status: { id: "Active", label: "Active" },
@@ -36,6 +23,7 @@ const defaultValues = {
 }
 
 function VendorForm() {
+  const { t } = useTranslation("vendor")
   const navigate = useNavigate();
   const [metaData, setMetaData] = useState({
     qualification: [],
@@ -230,7 +218,7 @@ function VendorForm() {
         header={
           <CommonFormHeader
             redirectUrl={"/apps/partner/list"}
-            title={"Partner"}
+            title={t("PARTNER")}
             id={vendor_id}
             loading={loading}
           />
@@ -249,11 +237,7 @@ function VendorForm() {
                 scrollButtons="auto"
                 classes={{ root: "w-full h-64 border-b-1" }}
               >
-                <Tab className="h-64" label="Basic Information" />
-                {/* <Tab className="h-64" label="Address Information" />
-                <Tab className="h-64" label="Avatar" />
-                <Tab className="h-64" label="Bank Information" />
-                <Tab className="h-64" label="KYC Information" /> */}
+                <Tab className="h-64" label={t("BASICINFORMATION")} />
               </Tabs>
               <div className="p-16 sm:p-24 max-w-3xl">
                 <Formsy
@@ -261,36 +245,8 @@ function VendorForm() {
                   className="flex flex-col justify-center w-full"
                 >
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <BasicInformation metaData={metaData} control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
+                    <BasicInformation t={t} metaData={metaData} control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
                   </div>
-
-                  {/*   <div className={tabValue !== 1 ? "hidden" : ""}>
-                    <AddressInformation areaOptions={areaOptions} control={control} errors={errors} handleSelectArea={handleSelectArea} handleSearchLocation={handleSearchLocation} setValue={setValue} />
-                  </div> */}
-
-                  {/*  <div className={tabValue !== 2 ? "hidden" : ""}>
-                    <div className="m-10">
-                      <FuseWebCam onCaptureImage={onCaptureImage} />
-                    </div>
-                    <div className="grid grid-cols-1">
-                      <FuseUploadAvatar
-                        name="profile_image"
-                        value={link || watch('profile_image')}
-                        src={link || watch('profile_image')}
-                        onFileChange={changeImage}
-                        required
-                        serverError={errors?.link}
-                      />
-                    </div>
-                  </div>
-
-                  <div className={tabValue !== 3 ? "hidden" : ""}>
-                    <BankInformation errors={errors} control={control} />
-                  </div>
-
-                  <div className={tabValue !== 4 ? "hidden" : ""}>
-                    <KYCInformation errors={errors} control={control} />
-                  </div> */}
                 </Formsy>
               </div>
             </>

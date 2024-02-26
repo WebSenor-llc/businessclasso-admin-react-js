@@ -1,7 +1,7 @@
 import { TextField } from "@mui/material"
 import { Controller } from "react-hook-form"
 
-function KYCInformation({ errors, control }) {
+function KYCInformation({ t, errors, control }) {
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -13,7 +13,7 @@ function KYCInformation({ errors, control }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Aadhar Number"
+                        label={t("AADHARCARDNO")}
                         error={errors?.aadhar_no?.message || ""}
                         helperText={errors?.aadhar_no?.message || ""}
                     />
@@ -29,7 +29,7 @@ function KYCInformation({ errors, control }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="PAN Number"
+                        label={t("PANNUMBER")}
                         error={errors?.pancard_no?.message || ""}
                         helperText={errors?.pancard_no?.message || ""}
                     />

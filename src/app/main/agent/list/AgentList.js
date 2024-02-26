@@ -2,6 +2,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button, Tab, Tabs } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
@@ -16,14 +17,6 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  // {
-  //     id: "email",
-  //     align: "left",
-  //     disablePadding: false,
-  //     label: "Email",
-  //     sort: false,
-  //     showInFilter: true,
-  // },
   {
     id: "mobile",
     align: "left",
@@ -52,6 +45,7 @@ const cols = [
 ];
 
 function AgentList() {
+  const { t } = useTranslation("agent")
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
@@ -88,7 +82,7 @@ function AgentList() {
       header={
         <React.Fragment>
           <CommonListHeader
-            title={"Promoters"}
+            title={t("PROMOTERS")}
             action={"/apps/admin-role/form"}
             navigateBack={() => {
               navigate(-1);
@@ -114,9 +108,9 @@ function AgentList() {
             scrollButtons="auto"
             classes={{ root: "w-full h-64 border-b-1" }}
           >
-            <Tab className="h-64" label="All" />
-            <Tab className="h-64" label="Active" />
-            <Tab className="h-64" label="Inactive" />
+            <Tab className="h-64" label={t("ALL")} />
+            <Tab className="h-64" label={t("ACTIVE")} />
+            <Tab className="h-64" label={t("INACTIVE")} />
           </Tabs>
 
           {tabValue === 0 && (
@@ -135,7 +129,7 @@ function AgentList() {
                     variant="contained"
                     onGetProps={pageEditProps}
                   >
-                    Edit
+                    {t("EDIT")}
                   </Button>
                 ) : (
                   ""
@@ -153,7 +147,7 @@ function AgentList() {
                       variant="contained"
                       onGetProps={viewPromoterDetails}
                     >
-                      View Details
+                      {t("VIEWDETAILS")}
                     </Button>
                   </React.Fragment>
                 ) : (
@@ -186,7 +180,7 @@ function AgentList() {
                     variant="contained"
                     onGetProps={pageEditProps}
                   >
-                    Edit
+                    {t("EDIT")}
                   </Button>
                 ) : (
                   ""
@@ -204,7 +198,7 @@ function AgentList() {
                       variant="contained"
                       onGetProps={viewPromoterDetails}
                     >
-                      View Details
+                      {t("VIEWDETAILS")}
                     </Button>
                   </React.Fragment>
                 ) : (
@@ -237,7 +231,7 @@ function AgentList() {
                     variant="contained"
                     onGetProps={pageEditProps}
                   >
-                    Edit
+                    {t("EDIT")}
                   </Button>
                 ) : (
                   ""
@@ -255,7 +249,7 @@ function AgentList() {
                       variant="contained"
                       onGetProps={viewPromoterDetails}
                     >
-                      View Details
+                      {t("VIEWDETAILS")}
                     </Button>
                   </React.Fragment>
                 ) : (

@@ -6,16 +6,16 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({metaData, control, errors, customer_id,setValue }) {
+function BasicInformation({ t, metaData, control, errors, customer_id, setValue }) {
     const [showPassword, setShowPassword] = useState(false);
     const [cshowPassword, setCShowPassword] = useState(false);
+   
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
     return (
         <div className="grid gap-10 lg:grid-cols-2">
             <Controller
@@ -28,7 +28,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="name"
-                        label="Name"
+                        label={t("NAME")}
                         error={errors?.name?.message || ""}
                         helperText={errors?.name?.message || ""}
                     />
@@ -40,12 +40,12 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                 control={control}
                 render={({ field }) => (
                     <TextField
-                    {...field}
-                    disabled={customer_id?true:false}
+                        {...field}
+                        disabled={customer_id ? true : false}
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="username"
-                        label="User Name"
+                        label={t("USERNAME")}
                         error={errors?.username?.message || ""}
                         helperText={errors?.username?.message || ""}
                     />
@@ -61,7 +61,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="Email"
+                        label={t("EMAIL")}
                         error={errors?.email?.message || ""}
                         helperText={errors?.email?.message || ""}
                     />
@@ -77,7 +77,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="number"
-                        label="Mobile"
+                        label={t("MOBILE")}
                         InputProps={{
                             inputProps: {
                                 min: 0,
@@ -102,7 +102,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                                 className="w-full"
                                 {...field}
                                 format="DD-MM-YYYY"
-                                label="Date of Birth"
+                                label={t("DOB")}
                                 slotProps={{
                                     textField: {
                                         helperText: errors?.dob?.message || "",
@@ -124,24 +124,23 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            
-                            label="Password"
+                            label={t("PASSWORD")}
                             error={errors?.password?.message || ""}
                             helperText={errors?.password?.message || ""}
-                            type={showPassword?"text":"password"}
+                            type={showPassword ? "text" : "password"}
                             InputProps={{
-                              endAdornment:(
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    aria-label="toggle password visibility"
-                                    onClick={()=>setShowPassword(!showPassword)}
-                                    onMouseDown={(e)=>e.preventDefault()}
-                                    edge="end"
-                                  >
-                                   {showPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
-                                  </IconButton>
-                                </InputAdornment>
-                              )
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            aria-label="toggle password visibility"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            edge="end"
+                                        >
+                                            {showPassword ? <VisibilityOff className="text-20" /> : <Visibility className="text-20" />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                )
                             }}
                         />
                     )}
@@ -157,22 +156,22 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            type={cshowPassword?"text":"password"}
+                            type={cshowPassword ? "text" : "password"}
                             InputProps={{
-                              endAdornment:(
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    aria-label="toggle password visibility"
-                                    onClick={()=>{setCShowPassword(!cshowPassword)}}
-                                    onMouseDown={(e)=>e.preventDefault()}
-                                    edge="end"
-                                  >
-                                   {cshowPassword ? <VisibilityOff className="text-20"/> : <Visibility className="text-20"/>}
-                                  </IconButton>
-                                </InputAdornment>
-                              )
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            aria-label="toggle password visibility"
+                                            onClick={() => { setCShowPassword(!cshowPassword) }}
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            edge="end"
+                                        >
+                                            {cshowPassword ? <VisibilityOff className="text-20" /> : <Visibility className="text-20" />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                )
                             }}
-                            label="Password Confirmation"
+                            label={t("CONFIRMPASSWORD")}
                             error={errors?.password_confirmation?.message || ""}
                             helperText={errors?.password_confirmation?.message || ""}
                         />
@@ -199,7 +198,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Status"
+                                label={t("STATUS")}
                                 error={errors?.status || ""}
                                 helperText={errors?.status?.id?.message || ""}
                             />
@@ -207,7 +206,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                     />
                 )}
             />
-             <Controller
+            <Controller
                 name="religion"
                 defaultValue=""
                 control={control}
@@ -223,7 +222,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Religion"
+                                label={t("RELIGION")}
                                 error={errors?.religion || ""}
                                 helperText={errors?.religion?.id?.message || ""}
                             />
@@ -247,7 +246,7 @@ function BasicInformation({metaData, control, errors, customer_id,setValue }) {
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Occupation"
+                                label={t("OCCUPATION")}
                                 error={errors?.occupation || ""}
                                 helperText={errors?.occupation?.id?.message || ""}
                             />

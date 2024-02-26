@@ -16,7 +16,6 @@ import dayjs from "dayjs";
 
 function CommonListHeader(props) {
   const theme = useTheme();
-  const { t } = useTranslation('role');
   const [header, setHeader] = useState([])
   const [excelData, setExcelData] = useState([]);
   const allPermissions = useSelector(({ auth }) => auth.permissions)
@@ -141,7 +140,7 @@ function CommonListHeader(props) {
               <Icon className="text-20">
                 {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
               </Icon>
-              <span className="mx-4">{t("GOBACK")}</span>
+              <span className="mx-4">Go Back</span>
             </Typography>
           </FuseAnimate>
         ) : null}
@@ -167,7 +166,7 @@ function CommonListHeader(props) {
                 variant="contained"
                 onClick={() => handleDownloadPDF()}
               >
-                {t('EXPORTPDF')}
+                Export PDF
               </Button>
             )}
           </React.Fragment>
@@ -187,7 +186,7 @@ function CommonListHeader(props) {
                   variant="outlined"
                   style={{ background: "#134697" }}
                 >
-                  {t('EXPORTCSV')}
+                  Export CSV
                 </Button>
               </CSVLink>
             )}

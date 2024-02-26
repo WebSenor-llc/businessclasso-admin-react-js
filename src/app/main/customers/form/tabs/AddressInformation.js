@@ -1,14 +1,15 @@
 import { Autocomplete, TextField } from "@mui/material";
 import { Controller } from "react-hook-form";
 
-function AddressInformation({ control, errors, areaOptions, setValue, handleSearchLocation, handleSelectArea }) {
+function AddressInformation({ t, control, errors, areaOptions, setValue, handleSearchLocation, handleSelectArea }) {
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
-          event.preventDefault();
+            event.preventDefault();
         }
-      };
-    
-    
+    };
+
+
     return (
         <div className="grid lg:grid-cols-2 gap-10">
             <Controller
@@ -27,7 +28,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                             },
                             onKeyPress: handleKeyPress,
                         }}
-                        label="PIN Code"
+                        label={t("PINCODE")}
                         onChange={(e) => {
                             field.onChange(e)
                             handleSearchLocation(e.target.value)
@@ -55,7 +56,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label="Area"
+                                label={t("AREA")}
                                 error={errors?.area?.id || ""}
                                 helperText={errors?.area?.id?.message || ""}
                             />
@@ -72,7 +73,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Contry"
+                        label={t("COUNTRY")}
                         type="text"
                         variant="outlined"
                         disabled
@@ -90,7 +91,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="State"
+                        label={t("STATE")}
                         disabled
                         error={errors?.state?.message || ""}
                         helperText={errors?.state?.message || ""}
@@ -107,7 +108,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                         {...field}
                         className="mx-4 mt-8 mb-16"
                         type="text"
-                        label="City"
+                        label={t("CITY")}
                         disabled
                         error={errors?.city?.message || ""}
                         helperText={errors?.city?.message || ""}
@@ -123,7 +124,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Tehsil"
+                        label={t("TEHSIL")}
                         type="text"
                         variant="outlined"
                         fullWidth
@@ -141,7 +142,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Ward number"
+                        label={t("WARDNUMBER")}
                         type="number"
                         variant="outlined"
                         InputProps={{
@@ -166,7 +167,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Sector number"
+                        label={t("SECTORNUMBER")}
                         type="number"
                         InputProps={{
                             inputProps: {
@@ -189,7 +190,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Shop no/House no/Office no"
+                        label={t("SHOPHOUSEOFFICE")}
                         type="number"
                         variant="outlined"
                         InputProps={{
@@ -212,7 +213,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Street Name"
+                        label={t("STREETNAME")}
                         type="text"
                         variant="outlined"
                         fullWidth
@@ -228,7 +229,7 @@ function AddressInformation({ control, errors, areaOptions, setValue, handleSear
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16"
-                        label="Street number"
+                        label={t("STREETNUMBER")}
                         type="number"
                         InputProps={{
                             inputProps: {

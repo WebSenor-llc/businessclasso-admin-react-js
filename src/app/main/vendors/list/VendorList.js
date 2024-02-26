@@ -8,6 +8,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import hasActionPermission from "src/utils/hasActionPermission";
 import AdvanceFilter from "../../customers/list/AdvanceFilters";
 import apiService from "src/app/services/apiService/apiService";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -179,7 +180,8 @@ const cols = [
   },
 ];
 
-function VendorList(props) {
+function VendorList() {
+  const { t } = useTranslation("vendor")
   const [data, setData] = useState({});
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
@@ -223,196 +225,197 @@ function VendorList(props) {
       }
     })
   }, [])
+
   return (
     <React.Fragment>
-      <div className={`grid ${showFilter?"sm:grid-cols-4":""}  grid-cols-1 gap-20`}>
+      <div className={`grid ${showFilter ? "sm:grid-cols-4" : ""}  grid-cols-1 gap-20`}>
         <div className="col-span-3">
-        <FusePageCarded
-          classes={{
-            content: "flex",
-            contentCard: "overflow-hidden",
-            header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-          }}
-          header={
-            <React.Fragment>
-              <CommonListHeader
-                title="Partners"
-                action="/apps/partner/form"
-                navigateBack={() => {
-                  navigate(-1);
-                }}
-                checkPermission={checkPermission}
-                visibleButton={permission}
-                permission={"partner_user_create"}
-                download={true}
-                downloadData={tableData?.data?.data}
-                columns={["username", "mobile", "created_at", "status"]}
-                downloadPdf={true}
-              />
-            </React.Fragment>
-          }
-          content={
-            <React.Fragment>
-              <div className="flex gap-20 items-center">
-                <Tabs
-                  value={tabValue}
-                  onChange={handleChangeTab}
-                  indicatorColor="secondary"
-                  textColor="secondary"
-                  variant="scrollable"
-                  scrollButtons="auto"
-                  classes={{ root: "w-full h-64 border-b-1" }}
-                >
-                  <Tab className="h-64" label="All" />
-                  <Tab className="h-64" label="Active" />
-                  <Tab className="h-64" label="Inactive" />
+          <FusePageCarded
+            classes={{
+              content: "flex",
+              contentCard: "overflow-hidden",
+              header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+              <React.Fragment>
+                <CommonListHeader
+                  title={t("PARTNERS")}
+                  action="/apps/partner/form"
+                  navigateBack={() => {
+                    navigate(-1);
+                  }}
+                  checkPermission={checkPermission}
+                  visibleButton={permission}
+                  permission={"partner_user_create"}
+                  download={true}
+                  downloadData={tableData?.data?.data}
+                  columns={["username", "mobile", "created_at", "status"]}
+                  downloadPdf={true}
+                />
+              </React.Fragment>
+            }
+            content={
+              <React.Fragment>
+                <div className="flex gap-20 items-center">
+                  <Tabs
+                    value={tabValue}
+                    onChange={handleChangeTab}
+                    indicatorColor="secondary"
+                    textColor="secondary"
+                    variant="scrollable"
+                    scrollButtons="auto"
+                    classes={{ root: "w-full h-64 border-b-1" }}
+                  >
+                    <Tab className="h-64" label={t("ALL")} />
+                    <Tab className="h-64" label={t("ACTIVE")} />
+                    <Tab className="h-64" label={t("INACTIVE")} />
 
-                </Tabs>
-                <Button className="rounded-md  w-144" style={{ background: "#134697" }} onClick={() => setShowFilter(!showFilter)}>Advance Filters</Button>
-              </div>
+                  </Tabs>
+                  <Button className="rounded-md  w-144" style={{ background: "#134697" }} onClick={() => setShowFilter(!showFilter)}>Advance Filters</Button>
+                </div>
 
-              {tabValue === 0 && (
-                <ListTable
-                  advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
-                  finalFilters={finalFilters}
-                  propsFilter
-                  cols={cols}
-                  isCheckbox={true}
-                  sendNotification={true}
-                  onGetTableData={onGetTableData}
-                  resource="vendor"
-                  editRoleAction={
-                    hasActionPermission("partner_user_update", allPermissions) ? (
-                      <Button
-                        size="small"
-                        color="secondary"
-                        variant="contained"
-                        onGetProps={pageEditProps}
-                      >
-                        Edit
-                      </Button>
-                    ) : (
-                      ""
-                    )
-                  }
-                  viewRowData={
-                    hasActionPermission("partner_user_view", allPermissions) ? (
-                      <React.Fragment>
+                {tabValue === 0 && (
+                  <ListTable
+                    advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
+                    finalFilters={finalFilters}
+                    propsFilter
+                    cols={cols}
+                    isCheckbox={true}
+                    sendNotification={true}
+                    onGetTableData={onGetTableData}
+                    resource="vendor"
+                    editRoleAction={
+                      hasActionPermission("partner_user_update", allPermissions) ? (
                         <Button
                           size="small"
                           color="secondary"
-                          variant="outlined"
-                          onGetProps={pageViewProps}
+                          variant="contained"
+                          onGetProps={pageEditProps}
                         >
-                          View
+                          {t("EDIT")}
                         </Button>
-                      </React.Fragment>
-                    ) : (
-                      ""
-                    )
-                  }
-                  actionLength={2}
-                />
-              )}
+                      ) : (
+                        ""
+                      )
+                    }
+                    viewRowData={
+                      hasActionPermission("partner_user_view", allPermissions) ? (
+                        <React.Fragment>
+                          <Button
+                            size="small"
+                            color="secondary"
+                            variant="outlined"
+                            onGetProps={pageViewProps}
+                          >
+                            {t("VIEW")}
+                          </Button>
+                        </React.Fragment>
+                      ) : (
+                        ""
+                      )
+                    }
+                    actionLength={2}
+                  />
+                )}
 
-              {tabValue === 1 && (
-                <ListTable
-                  advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
-                  finalFilters={finalFilters}
-                  propsFilter
-                  cols={cols}
-                  isCheckbox={true}
-                  sendNotification={true}
-                  onGetTableData={onGetTableData}
-                  resource="vendor?status=active"
-                  editRoleAction={
-                    hasActionPermission("partner_user_update", allPermissions) ? (
-                      <Button
-                        size="small"
-                        color="secondary"
-                        variant="contained"
-                        onGetProps={pageEditProps}
-                      >
-                        Edit
-                      </Button>
-                    ) : (
-                      ""
-                    )
-                  }
-                  viewRowData={
-                    hasActionPermission("partner_user_view", allPermissions) ? (
-                      <React.Fragment>
+                {tabValue === 1 && (
+                  <ListTable
+                    advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
+                    finalFilters={finalFilters}
+                    propsFilter
+                    cols={cols}
+                    isCheckbox={true}
+                    sendNotification={true}
+                    onGetTableData={onGetTableData}
+                    resource="vendor?status=active"
+                    editRoleAction={
+                      hasActionPermission("partner_user_update", allPermissions) ? (
                         <Button
                           size="small"
                           color="secondary"
-                          variant="outlined"
-                          onGetProps={pageViewProps}
+                          variant="contained"
+                          onGetProps={pageEditProps}
                         >
-                          View
+                          {t("EDIT")}
                         </Button>
-                      </React.Fragment>
-                    ) : (
-                      ""
-                    )
-                  }
-                  actionLength={2}
-                />
-              )}
+                      ) : (
+                        ""
+                      )
+                    }
+                    viewRowData={
+                      hasActionPermission("partner_user_view", allPermissions) ? (
+                        <React.Fragment>
+                          <Button
+                            size="small"
+                            color="secondary"
+                            variant="outlined"
+                            onGetProps={pageViewProps}
+                          >
+                            {t("VIEW")}
+                          </Button>
+                        </React.Fragment>
+                      ) : (
+                        ""
+                      )
+                    }
+                    actionLength={2}
+                  />
+                )}
 
-              {tabValue === 2 && (
-                <ListTable
-                  advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
-                  finalFilters={finalFilters}
-                  propsFilter
-                  cols={cols}
-                  isCheckbox={true}
-                  sendNotification={true}
-                  onGetTableData={onGetTableData}
-                  resource="vendor?status=inactive"
-                  editRoleAction={
-                    hasActionPermission("partner_user_update", allPermissions) ? (
-                      <Button
-                        size="small"
-                        color="secondary"
-                        variant="contained"
-                        onGetProps={pageEditProps}
-                      >
-                        Edit
-                      </Button>
-                    ) : (
-                      ""
-                    )
-                  }
-                  viewRowData={
-                    hasActionPermission("partner_user_view", allPermissions) ? (
-                      <React.Fragment>
+                {tabValue === 2 && (
+                  <ListTable
+                    advanceFilterApplied={JSON.stringify(finalFilters) !== "{}"}
+                    finalFilters={finalFilters}
+                    propsFilter
+                    cols={cols}
+                    isCheckbox={true}
+                    sendNotification={true}
+                    onGetTableData={onGetTableData}
+                    resource="vendor?status=inactive"
+                    editRoleAction={
+                      hasActionPermission("partner_user_update", allPermissions) ? (
                         <Button
                           size="small"
                           color="secondary"
-                          variant="outlined"
-                          onGetProps={pageViewProps}
+                          variant="contained"
+                          onGetProps={pageEditProps}
                         >
-                          View
+                          {t("EDIT")}
                         </Button>
-                      </React.Fragment>
-                    ) : (
-                      ""
-                    )
-                  }
-                  actionLength={2}
-                />
-              )}
-            </React.Fragment>
-          }
-          innerScroll
-        />
-      </div>
-      {showFilter && (
-        <div className="w-[20%] fixed right-[2rem] h-full flex items-center ">
-          <AdvanceFilter isBusinessName={true} data={data} setShowFilter={() => setShowFilter(false)} view={['type_of_ownership', 'type_of_registered_ownership', 'business_category', 'business_nature', 'business_type', 'business_work_category', 'monthly_turnover', 'interest']} setFinalFilters={setFinalFilters} />
+                      ) : (
+                        ""
+                      )
+                    }
+                    viewRowData={
+                      hasActionPermission("partner_user_view", allPermissions) ? (
+                        <React.Fragment>
+                          <Button
+                            size="small"
+                            color="secondary"
+                            variant="outlined"
+                            onGetProps={pageViewProps}
+                          >
+                            {t("VIEW")}
+                          </Button>
+                        </React.Fragment>
+                      ) : (
+                        ""
+                      )
+                    }
+                    actionLength={2}
+                  />
+                )}
+              </React.Fragment>
+            }
+            innerScroll
+          />
         </div>
-      )}
-    </div>
+        {showFilter && (
+          <div className="w-[20%] fixed right-[2rem] h-full flex items-center ">
+            <AdvanceFilter isBusinessName={true} data={data} setShowFilter={() => setShowFilter(false)} view={['type_of_ownership', 'type_of_registered_ownership', 'business_category', 'business_nature', 'business_type', 'business_work_category', 'monthly_turnover', 'interest']} setFinalFilters={setFinalFilters} />
+          </div>
+        )}
+      </div>
     </React.Fragment >
   );
 }
