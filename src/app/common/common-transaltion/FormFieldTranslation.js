@@ -38,6 +38,8 @@ const FormFieldTranslation = {
         BUSINESSCATEGORY: "Business Category",
         BUSINESSNATURE: "Business Nature",
         BUSINESSWORKCATEGORY: "Business Work Category",
+        STARTDATE: "Start Date",
+        ENDDATE: "End Date"
     },
 
     hi: {
@@ -77,6 +79,8 @@ const FormFieldTranslation = {
         BUSINESSCATEGORY: "BUSINESSCATEGORY",
         BUSINESSNATURE: "BUSINESSNATURE",
         BUSINESSWORKCATEGORY: "BUSINESSWORKCATEGORY",
+        STARTDATE: "STARTDATE",
+        ENDDATE: "ENDDATE"
     }
 }
 

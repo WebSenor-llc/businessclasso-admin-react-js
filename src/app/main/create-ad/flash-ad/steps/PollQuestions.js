@@ -1,7 +1,7 @@
 import { Button, TextField } from "@mui/material"
 import { Controller, useFieldArray } from "react-hook-form"
 
-function PollQuestions({ control, errors }) {
+function PollQuestions({ t, control, errors }) {
     const { fields, append, remove } = useFieldArray({
         control,
         name: 'answers'
@@ -25,7 +25,7 @@ function PollQuestions({ control, errors }) {
                     <TextField
                         {...field}
                         className="mx-4 mt-8 mb-16 w-full"
-                        label="Polling Title"
+                        label={t("POLLINGTITLE")}
                         type="text"
                         variant="outlined"
                         error={Boolean(errors?.question)}
@@ -45,7 +45,7 @@ function PollQuestions({ control, errors }) {
                                 <TextField
                                     {...field}
                                     className="w-full"
-                                    label={`Option ${index + 1}`}
+                                    label={`${t("OPTION")} ${index + 1}`}
                                     type="text"
                                     variant="outlined"
                                     error={Boolean(errors?.answers?.[index]?.option?.message)}

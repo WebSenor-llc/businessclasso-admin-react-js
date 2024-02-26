@@ -15,7 +15,8 @@ const TabTranslation = {
         STOPPED: "Stopped",
         UNPUBLISHED: "Unpublished",
         PENDINGAPPROVAL: "Pending Approval",
-        PAUSEDBYADMIN: "Paused By Admin"
+        PAUSEDBYADMIN: "Paused By Admin",
+        PREVIEW: "Preview"
     },
 
     hi: {
@@ -34,6 +35,7 @@ const TabTranslation = {
         UNPUBLISHED: "UNPUBLISHED",
         PENDINGAPPROVAL: "PENDINGAPPROVAL",
         PAUSEDBYADMIN: "PAUSEDBYADMIN",
+        PREVIEW: "PREVIEW"
     }
 }
 

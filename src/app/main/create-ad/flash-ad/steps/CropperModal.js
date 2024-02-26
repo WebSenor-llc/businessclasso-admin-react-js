@@ -1,10 +1,10 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Cropper } from "react-cropper";
 import { Button } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import defaultImageCropped from "src/utils/defaultImageCropped";
 
-function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setValue, setBanners, croppedImg, setCroppedImg, selectedAspectRatio, setSelectedAspectRatio, bannerStyles, setBannerStyles, setSingleBanner, singleBanner }) {
+function CropperModal({ t, watch, show, handleRemoveMedia, setShow, banners, setValue, setBanners, croppedImg, setCroppedImg, selectedAspectRatio, setSelectedAspectRatio, bannerStyles, setBannerStyles, setSingleBanner, singleBanner }) {
     const cropperRef = useRef(null);
     const cropperRef1 = useRef(null);
 
@@ -156,7 +156,7 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                         color="secondary"
                         onClick={() => handleRemoveMedia(singleBanner?.[0], 0)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         variant="contained"
@@ -164,7 +164,7 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                         color="secondary"
                         onClick={() => onCrop(watch("ad_type")?.id == "Banner" ? "single" : "multi")}
                     >
-                        Done
+                        {t("DONE")}
                     </Button>
                 </>
             }

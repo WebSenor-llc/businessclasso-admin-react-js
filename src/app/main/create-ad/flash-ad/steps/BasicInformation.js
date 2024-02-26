@@ -15,7 +15,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService";
 import CropperModal from "./CropperModal";
 
-function BasicInformation({ control, errors, setValue, watch, banners, setBanners, croppedImg, setCroppedImg }) {
+function BasicInformation({ t, control, errors, setValue, watch, banners, setBanners, croppedImg, setCroppedImg }) {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [modalData, setModalData] = useState({ data: "", type: "" });
     const [loading, setLoading] = useState(false);
@@ -185,18 +185,18 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
             <CommonActionModal
                 open={showDeleteModal}
                 onClose={() => setShowDeleteModal(false)}
-                title={"Delete Confirmation"}
-                content={"Are you sure you want to delete this?"}
+                title={t("DELETECONFIRMATION")}
+                content={t("DELETECONFIRMATIONFILE")}
                 actions={
                     <>
                         <Button onClick={() => setShowDeleteModal(false)}>
-                            No
+                            {t("NO")}
                         </Button>
                         <Button
                             disabled={loading ? true : false}
                             onClick={handleDeleteFilters}
                         >
-                            Yes
+                            {t("YES")}
                         </Button>
                     </>
                 }
@@ -223,7 +223,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            label="Ad Type*"
+                                            label={t("ADTYPE")}
                                             error={errors?.ad_type || ""}
                                             helperText={errors?.ad_type?.id?.message || ""}
                                         />
@@ -240,8 +240,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Campaign Name*"
-
+                                    label={t("CAMPAIGNNAME")}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.campaign_name || ""}
@@ -258,8 +257,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Campaign Description"
-
+                                    label={t("CAMPAIGNDESCRIPTION")}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.campaign_description || ""}
@@ -276,8 +274,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Ad Caption"
-
+                                    label={t("ADCAPTION")}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.captions || ""}
@@ -298,7 +295,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                             minDate={dayjs()}
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="Start Date"
+                                            label={t("STARTDATE")}
                                             slotProps={{
                                                 textField: {
                                                     helperText: errors?.start_date?.message || "",
@@ -321,7 +318,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                         <DatePicker
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="End Date"
+                                            label={t("ENDDATE")}
                                             disablePast
                                             value={value}
                                             onChange={(value) => {
@@ -355,7 +352,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
-                                        label="Search Locations*"
+                                        label={t("SEARCHLOCATION")}
                                         InputProps={{
                                             ...params.InputProps,
                                             endAdornment: (
@@ -397,7 +394,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                         )}
                     </div>
                     <div className="mt-10">
-                        {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-16  ps-4">Banner Image</Typography>}
+                        {watch("ad_type")?.id && <Typography variant="caption" className="text-gray-600 py-16  ps-4">{t("BANNERIMAGE")}</Typography>}
                         {watch("ad_type")?.id && (
                             <div className="mt-10">
                                 {watch("ad_type")?.id &&
@@ -412,8 +409,8 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                             component="label"
                                             htmlFor="button-file"
                                             className="productImageUpload flex items-center justify-center relative 
-                        min-w-128 w-128 h-128 rounded-16 mx-12  overflow-hidden cursor-pointer 
-                        shadow hover:shadow-lg"
+                                            min-w-128 w-128 h-128 rounded-16 mx-12  overflow-hidden cursor-pointer 
+                                            shadow hover:shadow-lg"
                                         >
                                             <input
                                                 accept={"image/*"}
@@ -426,7 +423,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                                 heroicons-outline:upload
                                             </FuseSvgIcon>
                                         </Box>
-                                        <div className="text-black ps-10 text-sm mt-10 font-300 mb-16">*Banner minimum dimention is 100 x 300px.</div>
+                                        <div className="text-black ps-10 text-sm mt-10 font-300 mb-16">{t("BANNERDIMENTIONS")}</div>
                                     </>}
                                 <div className="grid ">
                                     {banners?.length > 0 && (
@@ -440,7 +437,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                                         />
                                                         <div
                                                             className="absolute bg-red-500 text-white text-sm 
-                                            font-medium rounded-full p-2 cursor-pointer -top-[10px] -right-[10px]"
+                                                            font-medium rounded-full p-2 cursor-pointer -top-[10px] -right-[10px]"
                                                             onClick={() => handleRemoveMedia(item, index)}
                                                         >
                                                             <CancelIcon />
@@ -449,65 +446,24 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                                 );
                                             })
                                         ) : (
-                                            <>
-                                                <CropperModal
-                                                    show={showCropperModal}
-                                                    setShow={setShowCropperModal}
-                                                    banners={banners}
-                                                    setBanners={setBanners}
-                                                    croppedImg={croppedImg}
-                                                    setCroppedImg={setCroppedImg}
-                                                    setValue={setValue}
-                                                    bannerStyles={bannerStyles}
-                                                    setBannerStyles={setBannerStyles}
-                                                    selectedAspectRatio={selectedAspectRatio}
-                                                    setSelectedAspectRatio={setSelectedAspectRatio}
-                                                    setSingleBanner={setSingleBanner}
-                                                    singleBanner={singleBanner}
-                                                    watch={watch}
-                                                    handleRemoveMedia={handleRemoveMedia}
-                                                />
-
-                                                {/* <Cropper
-                                                    ref={cropperRef}
-                                                    src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
-                                                    style={{ height: 400, width: "100%" }}
-                                                    aspectRatio={1/1}
-                                                    guides={true}
-                                                    scale={1}
-                                                    viewMode={2}
-                                                    crop={crop}
-                                                /> */}
-                                                {/* <div className="mt-4">
-                                    <Typography>Select Aspect Ratio:</Typography>
-                                      <div className="flex gap-3 my-4">
-                                        {aspectRatios?.map((ratio, index) => (
-                                          <Typography
-                                            className={clsx("mx-3 cursor-pointer border-2 border-[#595959!important] px-6 rounded-md ",
-                                              selectedAspectRatio == ratio?.width / ratio?.height ? "bg-[#595959] text-white" : ""
-                                            )}
-                                            key={index}
-                                            onClick={() => selectAspectRatio(ratio)}
-                                          >
-                                            {ratio?.name}
-                                          </Typography>
-                                        ))}
-                                      </div>
-                                    </div> */}
-                                                {/* <div className="flex gap-10 items-center">
-                                                <Button variant="contained" className="mr-4 mt-8 w-max" color="secondary" onClick={() => onCrop()}>
-                                                    Crop
-                                                </Button>
-                                                <Button
-                                                  variant="contained"
-                                                  className="mr-4 mt-8 w-max"
-                                                  color="secondary"
-                                                  onClick={() => handleRemoveMedia(banners?.[0], 0)}
-                                                >
-                                                  Remove
-                                                </Button>
-                                                </div> */}
-                                            </>
+                                            <CropperModal
+                                                t={t}
+                                                show={showCropperModal}
+                                                setShow={setShowCropperModal}
+                                                banners={banners}
+                                                setBanners={setBanners}
+                                                croppedImg={croppedImg}
+                                                setCroppedImg={setCroppedImg}
+                                                setValue={setValue}
+                                                bannerStyles={bannerStyles}
+                                                setBannerStyles={setBannerStyles}
+                                                selectedAspectRatio={selectedAspectRatio}
+                                                setSelectedAspectRatio={setSelectedAspectRatio}
+                                                setSingleBanner={setSingleBanner}
+                                                singleBanner={singleBanner}
+                                                watch={watch}
+                                                handleRemoveMedia={handleRemoveMedia}
+                                            />
                                         )
                                     )}
                                 </div>
@@ -517,7 +473,6 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                             {errors?.banners?.message}
                                         </Typography>
                                     )}
-                                {/* <FuseInformation content={""} /> */}
                             </div>
                         )}
                     </div>
@@ -538,7 +493,7 @@ function BasicInformation({ control, errors, setValue, watch, banners, setBanner
                                                 }
                                             />
                                         }
-                                        label={"Enable for Vote"}
+                                        label={t("ENABLEFORVOTE")}
                                     />
                                 </FormGroup>
                             )}

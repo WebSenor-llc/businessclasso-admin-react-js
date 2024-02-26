@@ -15,10 +15,11 @@ import { CreateFlashAdSchema } from "../schema";
 import BasicInformation from "../steps/BasicInformation";
 import PollQuestions from "../steps/PollQuestions";
 import Preview from "../steps/Preview";
+import { useTranslation } from "react-i18next";
 
 const steps = [
-    "Basic Information",
-    "Preview",
+    "BASICINFORMATION",
+    "PREVIEW",
 ];
 
 const defaultValues = {
@@ -32,6 +33,7 @@ const defaultValues = {
 }
 
 function FlashAdForm() {
+    const { t } = useTranslation("create-adv")
     const navigate = useNavigate()
     const { user } = store.getState()
     const { flash_ad_id } = useParams()
@@ -46,7 +48,6 @@ function FlashAdForm() {
         setValue,
         control,
         watch,
-        getValues,
         formState: { errors, isDirty },
     } = useForm({
         mode: "onChange",
@@ -172,7 +173,7 @@ function FlashAdForm() {
                 _form.append('end_date', dayjs(data?.end_date).format("YYYY-MM-DD"))
             }
             data?.banners?.map((item, index) => {
-                if (item?.primary_key){
+                if (item?.primary_key) {
                     _form.append(`ad_file[${index}][id]`, item?.primary_key);
                 } else {
                     _form.append(`ad_file[${index}][image]`, item?.url);
@@ -368,7 +369,7 @@ function FlashAdForm() {
                                                         },
                                                     }}
                                                 >
-                                                    {item}
+                                                    {t(item)}
                                                 </StepLabel>
                                             </Step>
                                         );
@@ -378,6 +379,7 @@ function FlashAdForm() {
                                 <div className=" w-full mt-5">
                                     {activeStep == 0 && (
                                         <BasicInformation
+                                            t={t}
                                             control={control}
                                             errors={errors}
                                             setValue={setValue}
@@ -392,16 +394,15 @@ function FlashAdForm() {
                                     {watch("isVote") && activeStep == 0 && (
                                         <Card className="py-16 my-10">
                                             <CardContent>
-
                                                 <PollQuestions
+                                                    t={t}
                                                     control={control}
                                                     errors={errors}
                                                 />
-
                                             </CardContent>
                                         </Card>
                                     )}
-                                    {activeStep == 1 && <Preview watch={watch} />}
+                                    {activeStep == 1 && <Preview t={t} watch={watch} />}
                                 </div>
                                 <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white " style={{ zIndex: 10000 }}>
 
@@ -412,7 +413,7 @@ function FlashAdForm() {
                                                 color="secondary"
                                                 onClick={handleBack}
                                             >
-                                                Back
+                                                {t("BACK")}
                                             </Button>
                                         ) : null}
                                         {activeStep !== 1 ? (
@@ -421,7 +422,7 @@ function FlashAdForm() {
                                                 color="secondary"
                                                 type="submit"
                                             >
-                                                Next
+                                                {t("NEXT")}
                                             </Button>
                                         ) : null}
 
@@ -432,7 +433,7 @@ function FlashAdForm() {
                                                 type="submit"
                                                 name="draft"
                                             >
-                                                Save as Draft
+                                                {t("SAVEASDRAFT")}
                                             </Button>
                                         ) : null}
 
@@ -443,7 +444,7 @@ function FlashAdForm() {
                                                 type="submit"
                                                 name="upload"
                                             >
-                                                Upload Ad
+                                                {t("UPLOADAD")}
                                             </Button>
                                         ) : null}
                                     </div>

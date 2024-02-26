@@ -2,6 +2,7 @@ import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTra
 import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation";
 
 const locale = {
+    // list -->
     ADMINADVERTISEMENTS: "Admin Advertisements",
     CANCEL: "Cancel",
     REPEATADVERTISEMENT: "Repeat Advertisement",
@@ -26,6 +27,7 @@ const locale = {
     NO: "No",
     DELETECONFIRMATION: "Delete Confirmation",
     DELETEMESSAGE: "Are you sure you want to delete this advertisement?",
+    DELETECONFIRMATIONFILE: "Are you sure you want to delete this?",
     RESUMEADVERTISEMENT: "Resume Advertisement",
     RESUMEADVERTISEMENTMESSAGE: "Are you sure you want to resume this advertisement?",
     ADVERTISEMENTDETAIL: "Advertisement Detail",
@@ -50,6 +52,23 @@ const locale = {
     DOWNLOADINVOICE: "Download Invoice",
     SENDPAYREQUEST: "Send Pay Request",
     FLASHADVERTISEMENTS: "Flas Advertisements",
+
+    // form -->
+    ADTYPE: "Ad Type",
+    CAMPAIGNDESCRIPTION: "Campaign Description",
+    ADCAPTION: "Ad Caption",
+    SEARCHLOCATION: "Search Location",
+    BANNERIMAGE: "Banner Image",
+    DONE: "Done",
+    BANNERDIMENTIONS: "*Banner minimum dimention is 100 x 300px.",
+    ENABLEFORVOTE: "Enable For Vote",
+    POLLINGTITLE: "Polling Title",
+    OPTION: "Option",
+    BACK: "Back",
+    NEXT: "Next",
+    SAVEASDRAFT: "Save as Draft",
+    UPLOADAD: "Upload Ad",
+    
     ...TabTranslation.en,
     ...FormFieldTranslation.en,
 };
