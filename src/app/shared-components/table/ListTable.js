@@ -1667,10 +1667,9 @@ function ListTable(props) {
       http.get(props?.deleteResource + rowDatas?.id).then(res => {
         if (res?.code == 200) {
           getTableData(1)
-          store.dispatch(showMessage({ message: res?.message, variant: 'success' }));
+          store.dispatch(showMessage({ message: res?.data?.message, variant: 'success' }));
         } else {
-          console.log(res)
-          store.dispatch(showMessage({ message: res?.message, variant: 'error' }));
+          store.dispatch(showMessage({ message: res?.data?.message, variant: 'error' }));
         }
       }).finally(() => { setLoading(false); setDeleteRowModal(false); })
     } else if (props.deleteMethod === 'DELETE') {
