@@ -160,12 +160,13 @@ function AdminAdList() {
 
             {tabValue == 4 && (
               <UnpublishedAdList
+                setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
               />
             )}
 
             {tabValue == 5 && (
-              <UnapprovedAdList />
+              <UnapprovedAdList setColumns={setColumns} />
             )}
 
             {tabValue == 6 && (

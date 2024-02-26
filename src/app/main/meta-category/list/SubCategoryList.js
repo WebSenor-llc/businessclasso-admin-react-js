@@ -182,6 +182,7 @@ function SubCategoryList() {
                         download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
                         downloadPdf={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
                         uploadButtonLabel="Upload Categrory"
+                        columns={["name", "type", "status", "created_at"]}
                         downloadData={tableData?.data?.data}
                         checkPermission={checkPermission}
                         visibleButton={permission}

@@ -1,7 +1,7 @@
 import ListTable from "app/shared-components/table/ListTable";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
 import { Button, TextField, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
@@ -109,7 +109,7 @@ const cols = [
     },
 ];
 
-function UnApprovedAdList() {
+function UnApprovedAdList({setColumns}) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [showModal, setShowModal] = useState(false)
@@ -120,6 +120,10 @@ function UnApprovedAdList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [viewAdData, setViewAdData] = useState(null)
     const [showViewAdModal, setShowViewAdModal] = useState(false)
+
+    useEffect(() => {
+        setColumns(["campaign_name", "store.business_name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     const checkPermission = (childData) => {
         setPermission(childData);

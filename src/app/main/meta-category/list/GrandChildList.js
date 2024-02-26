@@ -164,6 +164,7 @@ function GrandChildList() {
                         setOpenModal={setOpenModal}
                         action={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form`}
                         redirectUrl={`/apps/meta-category/${type}/${parent_id}/list`}
+                        columns={["name", "type", "status", "created_at"]}
                         checkPermission={checkPermission}
                         visibleButton={permission}
                         permission={"admin_meta_category_create"}

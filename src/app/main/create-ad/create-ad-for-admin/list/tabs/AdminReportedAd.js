@@ -117,7 +117,7 @@ function AdminReportedAd({ setDownloadData, setColumns, setTabValue }) {
     const [loading, setloading] = useState(false)
 
     useEffect(() => {
-        setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+        setColumns(["campaign_name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
     }, [])
 
     const checkPermission = (childData) => {

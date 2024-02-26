@@ -111,7 +111,7 @@ const cols = [
     },
 ];
 
-function UnpublishedAdList({ handleDuplicateAd }) {
+function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
     const navigate = useNavigate()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -121,6 +121,10 @@ function UnpublishedAdList({ handleDuplicateAd }) {
     const [sendingPayRequest, setSendingPayRequest] = useState(false)
     const [rowId, setRowID] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
+
+    useEffect(() => {
+        setColumns(["campaign_name", "store.business_name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     const checkPermission = (childData) => {
         setPermission(childData);

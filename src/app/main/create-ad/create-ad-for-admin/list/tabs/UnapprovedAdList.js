@@ -1,5 +1,5 @@
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Typography } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
 import store from "app/store/index";
@@ -110,7 +110,7 @@ const cols = [
     },
 ];
 
-function UnapprovedAdList() {
+function UnapprovedAdList({setColumns}) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [showModal, setShowModal] = useState(false)
@@ -119,6 +119,10 @@ function UnapprovedAdList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [viewAdData, setViewAdData] = useState(null)
     const [showViewAdModal, setShowViewAdModal] = useState(false)
+
+    useEffect(() => {
+        setColumns(["campaign_name", "user.name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
+    }, []);
 
     const checkPermission = (childData) => {
         setPermission(childData);

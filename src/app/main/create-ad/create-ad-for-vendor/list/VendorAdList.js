@@ -162,11 +162,14 @@ function VendorAdList() {
             )}
 
             {tabValue == 4 && (
-              <UnpublishedAdList handleDuplicateAd={handleOpenModal} />
+              <UnpublishedAdList
+                setColumns={setColumns}
+                handleDuplicateAd={handleOpenModal}
+              />
             )}
 
             {tabValue == 5 && (
-              <UnApprovedAdList />
+              <UnApprovedAdList setColumns={setColumns} />
             )}
 
             {tabValue == 6 && (
