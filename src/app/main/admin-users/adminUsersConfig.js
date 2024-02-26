@@ -1,12 +1,14 @@
-import React, { lazy } from "react";
+import React from "react";
 import AdminUsersList from "./list/AdminUsersList";
 import AdminUserForm from "./form/AdminUserForm";
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
+
 i18next.addResourceBundle('en', 'admin-user', en);
-i18next.addResourceBundle('tr', 'admin-user', tr);
+i18next.addResourceBundle('tr', 'admin-user', hi);
+
 const AdminUsersConfig = {
   settings: {
     layout: {

@@ -1,103 +1,88 @@
-import { BarChart, WalletOutlined } from "@mui/icons-material";
+import { BarChart } from "@mui/icons-material";
 
 export const dashboard_quick_panel_data = [
   {
-    title: 'Ad Dashboard',
+    title: 'ADDASHBOARD',
     path: '/apps/advertisement/dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Partner Dashboard',
+    title: 'PARTNERDASHBOARD',
     path: '/apps/seller/dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Promotor Dashboard',
+    title: 'PROMOTERDASHBOARD',
     path: '/apps/promoters/list',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Cashback Dashboard',
+    title: 'CASHBACKDASHBOARD',
     path: '/apps/cash-back/dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Savings Dashboard',
+    title: 'SAVINGSDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Accounting Dashboard',
+    title: 'ACCOUNTINGDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Ad Design Dashboard',
+    title: 'ADDESIGNDASHBOARD',
     path: '/apps/requested-ad-design/list',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Printing Dashboard',
+    title: 'PRINTINGDASHBOARD',
     path: '/apps/printing-dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Software Improvement Dashboard',
+    title: 'SOFTWAREIMPROVEMENTDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Wallet Dashboard',
+    title: 'WALLETDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Balance Dashboard',
+    title: 'BALANCEDASHBOARD',
     path: '/apps/financial-statements/balance-sheet',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Report Ad Dashboard',
+    title: 'REPORTADDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Active User Static Dashboard',
+    title: 'ACTIVEUSERSTATICDASHBOARD',
     path: '/apps/customer/dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Report Review Dashboard',
+    title: 'REPORTREVIEWDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Refund Dashboard',
+    title: 'REFUNDDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Dashboard',
+    title: 'LEFTUSERDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Dashboard',
-    path: '',
-    icon: <BarChart sx={{ fontSize: 30 }} />
-  },
-  // {
-  //   title: 'Today List Dashboard',
-  //   path: '',
-  //   icon: <BarChart sx={{ fontSize: 30 }} />
-  // },
-  {
-    title: 'Left User Dashboard',
-    path: '',
-    icon: <BarChart sx={{ fontSize: 30 }} />
-  },
-  {
-    title: 'Commission Dashboard',
+    title: 'COMMISSIONDASHBOARD',
     path: '/apps/commission/dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
@@ -107,17 +92,17 @@ export const dashboard_quick_panel_data = [
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Expense Dashboard',
+    title: 'EMPLOYEEDASHBOARD',
     path: '/apps/expenses/dashboard',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Payment Dashboard',
+    title: 'PAYMENTDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },
   {
-    title: 'Pending Dashboard',
+    title: 'PENDINGDASHBOARD',
     path: '',
     icon: <BarChart sx={{ fontSize: 30 }} />
   },

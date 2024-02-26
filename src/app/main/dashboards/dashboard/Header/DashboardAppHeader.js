@@ -1,22 +1,15 @@
 import { Autocomplete, TextField } from "@mui/material";
-import Avatar from "@mui/material/Avatar";
-import Typography from "@mui/material/Typography";
-import { selectUser } from "app/store/userSlice";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import ApiService from "src/app/services/apiService";
 
-function DashboardAppHeader(props) {
-  const dispatch = useDispatch();
+function DashboardAppHeader() {
+  const { t } = useTranslation('dashboard')
   const navigate = useNavigate();
-  const user = useSelector(selectUser);
-  const { t } = useTranslation("dashboard");
   const [usersLoading, setUsersLoading] = useState(false);
   const [searchOptions, setSearchOptions] = useState([]);
   const [debounceTime, setDebounceTime] = useState(null);
-  const allPermissions = useSelector(({ auth }) => auth?.permissions);
 
   function searchUsers(searchedText) {
     if (debounceTime) {
@@ -62,24 +55,6 @@ function DashboardAppHeader(props) {
     <div className="flex flex-col w-full px-24 sm:px-12">
       <div className="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 ">
         <div className="flex-auto"></div>
-        {/* <div className="flex flex-auto items-center min-w-0">
-          <Avatar
-            className="flex-0 w-64 h-64 uppercase"
-            alt="user photo"
-            src={user?.data?.photoURL}
-          >
-            {user?.data?.displayName[0]}
-          </Avatar>
-          <div className="flex flex-col min-w-0 mx-16">
-            <Typography className="text-2xl md:text-5xl block font-400 tracking-tight leading-7 md:leading-snug truncate capitalize">
-              {`${t("WELCOME")},`}
-              <br />
-              <span className="font-600">
-                {user?.data?.displayName}
-              </span>
-            </Typography>
-          </div>
-        </div> */}
         <div className="flex items-center mt-10 sm:mt-10 sm:mx-8 space-x-12">
           <Autocomplete
             id="dashboard-search"
@@ -96,7 +71,7 @@ function DashboardAppHeader(props) {
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Search Partner/Business/Promoter/Customer"
+                label={t("SEARCHPARTNER")}
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "50px",

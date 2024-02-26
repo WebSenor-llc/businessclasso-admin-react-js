@@ -1,8 +1,3 @@
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-empty */
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable react/jsx-fragments */
-/* eslint-disable no-unused-expressions */
 import debounce from "lodash/debounce";
 import { FuseAutoCompleteFormsy, TextFieldFormsy } from "@fuse/core/formsy";
 import FuseUploadAvatar from "@fuse/core/formsy/FuseUploadAvatar";
@@ -14,7 +9,6 @@ import { useForm } from "@fuse/hooks";
 import { IconButton, InputAdornment, Tab, Tabs } from "@mui/material";
 import store from "app/store/index";
 import Formsy from "formsy-react";
-
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
@@ -23,20 +17,14 @@ import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader
 import apiService from "src/app/services/apiService/apiService";
 import commonUtils from "src/utils/commonUtils";
 import queryBuilder from "src/utils/queryBuilder";
-import { set, update } from "lodash";
-import { use } from "i18next";
-import { func, object } from "prop-types";
-import { showMessage } from "app/store/fuse/messageSlice";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import isValidUsername from "src/utils/isValidUsername";
 import { username_reg } from "src/utils/regex";
+import { useTranslation } from "react-i18next";
 
-export default function AdminUserForm(props) {
+export default function AdminUserForm() {
+  const { t } = useTranslation("admin-user")
   const { user } = store.getState()
-  const value = store.getState().auth.states || [];
-  const [stateOptions, setStateOptions] = useState([]);
-
-  // setStateOptions(value);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user_id } = useParams();
@@ -49,8 +37,6 @@ export default function AdminUserForm(props) {
   const [imageFile, setImageFile] = useState();
   const [cities, setCities] = useState([""]);
   const [isUpload, setIsUpload] = useState(false);
-  const [addressData, setAddressData] = useState([]);
-  const [area, setArea] = useState("");
   const { form, setForm } = useForm({
     name: "",
     username: "",
@@ -93,42 +79,6 @@ export default function AdminUserForm(props) {
       })
       .finally(() => setLoading(false));
   };
-
-  const getPincodes = debounce((e) => {
-    const pincode = e.target.value;
-
-    if (pincode) {
-      apiService
-        .getPincodeData(pincode)
-        .then((res) => {
-          if (res?.code === 200) {
-            const temp = [];
-            res?.data[0]?.PostOffice?.map((item) => {
-              temp.push({
-                id: item?.Name,
-                name: item?.Name,
-                state: item?.State,
-                country: item?.Country,
-                city: item?.District,
-              });
-            });
-            setArea(temp);
-            setForm({
-              ...form,
-              // state: res?.data[0]?.PostOffice[0]?.State,
-              // country: res?.data[0]?.PostOffice[0]?.Country,
-              // city: res?.data[0]?.PostOffice[0]?.District,
-              pincode,
-            });
-
-            // setAddressData(res?.data[0]?.PostOffice);
-            // setAreasOptions(temp);
-            // setAddressData(res?.data[0]?.PostOffice);
-          }
-        })
-        .catch((error) => console.log(error));
-    }
-  }, 1000);
 
   const getUserDetails = (id) => {
     setLoading(true);
@@ -356,40 +306,30 @@ export default function AdminUserForm(props) {
     // _form.append('username', 'WS-Vimal');
 
     // if (valid) {
-      if (user_id && user_id !== undefined) {
-        _form.append("_method", "PUT");
-        await apiService
-          .updateAdminUser(user_id, _form)
-          .then((res) => {
-            if (res.code === 200) {
-              navigate(-1)
-              // eslint-disable-next-line no-unused-expressions
-              // form?.role?.id === "agent"
-              //   ? navigate("/apps/promoters/list")
-              //   : navigate("/apps/admin-role/list");
-            } else if (res.code === 422) {
-              setErrors(res.errors);
-            }
-          })
-          .finally(() => setLoading(false));
-      } else {
-        await apiService
-          .addAdminUser(_form)
-          .then((res) => {
-            if (res.code === 200) {
-              navigate(-1)
-            } else if (res.code === 422) {
-              setErrors(res.errors);
-            }
-          })
-          .finally(() => setLoading(false));
-      }
-    // } else {
-    //   setLoading(false);
-    //   store.dispatch(
-    //     showMessage({ message: "Please fill all the required fields" })
-    //   );
-    // }
+    if (user_id && user_id !== undefined) {
+      _form.append("_method", "PUT");
+      await apiService
+        .updateAdminUser(user_id, _form)
+        .then((res) => {
+          if (res.code === 200) {
+            navigate(-1)
+          } else if (res.code === 422) {
+            setErrors(res.errors);
+          }
+        })
+        .finally(() => setLoading(false));
+    } else {
+      await apiService
+        .addAdminUser(_form)
+        .then((res) => {
+          if (res.code === 200) {
+            navigate(-1)
+          } else if (res.code === 422) {
+            setErrors(res.errors);
+          }
+        })
+        .finally(() => setLoading(false));
+    }
   }
 
   return noDataFound ? (
@@ -405,7 +345,7 @@ export default function AdminUserForm(props) {
         <CommonFormHeader
           handleSubmit={handleSubmit}
           redirectUrl={"/apps/admin-role/list"}
-          title={"User"}
+          title={t("USER")}
           id={user_id}
           disabled={Boolean(loading)}
         />
@@ -424,7 +364,7 @@ export default function AdminUserForm(props) {
               scrollButtons="auto"
               classes={{ root: "w-full h-64 border-b-1" }}
             >
-              <Tab className="h-64" label="Basic Information" />
+              <Tab className="h-64" label={t("BASICINFORMATION")} />
             </Tabs>
             <div className="p-16 sm:p-24 ">
               <Formsy onValidSubmit={handleSubmit} className=" w-full">
@@ -451,7 +391,7 @@ export default function AdminUserForm(props) {
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="name"
-                        label="Name"
+                        label={t("NAME")}
                         value={form?.name}
                         variant="outlined"
                         required
@@ -463,7 +403,7 @@ export default function AdminUserForm(props) {
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="email"
-                        label="Email"
+                        label={t("EMAIL")}
                         value={form?.email}
                         variant="outlined"
                         onChange={handleChange}
@@ -478,7 +418,7 @@ export default function AdminUserForm(props) {
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         name="username"
-                        label="Username"
+                        label={t("USERNAME")}
                         value={form?.username}
                         variant="outlined"
                         serverError={errors?.username}
@@ -490,7 +430,7 @@ export default function AdminUserForm(props) {
                         className="mx-4 mt-8 mb-16"
                         type="number"
                         name="mobile"
-                        label="Mobile"
+                        label={t("MOBILE")}
                         InputProps={{
                           inputProps: {
                             min: 0,
@@ -510,7 +450,7 @@ export default function AdminUserForm(props) {
                         className="mx-4 mt-8 mb-16 "
                         serverError={errors?.password}
                         // required={user_id ? false : true}
-                        label="Password"
+                        label={t("PASSWORD")}
                         id="password"
                         name="password"
                         value={form?.password}
@@ -538,7 +478,7 @@ export default function AdminUserForm(props) {
                       />
                       <TextFieldFormsy
                         className="mx-4 mt-8 mb-16"
-                        label="Confirm Password"
+                        label={t("CONFIRMPASSWORD")}
                         // required={user_id ? false : true}
                         name="password_confirmation"
                         value={form?.password_confirmation}
@@ -585,7 +525,7 @@ export default function AdminUserForm(props) {
                       )}
 
                       <FuseAutoCompleteFormsy
-                        label="Status"
+                        label={t("STATUS")}
                         className="mx-4 mt-8 mb-20"
                         name="status"
                         options={[

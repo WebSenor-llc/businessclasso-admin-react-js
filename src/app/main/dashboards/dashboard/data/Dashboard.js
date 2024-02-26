@@ -1,6 +1,5 @@
 import FusePageSimple from '@fuse/core/FusePageSimple';
 import { styled } from '@mui/material/styles';
-
 import FuseLoading from '@fuse/core/FuseLoading';
 import store from 'app/store/index';
 import { useEffect, useState } from 'react';
@@ -15,7 +14,6 @@ import DashboardStatistics from './DashboardStatistics';
 const Root = styled(FusePageSimple)(({ theme }) => ({
   '& .FusePageSimple-header': {
     backgroundColor: theme.palette.background.paper,
-   // boxShadow: `inset 0 0 0 1px  ${theme.palette.divider}`,
   },
 }));
 

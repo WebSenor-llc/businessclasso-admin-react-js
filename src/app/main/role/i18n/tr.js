@@ -1,9 +1,0 @@
-const locale = {
-  ROLES: "ROLES",
-  GOBACK: "GOBACK",
-  EXPORTCSV: "EXPORTCSV",
-  EXPORTPDF: "EXPORTPDF",
-  DOWNLOADREPORT: "DOWNLOADREPORT",
-};
-
-export default locale;

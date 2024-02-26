@@ -7,15 +7,16 @@ import { useForm } from "@fuse/hooks";
 import { Button, Icon, Typography, useTheme } from "@mui/material";
 import Formsy from "formsy-react";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
 
-export default function RoleForm(props) {
+export default function RoleForm() {
+  const { t } = useTranslation("role")
   const [loading, setLoading] = useState(false);
   const [givenPermissions, setGivenPermission] = useState([]);
   const theme = useTheme();
   const { role_id } = useParams();
-  const [allData, setAllData] = useState([]);
   const { form, handleChange, setForm } = useForm({
     name: "",
     title: "",
@@ -23,8 +24,9 @@ export default function RoleForm(props) {
   });
   const [errors, setErrors] = useState();
   const navigate = useNavigate();
+  const [idArray, setIdArray] = useState([]);
+  const [element, setElement] = useState([]);
 
-  let newPermissions;
   const getRoleData = (id) => {
     setLoading(true);
     let tags = [];
@@ -49,14 +51,9 @@ export default function RoleForm(props) {
       }
     });
   };
-  const [idArray, setIdArray] = useState([]);
-
-  const [isChecked, setIsChecked] = useState();
-  const [element, setElement] = useState([]);
-
+  
   const getPermission = (data) => {
     setLoading(true);
-
     apiService.getAllPermission().then((res) => {
       if (res.code === 200) {
         setLoading(false);
@@ -90,14 +87,6 @@ export default function RoleForm(props) {
       }
     });
   };
-
-  function handleChipChange(value, name) {
-    let newArray = [];
-    value.forEach((element) => {
-      newArray.push(element);
-    });
-    setForm({ ...form, [name]: newArray });
-  }
 
   async function handleSubmit() {
     setLoading(true);
@@ -207,7 +196,7 @@ export default function RoleForm(props) {
               <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
                 <FuseAnimate animation="transition.slideLeftIn" delay={300}>
                   <Typography className="truncate font-medium text-16 sm:text-20">
-                    {role_id ? "Update " : "Add "}Role
+                    {role_id ? t("UPDATEROLE") : t("ADDROLE")}
                   </Typography>
                 </FuseAnimate>
               </div>
@@ -219,11 +208,11 @@ export default function RoleForm(props) {
               className="whitespace-nowrap mx-4"
               variant="contained"
               color="secondary"
-              disabled={!form.name || !form.title || !form.permission.length}
+              disabled={!form.name || !form.title || !form.permission.length || loading}
               onClick={handleSubmit}
               type="submit"
             >
-              Save
+              {t("SAVE")}
             </Button>
           </div>
         </div>

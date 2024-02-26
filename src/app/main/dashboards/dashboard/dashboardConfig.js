@@ -9,13 +9,14 @@ import CashBackDashboard from './CashBack/CashBackDashboard';
 import RefundsDashboard from './Refund/RefundsDashboard';
 import PrintingDashboard from './printing/PrintingDashboard';
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from "./i18n/hi"
 import i18next from 'i18next';
 import { authRoles } from 'src/app/auth';
-i18next.addResourceBundle('en', 'dashboard', en);
-i18next.addResourceBundle('tr', 'dashboard', tr);
-const DashboardApp = lazy(() => import('./data/Dashboard'));
 
+i18next.addResourceBundle('en', 'dashboard', en);
+i18next.addResourceBundle('tr', 'dashboard', hi);
+
+const DashboardApp = lazy(() => import('./data/Dashboard'));
 
 const DashboardConfig = {
   settings: {

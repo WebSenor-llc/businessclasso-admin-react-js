@@ -1,9 +1,10 @@
 const locale = {
-  ROLES:'Roles',
-  GOBACK:"Go Back",
-  EXPORTCSV:"Export to CSV",
-  EXPORTPDF: "Export to PDF",
-  DOWNLOADREPORT:"Download Report"
+  ROLES: 'Roles',
+  EDIT: "Edit",
+  ADDROLE: "Add Role",
+  UPDATEROLE: "Update Role",
+  GOBACK: "Go Back",
+  SAVE: "Save",
 };
 
 export default locale;

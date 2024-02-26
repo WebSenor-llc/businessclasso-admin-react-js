@@ -36,7 +36,7 @@ const cols = [
   },
 ];
 
-function Role(props) {
+function Role() {
   const navigate = useNavigate();
   const { t } = useTranslation('role');
   const [tableData, setTableData] = useState(null);
@@ -91,7 +91,7 @@ function Role(props) {
                 variant="contained"
                 onGetProps={pageEditProps}
               >
-                Edit
+                {t("EDIT")}
               </Button>
             ) : ""
           }

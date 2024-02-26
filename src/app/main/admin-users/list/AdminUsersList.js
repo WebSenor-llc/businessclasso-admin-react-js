@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import { Button } from "@mui/material";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -16,14 +17,6 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: "email",
-  //   align: "left",
-  //   disablePadding: false,
-  //   label: "Email",
-  //   sort: false,
-  //   showInFilter: true,
-  // },
   {
     id: "mobile",
     align: "left",
@@ -59,7 +52,8 @@ const cols = [
   },
 ];
 
-function AdminUsersList(props) {
+function AdminUsersList() {
+  const {t} = useTranslation("admin-user")
   const navigate = useNavigate()
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
@@ -88,7 +82,7 @@ function AdminUsersList(props) {
         header={
           <React.Fragment>
             <CommonListHeader
-              title={"Admin Users"}
+              title={t("ADMINUSERS")}
               action={"/apps/admin-role/form"}
               navigateBack={() => { navigate(-1) }}
               checkPermission={checkPermission}
@@ -116,7 +110,7 @@ function AdminUsersList(props) {
                   variant="contained"
                   onGetProps={pageEditProps}
                 >
-                  Edit
+                  {t("EDIT")}
                 </Button>
               ) : ""
             }
