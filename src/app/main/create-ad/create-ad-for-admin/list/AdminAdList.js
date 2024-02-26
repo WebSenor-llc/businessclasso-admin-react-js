@@ -15,8 +15,10 @@ import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import UnapprovedAdList from "./tabs/UnapprovedAdList";
 import AppConfig from "src/utils/appConfig";
 import AdminReportedAd from "./tabs/AdminReportedAd";
+import { useTranslation } from "react-i18next";
 
 function AdminAdList() {
+  const { t } = useTranslation("create-adv")
   const navigate = useNavigate();
   const [tabValue, setTabValue] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -67,7 +69,7 @@ function AdminAdList() {
       }}
       header={
         <CommonListHeader
-          title={"Admin Advertisements"}
+          title={t("ADMINADVERTISEMENTS")}
           action="/apps/create-ad-for-admin/form"
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
@@ -84,12 +86,12 @@ function AdminAdList() {
           <CommonActionModal
             open={showModal}
             onClose={() => setShowModal(false)}
-            title={"Repeat Advertisement"}
-            content={"Are you sure you want to repeat this Advertisement?"}
+            title={t("REPEATADVERTISEMENT")}
+            content={t("REPEATCONFIRMATION")}
             actions={
               <>
                 <Button variant="contained" onClick={() => setShowModal(false)}>
-                  Cancel
+                  {t("CANCEL")}
                 </Button>
                 <Button
                   variant="contained"
@@ -97,7 +99,7 @@ function AdminAdList() {
                   onClick={handleDuplicateAd}
                   disabled={loading ? true : false}
                 >
-                  Yes
+                  {t("YES")}
                 </Button>
               </>
             }
@@ -112,21 +114,23 @@ function AdminAdList() {
             scrollButtons="auto"
             classes={{ root: "w-full h-64 border-b-1" }}
           >
-            <Tab className="h-64" label="Published" />
-            <Tab className="h-64" label="Draft" />
-            <Tab className="h-64" label="Paused" />
-            <Tab className="h-64" label="Stopped" />
-            <Tab className="h-64" label="Unpublished" />
+            <Tab className="h-64" label={t("PUBLISHED")} />
+            <Tab className="h-64" label={t("DRAFT")} />
+            <Tab className="h-64" label={t("PAUSED")} />
+            <Tab className="h-64" label={t("STOPPED")} />
+            <Tab className="h-64" label={t("UNPUBLISHED")} />
             {userRole == 'super-admin' && (
-              <Tab className="h-64" label="Pending Approval" />
+              <Tab className="h-64" label={t("PENDINGAPPROVAL")} />
             )}
             {userRole == 'super-admin' && (
-              <Tab className="h-64" label="Paused By Admin" />
+              <Tab className="h-64" label={t("PAUSEDBYADMIN")} />
             )}
           </Tabs>
+
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList
+                t={t}
                 setTabValue={setTabValue}
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
@@ -136,6 +140,7 @@ function AdminAdList() {
 
             {tabValue == 1 && (
               <DraftAdList
+                t={t}
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
@@ -144,6 +149,7 @@ function AdminAdList() {
 
             {tabValue == 2 && (
               <PausedAdList
+                t={t}
                 setTabValue={setTabValue}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
@@ -152,6 +158,7 @@ function AdminAdList() {
 
             {tabValue == 3 && (
               <StoppedAdList
+                t={t}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
@@ -160,17 +167,19 @@ function AdminAdList() {
 
             {tabValue == 4 && (
               <UnpublishedAdList
+                t={t}
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
               />
             )}
 
             {tabValue == 5 && (
-              <UnapprovedAdList setColumns={setColumns} />
+              <UnapprovedAdList t={t} setColumns={setColumns} />
             )}
 
             {tabValue == 6 && (
               <AdminReportedAd
+                t={t}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
                 setTabValue={setTabValue}

@@ -20,8 +20,9 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 function AdvertisementDashboard() {
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
-  const navigate=useNavigate();
-  const {t}=useTranslation('dashboard');
+  const navigate = useNavigate();
+  const { t } = useTranslation('dashboard');
+
   const GetStatisticsData = () => {
     setLoading(true);
     apiService
@@ -45,13 +46,13 @@ function AdvertisementDashboard() {
 
   return (
     <Root
-      header={<CommonListHeader title={t("ADVERTISEMENTDASHBOARD")} hideSearch  navigateBack={() => { navigate(-1) }}/>}
+      header={<CommonListHeader title={t("ADVERTISEMENTDASHBOARD")} hideSearch navigateBack={() => { navigate(-1) }} />}
       content={
         loading ? (
           <FuseLoading />
         ) : (
           <div className="w-full p-12 pt-16 bg-white h-full sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
-            <AdQuickPanel />
+            <AdQuickPanel t={t} />
             <AdAnalytics analytics={analytics} />
           </div>
         )

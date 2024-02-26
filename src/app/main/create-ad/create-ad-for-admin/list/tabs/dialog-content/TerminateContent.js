@@ -1,12 +1,11 @@
 import { TextField, Typography } from "@mui/material"
 import { Controller } from "react-hook-form"
 
-function TerminateContent({ control, errors }) {
+function TerminateContent({ t, control, errors }) {
     return (
         <div>
             <Typography>
-                Your ads will immediately be stopped and removed from the system. And this action is irreversible.
-                Any left balance of this ads campaign will be refunded back in your main wallet.
+                {t("STOPADMESSAGE")}
             </Typography>
 
             <div className="w-full flex justify-center">
@@ -21,7 +20,7 @@ function TerminateContent({ control, errors }) {
                     <TextField
                         {...field}
                         className="w-full"
-                        label="Enter Reason"
+                        label={t("ENTERREASON")}
                         type="text"
                         variant="outlined"
                         error={Boolean(errors?.reason?.message)}

@@ -6,10 +6,12 @@ import VendorAdList from "./create-ad-for-vendor/list/VendorAdList";
 import FlashAdForm from "./flash-ad/form/FlashAdForm";
 import FlashAdList from "./flash-ad/list/FlashAdList";
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
-i18next.addResourceBundle('en', 'create-ad-config', en);
-i18next.addResourceBundle('tr', 'create-ad-config', tr);
+
+i18next.addResourceBundle('en', 'create-adv', en);
+i18next.addResourceBundle('hi', 'create-adv', hi);
+
 const CreateAdConfig = {
   settings: {
     layout: {

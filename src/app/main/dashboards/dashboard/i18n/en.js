@@ -25,7 +25,12 @@ const locale = {
   ACCOUNTINGDASHBOARD: "Accounting Dashboard",
   COMMISSIONDASHBOARD: "Commission Dashboard",
   EXPENSESDASHBOARD: "Expenses Dashboard",
-  ADVERTISEMENTDASHBOARD: "Advertisement Dashboard"
+  ADVERTISEMENTDASHBOARD: "Advertisement Dashboard",
+  CREATEADFORADMIN: "Create Advertisement For Admin",
+  CREATEADFORVENDOR: "Create Advertisement For Partner",
+  ADMINADVERTISEMENTS: "Admin Advertisements",
+  PARTNERADVERTISEMENTS: "Partner Advertisements",
+  REQUESTADSDESIGN: "Requested Ads Design",
 };
 
 export default locale;

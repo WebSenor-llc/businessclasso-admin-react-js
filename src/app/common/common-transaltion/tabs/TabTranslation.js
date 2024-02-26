@@ -8,7 +8,14 @@ const TabTranslation = {
         ADDRESSINFORMATION: "Address Information",
         BANKINFORMATION: "Bank Information",
         AVATAR: "Avatar",
-        KYCINFORMATION: "KYC Information"
+        KYCINFORMATION: "KYC Information",
+        PUBLISHED: "Published",
+        DRAFT: "Draft",
+        PAUSED: "Paused",
+        STOPPED: "Stopped",
+        UNPUBLISHED: "Unpublished",
+        PENDINGAPPROVAL: "Pending Approval",
+        PAUSEDBYADMIN: "Paused By Admin"
     },
 
     hi: {
@@ -20,6 +27,13 @@ const TabTranslation = {
         BANKINFORMATION: "BANKINFORMATION",
         AVATAR: "AVATAR",
         KYCINFORMATION: "KYCINFORMATION",
+        PUBLISHED: "PUBLISHED",
+        DRAFT: "DRAFT",
+        PAUSED: "PAUSED",
+        STOPPED: "STOPPED",
+        UNPUBLISHED: "UNPUBLISHED",
+        PENDINGAPPROVAL: "PENDINGAPPROVAL",
+        PAUSEDBYADMIN: "PAUSEDBYADMIN",
     }
 }
 

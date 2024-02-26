@@ -1,34 +1,32 @@
 import React, { useEffect, useState } from "react";
 import FusePageCarded from "@fuse/core/FusePageCarded/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import ListTable from "app/shared-components/table/ListTable";
-import { AppBar, Autocomplete, Button, Card, CardContent, CardHeader, Checkbox, CircularProgress, FormControlLabel, TextField, Typography } from "@mui/material";
+import { Autocomplete, Button, Card, CardContent, CardHeader, CircularProgress, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
 import ApiService from "src/app/services/apiService";
 import apiService from "src/app/services/apiService/apiService";
-import { ManageCommissionSchema } from "./schema";
-import { banners_option, other_platform_opt, status_otp, type_opt } from "./fields_options";
-import clsx from "clsx";
+import { other_platform_opt, status_otp, type_opt } from "./fields_options";
 import store from "app/store/index";
-import { id } from "date-fns/locale";
 import AdsClickIcon from '@mui/icons-material/AdsClick';
 import hasActionPermission from "src/utils/hasActionPermission";
 import { useSelector } from "react-redux";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
+
 const defaultValues = {
     type: { id: "", label: "" },
     action_type: { id: "", label: "" },
     status: { id: "Active", label: "Active" },
 }
+
 function ManageCommission() {
+    const { t } = useTranslation("manage-commission")
     const allPermissions = useSelector(({ auth }) => auth.permissions)
     const [hasPermission, setHasPermission] = useState(false)
     const [currenType, setCurrentType] = useState('');
     const [loading, setLoading] = useState(false)
-    const navigate=useNavigate();
+    const navigate = useNavigate();
     const [actionType, setActionType] = useState({
         other_platform: false,
         multiple_banner: false,
@@ -65,17 +63,17 @@ function ManageCommission() {
             defaultValues,
             /*  resolver: yupResolver(ManageCommissionSchema) */
         })
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
         }
     };
 
-
     const onSubmit = async (data, action_type, type) => {
         const adminCommission = (Number(data?.amount) * Number(data?.admin_fee) / 100).toFixed(2);
         const userCommission = (Number(data?.amount) * Number(data?.customer_fee) / 100).toFixed(2);
-        const otherCommission = (Number((data?.amount * data?.customer_fee / 100) * data?.other_fee /100)).toFixed(2)
+        const otherCommission = (Number((data?.amount * data?.customer_fee / 100) * data?.other_fee / 100)).toFixed(2)
         setLoading(true)
         const _form = new FormData()
         console.log(data, errors)
@@ -103,9 +101,7 @@ function ManageCommission() {
                 err[`${type}`] = { ...err[`${type}`], [`${action_type}`]: { ...err[`${type}`][`${action_type}`], status: 'Status is required.' } }
             }
             setErrors(err)
-
         } else if ((errors[type][action_type] && Object.keys(errors[type][action_type]).length === 0) || (errors[type] && Object.keys(errors[type]).length === 0)) {
-
             _form.append('customer_fee', userCommission)
             _form.append('admin_fee', adminCommission)
             _form.append('amount', data?.amount)
@@ -159,19 +155,21 @@ function ManageCommission() {
 
         }
     };
+
     const getData = () => {
         apiService.getCommissionData().then(res => {
             if (res.code === 200) {
                 if (res.data.length > 0) {
                     let option = { ...form };
                     res.data.map((item) => {
-                        option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item, admin_fee: Number((Number(item?.admin_fee)*100)/Number(item?.amount)).toFixed(2), customer_fee: Number((Number(item?.customer_fee)*100)/Number(item?.amount)).toFixed(2), other_fee: Number(Number(item?.other_fee / item?.customer_fee * 100)).toFixed(2) } }
+                        option[item.type] = { ...option[item.type], [`${item.action_type}`]: { ...item, admin_fee: Number((Number(item?.admin_fee) * 100) / Number(item?.amount)).toFixed(2), customer_fee: Number((Number(item?.customer_fee) * 100) / Number(item?.amount)).toFixed(2), other_fee: Number(Number(item?.other_fee / item?.customer_fee * 100)).toFixed(2) } }
                     })
                     setForm(option)
                 }
             }
         })
     }
+
     useEffect(() => {
         getData();
         if (hasActionPermission("admin_master_commission_update", allPermissions)) {
@@ -188,28 +186,25 @@ function ManageCommission() {
                     header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
                 }}
                 header={
-                    <React.Fragment>
-                        <CommonListHeader
-                         navigateBack={() => { navigate(-1) }}
-                            title={"Commission Management"}
-                        />
-                    </React.Fragment>
+                    <CommonListHeader
+                        navigateBack={() => { navigate(-1) }}
+                        title={t("COMMISSIONMANAGEMENT")}
+                    />
                 }
                 content={
                     <div className="py-20 px-24 gap-10 flex flex-col">
                         {/* *************************Multiple Banner/Banner/Video******************************* */}
                         {type_opt.map((child, index) => (
                             <>
-                                <div onClick={() => { setActionType({ ...actionType, [child.id.toLowerCase()]: !actionType[child.id.toLowerCase()] }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'   ><AdsClickIcon className='mx-4' />{child.label}</div>
+                                <div onClick={() => { setActionType({ ...actionType, [child.id.toLowerCase()]: !actionType[child.id.toLowerCase()] }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'   ><AdsClickIcon className='mx-4' />{t(child.label)}</div>
                                 <div className="grid md:grid-cols-2 gap-28 grid-cols-1 bg-grey-200 px-14 -mt-10">
                                     {actionType[child.id.toLowerCase()] === true &&
                                         <>
                                             <Card className="my-14">
-                                                <CardHeader title={'View'}  sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
+                                                <CardHeader title={t("VIEW")} sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
                                                 </CardHeader>
                                                 <CardContent>
                                                     <div className="grid md:grid-cols-2 grid-cols-1">
-
                                                         <Controller
                                                             name="amount"
                                                             defaultValue=""
@@ -223,11 +218,12 @@ function ManageCommission() {
                                                                         delete errors[child.id]['view']?.customer_fee;
                                                                         let tempValue = { ...form };
                                                                         const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                        if(isValidInput||e.target.value===""||e.target.value==='.'){
-                                                                        console.log(tempValue)
-                                                                        tempValue[child.id]['view'].amount = e.target.value;
-                                                                        // tempValue[child.id]['view'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['view'].admin_fee);
-                                                                        setForm(tempValue)}
+                                                                        if (isValidInput || e.target.value === "" || e.target.value === '.') {
+                                                                            console.log(tempValue)
+                                                                            tempValue[child.id]['view'].amount = e.target.value;
+                                                                            // tempValue[child.id]['view'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['view'].admin_fee);
+                                                                            setForm(tempValue)
+                                                                        }
                                                                     }}
                                                                     InputLabelProps={{
                                                                         shrink: true,
@@ -242,7 +238,7 @@ function ManageCommission() {
                                                                         onKeyPress: handleKeyPress,
                                                                     }}
                                                                     variant="outlined"
-                                                                    label="Rate(For the Partners) (In Rs.)"
+                                                                    label={t("RATEFORPARTNERS")}
                                                                     error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.amount : ""}
                                                                 />
@@ -264,7 +260,7 @@ function ManageCommission() {
                                                                             delete errors[child.id]['view']?.customer_fee;
                                                                             const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                                             let tempValue = { ...form };
-                                                                            if (Number(e.target.value) <= 100&&(e.target.value===""||e.target.value==='.'||isValidInput)) {
+                                                                            if (Number(e.target.value) <= 100 && (e.target.value === "" || e.target.value === '.' || isValidInput)) {
                                                                                 tempValue[child.id]['view'].admin_fee = e.target.value;
                                                                                 tempValue[child.id]['view'].customer_fee = (100 - Number(e.target.value)).toFixed(2)
                                                                                 setForm(tempValue)
@@ -283,7 +279,7 @@ function ManageCommission() {
                                                                         }}
                                                                         type="number"
                                                                         variant="outlined"
-                                                                        label="Admin Commission (In %)"
+                                                                        label={t("ADMINCOMMISSION")}
                                                                         error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
                                                                         helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.admin_fee : ""}
                                                                     />
@@ -291,7 +287,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.admin_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({Number(form?.[child?.id]?.['view']?.admin_fee).toFixed(2)}% of {form?.[child.id]?.['view']?.amount} Rs.)
+                                                                {t("RS")} ({Number(form?.[child?.id]?.['view']?.admin_fee).toFixed(2)}% of {form?.[child.id]?.['view']?.amount} {t("RS")})
                                                             </Typography>
                                                         </div>
 
@@ -306,14 +302,6 @@ function ManageCommission() {
                                                                         type="number"
                                                                         className="w-full"
                                                                         value={form[child.id] ? (form[child.id]['view']?.customer_fee) : ""}
-                                                                        /* onChange={(e) => {
-                                                                            delete errors[child.id]['view']?.customer_fee;
-                                                                            if (form[child.id] && form[child.id]['view']) {
-                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], customer_fee: e.target.value } } })
-                                                                            } else {
-                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { customer_fee: e.target.value } } })
-                                                                            }
-                                                                        }} */
                                                                         InputProps={{
                                                                             inputProps: {
                                                                                 min: 0,
@@ -326,7 +314,7 @@ function ManageCommission() {
                                                                         }}
                                                                         variant="outlined"
                                                                         disabled={true}
-                                                                        label="User Commission (In %)"
+                                                                        label={t("USERCOMMISSION")}
                                                                         error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
                                                                         helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.customer_fee : ""}
                                                                     />
@@ -334,7 +322,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child?.id]?.['view']?.amount) * Number(form?.[child?.id]?.['view']?.customer_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({Number(form?.[child?.id]?.['view']?.customer_fee)?.toFixed(2)}% of {form?.[child.id]?.['view']?.amount} Rs.)
+                                                                {t("RS")} ({Number(form?.[child?.id]?.['view']?.customer_fee)?.toFixed(2)}% of {form?.[child.id]?.['view']?.amount} {t("RS")})
                                                             </Typography>
                                                         </div>
 
@@ -351,12 +339,12 @@ function ManageCommission() {
                                                                         setValue("status", el);
                                                                         delete errors[child.id]['view']?.status;
                                                                         const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                        if(isValidInput||e.target.value===""||e.target.value===".")
-                                                                        if (form[child.id] && form[child.id]['view']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], status: el.id } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], status: el.id } } })
-                                                                        }
+                                                                        if (isValidInput || e.target.value === "" || e.target.value === ".")
+                                                                            if (form[child.id] && form[child.id]['view']) {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], status: el.id } } })
+                                                                            } else {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['view']: { ...form[child.id]['view'], status: el.id } } })
+                                                                            }
                                                                     }}
                                                                     InputProps={{
                                                                         inputProps: {
@@ -371,7 +359,7 @@ function ManageCommission() {
                                                                     renderInput={(params) => (
                                                                         <TextField
                                                                             {...params}
-                                                                            label="Status"
+                                                                            label={t("STATUS")}
                                                                             error={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.status : ""}
                                                                             helperText={errors[child.id] && errors[child.id]['view'] ? errors[child.id]['view']?.status : ""}
                                                                         />
@@ -386,11 +374,10 @@ function ManageCommission() {
                                                 </CardContent>
                                             </Card>
                                             <Card className="my-14">
-                                                <CardHeader title={'Share'} color="primary" sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
+                                                <CardHeader title={t("SHARE")} color="primary" sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
                                                 </CardHeader>
                                                 <CardContent>
                                                     <div className="grid md:grid-cols-2 grid-cols-1">
-
                                                         <Controller
                                                             name="amount"
                                                             defaultValue=""
@@ -404,10 +391,11 @@ function ManageCommission() {
                                                                         delete errors[child.id]['share']?.customer_fee;
                                                                         let tempValue = { ...form };
                                                                         const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                        if(isValidInput||e.target.value===""||e.target.value==="."){
-                                                                        tempValue[child.id]['share'].amount = e.target.value;
-                                                                        // tempValue[child.id]['share'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['share'].admin_fee);
-                                                                        setForm(tempValue)}
+                                                                        if (isValidInput || e.target.value === "" || e.target.value === ".") {
+                                                                            tempValue[child.id]['share'].amount = e.target.value;
+                                                                            // tempValue[child.id]['share'].customer_fee = Math.abs(e.target.value - tempValue[child.id]['share'].admin_fee);
+                                                                            setForm(tempValue)
+                                                                        }
 
                                                                     }}
                                                                     InputLabelProps={{
@@ -423,7 +411,7 @@ function ManageCommission() {
                                                                     className="mx-4 mt-8 mb-16"
                                                                     type="number"
                                                                     variant="outlined"
-                                                                    label="Rate(For the Partners) (In Rs.)"
+                                                                    label={t("RATEFORPARTNERS")}
                                                                     error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.amount : ""}
                                                                     helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.amount : ''}
                                                                 />
@@ -445,9 +433,9 @@ function ManageCommission() {
                                                                             delete errors[child.id]['share']?.customer_fee;
                                                                             let tempValue = { ...form };
                                                                             const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                            if (Number(e.target.value) <= 100&&(isValidInput||e.target.value===""||e.target.value===".")) {
+                                                                            if (Number(e.target.value) <= 100 && (isValidInput || e.target.value === "" || e.target.value === ".")) {
                                                                                 tempValue[child.id]['share'].admin_fee = e.target.value;
-                                                                                tempValue[child.id]['share'].customer_fee =( 100 - Number(e.target.value)).toFixed(2)
+                                                                                tempValue[child.id]['share'].customer_fee = (100 - Number(e.target.value)).toFixed(2)
                                                                                 setForm(tempValue)
                                                                             }
                                                                         }}
@@ -463,7 +451,7 @@ function ManageCommission() {
                                                                         }}
                                                                         type="number"
                                                                         variant="outlined"
-                                                                        label="Admin Commission (In %)"
+                                                                        label={t("ADMINCOMMISSION")}
                                                                         error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
                                                                         helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.admin_fee : ""}
                                                                     />
@@ -471,7 +459,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.admin_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({Number(form?.[child?.id]?.['share']?.admin_fee)?.toFixed(2)}% of {form?.[child?.id]?.['share']?.amount} Rs.)
+                                                                {t("RS")} ({Number(form?.[child?.id]?.['share']?.admin_fee)?.toFixed(2)}% of {form?.[child?.id]?.['share']?.amount} {t("RS")})
                                                             </Typography>
                                                         </div>
 
@@ -486,14 +474,6 @@ function ManageCommission() {
                                                                         className="w-full"
                                                                         type="number"
                                                                         value={form[child.id] ? form[child.id]['share']?.customer_fee : ""}
-                                                                        /*  onChange={(e) => {
-                                                                             delete errors[child.id]['share']?.commission;
-                                                                             if (form[child.id] && form[child.id]['share']) {
-                                                                                 setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], commission: e.target.value } } })
-                                                                             } else {
-                                                                                 setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { commission: e.target.value } } })
-                                                                             }
-                                                                         }} */
                                                                         InputProps={{
                                                                             inputProps: {
                                                                                 min: 0,
@@ -505,7 +485,7 @@ function ManageCommission() {
                                                                             shrink: true,
                                                                         }}
                                                                         disabled={true}
-                                                                        label="User Commission (In %)"
+                                                                        label={t("USERCOMMISSION")}
                                                                         variant="outlined"
                                                                         error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
                                                                         helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.customer_fee : ""}
@@ -514,7 +494,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="text-sm mt-2">
                                                                 {(Number(form?.[child?.id]?.['share']?.amount) * Number(form?.[child?.id]?.['share']?.customer_fee) / 100).toFixed(2)}&nbsp;
-                                                                Rs. ({Number(form?.[child?.id]?.['share']?.customer_fee)?.toFixed(2)}% of {form?.[child?.id]?.['share']?.amount} Rs.)
+                                                                {t("RS")} ({Number(form?.[child?.id]?.['share']?.customer_fee)?.toFixed(2)}% of {form?.[child?.id]?.['share']?.amount} {t("RS")})
                                                             </Typography>
                                                         </div>
 
@@ -531,7 +511,7 @@ function ManageCommission() {
                                                                         onChange={(e) => {
                                                                             delete errors[child.id]['share']?.other_fee;
                                                                             const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                            if (Number(e.target.value <= 100)&&(isValidInput||e.target.value===""||e.target.value===".")) {
+                                                                            if (Number(e.target.value <= 100) && (isValidInput || e.target.value === "" || e.target.value === ".")) {
                                                                                 if (form[child.id] && form[child.id]['share']) {
                                                                                     setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], other_fee: e.target.value } } })
                                                                                 } else {
@@ -552,7 +532,7 @@ function ManageCommission() {
                                                                             },
                                                                             onKeyPress: handleKeyPress,
                                                                         }}
-                                                                        label="Sharable Fee (In %)"
+                                                                        label={t("SHARABLEFEE")}
                                                                         error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
                                                                         helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.other_fee : ""}
                                                                     />
@@ -560,7 +540,7 @@ function ManageCommission() {
                                                             />
                                                             <Typography className="mt-2 text-sm">
                                                                 {(Number((form?.[child?.id]?.['share']?.amount * form?.[child?.id]?.['share']?.customer_fee / 100) * Number(form?.[child?.id]?.['share']?.other_fee) / 100)).toFixed(2)}&nbsp;
-                                                                Rs. ({Number(form?.[child?.id]?.['share']?.other_fee)?.toFixed(2)}% of User commission.)
+                                                                {t("RS")} ({Number(form?.[child?.id]?.['share']?.other_fee)?.toFixed(2)}% of User commission.)
                                                             </Typography>
                                                         </div>
 
@@ -576,22 +556,21 @@ function ManageCommission() {
                                                                         setValue("status", el);
                                                                         delete errors[child.id]['share'].status;
                                                                         const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                        if(isValidInput||e.target.value===""||e.target.value==="."){
-                                                                        if (form[child.id] && form[child.id]['share']) {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], status: el.id } } })
-                                                                        } else {
-                                                                            setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { status: el.id } } })
-                                                                        }}
+                                                                        if (isValidInput || e.target.value === "" || e.target.value === ".") {
+                                                                            if (form[child.id] && form[child.id]['share']) {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { ...form[child.id]['share'], status: el.id } } })
+                                                                            } else {
+                                                                                setForm({ ...form, [child.id]: { ...form[child.id], ['share']: { status: el.id } } })
+                                                                            }
+                                                                        }
                                                                     }}
-
                                                                     value={form[child.id] && form[child.id]['share'] && form[child.id]['share'].status ? { id: form[child.id] ? form[child.id]['share']?.status : "", label: form[child.id] ? form[child.id]['share']?.status : "" } : ""}
                                                                     variant="outlined"
                                                                     options={status_otp}
                                                                     renderInput={(params) => (
                                                                         <TextField
                                                                             {...params}
-                                                                            label="Status"
-
+                                                                            label={t("STATUS")}
                                                                             error={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.status : ""}
                                                                             helperText={errors[child.id] && errors[child.id]['share'] ? errors[child.id]['share']?.status : ""}
                                                                         />
@@ -610,32 +589,30 @@ function ManageCommission() {
                             </>))}
 
                         {/* *********************Other Platforms************************ */}
-                        <div onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4' />Other Ads Actions</div>
+                        <div onClick={() => { setActionType({ ...actionType, other_platform: !actionType.other_platform }) }} className='bg-[#838383] text-white p-14 py-20 text-15 rounded cursor-pointer'  ><AdsClickIcon className='mx-4' />{t("OTHERADSACTIONS")}</div>
                         <div className="grid md:grid-cols-2 gap-28 grid-cols-1  bg-grey-200 -mt-10 px-14">
                             {actionType.other_platform === true && other_platform_opt.map((item, index) => (
                                 <Card key={index} className='my-14 '>
-                                    <CardHeader title={item.label} color="primary" sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
+                                    <CardHeader title={t(item.label)} color="primary" sx={{ fontSize: "18px" }} className="bg-primary-color  text-white text-md">
                                     </CardHeader>
                                     <CardContent>
                                         <div className="grid md:grid-cols-2 grid-cols-1">
                                             <Controller
                                                 name="amount"
-                                                /* defaultValue="" */
                                                 control={control}
                                                 render={({ field }) => (
                                                     <TextField
                                                         {...field}
-
                                                         value={form?.Other_platforms ? form?.Other_platforms[item.id]?.amount : ""}
                                                         onChange={(e) => {
                                                             delete errors?.Other_platforms[item.id]?.amount;
                                                             delete errors?.Other_platforms[item.id]?.customer_fee;
                                                             const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                             let tempValue = { ...form };
-                                                            if(isValidInput||e.target.value===""||e.target.value==="."){
-                                                            tempValue.Other_platforms[item.id].amount = e.target.value;
-                                                            // tempValue.Other_platforms[item.id].customer_fee = Math.abs(e.target.value - tempValue.Other_platforms[item.id].admin_fee);
-                                                            setForm(tempValue)}
+                                                            if (isValidInput || e.target.value === "" || e.target.value === ".") {
+                                                                tempValue.Other_platforms[item.id].amount = e.target.value;
+                                                                setForm(tempValue)
+                                                            }
                                                         }}
                                                         className="mx-4 mt-8 mb-16"
                                                         type="number"
@@ -646,7 +623,7 @@ function ManageCommission() {
                                                             },
                                                             onKeyPress: handleKeyPress,
                                                         }}
-                                                        label="Rate(For the Partners) (In Rs.)"
+                                                        label={t("RATEFORPARTNERS")}
                                                         variant="outlined"
                                                         InputLabelProps={{
                                                             shrink: true,
@@ -665,14 +642,13 @@ function ManageCommission() {
                                                     render={({ field }) => (
                                                         <TextField
                                                             {...field}
-
                                                             value={form?.Other_platforms ? form?.Other_platforms[item.id]?.admin_fee : ""}
                                                             onChange={(e) => {
                                                                 delete errors?.Other_platforms[item.id]?.admin_fee;
                                                                 delete errors?.Other_platforms[item.id]?.customer_fee;
                                                                 const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
                                                                 let tempValue = { ...form };
-                                                                if (Number(e.target.value) <= 100&&(isValidInput||e.target.value===""||e.target.value===".")) {
+                                                                if (Number(e.target.value) <= 100 && (isValidInput || e.target.value === "" || e.target.value === ".")) {
                                                                     tempValue.Other_platforms[item.id].admin_fee = e.target.value;
                                                                     tempValue.Other_platforms[item.id].customer_fee = (100 - Number(e.target.value)).toFixed(2)
                                                                     setForm(tempValue)
@@ -688,7 +664,7 @@ function ManageCommission() {
                                                                 onKeyPress: handleKeyPress,
                                                             }}
                                                             variant="outlined"
-                                                            label="Admin Commission (In %)"
+                                                            label={t("ADMINCOMMISSION")}
                                                             InputLabelProps={{
                                                                 shrink: true,
                                                             }}
@@ -699,7 +675,7 @@ function ManageCommission() {
                                                 />
                                                 <Typography className="mt-2 text-sm">
                                                     {(Number(form?.Other_platforms[item.id]?.amount) * Number(form?.Other_platforms[item.id]?.admin_fee) / 100).toFixed(2)}&nbsp;
-                                                    Rs. ({Number(form?.Other_platforms[item.id]?.admin_fee)?.toFixed(2)}% of {form?.Other_platforms[item.id]?.amount} Rs.)
+                                                    {t("RS")} ({Number(form?.Other_platforms[item.id]?.admin_fee)?.toFixed(2)}% of {form?.Other_platforms[item.id]?.amount} {t("RS")})
                                                 </Typography>
                                             </div>
 
@@ -711,12 +687,7 @@ function ManageCommission() {
                                                     render={({ field }) => (
                                                         <TextField
                                                             {...field}
-
                                                             value={form?.Other_platforms ? form?.Other_platforms[item.id]?.customer_fee : ""}
-                                                            /* onChange={(e) => {
-                                                                delete errors?.Other_platforms[item.id]?.commission;
-                                                                setForm({ ...form, Other_platforms: { ...form.Other_platforms, [item.id]: { ...form.Other_platforms[item.id], commission: e.target.value } } })
-                                                            }} */
                                                             disabled={true}
                                                             className="w-full"
                                                             type="number"
@@ -728,7 +699,7 @@ function ManageCommission() {
                                                                 },
                                                                 onKeyPress: handleKeyPress,
                                                             }}
-                                                            label="User Commission (In %)"
+                                                            label={t("USERCOMMISSION")}
                                                             InputLabelProps={{
                                                                 shrink: true,
                                                             }}
@@ -739,51 +710,51 @@ function ManageCommission() {
                                                 />
                                                 <Typography className="mt-2 text-sm">
                                                     {(Number(form?.Other_platforms?.[item?.id]?.amount) * Number(form?.Other_platforms?.[item?.id]?.customer_fee) / 100).toFixed(2)}&nbsp;
-                                                    Rs. ({Number(form?.Other_platforms?.[item?.id]?.customer_fee)?.toFixed(2)}% of {form?.Other_platforms?.[item?.id]?.amount} Rs.)
+                                                    {t("RS")} ({Number(form?.Other_platforms?.[item?.id]?.customer_fee)?.toFixed(2)}% of {form?.Other_platforms?.[item?.id]?.amount} {t("RS")})
                                                 </Typography>
                                             </div>
-                                           {item.id==='share'&& <div className="mx-4 mt-8 mb-16">
-                                                            <Controller
-                                                                name="other_fee"
-                                                                defaultValue=""
-                                                                control={control}
-                                                                render={({ field }) => (
-                                                                    <TextField
-                                                                        {...field}
-                                                                        value={form.Other_platforms[item.id] ? form.Other_platforms[item.id]?.other_fee : ""}
-                                                                        onChange={(e) => {
-                                                                            delete errors?.Other_platforms[item.id]?.other_fee;
-                                                                            const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
-                                                                            let tempValue = { ...form };
-                                                                            if (Number(e.target.value) <= 100&&(isValidInput||e.target.value===""||e.target.value===".")) {
-                                                                                tempValue.Other_platforms[item.id].other_fee = e.target.value;
-                                                                                setForm(tempValue)
-                                                                            }
-                                                                        }}
-                                                                        InputLabelProps={{
-                                                                            shrink: true,
-                                                                        }}
-                                                                        className="w-full"
-                                                                        type="number"
-                                                                        variant="outlined"
-                                                                        InputProps={{
-                                                                            inputProps: {
-                                                                                min: 0,
-                                                                                inputMode: 'numeric',
-                                                                            },
-                                                                            onKeyPress: handleKeyPress,
-                                                                        }}
-                                                                        label="Sharable Fee (In %)"
-                                                                        error={errors.Other_platforms[item.id] && errors.Other_platforms[item.id] ? errors.Other_platforms[item.id]?.other_fee : ""}
-                                                                        helperText={errors.Other_platforms[item.id] && errors.Other_platforms[item.id] ? errors.Other_platforms[item.id]?.other_fee : ""}
-                                                                    />
-                                                                )}
-                                                            />
-                                                            <Typography className="mt-2 text-sm">
-                                                                {(Number((form?.Other_platforms[item.id]?.amount * form?.Other_platforms[item.id]?.customer_fee / 100) * Number(form?.Other_platforms[item.id]?.other_fee) / 100)).toFixed(2)}&nbsp;
-                                                                Rs. ({Number(form?.Other_platforms[item.id]?.other_fee)?.toFixed(2)}% of User commission.)
-                                                            </Typography>
-                                                        </div>}
+                                            {item.id === 'share' && <div className="mx-4 mt-8 mb-16">
+                                                <Controller
+                                                    name="other_fee"
+                                                    defaultValue=""
+                                                    control={control}
+                                                    render={({ field }) => (
+                                                        <TextField
+                                                            {...field}
+                                                            value={form.Other_platforms[item.id] ? form.Other_platforms[item.id]?.other_fee : ""}
+                                                            onChange={(e) => {
+                                                                delete errors?.Other_platforms[item.id]?.other_fee;
+                                                                const isValidInput = /^\d+(\.\d{0,2})?$/.test(e.target.value);
+                                                                let tempValue = { ...form };
+                                                                if (Number(e.target.value) <= 100 && (isValidInput || e.target.value === "" || e.target.value === ".")) {
+                                                                    tempValue.Other_platforms[item.id].other_fee = e.target.value;
+                                                                    setForm(tempValue)
+                                                                }
+                                                            }}
+                                                            InputLabelProps={{
+                                                                shrink: true,
+                                                            }}
+                                                            className="w-full"
+                                                            type="number"
+                                                            variant="outlined"
+                                                            InputProps={{
+                                                                inputProps: {
+                                                                    min: 0,
+                                                                    inputMode: 'numeric',
+                                                                },
+                                                                onKeyPress: handleKeyPress,
+                                                            }}
+                                                            label={t("SHARABLEFEE")}
+                                                            error={errors.Other_platforms[item.id] && errors.Other_platforms[item.id] ? errors.Other_platforms[item.id]?.other_fee : ""}
+                                                            helperText={errors.Other_platforms[item.id] && errors.Other_platforms[item.id] ? errors.Other_platforms[item.id]?.other_fee : ""}
+                                                        />
+                                                    )}
+                                                />
+                                                <Typography className="mt-2 text-sm">
+                                                    {(Number((form?.Other_platforms[item.id]?.amount * form?.Other_platforms[item.id]?.customer_fee / 100) * Number(form?.Other_platforms[item.id]?.other_fee) / 100)).toFixed(2)}&nbsp;
+                                                    {t("RS")} ({Number(form?.Other_platforms[item.id]?.other_fee)?.toFixed(2)}% of User commission.)
+                                                </Typography>
+                                            </div>}
                                             <Controller
                                                 name="status"
                                                 defaultValue=""
@@ -791,7 +762,6 @@ function ManageCommission() {
                                                 render={({ field: { onChange, value } }) => (
                                                     <Autocomplete
                                                         className="mx-4 mt-8 mb-16"
-
                                                         onChange={(event, el) => {
                                                             onChange(el);
                                                             console.log(el)
@@ -805,7 +775,7 @@ function ManageCommission() {
                                                         renderInput={(params) => (
                                                             <TextField
                                                                 {...params}
-                                                                label="Status"
+                                                                label={t("STATUS")}
                                                                 error={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.status : ""}
                                                                 helperText={errors?.Other_platforms ? errors?.Other_platforms[item.id]?.status : ""}
                                                             />
@@ -813,17 +783,13 @@ function ManageCommission() {
                                                     />
                                                 )}
                                             />
-
-
                                         </div>
-
                                         {hasPermission && <Button type="submit" disabled={selected !== '' ? item.id !== selected ? true : loading : false} onClick={() => { setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
                                     </CardContent>
                                 </Card>
                             ))}
                         </div>
                         {/* ****************************************************************** */}
-
                     </div>
                 }
             />

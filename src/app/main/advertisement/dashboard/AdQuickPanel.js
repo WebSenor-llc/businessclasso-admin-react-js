@@ -17,7 +17,7 @@ const animate = {
   show: { opacity: 1, y: 0 },
 };
 
-function AdQuickPanel() {
+function AdQuickPanel({ t }) {
   return adv_dashboard_options?.length > 0 ? (
     <motion.div
       className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-36 w-full min-w-0 p-24"
@@ -28,7 +28,7 @@ function AdQuickPanel() {
       {adv_dashboard_options?.map((item, index) => {
         return (
           <motion.div variants={animate} key={index}>
-            <Card sx={{}} className='shadow bg-primary-new ' >
+            <Card className='shadow bg-primary-new ' >
               <CardContent
                 className="flex justify-center items-center  p-10 m-10 flex-col"
                 component={Link}
@@ -38,8 +38,7 @@ function AdQuickPanel() {
                 <Typography className={`my-0 mb-8 mx-auto text-gray-400`}>{item?.icon}</Typography>
                 <Tooltip title={item.title} className="text-center mt-7">
                   <Typography className={`text-base font-600 tracking-tight  text-primary-new`}>
-                    {/* {item?.title.length >= 20 ? `${item?.title.slice(0, 20)}...` : item?.title} */}
-                  {item?.title}
+                    {t(item?.title)}
                   </Typography>
                 </Tooltip>
               </CardContent>

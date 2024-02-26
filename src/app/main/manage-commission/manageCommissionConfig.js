@@ -2,11 +2,13 @@ import ManageCommission from "./form/ManageCommission";
 import ManageCommissionForm from "./form/ManageCommissionForm";
 import ManageCommissionList from "./list/ManageCommissionList";
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
+
 i18next.addResourceBundle('en', 'manage-commission', en);
-i18next.addResourceBundle('tr', 'manage-commission', tr);
+i18next.addResourceBundle('hi', 'manage-commission', hi);
+
 const ManageCommissionConfig = {
   settings: {
     layout: {

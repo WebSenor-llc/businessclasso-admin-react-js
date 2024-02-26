@@ -112,7 +112,7 @@ const cols = [
     },
 ];
 
-function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
+function DraftAdList({ t, handleDuplicateAd, setDownloadData, setColumns }) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [tableData, setTableData] = useState(null);
@@ -121,7 +121,6 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
     const [isAdDeleting, setIsAdDeleting] = useState(false);
     const [refreshTable, setRefreshTable] = useState(false);
     const [rowId, setRowID] = useState(null);
-
     const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function handleChangeTab(event, value) {
@@ -186,7 +185,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                             variant="contained"
                             onGetProps={pageEditProps}
                         >
-                            Edit
+                            {t("EDIT")}
                         </Button>
                     ) : ''
                 }
@@ -198,7 +197,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                             size="small"
                             onGetProps={handleDeleteAd}
                         >
-                            Delete
+                            {t("DELETE")}
                         </Button>
                     ) : ""
                 }
@@ -211,7 +210,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                                 variant="contained"
                                 onGetProps={handleDuplicateAd}
                             >
-                                Repeat Ad
+                                {t("REPEATAD")}
                             </Button>
                         </React.Fragment>
                     ) : ""
@@ -223,8 +222,8 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                 <CommonActionModal
                     open={showModal}
                     handleClose={() => setShowModal(false)}
-                    title="Delete Comfirmation"
-                    content={"Are you sure you want to delete this advertisement?"}
+                    title={t("DELETECOMFIRMATION")}
+                    content={t("DELETEMESSAGE")}
                     actions={
                         <React.Fragment>
                             <Button
@@ -233,7 +232,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                                 disabled={Boolean(isAdDeleting)}
                                 onClick={() => setShowModal(false)}
                             >
-                                No
+                                {t("NO")}
                             </Button>
                             <Button
                                 variant="contained"
@@ -241,7 +240,7 @@ function DraftAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                                 disabled={Boolean(isAdDeleting)}
                                 onClick={handleConfirmDeleteAd}
                             >
-                                Yes
+                                {t("YES")}
                             </Button>
                         </React.Fragment>
                     }
