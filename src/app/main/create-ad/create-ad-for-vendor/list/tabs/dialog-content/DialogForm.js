@@ -10,7 +10,7 @@ import dayjs from "dayjs"
 import PauseContent from "./PauseContent"
 import TerminateContent from "./TerminateContent"
 
-function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
+function DialogForm({ t, actionType, setShowModal, modalData, setTabValue }) {
     const [loading, setLoading] = useState(false)
     const { handleSubmit, control, setValue, watch, formState: { errors } }
         = useForm({
@@ -50,14 +50,14 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             {actionType == 'Pause' ? (
-                <PauseContent control={control} watch={watch} setValue={setValue} errors={errors} />
+                <PauseContent t={t} control={control} watch={watch} setValue={setValue} errors={errors} />
             ) : (
-                <TerminateContent control={control} errors={errors} />
+                <TerminateContent t={t} control={control} errors={errors} />
             )}
 
             <div className="mt-20 flex items-center gap-5 justify-end">
                 <Button autoFocus variant="contained" onClick={() => setShowModal(false)}>
-                    Cancel
+                    {t("CANCEL")}
                 </Button>
                 <Button
                     variant="contained"
@@ -65,7 +65,7 @@ function DialogForm({ actionType, setShowModal, modalData, setTabValue }) {
                     type="submit"
                     disabled={loading || (actionType == 'Pause' && watch("date_type") == 'resume_on' && !watch('date')) ? true : false}
                 >
-                    {actionType == 'Pause' ? "Pause Ads Now" : "Terminate Now"}
+                    {actionType == 'Pause' ? t("PAUSEADSNOW") : t("TERMINATENOW")}
                 </Button>
             </div>
         </form>

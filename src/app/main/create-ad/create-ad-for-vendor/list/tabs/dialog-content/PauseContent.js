@@ -4,11 +4,11 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import { Controller } from "react-hook-form"
 
-function PauseContent({ control, errors, setValue, watch }) {
+function PauseContent({ t, control, errors, setValue, watch }) {
     return (
         <div>
             <Typography className="mb-20">
-                Your ads will immediately stop showing to users. When should it be resumed?
+                {t("RESUMEADMESSAGE")}
             </Typography>
 
             <div className="grid lg:grid-cols-2 gap-10">
@@ -20,14 +20,14 @@ function PauseContent({ control, errors, setValue, watch }) {
                         onChange={(e) => setValue("date_type", e.target.value)}
                     >
                         <FormControlLabel
-                            value="resume_on"
-                            control={<Radio />}
-                            label="Resume on"
-                        />
-                        <FormControlLabel
                             value="do_not_set"
                             control={<Radio />}
-                            label="Do not set a date to resume"
+                            label={t("DONOTSETDATE")}
+                        />
+                        <FormControlLabel
+                            value="resume_on"
+                            control={<Radio />}
+                            label={t("RESUMEON")}
                         />
                     </RadioGroup>
                 </FormControl>
@@ -44,7 +44,7 @@ function PauseContent({ control, errors, setValue, watch }) {
                                     className="w-full"
                                     disablePast
                                     format="DD-MM-YYYY"
-                                    label="Date"
+                                    label={t("DATE")}
                                     disabled={watch("date_type") == 'do_not_set' ? true : false}
                                     slotProps={{
                                         textField: {

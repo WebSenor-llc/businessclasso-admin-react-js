@@ -118,7 +118,7 @@ const cols = [
     },
 ]
 
-function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
+function PausedAdList({ t, setTabValue, setDownloadData, setColumns }) {
     const [tableData, setTableData] = useState(null);
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
@@ -152,7 +152,7 @@ function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         setColumns(["campaign_name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
     }, []);
 
@@ -175,7 +175,7 @@ function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
                             variant="contained"
                             onGetProps={pageEditProps}
                         >
-                            Resume Ad
+                            {t("RESUMEAD")}
                         </Button>
                     ) : ""
                 }
@@ -185,10 +185,10 @@ function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
                 <CommonActionModal
                     open={showModal}
                     handleClose={() => setShowModal(false)}
-                    title={"Resume Advertisement"}
+                    title={t("RESUMEADVERTISEMENT")}
                     content={
                         <div>
-                            <Typography>Are you sure you want to resume this advertisement?</Typography>
+                            <Typography> {t("RESUMEADVERTISEMENTMESSAGE")} </Typography>
                         </div>
                     }
                     actions={
@@ -198,16 +198,16 @@ function PausedAdList({ setTabValue, setDownloadData, setColumns }) {
                                 variant="contained"
                                 onClick={() => setShowModal(false)}
                             >
-                                Cancel
+                                {t("CANCEL")}
                             </Button>
                             <Button
                                 size="small"
-                                variant="contained"
                                 className="primary-color"
+                                variant="contained"
                                 onClick={handleResumeAd}
                                 disabled={Boolean(loading)}
                             >
-                                Yes
+                                {t("YES")}
                             </Button>
                         </>
                     }

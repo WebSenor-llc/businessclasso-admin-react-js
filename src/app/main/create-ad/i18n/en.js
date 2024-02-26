@@ -1,3 +1,4 @@
+import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation";
 import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation";
 
 const locale = {
@@ -27,7 +28,29 @@ const locale = {
     DELETEMESSAGE: "Are you sure you want to delete this advertisement?",
     RESUMEADVERTISEMENT: "Resume Advertisement",
     RESUMEADVERTISEMENTMESSAGE: "Are you sure you want to resume this advertisement?",
-    ...TabTranslation.en
+    ADVERTISEMENTDETAIL: "Advertisement Detail",
+    CAMPAIGNNAME: "Campaign Name",
+    ADVERTISEMENTTYPE: "Advertisement Type",
+    DOUBLEBANNERS: "Double Banners",
+    PREPAIDBUDGET: "Prepaid Budget",
+    POSTPAIDBUDGET: "Postpaid Budget",
+    CREATEDBY: "Created By",
+    CREATEDON: "Created On",
+    NUMBEROFVIEWS: "Number Of Views",
+    CAPTION: "Caption",
+    DESCRIPTION: "Description",
+    SELECTEDFILTERS: "Selected Filters",
+    OTHERPLATFORMS: "Other Platforms",
+    APPROVEADVERTISEMENT: "Approve Advertisement",
+    APPROVEADVERTISEMENTMESSAGE: "Are you sure you want to approve this advertisement?",
+    REJECT: "Reject",
+    APPROVE: "Approve",
+    PLEASEWAIT: "Please wait",
+    PARTNERADVERTISEMENTS: "Partner Advertisements",
+    DOWNLOADINVOICE: "Download Invoice",
+    SENDPAYREQUEST: "Send Pay Request",
+    ...TabTranslation.en,
+    ...FormFieldTranslation.en,
 };
 
 export default locale;

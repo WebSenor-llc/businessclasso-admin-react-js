@@ -110,7 +110,7 @@ const cols = [
     },
 ];
 
-function UnapprovedAdList({setColumns}) {
+function UnapprovedAdList({ t, setColumns }) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [showModal, setShowModal] = useState(false)
@@ -176,7 +176,7 @@ function UnapprovedAdList({setColumns}) {
                             variant="contained"
                             onGetProps={handleViewAd}
                         >
-                            View Details
+                            {t("VIEWDETAILS")}
                         </Button>
                     </React.Fragment>
                 }
@@ -187,12 +187,13 @@ function UnapprovedAdList({setColumns}) {
                         variant="contained"
                         onGetProps={handleEditAd}
                     >
-                        Edit
+                        {t("EDIT")}
                     </Button>
                 }
             />
 
             <ViewUnApprovedAd
+                t={t}
                 adData={viewAdData}
                 show={showViewAdModal}
                 setShow={setShowViewAdModal}
@@ -202,10 +203,10 @@ function UnapprovedAdList({setColumns}) {
                 <CommonActionModal
                     open={showModal}
                     handleClose={() => setShowModal(false)}
-                    title={"Approve Advertisement"}
+                    title={t("APPROVEADVERTISEMENT")}
                     content={
                         <div>
-                            <Typography>Are you sure you want to approve this advertisement?</Typography>
+                            <Typography>{t("APPROVEADVERTISEMENTMESSAGE")}</Typography>
                         </div>
                     }
                     actions={
@@ -216,7 +217,7 @@ function UnapprovedAdList({setColumns}) {
                                 disabled={Boolean(loading)}
                                 onClick={() => handlSubmit("Unapproved")}
                             >
-                                Reject
+                                {t("REJECT")}
                             </Button>
                             <Button
                                 size="small"
@@ -225,7 +226,7 @@ function UnapprovedAdList({setColumns}) {
                                 disabled={Boolean(loading)}
                                 onClick={() => handlSubmit("Approved")}
                             >
-                                Approve
+                                {t("APPROVE")}
                             </Button>
                         </>
                     }

@@ -111,7 +111,7 @@ const cols = [
     },
 ];
 
-function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
+function UnpublishedAdList({ t, handleDuplicateAd, setColumns }) {
     const navigate = useNavigate()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -165,9 +165,9 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
         setSendingPayRequest(true)
         apiService.sendAdvertisementRequest(rowData?.id).then(res => {
             if (res?.code == 200) {
-              store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
+                store.dispatch(showMessage({ message: res?.message, variant: 'success' }))
             }
-          }).catch(error => console.log(error)).finally(() => setSendingPayRequest(false))
+        }).catch(error => console.log(error)).finally(() => setSendingPayRequest(false))
     }
 
     return (
@@ -187,7 +187,7 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                         variant="contained"
                         onGetProps={pageEditProps}
                     >
-                        Edit
+                        {t("EDIT")}
                     </Button>
                 }
                 viewRowData={
@@ -198,7 +198,7 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                             variant="contained"
                             onGetProps={handleDuplicateAd}
                         >
-                            Repeat Ad
+                            {t("REPEATAD")}
                         </Button>
                     </React.Fragment>
                 }
@@ -210,7 +210,7 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                             size="small"
                             onGetProps={handleDeleteAd}
                         >
-                            Delete
+                            {t("DELETE")}
                         </Button>
                     ) : ""
                 }
@@ -222,7 +222,7 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                         onGetProps={handleSendPayRequest}
                         disabled={Boolean(sendingPayRequest)}
                     >
-                        {sendingPayRequest ? "Please wait" : "Send Pay Request"}
+                        {sendingPayRequest ? t("PLEASEWAIT") : t("SENDPAYREQUEST")}
                     </Button>
                 }
             />
@@ -231,8 +231,8 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                 <CommonActionModal
                     open={showModal}
                     handleClose={() => setShowModal(false)}
-                    title="Delete Comfirmation"
-                    content={"Are you sure you want to delete this advertisement?"}
+                    title={t("DELETECONFIRMATION")}
+                    content={t("DELETEMESSAGE")}
                     actions={
                         <React.Fragment>
                             <Button
@@ -241,7 +241,7 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                                 disabled={Boolean(isAdDeleting)}
                                 onClick={() => setShowModal(false)}
                             >
-                                No
+                                {t("NO")}
                             </Button>
                             <Button
                                 variant="contained"
@@ -249,7 +249,7 @@ function UnpublishedAdList({ handleDuplicateAd, setColumns }) {
                                 disabled={Boolean(isAdDeleting)}
                                 onClick={handleConfirmDeleteAd}
                             >
-                                Yes
+                                {t("YES")}
                             </Button>
                         </React.Fragment>
                     }

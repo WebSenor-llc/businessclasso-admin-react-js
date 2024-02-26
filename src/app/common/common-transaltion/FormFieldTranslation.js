@@ -33,6 +33,11 @@ const FormFieldTranslation = {
         ACCOUNTHOLDERNAME: "Account Holder Name",
         IFSCCODE: "IFSC Code",
         PANNUMBER: "PAN Number",
+        LOCATIONS: "Locations",
+        INTERESTS: "Interests",
+        BUSINESSCATEGORY: "Business Category",
+        BUSINESSNATURE: "Business Nature",
+        BUSINESSWORKCATEGORY: "Business Work Category",
     },
 
     hi: {
@@ -66,7 +71,12 @@ const FormFieldTranslation = {
         BANKACCOUNTNUMBER: "BANKACCOUNTNUMBER",
         ACCOUNTHOLDERNAME: "ACCOUNTHOLDERNAME",
         IFSCCODE: "IFSCCODE",
-        PANNUMBER: "PANNUMBER"
+        PANNUMBER: "PANNUMBER",
+        LOCATIONS: "LOCATIONS",
+        INTERESTS: "INTERESTS",
+        BUSINESSCATEGORY: "BUSINESSCATEGORY",
+        BUSINESSNATURE: "BUSINESSNATURE",
+        BUSINESSWORKCATEGORY: "BUSINESSWORKCATEGORY",
     }
 }
 

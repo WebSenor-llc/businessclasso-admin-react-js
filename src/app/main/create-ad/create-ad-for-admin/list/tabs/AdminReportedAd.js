@@ -109,7 +109,7 @@ const cols = [
     },
 ];
 
-function AdminReportedAd({ setDownloadData, setColumns, setTabValue }) {
+function AdminReportedAd({ t, setDownloadData, setColumns, setTabValue }) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [showModal, setShowModal] = useState(false)
@@ -162,7 +162,7 @@ function AdminReportedAd({ setDownloadData, setColumns, setTabValue }) {
                         size="small"
                         onGetProps={handleResueAd}
                     >
-                        Resume Ad
+                        {t("RESUMEADVERTISEMENT")}
                     </Button>
                 }
             />
@@ -170,8 +170,8 @@ function AdminReportedAd({ setDownloadData, setColumns, setTabValue }) {
             <CommonActionModal
                 open={showModal}
                 handleClose={() => setShowModal(false)}
-                title="Confirmation"
-                content={"Are you sure you want to resume this advertisement?"}
+                title={t("RESUMEADVERTISEMENT")}
+                content={t("RESUMEADVERTISEMENTMESSAGE")}
                 actions={
                     <React.Fragment>
                         <Button
@@ -179,7 +179,7 @@ function AdminReportedAd({ setDownloadData, setColumns, setTabValue }) {
                             size="small"
                             onClick={() => setShowModal(false)}
                         >
-                            Cancel
+                            {t("CANCEL")}
                         </Button>
                         <Button
                             variant="contained"
@@ -188,7 +188,7 @@ function AdminReportedAd({ setDownloadData, setColumns, setTabValue }) {
                             onClick={resumeAdSubmit}
                             disabled={Boolean(loading)}
                         >
-                            {loading ? "Please wait" : "Yes"}
+                            {loading ? t("PLEASEWAIT") : t("YES")}
                         </Button>
                     </React.Fragment>
                 }

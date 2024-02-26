@@ -16,8 +16,10 @@ import { useSelector } from "react-redux";
 import AppConfig from "src/utils/appConfig";
 import UnApprovedAdList from "./tabs/UnApprovedAdList";
 import VendorReportedAd from "./tabs/VendorReportedAd";
+import { useTranslation } from "react-i18next";
 
 function VendorAdList() {
+  const { t } = useTranslation("create-adv")
   const navigate = useNavigate();
   const [tabValue, setTabValue] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -27,7 +29,6 @@ function VendorAdList() {
   const [columns, setColumns] = useState([]);
   const [tableData, setTableData] = useState([]);
   const userRole = localStorage.getItem(AppConfig.localRoleKey)
-  const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -69,7 +70,7 @@ function VendorAdList() {
       }}
       header={
         <CommonListHeader
-          title={"Partner Advertisements"}
+          title={t("PARTNERADVERTISEMENTS")}
           action="/apps/create-ad-for-partner/form"
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
@@ -86,12 +87,12 @@ function VendorAdList() {
           <CommonActionModal
             open={showModal}
             onClose={() => setShowModal(false)}
-            title={"Repeat Advertisement"}
-            content={"Are you sure you want to repeat this Advertisement?"}
+            title={t("REPEATADVERTISEMENT")}
+            content={t("REPEATCONFIRMATION")}
             actions={
               <>
                 <Button variant="contained" onClick={() => setShowModal(false)}>
-                  Cancel
+                  {t("CANCEL")}
                 </Button>
                 <Button
                   variant="contained"
@@ -99,7 +100,7 @@ function VendorAdList() {
                   onClick={handleDuplicateAd}
                   disabled={loading ? true : false}
                 >
-                  Yes
+                  {t("YES")}
                 </Button>
               </>
             }
@@ -114,22 +115,23 @@ function VendorAdList() {
             scrollButtons="auto"
             classes={{ root: "w-full h-64 border-b-1" }}
           >
-            <Tab className="h-64" label="Published" />
-            <Tab className="h-64" label="Draft" />
-            <Tab className="h-64" label="Paused" />
-            <Tab className="h-64" label="Stopped" />
-            <Tab className="h-64" label="Unpublished" />
+            <Tab className="h-64" label={t("PUBLISHED")} />
+            <Tab className="h-64" label={t("DRAFT")} />
+            <Tab className="h-64" label={t("PAUSED")} />
+            <Tab className="h-64" label={t("STOPPED")} />
+            <Tab className="h-64" label={t("UNPUBLISHED")} />
             {userRole == 'super-admin' && (
-              <Tab className="h-64" label="Pending Approval" />
+              <Tab className="h-64" label={t("PENDINGAPPROVAL")} />
             )}
             {userRole == 'super-admin' && (
-              <Tab className="h-64" label="Paused By Admin" />
+              <Tab className="h-64" label={t("PAUSEDBYADMIN")} />
             )}
           </Tabs>
 
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList
+                t={t}
                 setTabValue={setTabValue}
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
@@ -139,6 +141,7 @@ function VendorAdList() {
 
             {tabValue == 1 && (
               <DraftAdList
+                t={t}
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
@@ -147,6 +150,7 @@ function VendorAdList() {
 
             {tabValue == 2 && (
               <PausedAdList
+                t={t}
                 setTabValue={setTabValue}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
@@ -155,6 +159,7 @@ function VendorAdList() {
 
             {tabValue == 3 && (
               <StoppedAdList
+                t={t}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
@@ -163,17 +168,19 @@ function VendorAdList() {
 
             {tabValue == 4 && (
               <UnpublishedAdList
+                t={t}
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
               />
             )}
 
             {tabValue == 5 && (
-              <UnApprovedAdList setColumns={setColumns} />
+              <UnApprovedAdList t={t} setColumns={setColumns} />
             )}
 
             {tabValue == 6 && (
               <VendorReportedAd
+                t={t}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
                 setTabValue={setTabValue}

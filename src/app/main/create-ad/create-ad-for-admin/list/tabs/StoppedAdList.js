@@ -107,7 +107,7 @@ const cols = [
     },
 ];
 
-function StoppedAdList({setDownloadData, handleDuplicateAd, setColumns}) {
+function StoppedAdList({ t, setDownloadData, handleDuplicateAd, setColumns }) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
@@ -121,7 +121,7 @@ function StoppedAdList({setDownloadData, handleDuplicateAd, setColumns}) {
         setDownloadData(childData);
     };
 
-    useEffect(()=>{
+    useEffect(() => {
         setColumns(["campaign_name", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
     }, []);
 
@@ -142,7 +142,7 @@ function StoppedAdList({setDownloadData, handleDuplicateAd, setColumns}) {
                             size="small"
                             onGetProps={handleDuplicateAd}
                         >
-                            Repeat Ad
+                            {t("REPEATAD")}
                         </Button>
                     </React.Fragment>
                 ) : ""

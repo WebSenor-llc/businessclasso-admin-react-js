@@ -4,13 +4,13 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import formattedTitle from "src/utils/formattedTitle"
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 
-function ViewUnApprovedAd({ adData, show, setShow }) {
+function ViewUnApprovedAd({ t, adData, show, setShow }) {
     return (
         <CommonActionModal
             open={show}
             minWidth={"50%"}
             handleClose={() => setShow(false)}
-            title="Advertisement Detail"
+            title={t("ADVERTISEMENTDETAIL")}
             content={
                 <div>
                     {adData?.ad_type == "Banner" && (
@@ -46,37 +46,37 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                     <div className="mt-10 grid gap-10">
                         <div className="grid grid-cols-2 gap-10">
-                            <Typography className="font-medium">Campaign Name: {adData?.campaign_name}</Typography>
-                            <Typography className="font-medium">Advertisement Type: {adData?.ad_type == "Banners" ? "Double Banners" : adData?.ad_type}</Typography>
+                            <Typography className="font-medium">{t("CAMPAIGNNAME")}: {adData?.campaign_name}</Typography>
+                            <Typography className="font-medium">{t("ADVERTISEMENTTYPE")}: {adData?.ad_type == "Banners" ? t("DOUBLEBANNERS") : adData?.ad_type}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
-                            <Typography className="font-medium">Prepaid Budget: {(parseFloat(adData?.total_budget))?.toFixed(2)}</Typography>
-                            <Typography className="font-medium">Postpaid Budget: {adData?.postpaid_budget ? (parseFloat(adData?.postpaid_budget))?.toFixed(2) : 0}</Typography>
+                            <Typography className="font-medium">{t("PREPAIDBUDGET")}: {(parseFloat(adData?.total_budget))?.toFixed(2)}</Typography>
+                            <Typography className="font-medium">{t("POSTPAIDBUDGET")}: {adData?.postpaid_budget ? (parseFloat(adData?.postpaid_budget))?.toFixed(2) : 0}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
-                            <Typography className="font-medium">Created By: {adData?.store?.business_name ? adData?.store?.business_name : adData?.user?.name}</Typography>
-                            <Typography className="font-medium">Created On: {dayjs(adData?.create_at).format("DD MM YYYY HH:mm A")}</Typography>
+                            <Typography className="font-medium">{t("CREATEDBY")}: {adData?.store?.business_name ? adData?.store?.business_name : adData?.user?.name}</Typography>
+                            <Typography className="font-medium">{t("CREATEDON")}: {dayjs(adData?.create_at).format("DD MM YYYY HH:mm A")}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
-                            <Typography className="font-medium">Number Of Views: {adData?.total_viewers}</Typography>
+                            <Typography className="font-medium">{t("NUMBEROFVIEWS")}: {adData?.total_viewers}</Typography>
                         </div>
                         <div className="grid grid-cols-2 gap-10">
                             {adData?.captions && (
-                                <Typography className="font-medium">Caption: {adData?.captions}</Typography>
+                                <Typography className="font-medium">{t("CAPTION")}: {adData?.captions}</Typography>
                             )}
                             {adData?.campaign_description && (
-                                <Typography className="font-medium">Description: {adData?.campaign_description}</Typography>
+                                <Typography className="font-medium">{t("DESCRIPTION")}: {adData?.campaign_description}</Typography>
                             )}
                         </div>
                     </div>
 
                     <div className="mt-10">
                         <div className="text-18 font-600">
-                            <FilterAltIcon className="text-gray-400" /> Selected Filters
+                            <FilterAltIcon className="text-gray-400" /> {t("SELECTEDFILTERS")}
                         </div>
                         {adData?.location?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Locations</Typography>
+                                <Typography className="md:text-18 font-medium">{t("LOCATIONS")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.location?.map((location, index) => {
                                         let concatedString = ''
@@ -95,7 +95,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.genders?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Gender</Typography>
+                                <Typography className="md:text-18 font-medium">{t("GENDER")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.genders?.map((gender, index) => {
                                         return (
@@ -108,7 +108,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.interests?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Interests</Typography>
+                                <Typography className="md:text-18 font-medium">{t("INTERESTS")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.interests?.map((interest, index) => {
                                         return (
@@ -121,7 +121,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.business_category?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Business Category</Typography>
+                                <Typography className="md:text-18 font-medium">{t("BUSINESSCATEGORY")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.business_category?.map((item, index) => {
                                         return (
@@ -134,7 +134,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.business_nature?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Business Nature</Typography>
+                                <Typography className="md:text-18 font-medium">{t("BUSINESSNATURE")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.business_nature?.map((item, index) => {
                                         return (
@@ -147,7 +147,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.business_work_category?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Business Work Category</Typography>
+                                <Typography className="md:text-18 font-medium">{t("BUSINESSWORKCATEGORY")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.business_work_category?.map((item, index) => {
                                         return (
@@ -160,7 +160,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.occupations?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Occupation</Typography>
+                                <Typography className="md:text-18 font-medium">{t("OCCUPATION")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.occupations?.map((item, index) => {
                                         return (
@@ -173,7 +173,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
 
                         {adData?.religions?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Religion</Typography>
+                                <Typography className="md:text-18 font-medium">{t("RELIGION")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.religions?.map((item, index) => {
                                         return (
@@ -186,7 +186,7 @@ function ViewUnApprovedAd({ adData, show, setShow }) {
                     </div>
 
                     {adData?.other_advertising_platforms?.length > 0 && (
-                        <Typography className="font-semibold mt-10">Other Platforms</Typography>
+                        <Typography className="font-semibold mt-10">{t("OTHERPLATFORMS")}</Typography>
                     )}
                     <ul className="mt-10 grid gap-10">
                         {adData?.other_advertising_platforms?.map((item, index) => {
