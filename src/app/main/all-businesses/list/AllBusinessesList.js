@@ -1,6 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
 const cols = [
@@ -48,6 +49,7 @@ const cols = [
 ]
 
 function AllBusinessesList() {
+    const { t } = useTranslation("all-businesses")
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
 
@@ -68,7 +70,7 @@ function AllBusinessesList() {
             }}
             header={
                 <CommonListHeader
-                    title={"All Businesses"}
+                    title={t("ALLBUSINESSES")}
                     navigateBack={() => navigate(-1)}
                 />
             }

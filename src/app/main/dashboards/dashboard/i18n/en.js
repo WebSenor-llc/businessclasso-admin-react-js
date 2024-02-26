@@ -20,7 +20,7 @@ const locale = {
   SAVINGSDASHBOARD: "Savings Dashboard",
   REFUNDDASHBOARD: "Refund Dashboard",
   PRINTINGDASHBOARD: "Printing Dashboard",
-  CASHBACKDASHBOARD: "CashBacks Dashboard",
+  CASHBACKDASHBOARD: "Cashbacks Dashboard",
   BALANCEDASHBOARD: "Balance Dashboard",
   ACCOUNTINGDASHBOARD: "Accounting Dashboard",
   COMMISSIONDASHBOARD: "Commission Dashboard",

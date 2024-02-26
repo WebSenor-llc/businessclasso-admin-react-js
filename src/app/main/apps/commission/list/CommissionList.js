@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 import { useSelector } from 'react-redux';
 import hasActionPermission from 'src/utils/hasActionPermission';
+import { useTranslation } from 'react-i18next';
 
 const cols = [
   {
@@ -17,15 +18,6 @@ const cols = [
     showInExcel: true
 
   },
-  /*  {
-    id: 'action_type',
-    align: 'left',
-    disablePadding: false,
-    label: 'Type',
-    sort: false,
-    showInFilter: true,
-    showInExcel: true
-  }, */
   {
     id: 'amount',
     align: 'left',
@@ -85,7 +77,8 @@ const cols = [
   },
 
 ];
-function CommissionList(props) {
+function CommissionList() {
+  const { t } = useTranslation("commission")
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
@@ -118,11 +111,10 @@ function CommissionList(props) {
         header={
           <React.Fragment>
             <CommonListHeader
-              title={'Commission'}
-              //   action={"/apps/customer/form"}
+              title={t('COMMISSION')}
               navigateBack={() => { navigate(-1) }}
               downloadExcel={hasActionPermission("admin_commission_report_download", allPermissions) ? true : false}
-              cols={cols}
+              columns={["user.name", 'amount', 'advertisement', 'other_model', 'remark', 'created_at', "status"]}
               downloadData={tableData?.data?.data}
               downloadPdf={hasActionPermission("admin_commission_report_download", allPermissions) ? true : false}
             />

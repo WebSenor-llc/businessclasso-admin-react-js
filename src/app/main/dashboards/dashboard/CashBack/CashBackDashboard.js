@@ -17,10 +17,11 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 }));
 
 function CashBackDashboard() {
+  const { t } = useTranslation("dashboard");
   const [loading, setLoading] = useState(false);
   const [analytics, setAnalytics] = useState([]);
   const navigate = useNavigate();
-  const { t } = useTranslation("dashboard");
+  
   const GetStatisticsData = () => {
     setLoading(true);
     apiService

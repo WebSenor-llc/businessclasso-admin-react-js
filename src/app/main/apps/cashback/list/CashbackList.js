@@ -1,6 +1,7 @@
 import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
 import ListTable from 'app/shared-components/table/ListTable';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 
@@ -61,7 +62,8 @@ const cols = [
   },
 ];
 
-function CashbackList(props) {
+function CashbackList() {
+  const { t } = useTranslation("cashback-report")
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
@@ -92,7 +94,7 @@ function CashbackList(props) {
       header={
         <>
           <CommonListHeader
-            title="Cashback"
+            title={t("CASHBACK")}
             navigateBack={() => { navigate(-1) }}
             downloadExcel={true}
             cols={["user.name", "sale.store.business_name", "remark", "amount", "status", "created_at"]}
