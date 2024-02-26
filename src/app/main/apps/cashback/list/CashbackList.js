@@ -83,7 +83,6 @@ function CashbackList(props) {
   };
 
   return (
-    // <React.Fragment>
     <FusePageCarded
       classes={{
         content: 'flex',
@@ -94,10 +93,9 @@ function CashbackList(props) {
         <>
           <CommonListHeader
             title="Cashback"
-            //   action={"/apps/customer/form"}
             navigateBack={() => { navigate(-1) }}
             downloadExcel={true}
-            cols={cols}
+            cols={["user.name", "sale.store.business_name", "remark", "amount", "status", "created_at"]}
             downloadData={tableData?.data?.data}
             downloadPdf={true}
           />
@@ -116,7 +114,6 @@ function CashbackList(props) {
       }
       innerScroll
     />
-    /* </React.Fragment> */
   );
 }
 

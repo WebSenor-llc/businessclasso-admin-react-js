@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import permissionUtils from "src/utils/permissionUtils";
 import jsPDF from "jspdf";
 import formattedTitle from "src/utils/formattedTitle";
+import dayjs from "dayjs";
 
 function CommonListHeader(props) {
   const theme = useTheme();
@@ -41,6 +42,13 @@ function CommonListHeader(props) {
         } else if (col?.includes("[0]")) {
           const [parent, child] = col?.split("[0]");
           formattedRow[col] = row?.[parent]?.[0]?.[child];
+        } else if (
+          col == 'created_on' ||
+          col == 'created_at' ||
+          col == 'dob' ||
+          col == 'date'
+        ) {
+          formattedRow[col] = dayjs(row?.[col])?.format("DD-MM-YYYY HH:mm")
         } else {
           formattedRow[col] = row?.[col];
         }
@@ -83,6 +91,13 @@ function CommonListHeader(props) {
         } else if (col?.includes(".")) {
           const [parent, child] = col?.split(".");
           value = row?.[parent]?.[child];
+        } else if (
+          col == 'created_on' ||
+          col == 'created_at' ||
+          col == 'dob' ||
+          col == 'date'
+        ) {
+          value = dayjs(row?.[col])?.format("DD-MM-YYYY HH:mm")
         } else {
           value = row?.[col];
         }

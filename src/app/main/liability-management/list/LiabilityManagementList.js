@@ -88,6 +88,10 @@ function LiabilityManagementList() {
                     checkPermission={checkPermission}
                     visibleButton={permission}
                     permission={'accounting_liability_create'}
+                    downloadPdf={true}
+                    downloadExcel={true}
+                    columns={["type", "amount", "ledger_types", "date"]}
+                    downloadData={tableData?.data?.data}
                 />
             }
             content={
