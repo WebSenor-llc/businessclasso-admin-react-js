@@ -49,6 +49,7 @@ const locale = {
     PARTNERADVERTISEMENTS: "Partner Advertisements",
     DOWNLOADINVOICE: "Download Invoice",
     SENDPAYREQUEST: "Send Pay Request",
+    FLASHADVERTISEMENTS: "Flas Advertisements",
     ...TabTranslation.en,
     ...FormFieldTranslation.en,
 };

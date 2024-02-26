@@ -4,7 +4,6 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import PublishedAdList from "./tabs/PublishedAdList";
 import { Button, Tab, Tabs } from "@mui/material";
 import DraftAdList from "./tabs/DrafAdList";
-import UnpublishedAdList from "./tabs/UnPublishedAdList";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -12,9 +11,10 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import { useNavigate } from "react-router-dom";
 import PausedAdList from "./tabs/PausedAdList";
 import StoppedAdList from "./tabs/StoppedAdList";
-import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 function FlashAdList() {
+  const { t } = useTranslation("create-adv")
   const navigate = useNavigate();
   const [tabValue, setTabValue] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -23,7 +23,6 @@ function FlashAdList() {
   const [permission, setPermission] = useState(false);
   const [columns, setColumns] = useState([]);
   const [tableData, setTableData] = useState([]);
-  const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -65,7 +64,7 @@ function FlashAdList() {
       }}
       header={
         <CommonListHeader
-          title={"Flash Advertisements"}
+          title={t("FLASHADVERTISEMENTS")}
           action="/apps/create-flash-ad/form"
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
@@ -82,12 +81,12 @@ function FlashAdList() {
           <CommonActionModal
             open={showModal}
             onClose={() => setShowModal(false)}
-            title={"Repeat Advertisement"}
-            content={"Are you sure you want to repeat this Advertisement?"}
+            title={t("REPEATADVERTISEMENT")}
+            content={t("REPEATCONFIRMATION")}
             actions={
               <>
                 <Button variant="contained" onClick={() => setShowModal(false)}>
-                  Cancel
+                  {t("CANCEL")}
                 </Button>
                 <Button
                   variant="contained"
@@ -95,7 +94,7 @@ function FlashAdList() {
                   onClick={handleDuplicateAd}
                   disabled={loading ? true : false}
                 >
-                  Yes
+                  {t("YES")}
                 </Button>
               </>
             }
@@ -110,14 +109,16 @@ function FlashAdList() {
             scrollButtons="auto"
             classes={{ root: "w-full h-64 border-b-1" }}
           >
-            <Tab className="h-64" label="Published" />
-            <Tab className="h-64" label="Draft" />
-            <Tab className="h-64" label="Paused" />
-            <Tab className="h-64" label="Stopped" />
+            <Tab className="h-64" label={t("PUBLISHED")} />
+            <Tab className="h-64" label={t("DRAFT")} />
+            <Tab className="h-64" label={t("PAUSED")} />
+            <Tab className="h-64" label={t("STOPPED")} />
           </Tabs>
+
           <div className="px-6">
             {tabValue == 0 && (
               <PublishedAdList
+                t={t}
                 setTabValue={setTabValue}
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
@@ -127,6 +128,7 @@ function FlashAdList() {
 
             {tabValue == 1 && (
               <DraftAdList
+                t={t}
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
@@ -135,6 +137,7 @@ function FlashAdList() {
 
             {tabValue == 2 && (
               <PausedAdList
+                t={t}
                 setTabValue={setTabValue}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
@@ -143,6 +146,7 @@ function FlashAdList() {
 
             {tabValue == 3 && (
               <StoppedAdList
+                t={t}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
               />

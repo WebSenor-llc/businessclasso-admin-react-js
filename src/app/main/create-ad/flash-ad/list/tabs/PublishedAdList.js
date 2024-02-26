@@ -70,7 +70,7 @@ const cols = [
     },
 ];
 
-function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setColumns }) {
+function PublishedAdList({ t, handleDuplicateAd, setTabValue, setDownloadData, setColumns }) {
     const navigate = useNavigate()
     const [anchorEl, setAnchorEl] = useState(null);
     const [tableData, setTableData] = useState(null);
@@ -110,7 +110,7 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
         navigate('/apps/advertisement/analytics/' + modalData?.id)
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
     }, []);
 
@@ -142,18 +142,25 @@ function PublishedAdList({ handleDuplicateAd, setTabValue, setDownloadData, setC
                 }}
             >
                 <div className="p-5">
-                    <MenuItem onClick={() => handleShowModal('Pause')}> Pause </MenuItem>
-                    <MenuItem onClick={() => handleShowModal('Backout')}> Stop </MenuItem>
+                    <MenuItem onClick={() => handleShowModal('Pause')}> {t("PAUSE")} </MenuItem>
+                    <MenuItem onClick={() => handleShowModal('Backout')}> {t("STOP")} </MenuItem>
                 </div>
             </Popover>
 
             <CommonActionModal
                 open={showModal}
                 onClose={() => setShowModal(false)}
-                title={actionType == 'Pause'
-                    ? "Pause ads campaign temporarily"
-                    : "Stop ads campaign permanently"}
-                content={<DialogForm setTabValue={setTabValue} modalData={modalData} setRefreshTable={setRefreshTable} setShowModal={setShowModal} actionType={actionType} />}
+                title={actionType == 'Pause' ? t("PAUSEADSCOMPAING") : t("STOPADSCAMPAIGN")}
+                content={
+                    <DialogForm
+                        t={t}
+                        setTabValue={setTabValue}
+                        modalData={modalData}
+                        setRefreshTable={setRefreshTable}
+                        setShowModal={setShowModal}
+                        actionType={actionType}
+                    />
+                }
             />
         </>
     )

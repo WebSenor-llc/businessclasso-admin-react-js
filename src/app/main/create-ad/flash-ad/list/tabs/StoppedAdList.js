@@ -54,7 +54,7 @@ const cols = [
     },
 ];
 
-function StoppedAdList({setDownloadData, setColumns}) {
+function StoppedAdList({ setDownloadData, setColumns }) {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
 
@@ -67,7 +67,7 @@ function StoppedAdList({setDownloadData, setColumns}) {
         setDownloadData(childData);
     };
 
-    useEffect(()=>{
+    useEffect(() => {
         setColumns(["campaign_name", "images.image_src", "remaining_budget", "postpaid_budget", "postpaid_remaining_budget", "ad_type"])
     }, []);
 
