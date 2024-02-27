@@ -1,5 +1,4 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +7,7 @@ import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
 import { Button, IconButton } from "@mui/material"
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -54,6 +54,7 @@ const cols = [
 ]
 
 function RequestedAdDesignList() {
+    const { t } = useTranslation("requested-ad-design")
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
@@ -79,7 +80,7 @@ function RequestedAdDesignList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Requested Ad Design"}
+                    title={t("REQUESTEDADDESIGN")}
                     navigateBack={() => { navigate(-1) }}
                     download={true}
                     downloadData={tableData?.data?.data}
@@ -103,7 +104,7 @@ function RequestedAdDesignList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         ) : ""
                     }

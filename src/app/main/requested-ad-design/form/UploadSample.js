@@ -3,7 +3,8 @@ import { Box, Button, Typography, lighten } from "@mui/material"
 import { showMessage } from "app/store/fuse/messageSlice"
 import store from "app/store/index"
 
-function UploadSample({ setValue, watch, setSampleBanners, sampleBanners, errors }) {
+function UploadSample({ t, setValue, watch, setSampleBanners, sampleBanners, errors }) {
+    
     const handleFileChange = (e) => {
         if (e.target.files[0]) {
             if (watch("ad_type")?.id == 'Video') {
@@ -16,7 +17,7 @@ function UploadSample({ setValue, watch, setSampleBanners, sampleBanners, errors
                     setSampleBanners(temp)
                     setValue("sampleBanners", temp)
                 } else {
-                    store.dispatch(showMessage({ message: "Only 3 design you can upload.", variant: 'error' }))
+                    store.dispatch(showMessage({ message: t("UPLOADMESSAGE"), variant: 'error' }))
                 }
             }
         }
@@ -32,7 +33,7 @@ function UploadSample({ setValue, watch, setSampleBanners, sampleBanners, errors
         <div>
             {watch("isUploadSample") && (
                 <>
-                    <Typography className="mx-4 font-medium">Upload your sample here.</Typography>
+                    <Typography className="mx-4 font-medium">{t("UPLOADSAMPLE")}</Typography>
                     <div className="mt-10">
                         <Box
                             sx={{
@@ -93,7 +94,7 @@ function UploadSample({ setValue, watch, setSampleBanners, sampleBanners, errors
                                             color="secondary"
                                             onClick={() => handleRemoveBanners(index)}
                                         >
-                                            Remove
+                                            {t("REMOVE")}
                                         </Button>
                                     </div>
                                 );

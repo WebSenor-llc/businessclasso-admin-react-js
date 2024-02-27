@@ -6,6 +6,8 @@ const OptionsTranslation = {
         CUSTOMER: "Customer",
         PARTNER: "Partner",
         BOTH: "Both",
+        ACCEPT: "Accept",
+        CANCEL: "Cancel",
     },
 
     hi: {
@@ -14,6 +16,8 @@ const OptionsTranslation = {
         CUSTOMER: "CUSTOMER",
         PARTNER: "PARTNER",
         BOTH: "BOTH",
+        ACCEPT: "ACCEPT",
+        CANCEL: "CANCEL",
     }
 }
 

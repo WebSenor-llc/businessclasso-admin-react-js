@@ -14,6 +14,7 @@ import { showMessage } from "app/store/fuse/messageSlice"
 import SingleBannerPreview from "src/app/common/single-banner-preview/SingleBannerPreview"
 import UploadSample from "./UploadSample"
 import UploadFinalBanner from "./UploadFinalBanner"
+import { useTranslation } from "react-i18next"
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -21,6 +22,7 @@ const status_options = [
 ]
 
 function RequestedAdDesignForm() {
+    const { t } = useTranslation("requested-ad-design")
     const { id } = useParams()
     const [status, setStatus] = useState('');
     const navigate = useNavigate()
@@ -45,12 +47,12 @@ function RequestedAdDesignForm() {
             },
             resolver: yupResolver(schema)
         })
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
         }
     };
-
 
     const getAdDesignDetails = () => {
         setLoading(true)
@@ -69,7 +71,6 @@ function RequestedAdDesignForm() {
                 setValue("remark", res?.data?.remark)
                 setValue("final_cost", res?.data?.final_cost)
                 setValue("ad_type", { id: res?.data?.ad_type, label: res?.data?.ad_type })
-                // setValue("status", { id: res?.data?.status || "", label: res?.data?.status || "" })
                 if (res?.data?.status == 'Inprocess' || res?.data?.status == 'Design_Rejected') {
                     setValue("isUploadSample", true)
                 }
@@ -134,7 +135,7 @@ function RequestedAdDesignForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={"/apps/requested-ad-design/list"}
-                        title={"Requested Ad Design"}
+                        title={t("REQUESTEDADDESIGN")}
                         id={id}
                         loading={loading}
                     />
@@ -161,7 +162,7 @@ function RequestedAdDesignForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Ad Type"
+                                                    label={t("ADTYPE")}
                                                     error={errors?.ad_type?.id || ""}
                                                     helperText={errors?.ad_type?.id?.message || ""}
                                                 />
@@ -178,7 +179,7 @@ function RequestedAdDesignForm() {
                                         <TextField
                                             {...field}
                                             className="mx-4 mt-8 mb-16"
-                                            label="Budget (Optional)"
+                                            label={t("BUDGET")}
                                             type="number"
                                             variant="outlined"
                                             InputProps={{
@@ -204,7 +205,7 @@ function RequestedAdDesignForm() {
                                     <TextField
                                         {...field}
                                         className="mx-4 mt-8 mb-16 w-full"
-                                        label="Description (Optional)"
+                                        label={t("DESCRIPTION")}
                                         type="text"
                                         variant="outlined"
                                         InputProps={{
@@ -264,7 +265,7 @@ function RequestedAdDesignForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Status"
+                                                    label={t("STATUS")}
                                                     error={errors?.status?.id || ""}
                                                     helperText={errors?.status?.id?.message || ""}
                                                 />
@@ -282,7 +283,7 @@ function RequestedAdDesignForm() {
                                             <TextField
                                                 {...field}
                                                 className="mx-4 mt-8 mb-16 w-full"
-                                                label="Final Cost"
+                                                label={t("FINALCOST")}
                                                 InputProps={{
                                                     readOnly: status === 'Accept' ? true : watch("isUploadSample") || watch("isFinalSample") ? true : false,
                                                     inputProps: {
@@ -302,6 +303,7 @@ function RequestedAdDesignForm() {
                             </div>
 
                             <UploadSample
+                                t={t}
                                 sampleBanners={sampleBanners}
                                 setSampleBanners={setSampleBanners}
                                 setValue={setValue}
@@ -310,6 +312,7 @@ function RequestedAdDesignForm() {
                             />
 
                             <UploadFinalBanner
+                                t={t}
                                 finalBanners={finalBanners}
                                 setFinalBanners={setFinalBanners}
                                 setValue={setValue}

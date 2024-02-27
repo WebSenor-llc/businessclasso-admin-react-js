@@ -1,11 +1,13 @@
 import RequestedAdDesignForm from "./form/RequestedAdDesignForm"
 import RequestedAdDesignList from "./list/RequestedAdDesignList"
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
+
 i18next.addResourceBundle('en', 'requested-ad-design', en);
-i18next.addResourceBundle('tr', 'requested-ad-design', tr);
+i18next.addResourceBundle('hi', 'requested-ad-design', hi);
+
 const RequestedAdDesignConfig = {
     settings: {
         config: {
