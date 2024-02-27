@@ -1,10 +1,12 @@
 import ReportedAdList from "./list/ReportedAdList";
-import en from './i18n/en';
-import tr from './i18n/tr';
 import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
-i18next.addResourceBundle('en', 'reported-ad', en);
-i18next.addResourceBundle('tr', 'reported-ad', tr);
+import en from "../create-ad/i18n/en"
+import hi from "../create-ad/i18n/hi"
+
+i18next.addResourceBundle('en', 'created-adv', en);
+i18next.addResourceBundle('hi', 'created-adv', hi);
+
 const ReportedAdConfig = {
   settings: {
     layout: {

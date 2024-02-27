@@ -21,6 +21,7 @@ const locale = {
     RESUMEON: "Resume On",
     DATE: "Date",
     STOPADMESSAGE: "Your ads will immediately be stopped and removed from the system. And this action is irreversible. Any left balance of this ads campaign will be refunded back in your main wallet.",
+    STOPAD: "Stop Ad",
     ENTERREASON: "Enter Reason",
     EDIT: "Edit",
     DELETE: "Delete",
@@ -58,7 +59,14 @@ const locale = {
     SENDPAYREQUEST: "Send Pay Request",
     FLASHADVERTISEMENTS: "Flas Advertisements",
     ADMINFEE: "Admin Fee",
-
+    TEMPORARILYPAUSE: "Temporarily Pause",
+    CONTINUE: "Continue",
+    PAUSECONFIRMATION: "Pause Confirmation",
+    STOPCONFIRMATION: "Stop Confirmation",
+    YOUCANTAKEACTION: "You cannot take action on this report because the advertisement is already stopped or paused.",
+    TEMPORARILYMSG: "Are you sure you want to temporarily pause this advertisement?",
+    REPORTEDADVERTISEMENTS: "Reported Advertisements",
+    
     // form -->
     ADVERTISEMENT: "Advertisement",
     ADFOR: "Ad For",

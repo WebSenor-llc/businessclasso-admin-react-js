@@ -5,7 +5,7 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService"
 import { Button } from "@mui/material"
 
-function DeleteReport({ modalData, showDeleteModal, setShowDeleteModal, setRefreshTable }) {
+function DeleteReport({ t, modalData, showDeleteModal, setShowDeleteModal, setRefreshTable }) {
     const [deleting, setDeleting] = useState(false)
 
     function handleDeleteSubmit() {
@@ -22,15 +22,15 @@ function DeleteReport({ modalData, showDeleteModal, setShowDeleteModal, setRefre
     return (
         <CommonActionModal
             open={showDeleteModal}
-            title="Delete Confirmation"
-            content={<div className="font-medium">Are you sure you want to delete this report?</div>}
+            title={t("DELETECONFIRMATION")}
+            content={<div className="font-medium">{t("DELETECONFIRMATIONFILE")}</div>}
             actions={
                 <React.Fragment>
                     <Button
                         size="small"
                         onClick={() => setShowDeleteModal(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         size="small"
@@ -39,7 +39,7 @@ function DeleteReport({ modalData, showDeleteModal, setShowDeleteModal, setRefre
                         disabled={Boolean(deleting)}
                         onClick={handleDeleteSubmit}
                     >
-                        {deleting ? "Please wait" : "Yes"}
+                        {deleting ? t("PLEASEWAIT") : t("YES")}
                     </Button>
                 </React.Fragment>
             }

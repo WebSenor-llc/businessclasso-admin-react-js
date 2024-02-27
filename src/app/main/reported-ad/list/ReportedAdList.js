@@ -62,7 +62,7 @@ const cols = [
 ];
 
 function ReportedAdList() {
-  const {t} = useTranslation("create-adv")
+  const { t } = useTranslation("create-adv")
   const navigate = useNavigate();
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
@@ -109,7 +109,7 @@ function ReportedAdList() {
       }}
       header={
         <CommonListHeader
-          title={"Reported Advertisements"}
+          title={t("REPORTEDADVERTISEMENTS")}
           navigateBack={() => { navigate(-1) }}
           download={true}
           downloadData={tableData?.data?.data}
@@ -135,7 +135,7 @@ function ReportedAdList() {
                 variant="contained"
                 onGetProps={handleViewAd}
               >
-                View Details
+                {t("VIEWDETAILS")}
               </Button>
             }
             viewRowData={
@@ -146,7 +146,7 @@ function ReportedAdList() {
                   variant="contained"
                   onGetProps={handlePauseAd}
                 >
-                  Temporarily Pause
+                  {t("TEMPORARILYPAUSE")}
                 </Button>
               </React.Fragment>
             }
@@ -158,7 +158,7 @@ function ReportedAdList() {
                 style={{ background: "#134697" }}
                 onGetProps={handleStopAd}
               >
-                Stop Ad
+                {t("STOPAD")}
               </Button>
             }
             editRoleAction={
@@ -169,7 +169,7 @@ function ReportedAdList() {
                 style={{ background: "#134697" }}
                 onGetProps={handleDeleteReport}
               >
-                Continue
+                {t("CONTINUE")}
               </Button>
             }
           />
@@ -183,6 +183,7 @@ function ReportedAdList() {
 
           {showDeleteModal && (
             <DeleteReport
+              t={t}
               modalData={modalData}
               showDeleteModal={showDeleteModal}
               setRefreshTable={setRefreshTable}
@@ -192,6 +193,7 @@ function ReportedAdList() {
 
           {showPauseModal && (
             <PauseAndDelete
+              t={t}
               modalData={modalData}
               showPauseModal={showPauseModal}
               setRefreshTable={setRefreshTable}

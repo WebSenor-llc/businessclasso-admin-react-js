@@ -5,7 +5,7 @@ import { Button, Typography, TextField } from "@mui/material"
 import apiService from "src/app/services/apiService/apiService"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 
-function PauseAndDelete({ showPauseModal, setShowPauseModal, setRefreshTable, modalData }) {
+function PauseAndDelete({ t, showPauseModal, setShowPauseModal, setRefreshTable, modalData }) {
     const adStatus = modalData?.ads?.status
     const [reason, setReason] = useState('')
     const [loading, setloading] = useState(false)
@@ -32,26 +32,26 @@ function PauseAndDelete({ showPauseModal, setShowPauseModal, setRefreshTable, mo
     return (
         <CommonActionModal
             open={showPauseModal}
-            title={modalData?.modalAction == "pause" ? "Pause Confirmation" : "Stop Confirmation"}
+            title={modalData?.modalAction == "pause" ? t("PAUSECONFIRMATION") : t("STOPCONFIRMATION")}
             handleClose={() => setShowPauseModal(false)}
             content={
                 <div>
                     {(adStatus == "Backout" || adStatus == "Pause" || adStatus == "Pause-Temporarily") ? (
                         <Typography className="font-medium">
-                            You cannot take action on this report because the advertisement is already stopped or paused.
+                            {t("YOUCANTAKEACTION")}
                         </Typography>
                     ) : (
                         <div>
                             {modalData?.modalAction == "pause" && (
                                 <Typography className="font-medium">
-                                    Are you sure you want to temporarily pause this advertisement?
+                                    {t("TEMPORARILYMSG")}
                                 </Typography>
                             )}
 
                             {modalData?.modalAction == "stop" && (
                                 <TextField
                                     className="w-full"
-                                    label="Enter Reason"
+                                    label={t("ENTERREASON")}
                                     type="text"
                                     variant="outlined"
                                     multiline
@@ -70,7 +70,7 @@ function PauseAndDelete({ showPauseModal, setShowPauseModal, setRefreshTable, mo
                         size="small"
                         onClick={() => setShowPauseModal(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     {(adStatus != "Backout" && adStatus != "Pause" && adStatus != "Pause-Temporarily") && (
                         <Button
@@ -83,7 +83,7 @@ function PauseAndDelete({ showPauseModal, setShowPauseModal, setRefreshTable, mo
                             }
                             onClick={handlePauseSubmit}
                         >
-                            {loading ? "Please wait" : "Yes"}
+                            {loading ? t("PLEASEWAIT") : t("YES")}
                         </Button>
                     )}
                 </React.Fragment>
