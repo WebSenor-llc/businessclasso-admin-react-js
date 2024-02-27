@@ -10,8 +10,10 @@ import formattedTitle from "src/utils/formattedTitle"
 import AccessAlarmIcon from '@mui/icons-material/AccessAlarm';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import { useTranslation } from "react-i18next"
 
 function AdvertisementDetail() {
+    const { t } = useTranslation("create-adv")
     const { id } = useParams()
     const { user } = store.getState()
     const [adData, setAdData] = useState(null)
@@ -37,7 +39,11 @@ function AdvertisementDetail() {
         <FuseLoading /> : (
             <Card>
                 <CardHeader
-                    title={<Typography className="text-[24px] font-semibold">More Information</Typography>}
+                    title={
+                        <Typography className="text-[24px] font-semibold">
+                            {t("MOREINFORMATION")}
+                        </Typography>
+                    }
                 />
                 <CardContent>
                     <div className="lg:flex block gap-20">
@@ -65,7 +71,7 @@ function AdvertisementDetail() {
                         <div className="md:w-[50%] text-[darkslategray] w-full mt-10 lg:mt-0">
                             <div className="flex items-center gap-10">
                                 <Typography className="font-medium md:text-[20px]">
-                                    Campaign Name :
+                                    {t("CAMPAIGNNAME")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[20px]">
                                     {adData?.campaign_name}
@@ -73,7 +79,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    Advertisement Type :
+                                    {t("ADVERTISEMENTTYPE")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {adData?.ad_type}
@@ -81,7 +87,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    Number of views :
+                                    {t("NUMBEROFVIEWS")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {adData?.total_viewers}
@@ -89,7 +95,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    Total Visitors :
+                                    {t("TOTALVISITORS")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {adData?.ads_total_view}
@@ -97,7 +103,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    Total Budget :
+                                    {t("TOTALBUDGET")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {user?.data?.selected_store?.currency_data?.symbol} {amount?.toFixed(2)}
@@ -105,7 +111,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    Postpaid Budget :
+                                    {t("POSTPAIDBUDGET")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {user?.data?.selected_store?.currency_data?.symbol} {adData?.postpaid_budget ? (parseFloat(adData?.postpaid_budget)).toFixed(2) : 0}
@@ -113,7 +119,7 @@ function AdvertisementDetail() {
                             </div>
                             <div className="flex items-center gap-10 mt-10">
                                 <Typography className="font-medium md:text-[16px]">
-                                    <CalendarMonthOutlinedIcon className="text-gray-600" /> Created On :
+                                    <CalendarMonthOutlinedIcon className="text-gray-600" /> {t("CREATEDON")} :
                                 </Typography>
                                 <Typography className="font-semibold md:text-[16px]">
                                     {dayjs(adData?.created_at).format("DD-MM-YYYY HH:mm A")}
@@ -122,7 +128,7 @@ function AdvertisementDetail() {
                             {adData?.captions && (
                                 <div className="grid gap-10 mt-10">
                                     <Typography className="font-medium md:text-[16px]">
-                                        Caption :
+                                        {t("CAPTION")} :
                                     </Typography>
                                     <Typography className="font-semibold text-lg">
                                         {adData?.captions}
@@ -132,7 +138,7 @@ function AdvertisementDetail() {
                             {adData?.campaign_description && (
                                 <div className="grid gap-10 mt-10">
                                     <Typography className="font-medium md:text-[16px]">
-                                        Description :
+                                        {t("DESCRIPTION")} :
                                     </Typography>
                                     <Typography className="font-semibold text-lg">
                                         {adData?.campaign_description}
@@ -144,12 +150,12 @@ function AdvertisementDetail() {
 
                     <div className="mt-20 md:w-[60%] w-full">
                         <div className="text-18 font-600">
-                            <FilterAltIcon className="text-gray-400" /> Selected Filters
+                            <FilterAltIcon className="text-gray-400" /> {t("SELECTEDFILTERS")}
                         </div>
                         {adData?.location?.length > 0 && (
                             <div className="mt-10">
                                 <Typography className="md:text-18 font-medium">
-                                    <LocationOnOutlinedIcon className="text-gray-600" /> Locations
+                                    <LocationOnOutlinedIcon className="text-gray-600" /> {t("LOCATIONS")}
                                 </Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.location?.map((location, index) => {
@@ -169,7 +175,7 @@ function AdvertisementDetail() {
 
                         {adData?.genders?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Gender</Typography>
+                                <Typography className="md:text-18 font-medium">{t("GENDER")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.genders?.map((gender, index) => {
                                         return (
@@ -182,7 +188,7 @@ function AdvertisementDetail() {
 
                         {adData?.interests?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Interests</Typography>
+                                <Typography className="md:text-18 font-medium">{t("INTERESTS")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.interests?.map((interest, index) => {
                                         return (
@@ -195,7 +201,7 @@ function AdvertisementDetail() {
 
                         {adData?.business_category?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Business Category</Typography>
+                                <Typography className="md:text-18 font-medium">{t("BUSINESSCATEGORY")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.business_category?.map((item, index) => {
                                         return (
@@ -208,7 +214,7 @@ function AdvertisementDetail() {
 
                         {adData?.business_nature?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Business Nature</Typography>
+                                <Typography className="md:text-18 font-medium">{t("BUSINESSNATURE")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.business_nature?.map((item, index) => {
                                         return (
@@ -221,7 +227,7 @@ function AdvertisementDetail() {
 
                         {adData?.business_work_category?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Business Work Category</Typography>
+                                <Typography className="md:text-18 font-medium">{t("BUSINESSWORKCATEGORY")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.business_work_category?.map((item, index) => {
                                         return (
@@ -234,7 +240,7 @@ function AdvertisementDetail() {
 
                         {adData?.occupations?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Occupation</Typography>
+                                <Typography className="md:text-18 font-medium">{t("OCCUPATION")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.occupations?.map((item, index) => {
                                         return (
@@ -247,7 +253,7 @@ function AdvertisementDetail() {
 
                         {adData?.religions?.length > 0 && (
                             <div className="mt-10">
-                                <Typography className="md:text-18 font-medium">Religion</Typography>
+                                <Typography className="md:text-18 font-medium">{t("RELIGION")}</Typography>
                                 <div className="mt-10 flex items-center gap-20 flex-wrap h-full max-h-[200px] overflow-auto">
                                     {adData?.religions?.map((item, index) => {
                                         return (
@@ -262,20 +268,20 @@ function AdvertisementDetail() {
                     <div className="mt-20 md:w-[60%] w-full">
                         {adData?.multi_view_time && (
                             <React.Fragment>
-                                <Typography className="font-semibold mt-10">Multiple View Time</Typography>
+                                <Typography className="font-semibold mt-10">{t("Multiple View Time")}</Typography>
                                 <div className="mt-10 flex gap-10">
                                     <Typography className="font-medium">
-                                        <CalendarMonthOutlinedIcon className="text-gray-600" /> Start Date: {dayjs(adData?.start_date).format("DD-MM-YYYY")}
+                                        <CalendarMonthOutlinedIcon className="text-gray-600" /> {t("STARTDATE")}: {dayjs(adData?.start_date).format("DD-MM-YYYY")}
                                     </Typography>
                                     <Typography className="font-medium">
-                                        <AccessAlarmIcon className="text-gray-600" /> Time: {(adData?.multi_view_time)}
+                                        <AccessAlarmIcon className="text-gray-600" /> {t("TIME")}: {(adData?.multi_view_time)}
                                     </Typography>
                                 </div>
                             </React.Fragment>
                         )}
 
                         {adData?.other_advertising_platforms?.length > 0 && (
-                            <Typography className="font-semibold mt-20">Other Platforms</Typography>
+                            <Typography className="font-semibold mt-20">{t("OTHERPLATFORMS")}</Typography>
                         )}
                         <ul className="mt-10 grid gap-10">
                             {adData?.other_advertising_platforms?.map((item, index) => {
@@ -283,7 +289,7 @@ function AdvertisementDetail() {
                                     <li key={index}>
                                         {item?.action_type == "vote" ? (
                                             <Typography className="font-medium">
-                                                Enabled for vote.
+                                                {t("ENABLEDFORVOTE")}
                                             </Typography>
                                         ) : (
                                             <Typography className="font-medium">
