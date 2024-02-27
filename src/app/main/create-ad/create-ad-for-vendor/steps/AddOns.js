@@ -11,7 +11,7 @@ import PrepaidAddons from "./addons/PrepaidAddons";
 import SocialMedia from "./addons/SocialMedia";
 import SupportType from "./addons/SupportType";
 
-function AddOns({ control, errors, setValue, watch }) {
+function AddOns({ t, control, errors, setValue, watch }) {
   const { user } = store.getState()
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
@@ -28,7 +28,7 @@ function AddOns({ control, errors, setValue, watch }) {
 
           setValue("action_one.rate", Number(data?.amount));
           setValue("action_one.customer_commission", Number(data?.customer_fee))
-          setValue("action_one.admin_fee",Number(data?.admin_fee))
+          setValue("action_one.admin_fee", Number(data?.admin_fee))
           setValue("action_one.type", type);
         }
       })
@@ -178,19 +178,19 @@ function AddOns({ control, errors, setValue, watch }) {
       <CommonActionModal
         open={showDeleteModal}
         onClose={() => setShowDeleteModal(false)}
-        title={"Delete Confirmation"}
-        content={"Are you sure you want to delete this?"}
+        title={t("DELETECONFIRMATION")}
+        content={t("DELETECONFIRMATIONFILE")}
         actions={
           <>
             <Button autoFocus onClick={() => setShowDeleteModal(false)}>
-              No
+              {t("NO")}
             </Button>
             <Button
               disabled={loading ? true : false}
               onClick={handleDeleteFilters}
               autoFocus
             >
-              Yes
+              {t("YES")}
             </Button>
           </>
         }
@@ -198,68 +198,18 @@ function AddOns({ control, errors, setValue, watch }) {
       <div className="py-24">
         <div className=" mb-14 flex items-center justify-between">
           <div>
-            <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> <b>Wallet Balance:</b> ₹{user?.wallet_balance}
+            <AccountBalanceWalletOutlinedIcon className="text-gray-700" /> <b>{t("WALLETBALANCE")}:</b> ₹{user?.wallet_balance}
           </div>
           <div>
-            <b>Postpaid Budget:</b> {(parseFloat(watch('postpaid_budget')))?.toFixed(2) || 0}
+            <b>{t("POSTPAIDBUDGET")}:</b> {(parseFloat(watch('postpaid_budget')))?.toFixed(2) || 0}
           </div>
           <div>
-            <b>Prepaid Budget:</b> {(parseFloat(watch('addon_prepaid_budget')))?.toFixed(2) || 0}
+            <b>{t("PREPAIDBUDGET")}:</b> {(parseFloat(watch('addon_prepaid_budget')))?.toFixed(2) || 0}
           </div>
         </div>
-        {/* <div className="my-5 grid gap-10 lg:grid-cols-2">
-          <Controller
-            name="postpaid_budget"
-            defaultValue=""
-            control={control}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                className="mx-4 mt-8 mb-16"
-                label="Postpaid Budget"
-                disabled
-                type="number"
-                InputProps={{
-                  inputProps: {
-                    min: 0,
-                    inputMode: 'numeric',
-                  },
-                  onKeyPress: handleKeyPress,
-                }}
-                variant="outlined"
-                error={errors?.postpaid_budget || ""}
-                helperText={errors?.postpaid_budget?.message || ""}
-              />
-            )}
-          />
-
-          <Controller
-            name="addon_prepaid_budget"
-            defaultValue=""
-            control={control}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                className="mx-4 mt-8 mb-16"
-                label="Prepaid Budget"
-                disabled
-                type="number"
-                InputProps={{
-                  inputProps: {
-                    min: 0,
-                    inputMode: 'numeric',
-                  },
-                  onKeyPress: handleKeyPress,
-                }}
-                variant="outlined"
-                error={errors?.addon_prepaid_budget || ""}
-                helperText={errors?.addon_prepaid_budget?.message || ""}
-              />
-            )}
-          />
-        </div> */}
 
         <SupportType
+          t={t}
           watch={watch}
           setModalData={setModalData}
           setShowDeleteModal={setShowDeleteModal}
@@ -270,6 +220,7 @@ function AddOns({ control, errors, setValue, watch }) {
           <Card>
             <CardContent>
               <PostpaidAddons
+                t={t}
                 watch={watch}
                 setModalData={setModalData}
                 setShowDeleteModal={setShowDeleteModal}
@@ -283,6 +234,7 @@ function AddOns({ control, errors, setValue, watch }) {
           <Card>
             <CardContent>
               <PrepaidAddons
+                t={t}
                 watch={watch}
                 setModalData={setModalData}
                 setShowDeleteModal={setShowDeleteModal}
@@ -294,11 +246,11 @@ function AddOns({ control, errors, setValue, watch }) {
           </Card>
         </div>
 
-
         <div className="gap-16 py-16">
           <Card>
             <CardContent>
               <AdditionalTarget
+                t={t}
                 watch={watch}
                 setModalData={setModalData}
                 setShowDeleteModal={setShowDeleteModal}
@@ -313,6 +265,7 @@ function AddOns({ control, errors, setValue, watch }) {
           <Card className="my-16">
             <CardContent>
               <SocialMedia
+                t={t}
                 watch={watch}
                 setModalData={setModalData}
                 setShowDeleteModal={setShowDeleteModal}

@@ -106,8 +106,6 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
       setValue("isUpload", true);
 
       if (adType == "Banner") {
-        // let temp = { ...banners }
-        // temp.url = file
         let temp = [{ url: file }];
         setBanners(temp);
         setValue("banners", temp);
@@ -132,13 +130,11 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
           if (videoDuration < 6) {
             store.dispatch(
               showMessage({
-                message: `Video should be greater than 6 seconds.`,
+                message: t("VIDOEGREATER"),
                 variant: "error",
               })
             );
           } else {
-            // let temp = { ...banners }
-            // temp.url = file
             let temp = [{ url: file }];
             setBanners(temp);
             setValue("banners", temp);
@@ -228,7 +224,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
         content={t("DELETECONFIRMATIONFILE")}
         actions={
           <>
-            <Button onClick={() => setShowDeleteModal(false)}>No</Button>
+            <Button onClick={() => setShowDeleteModal(false)}>{t("NO")}</Button>
             <Button
               disabled={filterLoading ? true : false}
               onClick={handleDeleteFilters}
@@ -300,7 +296,6 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                 render={({ field: { onChange, value } }) => (
                   <Autocomplete
                     onChange={(event, item) => {
-                      // onChange(item);
                       handleChangeAdType(item);
                       getAudience();
                     }}

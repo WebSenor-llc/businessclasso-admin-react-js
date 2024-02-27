@@ -2,7 +2,7 @@ import { Button, Typography } from "@mui/material"
 import React from "react"
 import { useEffect, useState } from "react";
 
-function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPaymentModal }) {
+function SubmitButtons({ t, activeStep, handleBack, watch, adStatus }) {
     const [total, setTotal] = useState(0)
 
     useEffect(() => {
@@ -13,7 +13,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
         ];
         const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
         const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
-      
+
         let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
         temp?.forEach(item => {
             total_budget += item?.amount ? Number(item?.amount) : 0
@@ -35,7 +35,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                                         {watch('campaign_name')}
                                     </Typography>
                                     <Typography className=" ">
-                                        <span className="font-600">Campaign Name</span>
+                                        <span className="font-600"> {t("CAMPAIGNNAME")} </span>
                                     </Typography>
                                 </div>
                             </div>
@@ -47,30 +47,28 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                                         {watch('ad_type')?.id}
                                     </Typography>
                                     <Typography className=" ">
-                                        <span className="font-600">Advertisement Type</span>
+                                        <span className="font-600"> {t("ADVERTISEMENTTYPE")} </span>
                                     </Typography>
                                 </div>
                             </div>
                         )}
                         <div className="flex items-center">
                             <div className="block text-center">
-
                                 <Typography className="text-md">
                                     {Number(total)?.toFixed(2)}
                                 </Typography>
                                 <Typography className=" ">
-                                    <span className="font-600">Total Budget (exclude tax)</span>
+                                    <span className="font-600"> {t("TOTALBUDGETWITHTAX")} </span>
                                 </Typography>
                             </div>
                         </div>
                         <div className="flex items-center">
                             <div className="block text-center">
-
                                 <Typography className="text-md">
                                     {watch('user_view_limit') != 0 || watch("user_view_limit") != '' ? watch('user_view_limit') : watch("viewers")}
                                 </Typography>
                                 <Typography className=" ">
-                                    <span className="font-600">Available Audience</span>
+                                    <span className="font-600"> {t("AVAILABLEAUDIENCE")} </span>
                                 </Typography>
                             </div>
                         </div>
@@ -84,7 +82,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                         className="primary-color"
                         onClick={handleBack}
                     >
-                        Back
+                        {t("BACK")}
                     </Button>
                 ) : null}
                 {activeStep !== 4 ? (
@@ -99,7 +97,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                             ) ? true : false
                         }
                     >
-                        Next
+                        {t("NEXT")}
                     </Button>
                 ) : null}
 
@@ -111,7 +109,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                             type="submit"
                             name="upload"
                         >
-                            Make Payment
+                            {t("MAKEPAYMENT")}
                         </Button>
                     ) : null
                 ) : (
@@ -123,7 +121,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                                 type="submit"
                                 name="draft"
                             >
-                                Save as Draft
+                                {t("SAVEASDRAFT")}
                             </Button>
                             <Button
                                 variant="contained"
@@ -131,7 +129,7 @@ function SubmitButtons({ activeStep, handleBack, watch, adStatus, setShowPayment
                                 type="submit"
                                 name="upload"
                             >
-                                Next
+                                {t("NEXT")}
                             </Button>
                         </React.Fragment>
                     ) : null

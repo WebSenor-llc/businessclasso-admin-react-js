@@ -26,6 +26,7 @@ const locale = {
     DELETE: "Delete",
     YES: "Yes",
     NO: "No",
+    BUSINESSES: "Business*",
     DELETECONFIRMATION: "Delete Confirmation",
     DELETEMESSAGE: "Are you sure you want to delete this advertisement?",
     DELETECONFIRMATIONFILE: "Are you sure you want to delete this?",
@@ -56,6 +57,7 @@ const locale = {
     DOWNLOADINVOICE: "Download Invoice",
     SENDPAYREQUEST: "Send Pay Request",
     FLASHADVERTISEMENTS: "Flas Advertisements",
+    ADMINFEE: "Admin Fee",
 
     // form -->
     ADVERTISEMENT: "Advertisement",
@@ -65,6 +67,8 @@ const locale = {
     CUSTOMERCOMMISSION: "Customer Commission",
     CAMPAIGNDESCRIPTION: "Campaign Description",
     ADCAPTION: "Ad Caption",
+    VIDOEGREATER: "Video should be greater than 6 seconds.",
+    BANNERVIDEOSIZE: "Banner / Video size should not greater than 250 MB",
     BANNERIMAGE: "Banner Image",
     BANNERVIDEO: "Banner Video",
     REMOVE: "Remove",
@@ -139,6 +143,8 @@ const locale = {
     FOLLOWINSTAGRAM: "Follow Instagram",
     VIEWPREPAID: "View (Prepaid)",
     FOLLOWONX: "Follow On X",
+    FOLLOWTWITTER: "Follow Twitter",
+    FOLLOWLINKEDIN: "Follow LinkedIn",
     FOLLOWONLINKEDIN: "Follow On LinkedIn",
     FOLLOWONFACEBOOK: "Follow on Facebook",
     FOLLOWONINSTAGRAM: "Follow on Instagram",
@@ -147,6 +153,8 @@ const locale = {
     ADVERTISEMENTPAYMENT: "Advertisement Payment",
     SOMETHINGWENTWRONG: "Something went wrong!",
     PAYMENT: "Payment",
+    MINIMUMBUDGET: "Minimum Budget is",
+    MAKEPAYMENT: "Make Payment",
 
     ...TabTranslation.en,
     ...FormFieldTranslation.en,

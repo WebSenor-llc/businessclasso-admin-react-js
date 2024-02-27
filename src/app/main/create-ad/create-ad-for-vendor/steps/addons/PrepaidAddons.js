@@ -3,18 +3,18 @@ import { Button, TextField, Tooltip } from "@mui/material";
 import dayjs from 'dayjs';
 import { Controller } from "react-hook-form";
 
-function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
+function PrepaidAddons({ t, watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
         }
     };
 
-
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-600 text-18 flex items-center gap-5">Prepaid Addon</div>
+                <div className="font-600 text-18 flex items-center gap-5">{t("PREPAIDADDON")}</div>
                 {watch("share_ad.primary_key") && (
                     <div>
                         <Button
@@ -25,15 +25,15 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                 setShowDeleteModal(true);
                             }}
                         >
-                            Clear
+                            {t("CLEAR")}
                         </Button>
                     </div>
                 )}
             </div>
             <div className="text-sm flex items-center gap-5 mt-2">
-                Set Share Target
-                <Tooltip title="Advertiser can set additional budget for the Sharing of their ads by end users to target additional viewers. This will be add-on budget and calculated in prepaid mode.">
-                    <InfoOutlinedIcon className="" />
+                {t("SETSHARETARGET")}
+                <Tooltip title={t("SETSHARETARGETMSG")}>
+                    <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
             </div>
             <div className="grid grid-cols-2">
@@ -45,7 +45,7 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Quantity"
+                            label={t("QUANTITY")}
                             InputProps={{
                                 inputProps: {
                                     min: 0,
@@ -61,9 +61,6 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                                     parseFloat(e.target.value) * watch("share_ad.rate") || 0;
                                 setValue("share_ad.amount", newAmount);
                                 const end = dayjs(watch('end_date'), 'DD-MM-YYYY')
-                                let end_day = watch('ads_view_per_day') ? watch('ads_view_per_day') : watch('end_date') ? end.diff(start, 'day') + 1 : 1;
-                                // const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission")) * parseFloat(watch('view_limit') || 1) * parseFloat(end_day)) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("postpaid_budget")) || 0) + newAmount;
-                                // setValue("total_budget", total_budget);
                             }}
                             error={errors?.share_ad?.qty || ""}
                             helperText={errors?.share_ad?.qty?.message || ""}
@@ -78,13 +75,9 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                     render={({ field: { onChange, value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Rate"
+                            label={t("RATE")}
                             type="number"
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                //     inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"
@@ -112,12 +105,8 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                     render={({ field: { onChange, value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Customer Commission"
+                            label={t("CUSTOMERCOMMISSION")}
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                //     inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             type="number"
@@ -148,14 +137,10 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                     render={({ field: { value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Admin Fee"
+                            label={t("ADMINFEE")}
                             type="number"
                             variant="outlined"
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                //     inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             disabled
@@ -173,12 +158,8 @@ function PrepaidAddons({ watch, setModalData, setShowDeleteModal, setValue, erro
                     render={({ field: { value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Amount"
+                            label={t("AMOUNT")}
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                //     inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             type="number"

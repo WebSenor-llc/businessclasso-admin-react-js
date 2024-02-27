@@ -24,26 +24,9 @@ import setAudienceQueries from "./setAudienceQueries";
 import PaymentDialog from "../steps/PaymentDialog";
 import { useTranslation } from "react-i18next";
 
-const steps = [
-  "Basic Information",
-  "Advertisement Filters",
-  "Repeat Ads (Optional)",
-  "Select Add Ons (Optional)",
-  "Preview",
-];
+const steps = ["BASICINFORMATION", "ADVERTISEMENTFILTERS", "REPEATADS", "SELECTADDONS", "PREVIEW"];
 
-const meta_options = [
-  "occupation",
-  "income_group",
-  "religion",
-  "gender",
-  "interests",
-  "business_nature",
-  "business_category",
-  "business_work_category",
-  "type_of_ownership",
-  "type_of_registered_ownership",
-];
+const meta_options = ["occupation", "income_group", "religion", "gender", "interests", "business_nature", "business_category", "business_work_category", "type_of_ownership", "type_of_registered_ownership",];
 
 function CreateAdForVendor() {
   const { t } = useTranslation("create-adv")
@@ -72,19 +55,12 @@ function CreateAdForVendor() {
     type_of_ownership: [],
     type_of_registered_ownership: [],
   });
-  const {
-    handleSubmit,
-    setValue,
-    control,
-    getValues,
-    watch,
-    setError,
-    formState: { errors },
-  } = useForm({
+  const { handleSubmit, setValue, control, watch, setError, formState: { errors }, } = useForm({
     mode: "onChange",
     defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForVendorSchema),
   });
+
   const handleNext = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
     setValue("active_step", activeStep + 1);
@@ -200,7 +176,6 @@ function CreateAdForVendor() {
   };
 
   useEffect(() => {
-
     if (vendor_ad_id) {
       getAdvertisementDetails();
     }
@@ -216,7 +191,7 @@ function CreateAdForVendor() {
           if (res?.data?.data === 0) {
             store.dispatch(
               showMessage({
-                message: "Audience not found with these filters.",
+                message: t("AUDIENCENOTFOUND"),
                 variant: "warning",
               })
             );
@@ -326,6 +301,7 @@ function CreateAdForVendor() {
     <React.Fragment>
       {showPaymentModal && (
         <PaymentDialog
+          t={t}
           watch={watch}
           data={adData}
           show={showPaymentModal}
@@ -336,7 +312,7 @@ function CreateAdForVendor() {
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} navigateBack={() => { navigate(-1) }} />
+            <CommonFormHeader hideSaveButton={true} title={t("ADVERTISEMENT")} navigateBack={() => { navigate(-1) }} />
           }
           content={
             loading ? (
@@ -388,7 +364,7 @@ function CreateAdForVendor() {
                                 },
                               }}
                             >
-                              {item}
+                              {t(item)}
                             </StepLabel>
                           </Step>
                         );
@@ -398,6 +374,7 @@ function CreateAdForVendor() {
                     <div className="w-full mt-5  rounded px-16  overflow-y-scroll">
                       {activeStep == 0 && (
                         <BasicInformation
+                          t={t}
                           control={control}
                           errors={errors}
                           setValue={setValue}
@@ -414,6 +391,7 @@ function CreateAdForVendor() {
 
                       {activeStep == 1 && (
                         <AdvertisementFilters
+                          t={t}
                           control={control}
                           errors={errors}
                           setValue={setValue}
@@ -439,6 +417,7 @@ function CreateAdForVendor() {
 
                       {activeStep == 3 && (
                         <AddOns
+                          t={t}
                           control={control}
                           errors={errors}
                           setValue={setValue}
@@ -446,15 +425,14 @@ function CreateAdForVendor() {
                         />
                       )}
 
-                      {activeStep == 4 && <Preview watch={watch} setValue={setValue} />}
+                      {activeStep == 4 && <Preview t={t} watch={watch} setValue={setValue} />}
                     </div>
-
-
                   </div>
-
                 </div>
+
                 <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
                   <SubmitButtons
+                    t={t}
                     activeStep={activeStep}
                     handleBack={handleBack}
                     watch={watch}

@@ -386,16 +386,18 @@ function AdvertisementFilters({t,control,errors,setValue,watch,selectedGender,se
       <CommonActionModal
         open={showDeleteModal}
         onClose={() => setShowDeleteModal(false)}
-        title={"Delete Confirmation"}
-        content={"Are you sure you want to delete this?"}
+        title={t("DELETECONFIRMATION")}
+        content={t("DELETECONFIRMATIONFILE")}
         actions={
           <>
-            <Button onClick={() => setShowDeleteModal(false)}>No</Button>
+            <Button onClick={() => setShowDeleteModal(false)}>
+              {t("NO")}
+            </Button>
             <Button
               disabled={loading ? true : false}
               onClick={handleDeleteFilters}
             >
-              Yes
+              {t("YES")}
             </Button>
           </>
         }
@@ -416,7 +418,7 @@ function AdvertisementFilters({t,control,errors,setValue,watch,selectedGender,se
             <CardContent>
               <div className="mt-10">
                 <Typography className="font-600 text-18 my-5">
-                {t("SELECTLOCATION")}
+                  {t("SELECTLOCATION")}
                 </Typography>
                 <Autocomplete
                   className="mt-4"
@@ -426,7 +428,6 @@ function AdvertisementFilters({t,control,errors,setValue,watch,selectedGender,se
                   options={locationOptions}
                   loading={locationLoading}
                   name={"search_location"}
-                  // value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   disablePortal={true}
                   getOptionLabel={(option) => option?.label}
                   onInputChange={(event, value) =>
@@ -1087,8 +1088,8 @@ function AdvertisementFilters({t,control,errors,setValue,watch,selectedGender,se
                                 variant="contained"
                                 onClick={() => setValue("religion", [])}
                               >
-                              {t("RESET")}
-                            </Button>
+                                {t("RESET")}
+                             </Button>
                           )}
                           </div>
                         </>

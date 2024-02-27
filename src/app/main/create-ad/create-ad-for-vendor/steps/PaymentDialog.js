@@ -11,7 +11,7 @@ import { setPaymentMessageData, setShowPaymentMessageModal } from "app/store/pay
 
 const payment_methods = ["Cash", "Bank", "Pay by Partner"]
 
-function PaymentDialog({ show, setShow, data, watch }) {
+function PaymentDialog({ t, show, setShow, data, watch }) {
   const { user } = useSelector((state) => state?.auth);
   const navigate = useNavigate();
   const { userConfig } = store.getState()
@@ -20,25 +20,23 @@ function PaymentDialog({ show, setShow, data, watch }) {
   const [amount, setAmount] = useState(0)
 
   useEffect(() => {
-    // if (data) {
-      const temp = [
-        watch("action_one"),
-        watch("action_two"),
-        watch("action_three"),
-      ];
-  
-      const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
-      const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
-      let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
-  
-      temp?.forEach(item => {
-        total_budget += item?.amount ? Number(item?.amount) : 0
-      })
-      const sub_total = total_budget + postpaid_amount + share_amount
-      const tax_amount = userConfig?.data?.services_tax ? sub_total * userConfig?.data?.services_tax / 100 : 0
-      const total_amount = Number(sub_total) + Number(tax_amount)
-      setAmount(total_amount)
-    // }
+    const temp = [
+      watch("action_one"),
+      watch("action_two"),
+      watch("action_three"),
+    ];
+
+    const postpaid_amount = watch("view_ad.amount") ? Number(watch("view_ad.amount")) : 0
+    const share_amount = watch("share_ad.amount") ? Number(watch("share_ad.amount")) : 0
+    let total_budget = watch("total_budget") ? Number(watch("total_budget")) : 0
+
+    temp?.forEach(item => {
+      total_budget += item?.amount ? Number(item?.amount) : 0
+    })
+    const sub_total = total_budget + postpaid_amount + share_amount
+    const tax_amount = userConfig?.data?.services_tax ? sub_total * userConfig?.data?.services_tax / 100 : 0
+    const total_amount = Number(sub_total) + Number(tax_amount)
+    setAmount(total_amount)
   }, [])
 
   function handleCreatePaymentOrder(res) {
@@ -114,7 +112,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
     <CommonActionModal
       open={show}
       onClose={() => setShow(false)}
-      title={"Payment"}
+      title={t("PAYMENT")}
       content={
         <div className="min-w-[50%]">
           <div className="h-[150px] w-[150px] mx-auto">
@@ -123,14 +121,14 @@ function PaymentDialog({ show, setShow, data, watch }) {
 
           <div className="text-center text-lg mt-20">
             <div className="font-medium mt-4">
-              Payable Amount :{" "}
+              {t("PAYABLEAMOUNT")} :{" "}
               <span className="font-semibold">
                 {user?.data?.selected_store?.currency_data?.symbol} {Number(amount)?.toFixed(2)}
               </span>
             </div>
 
             <div className="font-medium mt-4 text-center">
-              <div>Choose Payment Method</div>
+              <div>{t("CHOOSEPAYMENTMETHOD")}</div>
               <div className="mt-4 grid gap-10 max-w-[70%] my-4 mx-auto">
                 <FormControl>
                   {payment_methods?.map((item, index) => {
@@ -145,7 +143,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
                         <FormControlLabel
                           value={item}
                           control={<Radio />}
-                          label={item}
+                          label={t(item)}
                         />
                       </RadioGroup>
                     )
@@ -159,7 +157,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
       actions={
         <>
           <Button autoFocus variant="contained" onClick={() => setShow(false)}>
-            Cancel
+            {t("CANCEL")}
           </Button>
           <Button
             variant="contained"
@@ -168,7 +166,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             autoFocus
             onClick={handleSubmit}
           >
-            {loading ? "Please wait" : "Pay " + Number(amount)?.toFixed(2)}
+            {loading ? t("PLEASEWAIT") : (t("PAY") + " " + Number(amount)?.toFixed(2))}
           </Button>
         </>
       }

@@ -1,21 +1,7 @@
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import {
-  Autocomplete,
-  Button,
-  Card,
-  CardContent,
-  Checkbox,
-  Chip,
-  CircularProgress,
-  FormControlLabel,
-  FormGroup,
-  Slider,
-  SvgIcon,
-  TextField,
-  Typography
-} from "@mui/material";
+import {Autocomplete,Button,Card,CardContent,Checkbox,Chip,CircularProgress,FormControlLabel,FormGroup,Slider,SvgIcon,TextField,Typography} from "@mui/material";
 import { darken, lighten, styled } from '@mui/system';
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
@@ -61,18 +47,8 @@ const MySVGComponent = ({ onclick }) => {
     </SvgIcon>
   )
 }
-function AdvertisementFilters({
-  control,
-  errors,
-  setValue,
-  watch,
-  selectedGender,
-  setSelectedGender,
-  vendor_ad_id,
-  metaData,
-  setIsPartnerFilters,
-  isPartnerFilters,
-}) {
+
+function AdvertisementFilters({ t, control,errors,setValue,watch,selectedGender,setSelectedGender,vendor_ad_id,metaData,setIsPartnerFilters,isPartnerFilters,}) {
   const {user} = store.getState()
   const [openOptionsDrawer, setOpenOptionsDrawer] = useState(false);
   const [locationOptions, setLocationOptions] = useState([]);
@@ -216,7 +192,6 @@ function AdvertisementFilters({
       }
     }
   };
-
   
   const handleGenderSelect = (e) => {
     const value = e.target.value;
@@ -244,7 +219,6 @@ function AdvertisementFilters({
       event.preventDefault();
     }
   };
-
 
   const handleDeleteFilters = () => {
     setLoading(true);
@@ -387,18 +361,18 @@ function AdvertisementFilters({
       <CommonActionModal
         open={showDeleteModal}
         onClose={() => setShowDeleteModal(false)}
-        title={"Delete Confirmation"}
-        content={"Are you sure you want to delete this?"}
+        title={t("DELETECONFIRMATION")}
+        content={t("DELETECONFIRMATIONFILE")}
         actions={
           <>
             <Button onClick={() => setShowDeleteModal(false)}>
-              No
+              {t("NO")}
             </Button>
             <Button
               disabled={loading ? true : false}
               onClick={handleDeleteFilters}
             >
-              Yes
+              {t("YES")}
             </Button>
           </>
         }
@@ -406,15 +380,21 @@ function AdvertisementFilters({
 
       <div className="py-20 ">
         <div>
-          <div className="text-18 text-gray-400 font-600"><FilterAltIcon className="text-gray-400" /> Filters</div>
-          <div className="text-gray-800 text-sm mt-4">*all filters are optional except location.</div>
+          <div className="text-18 text-gray-400 font-600">
+            <FilterAltIcon className="text-gray-400" /> {t("FILTERS")}
+          </div>
+          <div className="text-gray-800 text-sm mt-4">
+            {t("FILTERNOTE")}
+          </div>
         </div>
 
         <div className="mt-14 grid sm:grid-cols-2 gap-16">
           <Card className="">
             <CardContent>
               <div className="mt-10">
-                <Typography className="font-600 text-18 my-5">Select Location</Typography>
+                <Typography className="font-600 text-18 my-5">
+                  {t("SELECTLOCATION")}
+                </Typography>
                 <Autocomplete
                   className="mt-4"
                   open={openOptionsDrawer}
@@ -423,7 +403,6 @@ function AdvertisementFilters({
                   options={locationOptions}
                   loading={locationLoading}
                   disablePortal={true}
-                  // value={selectedLocation.length===0?null:{id:selectedLocation[selectedLocation.length-1].label,label:selectedLocation[selectedLocation.length-1].label}}
                   getOptionLabel={(option) => option?.label}
                   onInputChange={(event, value) => handleSearchLocation(event,value)}
                   onChange={(event, value) => handleSelectLocation(value)}
@@ -431,7 +410,7 @@ function AdvertisementFilters({
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label="Search Locations"
+                      label={t("SELECTLOCATION")}
                       InputProps={{
                         ...params.InputProps,
                         endAdornment: (
@@ -476,11 +455,19 @@ function AdvertisementFilters({
             <CardContent>
               <div className="mt-10">
                 <div className="flex justify-between ">
-                  <Typography className="font-600 text-18 my-5">Select Age Range</Typography>
+                  <Typography className="font-600 text-18 my-5">
+                    {t("SELECTAGERANGE")}
+                  </Typography>
                 </div>
                 <div className="my-4 flex px-28 justify-between">
-                  <Typography><span className="font-600 text-md"> Minimum Age :</span> {rangeValue[0]} </Typography>
-                  <Typography className="mt-3"><span className="font-600 text-md"> Maximum Age :</span> {rangeValue[1]} </Typography>
+                  <Typography>
+                    <span className="font-600 text-md"> {t("MINIMUMAGE")} :</span>{" "}
+                    {rangeValue[0]}{" "}
+                  </Typography>
+                  <Typography className="mt-3">
+                    <span className="font-600 text-md"> {t("MAXIMUMAGE")} :</span>{" "}
+                    {rangeValue[1]}{" "}
+                  </Typography>
                 </div>
                 <div className="flex py-16 px-32 justify-between">
                 <Controller
@@ -490,7 +477,7 @@ function AdvertisementFilters({
                     render={({field})=>(
                       <TextField 
                         type="number"
-                        label="Min Age"
+                        label={t("MINIMUMAGE")}
                         onChange={(e) => {
                           handleRangeChange("min", e.target.value)
                         }}
@@ -504,7 +491,7 @@ function AdvertisementFilters({
                     render={({field})=>(
                       <TextField 
                         type="number"
-                        label="Max Age"
+                        label={t("MAXIMUMAGE")}
                         onChange={(e) => {
                           handleRangeChange("max", e.target.value)
                         }}
@@ -524,21 +511,16 @@ function AdvertisementFilters({
                         setClearAgeFilter(false)
                       }}
                     >
-                      Reset
+                      {t("RESET")}
                     </Button>
                   )}
-
                 </div>
               </div>
             </CardContent>
           </Card>
-
-
         </div>
 
         <div className="grid gap-10 mt-20">
-
-
           <Card>
             <CardContent>
               <div className="grid gap-4 mt-10">
@@ -549,16 +531,14 @@ function AdvertisementFilters({
                       onChange={(e) => setIsPartnerFilters(e?.target?.checked)}
                     />
                   }
-                  label={<Typography className="font-600 text-lg">Enable Business Partner Filter</Typography>}
+                  label={<Typography className="font-600 text-lg">{t("ENABLEBUSINESSFILTER")}</Typography>}
                 />
                 {isPartnerFilters && (
                   <div className="grid sm:grid-cols-2 gap-10">
-
                     {/* Ownership */}
                     <div>
                       {metaData?.type_of_ownership?.length > 0 && (
                         <>
-                          {/* <Typography className="font-semibold">Type of Registration</Typography> */}
                           <div className="mt-5">
                             <FormControlLabel
                               control={
@@ -567,7 +547,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("type_of_ownership", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("type_of_ownership")?.length > 0) && (
                               <Button
@@ -576,36 +556,16 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("type_of_ownership", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
                         </>
                       )}
                       <div className="grid gap-5 mt-5">
-                        {/* {metaData?.type_of_ownership?.map((item, index) => {
-                          const isChecked = watch("type_of_ownership")?.find(
-                            (elem) => elem?.id == item?.id
-                          );
-
-                          return (
-                            <FormControlLabel
-                              key={index}
-                              control={
-                                <Checkbox
-                                  value={item?.id}
-                                  checked={isChecked?.id == item?.id ? true : false}
-                                  onChange={(e) => handleSelectCheckbox("type_of_ownership", e)}
-                                />
-                              }
-                              label={item?.label}
-                            />
-                          )
-                        })} */}
                         <Autocomplete
                           multiple
                           limitTags={2}
-
                           id="checkboxes-tags-demo"
                           options={metaData?.type_of_ownership}
                           disableCloseOnSelect
@@ -635,9 +595,8 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                         
                           renderInput={(params) => (
-                            <TextField {...params} label="Type of Registration" placeholder="Search" />
+                            <TextField {...params} label={t("TYPEOFREGISTRATION")} placeholder="Search" />
                           )}
                         />
                       </div>
@@ -647,7 +606,6 @@ function AdvertisementFilters({
                     <div>
                       {metaData?.type_of_registered_ownership?.length > 0 && (
                         <>
-                          {/* <Typography className="font-semibold">Type of Registered Ownership</Typography> */}
                           <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
@@ -656,7 +614,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("type_of_registered_ownership", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("type_of_ownership")?.length > 0) && (
                               <Button
@@ -665,18 +623,16 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("type_of_ownership", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
                         </>
                       )}
                       <div className=" gap-5 mt-5">
-
                         <Autocomplete
                           multiple
                           limitTags={2}
-
                           id="checkboxes-tags-demo"
                           options={metaData?.type_of_registered_ownership}
                           disableCloseOnSelect
@@ -706,18 +662,17 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                         
                           renderInput={(params) => (
-                            <TextField {...params} label="Registered Ownership" placeholder="Search" />
+                            <TextField {...params} label={t("REGISTEREDOWNERSHIP")} placeholder="Search" />
                           )}
                         />
                       </div>
                     </div>
+
                     {/* Nature of business */}
                     <div>
                       {!vendor_ad_id && metaData?.business_nature?.length > 0 && (
                         <>
-                          {/* <Typography className="font-semibold">Business Nature</Typography> */}
                           <div className="mt-5 flex gap-10">
                             <FormControlLabel
                               control={
@@ -726,7 +681,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("business_nature", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("type_of_ownership")?.length > 0) && (
                               <Button
@@ -735,16 +690,14 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("type_of_ownership", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
                         </>
                       )}
-                      <div className="   mt-5">
-
+                      <div className="mt-5">
                         <Autocomplete
-
                           multiple
                           limitTags={2}
                           id="checkboxes-tags-demo"
@@ -776,20 +729,17 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                         
                           renderInput={(params) => (
-                            <TextField {...params} label="Business Nature" placeholder="Search" />
+                            <TextField {...params} label={t("BUSINESSNATURE")} placeholder="Search" />
                           )}
                         />
-
                       </div>
-
                     </div>
+
                     {/* business Category */}
                     <div>
                       {!vendor_ad_id && metaData?.business_category?.length > 0 && (
                         <>
-                          {/* <Typography className="font-semibold">Business Category</Typography> */}
                           <div className="mt-5">
                             <FormControlLabel
                               control={
@@ -798,7 +748,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("business_category", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("business_category")?.length > 0) && (
                               <Button
@@ -807,18 +757,16 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("business_category", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
                         </>
                       )}
-                      <div className=" mt-5">
-
+                      <div className="mt-5">
                         <Autocomplete
                           multiple
                           limitTags={2}
-
                           id="checkboxes-tags-demo"
                           options={metaData?.business_category}
                           disableCloseOnSelect
@@ -848,18 +796,17 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                         
                           renderInput={(params) => (
-                            <TextField {...params} label="Business Category" placeholder="Search" />
+                            <TextField {...params} label={t("BUSINESSCATEGORY")} placeholder="Search" />
                           )}
                         />
                       </div>
                     </div>
+
                     {/* work Category */}
                     <div>
                       {!vendor_ad_id && metaData?.business_work_category?.length > 0 && (
                         <>
-                          {/* <Typography className="font-semibold">Business Work Category</Typography> */}
                           <div className="mt-5">
                             <FormControlLabel
                               control={
@@ -868,7 +815,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("business_work_category", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("business_work_category")?.length > 0) && (
                               <Button
@@ -877,14 +824,13 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("business_work_category", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
                         </>
                       )}
-                      <div className=" mt-5">
-
+                      <div className="mt-5">
                         <Autocomplete
                           multiple
                           limitTags={2}
@@ -917,20 +863,19 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                         
                           renderInput={(params) => (
-                            <TextField {...params} label="Business Work Category" placeholder="Search" />
+                            <TextField {...params} label={t("BUSINESSWORKCATEGORY")} placeholder="Search" />
                           )}
                         />
                       </div>
                     </div>
+
                     {/* Monthly Turnover */}
                     <div>
                       {metaData?.income_group?.length > 0 && (
                         <div className="mt-10">
                           {!vendor_ad_id && (
                             <>
-                              {/* <Typography className="font-600 text-lg">Monthly Turnover</Typography> */}
                               <div className="mt-5 flex gap-10">
                                 <FormControlLabel
                                   control={
@@ -939,7 +884,7 @@ function AdvertisementFilters({
                                       onChange={(e) => handleSelectAll("income_group", e)}
                                     />
                                   }
-                                  label={"Select All"}
+                                  label={t("SELECTALL")}
                                 />
                                 {(!vendor_ad_id && watch("income_group")?.length > 0) && (
                               <Button
@@ -951,16 +896,14 @@ function AdvertisementFilters({
                               Reset
                             </Button>
                           )}
-                              </div>
-                            </>
-                          )}
+                          </div>
+                          </>
+                        )}
 
                           <div className="mt-5 ">
-
                             <Autocomplete
                               multiple
                               limitTags={2}
-
                               id="checkboxes-tags-demo"
                               options={metaData?.income_group}
                               disableCloseOnSelect
@@ -990,9 +933,8 @@ function AdvertisementFilters({
                                   ))}
                                 </div>
                               }
-                             
                               renderInput={(params) => (
-                                <TextField {...params} label="Monthly Turnover" placeholder="Search" />
+                                <TextField {...params} label={t("MONTHLYTURNOVER")} placeholder="Search" />
                               )}
                             />
                           </div>
@@ -1001,17 +943,18 @@ function AdvertisementFilters({
                     </div>
                   </div>
                 )}
-
-
               </div>
             </CardContent>
           </Card>
+
           <Card className="mt-20 ">
             <CardContent>
               <div className="grid grid-cols-1">
                 {metaData?.gender?.length > 0 && (
                   <div className="grid gap-4">
-                    <Typography className="font-600 text-lg my-5">Select Gender</Typography>
+                    <Typography className="font-600 text-lg my-5">
+                      {t("SELECTGENDER")}
+                    </Typography>
                     <div className="grid sm:grid-cols-4 grid-cols-2">
                       {metaData?.gender?.map((item, index) => {
                         const isChecked = selectedGender?.find(
@@ -1049,7 +992,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("occupation", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("occupation")?.length > 0) && (
                               <Button
@@ -1058,7 +1001,7 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("occupation", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
@@ -1066,17 +1009,14 @@ function AdvertisementFilters({
                       )}
 
                       <div className="mt-5">
-                      
                         <Autocomplete
                           multiple
                           limitTags={2}
-
                           id="checkboxes-tags-demo"
                           options={metaData?.occupation}
                           disableCloseOnSelect
                           value={watch("occupation")}
                           disablePortal={true}
-
                           getOptionLabel={(option) => option.label}
                           renderOption={(props, option, { selected }) => (
                             <>
@@ -1122,19 +1062,20 @@ function AdvertisementFilters({
                           }
 
                           renderInput={(params) => (
-                            <TextField {...params} label="Occupation" placeholder="Search" />
+                            <TextField {...params} label={t("OCCUPATIONS")} placeholder="Search" />
                           )}
                         />
                       </div>
                     </div>
                   )}
 
-
                   {metaData?.religion?.length > 0 && (
                     <div className="mt-10">
                       {!vendor_ad_id && (
                         <>
-                          <Typography className="font-600 text-lg">Religion</Typography>
+                          <Typography className="font-600 text-lg">
+                            {t("RELIGION")}
+                          </Typography>
                           <div className="mt-5">
                             <FormControlLabel
                               control={
@@ -1146,13 +1087,13 @@ function AdvertisementFilters({
                               label={"Select All"}
                             />
                             {(!vendor_ad_id && watch("religion")?.length > 0) && (
-                              <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onClick={() => setValue("religion", [])}
-                              >
-                              Reset
+                             <Button
+                              size="small"
+                              color="secondary"
+                              variant="contained"
+                              onClick={() => setValue("religion", [])}
+                            >
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
@@ -1160,29 +1101,9 @@ function AdvertisementFilters({
                       )}
 
                       <div className="mt-5 ">
-                        {/* {metaData?.religion?.map((item, index) => {
-                          const isChecked = watch("religion")?.find(
-                            (elem) => elem?.id == item?.id
-                          );
-
-                          return (
-                            <FormControlLabel
-                              key={index}
-                              control={
-                                <Checkbox
-                                  value={item?.id}
-                                  checked={isChecked?.id == item?.id ? true : false}
-                                  onChange={(e) => handleSelectCheckbox("religion", e)}
-                                />
-                              }
-                              label={item?.label}
-                            />
-                          );
-                        })} */}
                         <Autocomplete
                           multiple
                           limitTags={2}
-
                           id="checkboxes-tags-demo"
                           options={metaData?.religion}
                           disableCloseOnSelect
@@ -1212,9 +1133,8 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                          
                           renderInput={(params) => (
-                            <TextField {...params} label="Religion" placeholder="Search" />
+                            <TextField {...params} label={t("RELIGION")} placeholder="Search" />
                           )}
                         />
                       </div>
@@ -1225,7 +1145,9 @@ function AdvertisementFilters({
                     <div className="mt-10">
                       {!vendor_ad_id && (
                         <>
-                          <Typography className="font-600 text-lg">Interests</Typography>
+                          <Typography className="font-600 text-lg">
+                            {t("INTERESTS")}
+                          </Typography>
                           <div className="mt-5">
                             <FormControlLabel
                               control={
@@ -1234,7 +1156,7 @@ function AdvertisementFilters({
                                   onChange={(e) => handleSelectAll("interest", e)}
                                 />
                               }
-                              label={"Select All"}
+                              label={t("SELECTALL")}
                             />
                             {(!vendor_ad_id && watch("interest")?.length > 0) && (
                               <Button
@@ -1243,7 +1165,7 @@ function AdvertisementFilters({
                                 variant="contained"
                                 onClick={() => setValue("interest", [])}
                               >
-                              Reset
+                              {t("RESET")}
                             </Button>
                           )}
                           </div>
@@ -1251,29 +1173,9 @@ function AdvertisementFilters({
                       )}
 
                       <div className="mt-5 ">
-                        {/* {metaData?.interests?.map((item, index) => {
-                          const isChecked = watch("interest")?.find(
-                            (elem) => elem?.id == item?.id
-                          );
-
-                          return (
-                            <FormControlLabel
-                              key={index}
-                              control={
-                                <Checkbox
-                                  value={item?.id}
-                                  checked={isChecked?.id == item?.id ? true : false}
-                                  onChange={(e) => handleSelectCheckbox("interest", e)}
-                                />
-                              }
-                              label={item?.label}
-                            />
-                          )
-                        })} */}
                         {<Autocomplete
                           multiple
                           limitTags={2}
-
                           id="checkboxes-tags-demo"
                           options={metaData?.interests}
                           disableCloseOnSelect
@@ -1303,20 +1205,17 @@ function AdvertisementFilters({
                               ))}
                             </div>
                           }
-                          
                           renderInput={(params) => (
-                            <TextField {...params} label="Interest" placeholder="Search" />
+                            <TextField {...params} label={t("INTERESTS")} placeholder="Search" />
                           )}
                         />}
                       </div>
                     </div>
                   )}
-
                 </div>
               </div>
             </CardContent>
           </Card>
-
 
           <Card className="mt-20">
             <CardContent>
@@ -1328,7 +1227,7 @@ function AdvertisementFilters({
                   render={({ field: { onChange, value } }) => (
                     <TextField
                       className="mx-4 mt-8 mb-16"
-                      label="Reduce Viewers"
+                      label={t("REDUCEVIEWERS")}
                       type="number"
                       InputProps={{
                         inputProps: {
@@ -1358,22 +1257,20 @@ function AdvertisementFilters({
                     />
                   )}
                 />
-
-
               </div>
               <div className="flex justify-between w-full">
                 <div>
                   <Typography className="font-semibold mt-4">
-                    Reduce Budget: {watch("user_budget")?watch("user_budget")?.toFixed(2):watch("total_budget").toFixed(2)}
+                  {t("REDUCEBUDGET")}:{" "}: {watch("user_budget")?watch("user_budget")?.toFixed(2):watch("total_budget").toFixed(2)}
                   </Typography>
                 </div>
                 {watch("ad_type")?.id == "Video" && (
                   <div className="text-gray-800 mx-4">
                     <Typography className="font-medium">
-                      Video Duration: {watch("video_duration")} seconds
+                    {t("VIDEODURATION")}: {watch("video_duration")} seconds
                     </Typography>
                     <Typography className="font-medium mt-2">
-                      Rate: {user?.data?.selected_store?.currency_data?.symbol}
+                    {t("RATE")}: {user?.data?.selected_store?.currency_data?.symbol}
                       {(parseFloat(watch("commission")))?.toFixed(2)}
                       per view @ {user?.data?.selected_store?.currency_data?.symbol}
                       {(parseFloat(watch("view_ad_amount")))?.toFixed(2)} per second.
@@ -1382,7 +1279,7 @@ function AdvertisementFilters({
                 )}
 
                 <Typography className="font-medium mt-4">
-                  Minimum Budget is ₹{watch("minimum_amount")}
+                  {t("MINIMUMBUDGET")} ₹{watch("minimum_amount")}
                 </Typography>
               </div>
             </CardContent>

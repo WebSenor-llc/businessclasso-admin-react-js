@@ -72,7 +72,7 @@ function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue
                 <Tooltip title={t("ADDITIONALTARGETMSG")}>
                     <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
-                <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={handleReset}>Reset</div>
+                <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={handleReset}>{t("RESET")}</div>
             </div>
             <div className="font-semibold py-6"> {t("CHOOSEONEACTION")} </div>
             <div className="mt-10">

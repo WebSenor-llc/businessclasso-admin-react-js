@@ -53,7 +53,6 @@ function SubmitButtons({ t, activeStep, handleBack, watch }) {
                         )}
                         <div className="flex items-center">
                             <div className="block text-center">
-
                                 <Typography className="text-md">
                                     {Number(total)?.toFixed(2)}
                                 </Typography>
@@ -64,7 +63,6 @@ function SubmitButtons({ t, activeStep, handleBack, watch }) {
                         </div>
                         <div className="flex items-center">
                             <div className="block text-center">
-
                                 <Typography className="text-md">
                                     {watch('user_view_limit') != 0 || watch("user_view_limit") != '' ? watch('user_view_limit') : watch("viewers")}
                                 </Typography>

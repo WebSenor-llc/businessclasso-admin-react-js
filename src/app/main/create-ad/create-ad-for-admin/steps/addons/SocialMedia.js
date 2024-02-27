@@ -193,7 +193,7 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
                 <div className="mt-10">
                     <div className="flex items-center justify-between">
                         <div className="font-medium mb-4">
-                            {watch("action_two.type").includes('follow_twitter') ? "Follow Twitter" : "Follow LinkedIn"}  Rate : ₹ {watch("action_two.rate") || 0}
+                            {watch("action_two.type").includes('follow_twitter') ? t("FOLLOWTWITTER") : t("FOLLOWLINKEDIN")}  {t("RATE")} : ₹ {watch("action_two.rate") || 0}
                         </div>
                         {watch("action_two.primary_key") && (
                             <div>
@@ -342,6 +342,7 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
                     </div>
                 </div>
             )}
+            
             {/* action three --> */}
             {watch("action_three.type") && (
                 <div className="mt-10">
