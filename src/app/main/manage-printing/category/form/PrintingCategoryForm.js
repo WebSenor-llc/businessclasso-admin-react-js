@@ -7,6 +7,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import apiService from "src/app/services/apiService/apiService";
@@ -24,6 +25,7 @@ const schema = yup.object().shape({
 })
 
 function PrintingCategoryForm() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const { category_id } = useParams()
     const [loading, setLoading] = useState(false);
@@ -110,7 +112,7 @@ function PrintingCategoryForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={"/apps/manage-printing/category/list"}
-                        title={"Printing Category"}
+                        title={t("PRINTINGCATEGORY")}
                         loading={loading}
                         id={category_id}
                     />
@@ -130,7 +132,7 @@ function PrintingCategoryForm() {
                                             {...field}
                                             className="mx-4 mt-8 mb-16 w-full"
                                             type="text"
-                                            label="Title"
+                                            label={t("TITLE")}
                                             error={errors?.title?.message || ""}
                                             helperText={errors?.title?.message || ""}
                                         />
@@ -152,7 +154,7 @@ function PrintingCategoryForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Status"
+                                                    label={t("STATUS")}
                                                     error={errors?.status || ""}
                                                     helperText={errors?.status?.id?.message || ""}
                                                 />
@@ -170,7 +172,7 @@ function PrintingCategoryForm() {
                                             {...field}
                                             className="mx-4 mt-8 mb-16 w-full"
                                             type="text"
-                                            label="Description"
+                                            label={t("DESCRIPTION")}
                                             error={errors?.description?.message || ""}
                                             helperText={errors?.description?.message || ""}
                                         />

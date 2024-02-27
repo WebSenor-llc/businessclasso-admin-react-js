@@ -3,6 +3,7 @@ import { Create } from "@mui/icons-material"
 import { Button } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useSelector } from "react-redux"
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
@@ -54,6 +55,7 @@ const cols = [
 ]
 
 function PrintingFeatureList() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const { category_id } = useParams()
     const [tableData, setTableData] = useState(null);
@@ -81,7 +83,7 @@ function PrintingFeatureList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Printing Features"}
+                    title={t("PRINTINGFEATURES")}
                     redirectUrl={`/apps/manage-printing/category/list`}
                     action={`/apps/manage-printing/${category_id}/feature/form`}
                     checkPermission={checkPermission}
@@ -108,7 +110,7 @@ function PrintingFeatureList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         ) : ""
                     }

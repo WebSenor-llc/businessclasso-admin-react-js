@@ -11,6 +11,7 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -49,6 +50,7 @@ const cols = [
 ]
 
 function PrintingCategoryList() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const [anchorEl, setAnchorEl] = useState(null);
     const [tableData, setTableData] = useState(null);
@@ -115,7 +117,7 @@ function PrintingCategoryList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Printing Category"}
+                    title={t("PRINTINGCATEGORY")}
                     action={"/apps/manage-printing/category/form"}
                     navigateBack={() => { navigate(-1) }}
                     checkPermission={checkPermission}
@@ -143,7 +145,7 @@ function PrintingCategoryList() {
                                     variant="contained"
                                     onGetProps={pageEditProps}
                                 >
-                                    Edit
+                                    {t("EDIT")}
                                 </Button>
                             ) : ""
                         }
@@ -164,11 +166,11 @@ function PrintingCategoryList() {
                         }}
                     >
                         <div className="p-5">
-                            <MenuItem onClick={() => handleNavigate('size')}> View Sizes </MenuItem>
-                            <MenuItem onClick={() => handleNavigate('feature')}> View Features </MenuItem>
-                            <MenuItem onClick={() => handleNavigate('product')}> View Product Qualities </MenuItem>
-                            <MenuItem disabled={isCreatingPrice ? true : false} onClick={() => createPrice()}> Create Prices </MenuItem>
-                            <MenuItem onClick={() => handleNavigate('view-price')}> View Prices </MenuItem>
+                            <MenuItem onClick={() => handleNavigate('size')}> {t("VIEWSIZES")} </MenuItem>
+                            <MenuItem onClick={() => handleNavigate('feature')}> {t("VIEWFEATURES")} </MenuItem>
+                            <MenuItem onClick={() => handleNavigate('product')}> {t("VIEWPRODUCTQUALITIES")} </MenuItem>
+                            <MenuItem disabled={isCreatingPrice ? true : false} onClick={() => createPrice()}> {t("CREATEPRICES")} </MenuItem>
+                            <MenuItem onClick={() => handleNavigate('view-price')}> {t("VIEWPRICES")} </MenuItem>
                         </div>
                     </Popover>
                 </>

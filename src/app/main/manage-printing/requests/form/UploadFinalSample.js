@@ -1,7 +1,7 @@
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import { Box, Button, Typography, lighten } from "@mui/material"
 
-function UploadFinalSample({ setValue, watch, setFinalSamples, finalSamples, errors }) {
+function UploadFinalSample({ t, setValue, watch, setFinalSamples, finalSamples, errors }) {
     const handleFileChange = (e) => {
         if (e.target.files[0]) {
             const temp = [...finalSamples]
@@ -23,7 +23,7 @@ function UploadFinalSample({ setValue, watch, setFinalSamples, finalSamples, err
         <div>
             {watch("isFinalSample") && (
                 <>
-                    <Typography className="mx-4 font-medium">Upload your final banners here.</Typography>
+                    <Typography className="mx-4 font-medium">{t("UPLOADFINALBANNER")}</Typography>
                     <div className="mt-10">
                         <Box
                             sx={{
@@ -68,7 +68,7 @@ function UploadFinalSample({ setValue, watch, setFinalSamples, finalSamples, err
                                             color="secondary"
                                             onClick={() => handleRemoveBanners(index)}
                                         >
-                                            Remove
+                                            {t("REMOVE")}
                                         </Button>
                                     </div>
                                 );

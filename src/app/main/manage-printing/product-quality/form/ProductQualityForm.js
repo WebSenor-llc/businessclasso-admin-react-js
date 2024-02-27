@@ -11,6 +11,7 @@ import ProductQualityFields from "./ProductQualityFields";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
 
 const schema = yup.object().shape({
     dynamicFields: yup.array().of(
@@ -22,6 +23,7 @@ const schema = yup.object().shape({
 })
 
 function ProductQualityForm() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const [form, setForm] = useState([])
     const [loading, setLoading] = useState(false);
@@ -106,7 +108,7 @@ function ProductQualityForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={`/apps/manage-printing/${category_id}/product-quality/list`}
-                        title={"Product Quality"}
+                        title={t("PRODUCTQUALITY")}
                         loading={loading}
                         id={product_id}
                     />
@@ -116,7 +118,7 @@ function ProductQualityForm() {
                         <FuseLoading />
                     ) : (
                         <div className="p-16 sm:p-24 max-w-3xl">
-                            <ProductQualityFields watch={watch} control={control} errors={errors} product_id={product_id} setValue={setValue} />
+                            <ProductQualityFields t={t} watch={watch} control={control} errors={errors} product_id={product_id} setValue={setValue} />
                         </div>
                     )
                 }

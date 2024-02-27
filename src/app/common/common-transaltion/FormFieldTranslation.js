@@ -55,6 +55,9 @@ const FormFieldTranslation = {
         CHOOSEPAYMENTMETHOD: "Choose Payment Method",
         INSUFFICIENTBALANCE: "Insufficient Balance",
         PAY: "Pay",
+        TITLE: "Title",
+        QUALITY: "Quality",
+        PRICE: "Price",
     },
 
     hi: {
@@ -106,6 +109,9 @@ const FormFieldTranslation = {
         CHOOSEPAYMENTMETHOD: "CHOOSEPAYMENTMETHOD",
         INSUFFICIENTBALANCE: "INSUFFICIENTBALANCE",
         PAY: "PAY",
+        TITLE: "TITLE",
+        QUALITY: "QUALITY",
+        PRICE: "PRICE",
     }
 }
 

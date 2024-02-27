@@ -32,7 +32,7 @@ function UpdatePayoutRequest({ t, modalData, show, setShow, setRefresh }) {
     return (
         <CommonActionModal
             open={show}
-            title="Update Payout Request"
+            title={t("UPDATEPAYOUT")}
             handleClose={() => setShow(false)}
             content={
                 <div>

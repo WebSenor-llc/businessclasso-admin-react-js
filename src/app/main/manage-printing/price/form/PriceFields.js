@@ -1,7 +1,7 @@
 import { TextField } from "@mui/material"
 import { Controller, useFieldArray } from "react-hook-form"
 
-function PriceFields({ control, errors, }) {
+function PriceFields({ t, control, errors, }) {
     const { fields } = useFieldArray({ control, name: 'dynamicFields' })
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
@@ -20,7 +20,7 @@ function PriceFields({ control, errors, }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Feature"
+                            label={t("FEATURE")}
                             type="text"
                             variant="outlined"
                             InputProps={{ readOnly: true }}
@@ -35,7 +35,7 @@ function PriceFields({ control, errors, }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Material"
+                            label={t("MATERIAL")}
                             type="text"
                             variant="outlined"
                             InputProps={{ readOnly: true }}
@@ -50,7 +50,7 @@ function PriceFields({ control, errors, }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Product Quality"
+                            label={t("PRODUCTQUALITY")}
                             type="text"
                             variant="outlined"
                             InputProps={{ readOnly: true }}
@@ -65,7 +65,7 @@ function PriceFields({ control, errors, }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Size"
+                            label={t("SIZE")}
                             type="text"
                             variant="outlined"
                             InputProps={{ readOnly: true }}
@@ -80,7 +80,7 @@ function PriceFields({ control, errors, }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Price"
+                            label={t("PRICE")}
                             type="number"
                             InputProps={{
                                 inputProps: {

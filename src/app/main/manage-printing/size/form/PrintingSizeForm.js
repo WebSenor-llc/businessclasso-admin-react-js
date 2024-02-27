@@ -11,6 +11,7 @@ import apiService from "src/app/services/apiService/apiService";
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
 
 const schema = yup.object().shape({
     dynamicFields: yup.array().of(
@@ -21,6 +22,7 @@ const schema = yup.object().shape({
 })
 
 function PrintingSizeForm() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const { category_id, size_id } = useParams()
     const [loading, setLoading] = useState(false);
@@ -89,7 +91,7 @@ function PrintingSizeForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={`/apps/manage-printing/${category_id}/size/list`}
-                        title={"Printing Size"}
+                        title={t("PRINTINGSIZES")}
                         loading={loading}
                         id={size_id}
                     />
@@ -99,7 +101,7 @@ function PrintingSizeForm() {
                         <FuseLoading />
                     ) : (
                         <div className="p-16 sm:p-24 max-w-3xl">
-                            <SizeFields size_id={size_id} control={control} errors={errors} />
+                            <SizeFields t={t} size_id={size_id} control={control} errors={errors} />
                         </div>
                     )
                 }

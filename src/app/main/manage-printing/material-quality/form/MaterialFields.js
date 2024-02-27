@@ -1,7 +1,7 @@
 import { Button, TextField } from "@mui/material"
 import { Controller, useFieldArray } from "react-hook-form"
 
-function MaterialFields({ control, errors, material_id }) {
+function MaterialFields({ t, control, errors, material_id }) {
     const { fields, append, remove } = useFieldArray({ control, name: 'dynamicFields' })
 
     const handleAppend = () => {
@@ -23,7 +23,7 @@ function MaterialFields({ control, errors, material_id }) {
                         render={({ field }) => (
                             <TextField
                                 {...field}
-                                label="Quality"
+                                label={t("QUALITY")}
                                 type="text"
                                 variant="outlined"
                                 className="w-full"

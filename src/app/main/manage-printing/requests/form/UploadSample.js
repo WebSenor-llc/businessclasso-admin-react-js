@@ -1,7 +1,7 @@
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import { Box, Button, Typography, lighten } from "@mui/material"
 
-function UploadSample({ setValue, watch, setSamples, samples, errors }) {
+function UploadSample({ t, setValue, watch, setSamples, samples, errors }) {
     const handleFileChange = (e) => {
         if (e.target.files[0]) {
             const temp = [...samples]
@@ -64,7 +64,7 @@ function UploadSample({ setValue, watch, setSamples, samples, errors }) {
                                             color="secondary"
                                             onClick={() => handleRemoveBanners(index)}
                                         >
-                                            Remove
+                                            {t("REMOVE")}
                                         </Button>
                                     </div>
                                 );

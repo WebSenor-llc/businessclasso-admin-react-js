@@ -4,6 +4,7 @@ const locale = {
     PAYOUTREQUESTS: "Payout Requests",
     ACCEPT: "Accept",
     REJECT: "Reject",
+    UPDATEPAYOUT: "Update Payout Request",
     ENTERREJECTIONREASON: "Please Enter Rejection Reason",
     ACCEPTMSG: "Are you sure you want to Accept this payout request?",
     CANCEL: 'Cancel',

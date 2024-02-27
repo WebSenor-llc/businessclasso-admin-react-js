@@ -3,7 +3,7 @@ import { Box, Button, TextField, Typography, lighten } from "@mui/material"
 import clsx from "clsx"
 import { Controller, useFieldArray } from "react-hook-form"
 
-function ProductQualityFields({ control, errors, setValue, product_id, watch }) {
+function ProductQualityFields({t, control, errors, setValue, product_id, watch }) {
     const { fields, append, remove } = useFieldArray({ control, name: 'dynamicFields' })
 
     const handleAppend = () => {
@@ -36,7 +36,7 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
                             render={({ field }) => (
                                 <TextField
                                     {...field}
-                                    label="Title"
+                                    label={t("TITLE")}
                                     type="text"
                                     variant="outlined"
                                     className="w-full"
@@ -62,7 +62,7 @@ function ProductQualityFields({ control, errors, setValue, product_id, watch }) 
                                         color="secondary"
                                         onClick={() => handleRemoveImage(index)}
                                     >
-                                        Remove
+                                        {t("REMOVE")}
                                     </Button>
                                 </div>
                             ) : (

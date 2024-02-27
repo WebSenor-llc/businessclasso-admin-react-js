@@ -1,8 +1,8 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Create } from "@mui/icons-material"
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable"
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
@@ -45,6 +45,7 @@ const cols = [
 ]
 
 function MaterialQualityList() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const { category_id, product_id } = useParams()
     const [tableData, setTableData] = useState(null);
@@ -72,7 +73,7 @@ function MaterialQualityList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Material Qualities"}
+                    title={t("MATERIALQUALITIES")}
                     redirectUrl={`/apps/manage-printing/${category_id}/product-quality/list`}
                     action={`/apps/manage-printing/${category_id}/${product_id}/material-quality/form`}
                     checkPermission={checkPermission}
@@ -99,7 +100,7 @@ function MaterialQualityList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         ) : ""
                     }

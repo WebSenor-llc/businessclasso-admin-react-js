@@ -11,6 +11,7 @@ import MaterialFields from "./MaterialFields";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
 
 const schema = yup.object().shape({
     dynamicFields: yup.array().of(
@@ -22,6 +23,7 @@ const schema = yup.object().shape({
 })
 
 function MaterialQualityForm() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
     const { product_id, category_id, material_id } = useParams()
@@ -89,7 +91,7 @@ function MaterialQualityForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={`/apps/manage-printing/${category_id}/${product_id}/material-quality/list`}
-                        title={"Material Quality"}
+                        title={t("MATERIALQUALITIES")}
                         loading={loading}
                         material_id={material_id}
                     />
@@ -99,7 +101,7 @@ function MaterialQualityForm() {
                         <FuseLoading />
                     ) : (
                         <div className="p-16 sm:p-24 max-w-3xl">
-                            <MaterialFields material_id={material_id} control={control} errors={errors} />
+                            <MaterialFields t={t} material_id={material_id} control={control} errors={errors} />
                         </div>
                     )
                 }

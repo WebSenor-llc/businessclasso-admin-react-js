@@ -1,7 +1,7 @@
 import { Button, TextField } from "@mui/material"
 import { Controller, useFieldArray } from "react-hook-form"
 
-function SizeFields({ control, errors, size_id }) {
+function SizeFields({ t, control, errors, size_id }) {
     const { fields, append, remove } = useFieldArray({ control, name: "dynamicFields" })
 
     const handleAppend = () => {
@@ -23,7 +23,7 @@ function SizeFields({ control, errors, size_id }) {
                         render={({ field }) => (
                             <TextField
                                 {...field}
-                                label="Size"
+                                label={t("SIZE")}
                                 type="text"
                                 variant="outlined"
                                 className="w-[50%]"

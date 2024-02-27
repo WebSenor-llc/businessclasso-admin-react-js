@@ -11,6 +11,7 @@ import FeatureFields from "./FeatureFields";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
 
 const schema = yup.object().shape({
     dynamicFields: yup.array().of(
@@ -22,6 +23,7 @@ const schema = yup.object().shape({
 })
 
 function PrintingFeatureForm() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const { feature_id, category_id } = useParams()
     const [loading, setLoading] = useState(false);
@@ -41,7 +43,7 @@ function PrintingFeatureForm() {
         setLoading(true)
         apiService.getPrintingFeatureById(feature_id).then(res => {
             if (res?.code == 200) {
-                if(!res?.data){
+                if (!res?.data) {
                     setNoDataFound(true)
                 }
                 setValue("dynamicFields[0].title", res?.data?.features)
@@ -104,7 +106,7 @@ function PrintingFeatureForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={`/apps/manage-printing/${category_id}/feature/list`}
-                        title={"Printing Feature"}
+                        title={t("PRINTINGFEATURES")}
                         loading={loading}
                     />
                 }
@@ -113,7 +115,14 @@ function PrintingFeatureForm() {
                         <FuseLoading />
                     ) : (
                         <div className="p-16 sm:p-24 max-w-3xl">
-                            <FeatureFields watch={watch} setValue={setValue} control={control} errors={errors} feature_id={feature_id} />
+                            <FeatureFields
+                                t={t}
+                                watch={watch}
+                                setValue={setValue}
+                                control={control}
+                                errors={errors}
+                                feature_id={feature_id}
+                            />
                         </div>
                     )
                 }

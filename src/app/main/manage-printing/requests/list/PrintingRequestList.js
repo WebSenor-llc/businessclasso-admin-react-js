@@ -8,6 +8,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import AppConfig from "src/utils/appConfig";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -78,6 +79,7 @@ const cols = [
 ];
 
 function PrintingRequestList() {
+  const { t } = useTranslation("manage-printing")
   const navigate = useNavigate();
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
@@ -120,7 +122,7 @@ function PrintingRequestList() {
       }}
       header={
         <CommonListHeader
-          title={"Printing Requests"}
+          title={t("PRINTINGREQUESTS")}
           navigateBack={() => {
             navigate(-1);
           }}
@@ -150,7 +152,7 @@ function PrintingRequestList() {
                 variant="contained"
                 onGetProps={pageEditProps}
               >
-                Edit
+                {t("EDIT")}
               </Button>
             ) : (
               ""

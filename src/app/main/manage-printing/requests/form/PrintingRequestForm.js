@@ -14,6 +14,7 @@ import UploadSample from "./UploadSample"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { PrintingRequestSchema } from "./schema"
 import UploadFinalSample from "./UploadFinalSample"
+import { useTranslation } from "react-i18next"
 
 const status_options = [
     { id: 'Accept', label: 'Accept' },
@@ -21,6 +22,7 @@ const status_options = [
 ]
 
 function PrintingRequestForm() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate()
     const { request_id } = useParams()
     const [images, setImages] = useState([])
@@ -83,12 +85,12 @@ function PrintingRequestForm() {
     useEffect(() => {
         getPrintingRequestDetails()
     }, [])
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
         }
     };
-
 
     const onSubmit = (data) => {
         setLoading(true)
@@ -141,7 +143,7 @@ function PrintingRequestForm() {
                 header={
                     <CommonFormHeader
                         redirectUrl={"/apps/manage-printing/requests/list"}
-                        title={"Printing Request"}
+                        title={t("PRINTINGREQUESTS")}
                         id={request_id}
                         loading={loading}
                     />
@@ -167,7 +169,7 @@ function PrintingRequestForm() {
                                         renderInput={(params) => (
                                             <TextField
                                                 {...params}
-                                                label="Print Type"
+                                                label={t("PRINTTYPE")}
                                                 error={errors?.master_printing?.id || ""}
                                                 helperText={errors?.master_printing?.id?.message || ""}
                                             />
@@ -184,7 +186,7 @@ function PrintingRequestForm() {
                                     render={({ field }) => (
                                         <TextField
                                             {...field}
-                                            label="Feature"
+                                            label={t("FEATURE")}
                                             disabled
                                             error={errors?.feature || ""}
                                             helperText={errors?.feature?.message || ""}
@@ -199,7 +201,7 @@ function PrintingRequestForm() {
                                     render={({ field }) => (
                                         <TextField
                                             {...field}
-                                            label="Product Quality"
+                                            label={t("PRODUCTQUALITY")}
                                             disabled
                                             error={errors?.product_quality || ""}
                                             helperText={errors?.product_quality?.message || ""}
@@ -214,7 +216,7 @@ function PrintingRequestForm() {
                                     render={({ field }) => (
                                         <TextField
                                             {...field}
-                                            label="Material Quality"
+                                            label={t("MATERIALQUALITY")}
                                             disabled
                                             error={errors?.material_quality || ""}
                                             helperText={errors?.material_quality?.message || ""}
@@ -229,7 +231,7 @@ function PrintingRequestForm() {
                                     render={({ field }) => (
                                         <TextField
                                             {...field}
-                                            label="Size"
+                                            label={t("SIZE")}
                                             disabled
                                             error={errors?.size || ""}
                                             helperText={errors?.size?.message || ""}
@@ -244,7 +246,7 @@ function PrintingRequestForm() {
                                     render={({ field }) => (
                                         <TextField
                                             {...field}
-                                            label="Price"
+                                            label={t("PRICE")}
                                             disabled
                                             error={errors?.price || ""}
                                             helperText={errors?.price?.message || ""}
@@ -259,7 +261,7 @@ function PrintingRequestForm() {
                                     render={({ field }) => (
                                         <TextField
                                             {...field}
-                                            label="Quantity"
+                                            label={t("QUANTITY")}
                                             disabled
                                             error={errors?.quantity || ""}
                                             helperText={errors?.quantity?.message || ""}
@@ -283,7 +285,7 @@ function PrintingRequestForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Printing color"
+                                                    label={t("PRINTINGCOLOR")}
                                                     error={errors?.priting_color?.id || ""}
                                                     helperText={errors?.priting_color?.id?.message || ""}
                                                 />
@@ -300,7 +302,7 @@ function PrintingRequestForm() {
                                         render={({ field }) => (
                                             <TextField
                                                 {...field}
-                                                label="Description"
+                                                label={t("DESCRIPTION")}
                                                 disabled
                                                 error={errors?.description || ""}
                                                 helperText={errors?.description?.message || ""}
@@ -354,7 +356,7 @@ function PrintingRequestForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Status"
+                                                    label={t("STATUS")}
                                                     error={errors?.status?.id || ""}
                                                     helperText={errors?.status?.id?.message || ""}
                                                 />
@@ -372,7 +374,7 @@ function PrintingRequestForm() {
                                             <TextField
                                                 {...field}
                                                 className="mx-4 mt-8 mb-16 w-full"
-                                                label="Final Cost"
+                                                label={t("FINALCOST")}
                                                 type="number"
                                                 InputProps={{
                                                     inputProps: {
@@ -392,6 +394,7 @@ function PrintingRequestForm() {
                             </div>
 
                             <UploadSample
+                                t={t}
                                 samples={samples}
                                 setSamples={setSamples}
                                 setValue={setValue}
@@ -400,6 +403,7 @@ function PrintingRequestForm() {
                             />
 
                             <UploadFinalSample
+                                t={t}
                                 finalSamples={finalSamples}
                                 setFinalSamples={setFinalSamples}
                                 setValue={setValue}

@@ -8,6 +8,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -47,6 +48,7 @@ const cols = [
 ]
 
 function ProductQualityList() {
+    const { t } = useTranslation("manage-printing")
     const navigate = useNavigate();
     const { category_id } = useParams()
     const [anchorEl, setAnchorEl] = useState(null);
@@ -91,7 +93,7 @@ function ProductQualityList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Product Qualities"}
+                    title={t("PRODUCTQUALITIES")}
                     redirectUrl={`/apps/manage-printing/category/list`}
                     action={`/apps/manage-printing/${category_id}/product-quality/form`}
                     checkPermission={checkPermission}
@@ -120,7 +122,7 @@ function ProductQualityList() {
                                     variant="contained"
                                     onGetProps={pageEditProps}
                                 >
-                                    Edit
+                                    {t("EDIT")}
                                 </Button>
                             ) : ""
                         }
@@ -141,7 +143,7 @@ function ProductQualityList() {
                         }}
                     >
                         <div className="p-5">
-                            <MenuItem onClick={handleNavigate}> View Material Quality </MenuItem>
+                            <MenuItem onClick={handleNavigate}> {t("VIEWMATERIALQUALITY")} </MenuItem>
                         </div>
                     </Popover>
                 </>

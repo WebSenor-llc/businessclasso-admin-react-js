@@ -1,6 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
@@ -49,6 +50,7 @@ const cols = [
 ]
 
 function PrintingPriceList() {
+    const { t } = useTranslation("manage-printing")
     const { category_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
@@ -72,7 +74,7 @@ function PrintingPriceList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Printing Price"}
+                    title={t("PRINTINGPRICE")}
                     navigateBack={() => { navigate(-1) }}
                     redirectUrl="/apps/manage-printing/category/list"
                     actionTitle="Update Price"
