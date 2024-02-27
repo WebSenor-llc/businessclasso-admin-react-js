@@ -8,7 +8,7 @@ import { Controller, useFieldArray } from "react-hook-form";
 import PollQuestions from "../../flash-ad/steps/PollQuestions";
 import apiService from "src/app/services/apiService/apiService";
 
-function RepeatAds({ control, errors, setValue, watch }) {
+function RepeatAds({t, control, errors, setValue, watch }) {
     const [isDeleting, setIsDeleting] = useState(false)
     const { fields, append, remove } = useFieldArray({ control, name: "ads_multi_view_time" })
 
@@ -95,7 +95,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
 
                     {watch("isVote") && (
                         <div className="mt-5">
-                            <PollQuestions control={control} errors={errors} />
+                            <PollQuestions t={t} control={control} errors={errors} />
                         </div>
                     )}
                 </CardContent>

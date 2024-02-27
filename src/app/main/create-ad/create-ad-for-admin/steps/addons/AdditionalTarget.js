@@ -5,7 +5,7 @@ import AppConfig from 'src/utils/appConfig';
 import { useState } from 'react';
 import { android_link_reg, valid_link, youtube_link_reg } from 'src/utils/regex';
 
-function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
+function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
     const userRole = localStorage.getItem(AppConfig.localRoleKey)
     const [linkError, setLinkError] = useState(null)
 
@@ -68,14 +68,14 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
     return (
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
-                Additional Target
-                <Tooltip title=" Advertiser can target to either of the following i.e Visit  Website, Follow Youtube channel, Buy from Website or Install the apps. This will be add-on budget and calculated in prepaid mode. ">
+                {t("ADDITIONALTARGET")}
+                <Tooltip title={t("ADDITIONALTARGETMSG")}>
                     <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
                 <div className="text-sm font-300 text-primary cursor-pointer my-2  primary-color mx-3 rounded-md flex items-center p-2 px-4" onClick={handleReset}>Reset</div>
             </div>
-            <div className="font-semibold py-6">Choose any of the 1 action</div>
-            <div className=" mt-10">
+            <div className="font-semibold py-6"> {t("CHOOSEONEACTION")} </div>
+            <div className="mt-10">
                 <FormControl className="w-full">
                     <RadioGroup
                         aria-labelledby="demo-radio-buttons-group-label"
@@ -84,27 +84,26 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                         onChange={(e) => handleChange(e.target.value)}
                         value={watch("action_one.type")}
                     >
-
                         <FormControlLabel
                             value="install_app"
                             control={<Radio />}
-                            label="Install App"
+                            label={t("INSTALLAPP")}
                         />
                         <FormControlLabel
                             value="subscribe"
                             control={<Radio />}
-                            label="Subscribe to Youtube"
+                            label={t("SUBSCRIBETOYOUTUBE")}
                         />
                         <FormControlLabel
                             value="visit_website"
                             control={<Radio />}
-                            label="Visit Website"
+                            label={t("VISITWEBSITE")}
                         />
 
                         <FormControlLabel
                             value="buy_now"
                             control={<Radio />}
-                            label="Buy Now"
+                            label={t("BUYNOW")}
                         />
                     </RadioGroup>
                 </FormControl>
@@ -114,7 +113,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                 <div className="mt-5">
                     <div className="flex items-center justify-between">
                         <div className="font-medium mb-4">
-                            Share Rate : ₹ {watch("action_one.rate") || 0}
+                            {t("SHARERATE")} : ₹ {watch("action_one.rate") || 0}
                         </div>
                         {watch("action_one.primary_key") && (
                             <div>
@@ -129,7 +128,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         setShowDeleteModal(true);
                                     }}
                                 >
-                                    Clear
+                                    {t("CLEAR")}
                                 </Button>
                             </div>
                         )}
@@ -143,7 +142,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Quantity"
+                                    label={t("QUANTITY")}
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
@@ -159,8 +158,6 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                             parseFloat(e.target.value) * watch("action_one.rate") ||
                                             0;
                                         setValue("action_one.amount", newAmount);
-                                        // const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_two.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
-                                        // setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_one?.qty || ""}
                                     helperText={errors?.action_one?.qty?.message || ""}
@@ -175,7 +172,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                             render={({ field: { onChange, value } }) => (
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
-                                    label="Rate"
+                                    label={t("RATE")}
                                     type="number"
                                     variant="outlined"
                                     onChange={(e) => {
@@ -187,10 +184,6 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         setValue("action_one.amount", total_amount);
                                     }}
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     value={value}
@@ -207,14 +200,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                             render={({ field: { onChange, value } }) => (
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
-                                    label="Customer Commission"
+                                    label={t("CUSTOMERCOMMISSION")}
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     value={value}
@@ -237,14 +226,10 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Amount"
+                                    label={t("AMOUNT")}
                                     type="number"
                                     variant="outlined"
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     disabled
@@ -269,15 +254,13 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                         className='w-full'
                                         label={
                                             watch("action_one.type") === "install_app"
-                                                ? "Add Android Link"
+                                                ? t("ADDANDROIDLINK")
                                                 : watch("action_one.type") === "subscribe"
                                                     ? "https://www.youtube.com/....."
-                                                    : "Add Link"
+                                                    : t("ADDLINK")
                                         }
                                         type="text"
                                         variant="outlined"
-                                        // error={errors?.action_one?.link || ""}
-                                        // helperText={errors?.action_one?.link?.message || ""}
                                         error={Boolean(linkError)}
                                         helperText={linkError || ""}
                                     />
@@ -285,7 +268,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                             />
                             {userRole != 'super-admin' && (watch("action_one.type") == 'buy_now' || watch("action_one.type") == 'visit_website') && watch("action_one.link") != '' && (
                                 <Typography className="text-sm mt-5 font-medium">
-                                    Links will be submitted to admin for approval and will take at least 24 hours.
+                                    {t("LINKAPPROVALMSG")}
                                 </Typography>
                             )}
                         </div>
@@ -298,7 +281,7 @@ function AdditionalTarget({ watch, setModalData, setShowDeleteModal, setValue, e
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Add IOS Link"
+                                    label={t("ADDIOSLINK")}
                                     type="text"
                                     variant="outlined"
                                     error={errors?.action_one?.link_two || ""}

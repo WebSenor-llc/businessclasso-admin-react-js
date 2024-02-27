@@ -5,7 +5,7 @@ import { bc_facebook_reg, bc_instagram_reg, bc_linkedin_reg, bc_twitter_reg, fac
 import { useState } from 'react';
 import AppConfig from 'src/utils/appConfig';
 
-function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
+function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
     const userRole = localStorage.getItem(AppConfig.localRoleKey)
     const [linkTwoError, setLinkTwoError] = useState(null)
     const [linkThreeError, setLinkThreeError] = useState(null)
@@ -108,12 +108,12 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
     return (
         <div className="mt-10">
             <div className="font-600 text-18 flex items-center gap-5">
-                Follow on social media
-                <Tooltip title="Advertiser can target to either two of the following social media channels i.e X(twitter), Linked-in, Facebook, Instagram. This will be add-on budget and calculated in prepaid mode.">
+                {t("FOLLOWONSOCIAL")}
+                <Tooltip title={t("FOLLOWONSOCIALMSG")}>
                     <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
             </div>
-            <div className="font-semibold my-6">Choose any of the 2 actions</div>
+            <div className="font-semibold my-6">{t("CHOOSETWOACTION")}</div>
             <div className=" gap-4 mt-10">
                 <FormControl className="flex  " style={{ flexDirection: "inherit" }}>
                     <RadioGroup
@@ -139,12 +139,17 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             label={
                                 <div className="flex items-center gap-2">
                                     <img src="assets/images/social/linkedin.png" />
-                                    <Typography className="ps-4">LinkedIn</Typography>
+                                    <Typography className="ps-4">{t("LINKEDIN")}</Typography>
                                 </div>
                             }
                         />
                     </RadioGroup>
-                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => handleReset("two")}>Reset</div>
+                    <div
+                        onClick={() => handleReset("two")}
+                        className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit"
+                    >
+                        {t("RESET")}
+                    </div>
                 </FormControl>
 
                 <FormControl className="flex " style={{ flexDirection: "inherit" }}>
@@ -158,10 +163,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             control={<Radio />}
                             label={
                                 <div className="flex items-center gap-2">
-
                                     <img src="assets/images/social/facebook.png" />
-
-                                    <Typography className="ps-4">Facebook</Typography>
+                                    <Typography className="ps-4">{t("FACEBOOK")}</Typography>
                                 </div>
                             }
                         />
@@ -171,13 +174,17 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             label={
                                 <div className="flex items-center gap-2">
                                     <img src="assets/images/social/instagram.png" />
-
-                                    <Typography className="ps-4">Instagram</Typography>
+                                    <Typography className="ps-4">{t("INSTAGRAM")}</Typography>
                                 </div>
                             }
                         />
                     </RadioGroup>
-                    <div className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit" onClick={() => handleReset("three")}>Reset</div>
+                    <div
+                        onClick={() => handleReset("three")}
+                        className="text-sm font-300 text-primary cursor-pointer my-16  primary-color mx-3 rounded-md flex items-center p-2 px-4 h-fit"
+                    >
+                        {t("RESET")}
+                    </div>
                 </FormControl>
             </div>
 
@@ -185,7 +192,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             {watch("action_two.type") && (
                 <div className="mt-10">
                     <div className="flex items-center justify-between">
-
                         <div className="font-medium mb-4">
                             {watch("action_two.type").includes('follow_twitter') ? "Follow Twitter" : "Follow LinkedIn"}  Rate : ₹ {watch("action_two.rate") || 0}
                         </div>
@@ -202,7 +208,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                         setShowDeleteModal(true);
                                     }}
                                 >
-                                    Clear
+                                    {t("CLEAR")}
                                 </Button>
                             </div>
                         )}
@@ -216,7 +222,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Quantity"
+                                    label={t("QUANTITY")}
                                     type="number"
                                     InputProps={{
                                         inputProps: {
@@ -232,8 +238,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                             parseFloat(e.target.value) * watch("action_two.rate") ||
                                             0;
                                         setValue("action_two.amount", newAmount);
-                                        // const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_three.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
-                                        // setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_two?.qty || ""}
                                     helperText={errors?.action_two?.qty?.message || ""}
@@ -248,13 +252,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             render={({ field: { onChange, value } }) => (
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
-                                    label="Rate"
+                                    label={t("RATE")}
                                     type="number"
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
@@ -280,13 +280,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             render={({ field: { onChange, value } }) => (
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
-                                    label="Customer Commission"
+                                    label={t("CUSTOMERCOMMISSION")}
                                     type="number"
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
@@ -310,12 +306,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Amount"
+                                    label={t("AMOUNT")}
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     type="number"
@@ -342,8 +334,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label={watch("action_two.type") == "follow_twitter" ? "https://twitter.com/" : "https://in.linkedin.com/in/profilePage"}
                                     type="text"
                                     variant="outlined"
-                                    // error={errors?.action_two?.link || ""}
-                                    // helperText={errors?.action_two?.link?.message || ""}
                                     error={Boolean(linkTwoError)}
                                     helperText={linkTwoError}
                                 />
@@ -356,9 +346,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
             {watch("action_three.type") && (
                 <div className="mt-10">
                     <div className="flex items-center justify-between">
-
                         <div className="font-medium mb-4">
-                            {watch("action_three.type").includes('follow_fb') ? "Follow Facebook" : "Follow Instagram"}   Rate : ₹ {watch("action_three.rate") || 0}
+                            {watch("action_three.type").includes('follow_fb') ? t("FOLLOWFACEBOOK") : t("FOLLOWINSTAGRAM")} {t("RATE")} : ₹ {watch("action_three.rate") || 0}
                         </div>
                         {watch("action_three.primary_key") && (
                             <div>
@@ -373,7 +362,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                         setShowDeleteModal(true);
                                     }}
                                 >
-                                    Clear
+                                    {t("CLEAR")}
                                 </Button>
                             </div>
                         )}
@@ -387,7 +376,7 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Quantity"
+                                    label={t("QUANTITY")}
                                     type="number"
                                     InputProps={{
                                         inputProps: {
@@ -403,8 +392,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                             parseFloat(e.target.value) *
                                             watch("action_three.rate") || 0;
                                         setValue("action_three.amount", newAmount);
-                                        // const total_budget = (Number(watch("reduced_users") || watch("viewers")) * Number(watch("commission"))) + (Number(watch("action_one.amount")) || 0) + (Number(watch("action_two.amount")) || 0) + (Number(watch("postpaid_budget")) || 0) + (Number(watch("share_ad.amount")) || 0) + newAmount;
-                                        // setValue("total_budget", total_budget);
                                     }}
                                     error={errors?.action_three?.qty || ""}
                                     helperText={errors?.action_three?.qty?.message || ""}
@@ -419,13 +406,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             render={({ field: { onChange, value } }) => (
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
-                                    label="Rate"
+                                    label={t("RATE")}
                                     type="number"
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
@@ -451,13 +434,9 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                             render={({ field: { onChange, value } }) => (
                                 <TextField
                                     className="mx-4 mt-8 mb-16"
-                                    label="Customer Commission"
+                                    label={t("CUSTOMERCOMMISSION")}
                                     type="number"
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     variant="outlined"
@@ -481,12 +460,8 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                 <TextField
                                     {...field}
                                     className="mx-4 mt-8 mb-16"
-                                    label="Amount"
+                                    label={t("AMOUNT")}
                                     InputProps={{
-                                        // inputProps: {
-                                        //     min: 0,
-                                        //     inputMode: 'numeric',
-                                        // },
                                         onKeyPress: handleKeyPress,
                                     }}
                                     type="number"
@@ -513,8 +488,6 @@ function SocialMedia({ watch, setModalData, setShowDeleteModal, setValue, errors
                                     label={watch("action_three.type") == "follow_fb" ? "https://www.facebook.com/" : "https://www.instagram.com/"}
                                     type="text"
                                     variant="outlined"
-                                    // error={errors?.action_three?.link || ""}
-                                    // helperText={errors?.action_three?.link?.message || ""}
                                     error={Boolean(linkThreeError)}
                                     helperText={linkThreeError}
                                 />

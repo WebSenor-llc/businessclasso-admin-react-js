@@ -12,7 +12,7 @@ import { echo } from "src/app/services/pusher/pusher";
 import AppConfig from "src/utils/appConfig";
 import PaymentIcon from "./PaymentIcon";
 
-function PaymentDialog({ show, setShow, data, watch }) {
+function PaymentDialog({ t, show, setShow, data, watch }) {
   const navigate = useNavigate();
   const { user } = useSelector((state) => state?.auth);
   const { userConfig } = store.getState()
@@ -51,7 +51,6 @@ function PaymentDialog({ show, setShow, data, watch }) {
   }, [])
 
   useEffect(() => {
-    // if (data) {
     const temp = [
       watch("action_one"),
       watch("action_two"),
@@ -69,7 +68,6 @@ function PaymentDialog({ show, setShow, data, watch }) {
     const tax_amount = userConfig?.data?.services_tax ? sub_total * userConfig?.data?.services_tax / 100 : 0
     const total_amount = Number(sub_total) + Number(tax_amount)
     setAmount(total_amount)
-    // }
   }, [])
 
   function handlePaymentListner(order_id) {
@@ -128,7 +126,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
         if (userRole != 'super-admin' && (watch('action_one.type') == 'visit_website' || watch('action_one.type') == 'buy_now') && watch('action_one.link')) {
           store.dispatch(
             showMessage({
-              message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+              message: t("ADAPPROVALMSG"),
               variant: "success",
             })
           );
@@ -154,11 +152,10 @@ function PaymentDialog({ show, setShow, data, watch }) {
       key: razorpaykey,
       amount: amount * 100,
       currency: user?.data?.selected_store?.currency_data?.code,
-      name: 'Advertisement Payment',
+      name: t("ADVERTISEMENTPAYMENT"),
       order_id: params?.payment_gateway_order_id,
       handler: function (response) {
         store.dispatch(showMessage({ message: "Payment successfully!", variant: 'success' }))
-        // handleOrderComplete(params?.paymentable_id)
         store.dispatch(setShowPaymentMessageModal(true))
         store.dispatch(setPaymentMessageData({ order_status: "Success", tracking_id: response?.razorpay_order_id }))
         navigate("/apps/advertisement/admin/list");
@@ -177,7 +174,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
     const rzp1 = new Razorpay(options)
     rzp1.on("payment.failed", function (response) {
       console.log('Razorpay failed -> ', response)
-      store.dispatch(showMessage({ message: "Something went wrong!", variant: 'error' }))
+      store.dispatch(showMessage({ message: t("SOMETHINGWENTWRONG"), variant: 'error' }))
       store.dispatch(setShowPaymentMessageModal(true))
       store.dispatch(setPaymentMessageData({ order_status: "Failure", tracking_id: response?.razorpay_order_id }))
       setLoading(false)
@@ -189,7 +186,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
     <CommonActionModal
       open={show}
       handleClose={() => setShow(false)}
-      title={"Payment"}
+      title={t("PAYMENT")}
       content={
         <div className="min-w-[50%]">
           <div className="h-[150px] w-[150px] mx-auto">
@@ -199,21 +196,21 @@ function PaymentDialog({ show, setShow, data, watch }) {
           <div className="text-center text-lg mt-20">
             {paymentMethod == 'wallet' && (
               <div className="font-medium">
-                Wallet Balance :{" "}
+                {t("WALLETBALANCE")} :{" "}
                 <span className="font-semibold">
                   {user?.data?.selected_store?.currency_data?.symbol} {user?.wallet_balance}
                 </span>
               </div>
             )}
             <div className="font-medium mt-4">
-              Payable Amount :{" "}
+              {t("PAYABLEAMOUNT")} :{" "}
               <span className="font-semibold">
                 {user?.data?.selected_store?.currency_data?.symbol} {Number(amount)?.toFixed(2)}
               </span>
             </div>
 
             <div className="font-medium mt-4 text-center">
-              <div>Choose Payment Method</div>
+              <div>{t("CHOOSEPAYMENTMETHOD")}</div>
               <div className="mt-4 grid gap-10 max-w-[70%] my-4 mx-auto">
                 <FormControl>
                   {paymentMethods?.map((item, index) => {
@@ -241,7 +238,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
               <>
                 {(paymentMethod == 'wallet' && parseFloat(amount) > parseFloat(user?.wallet_balance)) && (
                   <div className="mt-4 text-red-600 text-center">
-                    Insufficient Balance
+                    {t("INSUFFICIENTBALANCE")}
                   </div>
                 )}
               </>
@@ -252,7 +249,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
       actions={
         <>
           <Button autoFocus variant="contained" onClick={() => setShow(false)}>
-            Cancel
+            {t("CANCEL")}
           </Button>
           <Button
             variant="contained"
@@ -263,7 +260,7 @@ function PaymentDialog({ show, setShow, data, watch }) {
             autoFocus
             onClick={handleSubmit}
           >
-            {loading ? "Please wait" : ("Pay " + Number(amount)?.toFixed(2))}
+            {loading ? t("PLEASEWAIT") : (t("PAY") + " " + Number(amount)?.toFixed(2))}
           </Button>
         </>
       }

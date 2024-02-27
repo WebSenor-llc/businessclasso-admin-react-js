@@ -45,6 +45,15 @@ const FormFieldTranslation = {
         STARTDATE: "Start Date",
         ENDDATE: "End Date",
         SELECTALL: "Select All",
+        QUANTITY: "Quantity",
+        AMOUNT: "Amount",
+        SUBTOTAL: "Sub Total",
+        GST: "GST",
+        TOTAL: "Total",
+        PAYABLEAMOUNT: "Payable Amount",
+        CHOOSEPAYMENTMETHOD: "Choose Payment Method",
+        INSUFFICIENTBALANCE: "Insufficient Balance",
+        PAY: "Pay",
     },
 
     hi: {
@@ -85,7 +94,16 @@ const FormFieldTranslation = {
         BUSINESSNATURE: "BUSINESSNATURE",
         BUSINESSWORKCATEGORY: "BUSINESSWORKCATEGORY",
         STARTDATE: "STARTDATE",
-        ENDDATE: "ENDDATE"
+        ENDDATE: "ENDDATE",
+        QUANTITY: "QUANTITY",
+        AMOUNT: "AMOUNT",
+        SUBTOTAL: "SUBTOTAL",
+        GST: "GST",
+        TOTAL: "TOTAL",
+        PAYABLEAMOUNT: "PAYABLEAMOUNT",
+        CHOOSEPAYMENTMETHOD: "CHOOSEPAYMENTMETHOD",
+        INSUFFICIENTBALANCE: "INSUFFICIENTBALANCE",
+        PAY: "PAY",
     }
 }
 

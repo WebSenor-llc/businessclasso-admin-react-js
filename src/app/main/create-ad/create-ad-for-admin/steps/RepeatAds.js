@@ -287,7 +287,7 @@ function RepeatAds({ t, control, errors, setValue, watch }) {
                                         variant="contained"
                                         onClick={handleAppend}
                                     >
-                                        + Add {fields?.length > 0 ? t("MORE") : t("TIME")}
+                                        + {t("ADD")} {fields?.length > 0 ? t("MORE") : t("TIME")}
                                     </Button>
                                 </div>
                             </div>

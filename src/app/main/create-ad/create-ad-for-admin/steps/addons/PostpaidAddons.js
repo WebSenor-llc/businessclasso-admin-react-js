@@ -2,18 +2,18 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, TextField, Tooltip } from "@mui/material";
 import { Controller } from "react-hook-form";
 
-function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
+function PostpaidAddons({ t, watch, setModalData, setShowDeleteModal, setValue, errors, control }) {
+
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
             event.preventDefault();
         }
     };
 
-
     return (
         <div className="mt-10">
             <div className="flex justify-between">
-                <div className="font-600 text-18 flex items-center gap-5">Postpaid Addon</div>
+                <div className="font-600 text-18 flex items-center gap-5">{t("POSTPAIDADDON")}</div>
                 {watch("view_ad.primary_key") && (
                     <div>
                         <Button
@@ -24,16 +24,15 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 setShowDeleteModal(true);
                             }}
                         >
-                            Clear
+                            {t("Clear")}
                         </Button>
                     </div>
                 )}
             </div>
             <div className="text-sm flex items-center gap-5 mt-2">
-                Set Views Target
-                <Tooltip title="This is additional budget that advertiser wants to put on to target additional viewers. The amount will be deducted from the advertisers wallet after the ads campaign gets over.
-">
-                    <InfoOutlinedIcon className="cursor-pointer"/>
+                {t("SETVIEWSTARGET")}
+                <Tooltip title={t("SETVIEWSTARGETMSG")}>
+                    <InfoOutlinedIcon className="cursor-pointer" />
                 </Tooltip>
             </div>
             <div className="grid grid-cols-2">
@@ -45,7 +44,7 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Quantity"
+                            label={t("QUANTITY")}
                             type="number"
                             InputProps={{
                                 inputProps: {
@@ -62,8 +61,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                     parseFloat(watch("view_ad.rate")) || 0;
                                 setValue("view_ad.amount", newAmount);
                                 setValue("postpaid_budget", newAmount)
-                                // const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission"))) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + newAmount;
-                                // setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.qty || ""}
                             helperText={errors?.view_ad?.qty?.message || ""}
@@ -78,13 +75,9 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                     render={({ field: { onChange, value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Rate"
+                            label={t("RATE")}
                             type="number"
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                    // inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             variant="outlined"
@@ -97,8 +90,6 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                                 setValue("view_ad.amount", total_amount || 0);
 
                                 setValue("postpaid_budget", total_amount || 0)
-                                // const total_budget = (parseFloat(watch("reduced_users") || watch("viewers")) * parseFloat(watch("commission"))) + (parseFloat(watch("action_two.amount")) || 0) + (parseFloat(watch("action_three.amount")) || 0) + (parseFloat(watch("action_one.amount")) || 0) + (parseFloat(watch("share_ad.amount")) || 0) + total_amount;
-                                // setValue("total_budget", total_budget);
                             }}
                             error={errors?.view_ad?.rate || ""}
                             helperText={errors?.view_ad?.rate?.message || ""}
@@ -113,14 +104,10 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                     render={({ field: { onChange, value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Customer Commission"
+                            label={t("CUSTOMERCOMMISSION")}
                             type="number"
                             variant="outlined"
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                    // inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             value={value}
@@ -140,12 +127,8 @@ function PostpaidAddons({ watch, setModalData, setShowDeleteModal, setValue, err
                     render={({ field: { value } }) => (
                         <TextField
                             className="mx-4 mt-8 mb-16"
-                            label="Amount"
+                            label={t("AMOUNT")}
                             InputProps={{
-                                // inputProps: {
-                                //     min: 0,
-                                    // inputMode: 'numeric',
-                                // },
                                 onKeyPress: handleKeyPress,
                             }}
                             type="number"

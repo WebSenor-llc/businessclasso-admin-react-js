@@ -25,26 +25,9 @@ import AppConfig from "src/utils/appConfig";
 import RepeatAds from "../steps/RepeatAds";
 import { useTranslation } from "react-i18next";
 
-const steps = [
-  "BASICINFORMATION",
-  "ADVERTISEMENTFILTERS",
-  "REPEATADS",
-  "SELECTADDONS",
-  "PREVIEW",
-];
+const steps = ["BASICINFORMATION", "ADVERTISEMENTFILTERS", "REPEATADS", "SELECTADDONS", "PREVIEW"];
 
-const meta_options = [
-  "occupation",
-  "income_group",
-  "religion",
-  "gender",
-  "interests",
-  "business_nature",
-  "business_category",
-  "business_work_category",
-  "type_of_ownership",
-  "type_of_registered_ownership",
-];
+const meta_options = ["occupation", "income_group", "religion", "gender", "interests", "business_nature", "business_category", "business_work_category", "type_of_ownership", "type_of_registered_ownership",];
 
 function CreateAdForAdmin() {
   const { t } = useTranslation("create-adv")
@@ -74,7 +57,7 @@ function CreateAdForAdmin() {
     type_of_ownership: [],
     type_of_registered_ownership: [],
   });
-  const {handleSubmit,setValue,getValues,control,watch,setError,formState: { errors }} = useForm({
+  const { handleSubmit, setValue, getValues, control, watch, setError, formState: { errors } } = useForm({
     mode: "onChange",
     defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForAdminSchema),
@@ -179,7 +162,7 @@ function CreateAdForAdmin() {
           if (res?.data?.data === 0) {
             store.dispatch(
               showMessage({
-                message: "Audience not found with these filters.",
+                message: t("AUDIENCENOTFOUND"),
                 variant: "warning",
               })
             );
@@ -252,7 +235,7 @@ function CreateAdForAdmin() {
               if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
                 store.dispatch(
                   showMessage({
-                    message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+                    message: t("ADAPPROVALMSG"),
                     variant: "success"
                   })
                 );
@@ -280,7 +263,7 @@ function CreateAdForAdmin() {
               if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
                 store.dispatch(
                   showMessage({
-                    message: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
+                    message: t("ADAPPROVALMSG"),
                     variant: "success"
                   })
                 );
@@ -303,6 +286,7 @@ function CreateAdForAdmin() {
     <React.Fragment>
       {showPaymentModal && (
         <PaymentDialog
+          t={t}
           watch={watch}
           data={adData}
           show={showPaymentModal}
@@ -416,6 +400,7 @@ function CreateAdForAdmin() {
 
                     {activeStep == 3 && (
                       <AddOns
+                        t={t}
                         control={control}
                         errors={errors}
                         setValue={setValue}
@@ -423,10 +408,11 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 4 && <Preview watch={watch} setValue={setValue} />}
+                    {activeStep == 4 && <Preview t={t} watch={watch} setValue={setValue} />}
                   </div>
                   <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
                     <SubmitButtons
+                      t={t}
                       activeStep={activeStep}
                       handleBack={handleBack}
                       watch={watch}

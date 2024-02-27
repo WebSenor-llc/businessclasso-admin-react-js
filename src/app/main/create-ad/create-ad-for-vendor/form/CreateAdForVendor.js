@@ -22,6 +22,7 @@ import handleGetValues from "./handleGetValues";
 import handleSetSubmit from "./handleSetSubmit";
 import setAudienceQueries from "./setAudienceQueries";
 import PaymentDialog from "../steps/PaymentDialog";
+import { useTranslation } from "react-i18next";
 
 const steps = [
   "Basic Information",
@@ -45,6 +46,7 @@ const meta_options = [
 ];
 
 function CreateAdForVendor() {
+  const { t } = useTranslation("create-adv")
   const navigate = useNavigate();
   const { vendor_ad_id } = useParams();
   const [loading, setLoading] = useState(false);
@@ -427,6 +429,7 @@ function CreateAdForVendor() {
 
                       {activeStep == 2 && (
                         <RepeatAds
+                          t={t}
                           control={control}
                           errors={errors}
                           setValue={setValue}

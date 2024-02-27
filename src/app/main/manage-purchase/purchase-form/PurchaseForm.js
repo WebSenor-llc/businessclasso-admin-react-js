@@ -209,12 +209,13 @@ function PurchaseForm() {
         }
         const key = purchase_id ? "purchase_items" : "product"
         products?.map((item, index) => {
-            if (!sell_id && invoiceId) {
-                const qty = Number(item?.qty) - Number(item?.orignal_qty)
-                _payload.append(`${key}[${index}][qty]`, qty)
-            } else {
-                _payload.append(`${key}[${index}][qty]`, item?.qty)
-            }
+            // if (!sell_id && invoiceId) {
+            //     const qty = Number(item?.qty) - Number(item?.orignal_qty)
+            //     _payload.append(`${key}[${index}][qty]`, qty)
+            // } else {
+            //     _payload.append(`${key}[${index}][qty]`, item?.qty)
+            // }
+            _payload.append(`${key}[${index}][qty]`, item?.qty)
             if (purchase_id) {
                 _payload.append(`${key}[${index}][purchase_item_id]`, item?.purchase_item_id)
             }

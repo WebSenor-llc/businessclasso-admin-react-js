@@ -1,7 +1,7 @@
 import { Button, Typography } from "@mui/material"
 import { useEffect, useState } from "react";
 
-function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
+function SubmitButtons({ t, activeStep, handleBack, watch }) {
     const [total, setTotal] = useState(0)
 
     useEffect(() => {
@@ -34,7 +34,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                                         {watch('campaign_name')}
                                     </Typography>
                                     <Typography className=" ">
-                                        <span className="font-600">Campaign Name</span>
+                                        <span className="font-600"> {t("CAMPAIGNNAME")} </span>
                                     </Typography>
                                 </div>
                             </div>
@@ -46,7 +46,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                                         {watch('ad_type')?.id}
                                     </Typography>
                                     <Typography className=" ">
-                                        <span className="font-600">Advertisement Type</span>
+                                        <span className="font-600"> {t("ADVERTISEMENTTYPE")} </span>
                                     </Typography>
                                 </div>
                             </div>
@@ -58,7 +58,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                                     {Number(total)?.toFixed(2)}
                                 </Typography>
                                 <Typography className=" ">
-                                    <span className="font-600">Total Budget(exclude tax)</span>
+                                    <span className="font-600"> {t("TOTALBUDGETWITHTAX")} </span>
                                 </Typography>
                             </div>
                         </div>
@@ -69,7 +69,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                                     {watch('user_view_limit') != 0 || watch("user_view_limit") != '' ? watch('user_view_limit') : watch("viewers")}
                                 </Typography>
                                 <Typography className=" ">
-                                    <span className="font-600">Available Audience</span>
+                                    <span className="font-600"> {t("AVAILABLEAUDIENCE")} </span>
                                 </Typography>
                             </div>
                         </div>
@@ -83,7 +83,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                         className="primary-color"
                         onClick={handleBack}
                     >
-                        Back
+                        {t("BACK")}
                     </Button>
                 ) : null}
                 {activeStep !== 4 ? (
@@ -98,7 +98,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                             ) ? true : false
                         }
                     >
-                        Next
+                        {t("NEXT")}
                     </Button>
                 ) : null}
 
@@ -109,7 +109,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                         type="submit"
                         name="draft"
                     >
-                        Save as Draft
+                        {t("SAVEASDRAFT")}
                     </Button>
                 ) : null}
 
@@ -120,7 +120,7 @@ function SubmitButtons({ activeStep, handleBack, adStatus, watch }) {
                         type="submit"
                         name="upload"
                     >
-                        Publish
+                        {t("PUBLISH")}
                     </Button>
                 ) : null}
             </div>
