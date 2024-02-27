@@ -17,6 +17,7 @@ const FormFieldTranslation = {
         PREFEREDLANGUAGE: "Prefered Language",
         QUALIFICATION: "Qualification",
         OCCUPATION: "Occupation",
+        OCCUPATIONS: "Occupations",
         PINCODE: "Pin Code",
         AREA: "Area",
         COUNTRY: "Country",
@@ -35,11 +36,15 @@ const FormFieldTranslation = {
         PANNUMBER: "PAN Number",
         LOCATIONS: "Locations",
         INTERESTS: "Interests",
+        MONTHLYTURNOVER: "Monthly Turnover",
         BUSINESSCATEGORY: "Business Category",
         BUSINESSNATURE: "Business Nature",
         BUSINESSWORKCATEGORY: "Business Work Category",
+        TYPEOFREGISTRATION: "Type of Registration",
+        REGISTEREDOWNERSHIP: "Registered Ownership",
         STARTDATE: "Start Date",
-        ENDDATE: "End Date"
+        ENDDATE: "End Date",
+        SELECTALL: "Select All",
     },
 
     hi: {

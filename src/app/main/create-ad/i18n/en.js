@@ -1,4 +1,5 @@
 import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation";
+import OptionsTranslation from "src/app/common/common-transaltion/OptionsTranslation";
 import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation";
 
 const locale = {
@@ -28,6 +29,7 @@ const locale = {
     DELETECONFIRMATION: "Delete Confirmation",
     DELETEMESSAGE: "Are you sure you want to delete this advertisement?",
     DELETECONFIRMATIONFILE: "Are you sure you want to delete this?",
+    PREVIOUSBANNERDELETE: "Please delete the previous banners to change the advertisement type.",
     RESUMEADVERTISEMENT: "Resume Advertisement",
     RESUMEADVERTISEMENTMESSAGE: "Are you sure you want to resume this advertisement?",
     ADVERTISEMENTDETAIL: "Advertisement Detail",
@@ -54,23 +56,52 @@ const locale = {
     FLASHADVERTISEMENTS: "Flas Advertisements",
 
     // form -->
+    ADVERTISEMENT: "Advertisement",
+    ADFOR: "Ad For",
     ADTYPE: "Ad Type",
+    ADRATE: "Ad Rate (Cost per view)",
+    CUSTOMERCOMMISSION: "Customer Commission",
     CAMPAIGNDESCRIPTION: "Campaign Description",
     ADCAPTION: "Ad Caption",
-    SEARCHLOCATION: "Search Location",
     BANNERIMAGE: "Banner Image",
+    BANNERVIDEO: "Banner Video",
+    REMOVE: "Remove",
+    VIDEOSIZE: "Video (size/type)",
+    VIDEODURATION: "Video Duration",
+    RATE: "Rate",
+    FILTERS: "Filters",
+    FILTERNOTE: "*all filters are optional except location.",
+    SELECTLOCATION: "Select Location",
+    SELECTAGERANGE: "Select Age Range",
+    MINIMUMAGE: "Minimum Age",
+    MAXIMUMAGE: "Maximum Age",
+    ENABLEBUSINESSFILTER: "Enable Business Partner Filter",
+    SELECTGENDER: "Select Gender",
+    REDUCEVIEWERS: "Reduce Viewers",
+    REDUCEBUDGET: "Reduce Budget",
     DONE: "Done",
     BANNERDIMENTIONS: "*Banner minimum dimention is 100 x 300px.",
     ENABLEFORVOTE: "Enable For Vote",
+    ENABLEMULTIVIEW: "Enable Multi View",
+    NUMBEROFDAYSNOTE: "* Select either of 'Number of days' or 'End date'",
+    NUMBEROFDAYS: "Number of days",
+    DIFFERENTDAYSNOTE: "* Add different time at which ads will be displayed to the users.",
+    NUMBEROFVIEWSPERUSER: "Number of Views Per User Per Day",
+    SELECTTIME: "Select Time",
     POLLINGTITLE: "Polling Title",
     OPTION: "Option",
     BACK: "Back",
     NEXT: "Next",
+    RESET: "Reset",
     SAVEASDRAFT: "Save as Draft",
     UPLOADAD: "Upload Ad",
-    
+    ADD: "Add",
+    MORE:"more",
+    TIME: "Time",
+
     ...TabTranslation.en,
     ...FormFieldTranslation.en,
+    ...OptionsTranslation.en
 };
 
 export default locale;

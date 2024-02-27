@@ -7,6 +7,7 @@ import ViewUnApprovedAd from "../../create-ad/create-ad-for-vendor/list/tabs/Vie
 import { Button } from "@mui/material"
 import DeleteReport from "./dialogs/DeleteReport";
 import PauseAndDelete from "./dialogs/PauseAndDelete";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -61,6 +62,7 @@ const cols = [
 ];
 
 function ReportedAdList() {
+  const {t} = useTranslation("create-adv")
   const navigate = useNavigate();
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
@@ -173,6 +175,7 @@ function ReportedAdList() {
           />
 
           <ViewUnApprovedAd
+            t={t}
             adData={modalData}
             show={showViewAdModal}
             setShow={setShowViewAdModal}

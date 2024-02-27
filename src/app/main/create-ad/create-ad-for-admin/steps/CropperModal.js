@@ -1,35 +1,30 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Cropper } from "react-cropper";
 import { Button } from "@mui/material"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import defaultImageCropped from "src/utils/defaultImageCropped";
 
-function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setValue, setBanners, croppedImg, setCroppedImg, selectedAspectRatio, setSelectedAspectRatio, bannerStyles, setBannerStyles, setSingleBanner, singleBanner }) {
+function CropperModal({ t, watch, show, handleRemoveMedia, setShow, banners, setValue, setBanners, croppedImg, setCroppedImg, selectedAspectRatio, setSelectedAspectRatio, bannerStyles, setBannerStyles, setSingleBanner, singleBanner }) {
     const cropperRef = useRef(null);
     const cropperRef1 = useRef(null);
 
     const aspectRatios = [
         { width: 1, height: 1, name: "1:1" },
-        //{ width: 2, height: 3, name: "2:3" },
         { width: 3, height: 2, name: "3:2" },
         { width: 4, height: 3, name: "4:3" },
-        //{ width: 3, height: 4, name: "3:4" },
         { width: 16, height: 9, name: "16:9" },
-        //{ width: 9, height: 16, name: "9:16" },
     ];
     const selectAspectRatio = (ratio) => {
         let aspectRatio = ratio?.width / ratio?.height;
         setSelectedAspectRatio(aspectRatio);
     };
 
-    // let imgRes;
     const crop = (e) => {
         const { detail } = e;
         const imgRes = {
             width: Math.ceil(detail?.width),
             height: Math.ceil(detail?.height),
         };
-        // setValue("ads_img_details", imgRes);
     };
 
     const onCrop = (type) => {
@@ -62,10 +57,6 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                 setValue("banners", [...croppedImg, { url: newImg }]);
                 setShow(false)
             });
-        // if (croppedImg?.length == 0) {
-        //     setBannerStyles(imgRes);
-        // }
-        // setSingleBanner([]);
     };
 
     function handleClose() {
@@ -157,7 +148,7 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                         color="secondary"
                         onClick={() => handleRemoveMedia(singleBanner?.[0], 0)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         variant="contained"
@@ -165,7 +156,7 @@ function CropperModal({ watch, show, handleRemoveMedia, setShow, banners, setVal
                         color="secondary"
                         onClick={() => onCrop(watch("ad_type")?.id == "Banner" ? "single" : "multi")}
                     >
-                        Done
+                        {t("DONE")}
                     </Button>
                 </>
             }

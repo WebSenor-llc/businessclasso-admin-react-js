@@ -16,7 +16,10 @@ const TabTranslation = {
         UNPUBLISHED: "Unpublished",
         PENDINGAPPROVAL: "Pending Approval",
         PAUSEDBYADMIN: "Paused By Admin",
-        PREVIEW: "Preview"
+        PREVIEW: "Preview",
+        ADVERTISEMENTFILTERS: "Advertisement Filters",
+        REPEATADS: "Repeat Ads (Optional)",
+        SELECTADDONS: "Select Add Ons (Optional)",
     },
 
     hi: {
@@ -35,7 +38,10 @@ const TabTranslation = {
         UNPUBLISHED: "UNPUBLISHED",
         PENDINGAPPROVAL: "PENDINGAPPROVAL",
         PAUSEDBYADMIN: "PAUSEDBYADMIN",
-        PREVIEW: "PREVIEW"
+        PREVIEW: "PREVIEW",
+        ADVERTISEMENTFILTERS: "ADVERTISEMENTFILTERS",
+        REPEATADS: "REPEATADS",
+        SELECTADDONS: "SELECTADDONS",
     }
 }
 

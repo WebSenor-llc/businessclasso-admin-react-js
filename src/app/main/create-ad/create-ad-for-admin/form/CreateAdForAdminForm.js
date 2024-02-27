@@ -23,13 +23,14 @@ import setAudienceQueries from "./setAudienceQueries";
 import PaymentDialog from "../steps/PaymentDialog";
 import AppConfig from "src/utils/appConfig";
 import RepeatAds from "../steps/RepeatAds";
+import { useTranslation } from "react-i18next";
 
 const steps = [
-  "Basic Information",
-  "Advertisement Filters",
-  "Repeat Ads (Optional)",
-  "Select Add Ons (Optional)",
-  "Preview",
+  "BASICINFORMATION",
+  "ADVERTISEMENTFILTERS",
+  "REPEATADS",
+  "SELECTADDONS",
+  "PREVIEW",
 ];
 
 const meta_options = [
@@ -46,6 +47,7 @@ const meta_options = [
 ];
 
 function CreateAdForAdmin() {
+  const { t } = useTranslation("create-adv")
   const navigate = useNavigate();
   const { user } = store.getState()
   const { admin_ad_id } = useParams();
@@ -72,15 +74,7 @@ function CreateAdForAdmin() {
     type_of_ownership: [],
     type_of_registered_ownership: [],
   });
-  const {
-    handleSubmit,
-    setValue,
-    getValues,
-    control,
-    watch,
-    setError,
-    formState: { errors },
-  } = useForm({
+  const {handleSubmit,setValue,getValues,control,watch,setError,formState: { errors }} = useForm({
     mode: "onChange",
     defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForAdminSchema),
@@ -319,7 +313,7 @@ function CreateAdForAdmin() {
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={"Advertisement"} navigateBack={() => { navigate(-1) }} />
+            <CommonFormHeader hideSaveButton={true} title={t("ADVERTISEMENT")} navigateBack={() => { navigate(-1) }} />
           }
           content={
             loading ? (
@@ -370,7 +364,7 @@ function CreateAdForAdmin() {
                               },
                             }}
                           >
-                            {item}
+                            {t(item)}
                           </StepLabel>
                         </Step>
                       );
@@ -380,6 +374,7 @@ function CreateAdForAdmin() {
                   <div className=" w-full mt-5  rounded px-16 overflow-y-scroll py-10">
                     {activeStep == 0 && (
                       <BasicInformation
+                        t={t}
                         control={control}
                         errors={errors}
                         setValue={setValue}
@@ -395,6 +390,7 @@ function CreateAdForAdmin() {
 
                     {activeStep == 1 && (
                       <AdvertisementFilters
+                        t={t}
                         control={control}
                         errors={errors}
                         setValue={setValue}
@@ -410,6 +406,7 @@ function CreateAdForAdmin() {
 
                     {activeStep == 2 && (
                       <RepeatAds
+                        t={t}
                         control={control}
                         errors={errors}
                         setValue={setValue}

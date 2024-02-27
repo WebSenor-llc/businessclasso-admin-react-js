@@ -8,7 +8,7 @@ import { Controller, useFieldArray } from "react-hook-form";
 import PollQuestions from "../../flash-ad/steps/PollQuestions";
 import apiService from "src/app/services/apiService/apiService";
 
-function RepeatAds({ control, errors, setValue, watch }) {
+function RepeatAds({ t, control, errors, setValue, watch }) {
     const [isDeleting, setIsDeleting] = useState(false)
     const { fields, append, remove } = useFieldArray({ control, name: "ads_multi_view_time" })
 
@@ -86,7 +86,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                 }
                                             />
                                         }
-                                        label={"Enable for Vote"}
+                                        label={t("ENABLEFORVOTE")}
                                     />
                                 </FormGroup>
                             )}
@@ -95,7 +95,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
 
                     {watch("isVote") && (
                         <div className="mt-5">
-                            <PollQuestions control={control} errors={errors} />
+                            <PollQuestions t={t} control={control} errors={errors} />
                         </div>
                     )}
                 </CardContent>
@@ -122,7 +122,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                 }
                                             />
                                         }
-                                        label={"Enable Multi View"}
+                                        label={t("ENABLEMULTIVIEW")}
                                     />
                                 </FormGroup>
                             )}
@@ -145,7 +145,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                             className="w-full"
                                                             {...field}
                                                             format="DD-MM-YYYY"
-                                                            label="Start Date"
+                                                            label={t("STARTDATE")}
                                                             slotProps={{
                                                                 textField: {
                                                                     helperText: errors?.start_date?.message || "",
@@ -170,7 +170,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                         <DatePicker
                                                             className="w-full"
                                                             format="DD-MM-YYYY"
-                                                            label="End Date"
+                                                            label={t("ENDDATE")}
                                                             value={value}
                                                             onChange={(value) => {
                                                                 onChange(value)
@@ -193,7 +193,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
 
                                 <div className="grid gap-16 mt-16 sm:grid-cols-2 grid-cols-1">
                                     <div>
-                                        <div className="text-gray-600 text-sm">* Select either of 'Number of days' or 'End date'</div>
+                                        <div className="text-gray-600 text-sm">{t("NUMBEROFDAYSNOTE")}</div>
                                         <Controller
                                             name="ads_view_per_day"
                                             defaultValue=""
@@ -202,7 +202,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                             render={({ field: { onChange, value } }) => (
                                                 <TextField
                                                     className="mx-4 w-full mt-12 mb-14"
-                                                    label="Number of days"
+                                                    label={t("NUMBEROFDAYS")}
                                                     type="number"
                                                     InputProps={{
                                                         inputProps: {
@@ -232,11 +232,11 @@ function RepeatAds({ control, errors, setValue, watch }) {
 
                                 <div className="mt-10">
                                     <div className="text-gray-600 text-sm">
-                                        * Add different time at which ads will be displayed to the users.
+                                        {t("DIFFERENTDAYSNOTE")}
                                     </div>
 
                                     <div className="text-gray-800 font-medium mt-5">
-                                        Number of Views Per User Per Day: {fields?.length}
+                                        {t("NUMBEROFVIEWSPERUSER")}: {fields?.length}
                                     </div>
 
                                     {fields?.length > 0 && (
@@ -252,7 +252,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                                 <DemoContainer components={["TimePicker"]}>
                                                                     <TimePicker
                                                                         {...field}
-                                                                        label="Select Time"
+                                                                        label={t("SELECTTIME")}
                                                                         ampm={false}
                                                                         slotProps={{
                                                                             textField: {
@@ -274,7 +274,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                                             style={{ backgroundColor: "#F96438" }}
                                                             onClick={() => handleRemove(field, index)}
                                                         >
-                                                            {isDeleting ? "Please wait" : "Remove"}
+                                                            {isDeleting ? t("PLEASEWAIT") : t("REMOVE")}
                                                         </Button>
                                                     )}
                                                 </div>
@@ -287,7 +287,7 @@ function RepeatAds({ control, errors, setValue, watch }) {
                                         variant="contained"
                                         onClick={handleAppend}
                                     >
-                                        + Add {fields?.length > 0 ? "more" : "Time"}
+                                        + Add {fields?.length > 0 ? t("MORE") : t("TIME")}
                                     </Button>
                                 </div>
                             </div>
