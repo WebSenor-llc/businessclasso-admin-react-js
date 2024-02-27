@@ -1,6 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -40,6 +41,7 @@ const cols = [
 ];
 
 function PollDetailsList() {
+    const { t } = useTranslation("polls-report")
     const navigate = useNavigate()
     const { poll_id } = useParams()
     const [tableData, setTableData] = useState(null);
@@ -62,7 +64,7 @@ function PollDetailsList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Polls Detail"}
+                    title={t("POLLSDETAIL")}
                     navigateBack={() => navigate(-1)}
                 />
             }

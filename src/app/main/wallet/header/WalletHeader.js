@@ -6,7 +6,7 @@ import { Button } from "@mui/material"
 import hasActionPermission from "src/utils/hasActionPermission";
 import TopupWalletDialog from "../pop-up/TopupWalletDialog";
 
-function WalletHeader({ walletBalance, setRefreshTable }) {
+function WalletHeader({ t, walletBalance, setRefreshTable }) {
   const [showTopup, setShowTopup] = useState(false)
   const allPermissions = useSelector(({ auth }) => auth.permissions);
 
@@ -20,12 +20,12 @@ function WalletHeader({ walletBalance, setRefreshTable }) {
           delay={300}
           className="text-24 md:text-32 font-extrabold tracking-tight"
         >
-          Wallet History
+          {t("WALLETHISTORY")}
         </Typography>
 
         <div className="flex items-center gap-10 mt-5">
           <Typography className="font-semibold">
-            Current Balance:
+            {t("CURRENTBALANCE")}:
             <span className="ml-2"> ₹ {walletBalance || 0}</span>
           </Typography>
         </div>
@@ -43,7 +43,7 @@ function WalletHeader({ walletBalance, setRefreshTable }) {
               color="secondary"
               onClick={() => setShowTopup(true)}
             >
-              Wallet Topup
+              {t("WALLETTOPUP")}
             </Button>
           </motion.div>
         </div>
@@ -51,6 +51,7 @@ function WalletHeader({ walletBalance, setRefreshTable }) {
 
       {showTopup && (
         <TopupWalletDialog
+          t={t}
           show={showTopup}
           setShow={setShowTopup}
           setRefreshTable={setRefreshTable}

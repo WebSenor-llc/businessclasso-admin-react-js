@@ -5,7 +5,7 @@ import React, { useState } from "react"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import apiService from "src/app/services/apiService/apiService"
 
-function UpdatePayoutRequest({ modalData, show, setShow, setRefresh }) {
+function UpdatePayoutRequest({ t, modalData, show, setShow, setRefresh }) {
     const [reason, setReason] = useState('')
     const [loading, setloading] = useState(false)
 
@@ -38,12 +38,12 @@ function UpdatePayoutRequest({ modalData, show, setShow, setRefresh }) {
                 <div>
                     {modalData?.modalType == "Accept" && (
                         <Typography className="font-semibold">
-                            Are you sure you want to Accept this payout request?
+                           {t("ACCEPTMSG")}
                         </Typography>
                     )}
                     {modalData?.modalType == "Reject" && (
                         <TextField
-                            label="Please Enter Rejection Reason"
+                            label={t("ENTERREJECTIONREASON")}
                             multiline
                             minRows={4}
                             className="w-full"
@@ -59,7 +59,7 @@ function UpdatePayoutRequest({ modalData, show, setShow, setRefresh }) {
                         size="small"
                         onClick={() => setShow(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         size="small"
@@ -68,7 +68,7 @@ function UpdatePayoutRequest({ modalData, show, setShow, setRefresh }) {
                         disabled={Boolean(loading) || (modalData?.modalType == "Reject" && !reason)}
                         onClick={handleUpdatePayout}
                     >
-                        {loading ? "Please wait" : "Yes"}
+                        {loading ? t("PLEASEWAIT") : t("YES")}
                     </Button>
                 </React.Fragment>
             }

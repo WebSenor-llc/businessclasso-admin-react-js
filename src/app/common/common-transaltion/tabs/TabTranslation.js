@@ -20,6 +20,9 @@ const TabTranslation = {
         ADVERTISEMENTFILTERS: "Advertisement Filters",
         REPEATADS: "Repeat Ads (Optional)",
         SELECTADDONS: "Select Add Ons (Optional)",
+        ACCEPTED: "Accepted",
+        PENDING: "Pending",
+        REJECTED: "Rejected",
     },
 
     hi: {
@@ -42,6 +45,9 @@ const TabTranslation = {
         ADVERTISEMENTFILTERS: "ADVERTISEMENTFILTERS",
         REPEATADS: "REPEATADS",
         SELECTADDONS: "SELECTADDONS",
+        ACCEPTED: "ACCEPTED",
+        PENDING: "PENDING",
+        REJECTED: "REJECTED",
     }
 }
 

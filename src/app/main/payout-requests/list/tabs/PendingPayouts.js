@@ -50,7 +50,7 @@ const cols = [
     },
 ]
 
-function PendingPayouts() {
+function PendingPayouts({ t }) {
     const [tableData, setTableData] = useState(null);
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
@@ -89,7 +89,7 @@ function PendingPayouts() {
                             variant="contained"
                             onGetProps={handleAccept}
                         >
-                            Accept
+                            {t("ACCEPT")}
                         </Button>
                     ) : ""
                 }
@@ -100,7 +100,7 @@ function PendingPayouts() {
                                 size="small"
                                 onGetProps={handleReject}
                             >
-                                Reject
+                                {t("REJECT")}
                             </Button>
                         </React.Fragment>
                     ) : ""
@@ -108,6 +108,7 @@ function PendingPayouts() {
             />
 
             <UpdatePayoutRequest
+                t={t}
                 show={showModal}
                 setShow={setShowModal}
                 modalData={modalData}

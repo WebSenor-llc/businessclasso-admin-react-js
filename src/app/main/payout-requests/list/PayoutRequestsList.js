@@ -6,8 +6,10 @@ import React, { useState } from "react";
 import PendingPayouts from "./tabs/PendingPayouts";
 import AcceptedPayouts from "./tabs/AcceptedPayouts";
 import RejectedPayouts from "./tabs/RejectedPayouts";
+import { useTranslation } from "react-i18next";
 
 function PayoutRequestsList() {
+    const { t } = useTranslation("payout")
     const navigate = useNavigate();
     const [tabValue, setTabValue] = useState(0)
 
@@ -24,7 +26,7 @@ function PayoutRequestsList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Payout Requests"}
+                    title={t("PAYOUTREQUESTS")}
                     navigateBack={() => navigate(-1)}
                 />
             }
@@ -39,21 +41,21 @@ function PayoutRequestsList() {
                         scrollButtons="auto"
                         classes={{ root: "w-full h-64 border-b-1" }}
                     >
-                        <Tab className="h-64" label="Accepted" />
-                        <Tab className="h-64" label="Pending" />
-                        <Tab className="h-64" label="Rejected" />
+                        <Tab className="h-64" label={t("ACCEPTED")} />
+                        <Tab className="h-64" label={t("PENDING")} />
+                        <Tab className="h-64" label={t("REJECTED")} />
                     </Tabs>
 
                     {tabValue == 0 && (
-                        <AcceptedPayouts />
+                        <AcceptedPayouts t={t} />
                     )}
 
                     {tabValue == 1 && (
-                        <PendingPayouts />
+                        <PendingPayouts t={t} />
                     )}
 
                     {tabValue == 2 && (
-                        <RejectedPayouts />
+                        <RejectedPayouts t={t} />
                     )}
                 </div>
             }

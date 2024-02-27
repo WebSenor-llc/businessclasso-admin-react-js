@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import apiService from "src/app/services/apiService/apiService"
 import WalletDashboard from "../dashboard/WalletDashboard"
 import WalletHeader from "../header/WalletHeader"
+import { useTranslation } from "react-i18next"
 
 const cols = [
     {
@@ -51,6 +52,7 @@ const cols = [
 ]
 
 function WalletHistory() {
+    const { t } = useTranslation("wallet")
     const [tableData, setTableData] = useState(null)
     const [permission, setPermission] = useState(false)
     const [refreshTable, setRefreshTable] = useState(false)
@@ -61,21 +63,21 @@ function WalletHistory() {
 
     const getAnalyticsData = () => {
         setLoading(true);
-        apiService.getWalletStaticalData(user?.data?.selected_store?.id).then((res)=>{
+        apiService.getWalletStaticalData(user?.data?.selected_store?.id).then((res) => {
             setAnalytics(res?.data);
         })
-        .catch((err)=>{
-            console.log(err);
-        })
-        .finally(()=>{
-            setLoading(false);
-        })
+            .catch((err) => {
+                console.log(err);
+            })
+            .finally(() => {
+                setLoading(false);
+            })
     }
 
     const walletBalance = () => {
-        apiService.getWalletBalance(user?.data?.selected_store?.id).then((res)=>{
+        apiService.getWalletBalance(user?.data?.selected_store?.id).then((res) => {
             setWallet_Balance(res?.data);
-        }).catch((err)=>{
+        }).catch((err) => {
             console.log(err);
         })
     }
@@ -108,7 +110,7 @@ function WalletHistory() {
                 contentCard: "overflow-hidden",
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
-            header={<WalletHeader walletBalance={wallet_Balance} setRefreshTable={setRefreshTable} />}
+            header={<WalletHeader t={t} walletBalance={wallet_Balance} setRefreshTable={setRefreshTable} />}
             content={
                 <div>
                     <WalletDashboard

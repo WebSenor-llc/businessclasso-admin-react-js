@@ -32,7 +32,7 @@ function TopupWalletDialog(props) {
     const { user } = store.getState()
     const [Razorpay] = useRazorpay()
     const [loading, setLoading] = useState(false)
-    const { show, setShow, setRefreshTable } = props
+    const { t, show, setShow, setRefreshTable } = props
     const [isOtpVerified, setIsOtpVerified] = useState(false)
     const [paymentMethods, setPaymentMethods] = useState([])
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('')
@@ -103,11 +103,10 @@ function TopupWalletDialog(props) {
             key: razorpaykey,
             amount: amount * 100,
             currency: user?.data?.selected_store?.currency_data?.code,
-            name: 'Wallet Topup',
+            name: t('WALLETTOPUP'),
             order_id: params?.payment_gateway_order_id,
             handler: function (response) {
-                store.dispatch(showMessage({ message: "Payment successfully!", variant: 'success' }))
-                // handleOrderComplete(params?.paymentable_id)
+                store.dispatch(showMessage({ message: t("PAYMENTSUCCESS"), variant: 'success' }))
                 store.dispatch(setShowPaymentMessageModal(true))
                 store.dispatch(setPaymentMessageData({ order_status: "Success", tracking_id: response?.razorpay_order_id }))
                 setRefreshTable(true)
@@ -129,7 +128,7 @@ function TopupWalletDialog(props) {
             console.log('Razorpay failed -> ', response)
             store.dispatch(setShowPaymentMessageModal(true))
             store.dispatch(setPaymentMessageData({ order_status: "Failure", tracking_id: response?.razorpay_order_id }))
-            store.dispatch(showMessage({ message: "Something went wrong!", variant: 'error' }))
+            store.dispatch(showMessage({ message: t("SOMETHINGWENTWRONG"), variant: 'error' }))
             setLoading(false)
         })
         rzp1.open()
@@ -182,7 +181,7 @@ function TopupWalletDialog(props) {
                 apiService.resendOTP(_sendOTP).then(sendOTPres => {
                     if (sendOTPres?.status == 200) {
                         setValue("isOTPSent", true)
-                        store.dispatch(showMessage({ message: "OTP has been sent on your mobile.", variant: 'success' }))
+                        store.dispatch(showMessage({ message: t("OTPSENTONPHONE"), variant: 'success' }))
                     }
                 }).catch(error => console.log(error)).finally(() => setLoading(false))
             } else {
@@ -193,8 +192,6 @@ function TopupWalletDialog(props) {
                     if (res) {
                         setIsOtpVerified(true)
                         setLoading(false)
-                        // handleCreateOrder(data)
-                        // handleWalletTopUp(data)
                     }
                 }).catch(error => {
                     console.log(error)
@@ -219,17 +216,17 @@ function TopupWalletDialog(props) {
         <CommonActionModal
             open={show}
             handleClose={() => setShow(false)}
-            title={"Wallet Topup"}
+            title={t("WALLETTOPUP")}
             content={
                 <div className="min-w-[50%] min-h-[40%]">
-                    <Typography className="text-gray-700">Current Balance</Typography>
+                    <Typography className="text-gray-700">{t("CURRENTBALANCE")}</Typography>
                     <Typography className="mb-20 font-semibold text-32">
                         {user?.data?.selected_store?.currency_data?.symbol}{user?.wallet_balance}
                     </Typography>
 
                     {!watch("isOTPSent") && (
                         <>
-                            <Typography className="text-gray-800 font-semibold">Instant</Typography>
+                            <Typography className="text-gray-800 font-semibold">{t("INSTANT")}</Typography>
                             <div className="flex flex-wrap gap-20 mt-10">
                                 {amounts?.map((item, index) => (
                                     <div
@@ -252,7 +249,7 @@ function TopupWalletDialog(props) {
                             render={({ field }) => (
                                 <TextField
                                     {...field}
-                                    label="Enter Amount"
+                                    label={t("ENTERAMOUNT")}
                                     autoFocus
                                     type="number"
                                     variant="outlined"
@@ -281,7 +278,7 @@ function TopupWalletDialog(props) {
                                         render={({ field }) => (
                                             <TextField
                                                 {...field}
-                                                label="Enter otp"
+                                                label={t("ENTEROTP")}
                                                 autoFocus
                                                 type="number"
                                                 variant="outlined"
@@ -298,7 +295,7 @@ function TopupWalletDialog(props) {
 
                         {isOtpVerified && (
                             <div className="font-medium mt-14 text-center">
-                                <div>Choose Payment Method</div>
+                                <div>{t("CHOOSEPAYMENT")}</div>
                                 <div className="mt-4 grid gap-10 max-w-[70%] my-4 mx-auto">
                                     <FormControl>
                                         {paymentMethods?.map((item, index) => {
@@ -331,7 +328,7 @@ function TopupWalletDialog(props) {
                         disabled={loading ? true : false}
                         onClick={() => setShow(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         variant="contained"
@@ -340,7 +337,7 @@ function TopupWalletDialog(props) {
                         disabled={!!loading || !watch("amount") || (isOtpVerified && !selectedPaymentMethod)}
                         onClick={handleSubmit(onSubmit)}
                     >
-                        {loading ? "Please wait" : !isOtpVerified ? "Submit" : "Pay"}
+                        {loading ? t("PLEASEWAIT") : !isOtpVerified ? t("SUBMIT") : t("PAY")}
                     </Button>
                 </>
             }

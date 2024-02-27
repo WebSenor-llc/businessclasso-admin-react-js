@@ -1,6 +1,5 @@
 import { Paper, Typography } from "@mui/material";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 
 const container = {
     show: {
@@ -16,7 +15,6 @@ const animate = {
 };
 
 function WalletDashboard({ analytics }) {
-    const navigate = useNavigate()
 
     return (
         <div className="w-full p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">

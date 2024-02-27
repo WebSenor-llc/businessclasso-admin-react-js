@@ -1,5 +1,11 @@
 import { authRoles } from "src/app/auth";
 import WalletView from "./list/WalletView";
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+import i18next from "i18next"
+
+i18next.addResourceBundle("en", "wallet", en)
+i18next.addResourceBundle("hi", "wallet", hi)
 
 const WalletConfig = {
     settings: {

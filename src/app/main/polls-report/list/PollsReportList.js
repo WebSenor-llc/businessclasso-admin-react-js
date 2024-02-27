@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader'
 import { Button } from "@mui/material"
+import { useTranslation } from 'react-i18next'
 
 const cols = [
     {
@@ -44,6 +45,7 @@ const cols = [
 ];
 
 function PollsReportList() {
+    const { t } = useTranslation("polls-report")
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -70,16 +72,14 @@ function PollsReportList() {
                     header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
                 }}
                 header={
-                    <React.Fragment>
                         <CommonListHeader
-                            title={"Polls Report"}
+                            title={t("POLLSREPORT")}
                             navigateBack={() => { navigate(-1) }}
                             download={true}
                             downloadData={tableData?.data?.data}
                             columns={["campaign_name", "ads_commission[0]polling_title", "total_polls"]}
                             downloadPdf={true}
                         />
-                    </React.Fragment>
                 }
                 content={
                     loading ? (
@@ -100,7 +100,7 @@ function PollsReportList() {
                                             variant="contained"
                                             onGetProps={pageViewProps}
                                         >
-                                            View
+                                            {t("VIEW")}
                                         </Button>
                                     </React.Fragment>
                                 }
