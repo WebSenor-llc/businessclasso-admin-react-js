@@ -16,6 +16,7 @@ function ViewQuickSellInvoice() {
     const [loading, setloading] = useState(false)
     const { data, products } = location?.state || {}
     const [totalAmount, setTotalAmount] = useState(0)
+    const isSameState = data?.supply_state == user?.data?.selected_store?.state
 
     useEffect(() => {
         if (products?.length) {
@@ -80,6 +81,20 @@ function ViewQuickSellInvoice() {
                                             <TableCell align="center">PRICE</TableCell>
                                             <TableCell align="center">QUANTITY</TableCell>
                                             <TableCell align="center">TAX (%)</TableCell>
+                                            {isSameState ? (
+                                                <React.Fragment>
+                                                    <TableCell align="center">
+                                                        CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                    </TableCell>
+                                                    <TableCell align="center">
+                                                        SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                    </TableCell>
+                                                </React.Fragment>
+                                            ) : (
+                                                <TableCell align="center">
+                                                    IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                </TableCell>
+                                            )}
                                             <TableCell align="center">SUB TOTAL</TableCell>
                                         </TableRow>
                                     </TableHead>
@@ -87,6 +102,8 @@ function ViewQuickSellInvoice() {
                                     <TableBody>
                                         {products?.map((product, index) => {
                                             const taxAmount = (product?.tax_value || 0) * product?.qty
+                                            const cgst = (product?.tax_value || 0) / 2
+                                            const igst = (product?.tax_value || 0)
                                             let subTotal = 0
                                             if (product?.tax_type == 'exclusive') {
                                                 const price = calculateExclusivePrice(parseFloat(product?.price), product?.tax)
@@ -112,6 +129,20 @@ function ViewQuickSellInvoice() {
                                                     <TableCell align="center">
                                                         {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                                     </TableCell>
+                                                    {isSameState ? (
+                                                        <React.Fragment>
+                                                            <TableCell align="center">
+                                                                {(parseFloat(cgst))?.toFixed(3) || 0}
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {(parseFloat(cgst))?.toFixed(3) || 0}
+                                                            </TableCell>
+                                                        </React.Fragment>
+                                                    ) : (
+                                                        <TableCell align="center">
+                                                            {(parseFloat(igst))?.toFixed(3) || 0}
+                                                        </TableCell>
+                                                    )}
                                                     <TableCell align="center">
                                                         <Typography>
                                                             {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
