@@ -133,6 +133,11 @@ function NewQuickSaleForm() {
         } else {
             setValue("full_address", "")
         }
+        if (customer?.state == user?.data?.selected_store?.state) {
+            setValue("isSameState", true)
+        } else {
+            setValue("isSameState", false)
+        }
     }
 
     function getStates() {
