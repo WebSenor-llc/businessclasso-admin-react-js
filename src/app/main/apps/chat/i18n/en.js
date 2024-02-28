@@ -1,5 +1,30 @@
+
 const locale = {
-  
+    SEARCHORSTART: "Search or start new chat",
+    REQUESTEDADSDESIGN: "Requested Ads Design",
+    PRINTINGREQUEST: "Printing Request",
+    SUPPORT: "Support",
+    CHATS: "Chats",
+    SELECTCONVERSATION: "Select a conversation or start a new chat",
+    TODAY: "Today ",
+    YESTERDAY: "Yesterday ",
+    TYPEYOURMESSAGE: "Type your message",
+    SHAREFILE: "Share File",
+    ORDERFORM: "ORDER FORM",
+    ENQUIRYFORM: "ENQUIRY FORM",
+    DELETE: "Delete",
+    SRNO: "Sr No.",
+    PRODUCT: "Product",
+    QUANTITY: "Quantity",
+    DESIGNREJECTEDSUCCESSFULLY: "Design rejected successfully",
+    DESIGNACCEPTEDSUCCESSFULLY: "Design accepted successfully",
+    THISDESIGNHASBEEN: "This design has been",
+    ACCEPTED: " accepted.",
+    REJECTED: " rejected.",
+    REJECT: "Reject",
+    ACCEPT: "Accept",
+    COPYTEXT: "Copy Text",
+    TEXTCOPIED:"Text copied!",
 };
 
 export default locale;

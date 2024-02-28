@@ -32,7 +32,7 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-function MainSidebar() {
+function MainSidebar({ t }) {
   const [loading, setLoading] = useState(false)
   const [searchText, setSearchText] = useState('');
   const { user } = useSelector((state) => state.auth)
@@ -124,7 +124,7 @@ function MainSidebar() {
               </FuseSvgIcon>
 
               <Input
-                placeholder="Search or start new chat"
+                placeholder={t("SEARCHORSTART")}
                 className="flex flex-1 px-8"
                 disableUnderline
                 fullWidth
@@ -163,9 +163,9 @@ function MainSidebar() {
                 scrollButtons="auto"
                 classes={{ root: "w-full h-64 border-b-1" }}
               >
-                <Tab className="h-64" label="Requested Ads Design" />
-                <Tab className="h-64" label="Printing Request" />
-                <Tab className="h-64" label="Support" />
+                <Tab className="h-64" label={t("REQUESTEDADSDESIGN")} />
+                <Tab className="h-64" label={t("PRINTINGREQUEST")} />
+                <Tab className="h-64" label={t("SUPPORT")} />
               </Tabs>
             </motion.div>
             <motion.div
@@ -181,7 +181,7 @@ function MainSidebar() {
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                )) : <FuseNoDataFound title="Chats" />
+                )) : <FuseNoDataFound title={t("CHATS")} />
               )}
               {tabValue == 1 && (
                 filteredPrintRequestList?.length > 0 ? filteredPrintRequestList?.map((contact, index) => (
@@ -190,7 +190,7 @@ function MainSidebar() {
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                )) : <FuseNoDataFound title="Chats" />
+                )) : <FuseNoDataFound title={t("CHATS")} />
               )}
               {tabValue == 1 && (
                 filteredSupportChatList?.length > 0 ? filteredSupportChatList?.map((contact, index) => (
@@ -199,7 +199,7 @@ function MainSidebar() {
                       <ContactListItem chat contact={contact} />
                     </div>
                   </motion.div>
-                )) : <FuseNoDataFound title="Chats" />
+                )) : <FuseNoDataFound title={t("CHATS")} />
               )}
             </motion.div>
           </List>

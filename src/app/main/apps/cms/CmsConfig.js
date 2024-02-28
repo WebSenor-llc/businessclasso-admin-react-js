@@ -1,12 +1,14 @@
 import React from 'react';
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
 import { authRoles } from 'src/app/auth';
 import CMSList from './CMSList';
 import CMSForm from './CMSForm';
-i18next.addResourceBundle('en', 'commission', en);
-i18next.addResourceBundle('tr', 'commission', tr);
+
+i18next.addResourceBundle('en', 'cms', en);
+i18next.addResourceBundle('hi', 'cms', hi);
+
 const CMSConfig = {
   settings: {
     layout: {

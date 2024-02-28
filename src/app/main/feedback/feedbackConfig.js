@@ -1,4 +1,10 @@
 import FeedbackList from "./list/FeedbackList"
+import i18n from "src/i18n"
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "feedback", en)
+i18n.addResourceBundle("hi", "feedback", hi)
 
 const FeedbackConfig = {
     settings: {

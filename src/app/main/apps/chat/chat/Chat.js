@@ -21,6 +21,7 @@ import ChatSpeedDial from './actions/speed-dial/ChatSpeedDial';
 import ImageVideoMessage from './message-type/ImageVideoMessage';
 import OrderFormMessage from './message-type/OrderFormMessage';
 import TextMessage from './message-type/TextMessage';
+import { useTranslation } from 'react-i18next';
 
 const StyledMessageRow = styled('div')(({ theme, contentType, messageType }) => ({
   '&.contact': {
@@ -97,6 +98,7 @@ const StyledMessageRow = styled('div')(({ theme, contentType, messageType }) => 
 }));
 
 function Chat(props) {
+  const { t } = useTranslation("chat")
   const chatRef = useRef(null);
   const routeParams = useParams();
   const contactId = routeParams.id;
@@ -110,7 +112,7 @@ function Chat(props) {
   const [showFileUploadDrawer, setShowFileUploadDrawer] = useState(false)
   const { setMainSidebarOpen, setContactSidebarOpen } = useContext(ChatAppContext);
   const [dayFormatter, setDayFormatter] = useState(new Map());
-  
+
   const getChatData = () => {
     setLoading(true)
     apiService.getChatsById(contactId).then(res => {
@@ -238,11 +240,11 @@ function Chat(props) {
     const messageDate = dayjs(item?.createdAt)
     const currentDate = dayjs()
     if (messageDate.isSame(currentDate, "day")) {
-      date = "Today " + messageDate.format("HH:mm A")
+      date = t("TODAY") + messageDate.format("HH:mm A")
     } else {
       const yesterdayDate = currentDate.subtract(1, 'day');
       if (messageDate.isSame(yesterdayDate, 'day')) {
-        date = "Yesterday " + messageDate.format("HH:mm A")
+        date = t("YESTERDAY") + messageDate.format("HH:mm A")
       } else {
         date = messageDate.format("DD-MM-YYYY HH:mm A")
       }
@@ -328,14 +330,14 @@ function Chat(props) {
                         {dayFormatter.get(getDays(item?.createdAt)) == i && <Typography className='text-center mx-auto text-[12px] font-medium bg-[#d0d0d0] rounded-[6px] py-[10px] px-[30px] my-[10px]'>{getDays(item?.createdAt)}</Typography>}
                         <div className="bubble flex relative items-center justify-center py-12 max-w-full">
                           {(item?.content_type == 'text' && item?.message_type != 'order_form' && item?.message_type != 'enquiry_form') && (
-                            <TextMessage data={item} user={user} />
+                            <TextMessage t={t} data={item} user={user} />
                           )}
 
                           {(item?.content_type == 'image' || item?.content_type == 'video') && (
-                            <ImageVideoMessage data={item} />
+                            <ImageVideoMessage t={t} data={item} />
                           )}
                           {item?.content_type == 'text' && (item?.message_type == 'order_form' || item?.message_type == 'enquiry_form') && (
-                            <OrderFormMessage data={item} user={user} />
+                            <OrderFormMessage t={t} data={item} user={user} />
                           )}
                         </div>
                         <Typography
@@ -367,6 +369,7 @@ function Chat(props) {
           >
             <div className="flex items-center relative">
               <ChatSpeedDial
+                t={t}
                 setShowFileUploadDrawer={setShowFileUploadDrawer}
                 setSelectedFile={setSelectedFile}
               />
@@ -375,7 +378,7 @@ function Chat(props) {
                 autoFocus={false}
                 id="message-input"
                 className="flex-1 flex grow shrink-0 h-44 mx-8 px-16 border-2 rounded-full"
-                placeholder="Type your message"
+                placeholder={t("TYPEYOURMESSAGE")}
                 autoComplete={false}
                 onChange={onInputChange}
                 value={messageText}

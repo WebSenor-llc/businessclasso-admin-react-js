@@ -8,7 +8,7 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { MenuItem, Popover } from "@mui/material"
 import dayjs from "dayjs"
 
-function OrderFormMessage({ data, user }) {
+function OrderFormMessage({ t, data, user }) {
     const [orders, setOrders] = useState([])
     const { userConfig } = store.getState()
     const [anchorEl, setAnchorEl] = useState(null)
@@ -47,19 +47,19 @@ function OrderFormMessage({ data, user }) {
         <div className="group relative">
             <div className="table-responsive bg-white text-black">
                 <Typography className="font-semibold py-10 border-b-1 text-center">
-                    {data?.message_type == 'order_form' ? "ORDER FORM" : "ENQUIRY FORM"}
+                    {data?.message_type == 'order_form' ? t("ORDERFORM") : t("ENQUIRYFORM")}
                 </Typography>
                 <table className="simple">
                     <thead>
                         <tr>
                             <th>
-                                <Typography className="font-semibold">Sr No.</Typography>
+                                <Typography className="font-semibold">{t("SRNO")}</Typography>
                             </th>
                             <th>
-                                <Typography className="font-semibold">Product</Typography>
+                                <Typography className="font-semibold">{t("PRODUCT")}</Typography>
                             </th>
                             <th>
-                                <Typography className="font-semibold">Quantity</Typography>
+                                <Typography className="font-semibold">{t("QUANTITY")}</Typography>
                             </th>
                         </tr>
                     </thead>
@@ -102,7 +102,7 @@ function OrderFormMessage({ data, user }) {
                 }}
             >
                 <div className="p-5">
-                    <MenuItem onClick={handleDeleteChat}> Delete </MenuItem>
+                    <MenuItem onClick={handleDeleteChat}> {t("DELETE")} </MenuItem>
                 </div>
             </Popover>
         </div>

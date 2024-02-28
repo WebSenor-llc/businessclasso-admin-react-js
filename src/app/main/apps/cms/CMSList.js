@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -26,7 +27,7 @@ const cols = [
     sort: false,
     showInFilter: false,
   },
- 
+
   {
     id: "action",
     align: "left",
@@ -38,7 +39,8 @@ const cols = [
   },
 ];
 
-function CMSList(props) {
+function CMSList() {
+  const { t } = useTranslation("cms")
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
@@ -48,7 +50,7 @@ function CMSList(props) {
     navigate("/apps/cms/" + rowData?.id);
   }
 
- 
+
   const checkPermission = (childData) => {
     setPermission(childData);
   };
@@ -58,56 +60,51 @@ function CMSList(props) {
   };
 
   return (
-    <React.Fragment>
-      <FusePageCarded
-        classes={{
-          content: "flex",
-          contentCard: "overflow-hidden",
-          header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-        }}
-        header={
-          <React.Fragment>
-            <CommonListHeader
-              title={"CMS"}
-            //   action={"/apps/cms/form"}
-              navigateBack={() => { navigate(-1) }}
-              checkPermission={checkPermission}
-              visibleButton={false}
-              permission={'customer_user_create'}
-              download={true}
-              downloadData={tableData?.data?.data}
-              columns={["username", "promo_code", "mobile", "created_at","status"]}
-              downloadPdf={false}
-            />
-          </React.Fragment>
-        }
-        content={
-          <ListTable
-            propsFilter={false}
-            cols={cols}
-            isCheckbox={false}
-            sendNotification={false}
-            onGetTableData={onGetTableData}
-            resource={"cms"}
-            editRoleAction={
-              hasActionPermission("admin_customer_update", allPermissions) ? (
-                <Button
-                  size="small"
-                  color="secondary"
-                  variant="contained"
-                  onGetProps={pageEditProps}
-                >
-                  Edit
-                </Button>
-              ) : ""
-            }
-           
-            actionLength={2}
+    <FusePageCarded
+      classes={{
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+      }}
+      header={
+          <CommonListHeader
+            title={t("CMS")}
+            navigateBack={() => { navigate(-1) }}
+            checkPermission={checkPermission}
+            visibleButton={false}
+            permission={'customer_user_create'}
+            download={true}
+            downloadData={tableData?.data?.data}
+            columns={["username", "promo_code", "mobile", "created_at", "status"]}
+            downloadPdf={false}
           />
-        }
-        innerScroll
-      />
-    </React.Fragment>
+      }
+      content={
+        <ListTable
+          propsFilter={false}
+          cols={cols}
+          isCheckbox={false}
+          sendNotification={false}
+          onGetTableData={onGetTableData}
+          resource={"cms"}
+          editRoleAction={
+            hasActionPermission("admin_customer_update", allPermissions) ? (
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={pageEditProps}
+              >
+                {t("EDIT")}
+              </Button>
+            ) : ""
+          }
+
+          actionLength={2}
+        />
+      }
+      innerScroll
+    />
   );
 }
 

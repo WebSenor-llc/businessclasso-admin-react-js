@@ -9,6 +9,7 @@ import MainSidebar from './sidebars/main/MainSidebar';
 import ContactSidebar from './sidebars/contact/ContactSidebar';
 import reducer from './store';
 import UserSidebar from './sidebars/user/UserSidebar';
+import { useTranslation } from 'react-i18next';
 
 const drawerWidth = 400;
 
@@ -34,7 +35,8 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
   },
 }));
 
-function ChatApp(props) {
+function ChatApp() {
+  const { t } = useTranslation("chat")
   const isMobile = useThemeMediaQuery((theme) => theme.breakpoints.down('lg'));
   const [mainSidebarOpen, setMainSidebarOpen] = useState(!isMobile);
   const [contactSidebarOpen, setContactSidebarOpen] = useState(false);
@@ -57,7 +59,7 @@ function ChatApp(props) {
     >
       <Root
         content={<Outlet />}
-        leftSidebarContent={<MainSidebar />}
+        leftSidebarContent={<MainSidebar t={t} />}
         leftSidebarOpen={mainSidebarOpen}
         leftSidebarOnClose={() => {
           setMainSidebarOpen(false);

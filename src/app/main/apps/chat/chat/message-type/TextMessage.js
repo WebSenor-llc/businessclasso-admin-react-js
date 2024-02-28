@@ -6,7 +6,7 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import apiService from "src/app/services/apiService/apiService";
 
-function TextMessage({ data, user }) {
+function TextMessage({ t, data, user }) {
     const [anchorEl, setAnchorEl] = useState(null)
     const openMenu = Boolean(anchorEl);
     const popoverId = openMenu ? 'simple-popover' : undefined;
@@ -18,7 +18,7 @@ function TextMessage({ data, user }) {
     function handleCopyText() {
         navigator.clipboard.writeText(data?.message)
         setAnchorEl(null)
-        store.dispatch(showMessage({ message: "Text copied!" }))
+        store.dispatch(showMessage({ message: t("TEXTCOPIED") }))
     }
 
     function handleDeleteChat() {
@@ -54,8 +54,8 @@ function TextMessage({ data, user }) {
                 }}
             >
                 <div className="p-5">
-                    <MenuItem onClick={handleDeleteChat}> Delete </MenuItem>
-                    <MenuItem onClick={handleCopyText}> Copy Text </MenuItem>
+                    <MenuItem onClick={handleDeleteChat}> {t('DELETE')} </MenuItem>
+                    <MenuItem onClick={handleCopyText}> {t("COPYTEXT")} </MenuItem>
                 </div>
             </Popover>
         </div>

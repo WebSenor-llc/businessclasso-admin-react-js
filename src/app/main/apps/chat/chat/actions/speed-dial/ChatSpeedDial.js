@@ -4,7 +4,7 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 
 function ChatSpeedDial(props) {
     const [menu, setMenu] = useState(null);
-    const { setSelectedFile, setShowFileUploadDrawer } = props
+    const { t, setSelectedFile, setShowFileUploadDrawer } = props
 
     const MenuClick = (event) => {
         setMenu(event.currentTarget);
@@ -60,7 +60,7 @@ function ChatSpeedDial(props) {
                                 heroicons-outline:paper-clip
                             </FuseSvgIcon>
                         </ListItemIcon>
-                        <ListItemText primary={'Share File'} />
+                        <ListItemText primary={t('SHAREFILE')} />
                     </MenuItem>
                 </label>
             </Popover>

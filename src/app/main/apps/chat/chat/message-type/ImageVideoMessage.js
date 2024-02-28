@@ -12,7 +12,7 @@ const imageExtensions = ['JPEG', 'JPG', 'PNG', 'GIF', 'SVG', 'ICON', '']
 const videoExtensions = ['WMV', 'AVI', 'AVCHD', 'FLV', 'MKV', 'MP4']
 const docExtensions = ['PDF', 'DOC', 'ZIP', 'CVS', 'TEXT', 'TXT', 'XLS', 'XLSX', 'XLSM']
 
-function ImageVideoMessage({ data, user, fetchChatData }) {
+function ImageVideoMessage({ t, data, user, fetchChatData }) {
     const [video, setVideo] = useState('')
     const [image, setImage] = useState('')
     const [docFile, setDocFile] = useState('')
@@ -47,8 +47,8 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
                     showMessage({
                         message:
                             type == 'Design_Rejected' ?
-                                "Design rejected successfully" :
-                                "Design accepted successfully",
+                                t("DESIGNREJECTEDSUCCESSFULLY") :
+                                t("DESIGNACCEPTEDSUCCESSFULLY"),
                         variant: 'success'
                     })
                 )
@@ -145,9 +145,9 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
             {(data?.item_data?.status == 'Design_Accept' ||
                 data?.item_data?.status == 'Design_Rejected') && (
                     <Typography className="mt-5 italic text-gray-600 font-semibold">
-                        This design has been
+                        {t("THISDESIGNHASBEEN")}
                         {data?.item_data?.status == 'Design_Accept' ?
-                            " accepted." : " rejected."}
+                            t("ACCEPTED") : t("REJECTED")}
                     </Typography>
                 )}
 
@@ -159,15 +159,15 @@ function ImageVideoMessage({ data, user, fetchChatData }) {
                             onClick={() => handleUpdateAdRequest(data?.item_data, "Design_Rejected")}
                             disabled={loading ? true : false}
                         >
-                            Reject
+                            {t("REJECT")}
                         </Button>
                         <Button
                             className="whitespace-nowrap primary-color mt-8 mb-16 font-semibold"
-                            
+
                             disabled={loading ? true : false}
                             onClick={() => handleUpdateAdRequest(data?.item_data, "Design_Accept")}
                         >
-                            Accept
+                            {t("ACCEPT")}
                         </Button>
                     </div>
                 )}

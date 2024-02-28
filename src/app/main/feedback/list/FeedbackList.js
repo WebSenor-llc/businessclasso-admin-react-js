@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -42,6 +43,7 @@ const cols = [
 ]
 
 function FeedbackList() {
+    const { t } = useTranslation("feedback")
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
@@ -64,7 +66,7 @@ function FeedbackList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Feedback"}
+                    title={t("FEEDBACK")}
                     navigateBack={() => navigate(-1)}
                     download={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
                     downloadData={tableData?.data?.data}
