@@ -1,5 +1,9 @@
-import { Page, Document, Image, StyleSheet, View, } from "@react-pdf/renderer"
+import { Page, Document, Image, StyleSheet, View, Text, Font } from "@react-pdf/renderer"
 import TempBackground from "./images/temp-background.png"
+import Arial from "./images/Arial.ttf"
+import QRIMG from "./images/qr.png"
+
+Font.register({ family: 'Arial', src: Arial, });
 
 const styles = StyleSheet.create({
     page: {
@@ -29,6 +33,15 @@ const styles = StyleSheet.create({
         height: 2 * 72,
         width: 2 * 72,
     },
+    QRID: {
+        position: 'absolute',
+        top: '77%',
+        left: '20%',
+        fontSize: 10,
+        fontWeight: 800,
+        marginTop: '5px',
+        fontFamily: 'Arial',
+    }
 });
 
 function NewQRTemplate({ selectedQr }) {
@@ -42,6 +55,9 @@ function NewQRTemplate({ selectedQr }) {
                             <View key={index} style={styles.template}>
                                 <Image src={TempBackground} style={styles.backgroundImage} />
                                 <Image src={qr_src} style={styles.QRImg} />
+                                <Text style={styles.QRID}>
+                                    {item?.id}
+                                </Text>
                             </View>
                         )
                     })}

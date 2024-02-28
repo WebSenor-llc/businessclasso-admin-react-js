@@ -3,9 +3,10 @@ import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { PDFViewer } from '@react-pdf/renderer';
+import NewQRTemplate from "./NewQRTemplate";
 
 const cols = [
     {
@@ -89,7 +90,7 @@ function EmptyQRList() {
             content={
                 <>
                     {/* <PDFViewer style={{ height: '100%', width: '100%' }}>
-                        <GenerateQR selectedQr={[12, 123]} />
+                        <NewQRTemplate selectedQr={[{ id: 13213 }]} />
                     </PDFViewer> */}
                     <ListTable
                         isQR={true}
