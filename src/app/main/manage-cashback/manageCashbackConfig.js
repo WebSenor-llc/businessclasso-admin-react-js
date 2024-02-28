@@ -1,13 +1,14 @@
 import { authRoles } from "src/app/auth";
 import ManageCashback from "./ManageCashback";
-
 const { default: ManageCashbackForm } = require("./form/ManageCashbackForm");
 const { default: ManageCashbackList } = require("./list/ManageCashbackList");
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
+
 i18next.addResourceBundle('en', 'manage-cashback', en);
-i18next.addResourceBundle('tr', 'manage-cashback', tr);
+i18next.addResourceBundle('hi', 'manage-cashback', hi);
+
 const ManageCashbackConfig = {
     settings: {
         layout: {

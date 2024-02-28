@@ -1,7 +1,5 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Create } from "@mui/icons-material"
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide, TextField, Tooltip, Typography } from "@mui/material"
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Slide, TextField, Typography } from "@mui/material"
 import ListTable from "app/shared-components/table/ListTable"
 import React, { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
@@ -11,6 +9,7 @@ import Formsy from "formsy-react";
 import apiService from "src/app/services/apiService/apiService";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next"
 
 const cols = [
     {
@@ -55,11 +54,13 @@ const cols = [
         showInFilter: false,
     },
 ]
+
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
 });
 
 function SubCategoryList() {
+    const { t } = useTranslation("meta-category")
     const navigate = useNavigate()
     const { id, type } = useParams()
     const [tableData, setTableData] = useState(null);
@@ -110,11 +111,11 @@ function SubCategoryList() {
         )
     }
 
-
     const handleClose = () => {
         setExcel({ link: "", file: "" })
         setOpenModal(false);
     }
+
     const handleFileUpload = () => {
         const _form = new FormData();
         _form.append('file', excel?.file);
@@ -141,14 +142,14 @@ function SubCategoryList() {
             >
                 <DialogTitle className='primary-color  text-white'>
                     <Typography variant="subtitle1">
-                        {"Upload Meta Category"}
+                        {t("UPLOADMETACATEGORY")}
                     </Typography>
                 </DialogTitle>
                 <DialogContent className="my-24">
                     <DialogContentText id="alert-dialog-slide-description" className="flex justify-center">
                         <Formsy>
                             <FuseUpload
-                                label="Upload Meta Category"
+                                label={t("UPLOADMETACATEGORY")}
                                 inputType='doc'
                                 name='upload_excel'
                                 removeImg={(e, file, name) => { setExcel({ link: '', file: '' }); }}
@@ -160,8 +161,12 @@ function SubCategoryList() {
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose} className="rounded bg-grey-300">Cancel</Button>
-                    <Button onClick={handleFileUpload} className='primary-color  text-white rounded'>Upload</Button>
+                    <Button onClick={handleClose} className="rounded bg-grey-300">
+                        {t("CANCEL")}
+                    </Button>
+                    <Button onClick={handleFileUpload} className='primary-color  text-white rounded'>
+                        {t("UPLOAD")}
+                    </Button>
                 </DialogActions>
             </Dialog>
 
@@ -193,7 +198,7 @@ function SubCategoryList() {
                     <div className="px-6">
                         <div className="flex items-center gap-10 p-10 justify-center">
                             <TextField
-                                label="Search here"
+                                label={t("SEARCHHERE")}
                                 type="text"
                                 variant="outlined"
                                 className="w-full"
@@ -221,7 +226,7 @@ function SubCategoryList() {
                                         variant="contained"
                                         onGetProps={pageEditProps}
                                     >
-                                        Edit
+                                        {t("EDIT")}
                                     </Button>
                                 ) : ""
                             }
@@ -233,7 +238,7 @@ function SubCategoryList() {
                                         variant="contained"
                                         onGetProps={pageViewProps}
                                     >
-                                        View
+                                        {t("VIEW")}
                                     </Button>
                                 </React.Fragment>
                             }

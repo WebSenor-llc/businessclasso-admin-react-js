@@ -2,11 +2,10 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import GenerateQR from "./GenerateQR";
-import { PDFViewer } from "@react-pdf/renderer"
 
 const cols = [
     {
@@ -45,10 +44,10 @@ const cols = [
 ];
 
 function EmptyQRList() {
+    const { t } = useTranslation("empty-qr")
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
         navigate("/apps/create-empty-qr/form/" + rowData?.id);
@@ -75,7 +74,7 @@ function EmptyQRList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Empty QR List"}
+                    title={t("EMPTYQRLIST")}
                     action={"/apps/create-empty-qr/form"}
                     navigateBack={() => { navigate(-1) }}
                     checkPermission={checkPermission}
@@ -108,7 +107,7 @@ function EmptyQRList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         }
                         downloadQr={downloadQR}

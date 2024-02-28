@@ -39,8 +39,8 @@ const cols = [
 ];
 
 function ManageConfigList() {
-  const navigate = useNavigate();
   const { t } = useTranslation("manageconfig");
+  const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
   const [modalData, setModalData] = useState(null);
@@ -101,7 +101,7 @@ function ManageConfigList() {
                   variant="contained"
                   onGetProps={pageEditProps}
                 >
-                  Edit
+                  {t("EDIT")}
                 </Button>
               ) : (
                 ""
@@ -115,9 +115,10 @@ function ManageConfigList() {
         <CommonActionModal
           open={showModal}
           handleClose={() => setShowModal(false)}
-          title="Update Config"
+          title={t("UPDATECONFIG")}
           content={
             <UpdateConfig
+              t={t}
               data={modalData}
               setShow={setShowModal}
               setRefresh={setRefreshTable}

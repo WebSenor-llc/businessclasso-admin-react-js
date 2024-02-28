@@ -9,6 +9,7 @@ import apiService from "src/app/services/apiService/apiService";
 import hasActionPermission from "src/utils/hasActionPermission";
 import FuseUpload from "@fuse/core/formsy/FuseUpload";
 import Formsy from "formsy-react";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -56,9 +57,10 @@ const cols = [
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
-  });
+});
 
 function GrandChildList() {
+    const { t } = useTranslation("meta-category")
     const navigate = useNavigate()
     const { parent_id, type, child_name, child_id } = useParams()
     const [tableData, setTableData] = useState(null);
@@ -124,14 +126,14 @@ function GrandChildList() {
             >
                 <DialogTitle className='primary-color  text-white'>
                     <Typography variant="subtitle1">
-                        {"Upload Meta Category"}
+                        {t("UPLOADMETACATEGORY")}
                     </Typography>
                 </DialogTitle>
                 <DialogContent className="my-24">
                     <DialogContentText id="alert-dialog-slide-description" className="flex justify-center">
                         <Formsy>
                             <FuseUpload
-                                label="Upload Meta Category"
+                                label={t("UPLOADMETACATEGORY")}
                                 inputType='doc'
                                 name='upload_excel'
                                 removeImg={(e, file, name) => { setExcel({ link: '', file: '' }); }}
@@ -143,10 +145,15 @@ function GrandChildList() {
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose} className="rounded bg-grey-300">Cancel</Button>
-                    <Button onClick={handleFileUpload} className='primary-color  text-white rounded'>Upload</Button>
+                    <Button onClick={handleClose} className="rounded bg-grey-300">
+                        {t("CANCEL")}
+                    </Button>
+                    <Button onClick={handleFileUpload} className='primary-color  text-white rounded'>
+                        {t("UPLOAD")}
+                    </Button>
                 </DialogActions>
             </Dialog>
+
             <FusePageCarded
                 classes={{
                     content: "flex",
@@ -174,7 +181,7 @@ function GrandChildList() {
                     <div className="px-6">
                         <div className="flex items-center gap-10 p-10 justify-center">
                             <TextField
-                                label="Search here"
+                                label={t("SEARCHHERE")}
                                 type="text"
                                 variant="outlined"
                                 className="w-full"
@@ -202,7 +209,7 @@ function GrandChildList() {
                                         variant="contained"
                                         onGetProps={pageEditProps}
                                     >
-                                        Edit
+                                        {t("EDIT")}
                                     </Button>
                                 ) : ""
                             }

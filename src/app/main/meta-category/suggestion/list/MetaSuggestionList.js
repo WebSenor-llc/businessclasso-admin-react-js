@@ -1,6 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -32,6 +33,7 @@ const cols = [
 ]
 
 function MetaSuggestionList() {
+    const { t }= useTranslation("meta-category")
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -53,7 +55,7 @@ function MetaSuggestionList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Meta Category Suggestions"}
+                    title={t("METACATEGORYSUGGESTIONS")}
                     action={"/apps/meta-category/form"}
                     metaCategoryForm
                     navigateBack={()=>{navigate(-1)}}

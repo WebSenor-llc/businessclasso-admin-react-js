@@ -11,7 +11,7 @@ const schema = yup.object().shape({
     value: yup.string().required("Value is required.")
 })
 
-function UpdateConfig({ setShow, data, setRefresh }) {
+function UpdateConfig({ t, setShow, data, setRefresh }) {
     const [loading, setLoading] = useState(false)
     const { handleSubmit, control, setValue, formState: { errors } } =
         useForm({ mode: 'onChange', resolver: yupResolver(schema) })
@@ -48,7 +48,7 @@ function UpdateConfig({ setShow, data, setRefresh }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Attribute Key"
+                            label={t("ATTRIBUTEKEY")}
                             variant="outlined"
                             disabled
                         />
@@ -61,7 +61,7 @@ function UpdateConfig({ setShow, data, setRefresh }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label="Attribute Value"
+                            label={t("ATTRIBUTEVALUE")}
                             variant="outlined"
                             error={Boolean(errors?.value)}
                             helperText={errors?.value?.message}
@@ -75,7 +75,7 @@ function UpdateConfig({ setShow, data, setRefresh }) {
                     variant="contained"
                     onClick={() => setShow(false)}
                 >
-                    Cancel
+                    {t("CANCEL")}
                 </Button>
                 <Button
                     color="secondary"
@@ -83,7 +83,7 @@ function UpdateConfig({ setShow, data, setRefresh }) {
                     type="submit"
                     disabled={Boolean(loading)}
                 >
-                    Update
+                    {t("UPDATE")}
                 </Button>
             </div>
         </form >

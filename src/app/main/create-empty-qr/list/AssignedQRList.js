@@ -6,16 +6,17 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import SelfRegistered from "./tabs/SelfRegistered";
 import ThroughPromoter from "./tabs/ThroughPromoter";
+import { useTranslation } from "react-i18next";
 
 const self_registered_col = ["id", "image_src", "store.business_name", "created_at"]
 const through_promoter_col = ["id", "image_src", "promoter.name", "store.business_name", "created_at"]
 
 function AssignedQRList() {
+    const { t } = useTranslation("empty-qr")
     const navigate = useNavigate();
     const [tabValue, setTabValue] = useState(0)
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function handleChangeTab(event, value) {
         setTabValue(value);
@@ -34,7 +35,7 @@ function AssignedQRList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Assigned QR List"}
+                    title={t("ASSIGNEDQRLIST")}
                     action={"/apps/create-empty-qr/form"}
                     navigateBack={() => { navigate(-1) }}
                     checkPermission={checkPermission}
@@ -57,8 +58,8 @@ function AssignedQRList() {
                         scrollButtons="auto"
                         classes={{ root: "w-full h-64 border-b-1" }}
                     >
-                        <Tab className="h-64" label="Self Registered" />
-                        <Tab className="h-64" label="Through Promoter" />
+                        <Tab className="h-64" label={t("SELFREGISTERED")} />
+                        <Tab className="h-64" label={t("THROUGHPROMOTER")} />
                     </Tabs>
 
                     {tabValue == 0 && (

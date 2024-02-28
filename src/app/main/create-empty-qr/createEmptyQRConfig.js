@@ -1,12 +1,14 @@
 import EmptyQRForm from "./form/EmptyQRForm"
 import EmptyQRList from "./list/EmptyQRList"
 import en from './i18n/en';
-import tr from './i18n/tr';
+import hi from './i18n/hi';
 import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
 import AssignedQRList from "./list/AssignedQRList";
-i18next.addResourceBundle('en', 'create-empty-qr', en);
-i18next.addResourceBundle('tr', 'create-empty-qr', tr);
+
+i18next.addResourceBundle('en', 'empty-qr', en);
+i18next.addResourceBundle('hi', 'empty-qr', hi);
+
 const CreateEmptyQRConfig = {
     settings: {
         layout: {

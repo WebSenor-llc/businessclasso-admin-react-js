@@ -1,0 +1,12 @@
+
+const locale = {
+    MANAGECONFIG: "MANAGECONFIG",
+    EDIT: "EDIT",
+    UPDATECONFIG: "UPDATECONFIG",
+    ATTRIBUTEKEY: "ATTRIBUTEKEY",
+    ATTRIBUTEVALUE: "ATTRIBUTEVALUE",
+    CANCEL: "CANCEL",
+    UPDATE: "UPDATE",
+}
+
+export default locale
