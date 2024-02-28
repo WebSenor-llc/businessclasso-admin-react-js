@@ -13,6 +13,7 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
 import { saveAs } from 'file-saver';
+import { useTranslation } from "react-i18next";
 const schema = yup.object().shape({
     /* agent: yup.object({
         id: yup.string().required("Agent is required."),
@@ -25,6 +26,7 @@ const schema = yup.object().shape({
 })
 
 function EmptyQRForm() {
+    const { t } = useTranslation("empty-qr")
     const { id } = useParams();
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
@@ -118,7 +120,7 @@ function EmptyQRForm() {
                                     control={control}
                                     render={({ field: { onChange, value } }) => (
                                         <DropdownPagination
-                                            label={"Promoter(optional)"}
+                                            label={t("PROMOTER")}
                                             onChange={(event, item) => {
                                                 onChange(item);
                                             }}
@@ -146,7 +148,7 @@ function EmptyQRForm() {
                                                 },
                                                 onKeyPress: handleKeyPress,
                                               }}
-                                            label="Number of QR"
+                                            label={t("NOOFQR")}
                                             error={errors?.total_qr?.message || ""}
                                             helperText={errors?.total_qr?.message || ""}
                                         />

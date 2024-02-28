@@ -1,8 +1,16 @@
 import FuseAnimate from "@fuse/core/FuseAnimate/FuseAnimate";
 import { Typography, Icon, useTheme, Button } from "@mui/material";
 import { Link } from "react-router-dom";
+import i18n from "src/i18n";
+import en from "../i18n/en"
+import hi from "../i18n/hi"
+import { useTranslation } from "react-i18next";
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("hi", "common", hi)
 
 function CommonFormHeader(props) {
+  const { t } = useTranslation("common")
   const theme = useTheme();
 
   return (
@@ -24,7 +32,7 @@ function CommonFormHeader(props) {
               <Icon className="text-20">
                 {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
               </Icon>
-              <span className="mx-4">Back To List</span>
+              <span className="mx-4"> {t("BACKTOLIST")} </span>
             </Typography>
           </FuseAnimate>
         ) : null}
@@ -33,7 +41,7 @@ function CommonFormHeader(props) {
           <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
             <FuseAnimate animation="transition.slideLeftIn" delay={300}>
               <Typography className="truncate font-medium text-16 sm:text-20">
-                {props?.id ? "Update " : "Add "}
+                {props?.id ? t("UPDATE") : t("ADD")}
                 {props?.title}
               </Typography>
             </FuseAnimate>
@@ -54,12 +62,11 @@ function CommonFormHeader(props) {
           <Button
             className="whitespace-nowrap mx-4 primary-color"
             variant="contained"
-           
             onClick={props?.handleSubmit}
             type="submit"
             disabled={(props?.disabled || props?.loading) ? true : false}
           >
-            Save
+            {t("SAVE")}
           </Button>
         </div>
       )}

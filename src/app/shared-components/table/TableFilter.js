@@ -1,18 +1,20 @@
-/* eslint-disable react/jsx-fragments */
-/* eslint-disable react/jsx-no-useless-fragment */
 import { FuseAutoCompleteFormsy, TextFieldFormsy } from '@fuse/core/formsy';
 import FuseAnimate from '@fuse/core/FuseAnimate';
-// import { Button, Typography } from '@material-ui/core';
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { Button, Typography } from '@mui/material';
 import Formsy from 'formsy-react';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
-// import { KeyboardDatePicker, MuiPickersUtilsProvider } from '@material-ui/pickers';
-// import DateFnsUtils from '@date-io/date-fns';
 import { DatePicker } from '@mui/x-date-pickers';
+import i18n from 'src/i18n';
+import en from "../../common/i18n/en"
+import hi from "../../common/i18n/hi"
+import { useTranslation } from 'react-i18next';
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("hi", "common", hi)
 
 function TableFilter(props) {
+  const { t } = useTranslation("common")
   const [cols, setCols] = useState([]);
   const [selectedFromDate, setFromDate] = useState(null);
   const [selectedToDate, setToDate] = useState(null);
@@ -242,7 +244,7 @@ function TableFilter(props) {
                   {cols.length > 0 && (
                     <React.Fragment>
                       <FuseAutoCompleteFormsy
-                        label="Search In"
+                        label={t("SEARCHIN")}
                         className="mx-4 mb-8 min-h-12"
                         name={'field' + key}
                         options={cols}
@@ -255,7 +257,7 @@ function TableFilter(props) {
                   )}
                   <React.Fragment>
                     <FuseAutoCompleteFormsy
-                      label="Like In"
+                      label={t("LIKEIN")}
                       className="mx-4 mb-8 min-h-12"
                       name={'operator' + key}
                       options={operators}
@@ -269,7 +271,7 @@ function TableFilter(props) {
                     className="mx-4 mb-8"
                     type="text"
                     name={'query' + key}
-                    label="Query"
+                    label={t("QUERY")}
                     onChange={(event) => handleQueryChange(event, key)}
                     value={data.query}
                     variant="outlined"
@@ -287,7 +289,7 @@ function TableFilter(props) {
                         onClick={() => handleApplyFilter()}
                         value="legacy"
                       >
-                        Apply
+                        {t("APPLY")}
                       </Button>
                       {!props.showInAccountReport && (
                         <Button
@@ -297,7 +299,7 @@ function TableFilter(props) {
                           onClick={() => handleAddFilter()}
                           value="legacy"
                         >
-                          Add
+                          {t("ADD")}
                         </Button>
                       )}
                       <Button
@@ -306,7 +308,7 @@ function TableFilter(props) {
                         onClick={() => handleClearFilter()}
                         value="legacy"
                       >
-                        Clear
+                        {t("CLEAR")}
                       </Button>
                     </div>
                   </React.Fragment>
@@ -321,7 +323,7 @@ function TableFilter(props) {
                         onClick={() => handleDeleteRowFilter(key)}
                         value="legacy"
                       >
-                        Delete
+                        {t("DELETE")}
                       </Button>
                     </div>
                   </React.Fragment>
@@ -336,8 +338,8 @@ function TableFilter(props) {
             )}
             {date && typeof data.field.id !== 'undefined' && data.field.id === 'end_date' && (
               <Typography clas
-              sName="mx-3 text-red-700 text-11">
-                *Date Format should be 'YYYY-MM-dd'
+                sName="mx-3 text-red-700 text-11">
+                {t("DATEFORMAT")}
               </Typography>
             )}
           </React.Fragment>
@@ -348,7 +350,7 @@ function TableFilter(props) {
           <div className="grid gap-5 lg:grid-cols-2">
             {props.documentShow === true && (
               <FuseAutoCompleteFormsy
-                label="Status"
+                label={t("STATUS")}
                 className="mx-4 mt-8 mb-16"
                 name="status"
                 options={status_type}
@@ -360,36 +362,36 @@ function TableFilter(props) {
             )}
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
-              <DatePicker
-                margin="normal"
-                id="from"
-                className="mx-4 mt-8 mb-16"
-                label="From"
-                format="DD-MM-YYYY"
-                name="from"
-                value={selectedFromDate ? moment(selectedFromDate) : null}
-                onChange={handleFromDateChange}
-                KeyboardButtonProps={{
-                  'aria-label': 'change date',
-                }}
-                inputVariant="outlined"
-              />
+            <DatePicker
+              margin="normal"
+              id="from"
+              className="mx-4 mt-8 mb-16"
+              label={t("FROM")}
+              format="DD-MM-YYYY"
+              name="from"
+              value={selectedFromDate ? moment(selectedFromDate) : null}
+              onChange={handleFromDateChange}
+              KeyboardButtonProps={{
+                'aria-label': 'change date',
+              }}
+              inputVariant="outlined"
+            />
 
 
-              <DatePicker
-                margin="normal"
-                id="to"
-                className="mx-4 mt-8 mb-16"
-                label="To"
-                format="DD-MM-YYYY"
-                name="to"
-                value={selectedToDate ? moment(selectedToDate) : null}
-                onChange={handleToDateChange}
-                KeyboardButtonProps={{
-                  'aria-label': 'change date',
-                }}
-                inputVariant="outlined"
-              />
+            <DatePicker
+              margin="normal"
+              id="to"
+              className="mx-4 mt-8 mb-16"
+              label={t("TO")}
+              format="DD-MM-YYYY"
+              name="to"
+              value={selectedToDate ? moment(selectedToDate) : null}
+              onChange={handleToDateChange}
+              KeyboardButtonProps={{
+                'aria-label': 'change date',
+              }}
+              inputVariant="outlined"
+            />
           </div>
         </Formsy>
       </FuseAnimate>

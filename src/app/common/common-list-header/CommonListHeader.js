@@ -13,8 +13,15 @@ import permissionUtils from "src/utils/permissionUtils";
 import jsPDF from "jspdf";
 import formattedTitle from "src/utils/formattedTitle";
 import dayjs from "dayjs";
+import i18n from "src/i18n";
+import en from "../i18n/en"
+import hi from "../i18n/hi"
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("hi", "common", hi)
 
 function CommonListHeader(props) {
+  const { t } = useTranslation("common")
   const theme = useTheme();
   const [header, setHeader] = useState([])
   const [excelData, setExcelData] = useState([]);
@@ -140,7 +147,9 @@ function CommonListHeader(props) {
               <Icon className="text-20">
                 {theme.direction === "ltr" ? "arrow_back" : "arrow_forward"}
               </Icon>
-              <span className="mx-4">Go Back</span>
+              <span className="mx-4">
+                {t("GOBACK")}
+              </span>
             </Typography>
           </FuseAnimate>
         ) : null}
@@ -166,7 +175,7 @@ function CommonListHeader(props) {
                 variant="contained"
                 onClick={() => handleDownloadPDF()}
               >
-                Export PDF
+                {t("EXPORTPDF")}
               </Button>
             )}
           </React.Fragment>
@@ -186,7 +195,7 @@ function CommonListHeader(props) {
                   variant="outlined"
                   style={{ background: "#134697" }}
                 >
-                  Export CSV
+                  {t("EXPORTCSV")}
                 </Button>
               </CSVLink>
             )}
@@ -227,7 +236,7 @@ function CommonListHeader(props) {
 
                   startIcon={<FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
                 >
-                  {props?.actionTitle || props.title.includes('QR') ? "Generate" : "Add"}
+                  {props?.actionTitle || props.title.includes('QR') ? t("GENERATE") : t("ADD")}
                 </Button>
               </motion.div>
             )}
@@ -247,7 +256,7 @@ function CommonListHeader(props) {
               disabled={props?.disabled}
               startIcon={!props?.hideActionIcon && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
             >
-              {props?.popupActionTitle || "Add"}
+              {props?.popupActionTitle || t("ADD")}
             </Button>
           </motion.div>
         )}

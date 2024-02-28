@@ -4,11 +4,19 @@ import { useDispatch } from "react-redux"
 import PaymentSuccess from "./PaymentSuccess"
 import PaymentFailed from "./PaymentFailed"
 import { useNavigate } from "react-router-dom"
-import { Button, Typography } from "@mui/material"
+import { Button } from "@mui/material"
 import CommonActionModal from "../common-action-modal/CommonActionModal"
 import { setPaymentMessageData, setShowPaymentMessageModal } from "app/store/paymentMessageSlice"
+import i18n from "src/i18n"
+import en from "../i18n/en"
+import hi from "../i18n/hi"
+import { useTranslation } from "react-i18next"
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("hi", "common", hi)
 
 function PaymentMessageModal() {
+    const { t } = useTranslation("common")
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const modalData = useSelector((state) => state?.paymentMessage?.data)
@@ -29,11 +37,11 @@ function PaymentMessageModal() {
             content={
                 <div>
                     {modalData?.order_status == "Success" && (
-                        <PaymentSuccess />
+                        <PaymentSuccess t={t} />
                     )}
 
                     {(modalData?.order_status == "Failure" || modalData?.order_status == 'Aborted') && (
-                        <PaymentFailed />
+                        <PaymentFailed t={t} />
                     )}
 
                     <div className="text-center flex justify-center mt-10">
@@ -43,7 +51,7 @@ function PaymentMessageModal() {
                             className="w-[100px]"
                             onClick={handleClose}
                         >
-                            OK
+                            {t("OK")}
                         </Button>
                     </div>
                 </div>

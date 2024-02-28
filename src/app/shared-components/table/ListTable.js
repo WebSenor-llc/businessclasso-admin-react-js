@@ -61,6 +61,14 @@ import TableDropDown from "../tabledropdown/TableDropDown";
 import TableFilter from "./TableFilter";
 import DownloadStoreQR from "../../main/all-businesses/DownloadStoreQr"
 
+import i18n from 'src/i18n';
+import en from "../../common/i18n/en"
+import hi from "../../common/i18n/hi"
+import { useTranslation } from 'react-i18next';
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("hi", "common", hi)
+
 const links = [
   { id: "follow_fb", name: "Follow Facebook" },
   { id: "install_app", name: "Install App" },
@@ -74,14 +82,9 @@ const links = [
   { id: "view", name: "View" },
   { id: "download", name: "Download" }
 ]
-function ListTable(props) {
-  // const dispatch = useDispatch();
 
-  // const useStyles = makeStyles(theme => ({
-  // 	actionsButtonWrapper: {
-  // 		background: theme.palette.background.paper
-  // 	}
-  // }));
+function ListTable(props) {
+  const { t } = useTranslation("common")  
   const [promoterId, setPromoterId] = useState({ id: "", label: "" });
   const [filterData, setFilterData] = useState({
     from_id: "", to_id: ""
@@ -1705,7 +1708,7 @@ function ListTable(props) {
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-              Send Notification
+              {t("SENDNOTIFICATION")}
             </Typography>
           </Toolbar>
         </AppBar>
@@ -1717,7 +1720,7 @@ function ListTable(props) {
                 className="mx-4 mt-8 mb-16"
                 type="text"
                 name="title"
-                label="Title"
+                label={t("TITLE")}
                 value={form.title}
                 variant="outlined"
                 onChange={handleChange}
@@ -1726,7 +1729,7 @@ function ListTable(props) {
                 className="mx-4 mt-8 mb-16"
                 type="textarea"
                 name="message"
-                label="Message"
+                label={t("MESSAGE")}
                 value={form.message}
                 variant="outlined"
                 onChange={handleChange}
@@ -1759,7 +1762,7 @@ function ListTable(props) {
                 <FuseSvgIcon size={32} color="action">
                   heroicons-outline:upload
                 </FuseSvgIcon>
-                <Typography className="text-sm mt-2"> Upload Image </Typography>
+                <Typography className="text-sm mt-2"> {t("UPLOADIMAGE")} </Typography>
                 </div>
               </Box> : 
               (
@@ -1771,7 +1774,7 @@ function ListTable(props) {
                    className="mt-5" 
                    onClick={() => setNotificationImg(null)}
                   >
-                    Remove
+                    {t("REMOVE")}
                   </Button>
                 </div>
               )}
@@ -1785,7 +1788,7 @@ function ListTable(props) {
             onClick={handleNotificationModalClose}
 
           >
-            Close
+            {t("CLOSE")}
           </Button>
           <Button
             onClick={handleNotificationModalSuccess}
@@ -1793,7 +1796,7 @@ function ListTable(props) {
             variant="contained"
             disabled={(!form?.title && !form?.message || notificationSending) ? true : false}
           >
-            {notificationSending ? "Please wait" : "Send"}
+            {notificationSending ? t("PLEASEWAIT") : t("SEND")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -1801,7 +1804,7 @@ function ListTable(props) {
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-              Assign QR To Business
+              {t("ASSIGNQRTOBUSINESS")}
             </Typography>
           </Toolbar>
         </AppBar>
@@ -1827,7 +1830,7 @@ function ListTable(props) {
             onClick={handleModalClose}
 
           >
-            Close
+            {t("CLOSE")}
           </Button>
           <Button
             onClick={() => { if (promoterId?.id !== '') { downloadQR() } }}
@@ -1836,7 +1839,7 @@ function ListTable(props) {
 
             disabled={loading}
           >
-            Assign
+            {t("ASSIGN")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -1844,14 +1847,14 @@ function ListTable(props) {
         <AppBar position="static" elevation={1}>
           <Toolbar className="flex w-full">
             <Typography variant="subtitle1" color="inherit">
-              Delete Confirmation
+              {t("DELETECONFIRMATION")}
             </Typography>
           </Toolbar>
         </AppBar>
 
         <DialogContent classes={{ root: 'p-20' }}>
           <Typography variant="subtitle1" color="inherit">
-            Are you sure you want to delete?
+            {t("DELETECONFIRMATIONMSG")}
           </Typography>
 
         </DialogContent>
@@ -1862,7 +1865,7 @@ function ListTable(props) {
             onClick={() => setDeleteRowModal(false)}
 
           >
-            Close
+            {t("CLOSE")}
           </Button>
           <Button
             onClick={() => { deleteRowData() }}
@@ -1871,7 +1874,7 @@ function ListTable(props) {
 
             disabled={loading}
           >
-            Delete
+            {t("DELETE")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -1986,7 +1989,7 @@ function ListTable(props) {
                             className="mx-4 mb-8"
                             type="text"
                             name={'from_id'}
-                            label="From ID"
+                            label={t("FROMID")}
                             onChange={(event) => setFilterData({ ...filterData, from_id: event.target.value })}
                             value={filterData.from_id}
                             variant="outlined"
@@ -1996,7 +1999,7 @@ function ListTable(props) {
                             className="mx-4 mb-8"
                             type="text"
                             name={'to_id'}
-                            label="To ID"
+                            label={t("TOID")}
                             onChange={(event) => setFilterData({ ...filterData, to_id: event.target.value })}
                             value={filterData.to_id}
                             variant="outlined"
@@ -2011,7 +2014,7 @@ function ListTable(props) {
                             onClick={() => handleApplyFilter('apply')}
                             value="legacy"
                           >
-                            Apply
+                            {t("APPLY")}
                           </Button>
                           <Button
                             className="h-32 mx-4 rounded-md  text-white normal-case whitespace-no-wrap bg-gray-900 hover:bg-gray-900 hover:text-white"
@@ -2019,7 +2022,7 @@ function ListTable(props) {
                             onClick={() => { handleApplyFilter('clear'); setFilterData({ from_id: "", to_id: "" }) }}
                             value="legacy"
                           >
-                            Clear
+                            {t("CLEAR")}
                           </Button>
                         </div>
                       </div>
@@ -2049,7 +2052,7 @@ function ListTable(props) {
                             onClick={() => showFilter(true)}
                             value="legacy"
                           >
-                            Show Filters
+                            {t("SHOWFILTERS")}
                           </Button>
                         </React.Fragment>
                       )}
@@ -2062,7 +2065,7 @@ function ListTable(props) {
                             onClick={() => showFilter(false)}
                             value="legacy"
                           >
-                            Hide Filters
+                            {t("HIDEFILTERS")}
                           </Button>
                         </React.Fragment>
                       )}
@@ -2237,7 +2240,7 @@ function ListTable(props) {
                                               style={{ textDecoration: 'none' }}
                                             >
                                               {({ blob, url, loading, error }) => (
-                                                loading ? "Please wait..." : "Download Now!"
+                                                loading ? t("PLEASEWAIT") : t("DOWNLOADNOW")
                                               )}
                                             </PDFDownloadLink>
                                           </MenuItem>}
@@ -2257,7 +2260,7 @@ function ListTable(props) {
                                           {props?.sendNotification && <MenuItem>
                                             <ListItemText
                                               onClick={pushNotification}
-                                              primary="Send Notification"
+                                              primary={t("SENDNOTIFICATION")}
                                             />
                                           </MenuItem>}
                                           <MenuItem
@@ -2272,7 +2275,7 @@ function ListTable(props) {
                                             </ListItemIcon> */}
                                             <ListItemText
                                               // onClick={onDeleteRow}
-                                              primary="Cancel"
+                                              primary={t("CANCEL")}
                                             />
                                           </MenuItem>
                                         </MenuList>
@@ -2906,7 +2909,7 @@ function ListTable(props) {
                                                           style={{ textDecoration: 'none', color: 'white' }}
                                                         >
                                                           {({ blob, url, loading, error }) => (
-                                                            loading ? "Please wait..." : "Download QR"
+                                                            loading ? t("PLEASEWAIT") : t("DOWNLOADQR")
                                                           )}
                                                         </PDFDownloadLink>
                                                       </Button>
@@ -2939,9 +2942,6 @@ function ListTable(props) {
                                                         <span>
                                                           {downloadBusinessAction(n)}
                                                         </span>
-                                                    {/* {!props?.isSubCategoryList && (
-                                                      <span className="ml-3">{viewRowData(n)}</span>
-                                                    )} */}
 
                                                     {n?.is_default != 1 && props?.isDeletable && (
                                                       <span className="ml-3">
@@ -2950,7 +2950,7 @@ function ListTable(props) {
                                                           className='bg-red-500 rounded-md text-white'
                                                           onClick={() => { setRowData(n); setDeleteRowModal(true) }}
                                                         >
-                                                          Delete
+                                                          {t("DELETE")}
                                                         </Button>
                                                       </span>
                                                     )}
@@ -2959,7 +2959,7 @@ function ListTable(props) {
                                                     {props?.partnerPublishAd && (
                                                       (n?.remaining_budget < 1 && n?.postpaid_remaining_budget < 1) && (
                                                         <Typography className="mt-5 text-center text-sm text-red-600">
-                                                            Ads has been paused now because budget is consumed.
+                                                            {t("ADSPAUSEDMSG")}
                                                         </Typography>
                                                       )
                                                     )}
@@ -3033,10 +3033,10 @@ function ListTable(props) {
             rowsPerPage={data.per_page === 25 ? 25 : rowsPerPage}
             page={data.current_page - 1}
             backIconButtonProps={{
-              'aria-label': 'Previous Page',
+              'aria-label': t("PREVIOUSPAGE",),
             }}
             nextIconButtonProps={{
-              'aria-label': 'Next Page',
+              'aria-label': t("NEXTPAGE"),
             }}
             rowsPerPageOptions={[5, 10, 15, 25, 50, 100, 250]}
             onPageChange={handleChangePage}

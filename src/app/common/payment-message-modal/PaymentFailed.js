@@ -11,13 +11,13 @@ const options = {
     },
 };
 
-function PaymentFailed() {
+function PaymentFailed({ t }) {
     return (
         <div>
             <Lottie options={options} width={200} />
-            <Typography className="text-[24px] font-medium text-center">Oops</Typography>
+            <Typography className="text-[24px] font-medium text-center">{t("OOPS")}</Typography>
             <Typography className="text-[18px] font-medium text-center">
-                Payment could not be processed successfully.
+                {t("PAYMENTFAILD")}
             </Typography>
         </div>
     )
