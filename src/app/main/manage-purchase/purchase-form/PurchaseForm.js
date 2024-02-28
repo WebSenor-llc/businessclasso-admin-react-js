@@ -541,19 +541,6 @@ function PurchaseForm() {
                                 {products?.length > 0 && (
                                     <Summary watch={watch} user={user} errors={errors} control={control} />
                                 )}
-
-                                {products?.length > 0 && (
-                                    <div className="flex justify-end w-full mt-20">
-                                        <Button
-                                            type="submit"
-                                            color="secondary"
-                                            variant="contained"
-                                            disabled={Boolean(loading) || Boolean(Object.keys(errors)?.length)}
-                                        >
-                                            Save
-                                        </Button>
-                                    </div>
-                                )}
                             </div>
                         )
                     }

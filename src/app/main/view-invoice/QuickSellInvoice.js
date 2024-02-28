@@ -7,7 +7,7 @@ import { useEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import AppConfig from "src/utils/appConfig"
-import { calculateExclusivePrice, calculateInclusivePrice } from "src/utils/calculateGSTPrice"
+import { calculateExclusivePrice } from "src/utils/calculateGSTPrice"
 
 function ViewQuickSellInvoice() {
     const navigate = useNavigate()
@@ -79,13 +79,14 @@ function ViewQuickSellInvoice() {
                                             <TableCell>PRODUCT NAME</TableCell>
                                             <TableCell align="center">PRICE</TableCell>
                                             <TableCell align="center">QUANTITY</TableCell>
-                                            <TableCell align="center">TAX</TableCell>
-                                            <TableCell align="center">TOTAL</TableCell>
+                                            <TableCell align="center">TAX (%)</TableCell>
+                                            <TableCell align="center">SUB TOTAL</TableCell>
                                         </TableRow>
                                     </TableHead>
 
                                     <TableBody>
                                         {products?.map((product, index) => {
+                                            const taxAmount = (product?.tax_value || 0) * product?.qty
                                             let subTotal = 0
                                             if (product?.tax_type == 'exclusive') {
                                                 const price = calculateExclusivePrice(parseFloat(product?.price), product?.tax)
@@ -109,10 +110,15 @@ function ViewQuickSellInvoice() {
                                                         {product?.qty}
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        {product?.tax || 0}(%)
+                                                        {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                                        <Typography>
+                                                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                                        </Typography>
+                                                        <Typography className="mt-2 italic text-sm">
+                                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
+                                                        </Typography>
                                                     </TableCell>
                                                 </TableRow>
                                             )

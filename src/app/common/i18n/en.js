@@ -5,6 +5,7 @@ const locale = {
     ADD: "Add ",
     UPDATE: "Update ",
     SAVE: "Save",
+    SUBMIT: "Submit",
     BACKTOLIST: "Back To List",
     EXPORTPDF: "Export PDF",
     EXPORTCSV: "Export CSV",

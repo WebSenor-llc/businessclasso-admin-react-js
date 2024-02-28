@@ -42,51 +42,43 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
             setValue("isGstRequired", true)
         }
         if (editProduct?.product) {
-            let purchase_price = 0
-            let selling_price = 0
-            if (editProduct?.product?.tax_type == 'inclusive') {
-                purchase_price = parseFloat(editProduct?.product?.per_product_price) + parseFloat(editProduct?.product?.tax_value)
-                setValue("amount", (parseFloat(purchase_price))?.toFixed(2))
-            } else {
-                setValue("amount", (parseFloat(editProduct?.product?.amount))?.toFixed(2))
-            }
-            if (editProduct?.product?.tax_type == 'inclusive') {
-                selling_price = parseFloat(editProduct?.product?.selling_price) + parseFloat(editProduct?.product?.sell_tax_value)
-                setValue("selling_price", selling_price?.toFixed(2))
-            } else {
-                setValue("selling_price", (parseFloat(editProduct?.product?.selling_price))?.toFixed(2))
-            }
-            const profit = editProduct?.product?.selling_price - editProduct?.product?.amount
-            setValue("profit", profit?.toFixed(2))
+            const editPro = editProduct?.product
+            if (editPro?.tax_type == "inclusive") {
+                const purchaseprice = parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value)
+                setValue("amount", (parseFloat(purchaseprice))?.toFixed(2))
 
-            let per_unit_purchase_price = editProduct?.product?.per_unit_purchase_price
-            let per_unit_selling_price = editProduct?.product?.per_unit_selling_price
-            if (editProduct?.product?.tax_type == 'exclusive') {
-                per_unit_purchase_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_purchase_price), parseFloat(editProduct?.product?.tax?.id))
-                per_unit_selling_price = calculateExclusivePrice(parseFloat(editProduct?.product?.per_unit_selling_price), parseFloat(editProduct?.product?.tax?.id))
+                const sellingprice = parseFloat(editPro?.per_unit_selling_price) + parseFloat(editPro?.sell_tax_value)
+                setValue("selling_price", (parseFloat(sellingprice))?.toFixed(2))
+            } else {
+                setValue("amount", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
+                setValue("selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
             }
-            setValue("per_unit_purchase_price", (parseFloat(per_unit_purchase_price))?.toFixed(2))
-            setValue("per_unit_selling_price", (parseFloat(per_unit_selling_price))?.toFixed(2))
-            setValue("product_id", editProduct?.product?.product_id)
-            setValue("hsn_code", editProduct?.product?.hsn_code)
-            setValue("tax", editProduct?.product?.tax)
-            setValue("unit_id", editProduct?.product?.unit_id)
-            setValue("cashback_type", editProduct?.product?.cashback_type)
-            setValue("fix_cashback_amount", editProduct?.product?.fix_cashback_amount)
-            setValue("per_product_price", editProduct?.product?.per_product_price)
-            setValue("qty", editProduct?.product?.qty)
-            setValue("tax_type", editProduct?.product?.tax_type)
-            setValue("barcode_no", editProduct?.product?.barcode_no)
-            setValue("batch_no", editProduct?.product?.batch_no || '')
-            setValue("rack_no", editProduct?.product?.rack_no || '')
-            setValue("floor_no", editProduct?.product?.floor_no || '')
-            setValue("box_no", editProduct?.product?.box_no || '')
-            setValue("row_no", editProduct?.product?.row_no || '')
-            setValue("alert_stock", editProduct?.product?.alert_stock || 0)
-            setValue("expiry_date", dayjs(editProduct?.product?.expiry_date))
+
+            setValue("per_unit_purchase_price", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
+            setValue("per_unit_selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
+
+            setValue("product_id", editPro?.product_id)
+            setValue("hsn_code", editPro?.hsn_code)
+            setValue("tax", editPro?.tax)
+            setValue("unit_id", editPro?.unit_id)
+            setValue("cashback_type", editPro?.cashback_type)
+            setValue("fix_cashback_amount", editPro?.fix_cashback_amount)
+            setValue("per_product_price", editPro?.per_product_price)
+            setValue("qty", editPro?.qty)
+            setValue("tax_type", editPro?.tax_type)
+            setValue("barcode_no", editPro?.barcode_no)
+            setValue("batch_no", editPro?.batch_no || '')
+            setValue("rack_no", editPro?.rack_no || '')
+            setValue("floor_no", editPro?.floor_no || '')
+            setValue("box_no", editPro?.box_no || '')
+            setValue("row_no", editPro?.row_no || '')
+            setValue("alert_stock", editPro?.alert_stock || 0)
+            if (editPro?.expiry_date) {
+                setValue("expiry_date", dayjs(editPro?.expiry_date))
+            }
             if (sell_id) {
                 setValue("isSettle", true)
-                setValue("settleQTY", editProduct?.product?.qty)
+                setValue("settleQTY", editPro?.qty)
             }
         }
     }, [])
@@ -480,9 +472,9 @@ function ProductModal({ user, show, setShow, products, setProducts, setPrevValue
                                         field.onChange(e)
                                         calculatePerProductPrice()
                                     }}
-                                    InputProps={{
-                                        readOnly: purchase_id ? true : false
-                                    }}
+                                    // InputProps={{
+                                    //     readOnly: purchase_id ? true : false
+                                    // }}
                                     error={Boolean(errors?.selling_price)}
                                     helperText={errors?.selling_price?.message}
                                 />

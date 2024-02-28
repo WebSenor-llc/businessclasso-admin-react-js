@@ -66,7 +66,7 @@ function CommonFormHeader(props) {
             type="submit"
             disabled={(props?.disabled || props?.loading) ? true : false}
           >
-            {t("SAVE")}
+            {t("SUBMIT")}
           </Button>
         </div>
       )}
