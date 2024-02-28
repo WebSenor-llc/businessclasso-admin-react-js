@@ -2254,7 +2254,7 @@ function ListTable(props) {
                                             </ListItemIcon> */}
                                             <ListItemText
                                               onClick={onDeleteRow}
-                                              primary="Assign to Promoter"
+                                              primary={t("ASSIGNQRTOPROMOTER")}
                                             />
                                           </MenuItem>}
                                           {props?.sendNotification && <MenuItem>

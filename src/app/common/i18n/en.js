@@ -47,6 +47,7 @@ const locale = {
     CLOSE: "Close",
     SEND: "Send",
     ASSIGNQRTOBUSINESS: "Assign QR To Business",
+    ASSIGNQRTOPROMOTER: "Assign QR To Promoter",
     ASSIGN: "Assign",
     DELETECONFIRMATION: "Delete Confirmation",
     DELETECONFIRMATIONMSG: "Are you sure you want to delete?",
