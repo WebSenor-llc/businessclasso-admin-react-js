@@ -15,6 +15,7 @@ function ViewPurchaseInvoice() {
     const { user } = store.getState()
     const [loading, setloading] = useState(false)
     const { data, products } = location?.state || {}
+    const [dueAmount, setDueAmount] = useState(0)
     const [totalAmount, setTotalAmount] = useState(0)
 
     useEffect(() => {
@@ -32,6 +33,8 @@ function ViewPurchaseInvoice() {
                     total += subTotal
                 }
             })
+            const due = parseFloat(total) - parseFloat(data?.purchase_paid)
+            setDueAmount(due)
             setTotalAmount(total)
         }
     }, [])
@@ -188,7 +191,7 @@ function ViewPurchaseInvoice() {
                                                         className="font-normal"
                                                         color="text.secondary"
                                                     >
-                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.purchase_due))?.toFixed(2) || 0}
+                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(dueAmount))?.toFixed(2) || 0}
                                                     </Typography>
                                                 </TableCell>
                                             </TableRow>

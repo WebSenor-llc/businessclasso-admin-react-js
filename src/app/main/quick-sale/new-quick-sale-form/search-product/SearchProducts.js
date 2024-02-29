@@ -107,8 +107,9 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                         setProductOptions(tempProducts)
 
                         if (res?.data?.length == 1) {
-                            const purchase_item_length = res?.data?.[0]?.store_product?.[0].purchase_item_all?.length
-                            const last_purchase = res?.data?.[0]?.store_product?.[0].purchase_item_all?.[purchase_item_length - 1]
+                            const store_product = res?.data?.[0]?.store_product?.[0]
+                            const purchase_item_length = store_product.purchase_item_all?.length
+                            const last_purchase = store_product.purchase_item_all?.[purchase_item_length - 1]
                             if (last_purchase?.product_id) {
                                 const product = {
                                     id: res?.data?.[0]?.type == "Product" ? last_purchase?.product_id : res?.data?.[0]?.id,
@@ -116,15 +117,17 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                     qty: 1,
                                     tax: last_purchase?.tax || 0,
                                     isTaxEditable: last_purchase?.tax ? false : true,
-                                    purchase_item: res?.data?.[0]?.store_product?.[0]?.purchase_item_all,
+                                    purchase_item: store_product?.purchase_item_all,
                                     cashback: last_purchase?.fix_cashback_amount,
                                     cashback_type: last_purchase?.cashback_type,
-                                    stock: Number(res?.data?.[0]?.store_product?.[0]?.total_qty),
+                                    stock: Number(store_product?.total_qty),
                                     unit: { id: last_purchase?.unit_data?.id || '', label: last_purchase?.unit_data?.name || '' },
                                     item_type: res?.data?.[0]?.type,
                                     tax_type: last_purchase?.tax_type
                                 }
                                 handleSelectProduct(product)
+                            } else if (res?.data?.[0]?.store_product?.length && !last_purchase?.length) {
+                                setValue("product", { id: store_product?.id, label: store_product?.name })
                             }
                         }
                     } else {

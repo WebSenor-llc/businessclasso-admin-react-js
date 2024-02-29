@@ -83,7 +83,7 @@ function CommonListHeader(props) {
     const columns = [];
     const key = props?.columns ?? props?.cols
 
-    props?.columns?.forEach(col => {
+    key?.forEach(col => {
       columns.push(formattedTitle(col));
     });
 
@@ -97,12 +97,7 @@ function CommonListHeader(props) {
         } else if (col?.includes(".")) {
           const [parent, child] = col?.split(".");
           value = row?.[parent]?.[child];
-        } else if (
-          col == 'created_on' ||
-          col == 'created_at' ||
-          col == 'dob' ||
-          col == 'date'
-        ) {
+        } else if (col == 'created_on' || col == 'created_at' || col == 'dob' || col == 'date') {
           value = dayjs(row?.[col])?.format("DD-MM-YYYY HH:mm")
         } else {
           value = row?.[col];

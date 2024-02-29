@@ -1,7 +1,8 @@
 import { IconButton, Typography } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import React from "react";
 
-function Products({ products, setProducts, form }) {
+function Products({ user, isSameState, products, setProducts, form }) {
 
     function removeProduct(index) {
         const updatedProducts = products?.filter((product, key) => key != index && product)
@@ -28,11 +29,31 @@ function Products({ products, setProducts, form }) {
                         <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
                         <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
                         <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
+                        {isSameState ? (
+                            <React.Fragment>
+                                <th className="p-10 border">
+                                    <Typography className="font-medium">
+                                        CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                    </Typography>
+                                </th>
+                                <th className="p-10 border">
+                                    <Typography className="font-medium">
+                                        SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                    </Typography>
+                                </th>
+                            </React.Fragment>
+                        ) : (
+                            <th className="p-10 border">
+                                <Typography className="font-medium">
+                                    IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                </Typography>
+                            </th>
+                        )}
                         <th className="p-10 border"><Typography className="font-medium">Sold Quantity</Typography></th>
                         {form?.return_type?.id == "Partially" && (
                             <th className="p-10 border"><Typography className="font-medium">Return Quantity</Typography></th>
                         )}
-                        <th className="p-10 border"><Typography className="font-medium">Amount</Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
                         {form?.return_type?.id == "Partially" && products?.length != 1 && (
                             <th className="p-10 border"><DeleteOutlinedIcon /></th>
                         )}
@@ -40,6 +61,10 @@ function Products({ products, setProducts, form }) {
                 </thead>
                 <tbody>
                     {products?.map((product, index) => {
+                        const taxAmount = (product?.tax_value || 0) * product?.quantity
+                        const cgst = (product?.tax_value || 0) / 2
+                        const igst = (product?.tax_value || 0)
+
                         const price = parseFloat(product?.price) + parseFloat(product?.tax_value)
                         const subtotal = price * product?.quantity
 
@@ -57,9 +82,29 @@ function Products({ products, setProducts, form }) {
                                 </td>
                                 <td className="border" align="center">
                                     <Typography>
-                                        {product?.tax || 0}
+                                        {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                     </Typography>
                                 </td>
+                                {isSameState ? (
+                                    <React.Fragment>
+                                        <td className="border" align="center">
+                                            <Typography>
+                                                {(parseFloat(cgst))?.toFixed(3) || 0}
+                                            </Typography>
+                                        </td>
+                                        <td className="border" align="center">
+                                            <Typography>
+                                                {(parseFloat(cgst))?.toFixed(3) || 0}
+                                            </Typography>
+                                        </td>
+                                    </React.Fragment>
+                                ) : (
+                                    <td className="border" align="center">
+                                        <Typography>
+                                            {(parseFloat(igst))?.toFixed(3) || 0}
+                                        </Typography>
+                                    </td>
+                                )}
                                 <td className="border" align="center">
                                     <Typography>
                                         {product?.quantity}
@@ -98,7 +143,10 @@ function Products({ products, setProducts, form }) {
                                 )}
                                 <td className="border" align="center">
                                     <Typography>
-                                    {(parseFloat(subtotal))?.toFixed(2) || ""}
+                                        {(parseFloat(subtotal))?.toFixed(2) || ""}
+                                    </Typography>
+                                    <Typography className="mt-2 italic text-sm">
+                                        ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.price))?.toFixed(2)} x {product?.quantity} + {taxAmount?.toFixed(2) || 0})
                                     </Typography>
                                 </td>
                                 {form?.return_type?.id == "Partially" && products?.length != 1 && (

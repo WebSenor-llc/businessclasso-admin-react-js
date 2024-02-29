@@ -23,8 +23,7 @@ import SearchProducts from "./search-product/SearchProducts"
 
 const deliver_status = [{ id: "Pending", label: "Pending" },
 { id: "Dispatched", label: "Dispatched" },
-{ id: "Delivered", label: "Delivered" },
-{ id: "Cancelled", label: "Cancelled" }]
+{ id: "Delivered", label: "Delivered" }]
 
 const gst_options = [{
     id: "GST",

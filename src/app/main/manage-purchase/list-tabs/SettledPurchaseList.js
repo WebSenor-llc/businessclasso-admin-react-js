@@ -1,5 +1,4 @@
 import hasActionPermission from "src/utils/hasActionPermission";
-import store from "app/store/index";
 import AppConfig from "src/utils/appConfig";
 import { Button, TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
@@ -37,7 +36,7 @@ const cols = [
         id: "purchase_total",
         align: "left",
         disablePadding: false,
-        label: "Paid Total",
+        label: "Purchase Total",
         sort: false,
         showInFilter: true,
     },
@@ -50,26 +49,10 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "purchase_status",
-        align: "left",
-        disablePadding: false,
-        label: "Purchase Status",
-        sort: false,
-        showInFilter: true,
-    },
-    {
         id: "payment_status",
         align: "left",
         disablePadding: false,
         label: "Payment Status",
-        sort: false,
-        showInFilter: true,
-    },
-    {
-        id: "delivery_status",
-        align: "left",
-        disablePadding: false,
-        label: "Delivery Status",
         sort: false,
         showInFilter: true,
     },

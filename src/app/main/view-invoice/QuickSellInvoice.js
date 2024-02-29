@@ -15,6 +15,7 @@ function ViewQuickSellInvoice() {
     const { user } = store.getState()
     const [loading, setloading] = useState(false)
     const { data, products } = location?.state || {}
+    const [dueAmount, setDueAmount] = useState(0)
     const [totalAmount, setTotalAmount] = useState(0)
     const isSameState = data?.supply_state == user?.data?.selected_store?.state
 
@@ -33,6 +34,8 @@ function ViewQuickSellInvoice() {
                     total += subTotal
                 }
             })
+            const due = parseFloat(total) - parseFloat(data?.sale_paid)
+            setDueAmount(due)
             setTotalAmount(total)
         }
     }, [])
@@ -219,7 +222,7 @@ function ViewQuickSellInvoice() {
                                                         className="font-normal"
                                                         color="text.secondary"
                                                     >
-                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_due))?.toFixed(2)}
+                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(dueAmount))?.toFixed(2)}
                                                     </Typography>
                                                 </TableCell>
                                             </TableRow>

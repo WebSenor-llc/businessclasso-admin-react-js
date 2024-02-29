@@ -25,14 +25,17 @@ function SaleReturnForm() {
     const [products, setProducts] = useState([])
     const [saleData, setSaleData] = useState(null)
     const [errors, setErrors] = useState(null)
-    const [noDataFound, setNoDataFound] = useState(false)
     const [confirmModal, setConfirmModal] = useState(false)
     const [form, setForm] = useState({ return_type: { id: '', label: '' }, return_date: '' })
+    const [isSameState, setIsSameState] = useState(false)
 
     const getSaleDetails = () => {
         setLoading(true)
         apiService.getSaleById(id).then(res => {
             if (res?.code == 200) {
+                if (res?.data?.supply_state == user?.data?.selected_store?.state) {
+                    setIsSameState(true)
+                }
                 const productArr = res?.data?.saleitem
                 const tempProducts = []
                 let total = 0
@@ -224,9 +227,11 @@ function SaleReturnForm() {
 
                             {products?.length > 0 ? (
                                 <Products
+                                    user={user}
                                     form={form}
                                     products={products}
                                     setProducts={setProducts}
+                                    isSameState={isSameState}
                                 />
                             ) : (
                                 <FuseNoDataFound />

@@ -539,7 +539,16 @@ function PurchaseForm() {
                                 )}
 
                                 {products?.length > 0 && (
-                                    <Summary watch={watch} user={user} errors={errors} control={control} />
+                                    <Summary
+                                        purchase_id={purchase_id}
+                                        watch={watch}
+                                        user={user}
+                                        errors={errors}
+                                        control={control}
+                                        setValue={setValue}
+                                        setSelectedPayment={setSelectedPayment}
+                                        clearErrors={clearErrors}
+                                    />
                                 )}
                             </div>
                         )
