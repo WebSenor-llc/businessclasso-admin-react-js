@@ -254,6 +254,9 @@ function NewQuickSaleForm() {
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
             _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
+            // if (item?.purchase_item_id) {
+            //     _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
+            // }
             if (data?.gst_category?.id != 'GST') {
                 _payload.append(`product[${index}][tax]`, 0)
             } else {

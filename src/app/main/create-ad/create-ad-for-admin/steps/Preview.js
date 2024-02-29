@@ -90,6 +90,20 @@ function Preview({ t, watch, setValue }) {
             </div>
           )}
 
+          {watch("ad_type")?.id == "Video" && (
+            <div className="text-gray-800 mx-4 mt-10">
+              <Typography className="font-medium">
+                {t("VIDEODURATION")}: {watch("video_duration")} seconds
+              </Typography>
+              <Typography className="font-medium mt-2">
+                {t("RATE")}: {user?.data?.selected_store?.currency_data?.symbol}
+                {(parseFloat(watch("commission")))?.toFixed(2)}
+                per view @ {user?.data?.selected_store?.currency_data?.symbol}
+                {(parseFloat(watch("view_ad_amount")))?.toFixed(2)} per second.
+              </Typography>
+            </div>
+          )}
+
           <div className="mt-5 max-w-3xl">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>

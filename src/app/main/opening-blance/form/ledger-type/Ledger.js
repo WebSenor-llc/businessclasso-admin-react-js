@@ -6,7 +6,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useState } from "react";
 import UpdateBalance from "../update-balance/UpdateBalance";
 
-function Ledger({ item, index, setLoading, control, errors, getOpeningBalanceDetails }) {
+function Ledger({ setValue, item, index, setLoading, control, errors, getOpeningBalanceDetails }) {
     const [modal, setModal] = useState({ show: false, data: null })
 
     function handleModalOpen() {
@@ -30,6 +30,10 @@ function Ledger({ item, index, setLoading, control, errors, getOpeningBalanceDet
                         render={({ field }) => (
                             <TextField
                                 {...field}
+                                onChange={(e) => {
+                                    field.onChange(e)
+                                    setValue(`opening_balance[${index}].isEdited`, true)
+                                }}
                                 className="mx-4 mt-8 mb-16"
                                 label="Balance"
                                 type="number"
@@ -52,6 +56,10 @@ function Ledger({ item, index, setLoading, control, errors, getOpeningBalanceDet
                                     <DatePicker
                                         className="w-full"
                                         {...field}
+                                        onChange={(e) => {
+                                            field.onChange(e)
+                                            setValue(`opening_balance[${index}].isEdited`, true)
+                                        }}
                                         format="DD-MM-YYYY"
                                         label="Migration Date"
                                         disableFuture

@@ -2288,6 +2288,12 @@ function ListTable(props) {
                           </TableCell>
                         </React.Fragment>
                       )}
+
+                      <TableCell
+                       className="p-4 md:p-4"
+                      >
+                        Sr. No.
+                      </TableCell>
                       {tableCols.map((row, key) => {
                         return (
                           <React.Fragment key={key}>
@@ -2334,6 +2340,8 @@ function ListTable(props) {
                           <React.Fragment>
                             {data?.data?.map((n, key) => {
                               const isSelected = selected.indexOf(n.id) !== -1;
+                              const num = key + 1
+                              const sr_no = (rowsPerPage * page) + num
 
                               return (
                                 <React.Fragment key={key}>
@@ -2347,6 +2355,14 @@ function ListTable(props) {
                                     key={key}
                                     selected={isSelected}
                                   >
+
+                                      <TableCell
+                                        className="w-40 text-center md:w-64"
+                                        padding="none"
+                                      >
+                                        {sr_no}
+                                      </TableCell>
+
                                     {isCheckbox &&
                                       (n.is_default ? (
                                         n.is_default === 0 ? (

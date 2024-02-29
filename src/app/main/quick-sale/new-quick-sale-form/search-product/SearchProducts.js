@@ -96,6 +96,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 tax: last_purchase?.tax || 0,
                                 isTaxEditable: last_purchase?.tax ? false : true,
                                 purchase_item: product?.store_product?.[0]?.purchase_item_all,
+                                purchase_item_id: last_purchase?.id,
                                 cashback: last_purchase?.fix_cashback_amount,
                                 cashback_type: last_purchase?.cashback_type,
                                 stock: Number(product?.store_product?.[0]?.total_qty),
@@ -118,6 +119,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                     tax: last_purchase?.tax || 0,
                                     isTaxEditable: last_purchase?.tax ? false : true,
                                     purchase_item: store_product?.purchase_item_all,
+                                    purchase_item_id: last_purchase?.id,
                                     cashback: last_purchase?.fix_cashback_amount,
                                     cashback_type: last_purchase?.cashback_type,
                                     stock: Number(store_product?.total_qty),
@@ -176,6 +178,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                     // purchase_price: last_purchase?.per_product_price,
                     purchase_price: purchase_price?.toFixed(2),
                     per_unit_purchase_price: last_purchase?.per_product_price,
+                    purchase_item_id: last_purchase?.id,
                     profit: last_purchase?.selling_price - last_purchase?.per_product_price,
                     qty: 1,
                     tax: 0,
@@ -220,7 +223,24 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
         setValue("tax_value", tax_value)
     }
 
-    function handleUnitUpdate(response, data) {
+    function handleCreateUnit(response, data) {
+        const _payload = new FormData()
+        _payload.append("store_id", user?.data?.selected_store?.id)
+        _payload.append("unit[0][name]", data?.unit?.label)
+        _payload.append("unit[0][short_name]", data?.unit?.label)
+        _payload.append(`unit[0][status]`, "Active")
+        apiService.createUnits(_payload).then(res => {
+            if (res?.data?.code == 200) {
+                const newObj = { ...data, unit: { id: res?.data?.data?.id, label: res?.data?.data?.name } }
+                updateProductWithUnit(response, newObj)
+            }
+        }).catch(error => {
+            console.log(error)
+            setIsProductAdding(false)
+        })
+    }
+
+    function updateProductWithUnit(response, data) {
         const _payload = new FormData()
         _payload.append("product_id", response?.id)
         _payload.append("unit_id", data?.unit?.id)
@@ -278,8 +298,10 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 _payload.append("tax", data?.tax)
             }
             apiService.createProduct(_payload).then(res => {
-                if (res?.code == 200) {
-                    handleUnitUpdate(res?.data, data)
+                if (data?.unit?.id) {
+                    updateProductWithUnit(res?.data, data)
+                } else {
+                    handleCreateUnit(res?.data, data)
                 }
             }).catch(error => {
                 console.log(error)
