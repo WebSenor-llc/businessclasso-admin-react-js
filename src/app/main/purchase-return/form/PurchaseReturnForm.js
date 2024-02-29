@@ -228,6 +228,7 @@ function PurchaseReturnForm() {
 
                             {products?.length > 0 ? (
                                 <Products
+                                    user={user}
                                     form={form}
                                     products={products}
                                     setProducts={setProducts}
