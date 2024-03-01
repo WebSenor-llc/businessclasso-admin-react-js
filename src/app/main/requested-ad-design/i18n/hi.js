@@ -1,5 +1,3 @@
-import OptionsTranslation from "src/app/common/common-transaltion/OptionsTranslation";
-
 const locale = {
     EDIT: "EDIT",
     REQUESTEDADDESIGN: "REQUESTEDADDESIGN",
@@ -10,8 +8,7 @@ const locale = {
     UPLOADMESSAGE: "UPLOADMESSAGE",
     UPLOADSAMPLE: "UPLOADSAMPLE",
     REMOVE: "REMOVE",
-
-    ...OptionsTranslation.hi,
+    STATUS: "STATUS",
 };
 
 export default locale;

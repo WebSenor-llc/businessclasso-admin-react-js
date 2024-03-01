@@ -11,6 +11,14 @@ import { useTranslation } from "react-i18next";
 
 const cols = [
     {
+        id: "store.business_name",
+        align: "left",
+        disablePadding: false,
+        label: "Business Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "ad_type",
         align: "left",
         disablePadding: false,
@@ -23,6 +31,22 @@ const cols = [
         align: "left",
         disablePadding: false,
         label: "Final Cost",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "request_ad_design_paid_amount",
+        align: "left",
+        disablePadding: false,
+        label: "Paid Amount",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "remaining_amount",
+        align: "left",
+        disablePadding: false,
+        label: "Remaining Amount",
         sort: false,
         showInFilter: true,
     },
@@ -96,6 +120,7 @@ function RequestedAdDesignList() {
                     isCategories={true}
                     onGetTableData={onGetTableData}
                     resource={"ad-design-request"}
+                    requestAdDesignList
                     editRoleAction={
                         hasActionPermission("admin_ads_design_request_update", allPermissions) ? (
                             <Button
@@ -117,7 +142,6 @@ function RequestedAdDesignList() {
                             </IconButton>
                         ) : ""
                     }
-                    actionLength={2}
                 />
             }
         />

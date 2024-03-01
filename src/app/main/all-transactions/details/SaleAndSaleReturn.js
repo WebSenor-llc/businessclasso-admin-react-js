@@ -5,9 +5,6 @@ function SaleAndSaleReturn({ user, data }) {
 
     return (
         <div className="p-20">
-            <Typography className="font-semibold text-[40px]">INVOICE</Typography>
-            <Divider className="my-10" />
-
             <div className="mt-20 grid md:grid-cols-2 gap-10">
                 <div>
                     <Typography className="font-medium mt-5 text-[14px]">

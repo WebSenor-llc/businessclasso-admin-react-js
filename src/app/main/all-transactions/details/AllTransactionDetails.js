@@ -15,8 +15,6 @@ function AllTransactionDetails() {
     const { user } = store.getState()
     const [data, setData] = useState(null)
     const [loading, setloading] = useState(false)
-    const [modalData, setModalData] = useState(null)
-    const [showModal, setShowModal] = useState(false)
     const [noDataFound, setNoDataFound] = useState(false)
     const { transaction_id, transaction_type } = useParams()
 
@@ -49,7 +47,7 @@ function AllTransactionDetails() {
             }}
             header={
                 <CommonListHeader
-                    title={formattedTitle(transaction_type) || 'All Transaction Details'}
+                    title={(formattedTitle(transaction_type) || "All Transaction") + " Details"}
                     navigateBack={() => navigate(-1)}
                 />
             }

@@ -50,7 +50,7 @@ const cols = [
   },
 ];
 
-const otherTransactionTypes = ["Other_Income", "Expenses", "Capital", "current_assets", "non_current_assets", "fixed_assets", "non_current_investments", "deferred_tax_assets_net", 'long_term_loans_and_advances', "other_non_current_assets", "current_investments", "short_term_loans_and_advances", "other_current_assets", "current_liabilities", "non_current_liabilities", "current_liabilities", "deferred_tax_liabilities_net", "other_long_term_liabilities", "short_term_borrowings", "other_current_liabilities"]
+const otherTransactionTypes = ["Other_Income", "Expenses", "Capital", "current_assets", "non_current_assets", "fixed_assets", "non_current_investments", "deferred_tax_assets_net", 'long_term_loans_and_advances', "other_non_current_assets", "current_investments", "short_term_loans_and_advances", "other_current_assets", "current_liabilities", "non_current_liabilities", "current_liabilities", "deferred_tax_liabilities_net", "other_long_term_liabilities", "short_term_borrowings", "other_current_liabilities", "opening_balance"]
 
 function AllTransactionsList() {
   const navigate = useNavigate();

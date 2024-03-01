@@ -2290,7 +2290,7 @@ function ListTable(props) {
                       )}
 
                       <TableCell
-                       className="p-4 md:p-4"
+                       className="p-4 md:p-4 text-center"
                       >
                         Sr. No.
                       </TableCell>
@@ -2711,6 +2711,11 @@ function ListTable(props) {
 
                                      if (col?.formatTitle) {
                                         value = formattedTitle(n[col?.id])
+                                     }
+
+                                     if (props?.requestAdDesignList && col?.id == "request_ad_design_paid_amount") {
+                                        const paidAmount = (parseFloat(n?.["final_cost"]) || 0) - (parseFloat(n?.["remaining_amount"]) || 0)
+                                        value = paidAmount? (parseFloat(paidAmount))?.toFixed(2) : 0
                                      }
 
                                       return (
