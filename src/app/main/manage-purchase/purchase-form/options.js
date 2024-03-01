@@ -117,11 +117,7 @@ export const delivery_status = [
     {
         id: "Received",
         label: "Received"
-    },
-    {
-        id: "Cancelled",
-        label: "Cancelled"
-    },
+    }
 ]
 
 export const ProductDefaultValues = {

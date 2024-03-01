@@ -26,11 +26,11 @@ function ViewSellInvoice() {
                 let subTotal = 0
                 if (product?.tax_type == "exclusive") {
                     const price = calculateExclusivePrice(parseFloat(product?.per_product_price), product?.tax)
-                    subTotal = product?.qty * price
+                    subTotal = product?.total_qty * price
                     total += subTotal
                 } else {
                     const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value || 0)
-                    subTotal = price * product?.qty
+                    subTotal = price * product?.total_qty
                     total += subTotal
                 }
             })
@@ -104,14 +104,14 @@ function ViewSellInvoice() {
 
                                     <TableBody>
                                         {products?.map((product, index) => {
-                                            const taxAmount = (product?.tax_value || 0) * product?.qty
+                                            const taxAmount = (product?.tax_value || 0) * product?.total_qty
                                             let subTotal = 0
                                             if (product?.tax_type == 'exclusive') {
                                                 const price = calculateExclusivePrice(parseFloat(product?.per_product_price), product?.tax)
-                                                subTotal = product?.qty * price
+                                                subTotal = product?.total_qty * price
                                             } else {
                                                 const price = parseFloat(product?.per_product_price) + parseFloat(product?.tax_value || 0)
-                                                subTotal = price * product?.qty
+                                                subTotal = price * product?.total_qty
                                             }
 
                                             return (
@@ -125,7 +125,7 @@ function ViewSellInvoice() {
                                                         {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        {product?.qty}
+                                                        {product?.total_qty}
                                                     </TableCell>
                                                     <TableCell align="center">
                                                         {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
@@ -149,7 +149,7 @@ function ViewSellInvoice() {
                                                             {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
                                                         </Typography>
                                                         <Typography className="mt-2 italic text-sm">
-                                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
+                                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)} x {product?.total_qty} + {taxAmount?.toFixed(2) || 0})
                                                         </Typography>
                                                     </TableCell>
                                                 </TableRow>

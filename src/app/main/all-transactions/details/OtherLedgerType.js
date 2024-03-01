@@ -21,7 +21,7 @@ function OtherLedgerType({ user, params, show, setShow }) {
                     resData = res?.data?.expenses
                 }
                 for (const key in resData) {
-                    if (key != "id" && key != "store_id" && key != "created_at" && key != "updated_at" && key != "deleted_at") {
+                    if (key != "id" && key != "store_id" && key != "created_at" && key != "updated_at" && key != "deleted_at" && key != "vendor_id") {
                         temp.push({ title: formattedTitle(key), value: resData?.[key], key })
                     }
                 }

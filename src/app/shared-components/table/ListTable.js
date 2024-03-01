@@ -2785,7 +2785,13 @@ function ListTable(props) {
                                                                     alt="" 
                                                                     className="h-[100px] w-[100px] object-contain"
                                                                   />
-                                                                ):(
+                                                                ) : col?.userImage ? (
+                                                                  <img 
+                                                                    src={"assets/icons/user-avatar.png"}
+                                                                    alt="" 
+                                                                    className="h-[50px] w-[50px] object-contain"
+                                                                  />
+                                                                ) : (
                                                                   <img 
                                                                     src={"assets/images/NoImage.png"}
                                                                     alt="" 

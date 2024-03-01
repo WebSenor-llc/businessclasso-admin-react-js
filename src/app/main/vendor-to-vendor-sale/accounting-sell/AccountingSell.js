@@ -23,8 +23,7 @@ import AppConfig from "src/utils/appConfig"
 
 const deliver_status = [{ id: "Pending", label: "Pending" },
 { id: "Dispatched", label: "Dispatched" },
-{ id: "Delivered", label: "Delivered" },
-{ id: "Cancelled", label: "Cancelled" }]
+{ id: "Delivered", label: "Delivered" }]
 
 const defaultValues = {
     isRequestedUser: false,
