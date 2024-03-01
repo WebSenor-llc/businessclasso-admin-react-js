@@ -102,6 +102,7 @@ function PaymentDialog({ t, show, setShow, data, watch }) {
               const url = AppConfig.apiUrl?.split("api/")
               window.open(url?.[0] + "payment/" + res?.data?.id)
               handlePaymentListner(res?.data?.id)
+              setLoading(false)
             } else {
               handleRazorPay(pay_res?.data, amount)
             }

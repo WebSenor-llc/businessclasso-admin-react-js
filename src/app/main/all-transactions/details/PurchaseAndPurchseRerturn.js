@@ -1,5 +1,5 @@
 import dayjs from "dayjs"
-import { Typography, Divider, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
+import { Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
 
 function PurchaseAndPurchseRerturn({ user, data }) {
 
@@ -34,13 +34,14 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                             <TableCell>ITEMS</TableCell>
                             <TableCell align="center">QUANTITY</TableCell>
                             <TableCell align="center">PRICE</TableCell>
-                            <TableCell align="center">TAX</TableCell>
+                            <TableCell align="center">TAX (%)</TableCell>
                             <TableCell align="center">TAX TYPE</TableCell>
-                            <TableCell align="center">AMOUNT</TableCell>
+                            <TableCell align="center">SUB TOTAL</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
                         {data?.purchaseitem?.map((product, index) => {
+                            const taxAmount = (product?.tax_value || 0) * product?.qty
                             let subTotal = 0
                             if (!product?.tax_type || product?.tax_type == "inclusive") {
                                 const price = parseFloat(product?.purchase_price) + (parseFloat(product?.tax_value) || 0)
@@ -68,7 +69,7 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center">
-                                            {product?.tax} %
+                                            {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                         </Typography>
                                     </TableCell>
                                     <TableCell>
@@ -79,6 +80,9 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                                     <TableCell>
                                         <Typography align="center" className="capitalize">
                                             {user?.data?.selected_store?.currency_data.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                        </Typography>
+                                        <Typography align="center" className="mt-2 italic text-sm">
+                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.purchase_price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
                                         </Typography>
                                     </TableCell>
                                 </TableRow>
