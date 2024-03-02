@@ -72,7 +72,7 @@ function ProductList() {
     const [debounceTimeout, setDebounceTimeout] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
     const user = useSelector(selectUser);
-   
+
     const checkPermission = (childData) => {
         setPermission(childData);
     };
@@ -83,11 +83,11 @@ function ProductList() {
 
     function viewDetails(rowData) {
         navigate("/apps/product/details/" + rowData?.id, {
-          state: {
-            product_name: rowData?.name
-          }
+            state: {
+                product_name: rowData?.name
+            }
         })
-      }
+    }
 
     const onGetTableData = (childData) => {
         setTableData(childData);
@@ -122,7 +122,7 @@ function ProductList() {
                     permission={'accounting_products_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
-                    columns={["hsn_code", "name", "category.name", "status"]}
+                    columns={["name", "master_product.barcode_no", "category.name", "total_qty"]}
                     downloadPdf={true}
                 />
             }
@@ -162,14 +162,14 @@ function ProductList() {
                         }
                         viewProductDetails={
                             <Button
-                              color="secondary"
-                              variant="contained"
-                              size="small"
-                              onGetProps={viewDetails}
+                                color="secondary"
+                                variant="contained"
+                                size="small"
+                                onGetProps={viewDetails}
                             >
-                              View Details
+                                View Details
                             </Button>
-                          }
+                        }
                     />
                 </div>
             }

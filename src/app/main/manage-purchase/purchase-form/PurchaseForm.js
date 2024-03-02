@@ -118,11 +118,12 @@ function PurchaseForm() {
                 const temp = []
                 product_array?.map(item => {
                     if (item?.item_type == 'Product') {
+                        const qty = Math.abs(Number(item?.product?.qty))
                         temp.push({
                             sell_item_id: item?.id,
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
-                            qty: parseFloat(item?.qty),
-                            amount: item?.per_product_price * item?.qty,
+                            qty,
+                            amount: item?.per_product_price * qty,
                             per_product_price: parseFloat(item?.per_product_price) || 0,
                             per_unit_purchase_price: item?.per_product_price || 0,
                             selling_price: parseFloat(item?.per_product_price) || 0,
@@ -136,7 +137,7 @@ function PurchaseForm() {
                             sell_tax_value: item?.tax_value || 0,
                             hsn_code: { id: item?.product?.hsn_code || '', label: item?.product?.hsn_code || '' },
                             barcode_no: item?.product?.barcode_no,
-                            orignal_qty: parseFloat(item?.qty)
+                            orignal_qty: qty
                         })
                         let price = 0
                         if (item?.tax_type == "exclusive") {
@@ -144,7 +145,7 @@ function PurchaseForm() {
                         } else {
                             price = parseFloat(item?.per_product_price) + (parseFloat(item?.tax_value) || 0)
                         }
-                        total += parseFloat(price) * item?.qty
+                        total += parseFloat(price) * qty
                     }
                 })
                 setValue("total", (parseFloat(total))?.toFixed(2))
