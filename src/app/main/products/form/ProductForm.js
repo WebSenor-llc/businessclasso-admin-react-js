@@ -89,6 +89,9 @@ function ProductForm() {
     _form.append("type", "Product")
     _form.append("status", "Active")
     _form.append('is_barcode', (data?.barcode_no || isBarcode) ? 1 : 0)
+    if (data?.master_product_id) {
+      _form.append("master_product_id", data?.master_product_id)
+    }
     if (data?.barcode_no && !product_id) {
       _form.append("barcode_no", data?.barcode_no)
     }
@@ -153,8 +156,10 @@ function ProductForm() {
                 setValue("name", res?.data?.[0]?.name || '')
                 setValue("short_name", res?.data?.[0]?.short_name || '')
                 setValue("hsn_code", { id: res?.data?.hsn_code || '', label: res?.data?.hsn_code || '' })
+                setValue("master_product_id", res?.data?.[0]?.id)
               } else {
                 store.dispatch(showMessage({ message: "No product found!!", variant: 'error' }))
+                setValue("master_product_id", "")
               }
             }
           }).catch(error => console.log(error)).finally(() => setProductsLoading(false))
@@ -288,7 +293,6 @@ function ProductForm() {
                       />
                     )}
                   />
-
                   <FuseCreateButton title={"Create Category"} url={"/apps/product-category/form"} />
                 </div>
 
