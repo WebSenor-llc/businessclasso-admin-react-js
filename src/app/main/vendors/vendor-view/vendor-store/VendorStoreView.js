@@ -178,7 +178,7 @@ function VendorStoreView() {
                                   Partner User Name
                                 </Typography>
                                 <Typography>
-                                  {storeData?.user?.username}
+                                  {storeData?.is_default == 1 ? storeData?.vendor?.username : storeData?.user?.username}
                                 </Typography>
                               </div>
 
@@ -340,7 +340,7 @@ function VendorStoreView() {
                   </div>
                   <div className="md:w-[40%] mb-20 mr-14 mt-24">
                     {storeData?.quotation_qr_src && (
-                      <Card className="mb-20"> 
+                      <Card className="mb-20">
                         <CardHeader
                           title="Business QR"
                           className="bg-primary-color font-medium"
