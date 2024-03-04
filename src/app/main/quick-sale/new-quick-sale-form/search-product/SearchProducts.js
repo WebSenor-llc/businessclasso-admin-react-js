@@ -8,6 +8,7 @@ import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import store from "app/store/index"
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
 import calculateTotalSellPrice from "src/utils/calculateTotalSellPrice"
+import { calculateExclusivePrice, reverseCalculate } from "src/utils/calculateGSTPrice"
 
 const schema = yup.object().shape({
     product: yup.object({ label: yup.string().required("Please select product.") }),
@@ -55,7 +56,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
         useForm({
             mode: 'onChange', defaultValues: {
                 product: { id: '', label: '' }, unit: { id: '', label: '' },
-                tax_type: "exclusive", cashback_type: 'Fixed'
+                tax_type: "inclusive", cashback_type: 'Fixed'
             }, resolver: yupResolver(schema)
         })
 
@@ -209,18 +210,26 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
 
     function handleAmountCalculate() {
         const qty = Number(getValues("qty"))
-        const price = parseFloat(getValues("price"))
+        let price = parseFloat(getValues("price"))
         const tax = parseFloat(getValues("tax")) || 0
-        const tax_value = price * tax / 100
+        const tax_type = getValues("tax_type")
+
         let total = 0
-        if (tax) {
-            const taxAmount = price * qty * tax / 100
-            total = price * qty + taxAmount
+        let tax_value = 0
+
+        if (tax_type == "inclusive") {
+            const inclusivePrice = reverseCalculate(price, tax)
+            tax_value = inclusivePrice * tax / 100
+            total = inclusivePrice * qty
         } else {
-            total = price * qty
+            const exclusivePrice = calculateExclusivePrice(price, tax)
+            tax_value = exclusivePrice * tax / 100
+            total = exclusivePrice * qty
         }
-        setValue("amount", total)
-        setValue("tax_value", tax_value)
+
+        setValue("amount", price)
+        setValue("per_unit_price", parseFloat(total)?.toFixed(2) || 0)
+        setValue("tax_value", parseFloat(tax_value)?.toFixed(2) || 0)
     }
 
     function handleCreateUnit(response, data) {
@@ -414,27 +423,46 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 />
                             )}
                         />
-                        {/* {isTaxRequired && ( */}
-                        <Controller
-                            name="tax"
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    label="Tax (%)"
-                                    type="number"
-                                    variant="outlined"
+                        <div>
+                            <Controller
+                                name="tax"
+                                defaultValue=""
+                                control={control}
+                                render={({ field }) => (
+                                    <TextField
+                                        {...field}
+                                        label={"Tax (%)"}
+                                        type="number"
+                                        variant="outlined"
+                                        onChange={(e) => {
+                                            field.onChange(e)
+                                            handleAmountCalculate()
+                                        }}
+                                        error={errors?.tax?.message || ""}
+                                        helperText={errors?.tax?.message || ""}
+                                    />
+                                )}
+                            />
+                            <FormControl>
+                                <RadioGroup
+                                    row
+                                    aria-labelledby="demo-row-radio-buttons-group-label"
+                                    name="row-radio-buttons-group"
+                                    defaultValue="inclusive"
                                     onChange={(e) => {
-                                        field.onChange(e)
+                                        setValue("tax_type", e.target.value)
                                         handleAmountCalculate()
                                     }}
-                                    error={errors?.tax?.message || ""}
-                                    helperText={errors?.tax?.message || ""}
-                                />
-                            )}
-                        />
-                        {/* )} */}
+                                >
+                                    <FormControlLabel value="inclusive" control={<Radio />} label={
+                                        <Typography className="text-sm"> Inclusive </Typography>
+                                    } />
+                                    <FormControlLabel value="exclusive" control={<Radio />} label={
+                                        <Typography className="text-sm"> Exclusive </Typography>
+                                    } />
+                                </RadioGroup>
+                            </FormControl>
+                        </div>
                         {itemType == "Product" && (
                             <Controller
                                 name={"unit"}
@@ -493,22 +521,29 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 </RadioGroup>
                             </FormControl>
                         </div>
-                        <Controller
-                            name="amount"
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    label="Sub Total"
-                                    type="number"
-                                    variant="outlined"
-                                    InputProps={{ readOnly: true }}
-                                    error={errors?.amount?.message || ""}
-                                    helperText={errors?.amount?.message || ""}
-                                />
+                        <div>
+                            <Controller
+                                name="amount"
+                                defaultValue=""
+                                control={control}
+                                render={({ field }) => (
+                                    <TextField
+                                        {...field}
+                                        label="Sub Total"
+                                        type="number"
+                                        variant="outlined"
+                                        InputProps={{ readOnly: true }}
+                                        error={errors?.amount?.message || ""}
+                                        helperText={errors?.amount?.message || ""}
+                                    />
+                                )}
+                            />
+                            {watch("amount") && (
+                                <Typography className="mt-5 text-sm font-medium">
+                                    Per Unit Price = {watch("per_unit_price") || 0}
+                                </Typography>
                             )}
-                        />
+                        </div>
                     </div>
                 )}
             </div>
