@@ -101,6 +101,7 @@ function EmptyQRList() {
                         cols={cols}
                         onGetTableData={onGetTableData}
                         resource={"empty_qr-list"}
+                        rowsPerPage={[36, 72, 108, 144, 180, 216, 252]}
                         editRoleAction={
                             <Button
                                 size="small"

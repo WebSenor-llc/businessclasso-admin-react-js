@@ -3065,7 +3065,7 @@ function ListTable(props) {
             nextIconButtonProps={{
               'aria-label': t("NEXTPAGE"),
             }}
-            rowsPerPageOptions={[5, 10, 15, 25, 50, 100, 250]}
+            rowsPerPageOptions={props?.rowsPerPage ? props?.rowsPerPage : [5, 10, 15, 25, 50, 100]}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
