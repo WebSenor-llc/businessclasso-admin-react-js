@@ -6,7 +6,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useState } from "react";
 import UpdateBalance from "../update-balance/UpdateBalance";
 
-function Ledger({ setValue, item, index, setLoading, control, errors, getOpeningBalanceDetails }) {
+function Ledger({ t, setValue, item, index, setLoading, control, errors, getOpeningBalanceDetails, hasPermissions }) {
     const [modal, setModal] = useState({ show: false, data: null })
 
     function handleModalOpen() {
@@ -35,7 +35,7 @@ function Ledger({ setValue, item, index, setLoading, control, errors, getOpening
                                     setValue(`opening_balance[${index}].isEdited`, true)
                                 }}
                                 className="mx-4 mt-8 mb-16"
-                                label="Balance"
+                                label={t("BALANCE")}
                                 type="number"
                                 variant="outlined"
                                 InputProps={{ readOnly: !item?.isEditable }}
@@ -61,7 +61,7 @@ function Ledger({ setValue, item, index, setLoading, control, errors, getOpening
                                             setValue(`opening_balance[${index}].isEdited`, true)
                                         }}
                                         format="DD-MM-YYYY"
-                                        label="Migration Date"
+                                        label={t("MIGRATIONDATE")}
                                         disableFuture
                                         readOnly={item?.migration_date}
                                         slotProps={{
@@ -79,7 +79,7 @@ function Ledger({ setValue, item, index, setLoading, control, errors, getOpening
                     />
                 </div>
 
-                {item?.balance != 0 && (
+                {(item?.balance != 0 && hasPermissions) && (
                     <div>
                         <Button
                             className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
@@ -87,7 +87,7 @@ function Ledger({ setValue, item, index, setLoading, control, errors, getOpening
                             color="secondary"
                             onClick={handleModalOpen}
                         >
-                            Edit
+                            {t("EDIT")}
                         </Button>
                     </div>
                 )}
@@ -95,6 +95,7 @@ function Ledger({ setValue, item, index, setLoading, control, errors, getOpening
 
             {modal.show && (
                 <UpdateBalance
+                    t={t}
                     item={item}
                     modal={modal}
                     setLoading={setLoading} setModal={setModal}

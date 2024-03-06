@@ -7,7 +7,7 @@ import { showMessage } from "app/store/fuse/messageSlice"
 import apiService from "src/app/services/apiService/apiService"
 import dayjs from "dayjs"
 
-function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
+function UpdateBalance({ t, modal, item, setModal, getOpeningBalanceDetails }) {
     const [loading, setLoading] = useState(false)
     const [editType, setEditType] = useState('incr')
     const { handleSubmit, watch, control, formState: { errors } } = useForm()
@@ -40,11 +40,11 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
     return (
         <CommonActionModal
             open={modal.show}
-            title={"Update " + modal?.data?.ledger_type + " Opening Balance"}
+            title={t("UPDATE") + " " + modal?.data?.ledger_type + " " + t("OPENINGBALANCE")}
             handleClose={() => setModal({ show: false, data: null })}
             content={
                 <div className="mx-4 grid gap-10">
-                    <Typography className="text-sm font-medium"> Current Balance : {item?.balance}</Typography>
+                    <Typography className="text-sm font-medium"> {t("CURRENTBALANCE")} : {item?.balance}</Typography>
                     <FormControl disabled={Boolean(loading)}>
                         <RadioGroup
                             row
@@ -53,8 +53,8 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                             value={editType}
                             onChange={(e) => setEditType(e.target.value)}
                         >
-                            <FormControlLabel value="incr" control={<Radio />} label="Add" />
-                            <FormControlLabel value="dcr" control={<Radio />} label="Less" />
+                            <FormControlLabel value="incr" control={<Radio />} label={t("ADD")} />
+                            <FormControlLabel value="dcr" control={<Radio />} label={t("LESS")} />
                         </RadioGroup>
                     </FormControl>
 
@@ -66,7 +66,7 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                             <TextField
                                 {...field}
                                 className="my-8"
-                                label={editType == 'incr' ? "Add" : "Less"}
+                                label={editType == 'incr' ? t("ADD") : t("LESS")}
                                 type="number"
                                 variant="outlined"
                                 error={Boolean(errors?.new_balance)}
@@ -78,7 +78,7 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                     />
                     {watch("new_balance") && (
                         <Typography className="text-sm font-medium">
-                            Balance after update : {
+                            {t("BALANCEAFTERUPDATE")} : {
                                 editType == 'incr' ? (Number(modal?.data?.balance) || 0) + (Number(watch("new_balance") || 0))
                                     : (Number(modal?.data?.balance) || 0) - (Number(watch("new_balance") || 0))
                             }
@@ -90,10 +90,9 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                 <>
                     <Button
                         className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
-                        variant="contained"
                         onClick={() => setModal({ show: false, data: null })}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
@@ -102,7 +101,7 @@ function UpdateBalance({ modal, item, setModal, getOpeningBalanceDetails }) {
                         disabled={Boolean(!watch("new_balance") || loading)}
                         onClick={handleSubmit(onSubmit)}
                     >
-                        Update
+                        {t("UPDATE")}
                     </Button>
                 </>
             }

@@ -11,15 +11,25 @@ import dayjs from "dayjs"
 import { showMessage } from "app/store/fuse/messageSlice"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import { Button } from "@mui/material"
+import { useSelector } from "react-redux"
+import hasActionPermission from "src/utils/hasActionPermission"
+import { useTranslation } from "react-i18next"
 
 function OpeningBalanceForm() {
+    const { t } = useTranslation("opening-balance")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
     const [showAlert, setShowAlert] = useState(false)
     const [submittedData, setSubmittedData] = useState(null)
+    const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions);
     const { handleSubmit, control, setValue, watch, formState: { errors, isDirty } }
         = useForm({ defaultValues: { opening_balance: [] } })
+
+    const checkPermission = (childData) => {
+        setPermission(childData);
+    };
 
     const getOpeningBalanceDetails = () => {
         setLoading(true)
@@ -79,12 +89,14 @@ function OpeningBalanceForm() {
             <FusePageCarded
                 header={
                     <CommonListHeader
-                        title={"Opening Balance"}
+                        title={t("OPENINGBALANCE")}
                         navigateBack={() => navigate(-1)}
                         hideActionIcon
-                        popupAction={handleSubmit(onSubmit)}
+                        popupAction={permission ? handleSubmit(onSubmit) : ""}
                         disabled={Boolean(loading) || !isDirty}
-                        popupActionTitle={"Submit"}
+                        popupActionTitle={t("SUBMIT")}
+                        checkPermission={checkPermission}
+                        permission={"partner_opening_balance_update"}
                     />
                 }
                 content={
@@ -94,6 +106,7 @@ function OpeningBalanceForm() {
                         <div className="p-16 sm:p-24 max-w-4xl min-h-[80vh]">
                             {watch('opening_balance')?.map((item, index) => (
                                 <Ledger
+                                    t={t}
                                     item={item}
                                     index={index}
                                     setLoading={setLoading}
@@ -101,6 +114,7 @@ function OpeningBalanceForm() {
                                     errors={errors}
                                     setValue={setValue}
                                     getOpeningBalanceDetails={getOpeningBalanceDetails}
+                                    hasPermissions={hasActionPermission("partner_opening_balance_update", allPermissions) ? true : false}
                                 />
                             ))}
                         </div>
@@ -112,10 +126,10 @@ function OpeningBalanceForm() {
                 <CommonActionModal
                     open={showAlert}
                     handleClose={() => setShowAlert(false)}
-                    title="Warning Message"
+                    title={t("WARNING")}
                     content={
                         <div className="font-medium">
-                            Please make sure that you have entered correct value in the respective opening balance, as this data will be used for all the accounting calculations. Click on "Continue" to confirm.
+                            {t("WARNINGMSG")}
                         </div>
                     }
                     actions={
@@ -124,7 +138,7 @@ function OpeningBalanceForm() {
                                 disabled={Boolean(loading)}
                                 onClick={() => setShowAlert(false)}
                             >
-                                No
+                                {t("NO")}
                             </Button>
                             <Button
                                 color="secondary"
@@ -132,7 +146,7 @@ function OpeningBalanceForm() {
                                 disabled={Boolean(loading)}
                                 onClick={handleUpdateOpeningBalance}
                             >
-                                Yes
+                                {t("YES")}
                             </Button>
                         </>
                     }

@@ -7,6 +7,7 @@ import { Button, TextField } from "@mui/material";
 import hasActionPermission from "src/utils/hasActionPermission";
 import { useSelector } from "react-redux";
 import { selectUser } from "app/store/userSlice";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -64,6 +65,7 @@ const cols = [
 ];
 
 function ProductList() {
+    const { t } = useTranslation("manage-products")
     const navigate = useNavigate();
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -114,7 +116,7 @@ function ProductList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Products"}
+                    title={t("PRODUCTS")}
                     action={"/apps/product/form"}
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
@@ -130,7 +132,7 @@ function ProductList() {
                 <div className="px-6">
                     <div className="flex items-center gap-10 p-10 justify-center">
                         <TextField
-                            label="Search Product"
+                            label={t("SEARCHPRODUCTS")}
                             type="text"
                             variant="outlined"
                             className="w-full"
@@ -156,7 +158,7 @@ function ProductList() {
                                     size="small"
                                     onGetProps={pageEditProps}
                                 >
-                                    Edit
+                                    {t("EDIT")}
                                 </Button>
                             ) : ""
                         }
@@ -167,7 +169,7 @@ function ProductList() {
                                 size="small"
                                 onGetProps={viewDetails}
                             >
-                                View Details
+                                {t("VIEWDETAILS")}
                             </Button>
                         }
                     />

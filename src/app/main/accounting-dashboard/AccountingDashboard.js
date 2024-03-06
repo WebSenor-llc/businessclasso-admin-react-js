@@ -10,6 +10,13 @@ import apiService from "src/app/services/apiService/apiService";
 import generateRandomColor from "src/utils/generateRandomColor";
 import AccountingQuickPanel from "./AccountingQuickPanel";
 import { useNavigate } from "react-router-dom";
+import i18n from "src/i18n";
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+import { useTranslation } from "react-i18next";
+
+i18n.addResourceBundle("en", "accounting-dashboard", en)
+i18n.addResourceBundle("hi", "accounting-dashboard", hi)
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   "& .FusePageSimple-header": {
@@ -32,8 +39,9 @@ const animate = {
 };
 
 function AccountingDashboard() {
+  const { t } = useTranslation("accounting-dashboard")
   const { user } = store.getState();
-  const navigate=useNavigate();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [analyticsData, setAnalyticsData] = useState([]);
 
@@ -63,9 +71,7 @@ function AccountingDashboard() {
 
   return (
     <Root
-      header={
-        <CommonListHeader title={"Accounts & Inventory Analytics"} hideSearch  navigateBack={() => { navigate(-1) }}/>
-      }
+      header={<CommonListHeader title={t("ACCOUNTINGDASHBOARD")} hideSearch />}
       content={
         loading ? (
           <FuseLoading />
@@ -99,8 +105,8 @@ function AccountingDashboard() {
                             {item?.value?.toString().includes(".")
                               ? Number(item?.value).toFixed(2)
                               : item?.value === null
-                              ? "N/A"
-                              : item?.value}
+                                ? "N/A"
+                                : item?.value}
                           </Typography>
                         </div>
                         <Typography className="flex flex-col font-600 items-baseline  text-primary-new  justify-center w-full mt-20 mb-20">
@@ -118,7 +124,7 @@ function AccountingDashboard() {
                 })}
             </motion.div>
 
-            <AccountingQuickPanel />
+            <AccountingQuickPanel t={t} />
           </div>
         )
       }

@@ -7,7 +7,7 @@ import FuseInformation from "src/app/common/information/FuseInformation";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import CropperModal from "./CropperModal";
 
-function ProductImages({ productImages, errors, setProductImages, setValue }) {
+function ProductImages({ t, productImages, errors, setProductImages, setValue }) {
     const [cropperImg, setCropperImg] = useState(null)
     const [isImageDeleting, setIsImageDeleting] = useState(false)
     const [showCropperModal, setShowCropperModal] = useState(false)
@@ -20,7 +20,7 @@ function ProductImages({ productImages, errors, setProductImages, setValue }) {
                 setShowCropperModal(true)
             } else {
                 store.dispatch(
-                    showMessage({ message: "You can upload maximum 5 images of product", variant: 'error' })
+                    showMessage({ message: t("PRODUCTIMAGELIMIT"), variant: 'error' })
                 )
             }
         }
@@ -48,6 +48,7 @@ function ProductImages({ productImages, errors, setProductImages, setValue }) {
         <React.Fragment>
             {showCropperModal && (
                 <CropperModal
+                    t={t}
                     productImages={productImages}
                     setProductImages={setProductImages}
                     setValue={setValue}
@@ -98,7 +99,7 @@ function ProductImages({ productImages, errors, setProductImages, setValue }) {
                             disabled={isImageDeleting}
                             onClick={() => handleRemoveImage(item, index)}
                         >
-                            Remove
+                            {t("REMOVE")}
                         </Button>
                     </div>
                 ))}
@@ -125,7 +126,7 @@ function ProductImages({ productImages, errors, setProductImages, setValue }) {
                         />
 
                         <Typography className="p-10 font-medium">
-                            + Add
+                            + {t("ADD")}
                         </Typography>
                     </Box>
                 )}
@@ -135,7 +136,7 @@ function ProductImages({ productImages, errors, setProductImages, setValue }) {
             )}
 
             <div className="mt-10">
-                <FuseInformation content={"You can upload upto 5 images of product."} />
+                <FuseInformation content={t("PRODUCTIMAGELIMIT")} />
             </div>
         </React.Fragment>
     )

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Button } from "@mui/material"
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -44,6 +45,7 @@ const cols = [
 ];
 
 function ServiceCategoryList() {
+    const { t } = useTranslation("manage-services")
     const navigate = useNavigate();
     const { user } = store.getState()
     const [permission, setPermission] = useState(false);
@@ -71,7 +73,7 @@ function ServiceCategoryList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Service Category"}
+                    title={t("SERVICECATEGORY")}
                     action={"/apps/service-category/form"}
                     checkPermission={checkPermission}
                     visibleButton={permission}
@@ -97,7 +99,7 @@ function ServiceCategoryList() {
                                 size="small"
                                 onGetProps={pageEditProps}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         }
                         actionLength={2}

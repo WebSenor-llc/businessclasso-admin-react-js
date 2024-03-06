@@ -11,6 +11,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import apiService from "src/app/services/apiService/apiService";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
 
 const schema = yup.object().shape({
     dynamicFields: yup.array().of(
@@ -19,6 +20,7 @@ const schema = yup.object().shape({
 })
 
 function ServiceCategoryForm() {
+    const { t } = useTranslation("manage-services")
     const navigate = useNavigate();
     const { user } = store.getState()
     const { category_id } = useParams();
@@ -95,7 +97,7 @@ function ServiceCategoryForm() {
                 header={
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
-                        title={"Service Category"}
+                        title={t("SERVICECATEGORY")}
                         disabled={loading}
                         id={category_id}
                     />
@@ -106,6 +108,7 @@ function ServiceCategoryForm() {
                     ) : (
                         <div className="p-16 sm:p-24 max-w-6xl min-h-[80vh]">
                             <CategoryFields
+                                t={t}
                                 category_id={category_id}
                                 control={control}
                                 errors={errors}

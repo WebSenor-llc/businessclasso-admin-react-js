@@ -15,8 +15,10 @@ import apiService from "src/app/services/apiService/apiService"
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton"
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination"
 import FuseInformation from "src/app/common/information/FuseInformation"
+import { useTranslation } from "react-i18next"
 
 function ServicesForm() {
+    const { t } = useTranslation("manage-service")
     const navigate = useNavigate()
     const { user } = store.getState()
     const { service_id } = useParams();
@@ -24,6 +26,9 @@ function ServicesForm() {
     const [noDataFound, setNoDataFound] = useState(false);
     const [images, setImages] = useState([]);
     const [isImageDeleting, setIsImageDeleting] = useState(false)
+    const [debounceTime, setDebounceTime] = useState(null)
+    const [hsnCodeOptions, setHsnCodeOptions] = useState([])
+    const [hsnCodeLoading, setHsnCodeLoading] = useState(false)
     const { handleSubmit, control, setValue, formState: { errors } } =
         useForm({ mode: 'onChange', defaultValues, resolver: yupResolver(schema) })
 
@@ -47,9 +52,9 @@ function ServicesForm() {
                     setImages(temp)
                     setValue("images", temp)
                     setValue("name", res?.data?.name)
-                    setValue("hsn_code", res?.data?.hsn_code || "")
+                    setValue("hsn_code", { id: res?.data?.hsn_code || '', label: res?.data?.hsn_code || '' })
                     setValue("short_name", res?.data?.short_name)
-                    setValue("category_id", { id: res?.data?.category?.id||"", label: res?.data?.category?.name ||""})
+                    setValue("category_id", { id: res?.data?.category?.id || "", label: res?.data?.category?.name || "" })
                 }
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
@@ -65,7 +70,7 @@ function ServicesForm() {
                 setValue("images", temp)
             } else {
                 store.dispatch(
-                    showMessage({ message: "You can upload maximum 5 images of service", variant: 'error' })
+                    showMessage({ message: t("SERVICEIMAGELIMIT"), variant: 'error' })
                 )
             }
         }
@@ -102,7 +107,7 @@ function ServicesForm() {
         _payload.append("status", "Active")
         for (const key in data) {
             if (key != 'images') {
-                if (key == 'category_id') {
+                if (key == 'category_id' || key == 'hsn_code') {
                     _payload.append(key, data?.[key]?.id)
                 } else {
                     _payload.append(key, data?.[key])
@@ -127,6 +132,31 @@ function ServicesForm() {
         }
     }
 
+    function searchHsnCode(searchedText) {
+        if (debounceTime) {
+            clearTimeout(debounceTime)
+        }
+        setDebounceTime(
+            setTimeout(() => {
+                if (!searchedText) {
+                    setHsnCodeLoading(false)
+                    setHsnCodeOptions([])
+                    return
+                } else if (searchedText?.length >= 3) {
+                    apiService.searchHSNCode(searchedText).then(res => {
+                        if (res?.code == 200) {
+                            const temp = []
+                            res?.data?.forEach(item => {
+                                temp.push({ id: item?.code, label: item?.code })
+                            })
+                            setHsnCodeOptions(temp)
+                        }
+                    }).catch(error => console.log(error)).finally(() => setHsnCodeLoading(false))
+                }
+            }, 1000)
+        )
+    }
+
     return noDataFound ? (
         <FuseNoDataFound title={"Data"} />
     ) : (
@@ -135,13 +165,13 @@ function ServicesForm() {
                 header={
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
-                        title={"Service"}
+                        title={t("SERVICE")}
                         disabled={loading}
                         id={service_id}
                     />
                 }
                 content={
-                    <div className="p-16 sm:p-24">
+                    <div className="p-16 sm:p-24 min-h-[80vh]">
                         {images?.length == 0 && (
                             <Box
                                 sx={{
@@ -183,7 +213,7 @@ function ServicesForm() {
                                         disabled={isImageDeleting}
                                         onClick={() => handleRemoveImage(item, index)}
                                     >
-                                        Remove
+                                        {t("REMOVE")}
                                     </Button>
                                 </div>
                             ))}
@@ -210,7 +240,7 @@ function ServicesForm() {
                                     />
 
                                     <Typography className="p-10 font-medium">
-                                        + Add
+                                        + {t("ADD")}
                                     </Typography>
                                 </Box>
                             )}
@@ -231,7 +261,7 @@ function ServicesForm() {
                                     control={control}
                                     render={({ field: { onChange, value } }) => (
                                         <DropdownPagination
-                                            label={"Category"}
+                                            label={t("CATEGORY")}
                                             onChange={(event, newValue) => {
                                                 onChange(newValue);
                                             }}
@@ -243,7 +273,7 @@ function ServicesForm() {
                                         />
                                     )}
                                 />
-                                <FuseCreateButton title={"Create Category"} url={"/apps/service-category/form"} />
+                                <FuseCreateButton title={t("CREATECATEGORY")} url={"/apps/service-category/form"} />
                             </div>
 
                             <Controller
@@ -254,7 +284,7 @@ function ServicesForm() {
                                     <TextField
                                         {...field}
                                         className="mx-4 mt-8 mb-16"
-                                        label="Service Name"
+                                        label={t("SERVICENAME")}
                                         type="text"
                                         variant="outlined"
                                         error={errors?.name || ""}
@@ -271,7 +301,7 @@ function ServicesForm() {
                                     <TextField
                                         {...field}
                                         className="mx-4 mt-8 mb-16"
-                                        label="Additional Service Information (Optional)"
+                                        label={t("ADDITIONALSERVICEINFORMATION")}
                                         type="text"
                                         variant="outlined"
                                         error={errors?.short_name || ""}
@@ -284,15 +314,28 @@ function ServicesForm() {
                                 name="hsn_code"
                                 defaultValue=""
                                 control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        className="mx-4 mt-8 mb-16"
-                                        label="SAC Code (Optional)"
-                                        type="text"
-                                        variant="outlined"
-                                        error={errors?.hsn_code || ""}
-                                        helperText={errors?.hsn_code?.message || ""}
+                                render={({ field: { onChange, value } }) => (
+                                    <Autocomplete
+                                        loading={hsnCodeLoading}
+                                        options={hsnCodeOptions}
+                                        onChange={(event, item) => {
+                                            onChange(item)
+                                        }}
+                                        value={value}
+                                        onInputChange={(event, newInputValue) => {
+                                            setHsnCodeLoading(true)
+                                            searchHsnCode(newInputValue)
+                                        }}
+                                        className="w-full mx-4 mt-8 mb-16"
+                                        renderInput={(params) => (
+                                            <TextField
+                                                {...params}
+                                                label={t("SEARCHSACCODE")}
+                                                fullWidth
+                                                error={!!errors?.hsn_code?.id}
+                                                helperText={errors?.hsn_code?.id ? errors?.hsn_code?.id?.message : null}
+                                            />
+                                        )}
                                     />
                                 )}
                             />

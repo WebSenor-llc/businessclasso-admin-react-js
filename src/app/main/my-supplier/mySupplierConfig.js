@@ -1,5 +1,11 @@
 import MySupplierForm from "./MySupplierForm";
 import MySupplierList from "./MySupplierList";
+import i18n from "src/i18n";
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "supplier", en)
+i18n.addResourceBundle("hi", "supplier", hi)
 
 const MySupplierConfig = {
   setting: {

@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -45,6 +46,7 @@ const cols = [
 ];
 
 function ProductCategoryList() {
+  const { t } = useTranslation("manage-products")
   const navigate = useNavigate();
   const { user } = store.getState()
   const [permission, setPermission] = useState(false);
@@ -87,7 +89,7 @@ function ProductCategoryList() {
       }}
       header={
         <CommonListHeader
-          title={"Products Category"}
+          title={t("PRODUCTSCATEGORY")}
           action={"/apps/product-category/form"}
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
@@ -128,7 +130,7 @@ function ProductCategoryList() {
                   size="small"
                   onGetProps={pageEditProps}
                 >
-                  Edit
+                  {t("EDIT")}
                 </Button>
               ) : ""
             }

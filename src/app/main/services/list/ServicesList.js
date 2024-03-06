@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Button } from "@mui/material"
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -44,8 +45,8 @@ const cols = [
 ];
 
 function ServicesList() {
+    const { t } = useTranslation("manage-service")
     const navigate = useNavigate();
-    const { user } = store.getState()
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const allPermissions = useSelector(({ auth }) => auth.permissions)
@@ -71,7 +72,7 @@ function ServicesList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Services"}
+                    title={t("SERVICES")}
                     action={"/apps/services/form"}
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
@@ -94,7 +95,7 @@ function ServicesList() {
                                 size="small"
                                 onGetProps={pageEditProps}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         }
                     />

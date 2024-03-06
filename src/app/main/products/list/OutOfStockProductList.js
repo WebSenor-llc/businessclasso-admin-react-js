@@ -4,6 +4,7 @@ import store from "app/store/index";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -41,6 +42,7 @@ const cols = [
 ];
 
 function OutOfStockProductList() {
+  const { t } = useTranslation("manage-products")
   const navigate = useNavigate();
   const { user } = store.getState();
   const [tableData, setTableData] = useState(null);
@@ -63,7 +65,7 @@ function OutOfStockProductList() {
       }}
       header={
         <CommonListHeader
-          title={"Out Of Stock Products"}
+          title={t("OUTOFSTOCKPRODUCTS")}
           navigateBack={() => navigate(-1)}
           download={true}
           downloadData={tableData?.data?.data}

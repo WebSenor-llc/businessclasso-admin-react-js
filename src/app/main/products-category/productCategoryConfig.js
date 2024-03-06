@@ -1,6 +1,12 @@
 import { authRoles } from "src/app/auth"
 import ProductCategoryList from "./list/ProductCategoryList"
 import ProductCategoryForm from "./form/ProductCategoryForm"
+import i18n from "src/i18n";
+import en from "../products/i18n/en"
+import hi from "../products/i18n/hi"
+
+i18n.addResourceBundle("en", "manage-products", en)
+i18n.addResourceBundle("hi", "manage-products", hi)
 
 const ProductCategoryConfig = {
     settings: {

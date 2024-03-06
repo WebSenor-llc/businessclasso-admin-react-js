@@ -4,7 +4,7 @@ import { Cropper } from "react-cropper";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import defaultImageCropped from "src/utils/defaultImageCropped";
 
-function CropperModal({ show, setShow, cropperImg, setValue, setProductImages, productImages }) {
+function CropperModal({ t, show, setShow, cropperImg, setValue, setProductImages, productImages }) {
     const cropperRef = useRef(null);
 
     const onCrop = () => {
@@ -55,7 +55,7 @@ function CropperModal({ show, setShow, cropperImg, setValue, setProductImages, p
                         color="secondary"
                         onClick={handleClose}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         variant="contained"
@@ -63,7 +63,7 @@ function CropperModal({ show, setShow, cropperImg, setValue, setProductImages, p
                         color="secondary"
                         onClick={onCrop}
                     >
-                        Done
+                        {t("DONE")}
                     </Button>
                 </>
             }

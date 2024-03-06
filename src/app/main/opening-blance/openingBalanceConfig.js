@@ -1,5 +1,11 @@
 import AccountingDashboard from "../accounting-dashboard/AccountingDashboard"
 import OpeningBalanceForm from "./form/OpeningBalanceForm"
+import i18n from "src/i18n"
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "opening-balance", en)
+i18n.addResourceBundle("hi", "opening-balance", hi)
 
 const OpeningBalanceConfing = {
     settings: {

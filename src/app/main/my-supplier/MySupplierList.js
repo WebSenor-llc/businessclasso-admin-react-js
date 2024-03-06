@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -62,6 +63,7 @@ const cols = [
 ];
 
 function MySupplierList() {
+  const { t } = useTranslation("supplier")
   const navigate = useNavigate();
   const { user } = store.getState()
   const [permission, setPermission] = useState(false);
@@ -104,7 +106,7 @@ function MySupplierList() {
       }}
       header={
         <CommonListHeader
-          title={"My Supplier"}
+          title={t("MYSUPPLIER")}
           action={"/apps/my-supplier/form"}
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
@@ -120,7 +122,7 @@ function MySupplierList() {
         <div className="px-6">
           <div className="flex items-center gap-10 p-10 justify-center">
             <TextField
-              label="Search Supplier"
+              label={t("SEARCHSUPPLIER")}
               type="text"
               variant="outlined"
               className="w-full"
@@ -145,7 +147,7 @@ function MySupplierList() {
                   size="small"
                   onGetProps={pageEditProps}
                 >
-                  Edit
+                  {t("EDIT")}
                 </Button>
               ) : ""
             }

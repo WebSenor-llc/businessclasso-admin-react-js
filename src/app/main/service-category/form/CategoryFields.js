@@ -1,7 +1,7 @@
 import { Button, TextField } from "@mui/material"
 import { Controller, useFieldArray } from "react-hook-form"
 
-function CategoryFields({ category_id, control, errors }) {
+function CategoryFields({ t, category_id, control, errors }) {
     const { append, remove, fields } = useFieldArray({
         control, name: 'dynamicFields'
     })
@@ -21,7 +21,7 @@ function CategoryFields({ category_id, control, errors }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Service Category Name"
+                            label={t("SERVICECATEGORYNAME")}
                             type="text"
                             variant="outlined"
                             error={Boolean(
@@ -42,7 +42,7 @@ function CategoryFields({ category_id, control, errors }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Description (Optional)"
+                            label={t("DESCRIPTION")}
                             type="text"
                             variant="outlined"
                             error={Boolean(

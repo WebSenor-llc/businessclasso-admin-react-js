@@ -4,6 +4,12 @@ import ProductForm from "./form/ProductForm";
 import TrendingProductsList from "./list/TrendingProductsList";
 import OutOfStockProductList from "./list/OutOfStockProductList";
 import ViewProductsPurchase from "./list/ViewProductsPurchase";
+import i18n from "src/i18n";
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "manage-products", en)
+i18n.addResourceBundle("hi", "manage-products", hi)
 
 const ProductsConfig = {
     settings: {

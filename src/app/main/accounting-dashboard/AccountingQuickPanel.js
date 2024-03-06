@@ -7,7 +7,7 @@ import { accounting_quickpanel_options } from "./accounting-quick-panel-option";
 const container = { show: { transition: { staggerChildren: 0.1, }, }, };
 const animate = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 }, };
 
-function AccountingQuickPanel() {
+function AccountingQuickPanel({ t }) {
     const navigate = useNavigate()
 
     return (
@@ -32,7 +32,7 @@ function AccountingQuickPanel() {
                                 <Typography
                                     className={`text-xl font-600 text-primary-new tracking-tight `}
                                 >
-                                    {item?.title}
+                                    {t(item?.title)}
                                 </Typography>
                             </div>
                         </Paper>

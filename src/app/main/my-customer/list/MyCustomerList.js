@@ -4,6 +4,7 @@ import store from "app/store/index";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import { useTranslation } from "react-i18next"
 
 const cols = [
   {
@@ -34,6 +35,7 @@ const cols = [
 ];
 
 function MyCustomerList() {
+  const { t } = useTranslation("my-customers")
   const navigate = useNavigate();
   const [tableData, setTableData] = useState(null);
   const [permission, setPermission] = useState(false);
@@ -55,7 +57,7 @@ function MyCustomerList() {
       }}
       header={
         <CommonListHeader
-          title={"My Customers"}
+          title={t("MYCUSTOMERS")}
           navigateBack={() => navigate(-1)}
           download={true}
           downloadData={tableData?.data?.data}
