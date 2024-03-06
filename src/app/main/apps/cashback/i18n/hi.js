@@ -1,5 +1,5 @@
 const locale = {
-    CASHBACKREPORT: "CASHBACKREPORT",
+    CASHBACKREPORT: 'कैशबैक रिपोर्ट',
 };
 
 export default locale;

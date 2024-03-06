@@ -1,5 +1,5 @@
 const locale = {
-    COMMISSION: "COMMISSION"
+    COMMISSION: 'कमीशन',
 };
 
 export default locale;

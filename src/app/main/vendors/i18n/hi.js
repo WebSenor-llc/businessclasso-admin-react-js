@@ -2,9 +2,9 @@ import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTra
 import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation";
 
 const locale = {
-    PARTNERS: "PARTNERS",
-    EDIT: "EDIT",
-    VIEW: "VIEW",
+    PARTNERS: 'भागीदार',
+    EDIT: "संपादित करें",
+    VIEW: "देखें",
     ...TabTranslation.hi,
     ...FormFieldTranslation.hi
 };

@@ -1,6 +1,6 @@
 
 const locale = {
-    MYEARNINGS: "MYEARNINGS"
+    MYEARNINGS: "मेरी कमाई",
 };
 
 export default locale;

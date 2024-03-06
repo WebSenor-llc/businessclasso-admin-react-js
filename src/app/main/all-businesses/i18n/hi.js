@@ -1,6 +1,6 @@
 
 const locale = {
-    ALLBUSINESSES: "ALLBUSINESSES"
+    ALLBUSINESSES: 'सभी व्यापार',
 };
 
 export default locale;
