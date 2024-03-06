@@ -7,6 +7,8 @@ import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import apiService from "src/app/services/apiService/apiService";
 
+const expenses_type_options = ['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Half-Year', 'Annually']
+
 export const AddExpensesHeadSchema = yup.object().shape({
     expense_name: yup.string().required("Expenses name is required."),
     expense_type: yup.string().required("Expenses type is required."),
@@ -14,9 +16,7 @@ export const AddExpensesHeadSchema = yup.object().shape({
         .min(1, "Amount must not be less than 1."),
 });
 
-const expenses_type_options = ['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Half-Year', 'Annually']
-function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditData }) {
-    const { user } = store.getState()
+function ExpensesCategoryForm({ t, setExpanded, setRefreshTable, editData, setEditData, user }) {
     const [loading, setLoading] = useState(false);
     const { handleSubmit, watch, control, reset, setValue, formState: { errors } }
         = useForm({
@@ -41,7 +41,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
         for (const key in data) {
             _form.append(key, data[key]);
         }
-        if (!editData) {
+        if(!editData){
             apiService.createExpensesHead(_form).then((res) => {
                 if (res?.status == 200) {
                     reset();
@@ -63,7 +63,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
                     store.dispatch(
                         showMessage({ message: res?.message, variant: "success" })
                     );
-                }
+                }  
             }).catch((error) => console.log(error)).finally(() => setLoading(false));
         }
     }
@@ -79,7 +79,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Expenses Category Name"
+                            label={t("EXPENSESCATEGORYNAME")}
                             type="text"
                             variant="outlined"
                             error={errors?.expense_name || ""}
@@ -90,7 +90,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
 
                 <FormControl>
                     <FormLabel id="demo-row-radio-buttons-group-label">
-                        Select Expenses Type
+                        {t("SELECTEXPENSESTYPE")}
                     </FormLabel>
                     <Controller
                         name="expense_type"
@@ -112,7 +112,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
                                         key={index}
                                         value={item}
                                         control={<Radio />}
-                                        label={item + " Expenses"}
+                                        label={item + " " + t("EXPENSES")}
                                     />
                                 ))}
                             </RadioGroup>
@@ -131,7 +131,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label={`Enter ${watch("expense_type")} Expense Amount`}
+                            label={`${t("ENTER")} ${watch("expense_type")} ${t("EXPENSEAMOUNT")}`}
                             type="number"
                             variant="outlined"
                             error={errors?.amount || ""}
@@ -148,7 +148,7 @@ function ExpensesCategoryForm({ setExpanded, setRefreshTable, editData, setEditD
                     type="submit"
                     disabled={loading ? true : false}
                 >
-                    Save
+                    {t("SUBMIT")}
                 </Button>
             </div>
         </form>

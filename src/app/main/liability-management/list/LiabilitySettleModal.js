@@ -19,7 +19,7 @@ const schema = yup.object().shape({
         }),
 })
 
-function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
+function LiabilitySettleModal({ t, data, showModal, setShowModal, setIsRefresh }) {
     const [loading, setLoading] = useState(false);
     const { handleSubmit, control, setValue, clearErrors, formState: { errors } }
         = useForm({ mode: 'onChange', resolver: yupResolver(schema) })
@@ -49,7 +49,7 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
         <CommonActionModal
             open={showModal}
             handleClose={() => setShowModal(false)}
-            title="Liability Settle"
+            title={t("LIABILITYSETTLE")}
             content={
                 <div className="grid gap-20">
                     <Controller
@@ -60,7 +60,7 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
                             <TextField
                                 {...field}
                                 type="number"
-                                label="Enter Amount"
+                                label={t("ENTERAMOUNT")}
                                 error={errors?.amount?.message || ""}
                                 helperText={errors?.amount?.message || ""}
                             />
@@ -68,7 +68,7 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
                     />
                     <div>
                         <FormControl>
-                            <FormLabel component="legend">Choose Ledger Type</FormLabel>
+                            <FormLabel component="legend"> {t("CHOOSELEDGERTYPE")} </FormLabel>
                             <RadioGroup
                                 row
                                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -81,12 +81,12 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
                                 <FormControlLabel
                                     value={"Cash"}
                                     control={<Radio />}
-                                    label={"Cash"}
+                                    label={t("CASH")}
                                 />
                                 <FormControlLabel
                                     value={"Bank"}
                                     control={<Radio />}
-                                    label={"Bank"}
+                                    label={t("BANK")}
                                 />
                             </RadioGroup>
                         </FormControl>
@@ -97,11 +97,10 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
             actions={
                 <>
                     <Button
-                        variant="contained"
                         disabled={Boolean(loading)}
                         onClick={() => setShowModal(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         color="secondary"
@@ -109,7 +108,7 @@ function LiabilitySettleModal({ data, showModal, setShowModal, setIsRefresh }) {
                         disabled={Boolean(loading)}
                         onClick={handleSubmit(onSubmit)}
                     >
-                        Submit
+                        {t("SUBMIT")}
                     </Button>
                 </>
             }

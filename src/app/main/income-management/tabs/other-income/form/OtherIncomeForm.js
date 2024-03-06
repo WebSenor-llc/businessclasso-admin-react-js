@@ -1,5 +1,5 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button, TextField } from "@mui/material";
+import { Button, TextField, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio, } from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import { useEffect, useState } from "react";
@@ -18,16 +18,19 @@ export const AddExpensesSchema = yup.object().shape({
         .min(1, "Amount must not be less than 1."),
 });
 
-function OtherIncomeForm({ setRefreshTable, setExpanded }) {
+const ledger_types = ["Cash", "Bank"]
+
+function OtherIncomeForm({ t, setRefreshTable, setExpanded }) {
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false);
-    const { handleSubmit, reset, control, formState: { errors }, }
+    const { handleSubmit, reset, control, watch, setValue, formState: { errors }, }
         = useForm({
             mode: "onChange",
             resolver: yupResolver(AddExpensesSchema),
             defaultValues: {
                 expenses_id: { id: "", label: "" },
+                ledger_type: "Cash",
             },
         });
 
@@ -38,6 +41,7 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
         _form.append("amount", data?.amount);
         _form.append('credit_amount', data?.credit_amount)
         _form.append('store_id', user?.data?.selected_store?.id)
+        _form.append("ledger_type", data?.ledger_type)
         _form.append("type", "Income")
         apiService.createExpenses(_form).then((res) => {
             if (res?.code === 200) {
@@ -58,7 +62,7 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
                     control={control}
                     render={({ field: { onChange, value } }) => (
                         <DropdownPagination
-                            label={"Select Income Category"}
+                            label={t("SELECTINCOMECATEGORY")}
                             onChange={(event, item) => {
                                 onChange(item)
                             }}
@@ -78,7 +82,7 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label={"Enter Amount"}
+                            label={t("ENTERAMOUNT")}
                             type="number"
                             variant="outlined"
                             error={errors?.amount || ""}
@@ -95,7 +99,7 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
                         <TextField
                             {...field}
                             className="mx-4"
-                            label={"Credit Amount"}
+                            label={t("DUEAMOUNT")}
                             type="number"
                             variant="outlined"
                             error={errors?.credit_amount || ""}
@@ -105,6 +109,30 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
                 />
             </div>
 
+            <div className="mt-10">
+                <FormControl>
+                    <FormLabel component="legend"> {t("CHOOSELEDGERTYPE")} </FormLabel>
+                    <RadioGroup
+                        row
+                        aria-labelledby="demo-row-radio-buttons-group-label"
+                        name="row-radio-buttons-group"
+                        value={watch("ledger_type")}
+                        onChange={(e) => setValue("ledger_type", e.target.value)}
+                    >
+                        {ledger_types.map((ledger, index) => {
+                            return (
+                                <FormControlLabel
+                                    key={index}
+                                    control={<Radio />}
+                                    label={ledger}
+                                    value={ledger}
+                                />
+                            )
+                        })}
+                    </RadioGroup>
+                </FormControl>
+            </div>
+
             <div className="mt-10 w-full flex justify-end">
                 <Button
                     variant="contained"
@@ -112,7 +140,7 @@ function OtherIncomeForm({ setRefreshTable, setExpanded }) {
                     type="submit"
                     disabled={loading ? true : false}
                 >
-                    Save
+                    {t("SUBMIT")}
                 </Button>
             </div>
         </form>

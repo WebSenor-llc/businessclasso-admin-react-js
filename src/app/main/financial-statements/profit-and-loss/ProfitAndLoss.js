@@ -1,22 +1,25 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Button, Typography } from "@mui/material"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import store from "app/store/index"
-import clsx from "clsx"
-import dayjs from "dayjs"
-import html2canvas from 'html2canvas'
-import jsPDF from 'jspdf'
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import apiService from "src/app/services/apiService/apiService"
+import { useNavigate } from "react-router-dom";
+import { Typography } from "@mui/material"
+import dayjs from "dayjs"
+import clsx from "clsx"
+import { Button } from "@mui/material"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
+import { useTranslation } from "react-i18next"
 
 const bold = ['Gross Revenue', 'Total Net Revenue', 'Gross Profit', 'Expenses', 'Earnings Before Interest & Taxes', 'Earnings Before Taxes', 'Net Earnings']
 
 function ProfitAndLoss() {
+    const { t } = useTranslation("financial")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
@@ -109,10 +112,8 @@ function ProfitAndLoss() {
         <FusePageCarded
             header={
                 <CommonListHeader
-                    title="Profit & Loss A/C"
+                    title={t("PROFITANDLOSS")}
                     disabled={Boolean(loading)}
-                    // popupAction={downloadPDF}
-                    // popupActionTitle="Download PDF"
                     navigateBack={() => navigate(-1)}
                 />
             }
@@ -120,7 +121,7 @@ function ProfitAndLoss() {
                 loading ? (
                     <FuseLoading />
                 ) : (
-                    <div className="p-16 sm:p-24">
+                    <div className="p-16 sm:p-24 min-h-[80vh]">
                         {showFilters && (
                             <div className="flex items-center gap-20 mb-10">
                                 <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -128,7 +129,7 @@ function ProfitAndLoss() {
                                         <DatePicker
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="From Date"
+                                            label={t("FROMDATE")}
                                             onChange={(date) => {
                                                 setFromDate(dayjs(date))
                                                 setToDate(null)
@@ -143,7 +144,7 @@ function ProfitAndLoss() {
                                         <DatePicker
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="To Date"
+                                            label={t("TODATE")}
                                             minDate={fromDate}
                                             onChange={(date) => setToDate(dayjs(date))}
                                             value={toDate ? dayjs(toDate) : null}
@@ -160,7 +161,7 @@ function ProfitAndLoss() {
                                     variant="outlined"
                                     onClick={() => setShowFilters(false)}
                                 >
-                                    Hide Filters
+                                    {t("HIDEFILTERS")}
                                 </Button>
                                 <Button
                                     color="secondary"
@@ -168,7 +169,7 @@ function ProfitAndLoss() {
                                     disabled={Boolean(!fromDate) || Boolean(!toDate)}
                                     onClick={handleClearFilters}
                                 >
-                                    Reset
+                                    {t("RESET")}
                                 </Button>
                                 <Button
                                     color="secondary"
@@ -176,7 +177,7 @@ function ProfitAndLoss() {
                                     disabled={Boolean(!fromDate) || Boolean(!toDate)}
                                     onClick={() => getProfitAndLossData('apply')}
                                 >
-                                    Apply
+                                    {t("APPLY")}
                                 </Button>
                             </div>
                         ) : (
@@ -185,7 +186,7 @@ function ProfitAndLoss() {
                                 variant="outlined"
                                 onClick={() => setShowFilters(true)}
                             >
-                                Show Filters
+                                {t("SHOWFILTERS")}
                             </Button>
                         )}
 
@@ -193,40 +194,40 @@ function ProfitAndLoss() {
                             <table className="w-full">
                                 <thead className="bg-[#132e57]">
                                     <tr align="left">
-                                        <th className="px-20 pt-20">
+                                        <th className="px-10 pt-10">
                                             <Typography className="text-2xl font-semibold" color="white">
                                                 {user?.data?.selected_store?.business_name}
                                             </Typography>
                                         </th>
-                                        <th className="px-20"></th>
-                                        <th className="px-20"></th>
+                                        <th className="px-10"></th>
+                                        <th className="px-10"></th>
                                     </tr>
                                     <tr align="left">
-                                        <th className="px-20">
+                                        <th className="px-10">
                                             <Typography className="text-lg font-semibold" color="white">
-                                                Profit and Loss (P&L) Statement
+                                                {t("PROFITANDLOSSSTATMENT")}
                                             </Typography>
                                         </th>
-                                        <th className="px-20"></th>
-                                        <th className="px-20"></th>
+                                        <th className="px-10"></th>
+                                        <th className="px-10"></th>
                                     </tr>
                                     <tr align="left">
-                                        <th className="px-20">
+                                        <th className="px-10">
                                             <Typography className="font-medium" color="white">
                                                 {user?.data?.selected_store?.currency_data?.name} ({user?.data?.selected_store?.currency_data?.symbol})
                                             </Typography>
                                         </th>
-                                        <th className="px-20"></th>
-                                        <th className="px-20"></th>
+                                        <th className="px-10"></th>
+                                        <th className="px-10"></th>
                                     </tr>
                                     <tr align="right">
-                                        <th className="px-20"></th>
-                                        <th className="px-20 pb-20">
+                                        <th className="px-10"></th>
+                                        <th className="px-10 pb-10">
                                             <Typography className="text-lg font-semibold" color="white">
                                                 {previousFinancialYearEnd}
                                             </Typography>
                                         </th>
-                                        <th className="px-20 pb-20">
+                                        <th className="px-10 pb-10">
                                             <Typography className="text-lg font-semibold" color="white">
                                                 {financialYearEnd}
                                             </Typography>
@@ -238,7 +239,7 @@ function ProfitAndLoss() {
                                     {profitAndLoss?.map((item, index) => {
                                         return (
                                             <tr key={index}>
-                                                <td className="p-20" style={{ border: '1px solid' }}>
+                                                <td className="p-10" style={{ border: '1px solid' }}>
                                                     <Typography
                                                         className={
                                                             clsx("text-lg",
@@ -260,12 +261,14 @@ function ProfitAndLoss() {
                                                         )}
                                                     </Typography>
                                                 </td>
-                                                <td className="p-20" style={{ border: '1px solid' }} align="right">
-                                                    <Typography className={
-                                                        clsx("text-lg",
-                                                            bold.includes(item?.title) ? "font-bold" : "font-medium"
-                                                        )
-                                                    }>
+                                                <td className="p-10" style={{ border: '1px solid' }} align="right">
+                                                    <Typography
+                                                        className={
+                                                            clsx("text-lg",
+                                                                bold.includes(item?.title) ? "font-bold" : "font-medium"
+                                                            )
+                                                        }
+                                                    >
                                                         {item?.prev_amount || 0}
                                                     </Typography>
                                                     {item?.sub?.length > 0 && (
@@ -279,7 +282,7 @@ function ProfitAndLoss() {
                                                         ))
                                                     )}
                                                 </td>
-                                                <td className="p-20" style={{ border: '1px solid' }} align="right">
+                                                <td className="p-10" style={{ border: '1px solid' }} align="right">
                                                     <Typography className={
                                                         clsx("text-lg",
                                                             bold.includes(item?.title) ? "font-bold" : "font-medium"

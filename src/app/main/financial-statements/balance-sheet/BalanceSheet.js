@@ -1,18 +1,20 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Button, Typography } from "@mui/material"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import store from "app/store/index"
-import dayjs from "dayjs"
 import React, { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import apiService from "src/app/services/apiService/apiService"
+import { useNavigate } from "react-router-dom"
+import { Typography, Button } from "@mui/material"
+import dayjs from "dayjs"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import numberToWords from "src/utils/numberToWords"
+import { useTranslation } from "react-i18next"
 
 function BalanceSheet() {
+    const { t } = useTranslation("financial")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
@@ -68,7 +70,7 @@ function BalanceSheet() {
         <FusePageCarded
             header={
                 <CommonListHeader
-                    title="Balance Sheet"
+                    title={t("BALANCESHEET")}
                     navigateBack={() => navigate(-1)}
                 />
             }
@@ -76,7 +78,7 @@ function BalanceSheet() {
                 loading ? (
                     <FuseLoading />
                 ) : (
-                    <div className="p-16 sm:p-24">
+                    <div className="p-16 sm:p-24 min-h-[80vh]">
                         {showFilters && (
                             <div className="flex items-center gap-20 mb-10">
                                 <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -84,7 +86,7 @@ function BalanceSheet() {
                                         <DatePicker
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="From Date"
+                                            label={t("FROMDATE")}
                                             onChange={(date) => {
                                                 setFromDate(dayjs(date))
                                                 setToDate(null)
@@ -99,7 +101,7 @@ function BalanceSheet() {
                                         <DatePicker
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="To Date"
+                                            label={t("TODATE")}
                                             minDate={fromDate}
                                             onChange={(date) => setToDate(dayjs(date))}
                                             value={toDate ? dayjs(toDate) : null}
@@ -116,7 +118,7 @@ function BalanceSheet() {
                                     variant="outlined"
                                     onClick={() => setShowFilters(false)}
                                 >
-                                    Hide Filters
+                                    {t("HIDEFILTERS")}
                                 </Button>
                                 <Button
                                     color="secondary"
@@ -124,7 +126,7 @@ function BalanceSheet() {
                                     disabled={Boolean(!fromDate) || Boolean(!toDate)}
                                     onClick={handleClearFilters}
                                 >
-                                    Reset
+                                    {t("RESET")}
                                 </Button>
                                 <Button
                                     color="secondary"
@@ -132,7 +134,7 @@ function BalanceSheet() {
                                     disabled={Boolean(!fromDate) || Boolean(!toDate)}
                                     onClick={() => getBalanceSheetData('apply')}
                                 >
-                                    Apply
+                                    {t("APPLY")}
                                 </Button>
                             </div>
                         ) : (
@@ -141,7 +143,7 @@ function BalanceSheet() {
                                 variant="outlined"
                                 onClick={() => setShowFilters(true)}
                             >
-                                Show Filters
+                                {t("SHOWFILTERS")}
                             </Button>
                         )}
 
@@ -150,7 +152,7 @@ function BalanceSheet() {
                                 <thead>
                                     <tr align="center">
                                         <th className="p-20" colSpan={4} style={{ border: '1px solid' }}>
-                                            <Typography className="font-bold md:text-[40px] text-2xl">Balance Sheet</Typography>
+                                            <Typography className="font-bold md:text-[40px] text-2xl"> {t("BALANCESHEET")} </Typography>
                                         </th>
                                     </tr>
                                 </thead>
@@ -160,7 +162,7 @@ function BalanceSheet() {
                                             colSpan={2}
                                             className="p-20 font-medium text-lg"
                                             style={{ border: '1px solid' }}>
-                                            Name of the company:
+                                           {t("NAMEOFTHECOMPANY")} :
                                         </td>
                                         <td
                                             colSpan={2}
@@ -174,7 +176,7 @@ function BalanceSheet() {
                                             colSpan={2}
                                             className="p-20 font-medium text-lg"
                                             style={{ border: '1px solid' }}>
-                                            Balance sheet as at:
+                                            {t("BALANCESHEETASAT")}:
                                         </td>
                                         <td
                                             colSpan={2}
@@ -188,7 +190,7 @@ function BalanceSheet() {
                                             colSpan={2}
                                             className="p-20 font-medium text-lg"
                                             style={{ border: '1px solid' }}>
-                                            Rupees in words:
+                                            {t("RUPEESINWORDS")}:
                                         </td>
                                         <td
                                             colSpan={2}
@@ -202,19 +204,19 @@ function BalanceSheet() {
                                             align="center"
                                             className="p-20 font-medium text-lg bg-grey-100"
                                             style={{ border: '1px solid' }}>
-                                            Particulars
+                                            {t("PARTICULARS")}
                                         </td>
                                         <td
                                             align="center"
                                             className="p-20 font-medium text-lg bg-grey-100"
                                             style={{ border: '1px solid' }}>
-                                            Figures as at the end of previous reporting period
+                                            {t("FIGURESPREVIOUS")}
                                         </td>
                                         <td
                                             align="center"
                                             className="p-20 font-medium text-lg bg-grey-100"
                                             style={{ border: '1px solid' }}>
-                                            Figures as at the end of current reporting period
+                                            {t("FIGURECURRENT")}
                                         </td>
                                     </tr>
 
@@ -233,11 +235,6 @@ function BalanceSheet() {
                                                     </td>
                                                 </tr>
                                                 {item?.sub?.map((elem, key) => {
-                                                    let amount_total = 0
-                                                    amount_total += Number(elem?.amount)
-                                                    let prev_total = 0
-                                                    prev_total += Number(elem?.prev_amount)
-
                                                     return (
                                                         <React.Fragment key={key}>
                                                             <tr>
@@ -256,7 +253,7 @@ function BalanceSheet() {
                                                                     <Typography
                                                                         className="font-medium text-lg"
                                                                     >
-                                                                        {elem?.prev_amount || 0}
+                                                                        ₹{elem?.prev_amount || 0}
                                                                     </Typography>
                                                                 </td>
                                                                 <td align="right" className="p-20 font-bold bg-grey-100"
@@ -264,7 +261,7 @@ function BalanceSheet() {
                                                                     <Typography
                                                                         className="font-medium text-lg"
                                                                     >
-                                                                        {elem?.amount || 0}
+                                                                        ₹{elem?.amount || 0}
                                                                     </Typography>
                                                                 </td>
                                                             </tr>
@@ -287,7 +284,7 @@ function BalanceSheet() {
                                                                             <Typography
                                                                                 className="font-medium text-lg"
                                                                             >
-                                                                                {child?.prev_amount || 0}
+                                                                                ₹{child?.prev_amount || 0}
                                                                             </Typography>
                                                                         </td>
                                                                         <td align="right" className="p-20 font-medium pl-5"
@@ -295,7 +292,7 @@ function BalanceSheet() {
                                                                             <Typography
                                                                                 className="font-medium text-lg"
                                                                             >
-                                                                                {child?.amount || 0}
+                                                                                ₹{child?.amount || 0}
                                                                             </Typography>
                                                                         </td>
                                                                     </tr>
@@ -312,7 +309,7 @@ function BalanceSheet() {
                                                         <Typography
                                                             className="pl-[30px] font-semibold text-lg cursor-pointer"
                                                         >
-                                                            Total
+                                                            {t("TOTAL")}
                                                         </Typography>
                                                     </td>
                                                     <td align="right" className="p-20 font-medium pl-5"

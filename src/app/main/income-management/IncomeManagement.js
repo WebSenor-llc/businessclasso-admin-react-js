@@ -4,9 +4,9 @@ import { styled } from "@mui/material/styles";
 import { useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useNavigate } from "react-router-dom";
-import HomeTab from "./tabs/HomeTab";
 import OtherIncomeList from "./tabs/other-income/list/OtherIncomeList";
 import OtherIncomeCategoryList from "./tabs/other-income-category/list/OtherIncomeCategory";
+import { useTranslation } from "react-i18next";
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
     "& .FusePageSimple-header": {
@@ -16,6 +16,7 @@ const Root = styled(FusePageSimple)(({ theme }) => ({
 }));
 
 function IncomeManagement() {
+    const { t } = useTranslation("manage-income")
     const navigate = useNavigate()
     const [tabValue, setTabValue] = useState(0);
 
@@ -25,7 +26,7 @@ function IncomeManagement() {
 
     return (
         <Root
-            header={<CommonListHeader title="Income Management" navigateBack={() => navigate(-1)} />}
+            header={<CommonListHeader title={t("INCOMEMANAGEMENT")} navigateBack={() => navigate(-1)} />}
             content={
                 <div className="w-full p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
                     <Tabs
@@ -51,18 +52,18 @@ function IncomeManagement() {
                         <Tab
                             className="text-14 font-semibold min-h-40 min-w-64 mx-4 px-12"
                             disableRipple
-                            label="All Other Income"
+                            label={t("ALLOTHERINCOME")}
                         />
                         <Tab
                             className="text-14 font-semibold min-h-40 min-w-64 mx-4 px-12"
                             disableRipple
-                            label="Other Income Category"
+                            label={t("OTHERINCOMECATEGORY")}
                         />
                     </Tabs>
 
                     <div className="p-24">
-                        {tabValue == 0 && <OtherIncomeList />}
-                        {tabValue == 1 && <OtherIncomeCategoryList />}
+                        {tabValue == 0 && <OtherIncomeList t={t} />}
+                        {tabValue == 1 && <OtherIncomeCategoryList t={t} />}
                     </div>
                 </div>
             }

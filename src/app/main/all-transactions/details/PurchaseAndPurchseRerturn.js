@@ -1,28 +1,28 @@
 import dayjs from "dayjs"
 import { Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
 
-function PurchaseAndPurchseRerturn({ user, data }) {
+function PurchaseAndPurchseRerturn({ t, user, data }) {
 
     return (
         <div className="p-20">
             <div className="mt-20 grid md:grid-cols-2 gap-10">
                 <div>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Invoice Number : <span className="font-semibold">#{data?.invoice_no}</span>
+                        {t("INVOICENUMBER")} : <span className="font-semibold">#{data?.invoice_no}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Date : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
+                        {t("DATE")} : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Purchase Paid : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}</span>
+                        {t("PURCHASEPAID")} : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}</span>
                     </Typography>
                 </div>
                 <div>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Payment Status : <span className="font-semibold">{data?.payment_status}</span>
+                        {t("PAYMENTSTATUS")} : <span className="font-semibold">{data?.payment_status}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Payment Method : <span className="font-semibold">{data?.payment_method}</span>
+                        {t("PAYMENTMETHOD")} : <span className="font-semibold">{data?.payment_method}</span>
                     </Typography>
                 </div>
             </div>
@@ -31,12 +31,12 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                 <Table>
                     <TableHead className="bg-[aliceblue]">
                         <TableRow>
-                            <TableCell>ITEMS</TableCell>
-                            <TableCell align="center">QUANTITY</TableCell>
-                            <TableCell align="center">PRICE</TableCell>
-                            <TableCell align="center">TAX (%)</TableCell>
-                            <TableCell align="center">TAX TYPE</TableCell>
-                            <TableCell align="center">SUB TOTAL</TableCell>
+                            <TableCell>{t("ITEMS")}</TableCell>
+                            <TableCell align="center"> {t("QUANTITY")} </TableCell>
+                            <TableCell align="center"> {t("PRICE")} </TableCell>
+                            <TableCell align="center"> {t("TAXPERCENT")} </TableCell>
+                            <TableCell align="center"> {t("TAXTYPE")} </TableCell>
+                            <TableCell align="center"> {t("SUBTOTAL")} </TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -96,7 +96,7 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                 <div className="md:flex justify-between gap-10">
                     <div>
                         <Typography className="font-semibold">
-                            NOTES:
+                            {t("NOTES")}:
                         </Typography>
                         <Typography className="font-medium mt-5">
                             {data?.remark || ""}
@@ -104,7 +104,7 @@ function PurchaseAndPurchseRerturn({ user, data }) {
                     </div>
                     <div className="text-end">
                         <Typography className="font-semibold">
-                            TOTAL
+                            {t("TOTAL")}
                         </Typography>
                         <Typography className="font-medium mt-5 text-[22px]">
                             {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_total))?.toFixed(2)}

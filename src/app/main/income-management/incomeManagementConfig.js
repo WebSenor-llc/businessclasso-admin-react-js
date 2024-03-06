@@ -1,4 +1,10 @@
 import IncomeManagement from "./IncomeManagement"
+import i18n from "src/i18n"
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "manage-income", en)
+i18n.addResourceBundle("hi", "manage-income", hi)
 
 const IncomeManagementConfig = {
     settings: {
@@ -11,6 +17,7 @@ const IncomeManagementConfig = {
         {
           permission: '',
           path: "/apps/manage-income",
+          kyc_need: true,
           element: <IncomeManagement />,
         },
       ],

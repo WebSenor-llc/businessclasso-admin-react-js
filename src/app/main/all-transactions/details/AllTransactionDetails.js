@@ -9,8 +9,10 @@ import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import formattedTitle from "src/utils/formattedTitle"
 import PurchaseAndPurchseRerturn from "./PurchaseAndPurchseRerturn"
 import SaleAndSaleReturn from "./SaleAndSaleReturn"
+import { useTranslation } from "react-i18next"
 
 function AllTransactionDetails() {
+    const { t } = useTranslation("all-transaction")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [data, setData] = useState(null)
@@ -47,7 +49,7 @@ function AllTransactionDetails() {
             }}
             header={
                 <CommonListHeader
-                    title={(formattedTitle(transaction_type) || "All Transaction") + " Details"}
+                    title={(formattedTitle(transaction_type) || t("ALLTRANSACTION")) + " " + t("DETAILS")}
                     navigateBack={() => navigate(-1)}
                 />
             }
@@ -60,10 +62,10 @@ function AllTransactionDetails() {
                     ) : (
                         <div>
                             {(transaction_type == "purchase_return" || transaction_type == "purchase") && (
-                                <PurchaseAndPurchseRerturn user={user} data={data} />
+                                <PurchaseAndPurchseRerturn t={t} user={user} data={data} />
                             )}
                             {(transaction_type == "sales" || transaction_type == "sales_return") && (
-                                <SaleAndSaleReturn user={user} data={data} />
+                                <SaleAndSaleReturn t={t} user={user} data={data} />
                             )}
                         </div>
                     )

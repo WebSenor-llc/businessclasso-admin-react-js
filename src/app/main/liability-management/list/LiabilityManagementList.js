@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import { Button } from "@mui/material"
 import LiabilitySettleModal from "./LiabilitySettleModal"
+import { useTranslation } from "react-i18next"
 
 const cols = [
     {
@@ -52,6 +53,7 @@ const cols = [
 ]
 
 function LiabilityManagementList() {
+    const { t } = useTranslation("liability")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [modalData, setModalData] = useState(null)
@@ -82,26 +84,22 @@ function LiabilityManagementList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Liability Management"}
+                    title={t("LIABILITYMANAGEMENT")}
                     action={"/apps/liability-management/form"}
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'accounting_liability_create'}
-                    downloadPdf={true}
-                    downloadExcel={true}
-                    columns={["type", "amount", "ledger_types", "date"]}
-                    downloadData={tableData?.data?.data}
+                    permission={"partner_liabilities_create"}
                 />
             }
             content={
                 <div className="px-6">
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"liability?store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/liability?store_id=" + user?.data?.selected_store?.id}
                         actionLength={2}
                         isRefresh={isRefresh}
                         resetRefresh={setIsRefresh}
@@ -112,13 +110,14 @@ function LiabilityManagementList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Settle Liability
+                                {t("SETTLELIABILITY")}
                             </Button>
                         }
                     />
 
                     {showModal && (
                         <LiabilitySettleModal
+                            t={t}
                             data={modalData}
                             showModal={showModal}
                             setShowModal={setShowModal}

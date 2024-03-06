@@ -24,6 +24,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "ledger_type",
+        align: "left",
+        disablePadding: false,
+        label: "Ledger Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "amount",
         align: "left",
         disablePadding: false,
@@ -41,7 +49,7 @@ const cols = [
     },
 ];
 
-function OtherIncomeList() {
+function OtherIncomeList({ t }) {
     const { user } = store.getState()
     const [refreshTable, setRefreshTable] = useState(false)
     const [permission, setPermission] = useState(false);
@@ -66,11 +74,11 @@ function OtherIncomeList() {
                         id="panel1bh-header"
                     >
                         <Typography className="font-medium">
-                            Fill Other Income
+                            {t("FILLOTHERINCOME")}
                         </Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <OtherIncomeForm setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
+                        <OtherIncomeForm t={t} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
                     </AccordionDetails>
                 </Accordion>
             </div>
@@ -84,10 +92,10 @@ function OtherIncomeList() {
                 content={
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"fill-expenses-list?expense_type=transactions&item_type=Income&store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/fill-expenses-list?expense_type=transactions&item_type=Income&store_id=" + user?.data?.selected_store?.id}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}

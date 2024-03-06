@@ -24,7 +24,7 @@ const schema = yup.object().shape({
 
 function PaymentDialog(props) {
     const [loading, setLoading] = useState(false)
-    const { show, setShow, type, setIsRefresh, data, title } = props
+    const { t, show, setShow, type, setIsRefresh, data, title } = props
     const { handleSubmit, control, setValue, formState: { errors } } = useForm({
         mode: 'onChange',
         defaultValues: {
@@ -83,7 +83,7 @@ function PaymentDialog(props) {
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            label="Ledger Type"
+                                            label={t("LEDGERTYPE")}
                                             error={!!errors?.ledger_type?.id?.message}
                                             helperText={errors?.ledger_type?.id?.message || ""}
                                         />
@@ -101,7 +101,7 @@ function PaymentDialog(props) {
                             <TextField
                                 {...field}
                                 type="number"
-                                label="Paid Amount"
+                                label={t("PAIDAMOUNT")}
                                 className="w-full"
                                 error={!!errors?.amount?.message}
                                 helperText={errors?.amount?.message}
@@ -113,10 +113,9 @@ function PaymentDialog(props) {
             actions={
                 <>
                     <Button
-                        variant="contained"
                         onClick={() => setShow(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
 
                     <Button
@@ -125,7 +124,7 @@ function PaymentDialog(props) {
                         disabled={!!loading}
                         onClick={handleSubmit(onSubmit)}
                     >
-                        Submit
+                        {t("SUBMIT")}
                     </Button>
                 </>
             }

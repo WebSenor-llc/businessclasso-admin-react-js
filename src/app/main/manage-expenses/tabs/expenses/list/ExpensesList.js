@@ -4,7 +4,6 @@ import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import ExpensesForm from "../form/ExpensesForm";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-import store from "app/store/index";
 
 const cols = [
     {
@@ -41,8 +40,7 @@ const cols = [
     },
 ];
 
-function ExpensesList() {
-    const { user } = store.getState()
+function ExpensesList({ t, user }) {
     const [refreshTable, setRefreshTable] = useState(false)
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -66,11 +64,11 @@ function ExpensesList() {
                         id="panel1bh-header"
                     >
                         <Typography className="font-medium">
-                            Fill Expenses
+                            {t("FILLEXPENSES")}
                         </Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <ExpensesForm setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
+                        <ExpensesForm t={t} user={user} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
                     </AccordionDetails>
                 </Accordion>
             </div>
@@ -84,10 +82,10 @@ function ExpensesList() {
                 content={
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"fill-expenses-list?expense_type=transactions&item_type=Expenses&store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/fill-expenses-list?expense_type=transactions&item_type=Expenses&store_id=" + user?.data?.selected_store?.id}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}

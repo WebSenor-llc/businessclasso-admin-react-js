@@ -1,7 +1,7 @@
 import { Paper, Typography } from "@mui/material";
 import ReactApexChart from "react-apexcharts";
 
-function AnnuallyExpenses({ annuallyData }) {
+function AnnuallyExpenses({ t, annuallyData }) {
   const years = annuallyData?.map((data) => data.year);
   const budgets = annuallyData?.map((data) => data.expenses_head);
   const expenses = annuallyData?.map((data) => data.expenses_fill);
@@ -39,7 +39,7 @@ function AnnuallyExpenses({ annuallyData }) {
     <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-auto p-24 min-h-[400px]">
       <div className="flex flex-col sm:flex-row items-start justify-between">
         <Typography className="text-lg font-medium tracking-tight leading-6 truncate">
-          Annually Expenses v/s Budget :
+          {t("ANNUALLYEXPENSESBUDGET")} :
         </Typography>
       </div>
 

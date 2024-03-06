@@ -2,11 +2,11 @@ import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Autocomplete, TextField, Typography, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import { AssetsSchema } from "./schema";
+import { AssetsSchema } from "../schema";
 import dayjs from "dayjs";
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
@@ -14,6 +14,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { useTranslation } from "react-i18next";
 
 const assetsTypeOptions = [
   { id: 'current_assets', label: 'Current assets' },
@@ -43,6 +44,7 @@ const defaultValues = {
 };
 
 function MyAssetsForm() {
+  const { t } = useTranslation("my-assets")
   const navigate = useNavigate();
   const { user } = store.getState()
   const { assets_id } = useParams();
@@ -82,7 +84,7 @@ function MyAssetsForm() {
         header={
           <CommonFormHeader
             navigateBack={() => navigate(-1)}
-            title={"Assets"}
+            title={t("ASSETS")}
             loading={loading}
             id={assets_id}
           />
@@ -91,7 +93,7 @@ function MyAssetsForm() {
           loading ? (
             <FuseLoading />
           ) : (
-            <div className="p-16 sm:p-24">
+            <div className="p-16 sm:p-24 min-h-[80vh]">
               <div className="grid gap-10 lg:grid-cols-3 mt-6">
                 <Controller
                   name="assets_type"
@@ -109,7 +111,7 @@ function MyAssetsForm() {
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label="Select Assets Type"
+                          label={t("SELECTASSETSTYPE")}
                           error={errors?.assets_type?.id?.message || ""}
                           helperText={errors?.assets_type?.id?.message || ""}
                         />
@@ -133,7 +135,7 @@ function MyAssetsForm() {
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label="Select Assets Sub Type"
+                          label={t("SELECTASSETSSUBTYPE")}
                           error={errors?.assets_sub_type?.id?.message || ""}
                           helperText={errors?.assets_sub_type?.id?.message || ""}
                         />
@@ -150,7 +152,7 @@ function MyAssetsForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Assets Name"
+                      label={t("ASSETSNAME")}
                       type="text"
                       variant="outlined"
                       error={Boolean(errors?.assets_name)}
@@ -167,7 +169,7 @@ function MyAssetsForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Assets Value"
+                      label={t("ASSETSVALUE")}
                       type="number"
                       variant="outlined"
                       error={Boolean(errors?.amount)}
@@ -184,7 +186,7 @@ function MyAssetsForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Credit Amount"
+                      label={t("CREDITAMOUNT")}
                       type="number"
                       variant="outlined"
                       error={Boolean(errors?.credit_amount)}
@@ -201,7 +203,7 @@ function MyAssetsForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label="Depriciation % (Optional)"
+                      label={t("DEPRICIATIONOPTIONAL")}
                       type="number"
                       variant="outlined"
                       error={Boolean(errors?.depreciation)}
@@ -221,7 +223,7 @@ function MyAssetsForm() {
                           className="w-full"
                           {...field}
                           format="DD-MM-YYYY"
-                          label="Migration Date"
+                          label={t("MIGRATIONDATE")}
                           slotProps={{
                             textField: {
                               helperText: errors?.date?.message || "",
@@ -236,7 +238,7 @@ function MyAssetsForm() {
               </div>
               <div>
                 <FormControl>
-                  <FormLabel component="legend">Choose Ledger Type</FormLabel>
+                  <FormLabel component="legend"> {t("CHOOSELEDGERTYPE")} </FormLabel>
                   <RadioGroup
                     row
                     aria-labelledby="demo-row-radio-buttons-group-label"
@@ -249,12 +251,12 @@ function MyAssetsForm() {
                     <FormControlLabel
                       value={"Cash"}
                       control={<Radio />}
-                      label={"Cash"}
+                      label={t("CASH")}
                     />
                     <FormControlLabel
                       value={"Bank"}
                       control={<Radio />}
-                      label={"Bank"}
+                      label={t("BANK")}
                     />
                   </RadioGroup>
                 </FormControl>

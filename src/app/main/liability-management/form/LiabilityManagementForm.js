@@ -14,6 +14,7 @@ import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useTranslation } from "react-i18next";
 
 const liabilityTypeOptions = [
     { id: 'current_liabilities', label: 'Current liabilities' },
@@ -33,15 +34,13 @@ const currentLiabilityOptions = [
 ]
 
 function LiabilityManagementForm() {
+    const { t } = useTranslation("liability")
     const navigate = useNavigate();
     const { user } = store.getState()
     const [loading, setLoading] = useState(false);
     const [liabilityTypes, setLiabilityTypes] = useState([])
     const { handleSubmit, control, setValue, watch, clearErrors, formState: { errors } }
-        = useForm({
-            mode: 'onChange', defaultValues,
-            resolver: yupResolver(schema)
-        })
+        = useForm({ mode: 'onChange', defaultValues, resolver: yupResolver(schema) })
 
     function getMetaCategoryData() {
         setLoading(true)
@@ -85,14 +84,14 @@ function LiabilityManagementForm() {
                 header={
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
-                        title={"Liability"}
+                        title={t("LIABILITY")}
                         disabled={loading}
                     />
                 }
                 content={
                     loading ? <FuseLoading /> : (
-                        <div className="p-16 sm:p-24">
-                            <div className="grid md:grid-cols-3 gap-20 mt-10">
+                        <div className="p-16 sm:p-24 min-h-[80vh]">
+                            <div className="grid md:grid-cols-3 gap-20">
                                 <Controller
                                     name="ledger_type"
                                     defaultValue=""
@@ -108,7 +107,7 @@ function LiabilityManagementForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Select Ledger Type"
+                                                    label={t("SELECTLEDGERTYPE")}
                                                     error={errors?.ledger_type?.id?.message || ""}
                                                     helperText={errors?.ledger_type?.id?.message || ""}
                                                 />
@@ -133,7 +132,7 @@ function LiabilityManagementForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Select Liability Type"
+                                                    label={t("SELECTLIABILITYTYPE")}
                                                     error={errors?.liability_type?.id?.message || ""}
                                                     helperText={errors?.liability_type?.id?.message || ""}
                                                 />
@@ -157,7 +156,7 @@ function LiabilityManagementForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Select Liability Sub Type"
+                                                    label={t("SELECTLIABILITYSUBTYPE")}
                                                     error={errors?.liability_sub_type?.id?.message || ""}
                                                     helperText={errors?.liability_sub_type?.id?.message || ""}
                                                 />
@@ -183,7 +182,7 @@ function LiabilityManagementForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Select Liability Name"
+                                                    label={t("SELECTLIABILITYNAME")}
                                                     error={errors?.type?.id?.message || ""}
                                                     helperText={errors?.type?.id?.message || ""}
                                                 />
@@ -200,7 +199,7 @@ function LiabilityManagementForm() {
                                         <TextField
                                             {...field}
                                             type="text"
-                                            label="Title"
+                                            label={t("TITLE")}
                                             className="mx-4 mt-8 mb-16"
                                             variant="outlined"
                                             error={errors?.title?.message || ""}
@@ -208,7 +207,6 @@ function LiabilityManagementForm() {
                                         />
                                     )}
                                 />
-
 
                                 <Controller
                                     name={"amount"}
@@ -218,7 +216,7 @@ function LiabilityManagementForm() {
                                         <TextField
                                             {...field}
                                             className="mx-4 mt-8 mb-16"
-                                            label="Enter Amount"
+                                            label={t("ENTERAMOUNT")}
                                             type="number"
                                             variant="outlined"
                                             error={errors?.amount || ""}
@@ -226,6 +224,7 @@ function LiabilityManagementForm() {
                                         />
                                     )}
                                 />
+
                                 <Controller
                                     name="date"
                                     control={control}
@@ -237,7 +236,7 @@ function LiabilityManagementForm() {
                                                     className="w-full"
                                                     {...field}
                                                     format="DD-MM-YYYY"
-                                                    label="Date"
+                                                    label={t("DATE")}
                                                     slotProps={{
                                                         textField: {
                                                             helperText: errors?.date?.message || "",

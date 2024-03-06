@@ -6,7 +6,7 @@ import formattedTitle from "src/utils/formattedTitle"
 import { Typography } from "@mui/material"
 import dayjs from "dayjs"
 
-function OtherLedgerType({ user, params, show, setShow }) {
+function OtherLedgerType({ t, user, params, show, setShow }) {
     const [data, setData] = useState([])
     const [loading, setloading] = useState(false)
 

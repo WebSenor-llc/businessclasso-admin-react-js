@@ -1,6 +1,4 @@
 import { MenuItem, Paper, Select, Typography } from "@mui/material";
-import moment from "moment";
-import { useState } from "react";
 import ReactApexChart from "react-apexcharts";
 
 const months = [
@@ -19,6 +17,7 @@ const months = [
 ];
 
 function TotalMonthlyExpenses({
+  t,
   totalMonthlyData,
   selectedMonth,
   setSelectedMonth,
@@ -29,6 +28,7 @@ function TotalMonthlyExpenses({
 
   const chartOptions = {
     labels: [
+      // `Budget ${budget}`,
       `Total Expenses ${expenses}`,
       `Remaining Budget ${remainingBudget}`,
     ],
@@ -46,7 +46,7 @@ function TotalMonthlyExpenses({
     <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-auto p-24 min-h-[400px]">
       <div className="flex flex-col sm:flex-row items-start justify-between">
         <Typography className="text-lg font-medium tracking-tight leading-6 truncate">
-          Total Monthly Expenses :
+          {t("TOTALMONTHLYEXPENSES")} :
         </Typography>
 
         <Select

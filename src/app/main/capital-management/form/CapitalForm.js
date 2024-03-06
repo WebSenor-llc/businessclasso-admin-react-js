@@ -14,8 +14,10 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import dayjs from "dayjs";
 import apiService from "src/app/services/apiService/apiService"
 import { showMessage } from "app/store/fuse/messageSlice"
+import { useTranslation } from "react-i18next"
 
 function CapitalForm() {
+    const { t } = useTranslation("capital")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setloading] = useState(false)
@@ -48,7 +50,7 @@ function CapitalForm() {
                 header={
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
-                        title={"Capital"}
+                        title={t("CAPITAL")}
                         disabled={loading}
                     />
                 }
@@ -73,7 +75,7 @@ function CapitalForm() {
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
-                                                    label="Select Ledger Type"
+                                                    label={t("SELECTLEDGERTYPE")}
                                                     error={errors?.ledger_types?.id?.message || ""}
                                                     helperText={errors?.ledger_types?.id?.message || ""}
                                                 />
@@ -89,7 +91,7 @@ function CapitalForm() {
                                         <TextField
                                             {...field}
                                             className="mx-4 mt-8 mb-16"
-                                            label="Enter Amount"
+                                            label={t("ENTERAMOUNT")}
                                             type="number"
                                             variant="outlined"
                                             error={errors?.amount || ""}
@@ -108,7 +110,7 @@ function CapitalForm() {
                                                     className="w-full"
                                                     {...field}
                                                     format="DD-MM-YYYY"
-                                                    label="Date"
+                                                    label={t("DATE")}
                                                     slotProps={{
                                                         textField: {
                                                             helperText: errors?.date?.message || "",
@@ -128,7 +130,7 @@ function CapitalForm() {
                                         <TextField
                                             {...field}
                                             className="mx-4 mt-8 mb-16"
-                                            label="Note (Optional)"
+                                            label={t("NOTE")}
                                             type="text"
                                             variant="outlined"
                                             error={errors?.note || ""}

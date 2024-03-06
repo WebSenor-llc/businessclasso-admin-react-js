@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Button } from "@mui/material"
 import CapitalSettleModal from "./CapitalSettleModal"
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -44,6 +45,7 @@ const cols = [
 ]
 
 function CapitalList() {
+    const { t } = useTranslation("capital")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [tableData, setTableData] = useState(null);
@@ -74,22 +76,22 @@ function CapitalList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Capital Management"}
+                    title={t("CAPITALMANAGEMENT")}
                     action={"/apps/capital-management/form"}
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={"accounting_capitals_create"}
+                    permission={"partner_capitals_create"}
                 />
             }
             content={
                 <div className="px-6">
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"capital?store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/capital?store_id=" + user?.data?.selected_store?.id}
                         isRefresh={isRefresh}
                         resetRefresh={setIsRefresh}
                         settleLiability={
@@ -99,13 +101,14 @@ function CapitalList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Settle Capital
+                                {t("SETTLECAPITAL")}
                             </Button>
                         }
                     />
 
                     {showModal && (
                         <CapitalSettleModal
+                            t={t}
                             data={modalData}
                             showModal={showModal}
                             setShowModal={setShowModal}

@@ -1,7 +1,7 @@
 import dayjs from "dayjs"
 import { Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
 
-function SaleAndSaleReturn({ user, data }) {
+function SaleAndSaleReturn({ t, user, data }) {
     const isSameState = data?.supply_state == user?.data?.selected_store?.state
 
     return (
@@ -9,28 +9,28 @@ function SaleAndSaleReturn({ user, data }) {
             <div className="mt-20 grid md:grid-cols-2 gap-10">
                 <div>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Invoice Number : <span className="font-semibold">#{data?.invoice_no}</span>
+                        {t("INVOICENUMBER")} : <span className="font-semibold">#{data?.invoice_no}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Date : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
+                        {t("DATE")} : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Sell Paid : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.sale_paid))?.toFixed(2) || 0}</span>
+                        {t("SELLPAID")} : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.sale_paid))?.toFixed(2) || 0}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Payment Status : <span className="font-semibold">{data?.payment_status}</span>
+                        {t("PAYMENTSTATUS")} : <span className="font-semibold">{data?.payment_status}</span>
                     </Typography>
                 </div>
                 <div>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Payment Method : <span className="font-semibold">{data?.payment_method}</span>
+                        {t("PAYMENTMETHOD")} : <span className="font-semibold">{data?.payment_method}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        Customer Name : <span className="font-semibold">{data?.customer_name}</span>
+                        {t("CUSTOMERNAME")} : <span className="font-semibold">{data?.customer_name}</span>
                     </Typography>
                     {data?.delivery_address && (
                         <Typography className="font-medium mt-5 text-[14px]">
-                            Delivery Address : <span className="font-semibold">{data?.delivery_address}</span>
+                            {t("DELIVERYADDRESS")} : <span className="font-semibold">{data?.delivery_address}</span>
                         </Typography>
                     )}
                 </div>
@@ -40,26 +40,26 @@ function SaleAndSaleReturn({ user, data }) {
                 <Table>
                     <TableHead className="bg-[aliceblue]">
                         <TableRow>
-                            <TableCell>ITEMS</TableCell>
-                            <TableCell align="center">QUANTITY</TableCell>
-                            <TableCell align="center">PRICE</TableCell>
-                            <TableCell align="center">TAX (%)</TableCell>
+                            <TableCell> {t("ITEMS")} </TableCell>
+                            <TableCell align="center">{t("QUANTITY")}</TableCell>
+                            <TableCell align="center">{t("PRICE")}</TableCell>
+                            <TableCell align="center">{t("TAXPERCENT")}</TableCell>
                             {isSameState ? (
                                 <React.Fragment>
                                     <TableCell align="center">
-                                        CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                        {t("CGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                     </TableCell>
                                     <TableCell align="center">
-                                        SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                        {t("SGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                     </TableCell>
                                 </React.Fragment>
                             ) : (
                                 <TableCell align="center">
-                                    IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                    {t("IGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                 </TableCell>
                             )}
-                            <TableCell align="center">TAX TYPE</TableCell>
-                            <TableCell align="center">SUB TOTAL</TableCell>
+                            <TableCell align="center"> {t("TAXTYPE")} </TableCell>
+                            <TableCell align="center"> {t("SUBTOTAL")} </TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -135,7 +135,7 @@ function SaleAndSaleReturn({ user, data }) {
                 <div className="md:flex justify-between gap-10">
                     <div>
                         <Typography className="font-semibold">
-                            NOTES:
+                            {t("NOTES")}:
                         </Typography>
                         <Typography className="font-medium mt-5">
                             {data?.remark || ""}
@@ -143,7 +143,7 @@ function SaleAndSaleReturn({ user, data }) {
                     </div>
                     <div className="text-end">
                         <Typography className="font-semibold">
-                            TOTAL
+                            {t("TOTAL")}
                         </Typography>
                         <Typography className="font-medium mt-5 text-[22px]">
                             {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.sale_total))?.toFixed(2)}

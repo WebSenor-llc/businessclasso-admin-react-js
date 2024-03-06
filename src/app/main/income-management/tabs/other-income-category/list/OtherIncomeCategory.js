@@ -41,7 +41,7 @@ const cols = [
     },
 ];
 
-function OtherIncomeCategoryList() {
+function OtherIncomeCategoryList({ t }) {
     const { user } = store.getState()
     const [refreshTable, setRefreshTable] = useState(false)
     const [permission, setPermission] = useState(false);
@@ -66,11 +66,11 @@ function OtherIncomeCategoryList() {
                         id="panel1bh-header"
                     >
                         <Typography className="font-medium">
-                            Add Income Category
+                            {t("ADDINCOMECATEGORY")}
                         </Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <OtherIncomeCategoryForm setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
+                        <OtherIncomeCategoryForm t={t} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
                     </AccordionDetails>
                 </Accordion>
             </div>
@@ -84,10 +84,10 @@ function OtherIncomeCategoryList() {
                 content={
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"get-all-expenses?item_type=Income&store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/get-all-expenses?item_type=Income&store_id=" + user?.data?.selected_store?.id}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}

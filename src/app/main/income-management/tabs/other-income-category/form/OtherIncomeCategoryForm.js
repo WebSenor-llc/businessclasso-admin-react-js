@@ -14,7 +14,7 @@ export const AddExpensesHeadSchema = yup.object().shape({
         .min(1, "Amount must not be less than 1."),
 });
 
-function OtherIncomeCategoryForm({ setRefreshTable, setExpanded }) {
+function OtherIncomeCategoryForm({ t, setRefreshTable, setExpanded }) {
     const { user } = store.getState()
     const [loading, setLoading] = useState(false);
     const { handleSubmit, watch, control, reset, setValue, formState: { errors } }
@@ -55,7 +55,7 @@ function OtherIncomeCategoryForm({ setRefreshTable, setExpanded }) {
                         <TextField
                             {...field}
                             className="mx-4 mt-8 mb-16"
-                            label="Income Category Name"
+                            label={t("INCOMECATEGORYNAME")}
                             type="text"
                             variant="outlined"
                             error={errors?.expense_name || ""}
@@ -66,7 +66,7 @@ function OtherIncomeCategoryForm({ setRefreshTable, setExpanded }) {
 
                 <FormControl>
                     <FormLabel id="demo-row-radio-buttons-group-label">
-                        Select Income Type
+                        {t("SELECTINCOMETYPE")}
                     </FormLabel>
                     <Controller
                         name="expense_type"
@@ -86,12 +86,12 @@ function OtherIncomeCategoryForm({ setRefreshTable, setExpanded }) {
                                 <FormControlLabel
                                     value="Monthly"
                                     control={<Radio />}
-                                    label="Monthly Income"
+                                    label={t("MONTHLYINCOME")}
                                 />
                                 <FormControlLabel
                                     value="Annually"
                                     control={<Radio />}
-                                    label="Annually Income"
+                                    label={t("ANNUALLYINCOME")}
                                 />
                             </RadioGroup>
                         )}
@@ -110,8 +110,8 @@ function OtherIncomeCategoryForm({ setRefreshTable, setExpanded }) {
                             {...field}
                             className="mx-4 mt-8 mb-16"
                             label={`${watch("expense_type") == "Monthly"
-                                ? "Monthly Income"
-                                : "Annually Income"
+                                ? t("MONTHLYINCOME")
+                                : t("ANNUALLYINCOME")
                                 }`}
                             type="number"
                             variant="outlined"
@@ -129,7 +129,7 @@ function OtherIncomeCategoryForm({ setRefreshTable, setExpanded }) {
                     type="submit"
                     disabled={loading ? true : false}
                 >
-                    Save
+                    {t("SUBMIT")}
                 </Button>
             </div>
         </form>

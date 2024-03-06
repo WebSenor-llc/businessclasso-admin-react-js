@@ -16,7 +16,7 @@ const schema = yup.object().shape({
         .min(1, "Amount should not be less than 1."),
 })
 
-function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
+function SettleAssetsModal({ t, data, showModal, setShowModal, setIsRefresh }) {
     const [loading, setLoading] = useState(false);
     const [selectedLedger, setSelectedLedger] = useState('')
     const [difference, setDifference] = useState(1)
@@ -33,7 +33,7 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
             const today = dayjs()
             const creaedAt = dayjs(data?.date)
             const differenceInDays = today.diff(creaedAt, 'day');
-            const amount_after_dep = Number(data?.amount) * ((Number(data?.depreciation) || 0) / 100) * ((differenceInDays || 1) / 365)
+            const amount_after_dep = Number(data?.amount) * ((Number(data?.depreciation) || 0) / 100) * (differenceInDays / 365)
             setDifference(differenceInDays)
             const amount = data?.amount - amount_after_dep?.toFixed(2)
             setNetLoss(amount_after_dep)
@@ -77,7 +77,7 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
         <CommonActionModal
             open={showModal}
             handleClose={() => setShowModal(false)}
-            title="Assets Settle"
+            title={t("SETTLEASSETS")}
             content={
                 <div className="grid gap-20">
                     <Controller
@@ -87,7 +87,7 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
                         render={({ field }) => (
                             <TextField
                                 type="number"
-                                label="Value After Depreciation"
+                                label={t("VALUEAFTERDEPRECIATION")}
                                 onChange={(e) => {
                                     field.onChange(e)
                                     handleAmountChange(e.target.value)
@@ -100,7 +100,7 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
                     />
                     <div>
                         <FormControl>
-                            <FormLabel component="legend">Choose Ledger Type</FormLabel>
+                            <FormLabel component="legend"> {t("CHOOSELEDGERTYPE")} </FormLabel>
                             <RadioGroup
                                 row
                                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -115,12 +115,12 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
                                 <FormControlLabel
                                     value={"Cash"}
                                     control={<Radio />}
-                                    label={"Cash"}
+                                    label={t("CASH")}
                                 />
                                 <FormControlLabel
                                     value={"Bank"}
                                     control={<Radio />}
-                                    label={"Bank"}
+                                    label={t("BANK")}
                                 />
                             </RadioGroup>
                         </FormControl>
@@ -129,25 +129,25 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
 
                     <div>
                         <Typography className="font-medium">
-                            Amount : {data?.amount}
+                            {t("AMOUNT")} : {data?.amount}
                         </Typography>
                         <Typography className="mt-5 font-medium">
-                            Depreciation : {data?.depreciation || 0}%
+                            {t("DEPRECIATION")} : {data?.depreciation || 0}%
                         </Typography>
                         <Typography className="mt-5 font-medium">
-                        Difference in days : {difference}
+                            {t("DAYSDIFFERENCE")} : {difference}
                         </Typography>
                         <Typography className="mt-5 font-medium">
-                            Value after depreciation : Amount * Depreciation / 100 * Difference Of Days / 365
+                            {t("DEPRINOTE")}
                         </Typography>
                         {netLoss > 0 && (
                             <Typography className="mt-5 font-medium text-red-600">
-                                Net Loss {netLoss?.toFixed(2)}
+                                {t("NETLOSS")} {netLoss?.toFixed(2)}
                             </Typography>
                         )}
                         {netProfit > 0 && (
                             <Typography className="mt-5 font-medium text-green-600">
-                                Net Profit {netProfit?.toFixed(2)}
+                                {t("NETPROFIT")} {netProfit?.toFixed(2)}
                             </Typography>
                         )}
                     </div>
@@ -156,11 +156,10 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
             actions={
                 <>
                     <Button
-                        variant="contained"
                         disabled={Boolean(loading)}
                         onClick={() => setShowModal(false)}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         color="secondary"
@@ -168,7 +167,7 @@ function SettleAssetsModal({ data, showModal, setShowModal, setIsRefresh }) {
                         disabled={Boolean(loading)}
                         onClick={handleSubmit(onSubmit)}
                     >
-                        Submit
+                        {t("SUBMIT")}
                     </Button>
                 </>
             }

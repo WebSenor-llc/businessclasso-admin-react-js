@@ -1,11 +1,10 @@
 import { MenuItem, Paper, Select, Typography } from "@mui/material";
-import moment from "moment";
-import { useState } from "react";
 import ReactApexChart from "react-apexcharts";
 
-const years = [{ value: 2023, label: "2023" }];
+const years = [{ value: 2023, label: "2023" }, { value: 2024, label: "2024" }];
 
 function TotalAnnuallyExpenses({
+  t,
   totalAnnuallyData,
   selectedYear,
   setSelectedYear,
@@ -16,6 +15,7 @@ function TotalAnnuallyExpenses({
 
   const chartOptions = {
     labels: [
+      // `Budget ${budget}`,
       `Total Expenses ${expenses}`,
       `Remaining Budget ${remainingBudget}`,
     ],
@@ -33,7 +33,7 @@ function TotalAnnuallyExpenses({
     <Paper className="flex flex-col flex-auto shadow rounded-2xl overflow-auto p-24 min-h-[400px]">
       <div className="flex flex-col sm:flex-row items-start justify-between">
         <Typography className="text-lg font-medium tracking-tight leading-6 truncate">
-          Total Annually Expenses :
+          {t("TOTALANNUALLYEXPENSES")} :
         </Typography>
 
         <Select

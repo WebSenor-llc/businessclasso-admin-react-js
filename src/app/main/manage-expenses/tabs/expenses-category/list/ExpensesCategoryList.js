@@ -1,13 +1,13 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button, Accordion, AccordionDetails, AccordionSummary, Typography } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Typography, Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import React, { useState } from "react";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import ExpensesCategoryForm from "../form/ExpensesCategoryForm";
+import apiService from "src/app/services/apiService/apiService";
+import DeleteConfirmation from "src/app/common/delete-confirmation/DeleteConfirmation";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
-import DeleteConfirmation from "src/app/common/delete-confirmation/DeleteConfirmation";
-import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
     {
@@ -53,8 +53,7 @@ const cols = [
     },
 ];
 
-function ExpensesCategoryList() {
-    const { user } = store.getState()
+function ExpensesCategoryList({ t, user }) {
     const [refreshTable, setRefreshTable] = useState(false)
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
@@ -103,11 +102,13 @@ function ExpensesCategoryList() {
                         id="panel1bh-header"
                     >
                         <Typography className="font-medium">
-                            Add Category
+                            {t("ADDCATEGORY")}
                         </Typography>
                     </AccordionSummary>
                     <AccordionDetails>
                         <ExpensesCategoryForm
+                            t={t}
+                            user={user}
                             setRefreshTable={setRefreshTable}
                             setExpanded={setExpanded}
                             editData={editData}
@@ -126,10 +127,10 @@ function ExpensesCategoryList() {
                 content={
                     <ListTable
                         propsFilter={true}
-                        isCheckbox={false}
+                        isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"get-all-expenses?item_type=Expenses&store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/get-all-expenses?item_type=Expenses&store_id=" + user?.data?.selected_store?.id}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}
@@ -140,18 +141,20 @@ function ExpensesCategoryList() {
                                 variant="contained"
                                 onGetProps={editCategory}
                             >
-                                Edit
+                                {t("EDIT")}
                             </Button>
                         }
                         deleteRowDataAction={
+                            <React.Fragment>
                                 <Button
                                     size="small"
                                     color="error"
                                     variant="contained"
                                     onGetProps={deleteModal}
                                 >
-                                    Delete
+                                    {t("DELETE")}
                                 </Button>
+                            </React.Fragment>
                         }
                     />
                 }

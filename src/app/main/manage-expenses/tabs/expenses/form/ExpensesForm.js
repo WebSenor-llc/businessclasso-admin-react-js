@@ -18,9 +18,8 @@ export const AddExpensesSchema = yup.object().shape({
         .min(1, "Amount must not be less than 1."),
 });
 
-function ExpensesForm({ setRefreshTable, setExpanded }) {
+function ExpensesForm({ t, setRefreshTable, setExpanded, user }) {
     const navigate = useNavigate()
-    const { user } = store.getState()
     const [loading, setLoading] = useState(false);
     const { handleSubmit, reset, control, formState: { errors }, }
         = useForm({
@@ -58,7 +57,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
                     control={control}
                     render={({ field: { onChange, value } }) => (
                         <DropdownPagination
-                            label={"Select Expense Category"}
+                            label={t("SELECTEXPENSECATEGORY")}
                             onChange={(event, item) => {
                                 onChange(item)
                             }}
@@ -78,7 +77,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
                     render={({ field }) => (
                         <TextField
                             {...field}
-                            label={"Enter Amount"}
+                            label={t("ENTERAMOUNT")}
                             type="number"
                             variant="outlined"
                             error={errors?.amount || ""}
@@ -95,7 +94,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
                         <TextField
                             {...field}
                             className="mx-4"
-                            label={"Credit Amount"}
+                            label={t("DUEAMOUNT")}
                             type="number"
                             variant="outlined"
                             error={errors?.credit_amount || ""}
@@ -112,7 +111,7 @@ function ExpensesForm({ setRefreshTable, setExpanded }) {
                     type="submit"
                     disabled={loading ? true : false}
                 >
-                    Save
+                    {t("SUBMIT")}
                 </Button>
             </div>
         </form>

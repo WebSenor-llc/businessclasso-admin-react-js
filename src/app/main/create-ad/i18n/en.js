@@ -1,10 +1,10 @@
-import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation";
-import OptionsTranslation from "src/app/common/common-transaltion/OptionsTranslation";
-import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation";
+import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation"
+import OptionsTranslation from "src/app/common/common-transaltion/OptionsTranslation"
+import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation"
 
 const locale = {
-    // list -->
-    ADMINADVERTISEMENTS: "Admin Advertisements",
+    ANALYTICS: "Analytics",
+    ADVERTISEMENTS: "Advertisements",
     CANCEL: "Cancel",
     REPEATADVERTISEMENT: "Repeat Advertisement",
     REPEATCONFIRMATION: "Are you sure you want to repeat this Advertisement?",
@@ -19,6 +19,7 @@ const locale = {
     RESUMEADMESSAGE: "Your ads will immediately stop showing to users. When should it be resumed?",
     DONOTSETDATE: "Do not set a date to resume",
     RESUMEON: "Resume On",
+    RESUMEAD: "Resume Ad",
     DATE: "Date",
     STOPADMESSAGE: "Your ads will immediately be stopped and removed from the system. And this action is irreversible. Any left balance of this ads campaign will be refunded back in your main wallet.",
     STOPAD: "Stop Ad",
@@ -66,8 +67,7 @@ const locale = {
     YOUCANTAKEACTION: "You cannot take action on this report because the advertisement is already stopped or paused.",
     TEMPORARILYMSG: "Are you sure you want to temporarily pause this advertisement?",
     REPORTEDADVERTISEMENTS: "Reported Advertisements",
-    
-    // form -->
+
     ADVERTISEMENT: "Advertisement",
     ADFOR: "Ad For",
     ADTYPE: "Ad Type",
@@ -83,10 +83,13 @@ const locale = {
     VIDEOSIZE: "Video (size/type)",
     VIDEODURATION: "Video Duration",
     RATE: "Rate",
+    GSTEXTRA: "GST Extra",
     FILTERS: "Filters",
+    SUGGEST: "Suggest",
     FILTERNOTE: "*all filters are optional except location.",
     SELECTLOCATION: "Select Location",
     SELECTAGERANGE: "Select Age Range",
+    SELECTALL: "Select All",
     MINIMUMAGE: "Minimum Age",
     MAXIMUMAGE: "Maximum Age",
     ENABLEBUSINESSFILTER: "Enable Business Partner Filter",
@@ -116,6 +119,12 @@ const locale = {
     TIME: "Time",
     CLEAR: "Clear",
     AUDIENCENOTFOUND: "Audience not found with these filters.",
+    CONTACTFORDESIGN: "Don't have a design? Contact Us",
+    CHOOSE: "Choose",
+    YOURADWILLBELOOK: "Your Ad Will Be Look Like This",
+    SINGLEBANNERSIZE: "Recommended Size: 500x500px, 500x1000px, 1000x500px, 900x600px, 600x900px",
+    DOUBLEBANNERSIZE: "Recommended Size: 500x2000px, 2000x500px, 1800x600px, 1200x900px",
+    MAXVIDEOSIZE: "Maximum video size 50 mb.",
     WALLETBALANCE: "Wallet Balance",
     POSTPAIDBUDGET: "Postpaid Budget",
     PREPAIDBUDGET: "Prepaid Budget",
@@ -160,6 +169,7 @@ const locale = {
     VIEWPOSTPAID: "View (Postpaid)",
     ADAPPROVALMSG: "Your ads has been sent to admin for approval. It will take at-least 24 hours for the approval.",
     ADVERTISEMENTPAYMENT: "Advertisement Payment",
+    INSUFFICIENTBALANCE: "Insufficient Balance",
     SOMETHINGWENTWRONG: "Something went wrong!",
     PAYMENT: "Payment",
     MINIMUMBUDGET: "Minimum Budget is",
@@ -170,10 +180,11 @@ const locale = {
     CREATEDON: "Created On",
     LOCATIONS: "Locations",
     MULTIPLEVIEWTIME: "Multiple View Time",
-
+    PAYMENTSUCCESS: "Payment successfully!",
+    
     ...TabTranslation.en,
     ...FormFieldTranslation.en,
-    ...OptionsTranslation.en
-};
+    ...OptionsTranslation.en,
+}
 
-export default locale;
+export default locale

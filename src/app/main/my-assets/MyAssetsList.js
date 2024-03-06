@@ -7,9 +7,10 @@ import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import AssetsAnalytics from "./AssetsAnalytics";
 import { Button } from "@mui/material";
+import SettleAssetsModal from "./SettleAssetsModal";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
-import SettleAssetsModal from "./SettleAssetsModal";
+import { useTranslation } from "react-i18next";
 
 const cols = [
   {
@@ -65,27 +66,28 @@ const cols = [
 ];
 
 function MyAssetsList() {
+  const { t } = useTranslation("my-assets")
   const navigate = useNavigate();
   const { user } = store.getState()
-  const [permission, setPermission] = useState(false);
-  const [tableData, setTableData] = useState(null);
   const [modalData, setModalData] = useState(null)
   const [showModal, setShowModal] = useState(false)
-  const allPermissions = useSelector(({ auth }) => auth.permissions)
+  const [permission, setPermission] = useState(false);
+  const [tableData, setTableData] = useState(null);
   const [isRefresh, setIsRefresh] = useState(false)
+  const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   const checkPermission = (childData) => {
     setPermission(childData);
+  };
+
+  const onGetTableData = (childData) => {
+    setTableData(childData);
   };
 
   function pageEditProps(rowData) {
     setModalData(rowData)
     setShowModal(true)
   }
-
-  const onGetTableData = (childData) => {
-    setTableData(childData);
-  };
 
   return (
     <FusePageCarded
@@ -96,16 +98,12 @@ function MyAssetsList() {
       }}
       header={
         <CommonListHeader
-          title={"My Assets"}
+          title={t("MYASSETS")}
           action={"/apps/my-assets/form"}
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
           visibleButton={permission}
-          permission={'accounting_assets_create'}
-          download={true}
-          downloadData={tableData?.data?.data}
-          columns={["assets_name", "amount", "type", "ledger_type", "created_at"]}
-          downloadPdf={true}
+          permission={"partner_assets_create"}
         />
       }
       content={
@@ -114,26 +112,29 @@ function MyAssetsList() {
 
           <ListTable
             propsFilter={true}
-            isCheckbox={false}
+            isCheckbox={true}
             cols={cols}
             onGetTableData={onGetTableData}
             isRefresh={isRefresh}
             resetRefresh={setIsRefresh}
-            resource={"asset?store_id=" + user?.data?.selected_store?.id}
+            resource={"vendor/asset?store_id=" + user?.data?.selected_store?.id}
             settleLiability={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                onGetProps={pageEditProps}
-              >
-                Settle Assets
-              </Button>
+              hasActionPermission("partner_assets_settle", allPermissions) ? (
+                <Button
+                  size="small"
+                  color="secondary"
+                  variant="contained"
+                  onGetProps={pageEditProps}
+                >
+                  {t("SETTLEASSETS")}
+                </Button>
+              ) : ""
             }
           />
 
           {showModal && (
             <SettleAssetsModal
+              t={t}
               data={modalData}
               showModal={showModal}
               setShowModal={setShowModal}

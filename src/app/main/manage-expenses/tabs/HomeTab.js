@@ -20,7 +20,7 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-function HomeTab() {
+function HomeTab({ t, user }) {
   const [monthlyData, setMonthlyData] = useState([]);
   const [annuallyData, setAnnuallyData] = useState([]);
   const [totalMonthlyData, setTotalMonthlyData] = useState([]);
@@ -30,13 +30,13 @@ function HomeTab() {
 
   const getStatistics = () => {
     apiService
-      .getExpensesStatistics(selectedMonth, selectedYear)
+      .getExpensesStatistics(user?.data?.selected_store?.id, selectedMonth, selectedYear)
       .then((res) => {
         if (res?.code == 200) {
           setMonthlyData(res?.data?.monthly);
 
           const last_year =
-            res?.data?.annually?.[res?.data?.annually?.length - 1]?.["year"];
+            res?.data?.annually[res?.data?.annually?.length - 1]["year"];
 
           const temp = [...res?.data?.annually];
 
@@ -70,11 +70,13 @@ function HomeTab() {
       <motion.div variants={item}>
         <div className="grid lg:grid-cols-2 gap-10">
           <TotalMonthlyExpenses
+            t={t}
             totalMonthlyData={totalMonthlyData}
             selectedMonth={selectedMonth}
             setSelectedMonth={setSelectedMonth}
           />
           <TotalAnnuallyExpenses
+            t={t}
             totalAnnuallyData={totalAnnuallyData}
             selectedYear={selectedYear}
             setSelectedYear={setSelectedYear}
@@ -82,10 +84,10 @@ function HomeTab() {
         </div>
       </motion.div>
       <motion.div variants={item}>
-        <MonthwiseExpenses monthlyData={monthlyData} />
+        <MonthwiseExpenses t={t} monthlyData={monthlyData} />
       </motion.div>
       <motion.div variants={item}>
-        <AnnuallyExpenses annuallyData={annuallyData} />
+        <AnnuallyExpenses t={t} annuallyData={annuallyData} />
       </motion.div>
     </motion.div>
   );
