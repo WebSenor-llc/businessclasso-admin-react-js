@@ -1,13 +1,13 @@
-import FuseLoading from "@fuse/core/FuseLoading"
-import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material"
-import store from "app/store/index"
 import dayjs from "dayjs"
-import { useEffect, useState } from "react"
-import { useLocation, useNavigate } from "react-router-dom"
+import store from "app/store/index"
+import React, { useEffect, useState } from "react"
+import FusePageCarded from "@fuse/core/FusePageCarded"
+import { useNavigate, useLocation } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
-import AppConfig from "src/utils/appConfig"
 import { calculateExclusivePrice } from "src/utils/calculateGSTPrice"
+import { Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
+import AppConfig from "src/utils/appConfig"
+import FuseLoading from "@fuse/core/FuseLoading"
 
 function ViewSellInvoice() {
     const navigate = useNavigate()
@@ -41,7 +41,13 @@ function ViewSellInvoice() {
     }, [])
 
     function downloadInvoice() {
-        window.open(AppConfig.apiUrl + '/sale-invoice/' + data?.id)
+        window.open(AppConfig.apiUrl + 'sale-invoice/' + data?.id)
+    }
+
+    function handlePrintInvoice() {
+        navigate("/apps/sell/print-invoice", {
+            state: { data, products }
+        })
     }
 
     return (
@@ -60,6 +66,7 @@ function ViewSellInvoice() {
                     }}
                     hideActionIcon
                     popupAction={downloadInvoice}
+                    printInvoice={handlePrintInvoice}
                     popupActionTitle={"Download Invoice"}
                 />
             }
@@ -81,6 +88,8 @@ function ViewSellInvoice() {
                                     <TableHead>
                                         <TableRow>
                                             <TableCell>PRODUCT NAME</TableCell>
+                                            <TableCell align="center">ADDITIONAL PRODUCT INFORMATION</TableCell>
+                                            <TableCell align="center">HSN CODE</TableCell>
                                             <TableCell align="center">PRICE</TableCell>
                                             <TableCell align="center">QUANTITY</TableCell>
                                             <TableCell align="center">TAX (%)</TableCell>
@@ -105,6 +114,8 @@ function ViewSellInvoice() {
                                     <TableBody>
                                         {products?.map((product, index) => {
                                             const taxAmount = (product?.tax_value || 0) * product?.total_qty
+                                            const cgst = (product?.tax_value || 0) / 2
+                                            const igst = (product?.tax_value || 0)
                                             let subTotal = 0
                                             if (product?.tax_type == 'exclusive') {
                                                 const price = calculateExclusivePrice(parseFloat(product?.per_product_price), product?.tax)
@@ -121,8 +132,18 @@ function ViewSellInvoice() {
                                                             {product?.product?.name}
                                                         </Typography>
                                                     </TableCell>
+                                                    <TableCell>
+                                                        <Typography align="center">
+                                                            {product?.product?.short_name || "--"}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Typography align="center">
+                                                            {product?.product?.hsn_code || "--"}
+                                                        </Typography>
+                                                    </TableCell>
                                                     <TableCell align="center">
-                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
+                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)}
                                                     </TableCell>
                                                     <TableCell align="center">
                                                         {product?.total_qty}

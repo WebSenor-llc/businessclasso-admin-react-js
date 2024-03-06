@@ -1,13 +1,13 @@
-import FuseLoading from "@fuse/core/FuseLoading"
-import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material"
-import store from "app/store/index"
 import dayjs from "dayjs"
+import store from "app/store/index"
 import { useEffect, useState } from "react"
-import { useLocation, useNavigate } from "react-router-dom"
+import FusePageCarded from "@fuse/core/FusePageCarded"
+import { useNavigate, useLocation } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
-import AppConfig from "src/utils/appConfig"
 import { calculateExclusivePrice } from "src/utils/calculateGSTPrice"
+import { Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
+import AppConfig from "src/utils/appConfig"
+import FuseLoading from "@fuse/core/FuseLoading"
 
 function ViewPurchaseInvoice() {
     const navigate = useNavigate()
@@ -28,7 +28,7 @@ function ViewPurchaseInvoice() {
                     subTotal = price * product?.qty_stock
                     total += subTotal
                 } else {
-                    const price = calculateExclusivePrice(product?.purchase_price, product?.tax)
+                    const price = calculateExclusivePrice(parseFloat(product?.purchase_price), product?.tax)
                     subTotal = product?.qty_stock * price
                     total += subTotal
                 }
@@ -40,7 +40,13 @@ function ViewPurchaseInvoice() {
     }, [])
 
     function downloadInvoice() {
-        window.open(AppConfig.apiUrl + '/purchase-invoice/' + data?.id)
+        window.open(AppConfig.apiUrl + 'purchase-invoice/' + data?.id)
+    }
+
+    function handlePrintInvoice() {
+        navigate("/apps/purchase/print-invoice", {
+            state: { data, products }
+        })
     }
 
     return (
@@ -59,6 +65,7 @@ function ViewPurchaseInvoice() {
                     }}
                     hideActionIcon
                     popupAction={downloadInvoice}
+                    printInvoice={handlePrintInvoice}
                     popupActionTitle={"Download Invoice"}
                 />
             }
@@ -80,6 +87,8 @@ function ViewPurchaseInvoice() {
                                     <TableHead>
                                         <TableRow>
                                             <TableCell>PRODUCT NAME</TableCell>
+                                            <TableCell align="center">ADDITIONAL PRODUCT INFORMATION</TableCell>
+                                            <TableCell align="center">HSN CODE</TableCell>
                                             <TableCell align="center">PRICE</TableCell>
                                             <TableCell align="center">QUANTITY</TableCell>
                                             <TableCell align="center">TAX (%)</TableCell>
@@ -104,6 +113,16 @@ function ViewPurchaseInvoice() {
                                                     <TableCell>
                                                         <Typography variant="subtitle1">
                                                             {product?.product?.name}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Typography align="center">
+                                                            {product?.product?.short_name || "--"}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Typography align="center">
+                                                            {product?.product?.hsn_code || "--"}
                                                         </Typography>
                                                     </TableCell>
                                                     <TableCell align="center">

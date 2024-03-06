@@ -1,13 +1,13 @@
-import FuseLoading from "@fuse/core/FuseLoading"
-import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Card, CardContent, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material"
-import store from "app/store/index"
 import dayjs from "dayjs"
+import store from "app/store/index"
 import { useEffect, useState } from "react"
-import { useLocation, useNavigate } from "react-router-dom"
+import FusePageCarded from "@fuse/core/FusePageCarded"
+import { useNavigate, useLocation } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
-import AppConfig from "src/utils/appConfig"
 import { calculateExclusivePrice } from "src/utils/calculateGSTPrice"
+import { Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
+import AppConfig from "src/utils/appConfig"
+import FuseLoading from "@fuse/core/FuseLoading"
 
 function ViewQuickSellInvoice() {
     const navigate = useNavigate()
@@ -41,7 +41,13 @@ function ViewQuickSellInvoice() {
     }, [])
 
     function downloadInvoice() {
-        window.open(AppConfig.apiUrl + '/quick-sell-invoice/' + data?.id)
+        window.open(AppConfig.apiUrl + 'quick-sell-invoice/' + data?.id)
+    }
+
+    function handlePrintInvoice() {
+        navigate("/apps/quick-sell/print-invoice", {
+            state: { data, products }
+        })
     }
 
     return (
@@ -60,6 +66,7 @@ function ViewQuickSellInvoice() {
                     }}
                     hideActionIcon
                     popupAction={downloadInvoice}
+                    printInvoice={handlePrintInvoice}
                     popupActionTitle={"Download Invoice"}
                 />
             }
@@ -124,7 +131,7 @@ function ViewQuickSellInvoice() {
                                                         </Typography>
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
+                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)}
                                                     </TableCell>
                                                     <TableCell align="center">
                                                         {product?.qty}
