@@ -89,7 +89,7 @@ function LiabilityManagementList() {
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={"partner_liabilities_create"}
+                    permission={"accounting_liability_create"}
                 />
             }
             content={
@@ -99,7 +99,7 @@ function LiabilityManagementList() {
                         isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"vendor/liability?store_id=" + user?.data?.selected_store?.id}
+                        resource={"liability?store_id=" + user?.data?.selected_store?.id}
                         actionLength={2}
                         isRefresh={isRefresh}
                         resetRefresh={setIsRefresh}

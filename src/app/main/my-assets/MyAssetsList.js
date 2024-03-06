@@ -103,7 +103,7 @@ function MyAssetsList() {
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
           visibleButton={permission}
-          permission={"partner_assets_create"}
+          permission={"accounting_assets_create"}
         />
       }
       content={
@@ -117,9 +117,8 @@ function MyAssetsList() {
             onGetTableData={onGetTableData}
             isRefresh={isRefresh}
             resetRefresh={setIsRefresh}
-            resource={"vendor/asset?store_id=" + user?.data?.selected_store?.id}
+            resource={"asset?store_id=" + user?.data?.selected_store?.id}
             settleLiability={
-              hasActionPermission("partner_assets_settle", allPermissions) ? (
                 <Button
                   size="small"
                   color="secondary"
@@ -128,7 +127,6 @@ function MyAssetsList() {
                 >
                   {t("SETTLEASSETS")}
                 </Button>
-              ) : ""
             }
           />
 

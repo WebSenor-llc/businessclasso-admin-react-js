@@ -96,7 +96,7 @@ function OpeningBalanceForm() {
                         disabled={Boolean(loading) || !isDirty}
                         popupActionTitle={t("SUBMIT")}
                         checkPermission={checkPermission}
-                        permission={"partner_opening_balance_update"}
+                        permission={"opening_balance_update"}
                     />
                 }
                 content={
@@ -114,7 +114,7 @@ function OpeningBalanceForm() {
                                     errors={errors}
                                     setValue={setValue}
                                     getOpeningBalanceDetails={getOpeningBalanceDetails}
-                                    hasPermissions={hasActionPermission("partner_opening_balance_update", allPermissions) ? true : false}
+                                    hasPermissions={true}
                                 />
                             ))}
                         </div>

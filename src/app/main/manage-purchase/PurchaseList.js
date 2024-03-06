@@ -39,7 +39,7 @@ function PurchaseList() {
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
           visibleButton={permission}
-          permission={"partner_purchase_create"}
+          permission={"accounting_purchase_create"}
         />
       }
       content={

@@ -96,7 +96,7 @@ function UnpublishedAdList({ handleDuplicateAd }) {
             isCheckbox={false}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"vendor/advertisement?status=Unpublish"}
+            resource={"advertisement?status=Unpublish"}
             editRoleAction={
                 <Button
                     size="small"

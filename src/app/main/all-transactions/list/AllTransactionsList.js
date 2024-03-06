@@ -148,7 +148,7 @@ function AllTransactionsList() {
                         onGetTableData={onGetTableData}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
-                        resource={`vendor/accounting-transaction-history?store_id=${user?.data?.selected_store?.id}&${query}`}
+                        resource={`accounting-transaction-history?store_id=${user?.data?.selected_store?.id}&${query}`}
                         actionLength={2}
                         editRoleAction={
                             <Button

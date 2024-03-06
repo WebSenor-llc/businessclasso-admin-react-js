@@ -109,19 +109,17 @@ function UnsettledPurchaseList({ t, user, allPermissions }) {
             isCheckbox={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"vendor/unsettled-purchase?store_id=" + user?.data?.selected_store?.id}
+            resource={"unsettled-purchase?store_id=" + user?.data?.selected_store?.id}
             isCompletedSell
             createPurchase={
-                hasActionPermission("partner_settle_purchase", allPermissions) ? (
-                    <Button
-                        size="small"
-                        color="secondary"
-                        variant="contained"
-                        onGetProps={handleCreatePurchase}
-                    >
-                        {t("SETTLEPURCHASE")}
-                    </Button>
-                ) : ""
+                <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
+                    onGetProps={handleCreatePurchase}
+                >
+                    {t("SETTLEPURCHASE")}
+                </Button>
             }
         />
     )

@@ -1,4 +1,3 @@
-import SaleManagementDashboard from "../../sale-management-dashboard/SaleManagementDashboard"
 import QuickSaleList from "./list/QuickSaleList"
 import NewQuickSaleForm from "./new-quick-sale-form/NewQuickSaleForm"
 import i18n from "src/i18n"
@@ -21,12 +20,6 @@ const QuickSaleConfig = {
             path: '/apps/quick-sale/list',
             kyc_need: true,
             element: <QuickSaleList />
-        },
-        {
-            permission: '',
-            path: '/apps/sale-management/dashboard',
-            kyc_need: true,
-            element: <SaleManagementDashboard />
         },
         {
             permission: '',

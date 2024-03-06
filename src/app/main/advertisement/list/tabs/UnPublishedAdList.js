@@ -128,7 +128,7 @@ function UnpublishedAdList({ handleDuplicateAd, setDownloadData, setColumns }) {
                 isCheckbox={false}
                 cols={cols}
                 onGetTableData={onGetTableData}
-                resource={"vendor/advertisement?status=Unpublish&store_id=" + user?.data?.selected_store?.id}
+                resource={"advertisement?status=Unpublish&store_id=" + user?.data?.selected_store?.id}
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
                 editRoleAction={

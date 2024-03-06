@@ -81,7 +81,7 @@ function CapitalList() {
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={"partner_capitals_create"}
+                    permission={"accounting_capitals_create"}
                 />
             }
             content={
@@ -91,7 +91,7 @@ function CapitalList() {
                         isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"vendor/capital?store_id=" + user?.data?.selected_store?.id}
+                        resource={"capital?store_id=" + user?.data?.selected_store?.id}
                         isRefresh={isRefresh}
                         resetRefresh={setIsRefresh}
                         settleLiability={

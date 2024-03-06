@@ -87,7 +87,7 @@ function OtherIncomeCategoryList({ t }) {
                         isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"vendor/get-all-expenses?item_type=Income&store_id=" + user?.data?.selected_store?.id}
+                        resource={"get-all-expenses?item_type=Income&store_id=" + user?.data?.selected_store?.id}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}

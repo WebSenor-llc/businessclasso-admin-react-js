@@ -80,7 +80,7 @@ function ProfitAndLossDetails() {
                         cols={cols}
                         onGetTableData={onGetTableData}
                         isTransactionHistory
-                        resource={`vendor/accounting-transaction-history?id=
+                        resource={`accounting-transaction-history?id=
                         ${user?.data?.selected_store?.id}&transaction=${ledger_type}`}
                     />
                 </div>

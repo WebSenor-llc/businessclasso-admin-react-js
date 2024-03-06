@@ -163,7 +163,7 @@ function QuickSaleList() {
                     action="/apps/quick-sale/form"
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={"partner_create_quick_sell"}
+                    permission={"accounting_add_quick_sell"}
                 />
             }
             content={
@@ -183,57 +183,49 @@ function QuickSaleList() {
                         isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"vendor/quick-sale?store_id=" + user?.data?.selected_store?.id}
+                        resource={"quick-sale?store_id=" + user?.data?.selected_store?.id}
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         downloadInvoice={
-                            hasActionPermission("partner_download_quick_sell_invoice", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={handleDownloadInvoice}
-                                >
-                                    {t("DOWNLOADINVOICE")}
-                                </Button>
-                            ) : ""
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={handleDownloadInvoice}
+                            >
+                                {t("DOWNLOADINVOICE")}
+                            </Button>
                         }
                         viewInvoice={
-                            hasActionPermission("partner_view_quick_sell_invoice", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    variant="contained"
-                                    color="secondary"
-                                    onGetProps={handleViewInvoice}
-                                >
-                                    {t("VIEWINVOICE")}
-                                </Button>
-                            ) : ""
+                            <Button
+                                size="small"
+                                variant="contained"
+                                color="secondary"
+                                onGetProps={handleViewInvoice}
+                            >
+                                {t("VIEWINVOICE")}
+                            </Button>
                         }
                         generateEWayBill={
-                            hasActionPermission("partner_generate_e_way_bill", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={generateEWayBill}
-                                >
-                                    {t("GENERATEEWAYBILL")}
-                                </Button>
-                            ) : ""
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={generateEWayBill}
+                            >
+                                {t("GENERATEEWAYBILL")}
+                            </Button>
                         }
                         generateEInvoice={
-                            hasActionPermission("partner_generate_e_invoice", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={generateEInvoice}
-                                >
-                                    {t("GENERATEEINVOICE")}
-                                </Button>
-                            ) : ""
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={generateEInvoice}
+                            >
+                                {t("GENERATEEINVOICE")}
+                            </Button>
                         }
                     />
                 </div>

@@ -119,11 +119,11 @@ function CreditPurchaseList() {
                             cols={cols}
                             onGetTableData={onGetTableData}
                             creditList
-                            requestedAdPayButton={hasActionPermission("partner_purchase_credit_settle", allPermissions) ? true : false}
+                            requestedAdPayButton={true}
                             onGetProps={handlePay}
                             isRefresh={isRefresh}
                             resetRefresh={setIsRefresh}
-                            resource={"vendor/credit-list?credit_type=purchase&store_id=" + user?.data?.selected_store?.id}
+                            resource={"credit-list?credit_type=purchase&store_id=" + user?.data?.selected_store?.id}
                         />
                     </div>
                 }

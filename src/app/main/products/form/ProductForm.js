@@ -7,7 +7,6 @@ import { Autocomplete, CircularProgress, Checkbox, FormControlLabel, TextField, 
 import apiService from "src/app/services/apiService/apiService";
 import { useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { ProductSchema } from "../schema";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useParams } from "react-router-dom";
@@ -17,6 +16,7 @@ import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagin
 import FuseInformation from "src/app/common/information/FuseInformation";
 import ProductImages from "./ProductImages";
 import { useTranslation } from "react-i18next";
+import { productSchema } from "../../manage-purchase/purchase-form/options";
 
 const defaultValues = {
   product_id: "",
@@ -46,7 +46,7 @@ function ProductForm() {
   const [isBarcode, setIsBarcode] = useState(false)
   const { handleSubmit, control, setValue, formState: { errors },
   } = useForm({
-    mode: "onChange", resolver: yupResolver(ProductSchema), defaultValues,
+    mode: "onChange", resolver: yupResolver(productSchema), defaultValues,
   });
 
   const getProductDetail = () => {
