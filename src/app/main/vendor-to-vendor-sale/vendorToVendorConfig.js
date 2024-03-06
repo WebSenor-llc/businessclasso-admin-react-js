@@ -1,4 +1,10 @@
 import AccountingSell from "./accounting-sell/AccountingSell";
+import i18n from "src/i18n";
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "manage-sale", en)
+i18n.addResourceBundle("hi", "manage-sale", hi)
 
 const VendorToVendorSaleConfig = {
     settings: {
@@ -10,11 +16,13 @@ const VendorToVendorSaleConfig = {
         {
             permission: '',
             path: '/apps/vendor-to-vendor-sale/form',
+            kyc_need: true,
             element: <AccountingSell />
         },
         {
             permission: '',
             path: '/apps/vendor-to-vendor-sale/form/:requested_sell_id',
+            kyc_need: true,
             element: <AccountingSell />
         }
     ]

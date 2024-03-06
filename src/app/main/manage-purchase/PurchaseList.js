@@ -1,19 +1,21 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import React, { useState } from "react";
-import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import { useSelector } from "react-redux";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Tabs, Tab } from "@mui/material";
+import store from "app/store/index";
+import { useSelector } from "react-redux";
 import SettledPurchaseList from "./list-tabs/SettledPurchaseList";
 import UnsettledPurchaseList from "./list-tabs/UnsettledPurchaseList";
-import store from "app/store/index";
+import { useTranslation } from "react-i18next";
 
 function PurchaseList() {
+  const { t } = useTranslation("purchase")
   const navigate = useNavigate();
   const { user } = store.getState()
   const [tabValue, setTabValue] = useState(0);
   const [permission, setPermission] = useState(false);
-  const allPermissions = useSelector(({ auth }) => auth.permissions)
+  const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -32,16 +34,12 @@ function PurchaseList() {
       }}
       header={
         <CommonListHeader
-          title={"Purchase"}
+          title={t("PURCHASE")}
           action={"/apps/manage-purchase/form"}
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
           visibleButton={permission}
-          permission={'accounting_purchase_create'}
-          // download={true}
-          // downloadData={tableData?.data?.data}
-          // columns={["supplier.name", "invoice_no", "purchase_paid", "purchase_status", "payment_status", "delivery_status", "created_at"]}
-          // downloadPdf={true}
+          permission={"partner_purchase_create"}
         />
       }
       content={
@@ -57,16 +55,16 @@ function PurchaseList() {
           >
             <Tab
               className="h-64"
-              label="Purchase List"
+              label={t("PURCHASELIST")}
             />
             <Tab
               className="h-64"
-              label="Unsettled Purchase"
+              label={t("UNSETTLEDPURCHASE")}
             />
           </Tabs>
 
-          {tabValue == 0 && <SettledPurchaseList user={user} allPermissions={allPermissions} />}
-          {tabValue == 1 && <UnsettledPurchaseList user={user} allPermissions={allPermissions} />}
+          {tabValue == 0 && <SettledPurchaseList t={t} user={user} allPermissions={allPermissions} />}
+          {tabValue == 1 && <UnsettledPurchaseList t={t} user={user} allPermissions={allPermissions} />}
         </div>
       }
     />

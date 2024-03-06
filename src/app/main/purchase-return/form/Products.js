@@ -1,7 +1,7 @@
 import { IconButton, Typography } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
-function Products({ user, products, setProducts, form }) {
+function Products({ t, user, products, setProducts, form }) {
 
     function removeProduct(index) {
         const updatedProducts = products?.filter((product, key) => key != index && product)
@@ -25,14 +25,14 @@ function Products({ user, products, setProducts, form }) {
             <table className="w-full">
                 <thead style={{ background: 'aliceblue' }}>
                     <tr>
-                        <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Purchase Price</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Purchased Quantity</Typography></th>
+                        <th className="p-10 border min-w-[200px]"><Typography className="font-medium"> {t("PRODUCTNAME")} </Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("PURCHASEPRICE")} </Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("TAXPERCENT")} </Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("PURCHASEDQTY")} </Typography></th>
                         {form?.return_type?.id == "Partially" && (
-                            <th className="p-10 border"><Typography className="font-medium">Return Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("RETURNQUANTITY")} </Typography></th>
                         )}
-                        <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("SUBTOTAL")} </Typography></th>
                         {form?.return_type?.id == "Partially" && products?.length != 1 && (
                             <th className="p-10 border"><DeleteOutlinedIcon /></th>
                         )}

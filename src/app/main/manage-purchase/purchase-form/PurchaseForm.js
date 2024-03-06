@@ -22,8 +22,10 @@ import Products from "./Products"
 import { showMessage } from "app/store/fuse/messageSlice"
 import apiService from "src/app/services/apiService/apiService"
 import Summary from "./Summary"
+import { useTranslation } from "react-i18next"
 
 function PurchaseForm() {
+    const { t } = useTranslation("purchase")
     const navigate = useNavigate()
     const location = useLocation()
     const sold_id = location?.state?.sold_id
@@ -55,7 +57,7 @@ function PurchaseForm() {
                     label: res?.data?.supplier?.name,
                 });
                 setValue("delivery_status", res?.data?.delivery_status)
-                setValue("remark", res?.data?.remark)
+                setValue("remark", res?.data?.remark || "")
                 setValue("purchase_paid", res?.data?.purchase_paid);
                 if (res?.data?.date) {
                     setValue("date", dayjs(res?.data?.date));
@@ -104,18 +106,15 @@ function PurchaseForm() {
 
     function getSellData() {
         setLoading(true)
-        apiService.getQuotationById(sell_id).then(res => {
-            if (res?.status == 200) {
-                if (res?.data?.payment_method) {
-                    const parsed = JSON.parse(res?.data?.payment_method)
-                    setValue("payment_method", parsed?.[0])
-                    setSelectedPayment(parsed?.[0])
-                }
-                setValue("remark", res?.data?.description)
-                setValue('purchase_paid', res?.data?.payable_amount)
-                setValue("total", res?.data?.total)
-                const product_array = res?.data?.quotation_product
+        apiService.getSaleById(sell_id).then(res => {
+            if (res?.code == 200) {
+                setValue("payment_method", res?.data?.payment_method)
+                setSelectedPayment(res?.data?.payment_method)
+                setValue("remark", res?.data?.description || "")
+                setValue("invoice_no", res?.data?.invoice_no)
+                const product_array = res?.data?.saleitem
                 const temp = []
+                let total = 0
                 product_array?.map(item => {
                     if (item?.item_type == 'Product') {
                         const qty = Math.abs(Number(item?.product?.qty))
@@ -129,7 +128,7 @@ function PurchaseForm() {
                             selling_price: parseFloat(item?.per_product_price) || 0,
                             per_unit_selling_price: parseFloat(item?.per_product_price) || 0,
                             cashback_type: item?.cashback_type || 'Fixed',
-                            fix_cashback_amount: item?.cashback,
+                            fix_cashback_amount: item?.fix_cashback_amount,
                             tax: { id: item?.tax || item?.product?.tax || 0, label: item?.tax || item?.product?.tax || 0 },
                             unit_id: { id: item?.product?.unit?.id || '', label: item?.product?.unit?.name || '' },
                             tax_type: item?.tax_type || 'inclusive',
@@ -210,12 +209,6 @@ function PurchaseForm() {
         }
         const key = purchase_id ? "purchase_items" : "product"
         products?.map((item, index) => {
-            // if (!sell_id && invoiceId) {
-            //     const qty = Number(item?.qty) - Number(item?.orignal_qty)
-            //     _payload.append(`${key}[${index}][qty]`, qty)
-            // } else {
-            //     _payload.append(`${key}[${index}][qty]`, item?.qty)
-            // }
             _payload.append(`${key}[${index}][qty]`, item?.qty)
             if (purchase_id) {
                 _payload.append(`${key}[${index}][purchase_item_id]`, item?.purchase_item_id)
@@ -284,7 +277,7 @@ function PurchaseForm() {
                     header={
                         <CommonFormHeader
                             navigateBack={() => navigate(-1)}
-                            title={"Purchase"}
+                            title={t("PURCHASE")}
                             disabled={loading || Object.keys(errors)?.length}
                             id={purchase_id}
                         />
@@ -302,7 +295,7 @@ function PurchaseForm() {
                                             control={control}
                                             render={({ field: { onChange, value } }) => (
                                                 <DropdownPagination
-                                                    label={"Supplier"}
+                                                    label={t("SUPPLIER")}
                                                     onChange={(event, item) => {
                                                         onChange(item);
                                                         setValue("supplier_id", item);
@@ -314,7 +307,7 @@ function PurchaseForm() {
                                                 />
                                             )}
                                         />
-                                        <FuseCreateButton title={"Create Supplier"} url={"/apps/my-supplier/form"} />
+                                        <FuseCreateButton title={t("CREATESUPPLIER")} url={"/apps/my-supplier/form"} />
                                     </div>
 
                                     {products?.length > 0 && (
@@ -330,7 +323,7 @@ function PurchaseForm() {
                                                                 className="w-full"
                                                                 {...field}
                                                                 format="DD-MM-YYYY"
-                                                                label="Purchase Date"
+                                                                label={t("PURCHASEDATE")}
                                                                 slotProps={{
                                                                     textField: {
                                                                         helperText: errors?.date?.message || "",
@@ -351,7 +344,7 @@ function PurchaseForm() {
                                                     <TextField
                                                         {...field}
                                                         className="mx-4 mt-8 mb-16"
-                                                        label="Purchase Note (Optional)"
+                                                        label={t("PURCHASENOTE")}
                                                         type="text"
                                                         variant="outlined"
                                                         error={errors?.remark || ""}
@@ -368,7 +361,7 @@ function PurchaseForm() {
                                                     <TextField
                                                         {...field}
                                                         className="mx-4 mt-8 mb-16"
-                                                        label="Invoice Number"
+                                                        label={t("INVOICENUMBER")}
                                                         type="text"
                                                         variant="outlined"
                                                     />
@@ -386,7 +379,7 @@ function PurchaseForm() {
                                             color={errors?.products ? "error" : "secondary"}
                                             onClick={() => setShowModal(true)}
                                         >
-                                            + Add Products
+                                            + {t("ADDPRODUCTS")}
                                         </Button>
                                         {errors?.products?.message && (<Typography className="mt-5 text-red-600 text-sm"> {errors?.products?.message} </Typography>)}
                                     </div>
@@ -394,6 +387,7 @@ function PurchaseForm() {
 
                                 {products?.length > 0 && (
                                     <Products
+                                        t={t}
                                         user={user}
                                         purchase_id={purchase_id}
                                         products={products}
@@ -407,9 +401,23 @@ function PurchaseForm() {
                                 )}
 
                                 {products?.length > 0 && (
+                                    <Summary
+                                        t={t}
+                                        purchase_id={purchase_id}
+                                        watch={watch}
+                                        user={user}
+                                        errors={errors}
+                                        control={control}
+                                        setValue={setValue}
+                                        setSelectedPayment={setSelectedPayment}
+                                        clearErrors={clearErrors}
+                                    />
+                                )}
+
+                                {products?.length > 0 && (
                                     <div className="mt-10">
                                         <FormControl>
-                                            <FormLabel component="legend">Choose Payment Method</FormLabel>
+                                            <FormLabel component="legend"> {t("CHOOSEPAYMENTMETHOD")} </FormLabel>
                                             <RadioGroup
                                                 row
                                                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -419,17 +427,20 @@ function PurchaseForm() {
                                                     setSelectedPayment(e.target.value)
                                                     setValue("payment_method", e.target.value)
                                                     clearErrors("payment_method", "")
-                                                    setValue("purchase_paid", '')
                                                 }}
                                             >
-                                                {paymentMethods?.map((item, index) => (
-                                                    <FormControlLabel
-                                                        key={index}
-                                                        value={item?.id}
-                                                        control={<Radio />}
-                                                        label={item?.id}
-                                                    />
-                                                ))}
+                                                {paymentMethods?.map((item, index) => {
+                                                    const showCredit = item?.id == 'Credit' && watch("purchase_paid") && watch("purchase_paid") != 0
+                                                    return !showCredit && (
+                                                        <FormControlLabel
+                                                            key={index}
+                                                            value={item?.id}
+                                                            control={<Radio />}
+                                                            label={item?.id}
+                                                            disabled={!watch("purchase_paid") || watch("purchase_paid") == 0}
+                                                        />
+                                                    )
+                                                })}
                                             </RadioGroup>
                                         </FormControl>
                                         {errors?.payment_method?.message && <Typography className="text-red-600"> {errors?.payment_method?.message} </Typography>}
@@ -439,7 +450,7 @@ function PurchaseForm() {
                                 {products?.length > 0 && (
                                     <div className="mt-10">
                                         <FormControl>
-                                            <FormLabel component="legend">Choose Delivery Status</FormLabel>
+                                            <FormLabel component="legend"> {t("CHOOSEDELIVERYSTATUS")} </FormLabel>
                                             <RadioGroup
                                                 row
                                                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -455,7 +466,7 @@ function PurchaseForm() {
                                                         key={index}
                                                         value={item?.id}
                                                         control={<Radio />}
-                                                        label={item?.id}
+                                                        label={t(item?.label)}
                                                     />
                                                 ))}
                                             </RadioGroup>
@@ -503,7 +514,9 @@ function PurchaseForm() {
                                                         src={cheque && URL.createObjectURL(cheque)}
                                                         className="w-[400px] h-[250px]"
                                                     />
-                                                    <Button onClick={() => setCheque(null)}>Remove</Button>
+                                                    <Button onClick={() => setCheque(null)}>
+                                                        {t("REMOVE")}
+                                                    </Button>
                                                 </div>
                                             )}
                                         </div>
@@ -540,16 +553,16 @@ function PurchaseForm() {
                                 )}
 
                                 {products?.length > 0 && (
-                                    <Summary
-                                        purchase_id={purchase_id}
-                                        watch={watch}
-                                        user={user}
-                                        errors={errors}
-                                        control={control}
-                                        setValue={setValue}
-                                        setSelectedPayment={setSelectedPayment}
-                                        clearErrors={clearErrors}
-                                    />
+                                    <div className="flex justify-end w-full mt-20">
+                                        <Button
+                                            type="submit"
+                                            color="secondary"
+                                            variant="contained"
+                                            disabled={loading || Object.keys(errors)?.length}
+                                        >
+                                            Submit
+                                        </Button>
+                                    </div>
                                 )}
                             </div>
                         )
@@ -559,6 +572,7 @@ function PurchaseForm() {
 
             {(showModal || editProduct?.show) && (
                 <ProductModal
+                    t={t}
                     user={user}
                     show={showModal || editProduct?.show}
                     setShow={setShowModal}

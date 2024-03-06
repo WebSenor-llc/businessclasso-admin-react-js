@@ -58,7 +58,7 @@ export const productSchema = yup.object().shape({
                 .transform((value, orignalValue) => (orignalValue === '' ? null : value)).max(100, 'Cashback must not be greater than 100.'),
         }).test("fixCashbackAmount", "Fix cashback amount must not be greater than profit", function (value) {
             const profit = this.parent.profit
-            if (value !== null && profit !== null && value > profit) {
+            if (value != 0 && value !== null && profit !== null && value > profit) {
                 return this.createError({ message: 'Fix cashback amount cannot be greater than profit' });
             }
             return true;
@@ -108,16 +108,16 @@ export const defaultValues = {
 export const delivery_status = [
     {
         id: "Pending",
-        label: "Pending"
+        label: "PENDING"
     },
     {
         id: "Dispatched",
-        label: "Dispatched"
+        label: "DISPATCHED"
     },
     {
         id: "Received",
-        label: "Received"
-    }
+        label: "RECEIVED"
+    },
 ]
 
 export const ProductDefaultValues = {

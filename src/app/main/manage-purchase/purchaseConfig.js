@@ -1,6 +1,12 @@
 import PurchaseManagementDashboard from "./purchase-management-dashboard/PurchaseManagementDashboard"
 import PurchaseForm from "./purchase-form/PurchaseForm";
 import PurchaseList from "./PurchaseList";
+import i18n from "src/i18n";
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "purchase", en)
+i18n.addResourceBundle("hi", "purchase", hi)
 
 const PurchaseConfig = {
   settings: {

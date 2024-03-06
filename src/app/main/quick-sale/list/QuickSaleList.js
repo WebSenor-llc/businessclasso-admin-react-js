@@ -1,11 +1,14 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import { Button, TextField } from "@mui/material"
-import ListTable from "app/shared-components/table/ListTable"
-import store from "app/store/index"
-import { useState } from "react"
-import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
+import { useNavigate } from "react-router-dom"
+import store from "app/store/index"
+import { useEffect, useState } from "react"
 import AppConfig from "src/utils/appConfig"
+import { TextField, Button } from "@mui/material"
+import ListTable from "app/shared-components/table/ListTable"
+import { useSelector } from "react-redux"
+import hasActionPermission from "src/utils/hasActionPermission"
+import { useTranslation } from "react-i18next"
 
 const cols = [
     {
@@ -94,6 +97,7 @@ const cols = [
 ]
 
 function QuickSaleList() {
+    const { t } = useTranslation("manage-sale")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [permission, setPermission] = useState(false)
@@ -101,6 +105,7 @@ function QuickSaleList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [searchedValue, setSearchedValue] = useState('')
     const [debounceTimeout, setDebounceTimeout] = useState(null);
+    const allPermissions = useSelector(({ auth }) => auth.permissions);
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -127,7 +132,7 @@ function QuickSaleList() {
     }
 
     function handleDownloadInvoice(rowData) {
-        window.open(AppConfig.apiUrl + '/quick-sell-invoice/' + rowData?.id)
+        window.open(AppConfig.apiUrl + 'quick-sell-invoice/' + rowData?.id)
     }
 
     function generateEWayBill(rowData) {
@@ -153,16 +158,19 @@ function QuickSaleList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Quick Sell"}
+                    title={t("QUICKSELL")}
                     navigateBack={() => navigate(-1)}
                     action="/apps/quick-sale/form"
+                    checkPermission={checkPermission}
+                    visibleButton={permission}
+                    permission={"partner_create_quick_sell"}
                 />
             }
             content={
                 <div className="px-6">
                     <div className="flex items-center gap-10 p-10 justify-center">
                         <TextField
-                            label="Search Sell"
+                            label={t("SEARCHSELL")}
                             type="text"
                             variant="outlined"
                             className="w-full"
@@ -175,53 +183,55 @@ function QuickSaleList() {
                         isCheckbox={true}
                         cols={cols}
                         onGetTableData={onGetTableData}
-                        resource={"quick-sale?store_id=" + user?.data?.selected_store?.id}
+                        resource={"vendor/quick-sale?store_id=" + user?.data?.selected_store?.id}
                         advanceSearch={searchedValue}
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
-                        viewInvoice={
-                            <Button
-                                size="small"
-                                variant="contained"
-                                color="secondary"
-                                onGetProps={handleViewInvoice}
-                            >
-                                View Invoice
-                            </Button>
-                        }
                         downloadInvoice={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={handleDownloadInvoice}
-                            >
-                                Download Invoice
-                            </Button>
+                            hasActionPermission("partner_download_quick_sell_invoice", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={handleDownloadInvoice}
+                                >
+                                    {t("DOWNLOADINVOICE")}
+                                </Button>
+                            ) : ""
+                        }
+                        viewInvoice={
+                            hasActionPermission("partner_view_quick_sell_invoice", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    variant="contained"
+                                    color="secondary"
+                                    onGetProps={handleViewInvoice}
+                                >
+                                    {t("VIEWINVOICE")}
+                                </Button>
+                            ) : ""
                         }
                         generateEWayBill={
-                            (user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id &&
-                                user?.data?.selected_store?.is_e_waybill == 1) ? (
+                            hasActionPermission("partner_generate_e_way_bill", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
                                     variant="contained"
                                     onGetProps={generateEWayBill}
                                 >
-                                    Generate E Way Bill
+                                    {t("GENERATEEWAYBILL")}
                                 </Button>
                             ) : ""
                         }
                         generateEInvoice={
-                            (user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id &&
-                                user?.data?.selected_store?.is_e_invoice == 1) ? (
+                            hasActionPermission("partner_generate_e_invoice", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
                                     variant="contained"
                                     onGetProps={generateEInvoice}
                                 >
-                                    Generate E Invoice
+                                    {t("GENERATEEINVOICE")}
                                 </Button>
                             ) : ""
                         }

@@ -1,16 +1,14 @@
 import { Typography, TextField, Box, InputAdornment } from "@mui/material"
 import { Controller } from "react-hook-form"
 
-function Summary({ watch, user, errors, control }) {
+function Summary({ t, watch, user, errors, control, setValue, setSelectedPayment, clearErrors }) {
     return (
         <div className="mt-10 w-full">
-            <Typography className="text-lg font-medium mb-10 text-right">Summary</Typography>
-
             <div className="flex justify-end">
                 <Box className="p-[30px] w-[50%] rounded-md bg-[aliceblue]">
                     <div className="flex items-center justify-between gap-10">
                         <Typography className="font-semibold">
-                            Total Amount
+                            {t("TOTALAMOUNT")}
                         </Typography>
                         <Typography className="font-medium">
                             {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("total")))?.toFixed(2)}
@@ -18,7 +16,7 @@ function Summary({ watch, user, errors, control }) {
                     </div>
                     <div className="flex items-center justify-between gap-10 mt-10">
                         <Typography className="font-semibold">
-                            Received Amount (editable)
+                            {t("RECEIVEDAMOUNT")} (editable)
                         </Typography>
                         <Controller
                             name="payable_amount"
@@ -30,6 +28,17 @@ function Summary({ watch, user, errors, control }) {
                                     type="number"
                                     label=""
                                     variant="standard"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        if (!e.target.value || e.target.value == 0) {
+                                            setValue("payment_method", "Credit")
+                                            setSelectedPayment("Credit")
+                                        } else {
+                                            setValue("payment_method", "Cash")
+                                            setSelectedPayment("Cash")
+                                            clearErrors("due_date")
+                                        }
+                                    }}
                                     InputProps={{
                                         startAdornment: <InputAdornment position="start">
                                             {user?.data?.selected_store?.currency_data?.symbol}
@@ -43,7 +52,7 @@ function Summary({ watch, user, errors, control }) {
                     </div>
                     <div className="flex items-center justify-between gap-10 mt-10">
                         <Typography className="font-semibold">
-                            Due Amount
+                            {t("DUEAMOUNT")}
                         </Typography>
                         <Typography className="font-medium text-green-400">
                             {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("total")) - parseFloat(watch("payable_amount") || 0))?.toFixed(2)}

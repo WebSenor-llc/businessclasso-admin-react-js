@@ -22,7 +22,7 @@ const schema = yup.object().shape({
     //     is: true,
     //     then: () => yup.number().required("Tax is required.").typeError("Tax is required.")
     //         .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
-    //     otherwise: () => yup.number()
+    //     // otherwise: () => yup.number()
     // }),
     unit: yup.object().when("isUnitRequired", {
         is: true,
@@ -46,7 +46,7 @@ const schema = yup.object().shape({
         }),
 })
 
-function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErrors, isTaxRequired }) {
+function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prevErrors, isTaxRequired }) {
     const { user } = store.getState()
     const [productOptions, setProductOptions] = useState([])
     const [productLoading, setProductLoading] = useState(false)
@@ -93,6 +93,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             tempProducts.push({
                                 id: product?.type == "Product" ? last_purchase?.product_id : product?.id,
                                 label: product?.name,
+                                barcode_no: product?.barcode_no,
                                 qty: 1,
                                 tax: last_purchase?.tax || 0,
                                 isTaxEditable: last_purchase?.tax ? false : true,
@@ -116,6 +117,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 const product = {
                                     id: res?.data?.[0]?.type == "Product" ? last_purchase?.product_id : res?.data?.[0]?.id,
                                     label: res?.data?.[0]?.name,
+                                    barcode_no: res?.data?.[0]?.barcode_no,
                                     qty: 1,
                                     tax: last_purchase?.tax || 0,
                                     isTaxEditable: last_purchase?.tax ? false : true,
@@ -173,13 +175,14 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
 
                 temp.push({
                     product: { id: data?.id, label: data?.label },
+                    barcode_no: data?.barcode_no,
                     // price: last_purchase?.selling_price,
                     price: selling_price?.toFixed(2),
                     per_unit_selling_price: last_purchase?.selling_price,
                     // purchase_price: last_purchase?.per_product_price,
                     purchase_price: purchase_price?.toFixed(2),
-                    per_unit_purchase_price: last_purchase?.per_product_price,
                     purchase_item_id: last_purchase?.id,
+                    per_unit_purchase_price: last_purchase?.per_product_price,
                     profit: last_purchase?.selling_price - last_purchase?.per_product_price,
                     qty: 1,
                     tax: 0,
@@ -220,15 +223,14 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
         if (tax_type == "inclusive") {
             const inclusivePrice = reverseCalculate(price, tax)
             tax_value = inclusivePrice * tax / 100
-            total = inclusivePrice * qty
+            total = price * qty
         } else {
             const exclusivePrice = calculateExclusivePrice(price, tax)
-            tax_value = exclusivePrice * tax / 100
+            tax_value = price * tax / 100
             total = exclusivePrice * qty
         }
-
-        setValue("amount", price)
-        setValue("per_unit_price", parseFloat(total)?.toFixed(2) || 0)
+        
+        setValue("amount", parseFloat(total)?.toFixed(2))
         setValue("tax_value", parseFloat(tax_value)?.toFixed(2) || 0)
     }
 
@@ -307,10 +309,12 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                 _payload.append("tax", data?.tax)
             }
             apiService.createProduct(_payload).then(res => {
-                if (data?.unit?.id) {
-                    updateProductWithUnit(res?.data, data)
-                } else {
-                    handleCreateUnit(res?.data, data)
+                if (res?.code == 200) {
+                    if (data?.unit?.id) {
+                        updateProductWithUnit(res?.data, data)
+                    } else {
+                        handleCreateUnit(res?.data, data)
+                    }
                 }
             }).catch(error => {
                 console.log(error)
@@ -350,8 +354,8 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 }}
                                 value={value}
                                 onInputChange={(event, newInputValue) => {
-                                    setProductLoading(true)
                                     if (event?.target.value === newInputValue) {
+                                        setProductLoading(true)
                                         searchProducts(newInputValue)
                                     }
                                 }}
@@ -359,11 +363,11 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
-                                        label={itemType == "Service" ? "Search Service" : "Product/Scan Barcode"}
+                                        label={itemType == "Service" ? t("SEARCHSERVICE") : t("PRODUCTSCANBARCODE")}
                                         fullWidth
-                                        autoFocus
                                         error={!!errors?.product?.label}
                                         helperText={errors?.product?.label ? errors?.product?.label?.message : null}
+                                        autoFocus
                                     />
                                 )}
                             />
@@ -377,7 +381,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             disabled={Boolean(isProductAdding)}
                             startIcon={!isProductAdding && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
                         >
-                            {isProductAdding ? <CircularProgress color="inherit" size={20} /> : 'Add'}
+                            {isProductAdding ? <CircularProgress color="inherit" size={20} /> : t('ADD')}
                         </Button>
                         {prevErrors?.products?.message && <Typography className="mt-2 text-sm text-red-600"> {prevErrors?.products?.message} </Typography>}
                     </div>
@@ -392,7 +396,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             render={({ field }) => (
                                 <TextField
                                     {...field}
-                                    label="Selling Price"
+                                    label={t("SELLINGPRICE")}
                                     type="number"
                                     variant="outlined"
                                     onChange={(e) => {
@@ -411,7 +415,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                             render={({ field }) => (
                                 <TextField
                                     {...field}
-                                    label="Quantity"
+                                    label={t("QUANTITY")}
                                     type="number"
                                     variant="outlined"
                                     onChange={(e) => {
@@ -431,7 +435,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 render={({ field }) => (
                                     <TextField
                                         {...field}
-                                        label={"Tax (%)"}
+                                        label={t("TAXPERCENT")}
                                         type="number"
                                         variant="outlined"
                                         onChange={(e) => {
@@ -455,10 +459,10 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                     }}
                                 >
                                     <FormControlLabel value="inclusive" control={<Radio />} label={
-                                        <Typography className="text-sm"> Inclusive </Typography>
+                                        <Typography className="text-sm"> {t("INCLUSIVE")} </Typography>
                                     } />
                                     <FormControlLabel value="exclusive" control={<Radio />} label={
-                                        <Typography className="text-sm"> Exclusive </Typography>
+                                        <Typography className="text-sm"> {t("EXCLUSIVE")} </Typography>
                                     } />
                                 </RadioGroup>
                             </FormControl>
@@ -470,7 +474,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 control={control}
                                 render={({ field: { onChange, value } }) => (
                                     <DropdownPagination
-                                        label={"Select Unit"}
+                                        label={t("UNIT")}
                                         onChange={(event, item) => {
                                             onChange(item)
                                         }}
@@ -492,34 +496,37 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 render={({ field }) => (
                                     <TextField
                                         {...field}
-                                        label={watch("cashback_type") == 'Fixed' ? "Cashback in Flat" : "Cashback in Percent" + " (Optional)"}
+                                        label={watch("cashback_type") == 'Fixed' ? t("FIXCASHBACKINFLAT") : t("FIXCASHBACKINPERCENT")}
                                         type="number"
                                         variant="outlined"
                                         className="w-full"
+                                        disabled={user?.data?.selected_store?.able_to_cashback}
                                         error={errors?.cashback?.message || ""}
                                         helperText={errors?.cashback?.message || ""}
                                     />
                                 )}
                             />
-                            <FormControl>
-                                <RadioGroup
-                                    row
-                                    aria-labelledby="demo-row-radio-buttons-group-label"
-                                    name="row-radio-buttons-group"
-                                    defaultValue="Fixed"
-                                    onChange={(e) => {
-                                        setValue("cashback", '')
-                                        setValue("cashback_type", e.target.value)
-                                    }}
-                                >
-                                    <FormControlLabel value="Fixed" control={<Radio />} label={
-                                        <Typography className="text-sm">Fixed</Typography>
-                                    } />
-                                    <FormControlLabel value="Percent" control={<Radio />} label={
-                                        <Typography className="text-sm">In Percent</Typography>
-                                    } />
-                                </RadioGroup>
-                            </FormControl>
+                            {!user?.data?.selected_store?.able_to_cashback && (
+                                <FormControl>
+                                    <RadioGroup
+                                        row
+                                        aria-labelledby="demo-row-radio-buttons-group-label"
+                                        name="row-radio-buttons-group"
+                                        defaultValue="Fixed"
+                                        onChange={(e) => {
+                                            setValue("cashback", '')
+                                            setValue("cashback_type", e.target.value)
+                                        }}
+                                    >
+                                        <FormControlLabel value="Fixed" control={<Radio />} label={
+                                            <Typography className="text-sm"> {t("FIXED")} </Typography>
+                                        } />
+                                        <FormControlLabel value="Percent" control={<Radio />} label={
+                                            <Typography className="text-sm"> {t("INPERCENT")} </Typography>
+                                        } />
+                                    </RadioGroup>
+                                </FormControl>
+                            )}
                         </div>
                         <div>
                             <Controller
@@ -529,7 +536,7 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                 render={({ field }) => (
                                     <TextField
                                         {...field}
-                                        label="Sub Total"
+                                        label={t("SUBTOTAL")}
                                         type="number"
                                         variant="outlined"
                                         InputProps={{ readOnly: true }}
@@ -538,12 +545,18 @@ function SearchProducts({ itemType, products, setProducts, setPrevValue, prevErr
                                     />
                                 )}
                             />
-                            {watch("amount") && (
-                                <Typography className="mt-5 text-sm font-medium">
-                                    Per Unit Price = {watch("per_unit_price") || 0}
-                                </Typography>
-                            )}
                         </div>
+                    </div>
+                )}
+
+                {watch("product")?.label && user?.data?.selected_store?.able_to_cashback && (
+                    <div>
+                        <Typography className="text-red-600 text-sm">
+                            * {t("GENERATECASHBACKMSG1")}
+                        </Typography>
+                        <Typography className="mt-5 text-red-600 text-sm">
+                            * {t("GENERATECASHBACKMSG2")}
+                        </Typography>
                     </div>
                 )}
             </div>

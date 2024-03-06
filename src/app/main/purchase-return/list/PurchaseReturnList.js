@@ -1,13 +1,12 @@
 import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button, TextField } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import React, { useState } from "react";
-import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import hasActionPermission from "src/utils/hasActionPermission";
+import { Button, TextField } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -34,14 +33,6 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
-    // {
-    //     id: "payment_status",
-    //     align: "left",
-    //     disablePadding: false,
-    //     label: "Payment Status",
-    //     sort: false,
-    //     showInFilter: true,
-    // },
     {
         id: "created_at",
         align: "left",
@@ -53,6 +44,7 @@ const cols = [
 ]
 
 function PurchaseReturnList() {
+    const { t } = useTranslation("purchase")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
@@ -61,7 +53,6 @@ function PurchaseReturnList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [searchedValue, setSearchedValue] = useState('')
     const [debounceTimeout, setDebounceTimeout] = useState(null);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -100,12 +91,8 @@ function PurchaseReturnList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Purchase Return"}
+                    title={t("PURCHASERETURN")}
                     navigateBack={() => navigate(-1)}
-                    download={true}
-                    downloadData={tableData?.data?.data}
-                    columns={["invoice_no", "purchase_paid", "return_status", "payment_status", "created_at"]}
-                    downloadPdf={true}
                 />
             }
             content={
@@ -115,7 +102,7 @@ function PurchaseReturnList() {
                     <div className="px-6">
                         <div className="flex items-center gap-10 p-10 justify-center">
                             <TextField
-                                label="Search Purchase Return"
+                                label={t("SEARCHPURCHASERETURN")}
                                 type="text"
                                 variant="outlined"
                                 className="w-full"
@@ -125,39 +112,25 @@ function PurchaseReturnList() {
 
                         <ListTable
                             propsFilter={true}
-                            isCheckbox={false}
+                            isCheckbox={true}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"purchase-return-list?store_id=" + user?.data?.selected_store?.id}
+                            resource={"vendor/purchase-return-list?store_id=" + user?.data?.selected_store?.id}
                             advanceSearch={searchedValue}
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}
                             actionLength={2}
-                            // viewRowData={
-                            //     <React.Fragment>
-                            //         <Button
-                            //             size="small"
-                            //             color="secondary"
-                            //             variant="contained"
-                            //             onGetProps={viewTransactionHistory}
-                            //         >
-                            //             Transaction History
-                            //         </Button>
-                            //     </React.Fragment>
-                            // }
                             purchaseReturnAction={
-                                hasActionPermission("accounting_purchase_return_items_read", allPermissions) ? (
-                                    <React.Fragment>
-                                        <Button
-                                            size="small"
-                                            color="secondary"
-                                            variant="contained"
-                                            onGetProps={viewReturnItems}
-                                        >
-                                            Return Items
-                                        </Button>
-                                    </React.Fragment>
-                                ) : ""
+                                <React.Fragment>
+                                    <Button
+                                        size="small"
+                                        color="secondary"
+                                        variant="contained"
+                                        onGetProps={viewReturnItems}
+                                    >
+                                        {t("RETURNITEMS")}
+                                    </Button>
+                                </React.Fragment>
                             }
                         />
                     </div>

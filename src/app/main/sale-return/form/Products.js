@@ -2,7 +2,7 @@ import { IconButton, Typography } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import React from "react";
 
-function Products({ user, isSameState, products, setProducts, form }) {
+function Products({ t, user, isSameState, products, setProducts, form }) {
 
     function removeProduct(index) {
         const updatedProducts = products?.filter((product, key) => key != index && product)
@@ -26,34 +26,34 @@ function Products({ user, isSameState, products, setProducts, form }) {
             <table className="w-full">
                 <thead style={{ background: 'aliceblue' }}>
                     <tr>
-                        <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
-                        <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
+                        <th className="p-10 border min-w-[200px]"><Typography className="font-medium"> {t("PRODUCTNAME")} </Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("SELLINGPRICE")} </Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("TAXPERCENT")} </Typography></th>
                         {isSameState ? (
                             <React.Fragment>
                                 <th className="p-10 border">
                                     <Typography className="font-medium">
-                                        CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                        {t("CGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                     </Typography>
                                 </th>
                                 <th className="p-10 border">
                                     <Typography className="font-medium">
-                                        SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                        {t("SGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                     </Typography>
                                 </th>
                             </React.Fragment>
                         ) : (
                             <th className="p-10 border">
                                 <Typography className="font-medium">
-                                    IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                    {t("IGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                 </Typography>
                             </th>
                         )}
-                        <th className="p-10 border"><Typography className="font-medium">Sold Quantity</Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("SOLDQUANTITY")} </Typography></th>
                         {form?.return_type?.id == "Partially" && (
-                            <th className="p-10 border"><Typography className="font-medium">Return Quantity</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("RETURNQUANTITY")} </Typography></th>
                         )}
-                        <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
+                        <th className="p-10 border"><Typography className="font-medium"> {t("SUBTOTAL")} </Typography></th>
                         {form?.return_type?.id == "Partially" && products?.length != 1 && (
                             <th className="p-10 border"><DeleteOutlinedIcon /></th>
                         )}

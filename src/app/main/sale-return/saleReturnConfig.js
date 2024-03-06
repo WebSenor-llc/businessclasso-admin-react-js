@@ -1,6 +1,12 @@
 import SaleReturnForm from "./form/SaleReturnForm"
 import SaleReturnItemList from "./list/SaleReturnItemList"
 import SaleReturnList from "./list/SaleReturnList"
+import i18n from "src/i18n"
+import en from "../vendor-to-vendor-sale/i18n/en"
+import hi from "../vendor-to-vendor-sale/i18n/hi"
+
+i18n.addResourceBundle("en", "manage-sale", en)
+i18n.addResourceBundle("hi", "manage-sale", hi)
 
 const SaleReturnConfig = {
     settings: {

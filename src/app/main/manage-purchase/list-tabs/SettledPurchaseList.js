@@ -1,9 +1,9 @@
+import React, { useState } from "react";
 import hasActionPermission from "src/utils/hasActionPermission";
 import AppConfig from "src/utils/appConfig";
 import { Button, TextField } from "@mui/material";
-import { useNavigate } from "react-router-dom";
 import ListTable from "app/shared-components/table/ListTable";
-import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"
 
 const cols = [
     {
@@ -75,8 +75,8 @@ const cols = [
     },
 ];
 
-function SettledPurchaseList({ user, allPermissions }) {
-    const navigate = useNavigate();
+function SettledPurchaseList({ t, user, allPermissions }) {
+    const navigate = useNavigate()
     const [tableData, setTableData] = useState(null);
     const [refreshTable, setRefreshTable] = useState(false)
     const [searchedValue, setSearchedValue] = useState('')
@@ -115,7 +115,7 @@ function SettledPurchaseList({ user, allPermissions }) {
     }
 
     function handleDownloadInvoice(rowData) {
-        window.open(AppConfig.apiUrl + '/purchase-invoice/' + rowData?.id)
+        window.open(AppConfig.apiUrl + 'purchase-invoice/' + rowData?.id)
     }
 
     function handleViewInvoice(rowData) {
@@ -125,10 +125,10 @@ function SettledPurchaseList({ user, allPermissions }) {
     }
 
     return (
-        <div>
+        <React.Fragment>
             <div className="flex items-center gap-10 p-10 justify-center">
                 <TextField
-                    label="Search Purchase"
+                    label={t("SEARCHPURCHASE")}
                     type="text"
                     variant="outlined"
                     className="w-full"
@@ -138,27 +138,27 @@ function SettledPurchaseList({ user, allPermissions }) {
 
             <ListTable
                 propsFilter={true}
-                isCheckbox={false}
+                isCheckbox={true}
                 cols={cols}
                 onGetTableData={onGetTableData}
-                resource={"purchase?status=Complete&store_id=" + user?.data?.selected_store?.id}
+                resource={"vendor/purchase?status=Complete&store_id=" + user?.data?.selected_store?.id}
                 advanceSearch={searchedValue}
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
                 editRoleAction={
-                    hasActionPermission("accounting_purchase_update", allPermissions) ? (
+                    hasActionPermission("partner_purchase_update", allPermissions) ? (
                         <Button
                             size="small"
                             variant="contained"
                             color="secondary"
                             onGetProps={pageEditProps}
                         >
-                            Edit
+                            {t("EDIT")}
                         </Button>
                     ) : ""
                 }
                 downloadInvoice={
-                    hasActionPermission("accounting_purchase_download_invoice", allPermissions) ? (
+                    hasActionPermission("partner_download_purchase_invoice", allPermissions) ? (
                         <Button
                             size="small"
                             color="secondary"
@@ -166,12 +166,12 @@ function SettledPurchaseList({ user, allPermissions }) {
                             className="ml-3"
                             onGetProps={handleDownloadInvoice}
                         >
-                            Download Invoice
+                            {t("DOWNLOADINVOICE")}
                         </Button>
                     ) : ""
                 }
                 purchaseReturnAction={
-                    hasActionPermission("accounting_purchase_return", allPermissions) ? (
+                    hasActionPermission("partner_purchase_return", allPermissions) ? (
                         <React.Fragment>
                             <Button
                                 size="small"
@@ -179,23 +179,25 @@ function SettledPurchaseList({ user, allPermissions }) {
                                 color="secondary"
                                 onGetProps={handlePurchaseReturn}
                             >
-                                Return
+                                {t("RETURN")}
                             </Button>
                         </React.Fragment>
                     ) : ""
                 }
                 viewInvoice={
-                    <Button
-                        size="small"
-                        variant="contained"
-                        color="secondary"
-                        onGetProps={handleViewInvoice}
-                    >
-                        View Invoice
-                    </Button>
+                    hasActionPermission("partner_view_purchase_invoice", allPermissions) ? (
+                        <Button
+                            size="small"
+                            variant="contained"
+                            color="secondary"
+                            onGetProps={handleViewInvoice}
+                        >
+                            {t("VIEWINVOICE")}
+                        </Button>
+                    ) : ""
                 }
             />
-        </div>
+        </React.Fragment>
     )
 }
 

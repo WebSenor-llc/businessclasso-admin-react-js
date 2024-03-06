@@ -1,13 +1,12 @@
 import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button, TextField } from "@mui/material";
+import { Button, TextField, } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import React, { useState } from "react";
-import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import hasActionPermission from "src/utils/hasActionPermission";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -34,14 +33,6 @@ const cols = [
         sort: false,
         showInFilter: true,
     },
-    // {
-    //     id: "payment_status",
-    //     align: "left",
-    //     disablePadding: false,
-    //     label: "Payment Status",
-    //     sort: false,
-    //     showInFilter: true,
-    // },
     {
         id: "created_at",
         align: "left",
@@ -53,6 +44,7 @@ const cols = [
 ]
 
 function SaleReturnList() {
+    const { t } = useTranslation("manage-sale")
     const navigate = useNavigate()
     const { user } = store.getState()
     const [loading, setLoading] = useState(false)
@@ -61,7 +53,6 @@ function SaleReturnList() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [searchedValue, setSearchedValue] = useState('')
     const [debounceTimeout, setDebounceTimeout] = useState(null);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -104,12 +95,8 @@ function SaleReturnList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Sell Return"}
+                    title={t("SELLRETURN")}
                     navigateBack={() => navigate(-1)}
-                    download={true}
-                    downloadData={tableData?.data?.data}
-                    columns={["invoice_no", "payment_status", "per_product_price", "qty", "return_status", "return_date"]}
-                    downloadPdf={true}
                 />
             }
             content={
@@ -119,7 +106,7 @@ function SaleReturnList() {
                     <div className="px-6">
                         <div className="flex items-center gap-10 p-10 justify-center">
                             <TextField
-                                label="Search Sell Return"
+                                label={t("SEARCHSELLRETURN")}
                                 type="text"
                                 variant="outlined"
                                 className="w-full"
@@ -129,39 +116,25 @@ function SaleReturnList() {
 
                         <ListTable
                             propsFilter={true}
-                            isCheckbox={false}
+                            isCheckbox={true}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"sale-return-list?store_id=" + user?.data?.selected_store?.id}
+                            resource={"vendor/sale-return-list?store_id=" + user?.data?.selected_store?.id}
                             advanceSearch={searchedValue}
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}
                             actionLength={2}
-                            // viewRowData={
-                            //     <React.Fragment>
-                            //         <Button
-                            //             size="small"
-                            //             variant="contained"
-                            //             color="secondary"
-                            //             onGetProps={viewTransactionHistory}
-                            //         >
-                            //             Transaction History
-                            //         </Button>
-                            //     </React.Fragment>
-                            // }
                             purchaseReturnAction={
-                                hasActionPermission("accounting_sell_return_items_read", allPermissions) ? (
-                                    <React.Fragment>
-                                        <Button
-                                            size="small"
-                                            variant="contained"
-                                            color="secondary"
-                                            onGetProps={viewReturnItems}
-                                        >
-                                            Return Items
-                                        </Button>
-                                    </React.Fragment>
-                                ) : ""
+                                <React.Fragment>
+                                    <Button
+                                        size="small"
+                                        variant="contained"
+                                        color="secondary"
+                                        onGetProps={viewReturnItems}
+                                    >
+                                        {t("RETURNITEMS")}
+                                    </Button>
+                                </React.Fragment>
                             }
                         />
                     </div>

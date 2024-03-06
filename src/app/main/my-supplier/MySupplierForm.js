@@ -85,9 +85,7 @@ function MySupplierForm() {
   };
 
   useEffect(() => {
-    if (user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) {
-      setValue("is_gst_required", true)
-    }
+    setValue("is_gst_required", true)
     if (supplier_id) {
       getSupplierDetails();
     }
@@ -203,7 +201,6 @@ function MySupplierForm() {
                   )}
                 />
 
-                {(user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) && (
                   <Controller
                     name="gst_no"
                     defaultValue=""
@@ -226,7 +223,6 @@ function MySupplierForm() {
                       />
                     )}
                   />
-                )}
 
                 <Controller
                   name="pincode"

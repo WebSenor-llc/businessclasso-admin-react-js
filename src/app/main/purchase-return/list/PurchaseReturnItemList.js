@@ -49,6 +49,7 @@ const cols = [
 ]
 
 function PurchaseReturnItemList() {
+    const { t } = useTranslation("purchase")
     const { id } = useParams()
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
@@ -73,11 +74,7 @@ function PurchaseReturnItemList() {
             header={
                 <CommonListHeader
                     navigateBack={() => navigate(-1)}
-                    title={"Purchase Return Items"}
-                    download={true}
-                    downloadData={tableData?.data?.data}
-                    columns={["invoice_no", "payment_status", "per_product_price", "return_date", "return_status"]}
-                    downloadPdf={true}
+                    title={t("PURCHASERETURNITEMS")}
                 />
             }
             content={
@@ -90,7 +87,7 @@ function PurchaseReturnItemList() {
                             isCheckbox={true}
                             cols={cols}
                             onGetTableData={onGetTableData}
-                            resource={"purchase-return-list?purchase_id=" + id}
+                            resource={"vendor/purchase-return-list?purchase_id=" + id}
                             actionLength={2}
                         />
                     </div>

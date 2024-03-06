@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import ListTable from "app/shared-components/table/ListTable";
 import { Button } from "@mui/material"
 import hasActionPermission from "src/utils/hasActionPermission";
+import { useTranslation } from "react-i18next";
 
 const cols = [
     {
@@ -96,6 +97,7 @@ const cols = [
 ];
 
 function TotalSaleList() {
+    const { t } = useTranslation("manage-sale")
     const navigate = useNavigate();
     const { user } = store.getState()
     const [tableData, setTableData] = useState(null);
@@ -141,7 +143,7 @@ function TotalSaleList() {
             }}
             header={
                 <CommonListHeader
-                    title={"Accounting Sell"}
+                    title={t("ACCOUNTINGSELL")}
                     navigateBack={() => navigate(-1)}
                     action="/apps/vendor-to-vendor-sale/form"
                     checkPermission={checkPermission}
@@ -168,7 +170,7 @@ function TotalSaleList() {
                                 variant="contained"
                                 onGetProps={pageEditProps}
                             >
-                                Return
+                                {t("RETURN")}
                             </Button>
                         ) : ""
                     }
@@ -181,7 +183,7 @@ function TotalSaleList() {
                                 className="ml-3"
                                 onGetProps={handleDownloadInvoice}
                             >
-                                Download Invoice
+                                {t("DOWNLOADINVOICE")}
                             </Button>
                         ) : ""
                     }
@@ -192,7 +194,7 @@ function TotalSaleList() {
                             color="secondary"
                             onGetProps={handleViewInvoice}
                         >
-                            View Invoice
+                            {t("VIEWINVOICE")}
                         </Button>
                     }
                     generateEWayBill={
@@ -203,7 +205,7 @@ function TotalSaleList() {
                                 variant="contained"
                                 onGetProps={generateEWayBill}
                             >
-                                Generate E Way Bill
+                                {t("GENERATEEWAYBILL")}
                             </Button>
                         ) : ""
                     }
@@ -215,7 +217,7 @@ function TotalSaleList() {
                                 variant="contained"
                                 onGetProps={generateEInvoice}
                             >
-                                Generate E Invoice
+                                {t("GENERATEEINVOICE")}
                             </Button>
                         ) : ""
                     }

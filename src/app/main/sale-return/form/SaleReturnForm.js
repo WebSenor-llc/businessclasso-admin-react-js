@@ -14,10 +14,12 @@ import store from "app/store/index"
 import { showMessage } from "app/store/fuse/messageSlice"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import Products from "./Products"
+import { useTranslation } from "react-i18next"
 
 const return_types = [{ id: "Overall", label: "Overall" }, { id: "Partially", label: "Partially" }]
 
 function SaleReturnForm() {
+    const { t }= useTranslation("manage-sale")
     const { id } = useParams()
     const navigate = useNavigate()
     const { user } = store.getState()
@@ -36,10 +38,10 @@ function SaleReturnForm() {
                 if (res?.data?.supply_state == user?.data?.selected_store?.state) {
                     setIsSameState(true)
                 }
-                const productArr = res?.data?.saleitem
+                const productsArr = res?.data?.saleitem
                 const tempProducts = []
                 let total = 0
-                productArr?.map(item => {
+                productsArr?.map(item => {
                     if (item?.qty > 0) {
                         const obj = {
                             product_id: { id: item?.product?.id || "", label: item?.product?.name || "" },
@@ -59,8 +61,8 @@ function SaleReturnForm() {
                         total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)
                     }
                 })
-                if (productArr?.length == 1 && productArr?.[0]?.qty == 1) {
-                    setForm({ ...form, return_type: { id: "Overall", label: "Overall" } })
+                if (productsArr?.length == 1 && productsArr?.[0]?.qty == 1) {
+                    setForm({ ...form, return_type: { id: 'Overall', label: "Overall" } })
                 }
                 setProducts(tempProducts)
                 setSaleData(res?.data)
@@ -138,10 +140,10 @@ function SaleReturnForm() {
             <CommonActionModal
                 open={confirmModal}
                 handleClose={() => setConfirmModal(false)}
-                title="Sell Return"
+                title={t("SELLRETURN")}
                 content={
                     <Typography className="font-semibold">
-                        Are you sure you want to return this sale?
+                        {t("SELLRETURNMSG")}
                     </Typography>
                 }
                 actions={
@@ -156,7 +158,7 @@ function SaleReturnForm() {
                             disabled={Boolean(loading)}
                             onClick={handleReturnSale}
                         >
-                            {loading ? "Please wait" : "Yes"}
+                            {loading ? t("PLEASEWAIT") : t("YES")}
                         </Button>
                     </>
                 }
@@ -166,7 +168,7 @@ function SaleReturnForm() {
                 header={
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
-                        title={"Sell Return"}
+                        title={t("SELLRETURN")}
                         hidePreText={true}
                         handleSubmit={onSubmit}
                         disabled={Boolean(loading) || products?.length < 1}
@@ -187,7 +189,7 @@ function SaleReturnForm() {
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            label="Sell Return Type"
+                                            label={t("SELLRETURNTYPE")}
                                             error={errors?.return_type || ""}
                                             helperText={errors?.return_type || ""}
                                         />
@@ -200,7 +202,7 @@ function SaleReturnForm() {
                                             disableFuture
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="Return Date"
+                                            label={t("RETURNDATE")}
                                             onChange={date => handleChange("return_date", date)}
                                             slotProps={{
                                                 textField: {
@@ -216,17 +218,18 @@ function SaleReturnForm() {
                                     fullWidth
                                     name="remark"
                                     className="mt-8"
-                                    label="Sell Return Note (Optional)"
+                                    label={t("SELLRETURNNOTE")}
                                     onChange={(ev) => handleChange("remark", ev?.target?.value)}
                                 />
                             </div>
 
                             <Typography className="mx-4 mt-20 font-medium text-xl">
-                                Sold Items
+                                {t("SOLDITEMS")}
                             </Typography>
 
                             {products?.length > 0 ? (
                                 <Products
+                                    t={t}
                                     user={user}
                                     form={form}
                                     products={products}

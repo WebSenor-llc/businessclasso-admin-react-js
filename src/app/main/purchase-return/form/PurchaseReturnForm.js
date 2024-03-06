@@ -14,6 +14,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
 import store from "app/store/index"
 import { showMessage } from "app/store/fuse/messageSlice"
 import Products from "./Products"
+import { useTranslation } from "react-i18next"
 
 const return_types = [
     { id: "Overall", label: "Overall" },
@@ -21,6 +22,7 @@ const return_types = [
 ]
 
 function PurchaseReturnForm() {
+    const { t } = useTranslation("purchase")
     const { id } = useParams()
     const navigate = useNavigate()
     const { user } = store.getState()
@@ -39,10 +41,10 @@ function PurchaseReturnForm() {
                 if (!res?.data) {
                     setNoDataFound(true)
                 }
-                const productArr = res?.data?.purchaseitem
                 const tempProducts = []
                 let total = 0
-                productArr?.map(item => {
+                const productsArr = res?.data?.purchaseitem
+                productsArr?.map(item => {
                     if (item?.qty > 0) {
                         const obj = {
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || "" },
@@ -60,11 +62,11 @@ function PurchaseReturnForm() {
                         total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)
                     }
                 })
-                if (productArr?.length == 1 && productArr?.[0]?.qty == 1) {
-                    setForm({ ...form, return_type: { id: "Overall", label: "Overall" } })
-                }
                 setProducts(tempProducts)
                 setPurchaseData(res?.data)
+                if (productsArr?.length == 1 && productsArr?.[0]?.qty == 1) {
+                    setForm({ ...form, return_type: { id: "Overall", label: "Overall" } })
+                }
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
@@ -109,8 +111,8 @@ function PurchaseReturnForm() {
         _form.append("invoice_no", purchaseData?.invoice_no)
         _form.append('return_date', dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
-        _form.append("overallreturn", form?.return_type?.id == 'Overall' ? 1 : 0)
         _form.append('store_id', user?.data?.selected_store?.id)
+        _form.append("overallreturn", form?.return_type?.id == 'Overall' ? 1 : 0)
         if (form?.remark) {
             _form.append('remark', form?.remark)
         }
@@ -139,16 +141,16 @@ function PurchaseReturnForm() {
             <CommonActionModal
                 open={confirmModal}
                 handleClose={() => setConfirmModal(false)}
-                title="Purchase Return"
+                title={t("PURCHASERETURN")}
                 content={
                     <Typography className="font-semibold">
-                        Are you sure you want to return this purchase?
+                        {t("PURCHASERETURNMSG")}
                     </Typography>
                 }
                 actions={
                     <>
                         <Button onClick={() => setConfirmModal(false)}>
-                            Cancel
+                            {t("CANCEL")}
                         </Button>
                         <Button
                             variant="contained"
@@ -157,7 +159,7 @@ function PurchaseReturnForm() {
                             disabled={Boolean(loading)}
                             onClick={handleReturnPurchase}
                         >
-                            {loading ? "Please wait" : "Yes"}
+                            {loading ? t("PLEASEWAIT") : t("YES")}
                         </Button>
                     </>
                 }
@@ -167,7 +169,7 @@ function PurchaseReturnForm() {
                 header={
                     <CommonFormHeader
                         navigateBack={() => navigate(-1)}
-                        title={"Purchase Return"}
+                        title={t("PURCHASERETURN")}
                         disabled={Boolean(loading) || products?.length < 1}
                         hidePreText={true}
                         handleSubmit={onSubmit}
@@ -188,7 +190,7 @@ function PurchaseReturnForm() {
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            label="Purchase Return Type"
+                                            label={t("PURCHASERETURNTYPE")}
                                             error={errors?.return_type}
                                             helperText={errors?.return_type}
                                         />
@@ -201,7 +203,7 @@ function PurchaseReturnForm() {
                                             disableFuture
                                             className="w-full"
                                             format="DD-MM-YYYY"
-                                            label="Return Date"
+                                            label={t("RETURNDATE")}
                                             onChange={date => handleChange("return_date", date)}
                                             slotProps={{
                                                 textField: {
@@ -217,17 +219,18 @@ function PurchaseReturnForm() {
                                     fullWidth
                                     name="remark"
                                     className="mt-8"
-                                    label="Purchase Return Note (Optional)"
+                                    label={t("PURCHASERETURNNOTE")}
                                     onChange={(ev) => handleChange("remark", ev?.target?.value)}
                                 />
                             </div>
 
                             <Typography className="mx-4 mt-20 font-medium text-xl">
-                                Purchased Items
+                                {t("PURCHASEDITEMS")}
                             </Typography>
 
                             {products?.length > 0 ? (
                                 <Products
+                                    t={t}
                                     user={user}
                                     form={form}
                                     products={products}

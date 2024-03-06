@@ -1,12 +1,12 @@
+import { IconButton, Typography, Button, Dialog, DialogContent, DialogActions, AppBar, Toolbar } from "@mui/material"
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
-import { AppBar, Button, Dialog, DialogActions, DialogContent, IconButton, Toolbar, Typography } from "@mui/material";
-import { showMessage } from "app/store/fuse/messageSlice";
-import store from "app/store/index";
 import React, { useState } from "react";
 import apiService from "src/app/services/apiService/apiService";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
 import { reverseCalculate } from "src/utils/calculateGSTPrice";
 
-function Products({ user, setProducts, products, setValue, isSameState, isGstRequired }) {
+function Products({ t, user, setProducts, products, setValue, isSameState, isGstRequired }) {
     const [isDeleting, setIsDeleting] = useState(false)
     const [deleteModal, setDeleteModal] = useState({ show: false, quotation_product_id: null })
     const [priceErrors, setPriceErrors] = useState(Array(products?.length).fill(''));
@@ -61,7 +61,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                 } else {
                     per_unit_selling_price = price
                 }
-                
+
                 if (isNaN(price) || price <= 0) {
                     const newErrors = [...priceErrors];
                     newErrors[index] = 'Price must be a valid positive number';
@@ -177,48 +177,49 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
 
     return (
         <div className="mt-20 grid gap-10">
-            <Typography className="text-lg font-medium">Added Items</Typography>
+            <Typography className="text-lg font-medium"> {t("ADDEDITEMS")} </Typography>
             <div className="overflow-scroll w-full">
                 <table className="w-full">
                     <thead style={{ background: 'aliceblue' }}>
                         <tr>
-                            <th className="p-10 border"><Typography className="font-medium">Sr. No.</Typography></th>
-                            <th className="p-10 border min-w-[200px]"><Typography className="font-medium">Product Name</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Quantity</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Available Quantity</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Purchase Price</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Selling Price</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Unit</Typography></th>
+                            <th className="p-10 border min-w-[200px]"><Typography className="font-medium"> {t("PRODUCTNAME")} </Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("BARCODENUMBER")} </Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("QUANTITY")} </Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("SELLINGPRICE")} </Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("UNIT")} </Typography></th>
                             {isGstRequired && (
                                 <React.Fragment>
-                                    <th className="p-10 border"><Typography className="font-medium">Tax Type</Typography></th>
-                                    <th className="p-10 border"><Typography className="font-medium">Tax (%)</Typography></th>
+                                    <th className="p-10 border"><Typography className="font-medium"> {t("TAXTYPE")} </Typography></th>
+                                    <th className="p-10 border"><Typography className="font-medium"> {t("TAXPERCENT")} </Typography></th>
+                                </React.Fragment>
+                            )}
+                            {isGstRequired && (
+                                <React.Fragment>
                                     {isSameState ? (
                                         <React.Fragment>
                                             <th className="p-10 border">
                                                 <Typography className="font-medium">
-                                                    CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                    {t("CGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                                 </Typography>
                                             </th>
                                             <th className="p-10 border">
                                                 <Typography className="font-medium">
-                                                    SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                    {t("SGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                                 </Typography>
                                             </th>
                                         </React.Fragment>
                                     ) : (
                                         <th className="p-10 border">
                                             <Typography className="font-medium">
-                                                IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                {t("IGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                             </Typography>
                                         </th>
                                     )}
                                 </React.Fragment>
                             )}
-                            <th className="p-10 border"><Typography className="font-medium">Profit</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Cashback</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Cashback Type</Typography></th>
-                            <th className="p-10 border"><Typography className="font-medium">Sub Total</Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("CASHBACK")} </Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("CASHBACKTYPE")} </Typography></th>
+                            <th className="p-10 border"><Typography className="font-medium"> {t("SUBTOTAL")} </Typography></th>
                             <th className="p-10 border"><DeleteOutlinedIcon /></th>
                         </tr>
                     </thead>
@@ -236,10 +237,14 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                             return (
                                 <tr key={index}>
                                     <td className="border" align="center">
-                                        <Typography>{index + 1}</Typography>
+                                        <Typography className="font-semibold">
+                                            #{index + 1} {product?.product?.label}
+                                        </Typography>
                                     </td>
                                     <td className="border" align="center">
-                                        <Typography>{product?.product?.label}</Typography>
+                                        <Typography className="font-semibold">
+                                            {product?.barcode_no || "--"}
+                                        </Typography>
                                     </td>
                                     <td className="border p-[10px]" align="center">
                                         <div className="flex justify-center gap-5 items-center">
@@ -269,12 +274,9 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                                 +
                                             </button>
                                         </div>
-                                    </td>
-                                    <td className="border" align="center">
-                                        <Typography>{product?.available_qty || '--'}</Typography>
-                                    </td>
-                                    <td className="border" align="center">
-                                        <Typography>{(parseFloat(product?.purchase_price))?.toFixed(2) || 0}</Typography>
+                                        <Typography className="mt-2 font-medium text-sm">
+                                            {t("INSTOCK")} : {product?.available_qty}
+                                        </Typography>
                                     </td>
                                     <td className="border p-10" align="center">
                                         <input
@@ -323,36 +325,43 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                                             )}
                                         </React.Fragment>
                                     )}
-                                    <td className="border" align="center">
-                                        <Typography>{(parseFloat(product?.profit))?.toFixed(2) || 0}</Typography>
-                                    </td>
                                     <td className="border p-10" align="center">
-                                        <input
-                                            type="number"
-                                            className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                            placeholder="Cashback"
-                                            value={product?.cashback || ''}
-                                            onChange={(e) => handleChange(e.target.value, 'cashback', index)}
-                                        />
-                                        {cashbackErrors?.[index] && (
-                                            <Typography className="text-sm text-red-600 mt-2">
-                                                {cashbackErrors?.[index]}
-                                            </Typography>
+                                        {user?.data?.selected_store?.able_to_cashback ? (
+                                            <Typography> 0 </Typography>
+                                        ) : (
+                                            <React.Fragment>
+                                                <input
+                                                    type="number"
+                                                    className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                    placeholder="Cashback"
+                                                    value={product?.cashback || ''}
+                                                    onChange={(e) => handleChange(e.target.value, 'cashback', index)}
+                                                />
+                                                {cashbackErrors?.[index] && (
+                                                    <Typography className="text-sm text-red-600 mt-2">
+                                                        {cashbackErrors?.[index]}
+                                                    </Typography>
+                                                )}
+                                            </React.Fragment>
                                         )}
                                     </td>
                                     <td className="border p-10" align="center">
-                                        <select
-                                            className="p-[5px] text-[14px]"
-                                            value={product?.cashback_type}
-                                            onChange={(e) => handleCashbackTypeChange(e.target.value, index)}
-                                        >
-                                            <option value="Fixed">
-                                                Fixed
-                                            </option>
-                                            <option value="Percent">
-                                                In Percent
-                                            </option>
-                                        </select>
+                                        {user?.data?.selected_store?.able_to_cashback ? (
+                                            <Typography> {product?.cashback_type} </Typography>
+                                        ) : (
+                                            <select
+                                                className="p-[5px] text-[14px]"
+                                                value={product?.cashback_type}
+                                                onChange={(e) => handleCashbackTypeChange(e.target.value, index)}
+                                            >
+                                                <option value="Fixed">
+                                                    {t("FIXED")}
+                                                </option>
+                                                <option value="Percent">
+                                                    {t("INPERCENT")}
+                                                </option>
+                                            </select>
+                                        )}
                                     </td>
                                     <td className="border" align="center">
                                         <Typography>{(parseFloat(product?.amount))?.toFixed(2)}</Typography>
@@ -378,22 +387,21 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                 <AppBar position="static" elevation={1}>
                     <Toolbar className="flex w-full">
                         <Typography variant="subtitle1" color="inherit">
-                            Delete Confirmation
+                            {t("DELETECONFIRMATION")}
                         </Typography>
                     </Toolbar>
                 </AppBar>
                 <DialogContent classes={{ root: "p-20" }}>
                     <Typography className="font-semibold text-[20px]">
-                        Are you sure you want to delete this product?
+                        {t("PRODUCTDELETECONFIRM")}
                     </Typography>
                 </DialogContent>
                 <DialogActions>
                     <Button
                         className="whitespace-nowrap mx-4 w-fit"
-                        variant="contained"
                         onClick={() => setDeleteModal({ show: false, data: null })}
                     >
-                        Cancel
+                        {t("CANCEL")}
                     </Button>
                     <Button
                         className="whitespace-nowrap mx-4 w-fit"
@@ -402,7 +410,7 @@ function Products({ user, setProducts, products, setValue, isSameState, isGstReq
                         disabled={Boolean(isDeleting)}
                         onClick={handleDeleteProduct}
                     >
-                        Yes
+                        {t("YES")}
                     </Button>
                 </DialogActions>
             </Dialog>

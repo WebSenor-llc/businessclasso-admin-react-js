@@ -91,7 +91,7 @@ const cols = [
     },
 ];
 
-function UnsettledPurchaseList({ user, allPermissions }) {
+function UnsettledPurchaseList({ t, user, allPermissions }) {
     const navigate = useNavigate()
     const [tableData, setTableData] = useState(null);
 
@@ -106,20 +106,22 @@ function UnsettledPurchaseList({ user, allPermissions }) {
     return (
         <ListTable
             propsFilter={true}
-            isCheckbox={false}
+            isCheckbox={true}
             cols={cols}
             onGetTableData={onGetTableData}
-            resource={"unsettled-purchase?store_id=" + user?.data?.selected_store?.id}
+            resource={"vendor/unsettled-purchase?store_id=" + user?.data?.selected_store?.id}
             isCompletedSell
             createPurchase={
-                <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    onGetProps={handleCreatePurchase}
-                >
-                    Settle Purchase
-                </Button>
+                hasActionPermission("partner_settle_purchase", allPermissions) ? (
+                    <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={handleCreatePurchase}
+                    >
+                        {t("SETTLEPURCHASE")}
+                    </Button>
+                ) : ""
             }
         />
     )

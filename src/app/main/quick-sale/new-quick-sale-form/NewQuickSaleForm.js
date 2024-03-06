@@ -1,29 +1,31 @@
 import FuseLoading from "@fuse/core/FuseLoading"
 import FusePageCarded from "@fuse/core/FusePageCarded"
-import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
 import { yupResolver } from "@hookform/resolvers/yup"
-import { Autocomplete, Box, Button, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, TextField, Typography, lighten, } from "@mui/material"
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
-import { showMessage } from "app/store/fuse/messageSlice"
-import store from "app/store/index"
-import clsx from "clsx"
-import dayjs from "dayjs"
 import React, { useEffect, useState } from "react"
-import { Controller, useForm } from "react-hook-form"
-import { useLocation, useNavigate } from "react-router-dom"
+import { useForm, Controller } from "react-hook-form"
+import { useNavigate, useLocation } from "react-router-dom"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
-import apiService from "src/app/services/apiService/apiService"
-import AppConfig from "src/utils/appConfig"
-import Products from "./Products"
-import Summary from "./Summary"
 import { schema } from "./schema"
+import { TextField, Autocomplete, Button, Typography, lighten, Box, FormControl, FormLabel, RadioGroup, FormControlLabel, Radio, } from "@mui/material"
+import store from "app/store/index"
+import Products from "./Products"
+import apiService from "src/app/services/apiService/apiService"
+import { showMessage } from "app/store/fuse/messageSlice"
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon"
+import dayjs from "dayjs"
+import clsx from "clsx"
 import SearchProducts from "./search-product/SearchProducts"
+import Summary from "./Summary"
+import AppConfig from "src/utils/appConfig"
+import FuseInformation from "src/app/common/information/FuseInformation"
+import { useTranslation } from "react-i18next"
 
-const deliver_status = [{ id: "Pending", label: "Pending" },
-{ id: "Dispatched", label: "Dispatched" },
-{ id: "Delivered", label: "Delivered" }]
+const deliver_status = [{ id: "Pending", label: "PENDING" },
+{ id: "Dispatched", label: "DISPATCHED" },
+{ id: "Delivered", label: "DELIVERED" },]
 
 const gst_options = [{
     id: "GST",
@@ -50,6 +52,7 @@ const defaultValues = {
 }
 
 function NewQuickSaleForm() {
+    const { t } = useTranslation("manage-sale")
     const navigate = useNavigate()
     const { user, userConfig } = store.getState()
     const location = useLocation()
@@ -153,6 +156,31 @@ function NewQuickSaleForm() {
 
     useEffect(() => {
         getStates()
+        if (location?.state?.requested_customer) {
+            const request_customer = location?.state?.requested_customer
+            setValue("customer", { id: request_customer?.id || '', label: request_customer?.name || '' })
+            setRequestedCustomer(request_customer)
+            setSelectedCustomer({ ...request_customer, isRegistered: 1 })
+            if (request_customer?.address?.state == user?.data?.selected_store?.state) {
+                setValue("isSameState", true)
+            }
+        }
+        if (location?.state?.sellRequestData?.user_info == 1) {
+            setValue("phone", location?.state?.requested_customer?.mobile)
+            setValue("state", { id: '', label: location?.state?.requested_customer?.address?.state || '' })
+            const address = location?.state?.sellRequestData?.user?.address
+            const area = address?.area ? address?.area + ", " : ""
+            const city = address?.city ? address?.city + ", " : ""
+            const state = address?.state ? address?.state + ", " : ""
+            const country = address?.country ? address?.country + ", " : ""
+            const pincode = address?.pincode
+            const fullAddress = area + city + state + country + pincode
+            setValue("full_address", fullAddress || "")
+        } else {
+            const phone = location?.state?.sellRequestData?.user?.mobile
+            const encrypt = phone?.replace(/^\d{6}/, 'xxxxxx');
+            setValue("phone", encrypt)
+        }
         const payment_methods = []
         userConfig?.data?.payment_method?.forEach(item => {
             payment_methods.push({ id: item, label: item })
@@ -233,7 +261,7 @@ function NewQuickSaleForm() {
         if (data?.phone) {
             _payload.append("phone", data?.phone)
         }
-        if (data?.state?.id) {
+        if (data?.state?.label) {
             _payload.append("state", data?.state?.label)
         }
         if (data?.payable_amount == data?.sale_total) {
@@ -254,9 +282,9 @@ function NewQuickSaleForm() {
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
             _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
-            // if (item?.purchase_item_id) {
-            //     _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
-            // }
+            if (item?.purchase_item_id) {
+                _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
+            }
             if (data?.gst_category?.id != 'GST') {
                 _payload.append(`product[${index}][tax]`, 0)
             } else {
@@ -293,74 +321,69 @@ function NewQuickSaleForm() {
     }, [products])
 
     useEffect(() => {
-        if (watch("gst_category")?.id == 'GST' && user?.data?.selected_store?.is_exempted != 1 && user?.data?.selected_store?.type_of_ownership == AppConfig.store_register_id) {
-            setIsRecorded(true)
-            setValue("isTaxRequired", true)
-        } else {
-            setIsRecorded(false)
-            setValue("isTaxRequired", false)
-        }
+        setIsRecorded(true)
+        setValue("isTaxRequired", true)
     }, [watch("gst_category")])
 
     return (
-        <React.Fragment>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <FusePageCarded
-                    header={
-                        <CommonFormHeader
-                            navigateBack={() => navigate(-1)}
-                            title={"Quick Sell"}
-                            disabled={
-                                Boolean(loading) ||
-                                Boolean(watch("priceErrors")?.some(el => el != '')) ||
-                                Boolean(watch("unitErrors")?.some(el => el != '')) ||
-                                Boolean(watch("cashbackErrors")?.some(el => el != '')) ||
-                                Boolean(watch("taxErrors")?.some(el => el != ''))
-                            }
-                            buttonText={"Complete Quick Sell"}
-                        />
-                    }
-                    content={
-                        loading ? (
-                            <FuseLoading />
-                        ) : (
-                            <div className="p-16 sm:p-24 min-h-[60vh]">
-                                <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-20 mt-10">
-                                    <Controller
-                                        name="customer"
-                                        defaultValue=""
-                                        control={control}
-                                        render={({ field: { onChange, value } }) => (
-                                            <Autocomplete
-                                                onChange={(event, item) => {
-                                                    onChange(item);
-                                                    handleSelectCutomer(item)
-                                                }}
-                                                value={value}
-                                                disablePortal
-                                                freeSolo
-                                                loading={Boolean(customerLoading)}
-                                                onInputChange={(event, newInputValue) => {
-                                                    setCustomerLoading(true)
-                                                    if (event?.target.value === newInputValue) {
-                                                        fetCustomers(newInputValue)
-                                                    }
-                                                }}
-                                                readOnly={Boolean(requestedCustomer?.id)}
-                                                options={customers}
-                                                filterOptions={(options) => options}
-                                                renderInput={(params) => (
-                                                    <TextField
-                                                        {...params}
-                                                        label="Customer"
-                                                        error={errors?.customer?.label?.message || ""}
-                                                        helperText={errors?.customer?.label?.message || ""}
-                                                    />
-                                                )}
-                                            />
-                                        )}
-                                    />
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <FusePageCarded
+                header={
+                    <CommonFormHeader
+                        title={t("QUICKSELL")}
+                        navigateBack={() => navigate(-1)}
+                        disabled={
+                            Boolean(loading) ||
+                            Boolean(watch("priceErrors")?.some(el => el != '')) ||
+                            Boolean(watch("unitErrors")?.some(el => el != '')) ||
+                            Boolean(watch("cashbackErrors")?.some(el => el != '')) ||
+                            Boolean(watch("taxErrors")?.some(el => el != ''))
+                        }
+                        hideSaveButton
+                    />
+                }
+                content={
+                    loading ? (
+                        <FuseLoading />
+                    ) : (
+                        <div className="p-16 sm:p-24 min-h-[60vh]">
+                            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-20 mt-10">
+                                <Controller
+                                    name="customer"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field: { onChange, value } }) => (
+                                        <Autocomplete
+                                            onChange={(event, item) => {
+                                                onChange(item);
+                                                handleSelectCutomer(item)
+                                            }}
+                                            value={value}
+                                            disablePortal
+                                            freeSolo
+                                            loading={Boolean(customerLoading)}
+                                            onInputChange={(event, newInputValue) => {
+                                                setCustomerLoading(true)
+                                                if (event?.target.value === newInputValue) {
+                                                    fetCustomers(newInputValue)
+                                                }
+                                            }}
+                                            readOnly={Boolean(requestedCustomer?.id)}
+                                            options={customers}
+                                            filterOptions={(options) => options}
+                                            renderInput={(params) => (
+                                                <TextField
+                                                    {...params}
+                                                    label={t("CUSTOMER")}
+                                                    error={errors?.customer?.label?.message || ""}
+                                                    helperText={errors?.customer?.label?.message || ""}
+                                                />
+                                            )}
+                                        />
+                                    )}
+                                />
 
+                                {location?.state?.sellRequestData?.user_info == 1 ? (
                                     <Controller
                                         name="phone"
                                         defaultValue=""
@@ -369,323 +392,364 @@ function NewQuickSaleForm() {
                                             <TextField
                                                 {...field}
                                                 type="number"
-                                                label="Customer Mobile Number"
+                                                label={t("CUSTOMERMOBILENUMBER")}
                                                 InputProps={{
-                                                    readOnly: Boolean(requestedCustomer?.id)
+                                                    readOnly: Boolean(location?.state?.sellRequestData?.user_info == 1) || Boolean(location?.state?.sellRequestData?.user_info == 0)
                                                 }}
                                                 error={errors?.phone?.message || ""}
                                                 helperText={errors?.phone?.message || ""}
                                             />
                                         )}
                                     />
+                                ) : (
+                                    <Controller
+                                        name="phone"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field }) => (
+                                            <TextField
+                                                {...field}
+                                                type={location?.state?.sellRequestData?.user_info == 0 ? "text" : "number"}
+                                                label={t("CUSTOMERMOBILENUMBER")}
+                                                InputProps={{
+                                                    readOnly: Boolean(location?.state?.sellRequestData?.user_info == 1) || Boolean(location?.state?.sellRequestData?.user_info == 0)
+                                                }}
+                                                error={errors?.phone?.message || ""}
+                                                helperText={errors?.phone?.message || ""}
+                                            />
+                                        )}
+                                    />
+                                )}
 
-                                    {watch('gst_category')?.id == 'GST' && (
-                                        <Controller
-                                            name="state"
-                                            defaultValue=""
-                                            control={control}
-                                            render={({ field: { onChange, value } }) => (
-                                                <Autocomplete
-                                                    onChange={(event, item) => {
-                                                        onChange(item);
-                                                        if (item?.label == user?.data?.selected_store?.state) {
-                                                            setValue("isSameState", true)
-                                                        } else {
-                                                            setValue("isSameState", false)
-                                                        }
-                                                    }}
-                                                    value={value}
-                                                    disablePortal
-                                                    options={states}
-                                                    readOnly={Boolean(requestedCustomer?.id)}
-                                                    renderInput={(params) => (
-                                                        <TextField
-                                                            {...params}
-                                                            label="Supply State"
-                                                            error={errors?.state?.label?.message || ""}
-                                                            helperText={errors?.state?.label?.message || ""}
-                                                        />
-                                                    )}
-                                                />
-                                            )}
+                                {watch('gst_category')?.id == 'GST' && (
+                                    <Controller
+                                        name="state"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field: { onChange, value } }) => (
+                                            <Autocomplete
+                                                onChange={(event, item) => {
+                                                    onChange(item);
+                                                    if (item?.label == user?.data?.selected_store?.state) {
+                                                        setValue("isSameState", true)
+                                                    } else {
+                                                        setValue("isSameState", false)
+                                                    }
+                                                }}
+                                                value={value}
+                                                disablePortal
+                                                options={states}
+                                                readOnly={Boolean(location?.state?.sellRequestData?.user_info == 1)}
+                                                renderInput={(params) => (
+                                                    <TextField
+                                                        {...params}
+                                                        label={t("SUPPLYSTATE")}
+                                                        error={errors?.state?.label?.message || ""}
+                                                        helperText={errors?.state?.label?.message || ""}
+                                                    />
+                                                )}
+                                            />
+                                        )}
+                                    />
+                                )}
+                                <Controller
+                                    name="full_address"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            type="text"
+                                            label={t("DELIVERYADDRESS")}
+                                            error={errors?.full_address?.message || ""}
+                                            helperText={errors?.full_address?.message || ""}
                                         />
                                     )}
+                                />
+                            </div>
 
+                            <FormControl className="mt-10">
+                                <FormLabel component="legend"> {t("CHOOSEITEMTYPE")} </FormLabel>
+                                <RadioGroup
+                                    row
+                                    aria-labelledby="demo-row-radio-buttons-group-label"
+                                    name="row-radio-buttons-group"
+                                    value={itemType}
+                                    onChange={(e) => setItemType(e.target.value)}
+                                >
+                                    <FormControlLabel value="Product" control={<Radio />} label={t("PRODUCT")} />
+                                    <FormControlLabel value="Service" control={<Radio />} label={t("SERVICE")} />
+                                </RadioGroup>
+                            </FormControl>
+
+                            <SearchProducts
+                                t={t}
+                                itemType={itemType}
+                                products={products}
+                                setProducts={setProducts}
+                                setPrevValue={setValue}
+                                prevErrors={errors}
+                                isTaxRequired={watch("isTaxRequired")}
+                            />
+
+                            {products?.length > 0 && (
+                                <Products
+                                    t={t}
+                                    user={user}
+                                    products={products}
+                                    setProducts={setProducts}
+                                    setValue={setValue}
+                                    isTaxRequired={watch("isTaxRequired")}
+                                    isSameState={watch("isSameState")}
+                                />
+                            )}
+
+                            {products?.length > 0 && user?.data?.selected_store?.able_to_cashback && (
+                                <FuseInformation
+                                    variant="error"
+                                    content={t("PENDINGCASHBACKMSG")}
+                                />
+                            )}
+
+                            {products?.length > 0 && (
+                                <Summary
+                                    t={t}
+                                    watch={watch}
+                                    user={user}
+                                    errors={errors}
+                                    control={control}
+                                    setValue={setValue}
+                                    setSelectedPayment={setSelectedPayment}
+                                    clearErrors={clearErrors}
+                                />
+                            )}
+
+                            {products?.length > 0 && (
+                                <div className="mt-20 grid grid-cols-4">
                                     <Controller
-                                        name="full_address"
+                                        name="gst_category"
+                                        defaultValue=""
+                                        control={control}
+                                        render={({ field: { onChange, value } }) => (
+                                            <Autocomplete
+                                                onChange={(event, item) => {
+                                                    onChange(item);
+                                                }}
+                                                disablePortal
+                                                value={value}
+                                                options={gst_options}
+                                                readOnly={!products?.[0]?.isTaxEditable ? true : false}
+                                                renderInput={(params) => (
+                                                    <TextField
+                                                        {...params}
+                                                        label={t("SELLTYPE")}
+                                                        error={errors?.gst_category?.id?.message || ""}
+                                                        helperText={errors?.gst_category?.id?.message || ""}
+                                                    />
+                                                )}
+                                            />
+                                        )}
+                                    />
+                                </div>
+                            )}
+
+                            {products?.length > 0 && (
+                                <div className="mt-10">
+                                    <FormControl>
+                                        <FormLabel component="legend"> {t("CHOOSEPAYMENTMETHOD")} </FormLabel>
+                                        <RadioGroup
+                                            row
+                                            aria-labelledby="demo-row-radio-buttons-group-label"
+                                            name="row-radio-buttons-group"
+                                            value={selectedPayment}
+                                            onChange={(e) => {
+                                                setSelectedPayment(e.target.value)
+                                                setValue("payment_method", e.target.value)
+                                                clearErrors("payment_method", "")
+                                            }}
+                                        >
+                                            {paymentMethods?.map((item, index) => {
+                                                const showCredit = item?.id == 'Credit' && watch("payable_amount") && watch("payable_amount") != 0
+                                                return !showCredit && (
+                                                    <FormControlLabel
+                                                        key={index}
+                                                        value={item?.id}
+                                                        control={<Radio />}
+                                                        label={item?.id}
+                                                        disabled={!watch("payable_amount") || watch("payable_amount") == 0}
+                                                    />
+                                                )
+                                            })}
+                                        </RadioGroup>
+                                    </FormControl>
+                                    {errors?.payment_method?.message && <Typography className="text-red-600"> {errors?.payment_method?.message} </Typography>}
+                                </div>
+                            )}
+
+                            {products?.length > 0 && (
+                                <div className="mt-10">
+                                    <FormControl>
+                                        <FormLabel component="legend"> {t("CHOOSEDELIVERYSTATUS")} </FormLabel>
+                                        <RadioGroup
+                                            row
+                                            aria-labelledby="demo-row-radio-buttons-group-label"
+                                            name="row-radio-buttons-group"
+                                            value={selectedDelivery}
+                                            onChange={(e) => {
+                                                setSelectedDelivery(e.target.value)
+                                                setValue("deliver_status", e.target.value)
+                                            }}
+                                        >
+                                            {deliver_status?.map((item, index) => (
+                                                <FormControlLabel
+                                                    key={index}
+                                                    value={item?.id}
+                                                    control={<Radio />}
+                                                    label={t(item?.label)}
+                                                />
+                                            ))}
+                                        </RadioGroup>
+                                    </FormControl>
+                                    {errors?.delivery_status?.message && <Typography className="text-red-600"> {errors?.delivery_status?.message} </Typography>}
+                                </div>
+                            )}
+
+                            {products?.length > 0 && (
+                                <React.Fragment>
+                                    <div>
+                                        {watch("payment_method") == 'Cheque' && !cheque && (
+                                            <div className="my-10">
+                                                <Box
+                                                    sx={{
+                                                        backgroundColor: (theme) =>
+                                                            theme.palette.mode === "light"
+                                                                ? lighten(theme.palette.background.default, 0.4)
+                                                                : lighten(theme.palette.background.default, 0.02),
+                                                    }}
+                                                    component="label"
+                                                    htmlFor="button-file"
+                                                    className={clsx("productImageUpload flex items-center justify-center relative w-128 h-128 rounded-md mx-12 overflow-hidden cursor-pointer shadow hover:shadow-lg", errors?.cheque ? "border-red-600" : "")}
+                                                >
+                                                    <input
+                                                        accept="image/*"
+                                                        className="hidden"
+                                                        id="button-file"
+                                                        type="file"
+                                                        onChange={handleChequeUpload}
+                                                    />
+                                                    <div className={clsx("grid gap-3", errors?.cheque ? "text-red-600" : "")}>
+                                                        <FuseSvgIcon className="mx-auto my-0">heroicons-outline:cloud-upload</FuseSvgIcon>
+                                                        <Typography> {t("UPLOADCHEQUE")} </Typography>
+                                                    </div>
+                                                </Box>
+                                                {errors?.cheque && <Typography className="text-red-600"> {errors?.cheque?.message} </Typography>}
+                                            </div>
+                                        )}
+
+                                        {cheque && (
+                                            <div className="mt-10">
+                                                <img
+                                                    alt=""
+                                                    src={cheque && URL.createObjectURL(cheque)}
+                                                    className="w-[400px] h-[250px]"
+                                                />
+                                                <Button onClick={() => setCheque(null)}>
+                                                    {t("REMOVE")}
+                                                </Button>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="mt-20 grid md:grid-cols-3 gap-20">
+                                        {(selectedPayment == 'Credit' || selectedPayment == 'Cheque') && (
+                                            <Controller
+                                                name="due_date"
+                                                control={control}
+                                                defaultValue=""
+                                                render={({ field }) => (
+                                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                                        <DemoContainer components={["DatePicker", "DatePicker"]}>
+                                                            <DatePicker
+                                                                className="w-full"
+                                                                {...field}
+                                                                format="DD-MM-YYYY"
+                                                                label={selectedPayment == 'Cheque' ? t("CHEQUEDATE") : t("DUEDATE")}
+                                                                minDate={dayjs()}
+                                                                slotProps={{
+                                                                    textField: {
+                                                                        helperText: errors?.due_date?.message || "",
+                                                                        error: errors?.due_date?.message || "",
+                                                                    },
+                                                                }}
+                                                            />
+                                                        </DemoContainer>
+                                                    </LocalizationProvider>
+                                                )}
+                                            />
+                                        )}
+                                        {selectedPayment == 'Cheque' && (
+                                            <Controller
+                                                name="cheque_no"
+                                                defaultValue=""
+                                                control={control}
+                                                render={({ field }) => (
+                                                    <TextField
+                                                        {...field}
+                                                        type="number"
+                                                        label={t("CHEQUENUMBER")}
+                                                        error={errors?.cheque_no?.message || ""}
+                                                        helperText={errors?.cheque_no?.message || ""}
+                                                    />
+                                                )}
+                                            />
+                                        )}
+                                    </div>
+                                </React.Fragment>
+                            )}
+
+                            {products?.length > 0 && (
+                                <div className="grid md:grid-cols-3 gap-10 mt-20">
+                                    <Controller
+                                        name="remark"
                                         defaultValue=""
                                         control={control}
                                         render={({ field }) => (
                                             <TextField
                                                 {...field}
                                                 type="text"
-                                                label="Delivery Address"
-                                                error={errors?.full_address?.message || ""}
-                                                helperText={errors?.full_address?.message || ""}
+                                                label={t("SELLNOTE")}
+                                                className="w-full"
+                                                error={errors?.remark?.message || ""}
+                                                helperText={errors?.remark?.message || ""}
                                             />
                                         )}
                                     />
                                 </div>
+                            )}
 
-                                <FormControl className="mt-10">
-                                    <FormLabel component="legend">Choose Item Type</FormLabel>
-                                    <RadioGroup
-                                        row
-                                        aria-labelledby="demo-row-radio-buttons-group-label"
-                                        name="row-radio-buttons-group"
-                                        value={itemType}
-                                        onChange={(e) => setItemType(e.target.value)}
+                            {products?.length > 0 && (
+                                <div className="flex justify-end w-full mt-20">
+                                    <Button
+                                        type="submit"
+                                        color="secondary"
+                                        variant="contained"
+                                        disabled={
+                                            Boolean(loading) ||
+                                            Boolean(watch("priceErrors")?.some(el => el != '')) ||
+                                            Boolean(watch("unitErrors")?.some(el => el != '')) ||
+                                            Boolean(watch("cashbackErrors")?.some(el => el != '')) ||
+                                            Boolean(watch("taxErrors")?.some(el => el != ''))
+                                        }
                                     >
-                                        <FormControlLabel value="Product" control={<Radio />} label="Product" />
-                                        <FormControlLabel value="Service" control={<Radio />} label="Service" />
-                                    </RadioGroup>
-                                </FormControl>
-
-                                <SearchProducts
-                                    itemType={itemType}
-                                    products={products}
-                                    setProducts={setProducts}
-                                    setPrevValue={setValue}
-                                    prevErrors={errors}
-                                    isTaxRequired={watch("isTaxRequired")}
-                                />
-
-                                {products?.length > 0 && (
-                                    <Products
-                                        user={user}
-                                        products={products}
-                                        setProducts={setProducts}
-                                        setValue={setValue}
-                                        isTaxRequired={watch("isTaxRequired")}
-                                        isSameState={watch("isSameState")}
-                                    />
-                                )}
-
-                                {products?.length > 0 && (
-                                    <Summary watch={watch} user={user} errors={errors} control={control} />
-                                )}
-
-                                {products?.length > 0 && (
-                                    <div className="mt-20 grid grid-cols-4">
-                                        <Controller
-                                            name="gst_category"
-                                            defaultValue=""
-                                            control={control}
-                                            render={({ field: { onChange, value } }) => (
-                                                <Autocomplete
-                                                    onChange={(event, item) => {
-                                                        onChange(item);
-                                                    }}
-                                                    disablePortal
-                                                    value={value}
-                                                    options={gst_options}
-                                                    readOnly={!products?.[0]?.isTaxEditable ? true : false}
-                                                    renderInput={(params) => (
-                                                        <TextField
-                                                            {...params}
-                                                            label="Sell Type"
-                                                            error={errors?.gst_category?.id?.message || ""}
-                                                            helperText={errors?.gst_category?.id?.message || ""}
-                                                        />
-                                                    )}
-                                                />
-                                            )}
-                                        />
-                                    </div>
-                                )}
-
-                                {products?.length > 0 && (
-                                    <div className="mt-10">
-                                        <FormControl>
-                                            <FormLabel component="legend">Choose Payment Method</FormLabel>
-                                            <RadioGroup
-                                                row
-                                                aria-labelledby="demo-row-radio-buttons-group-label"
-                                                name="row-radio-buttons-group"
-                                                value={selectedPayment}
-                                                onChange={(e) => {
-                                                    setSelectedPayment(e.target.value)
-                                                    setValue("payment_method", e.target.value)
-                                                    clearErrors("payment_method", "")
-                                                }}
-                                            >
-                                                {paymentMethods?.map((item, index) => (
-                                                    <FormControlLabel
-                                                        key={index}
-                                                        value={item?.id}
-                                                        control={<Radio />}
-                                                        label={item?.id}
-                                                    />
-                                                ))}
-                                            </RadioGroup>
-                                        </FormControl>
-                                        {errors?.payment_method?.message && <Typography className="text-red-600"> {errors?.payment_method?.message} </Typography>}
-                                    </div>
-                                )}
-
-                                {products?.length > 0 && (
-                                    <div className="mt-10">
-                                        <FormControl>
-                                            <FormLabel component="legend">Choose Delivery Status</FormLabel>
-                                            <RadioGroup
-                                                row
-                                                aria-labelledby="demo-row-radio-buttons-group-label"
-                                                name="row-radio-buttons-group"
-                                                value={selectedDelivery}
-                                                onChange={(e) => {
-                                                    setSelectedDelivery(e.target.value)
-                                                    setValue("deliver_status", e.target.value)
-                                                }}
-                                            >
-                                                {deliver_status?.map((item, index) => (
-                                                    <FormControlLabel
-                                                        key={index}
-                                                        value={item?.id}
-                                                        control={<Radio />}
-                                                        label={item?.id}
-                                                    />
-                                                ))}
-                                            </RadioGroup>
-                                        </FormControl>
-                                        {errors?.delivery_status?.message && <Typography className="text-red-600"> {errors?.delivery_status?.message} </Typography>}
-                                    </div>
-                                )}
-
-                                {products?.length > 0 && (
-                                    <React.Fragment>
-                                        <div>
-                                            {watch("payment_method") == 'Cheque' && !cheque && (
-                                                <div className="my-10">
-                                                    <Box
-                                                        sx={{
-                                                            backgroundColor: (theme) =>
-                                                                theme.palette.mode === "light"
-                                                                    ? lighten(theme.palette.background.default, 0.4)
-                                                                    : lighten(theme.palette.background.default, 0.02),
-                                                        }}
-                                                        component="label"
-                                                        htmlFor="button-file"
-                                                        className={clsx("productImageUpload flex items-center justify-center relative w-128 h-128 rounded-md mx-12 overflow-hidden cursor-pointer shadow hover:shadow-lg", errors?.cheque ? "border-red-600" : "")}
-                                                    >
-                                                        <input
-                                                            accept="image/*"
-                                                            className="hidden"
-                                                            id="button-file"
-                                                            type="file"
-                                                            onChange={handleChequeUpload}
-                                                        />
-                                                        <div className={clsx("grid gap-3", errors?.cheque ? "text-red-600" : "")}>
-                                                            <FuseSvgIcon className="mx-auto my-0">heroicons-outline:cloud-upload</FuseSvgIcon>
-                                                            <Typography>Upload Cheque</Typography>
-                                                        </div>
-                                                    </Box>
-                                                    {errors?.cheque && <Typography className="text-red-600"> {errors?.cheque?.message} </Typography>}
-                                                </div>
-                                            )}
-
-                                            {cheque && (
-                                                <div className="mt-10">
-                                                    <img
-                                                        alt=""
-                                                        src={cheque && URL.createObjectURL(cheque)}
-                                                        className="w-[400px] h-[250px]"
-                                                    />
-                                                    <Button onClick={() => setCheque(null)}>Remove</Button>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        <div className="mt-20 grid md:grid-cols-3 gap-20">
-                                            {(selectedPayment == 'Credit' || selectedPayment == 'Cheque') && (
-                                                <Controller
-                                                    name="due_date"
-                                                    control={control}
-                                                    defaultValue=""
-                                                    render={({ field }) => (
-                                                        <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                                            <DemoContainer components={["DatePicker", "DatePicker"]}>
-                                                                <DatePicker
-                                                                    className="w-full"
-                                                                    {...field}
-                                                                    format="DD-MM-YYYY"
-                                                                    label={selectedPayment == 'Cheque' ? "Cheque Date" : "Due Date"}
-                                                                    minDate={dayjs()}
-                                                                    slotProps={{
-                                                                        textField: {
-                                                                            helperText: errors?.due_date?.message || "",
-                                                                            error: errors?.due_date?.message || "",
-                                                                        },
-                                                                    }}
-                                                                />
-                                                            </DemoContainer>
-                                                        </LocalizationProvider>
-                                                    )}
-                                                />
-                                            )}
-                                            {selectedPayment == 'Cheque' && (
-                                                <Controller
-                                                    name="cheque_no"
-                                                    defaultValue=""
-                                                    control={control}
-                                                    render={({ field }) => (
-                                                        <TextField
-                                                            {...field}
-                                                            type="number"
-                                                            label="Cheque Number"
-                                                            error={errors?.cheque_no?.message || ""}
-                                                            helperText={errors?.cheque_no?.message || ""}
-                                                        />
-                                                    )}
-                                                />
-                                            )}
-                                        </div>
-                                    </React.Fragment>
-                                )}
-
-                                {products?.length > 0 && (
-                                    <div className="grid md:grid-cols-3 gap-10 mt-20">
-                                        <Controller
-                                            name="remark"
-                                            defaultValue=""
-                                            control={control}
-                                            render={({ field }) => (
-                                                <TextField
-                                                    {...field}
-                                                    type="text"
-                                                    label="Sell Note (Optional)"
-                                                    className="w-full"
-                                                    error={errors?.remark?.message || ""}
-                                                    helperText={errors?.remark?.message || ""}
-                                                />
-                                            )}
-                                        />
-                                    </div>
-                                )}
-
-                                {products?.length > 0 && (
-                                    <div className="flex justify-end w-full mt-20">
-                                        <Button
-                                            type="submit"
-                                            color="secondary"
-                                            variant="contained"
-                                            disabled={
-                                                Boolean(loading) ||
-                                                Boolean(watch("priceErrors")?.some(el => el != '')) ||
-                                                Boolean(watch("unitErrors")?.some(el => el != '')) ||
-                                                Boolean(watch("cashbackErrors")?.some(el => el != '')) ||
-                                                Boolean(watch("taxErrors")?.some(el => el != ''))
-                                            }
-                                        >
-                                            Save
-                                        </Button>
-                                    </div>
-                                )}
-                            </div>
-                        )
-                    }
-                />
-            </form>
-        </React.Fragment>
+                                        {t("COMPLETEQUICKSELL")}
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
+                    )
+                }
+            />
+        </form>
     )
 }
 
