@@ -43,6 +43,7 @@ export const schema = yup.object().shape({
 export const productSchema = yup.object().shape({
     isSettle: yup.boolean(),
     settleQTY: yup.number(),
+    settlePrice: yup.number(),
     cashback_type: yup.string(),
     product_id: yup.object({
         id: yup.string().required("Product is required"),
@@ -82,7 +83,14 @@ export const productSchema = yup.object().shape({
         .min(1, "Price can not less than 1.")
         .test("amount", 'Price cannot be greater than Selling Price', function (value) {
             const sellingPrice = this.resolve(yup.ref("selling_price"))
-            return value <= sellingPrice
+            return !sellingPrice || value <= sellingPrice
+        })
+        .test("amount", 'Price cannot be greater than Sold Price', function (value) {
+            const { isSettle, settlePrice } = this.parent
+            if (isSettle && value > settlePrice) {
+                return false
+            }
+            return true
         }),
     qty: yup.number()
         .typeError("Quantity is required.")
@@ -155,4 +163,7 @@ export const ProductDefaultValues = {
     row_no: '',
     box_no: '',
     isGstRequired: false,
+    isSettle: false,
+    settleQTY: 0,
+    settlePrice: 0,
 }

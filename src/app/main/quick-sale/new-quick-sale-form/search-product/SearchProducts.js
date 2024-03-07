@@ -18,12 +18,6 @@ const schema = yup.object().shape({
         typeError("Selling price is required.").min(1, "Selling price should not be in negative."),
     tax: yup.number().required("Tax is required.").typeError("Tax is required.")
         .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
-    // tax: yup.number().when("isTaxRequired", {
-    //     is: true,
-    //     then: () => yup.number().required("Tax is required.").typeError("Tax is required.")
-    //         .min(1, "Tax can not be less than 1.").max(100, "Tax can not be greater than 100."),
-    //     // otherwise: () => yup.number()
-    // }),
     unit: yup.object().when("isUnitRequired", {
         is: true,
         then: () => yup.object({
@@ -222,10 +216,12 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
 
         if (tax_type == "inclusive") {
             const inclusivePrice = reverseCalculate(price, tax)
+            setValue("per_unit_selling_price", inclusivePrice)
             tax_value = inclusivePrice * tax / 100
             total = price * qty
         } else {
             const exclusivePrice = calculateExclusivePrice(price, tax)
+            setValue("per_unit_selling_price", price)
             tax_value = price * tax / 100
             total = exclusivePrice * qty
         }
@@ -269,7 +265,7 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                     // Product not found, add it to the list
                     tempProducts.push({
                         ...data,
-                        per_unit_selling_price: data?.price,
+                        per_unit_selling_price: data?.per_unit_selling_price,
                         profit: 0,
                         purchase_price: 0,
                         item_type: itemType,

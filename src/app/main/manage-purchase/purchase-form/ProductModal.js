@@ -195,9 +195,15 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
 
                 const sellingprice = parseFloat(editPro?.per_unit_selling_price) + parseFloat(editPro?.sell_tax_value)
                 setValue("selling_price", (parseFloat(sellingprice))?.toFixed(2))
+                if (sell_id) {
+                    setValue("settlePrice", purchaseprice)
+                }
             } else {
                 setValue("amount", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
                 setValue("selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
+                if (sell_id) {
+                    setValue("settlePrice", editPro?.per_unit_purchase_price)
+                }
             }
 
             setValue("per_unit_purchase_price", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
@@ -367,7 +373,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                             </Typography>
                         )}
 
-                        <FormControl disabled={purchase_id ? true : false}>
+                        <FormControl disabled={(sell_id || purchase_id) ? true : false}>
                             <RadioGroup
                                 row
                                 aria-labelledby="demo-row-radio-buttons-group-label"
