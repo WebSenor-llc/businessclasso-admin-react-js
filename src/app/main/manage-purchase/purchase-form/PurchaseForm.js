@@ -193,6 +193,9 @@ function PurchaseForm() {
         _payload.append('delivery_status', selectedDelivery)
         if (sold_id || invoiceId) {
             _payload.append("sale_id", sold_id || invoiceId)
+            _payload.append("is_purchase_settled", 1)
+        } else {
+            _payload.append("is_purchase_settled", 0)
         }
         if (selectedPayment == 'Credit') {
             _payload.append('due_date', dayjs(data?.due_date).format('YYYY-MM-DD') || '')
