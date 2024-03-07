@@ -48,33 +48,49 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
   };
 
   const getAdRate = async (adType) => {
-    await apiService
-      .getCommissionRate(adType)
-      .then((res) => {
-        if (res?.data?.status == 200) {
-          const view_ad_rate = res?.data?.data?.find(
-            (item) => item?.action_type == "view"
-          );
-          if (adType == 'Video') {
-            const duration = watch("video_duration")
-            const commission = view_ad_rate?.amount * duration
-            setValue("commission", commission?.toFixed(2) || 0);
-            setValue("view_ad.rate", commission?.toFixed(2) || 0);
-            setValue("view_ad_amount", view_ad_rate?.amount)
-          } else {
-            setValue("commission", view_ad_rate?.amount);
-            setValue("view_ad.rate", view_ad_rate?.amount);
-          }
+    await apiService.getCommissionRate(adType).then((res) => {
+      if (res?.data?.status == 200) {
+        const view_ad_rate = res?.data?.data?.find(
+          (item) => item?.action_type == "view"
+        );
+        setValue("view_ad.admin_fee", view_ad_rate?.admin_fee)
+        setValue("view_ad.customer_commission", view_ad_rate?.customer_fee)
+        const view_ad_admin_percent = (view_ad_rate?.admin_fee / view_ad_rate?.amount) * 100
+        const view_ad_customer_percent = (view_ad_rate?.customer_fee / view_ad_rate?.amount) * 100
+        setValue("view_ad.admin_percent", view_ad_admin_percent)
+        setValue("view_ad.customer_percent", view_ad_customer_percent)
 
-          const share_ad_rate = res?.data?.data?.find(
-            (item) => item?.action_type == "share"
-          );
-          setValue("share_ad.rate", share_ad_rate?.amount);
-          setValue("share_ad.type", adType);
-          setValue("view_ad.type", adType);
+        if (adType == 'Video') {
+          const duration = watch("video_duration")
+          const commission = view_ad_rate?.amount * duration
+          setValue("commission", commission?.toFixed(2) || 0);
+          setValue("view_ad.rate", commission?.toFixed(2) || 0);
+          setValue("view_ad_amount", view_ad_rate?.amount)
+        } else {
+          setValue("commission", view_ad_rate?.amount);
+          setValue("view_ad.rate", view_ad_rate?.amount);
         }
-      })
-      .catch((error) => console.log(error));
+
+        const share_ad_rate = res?.data?.data?.find(
+          (item) => item?.action_type == "share"
+        );
+        setValue("share_ad.admin_fee", share_ad_rate?.admin_fee)
+        setValue("share_ad.customer_commission", share_ad_rate?.customer_fee)
+        const share_ad_admin_percent = (share_ad_rate?.admin_fee / share_ad_rate?.amount) * 100
+        const share_ad_customer_percent = (share_ad_rate?.customer_fee / share_ad_rate?.amount) * 100
+        setValue("share_ad.admin_percent", share_ad_admin_percent)
+        setValue("share_ad.customer_percent", share_ad_customer_percent)
+        if (adType == "Video") {
+          const duration = watch("video_duration")
+          const share_ad_amount = share_ad_rate?.amount * duration
+          setValue("share_ad.rate", share_ad_amount?.toFixed(2) || 0)
+        } else {
+          setValue("share_ad.rate", share_ad_rate?.amount);
+        }
+        setValue("share_ad.type", adType);
+        setValue("view_ad.type", adType);
+      }
+    }).catch((error) => console.log(error));
   };
 
   useEffect(() => {

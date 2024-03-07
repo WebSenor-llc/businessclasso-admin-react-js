@@ -1,14 +1,29 @@
 import dayjs from "dayjs";
 
 function handleSetSubmit(data, event, banners, selectedGender) {
+    const tempActions = [
+        data?.action_one,
+        data?.action_two,
+        data?.action_three,
+    ]
+    const postpaid_amount = data?.view_ad?.amount ? Number(data?.view_ad?.amount) : 0
+    const share_amount = data?.share_ad?.amount ? Number(data?.share_ad?.amount) : 0
+    let total_budget = data?.total_budget ? Number(data?.total_budget) : 0
+
+    tempActions.forEach(item => {
+        total_budget += item?.amount ? Number(item?.amount) : 0
+    })
+
+    const sub_total = total_budget + postpaid_amount + share_amount
+
     const _form = new FormData()
     _form.append("created_for", "vendor")
-    if (data?.user_view_limit){
+    if (data?.user_view_limit) {
         _form.append('total_viewers', data?.user_view_limit)
     } else {
         _form.append('total_viewers', data?.viewers)
     }
-    _form.append("total_budget", data?.total_budget);
+    _form.append("total_budget", sub_total);
 
     selectedGender?.map((item, index) => {
         if (item?.id && !item?.primary_key) {
@@ -18,17 +33,27 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
     const other_platforms = [];
 
+    let view_ad_admin_fee = 0
+    let view_ad_customer_fee = 0
+    if (data?.ad_type?.id == "Video") {
+        const view_ad_commission = data?.commission
+        view_ad_admin_fee = (view_ad_commission * data?.view_ad?.admin_percent) / 100
+        view_ad_customer_fee = (view_ad_commission * data?.view_ad?.customer_percent) / 100
+    } else {
+        view_ad_admin_fee = data?.view_ad?.admin_fee
+        view_ad_customer_fee = data?.view_ad?.customer_fee
+    }
     const view_prepaid_commission = {
-        admin_fee: data?.admin_fee,
+        admin_fee: view_ad_admin_fee,
         agent_fee: 0,
-        customer_commission: data?.customer_commission,
+        customer_commission: view_ad_customer_fee,
         commission_per_view: data?.commission
     }
     const view_prepaid_platform = {
         action: 'view',
         platform_name: data?.ad_type?.id,
         link: '',
-        quantity: data?.viewers,
+        quantity: data?.user_view_limit ? data?.user_view_limit : data?.viewers,
         amount: data?.total_budget,
         ads_type: 'Prepaid',
         commission: data?.commission,
@@ -38,9 +63,9 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     other_platforms.push(view_prepaid_platform)
 
     const view_postpaid_commission = {
-        admin_fee: data?.view_ad?.admin_fee,
+        admin_fee: view_ad_admin_fee,
         agent_fee: 0,
-        customer_commission: data?.view_ad?.customer_commission,
+        customer_commission: view_ad_customer_fee,
         commission_per_view: data?.view_ad?.rate
     }
     const view_postpaid_platform = {
@@ -56,10 +81,20 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     }
     other_platforms.push(view_postpaid_platform)
 
+    let share_ad_admin_fee = 0
+    let share_ad_customer_fee = 0
+    if (data?.ad_type?.id == "Video") {
+        const share_ad_commission = data?.share_ad?.rate
+        share_ad_admin_fee = (share_ad_commission * data?.share_ad?.admin_percent) / 100
+        share_ad_customer_fee = (share_ad_commission * data?.share_ad?.customer_percent) / 100
+    } else {
+        share_ad_admin_fee = data?.share_ad?.admin_fee
+        share_ad_customer_fee = data?.share_ad?.customer_fee
+    }
     const share_commission = {
-        admin_fee: data?.share_ad?.admin_fee,
+        admin_fee: share_ad_admin_fee,
         agent_fee: 0,
-        customer_commission: data?.share_ad?.customer_commission,
+        customer_commission: share_ad_customer_fee,
         commission_per_view: data?.share_ad?.rate
     }
     const share_platform = {
@@ -191,7 +226,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     //     _form.append(`ads_style[${index}]`, JSON.stringify(item));
     // })
     _form.append(`ads_style`, JSON.stringify(data?.ads_img_details));
-    if (data?.ad_type?.id == 'Video') {
+    if (data?.ad_type?.id == 'Video' && data?.isUpload) {
         _form.append('thumbnail', data.ad_video_thumbnail);
     }
     // }
@@ -199,7 +234,7 @@ function handleSetSubmit(data, event, banners, selectedGender) {
     if (data?.ad_type?.id == 'Banners') {
         _form.append("ads_size", data?.ads_size)
     }
-    
+
     if (data?.showEarnCommission) {
         // _form.append("ads_view_per_day", data?.total_days);
         _form.append('total_viewers', data?.user_view_limit)
