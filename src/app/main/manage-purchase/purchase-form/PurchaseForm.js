@@ -398,7 +398,7 @@ function PurchaseForm() {
                                         setProducts={setProducts}
                                         control={control}
                                         setValue={setValue}
-                                        sell_id={sell_id}
+                                        sell_id={sell_id || invoiceId}
                                         setEditProduct={setEditProduct}
                                     />
                                 )}

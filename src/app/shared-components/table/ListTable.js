@@ -34,6 +34,7 @@ import {
 } from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
+import TableContainer from "@mui/material/TableContainer"
 import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
@@ -2170,6 +2171,7 @@ function ListTable(props) {
               )}
 
               {data?.data?.length > 0 && (
+               <TableContainer sx={{ maxHeight: 500 }}>
                 <Table
                   ref={myTabelRef}
                   id='table1'
@@ -3046,6 +3048,7 @@ function ListTable(props) {
                     )}
                   </TableBody>
                 </Table>
+                </TableContainer> 
               )}
             </CardContent>
           </FuseScrollbars>

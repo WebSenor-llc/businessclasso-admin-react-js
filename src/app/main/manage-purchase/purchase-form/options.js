@@ -41,7 +41,8 @@ export const schema = yup.object().shape({
 })
 
 export const productSchema = yup.object().shape({
-    isEdit: yup.boolean(),
+    isSettle: yup.boolean(),
+    settleQTY: yup.number(),
     cashback_type: yup.string(),
     product_id: yup.object({
         id: yup.string().required("Product is required"),
@@ -75,15 +76,34 @@ export const productSchema = yup.object().shape({
             }
             return true
         }),
-    amount: yup.number().required("Price is required.").typeError("Price is required.")
-        .min(1, "Price can not less than 1."),
-    isSettle: yup.boolean(),
-    settleQTY: yup.string(),
-    qty: yup.number().typeError("Quantity is required.")
-        .required("Quantity is required.").min(1, "Quantity can not less than 1."),
-    selling_price: yup.number().typeError("Selling Price is required.")
+    amount: yup.number()
+        .required("Price is required.")
+        .typeError("Price is required.")
+        .min(1, "Price can not less than 1.")
+        .test("amount", 'Price cannot be greater than Selling Price', function (value) {
+            const sellingPrice = this.resolve(yup.ref("selling_price"))
+            return value <= sellingPrice
+        }),
+    qty: yup.number()
+        .typeError("Quantity is required.")
+        .required("Quantity is required.")
+        .min(1, "Quantity can not less than 1.")
+        .when("isSettle", (isSettle, schema) => {
+            if (isSettle) {
+                return schema.min(yup.ref("settleQTY"), "Quantity cannot be less than sold quantity.")
+            }
+            return schema
+        }),
+    selling_price: yup.number()
+        .typeError("Selling Price is required.")
         .required("Selling Price is required.")
-        .min(1, "Selling Price can not less than 1."),
+        .min(1, "Selling Price can not less than 1.")
+        .when('amount', (amount, schema) => {
+            if (amount) {
+                return schema.min(amount, "Selling Price cannot be less than Purchase Price");
+            }
+            return schema;
+        }),
     isGstRequired: yup.boolean(),
     tax: yup.object().when("isGstRequired", {
         is: true,

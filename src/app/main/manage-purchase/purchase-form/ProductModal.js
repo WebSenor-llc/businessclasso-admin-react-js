@@ -190,6 +190,8 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             if (editPro?.tax_type == "inclusive") {
                 const purchaseprice = parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value)
                 setValue("amount", (parseFloat(purchaseprice))?.toFixed(2))
+                const purchasebilling = editPro?.per_unit_purchase_price * editPro?.qty
+                setValue("per_product_price", purchasebilling)
 
                 const sellingprice = parseFloat(editPro?.per_unit_selling_price) + parseFloat(editPro?.sell_tax_value)
                 setValue("selling_price", (parseFloat(sellingprice))?.toFixed(2))
@@ -207,7 +209,6 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             setValue("unit_id", editPro?.unit_id)
             setValue("cashback_type", editPro?.cashback_type)
             setValue("fix_cashback_amount", editPro?.fix_cashback_amount)
-            setValue("per_product_price", editPro?.per_product_price)
             setValue("qty", editPro?.qty)
             setValue("tax_type", editPro?.tax_type)
             setValue("barcode_no", editPro?.barcode_no)
@@ -222,7 +223,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             }
             if (sell_id) {
                 setValue("isSettle", true)
-                setValue("settleQTY", editPro?.qty)
+                setValue("settleQTY", Number(editPro?.qty))
             }
         }
     }, [])

@@ -71,7 +71,7 @@ function ViewSellInvoice() {
                 />
             }
             content={
-                <Card className="md:w-[80%] w-auto px-10 mx-auto shadow-0">
+                <Card className="w-auto px-10 mx-auto shadow-0">
                     {loading ? (
                         <FuseLoading />
                     ) : (
