@@ -4,13 +4,17 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import NavLinkAdapter from '@fuse/core/NavLinkAdapter';
 import dayjs from 'dayjs';
-import store from 'app/store/index';
 import apiService from 'src/app/services/apiService/apiService';
 import { useState } from 'react';
+import notificationNavigate from './notificationNavigate';
+import { useNavigate } from "react-router-dom"
+import { useDispatch } from 'react-redux';
+import { toggleNotificationPanel } from './store/stateSlice';
 
 function NotificationCard(props) {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
   const { item, className, notifications, setNotifications } = props;
   const variant = item?.variant || '';
   const [unreading, setUnreading] = useState(false)
@@ -37,10 +41,21 @@ function NotificationCard(props) {
     }).catch(error => console.log(error)).finally(() => setUnreading(false))
   }
 
+  function handleNavigate() {
+    handleUnreadNotification(item?.id)
+    const route = notificationNavigate(item?.data?.action)
+    if (route != "not-available") {
+      navigate(`/apps/${route}`)
+      dispatch(toggleNotificationPanel())
+    } else {
+      console.log(item?.data?.action)
+    }
+  }
+
   return (
     <Card
       className={clsx(
-        'flex relative w-full rounded-16 p-20 min-h-64 shadow space-x-8',
+        'flex relative w-full rounded-16 p-20 min-h-64 shadow space-x-8 cursor-pointer',
         variant === 'success' && 'bg-green-600 text-white',
         variant === 'info' && 'bg-blue-700 text-white',
         variant === 'error' && 'bg-red-600 text-white',
@@ -48,9 +63,7 @@ function NotificationCard(props) {
         className
       )}
       elevation={0}
-      component={item?.useRouter ? NavLinkAdapter : 'div'}
-      to={item?.link || ''}
-      role={item?.link && 'button'}
+      onClick={() => handleNavigate()}
     >
       {item?.icon && !item?.image && (
         <Box
@@ -91,13 +104,16 @@ function NotificationCard(props) {
             color="secondary"
             className='w-fit mt-5 bg-transparent'
             disabled={Boolean(unreading)}
-            onClick={() => handleUnreadNotification(item?.id)}
+            onClick={(event) => {
+              event.stopPropagation()
+              handleUnreadNotification(item?.id)
+            }}
           >
             Mark as read
           </Button>
         )}
       </div>
-      
+
       {item.children}
     </Card>
   );
