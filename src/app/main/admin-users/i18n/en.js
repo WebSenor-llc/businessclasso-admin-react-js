@@ -5,6 +5,7 @@ const locale = {
     ADMINUSERS: "Admin Users",
     EDIT: "Edit",
     USER: "User",
+    ROLETYPE: "Role Type",
     ...TabTranslation.en,
     ...FormFieldTranslation.en
 };

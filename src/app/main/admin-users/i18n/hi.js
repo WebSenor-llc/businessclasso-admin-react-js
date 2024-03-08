@@ -5,6 +5,7 @@ const locale = {
     ADMINUSERS: 'व्यवस्थापक उपयोगकर्ता',
     EDIT: "संपादित करें",
     USER: "उपयोगकर्ता",
+    ROLETYPE: "भूमिका प्रकार",
     ...TabTranslation.hi,
     ...FormFieldTranslation.hi
 };

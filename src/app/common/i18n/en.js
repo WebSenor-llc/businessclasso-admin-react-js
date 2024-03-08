@@ -2,7 +2,7 @@
 const locale = {
     // COMMON FORM AND LIST HEADER
     GOBACK: "Go Back",
-    ADD: "Add ",
+    ADD: "Add",
     UPDATE: "Update ",
     SAVE: "Save",
     SUBMIT: "Submit",

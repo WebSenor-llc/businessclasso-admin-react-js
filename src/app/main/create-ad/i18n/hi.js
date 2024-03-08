@@ -5,6 +5,7 @@ import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslatio
 const locale = {
     ANALYTICS: "विश्लेषिकी",
     ADVERTISEMENTS: "विज्ञापन",
+    ADMINADVERTISEMENTS: "व्यवस्थापक विज्ञापन",
     CANCEL: "रद्द करें",
     REPEATADVERTISEMENT: "विज्ञापन दोहराएं",
     REPEATCONFIRMATION: "क्या आप इस विज्ञापन को फिर से दोहराना चाहते हैं?",

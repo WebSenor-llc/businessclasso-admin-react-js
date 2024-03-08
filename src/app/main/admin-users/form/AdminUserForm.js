@@ -509,7 +509,7 @@ export default function AdminUserForm() {
                     <div className="grid gap-10 lg:grid-cols-2">
                       {roles?.length > 0 && (
                         <FuseAutoCompleteFormsy
-                          label="Role Type"
+                          label={t("ROLETYPE")}
                           disabled={
                             form.role.name === "Agent" || form?.is_admin === 1
                           }
