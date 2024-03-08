@@ -3,6 +3,7 @@ import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslatio
 
 const locale = {
     PARTNERS: 'भागीदार',
+    PARTNER: "भागीदार",
     EDIT: "संपादित करें",
     VIEW: "देखें",
     ...TabTranslation.hi,

@@ -3,6 +3,7 @@ import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslatio
 
 const locale = {
     PARTNERS: "Partners",
+    PARTNER: "Partner",
     EDIT: "Edit",
     VIEW: "View",
     ...TabTranslation.en,
