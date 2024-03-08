@@ -305,6 +305,7 @@ function CreateAdForVendor() {
           watch={watch}
           data={adData}
           show={showPaymentModal}
+          adv_id={vendor_ad_id}
           setShow={setShowPaymentModal}
         />
       )}

@@ -41,7 +41,7 @@ const cols = [
         id: "total_budget",
         align: "left",
         disablePadding: false,
-        label: "Prepaid Budget",
+        label: "Total Budget",
         sort: false,
         showInFilter: true,
     },
@@ -215,8 +215,12 @@ function PublishedAdList({ t, handleDuplicateAd, setTabValue, setDownloadData, s
                 }}
             >
                 <div className="p-5">
-                    <MenuItem onClick={() => handleShowModal('Pause')}> {t("PAUSE")} </MenuItem>
-                    <MenuItem onClick={() => handleShowModal('Backout')}> {t("STOP")} </MenuItem>
+                    {(modalData?.remaining_budget == 0 || !modalData?.remaining_budget) && (modalData?.postpaid_remaining_budget == 0 || !modalData?.postpaid_remaining_budget) ? "" : (
+                        <React.Fragment>
+                            <MenuItem onClick={() => handleShowModal('Pause')}> {t("PAUSE")} </MenuItem>
+                            <MenuItem onClick={() => handleShowModal('Backout')}> {t("STOP")} </MenuItem>
+                        </React.Fragment>
+                    )}
                     <MenuItem onClick={downloadInvoice}> {t("DOWNLOADINVOICE")} </MenuItem>
                 </div>
             </Popover>

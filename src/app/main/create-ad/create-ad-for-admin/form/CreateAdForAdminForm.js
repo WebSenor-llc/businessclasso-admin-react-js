@@ -290,6 +290,7 @@ function CreateAdForAdmin() {
           watch={watch}
           data={adData}
           show={showPaymentModal}
+          adv_id={admin_ad_id}
           setShow={setShowPaymentModal}
         />
       )}

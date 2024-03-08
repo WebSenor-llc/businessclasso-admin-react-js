@@ -11,7 +11,7 @@ import { setPaymentMessageData, setShowPaymentMessageModal } from "app/store/pay
 
 const payment_methods = ["Cash", "Bank", "Pay by Partner"]
 
-function PaymentDialog({ t, show, setShow, data, watch }) {
+function PaymentDialog({ t, adv_id, show, setShow, data, watch }) {
   const { user } = useSelector((state) => state?.auth);
   const navigate = useNavigate();
   const { userConfig } = store.getState()
@@ -108,10 +108,20 @@ function PaymentDialog({ t, show, setShow, data, watch }) {
     }
   };
 
+  function handleCancel() {
+    if (adv_id) {
+      setLoading(false)
+      setShow(false)
+    } else {
+      store.dispatch(showMessage({ message: t("CANCELADMSG"), variant: "success" }))
+      navigate("/apps/advertisement/partner/list")
+    }
+  }
+
   return (
     <CommonActionModal
       open={show}
-      onClose={() => setShow(false)}
+      onClose={handleCancel}
       title={t("PAYMENT")}
       content={
         <div className="min-w-[50%]">
@@ -156,7 +166,7 @@ function PaymentDialog({ t, show, setShow, data, watch }) {
       }
       actions={
         <>
-          <Button autoFocus variant="contained" onClick={() => setShow(false)}>
+          <Button autoFocus variant="contained" onClick={handleCancel}>
             {t("CANCEL")}
           </Button>
           <Button

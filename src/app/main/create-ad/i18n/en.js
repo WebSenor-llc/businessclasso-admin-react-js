@@ -181,6 +181,7 @@ const locale = {
     LOCATIONS: "Locations",
     MULTIPLEVIEWTIME: "Multiple View Time",
     PAYMENTSUCCESS: "Payment successfully!",
+    CANCELADMSG: "Your ad has been gone to unpublished state.",
     
     ...TabTranslation.en,
     ...FormFieldTranslation.en,

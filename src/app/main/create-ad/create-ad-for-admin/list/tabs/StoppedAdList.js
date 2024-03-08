@@ -35,7 +35,7 @@ const cols = [
         id: "total_budget",
         align: "left",
         disablePadding: false,
-        label: "Prepaid Budget",
+        label: "Total Budget",
         sort: false,
         showInFilter: true,
     },

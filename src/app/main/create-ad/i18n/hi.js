@@ -180,6 +180,7 @@ const locale = {
     CREATEDON: "पर बनाया गया",
     LOCATIONS: "स्थान",
     MULTIPLEVIEWTIME: "एकाधिक दृश्य समय",
+    CANCELADMSG: "आपके विज्ञापन को अप्रकाशित स्थिति में भेज दिया गया है।",
 
     ...TabTranslation.hi,
     ...FormFieldTranslation.hi,

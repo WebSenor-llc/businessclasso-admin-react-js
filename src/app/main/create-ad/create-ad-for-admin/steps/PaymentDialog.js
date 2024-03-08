@@ -12,7 +12,7 @@ import { echo } from "src/app/services/pusher/pusher";
 import AppConfig from "src/utils/appConfig";
 import PaymentIcon from "./PaymentIcon";
 
-function PaymentDialog({ t, show, setShow, data, watch }) {
+function PaymentDialog({ t, adv_id, show, setShow, data, watch }) {
   const navigate = useNavigate();
   const { user } = useSelector((state) => state?.auth);
   const { userConfig } = store.getState()
@@ -183,10 +183,20 @@ function PaymentDialog({ t, show, setShow, data, watch }) {
     rzp1.open()
   }
 
+  function handleCancel() {
+    if (adv_id) {
+      setLoading(false)
+      setShow(false)
+    } else {
+      store.dispatch(showMessage({ message: t("CANCELADMSG"), variant: "success" }))
+      navigate("/apps/advertisement/admin/list")
+    }
+  }
+
   return (
     <CommonActionModal
       open={show}
-      handleClose={() => setShow(false)}
+      handleClose={handleCancel}
       title={t("PAYMENT")}
       content={
         <div className="min-w-[50%]">
@@ -249,7 +259,7 @@ function PaymentDialog({ t, show, setShow, data, watch }) {
       }
       actions={
         <>
-          <Button autoFocus variant="contained" onClick={() => setShow(false)}>
+          <Button autoFocus variant="contained" onClick={handleCancel}>
             {t("CANCEL")}
           </Button>
           <Button

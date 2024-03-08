@@ -37,7 +37,7 @@ const locale = {
     HIDEFILTERS: "Hide Filters",
     PLEASEWAIT: "Please wait...",
     DOWNLOADNOW: "Download Now!",
-    ADSPAUSEDMSG:"Ads has been paused now because budget is consumed.",
+    ADSPAUSEDMSG:"Ads has been stopped now because budget is consumed.",
     PREVIOUSPAGE: "Previous Page",
     NEXTPAGE: "Next Page",
     SENDNOTIFICATION: "Send Notification",

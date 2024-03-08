@@ -88,7 +88,7 @@ function ViewSellInvoice() {
                                     <TableHead>
                                         <TableRow>
                                             <TableCell>PRODUCT NAME</TableCell>
-                                            <TableCell align="center">ADDITIONAL PRODUCT INFORMATION</TableCell>
+                                            <TableCell align="center">ADDITIONAL INFO</TableCell>
                                             <TableCell align="center">HSN CODE</TableCell>
                                             <TableCell align="center">PRICE</TableCell>
                                             <TableCell align="center">QUANTITY</TableCell>

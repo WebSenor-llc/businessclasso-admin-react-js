@@ -2627,7 +2627,12 @@ function ListTable(props) {
                                             }
                                            
                                             if (col?.product_field) {
-                                              value = n?.[fields?.[0]]?.[0]?.product?.name
+                                              const productsLength = n?.[fields?.[0]]?.length
+                                              if (productsLength > 1) {
+                                                value = n?.[fields?.[0]]?.[0]?.product?.name + ` +${productsLength - 1} more`
+                                              } else {
+                                                value = n?.[fields?.[0]]?.[0]?.product?.name
+                                              }
                                             }
 
                                           } else if (fields?.length === 3) {
