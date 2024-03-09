@@ -5,9 +5,10 @@ import FusePageCarded from "@fuse/core/FusePageCarded"
 import { useNavigate, useLocation } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import { calculateExclusivePrice } from "src/utils/calculateGSTPrice"
-import { Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
+import { Button, Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
 import AppConfig from "src/utils/appConfig"
 import FuseLoading from "@fuse/core/FuseLoading"
+import apiService from "src/app/services/apiService/apiService"
 
 function ViewSellInvoice() {
     const navigate = useNavigate()
@@ -17,9 +18,11 @@ function ViewSellInvoice() {
     const { data, products } = location?.state || {}
     const [dueAmount, setDueAmount] = useState(0)
     const [totalAmount, setTotalAmount] = useState(0)
+    const [returnItems, setReturnItems] = useState([])
+    const currency = user?.data?.selected_store?.currency_data?.symbol
     const isSameState = data?.supply_state == user?.data?.selected_store?.state
 
-    useEffect(() => {
+    function calculateAmounts() {
         if (products?.length) {
             let total = 0
             products?.forEach(product => {
@@ -38,10 +41,42 @@ function ViewSellInvoice() {
             setDueAmount(due)
             setTotalAmount(total)
         }
+    }
+
+    function getReturnItems() {
+        setloading(true)
+        apiService.getSaleReturnItems(data?.id).then(res => {
+            if (res?.code == 200) {
+                const tempItems = []
+                res?.data?.forEach(item => {
+                    const pro = item?.product
+                    tempItems.push({
+                        name: pro?.name,
+                        hsn_code: pro?.hsn_code,
+                        short_name: pro?.short_name,
+                        qty: item?.qty,
+                        price: item?.per_product_price,
+                        tax: 0,
+                        tax_type: item?.tax_value || "inclusive",
+                        tax_value: item?.tax_value || 0
+                    })
+                })
+                setReturnItems(tempItems)
+            }
+        }).catch(error => console.log(error)).finally(() => setloading(false))
+    }
+
+    useEffect(() => {
+        getReturnItems()
+        calculateAmounts()
     }, [])
 
     function downloadInvoice() {
         window.open(AppConfig.apiUrl + 'sale-invoice/' + data?.id)
+    }
+
+    function downloadReturnInvoice() {
+        window.open(AppConfig.apiUrl + 'sale-return-invoice/' + data?.id)
     }
 
     function handlePrintInvoice() {
@@ -143,13 +178,13 @@ function ViewSellInvoice() {
                                                         </Typography>
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)}
+                                                        {currency} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)}
                                                     </TableCell>
                                                     <TableCell align="center">
                                                         {product?.total_qty}
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
+                                                        {currency} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                                     </TableCell>
                                                     {isSameState ? (
                                                         <React.Fragment>
@@ -167,10 +202,10 @@ function ViewSellInvoice() {
                                                     )}
                                                     <TableCell align="center">
                                                         <Typography>
-                                                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                                            {currency} {(parseFloat(subTotal))?.toFixed(2)}
                                                         </Typography>
                                                         <Typography className="mt-2 italic text-sm">
-                                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)} x {product?.total_qty} + {taxAmount?.toFixed(2) || 0})
+                                                            ({currency} {(parseFloat(product?.per_product_price))?.toFixed(2) || (parseFloat(product?.price))?.toFixed(2)} x {product?.total_qty} + {taxAmount?.toFixed(2) || 0})
                                                         </Typography>
                                                     </TableCell>
                                                 </TableRow>
@@ -181,10 +216,10 @@ function ViewSellInvoice() {
 
                                 <div className="grid md:grid-cols-2 mt-32 gap-20">
                                     <div>
-                                        <Typography className="font-medium" color="text.secondary">
+                                        <Typography className="font-medium">
                                             Payment Info.
                                         </Typography>
-                                        <Typography className="font-normal mt-5" color="text.secondary">
+                                        <Typography className="font-normal mt-5">
                                             {data?.payment_method}
                                         </Typography>
                                     </div>
@@ -195,7 +230,6 @@ function ViewSellInvoice() {
                                                 <TableCell>
                                                     <Typography
                                                         className="font-normal"
-                                                        color="text.secondary"
                                                     >
                                                         TOTAL AMOUNT
                                                     </Typography>
@@ -203,9 +237,8 @@ function ViewSellInvoice() {
                                                 <TableCell align="right">
                                                     <Typography
                                                         className="font-normal"
-                                                        color="text.secondary"
                                                     >
-                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(totalAmount))?.toFixed(2)}
+                                                        {currency}  {(parseFloat(totalAmount))?.toFixed(2)}
                                                     </Typography>
                                                 </TableCell>
                                             </TableRow>
@@ -213,7 +246,6 @@ function ViewSellInvoice() {
                                                 <TableCell>
                                                     <Typography
                                                         className="font-normal"
-                                                        color="text.secondary"
                                                     >
                                                         RECEIVED AMOUNT
                                                     </Typography>
@@ -221,9 +253,8 @@ function ViewSellInvoice() {
                                                 <TableCell align="right">
                                                     <Typography
                                                         className="font-normal"
-                                                        color="text.secondary"
                                                     >
-                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(data?.sale_paid))?.toFixed(2)}
+                                                        {currency}  {(parseFloat(data?.sale_paid))?.toFixed(2)}
                                                     </Typography>
                                                 </TableCell>
                                             </TableRow>
@@ -231,7 +262,6 @@ function ViewSellInvoice() {
                                                 <TableCell>
                                                     <Typography
                                                         className="font-normal"
-                                                        color="text.secondary"
                                                     >
                                                         DUE AMOUNT
                                                     </Typography>
@@ -239,15 +269,92 @@ function ViewSellInvoice() {
                                                 <TableCell align="right">
                                                     <Typography
                                                         className="font-normal"
-                                                        color="text.secondary"
                                                     >
-                                                        {user?.data?.selected_store?.currency_data?.symbol}  {(parseFloat(dueAmount))?.toFixed(2)}
+                                                        {currency}  {(parseFloat(dueAmount))?.toFixed(2)}
                                                     </Typography>
                                                 </TableCell>
                                             </TableRow>
                                         </TableBody>
                                     </Table>
                                 </div>
+
+                                {returnItems?.length > 0 && (
+                                    <div className="mt-28">
+                                        <div className="flex items-center gap-20">
+                                            <Typography className="text-lg font-medium">
+                                                RETURN ITEMS
+                                            </Typography>
+                                            <Button
+                                                size="small"
+                                                color="secondary"
+                                                variant="contained"
+                                                onClick={downloadReturnInvoice}
+                                            >
+                                                Donwload Invoice
+                                            </Button>
+                                        </div>
+
+                                        <Table className="simple mt-10">
+                                            <TableHead>
+                                                <TableRow>
+                                                    <TableCell>PRODUCT NAME</TableCell>
+                                                    <TableCell align="center">ADDITIONAL INFO</TableCell>
+                                                    <TableCell align="center">HSN CODE</TableCell>
+                                                    <TableCell align="center">PRICE</TableCell>
+                                                    <TableCell align="center">QUANTITY</TableCell>
+                                                    <TableCell align="center">TAX (%)</TableCell>
+                                                    <TableCell align="center">SUB TOTAL</TableCell>
+                                                </TableRow>
+                                            </TableHead>
+                                            <TableBody>
+                                                {returnItems?.map((product, index) => {
+                                                    const taxAmount = (product?.tax_value || 0) * product?.qty
+                                                    let subTotal = 0
+                                                    if (product?.tax_type == "inclusive") {
+                                                        const price = parseFloat(product?.price) + parseFloat(product?.tax_value || 0)
+                                                        subTotal = product?.qty * price
+                                                    } else {
+                                                        const price = calculateExclusivePrice((parseFloat(product?.price)), (parseFloat(product?.tax)))
+                                                        subTotal = product?.qty * price
+                                                    }
+
+                                                    return (
+                                                        <TableRow key={index}>
+                                                            <TableCell>
+                                                                <Typography variant="subtitle1">
+                                                                    {product?.name}
+                                                                </Typography>
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {product?.short_name || "--"}
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {product?.hsn_cone || "--"}
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {currency} {(parseFloat(product?.price))?.toFixed(2)}
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {product?.qty}
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {currency} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                <Typography>
+                                                                    {currency} {(parseFloat(subTotal))?.toFixed(2)}
+                                                                </Typography>
+                                                                <Typography className="mt-2 italic text-sm">
+                                                                    ({currency} {(parseFloat(product?.price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
+                                                                </Typography>
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    )
+                                                })}
+                                            </TableBody>
+                                        </Table>
+                                    </div>
+                                )}
                             </div>
                         </CardContent>
                     )}

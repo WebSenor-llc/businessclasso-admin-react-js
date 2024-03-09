@@ -3,7 +3,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button, TextField, } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,14 @@ const cols = [
         align: "left",
         disablePadding: false,
         label: "Invoice Number",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "product.name",
+        align: "left",
+        disablePadding: false,
+        label: "Product",
         sort: false,
         showInFilter: true,
     },
@@ -47,7 +55,6 @@ function SaleReturnList() {
     const { t } = useTranslation("manage-sale")
     const navigate = useNavigate()
     const { user } = store.getState()
-    const [loading, setLoading] = useState(false)
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [refreshTable, setRefreshTable] = useState(false)
@@ -58,21 +65,9 @@ function SaleReturnList() {
         setPermission(childData);
     };
 
-    function pageEditProps(rowData) {
-        // navigate("/apps/sale-return/form/" + rowData?.id);
-    }
-
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
-
-    const viewReturnItems = (rowData) => {
-        navigate('/apps/sale-return-items/' + rowData?.id)
-    }
-
-    const viewTransactionHistory = (rowData) => {
-        navigate('/apps/sale/transaction-history/' + rowData?.id)
-    }
 
     const handleSearchSaleReturn = (e) => {
         if (debounceTimeout) {
@@ -100,45 +95,29 @@ function SaleReturnList() {
                 />
             }
             content={
-                loading ? (
-                    <FuseLoading />
-                ) : (
-                    <div className="px-6">
-                        <div className="flex items-center gap-10 p-10 justify-center">
-                            <TextField
-                                label={t("SEARCHSELLRETURN")}
-                                type="text"
-                                variant="outlined"
-                                className="w-full"
-                                onChange={handleSearchSaleReturn}
-                            />
-                        </div>
-
-                        <ListTable
-                            propsFilter={true}
-                            isCheckbox={true}
-                            cols={cols}
-                            onGetTableData={onGetTableData}
-                            resource={"sale-return-list?store_id=" + user?.data?.selected_store?.id}
-                            advanceSearch={searchedValue}
-                            isRefresh={refreshTable}
-                            resetRefresh={setRefreshTable}
-                            actionLength={2}
-                            purchaseReturnAction={
-                                <React.Fragment>
-                                    <Button
-                                        size="small"
-                                        variant="contained"
-                                        color="secondary"
-                                        onGetProps={viewReturnItems}
-                                    >
-                                        {t("RETURNITEMS")}
-                                    </Button>
-                                </React.Fragment>
-                            }
+                <div className="px-6">
+                    <div className="flex items-center gap-10 p-10 justify-center">
+                        <TextField
+                            label={t("SEARCHSELLRETURN")}
+                            type="text"
+                            variant="outlined"
+                            className="w-full"
+                            onChange={handleSearchSaleReturn}
                         />
                     </div>
-                )
+
+                    <ListTable
+                        propsFilter={true}
+                        isCheckbox={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"sale-return-list?store_id=" + user?.data?.selected_store?.id}
+                        advanceSearch={searchedValue}
+                        isRefresh={refreshTable}
+                        resetRefresh={setRefreshTable}
+                        actionLength={2}
+                    />
+                </div>
             }
         />
     )

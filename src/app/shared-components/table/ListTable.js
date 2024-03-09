@@ -2358,13 +2358,6 @@ function ListTable(props) {
                                     selected={isSelected}
                                   >
 
-                                      <TableCell
-                                        className="w-40 text-center md:w-64"
-                                        padding="none"
-                                      >
-                                        {sr_no}
-                                      </TableCell>
-
                                     {isCheckbox &&
                                       (n.is_default ? (
                                         n.is_default === 0 ? (
@@ -2410,7 +2403,16 @@ function ListTable(props) {
                                           </TableCell>
                                         </React.Fragment>
                                       ))}
+
+                                      <TableCell
+                                        className="w-40 text-center md:w-64"
+                                        padding="none"
+                                      >
+                                        {sr_no}
+                                      </TableCell>
+
                                     {tableCols.map((col, key) => {
+                                      let productsLength = 0
                                       let name;
                                       let value = '';
                                       if (
@@ -2628,11 +2630,7 @@ function ListTable(props) {
                                            
                                             if (col?.product_field) {
                                               const productsLength = n?.[fields?.[0]]?.length
-                                              if (productsLength > 1) {
-                                                value = n?.[fields?.[0]]?.[0]?.product?.name + ` +${productsLength - 1} more`
-                                              } else {
-                                                value = n?.[fields?.[0]]?.[0]?.product?.name
-                                              }
+                                              value = n?.[fields?.[0]]?.[0]?.product?.name
                                             }
 
                                           } else if (fields?.length === 3) {
@@ -2749,10 +2747,14 @@ function ListTable(props) {
                                                                           scope="row"
                                                                         >
 
-                                                                          {value === '0' ||
-                                                                            value === 0
-                                                                            ? 0
-                                                                            : value}
+                                                                          <div>
+                                                                            {value}
+                                                                          </div>
+                                                                          {col?.product_field && productsLength > 1 && (
+                                                                            <div className="font-medium">
+                                                                              <span> +{productsLength - 1} more</span>
+                                                                            </div>
+                                                                          )}
                                                                         </TableCell>
                                                                       )}
                                                                     </React.Fragment>

@@ -335,6 +335,36 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  getPurchaseReturnItems = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('purchase-return-list?purchase_id=' + id).then(response => {
+        if(response.code ==200){
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response)
+        }
+      })
+    })
+  }
+
+  getSaleReturnItems = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get('sale-return-list?sale_id=' + id).then(response => {
+        if(response.code ==200){
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response)
+        }
+      })
+    })
+  }
+
   createLiability = (form) => {
     return new Promise((resolve, reject) => {
       http.post("liability", form).then((response) => {

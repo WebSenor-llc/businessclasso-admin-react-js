@@ -18,6 +18,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "product.name",
+        align: "left",
+        disablePadding: false,
+        label: "Product",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "total_amount",
         align: "left",
         disablePadding: false,
@@ -47,7 +55,6 @@ function PurchaseReturnList() {
     const { t } = useTranslation("purchase")
     const navigate = useNavigate()
     const { user } = store.getState()
-    const [loading, setLoading] = useState(false)
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [refreshTable, setRefreshTable] = useState(false)
@@ -61,14 +68,6 @@ function PurchaseReturnList() {
     const onGetTableData = (childData) => {
         setTableData(childData);
     };
-
-    const viewReturnItems = (rowData) => {
-        navigate('/apps/purchase-return-items/' + rowData?.id)
-    }
-
-    const viewTransactionHistory = (rowData) => {
-        navigate('/apps/purchase/transaction-history/' + rowData?.id)
-    }
 
     const handleSearchPurchaseReturn = (e) => {
         if (debounceTimeout) {
@@ -96,45 +95,29 @@ function PurchaseReturnList() {
                 />
             }
             content={
-                loading ? (
-                    <FuseLoading />
-                ) : (
-                    <div className="px-6">
-                        <div className="flex items-center gap-10 p-10 justify-center">
-                            <TextField
-                                label={t("SEARCHPURCHASERETURN")}
-                                type="text"
-                                variant="outlined"
-                                className="w-full"
-                                onChange={handleSearchPurchaseReturn}
-                            />
-                        </div>
-
-                        <ListTable
-                            propsFilter={true}
-                            isCheckbox={true}
-                            cols={cols}
-                            onGetTableData={onGetTableData}
-                            resource={"purchase-return-list?store_id=" + user?.data?.selected_store?.id}
-                            advanceSearch={searchedValue}
-                            isRefresh={refreshTable}
-                            resetRefresh={setRefreshTable}
-                            actionLength={2}
-                            purchaseReturnAction={
-                                <React.Fragment>
-                                    <Button
-                                        size="small"
-                                        color="secondary"
-                                        variant="contained"
-                                        onGetProps={viewReturnItems}
-                                    >
-                                        {t("RETURNITEMS")}
-                                    </Button>
-                                </React.Fragment>
-                            }
+                <div className="px-6">
+                    <div className="flex items-center gap-10 p-10 justify-center">
+                        <TextField
+                            label={t("SEARCHPURCHASERETURN")}
+                            type="text"
+                            variant="outlined"
+                            className="w-full"
+                            onChange={handleSearchPurchaseReturn}
                         />
                     </div>
-                )
+
+                    <ListTable
+                        propsFilter={true}
+                        isCheckbox={true}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"purchase-return-list?store_id=" + user?.data?.selected_store?.id}
+                        advanceSearch={searchedValue}
+                        isRefresh={refreshTable}
+                        resetRefresh={setRefreshTable}
+                        actionLength={2}
+                    />
+                </div>
             }
         />
     )

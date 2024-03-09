@@ -203,6 +203,7 @@ function SaleReturnForm() {
                                             className="w-full"
                                             format="DD-MM-YYYY"
                                             label={t("RETURNDATE")}
+                                            minDate={dayjs(saleData?.created_at)}
                                             onChange={date => handleChange("return_date", date)}
                                             slotProps={{
                                                 textField: {
