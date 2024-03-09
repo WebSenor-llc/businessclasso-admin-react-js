@@ -79,8 +79,8 @@ function UpdateBalance({ t, modal, item, setModal, getOpeningBalanceDetails }) {
                     {watch("new_balance") && (
                         <Typography className="text-sm font-medium">
                             {t("BALANCEAFTERUPDATE")} : {
-                                editType == 'incr' ? (Number(modal?.data?.balance) || 0) + (Number(watch("new_balance") || 0))
-                                    : (Number(modal?.data?.balance) || 0) - (Number(watch("new_balance") || 0))
+                                editType == 'incr' ? (Number(modal?.data?.balance) || 0) + (Number(watch("new_balance") || 0))?.toFixed(2)
+                                    : (Number(modal?.data?.balance) || 0) - (Number(watch("new_balance") || 0))?.toFixed(2)
                             }
                         </Typography>
                     )}
