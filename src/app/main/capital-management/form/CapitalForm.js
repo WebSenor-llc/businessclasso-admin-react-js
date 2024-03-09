@@ -22,6 +22,7 @@ function CapitalForm() {
     const { user } = store.getState()
     const [loading, setloading] = useState(false)
     const { handleSubmit, control, formState: { errors } } = useForm({
+        mode: 'onChange',
         resolver: yupResolver(schema),
         defaultValues,
     })

@@ -13,7 +13,7 @@ const schema = yup.object().shape({
     currentAmount: yup.string(),
     ledger_type: yup.string().required("Please select ledger type."),
     amount: yup.number().required("Please enter amount.").typeError("Please enter amount.")
-        .min(1, "Amount should not be less than 1."),
+        .positive("Amount must be positive."),
 })
 
 function SettleAssetsModal({ t, data, showModal, setShowModal, setIsRefresh }) {

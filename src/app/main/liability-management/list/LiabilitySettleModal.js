@@ -12,7 +12,7 @@ const schema = yup.object().shape({
     currentAmount: yup.string(),
     ledger_type: yup.string().required("Please select ledger type."),
     amount: yup.number().required("Please enter amount.").typeError("Please enter amount.")
-        .min(1, "Amount should not be less than 1.")
+        .positive("Amount must be positive.")
         .test("is-less-than-current", "Amount should not be greater than available amount.", function (value) {
             const currentAmount = this.parent.currentAmount;
             return value <= currentAmount;

@@ -15,7 +15,7 @@ export const AddExpensesSchema = yup.object().shape({
         label: yup.string().required("Income category is required."),
     }),
     amount: yup.number().typeError("Amount is required.").required("Amount is required.")
-        .min(1, "Amount must not be less than 1."),
+    .positive("Amount must be positive."),
 });
 
 const ledger_types = ["Cash", "Bank"]

@@ -13,7 +13,7 @@ export const AddExpensesHeadSchema = yup.object().shape({
     expense_name: yup.string().required("Expenses name is required."),
     expense_type: yup.string().required("Expenses type is required."),
     amount: yup.number().typeError("Amount is required.").required("Amount is required.")
-        .min(1, "Amount must not be less than 1."),
+        .positive("Amount must be positive."),
 });
 
 function ExpensesCategoryForm({ t, setExpanded, setRefreshTable, editData, setEditData, user }) {

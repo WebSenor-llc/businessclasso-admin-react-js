@@ -14,7 +14,7 @@ const schema = yup.object().shape({
     qty: yup.number().required("Quantity is required.").typeError("Quantity is required.")
         .min(1, "Qauntity cannot be less than 1"),
     price: yup.number().required("Selling price is required.").typeError("Selling price is required.")
-        .min(1, "Selling price should not be in negative."),
+        .positive("Selling price must be positive."),
     tax: yup.object().when("isGstRequired", {
         is: true,
         then: () => yup.object({
@@ -34,7 +34,7 @@ const schema = yup.object().shape({
             then: () => yup.number().nullable()
                 .transform((value, orignalValue) => (orignalValue === '' ? null : value))
                 .max(100, 'Cashback must not be greater than 100.'),
-        }).min(1, 'Cashback must not be negative')
+        }).positive('Cashback must be positive.')
         .test("fixCashbackAmount", "Cashback amount must not be greater than selling price.", function (value) {
             const selling_price = this.parent.price
             if (value !== null && selling_price !== null && value > selling_price) {

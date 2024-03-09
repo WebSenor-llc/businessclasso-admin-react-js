@@ -20,7 +20,7 @@ export const schema = yup.object().shape({
         label: yup.string().required("Please select ledger type.")
     }),
     amount: yup.number().required("Amount is required.").typeError("Amount is required.")
-        .min(1, "Amount should not less than 1.")
+        .positive("Amount must be positive.")
 })
 
 export const defaultValues = {

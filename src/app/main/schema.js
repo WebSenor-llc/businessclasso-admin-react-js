@@ -203,7 +203,8 @@ export const AssetsSchema = yup.object().shape({
   }),
   ledger_type: yup.string().required("Ledger type is required."),
   assets_name: yup.string().required("Assets name is required."),
-  amount: yup.string().required("Amount is required."),
+  amount: yup.number().required("Amount is required.")
+  .positive("Amount must be positive."),
   depreciation: yup.number().nullable()
     .transform((value, orignalValue) => (orignalValue === '' ? null : value))
     .min(0, "Depriciation can not be less than 1.")

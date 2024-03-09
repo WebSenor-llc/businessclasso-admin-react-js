@@ -80,7 +80,7 @@ export const productSchema = yup.object().shape({
     amount: yup.number()
         .required("Price is required.")
         .typeError("Price is required.")
-        .min(1, "Price can not less than 1.")
+        .positive("Price must be positive.")
         .test("amount", 'Price cannot be greater than Selling Price', function (value) {
             const sellingPrice = this.resolve(yup.ref("selling_price"))
             return !sellingPrice || value <= sellingPrice
