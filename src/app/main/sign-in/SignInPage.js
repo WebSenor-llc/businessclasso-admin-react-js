@@ -241,7 +241,7 @@ useEffect(()=>{
                             onMouseDown={handleMouseDownPassword}
                             edge="end"
                           >
-                            {showPassword ? <VisibilityOff className="text-20" /> : <Visibility className="text-20" />}
+                            {showPassword ? <Visibility className="text-20" /> : <VisibilityOff className="text-20" />}
                           </IconButton>
                         </InputAdornment>
                       )
