@@ -109,9 +109,10 @@ function SaleReturnForm() {
         _form.append("sale_id", id)
         _form.append("return_date", dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", saleData?.payment_status)
-        _form.append("overallreturn", form?.return_type?.id == 'Overall' ? 1 : 0)
         _form.append("invoice_no", saleData?.invoice_no)
         _form.append('store_id', user?.data?.selected_store?.id)
+        const is_overall = products.every(item => item?.quantity == item?.return_qty)
+        _form.append("overallreturn", is_overall ? 1 : 0)
         if (form?.remark) {
             _form.append('remark', data?.remark)
         }

@@ -65,8 +65,15 @@ function SaleAndSaleReturn({ t, user, data }) {
                     <TableBody>
                         {data?.saleitem?.map((product, index) => {
                             const taxAmount = (product?.tax_value || 0) * product?.qty
-                            const cgst = (product?.tax_value || 0) / 2
                             const igst = (product?.tax_value || 0)
+                            let sgst, cgst
+                            if (igst?.toFixed(2) % 2 != 0) {
+                                sgst = Math.ceil(igst / 2 * 100) / 100
+                                cgst = Math.floor(igst / 2 * 100) / 100
+                            } else {
+                                sgst = cgst = igst / 2
+                            }
+
                             let subTotal = 0
                             if (!product?.tax_type || product?.tax_type == "inclusive") {
                                 const price = parseFloat(product?.per_product_price) + (parseFloat(product?.tax_value) || 0)
@@ -100,15 +107,15 @@ function SaleAndSaleReturn({ t, user, data }) {
                                     {isSameState ? (
                                         <React.Fragment>
                                             <TableCell align="center">
-                                                {(parseFloat(cgst))?.toFixed(3) || 0}
+                                                {(parseFloat(sgst))?.toFixed(2) || 0}
                                             </TableCell>
                                             <TableCell align="center">
-                                                {(parseFloat(cgst))?.toFixed(3) || 0}
+                                                {(parseFloat(cgst))?.toFixed(2) || 0}
                                             </TableCell>
                                         </React.Fragment>
                                     ) : (
                                         <TableCell align="center">
-                                            {(parseFloat(igst))?.toFixed(3) || 0}
+                                            {(parseFloat(igst))?.toFixed(2) || 0}
                                         </TableCell>
                                     )}
                                     <TableCell>

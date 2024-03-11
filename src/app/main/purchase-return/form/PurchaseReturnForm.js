@@ -112,7 +112,8 @@ function PurchaseReturnForm() {
         _form.append('return_date', dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
         _form.append('store_id', user?.data?.selected_store?.id)
-        _form.append("overallreturn", form?.return_type?.id == 'Overall' ? 1 : 0)
+        const is_overall = products.every(item => item?.quantity == item?.return_qty)
+        _form.append("overallreturn", is_overall ? 1 : 0)
         if (form?.remark) {
             _form.append('remark', form?.remark)
         }

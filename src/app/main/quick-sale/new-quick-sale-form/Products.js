@@ -234,13 +234,21 @@ function Products({ t, user, setProducts, products, setValue, isSameState, isTax
                     <tbody>
                         {products?.map((product, index) => {
                             let igst = 0
+                            let sgst, cgst
+
                             if (product?.tax_type == 'inclusive') {
                                 const price = reverseCalculate(parseFloat(product?.price), product?.tax)
                                 igst = Number(product?.qty) * parseFloat(price) * parseFloat(product?.tax) / 100
                             } else {
                                 igst = Number(product?.qty) * parseFloat(product?.price) * (parseFloat(product?.tax) || 0) / 100
                             }
-                            const cgst = parseFloat(igst) / 2
+
+                            if (igst?.toFixed(2) % 2 != 0) {
+                                sgst = Math.ceil(igst / 2 * 100) / 100
+                                cgst = Math.floor(igst / 2 * 100) / 100
+                            } else {
+                                sgst = cgst = igst / 2
+                            }
 
                             return (
                                 <tr key={index}>
@@ -354,15 +362,15 @@ function Products({ t, user, setProducts, products, setValue, isSameState, isTax
                                             {isSameState ? (
                                                 <React.Fragment>
                                                     <td className="border" align="center">
-                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(3) || 0}</Typography>
+                                                        <Typography className="min-w-[100px]">{sgst?.toFixed(2) || 0}</Typography>
                                                     </td>
                                                     <td className="border" align="center">
-                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(3) || 0}</Typography>
+                                                        <Typography className="min-w-[100px]">{cgst?.toFixed(2) || 0}</Typography>
                                                     </td>
                                                 </React.Fragment>
                                             ) : (
                                                 <td className="border" align="center">
-                                                    <Typography className="min-w-[100px]">{igst?.toFixed(3) || 0}</Typography>
+                                                    <Typography className="min-w-[100px]">{igst?.toFixed(2) || 0}</Typography>
                                                 </td>
                                             )}
                                         </React.Fragment>
