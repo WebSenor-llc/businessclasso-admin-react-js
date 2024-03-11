@@ -68,18 +68,21 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
         let per_unit_selling_price = 0;
         let tax_value = 0
         let sell_tax_value = 0
+        let profit = 0
         if (taxType == 'exclusive') {
             per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : calculateExclusivePrice(parsedAmount * parsedQty, parsedTax)
             per_unit_purchase_price = isNaN(parsedAmount) ? 0 : calculateExclusivePrice(parsedAmount, parsedTax)
             per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : calculateExclusivePrice(parsedSellingPrice, parsedTax)
             tax_value = parsedAmount * parsedTax / 100
             sell_tax_value = parsedSellingPrice * parsedTax / 100
+            profit = parsedSellingPrice - parsedAmount
         } else {
             per_product_price = isNaN(parsedAmount) || isNaN(parsedQty) ? 0 : reverseCalculate(parsedAmount * parsedQty, parsedTax)
             per_unit_purchase_price = isNaN(parsedAmount) ? 0 : reverseCalculate(parsedAmount, parsedTax)
             per_unit_selling_price = isNaN(parsedSellingPrice) ? 0 : reverseCalculate(parsedSellingPrice, parsedTax)
             tax_value = per_unit_purchase_price * parsedTax / 100
             sell_tax_value = per_unit_selling_price * parsedTax / 100
+            profit = per_unit_selling_price - per_unit_purchase_price
         }
 
         setValue("tax_value", tax_value || 0)
@@ -87,7 +90,6 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
         setValue("per_product_price", (parseFloat(per_product_price))?.toFixed(2));
         setValue("per_unit_purchase_price", (parseFloat(per_unit_purchase_price))?.toFixed(2))
         setValue("per_unit_selling_price", (parseFloat(per_unit_selling_price))?.toFixed(2))
-        const profit = per_unit_selling_price - per_unit_purchase_price
         setValue("profit", (parseFloat(profit))?.toFixed(2))
     }
 
@@ -112,7 +114,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 }
             })
             setPrevValue("total", total)
-            setPrevValue("purchase_paid", total)
+            setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
             setPrevValue("products", updatedProducts)
             setProducts(updatedProducts)
             clearPrevErrors("products")
@@ -128,7 +130,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 }
             })
             setPrevValue("total", total)
-            setPrevValue("purchase_paid", total)
+            setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
             setPrevValue("products", temp)
             setProducts(temp)
             clearPrevErrors("products")

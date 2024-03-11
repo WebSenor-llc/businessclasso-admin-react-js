@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next"
 const return_types = [{ id: "Overall", label: "Overall" }, { id: "Partially", label: "Partially" }]
 
 function SaleReturnForm() {
-    const { t }= useTranslation("manage-sale")
+    const { t } = useTranslation("manage-sale")
     const { id } = useParams()
     const navigate = useNavigate()
     const { user } = store.getState()
@@ -61,7 +61,7 @@ function SaleReturnForm() {
                         total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)
                     }
                 })
-                if (productsArr?.length == 1 && productsArr?.[0]?.qty == 1) {
+                if (tempProducts?.length == 1 && tempProducts?.[0]?.quantity == 1) {
                     setForm({ ...form, return_type: { id: 'Overall', label: "Overall" } })
                 }
                 setProducts(tempProducts)
@@ -111,8 +111,12 @@ function SaleReturnForm() {
         _form.append("payment_status", saleData?.payment_status)
         _form.append("invoice_no", saleData?.invoice_no)
         _form.append('store_id', user?.data?.selected_store?.id)
-        const is_overall = products.every(item => item?.quantity == item?.return_qty)
-        _form.append("overallreturn", is_overall ? 1 : 0)
+        const is_overall = products?.every(item => item?.quantity == item?.return_qty)
+        if (saleData?.saleitem?.length == products?.length && is_overall) {
+            _form.append("overallreturn", 1)
+        } else {
+            _form.append("overallreturn", 0)
+        }
         if (form?.remark) {
             _form.append('remark', data?.remark)
         }

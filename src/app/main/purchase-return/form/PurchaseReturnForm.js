@@ -64,7 +64,7 @@ function PurchaseReturnForm() {
                 })
                 setProducts(tempProducts)
                 setPurchaseData(res?.data)
-                if (productsArr?.length == 1 && productsArr?.[0]?.qty == 1) {
+                if (tempProducts?.length == 1 && tempProducts?.[0]?.quantity == 1) {
                     setForm({ ...form, return_type: { id: "Overall", label: "Overall" } })
                 }
             }
@@ -113,7 +113,11 @@ function PurchaseReturnForm() {
         _form.append("payment_status", purchaseData?.payment_status)
         _form.append('store_id', user?.data?.selected_store?.id)
         const is_overall = products.every(item => item?.quantity == item?.return_qty)
-        _form.append("overallreturn", is_overall ? 1 : 0)
+        if (purchaseData?.purchaseitem?.length == products?.length && is_overall) {
+            _form.append("overallreturn", 1)
+        } else {
+            _form.append("overallreturn", 0)
+        }
         if (form?.remark) {
             _form.append('remark', form?.remark)
         }

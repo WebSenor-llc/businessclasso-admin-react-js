@@ -13,7 +13,7 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
             total += parseFloat(item?.amount) * item?.qty
         })
         setValue("total", total)
-        setValue("purchase_paid", total)
+        setValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
         setValue("products", updated)
         setProducts(updated)
     }
@@ -37,7 +37,7 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
             }
         })
         setValue("total", total)
-        setValue('purchase_paid', total)
+        setValue('purchase_paid', (parseFloat(total))?.toFixed(2) || 0)
         setProducts(updatedProducts)
         setValue("products", updatedProducts)
     }
