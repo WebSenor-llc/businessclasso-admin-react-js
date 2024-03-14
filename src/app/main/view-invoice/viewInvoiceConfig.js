@@ -2,6 +2,12 @@ import ViewQuickSellInvoice from "./QuickSellInvoice"
 import ThermalInvoice from "./ThermalInvoice"
 import ViewPurchaseInvoice from "./ViewPurchaseInvoice"
 import ViewSellInvoice from "./ViewSellInvoice"
+import i18n from "src/i18n"
+import en from "./i18n/en"
+import hi from "./i18n/hi"
+
+i18n.addResourceBundle("en", "invoice", en)
+i18n.addResourceBundle("hi", "invoice", hi)
 
 const ViewInvoiceConfig = {
     settings: {
@@ -33,7 +39,7 @@ const ViewInvoiceConfig = {
             path: "/apps/:invoice_type/print-invoice",
             kyc_need: true,
             element: <ThermalInvoice />
-        }
+        },
     ]
 }
 

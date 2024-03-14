@@ -9,8 +9,10 @@ import { Button, Card, CardContent, Typography, Table, TableHead, TableCell, Tab
 import AppConfig from "src/utils/appConfig"
 import FuseLoading from "@fuse/core/FuseLoading"
 import apiService from "src/app/services/apiService/apiService"
+import { useTranslation } from "react-i18next"
 
 function ViewPurchaseInvoice() {
+    const { t } = useTranslation("invoice")
     const navigate = useNavigate()
     const location = useLocation()
     const { user } = store.getState()
@@ -93,7 +95,7 @@ function ViewPurchaseInvoice() {
             }}
             header={
                 <CommonListHeader
-                    title={"Purchase Invoice"}
+                    title={t("PurchaseInvoice")}
                     navigateBack={() => {
                         navigate(-1)
                         setloading(true)
@@ -101,7 +103,7 @@ function ViewPurchaseInvoice() {
                     hideActionIcon
                     popupAction={downloadInvoice}
                     printInvoice={handlePrintInvoice}
-                    popupActionTitle={"Download Invoice"}
+                    popupActionTitle={t("DownloadInvoice")}
                 />
             }
             content={
@@ -111,7 +113,7 @@ function ViewPurchaseInvoice() {
                     ) : (
                         <CardContent className="p-20 print:p-0">
                             <Typography className="text-[18px] font-medium">
-                                Invoice No: #{data?.invoice_no}
+                                {t("InvoiceNo")}: #{data?.invoice_no}
                             </Typography>
                             <Typography className="mt-5" color="text.secondary">
                                 {dayjs(data?.created_at).format('DD-MM-YYYY HH:mm A')}
@@ -121,13 +123,13 @@ function ViewPurchaseInvoice() {
                                 <Table className="simple">
                                     <TableHead>
                                         <TableRow>
-                                            <TableCell>PRODUCT NAME</TableCell>
-                                            <TableCell align="center">ADDITIONAL INFO</TableCell>
-                                            <TableCell align="center">HSN CODE</TableCell>
-                                            <TableCell align="center">PRICE</TableCell>
-                                            <TableCell align="center">QUANTITY</TableCell>
-                                            <TableCell align="center">TAX (%)</TableCell>
-                                            <TableCell align="center">SUB TOTAL</TableCell>
+                                            <TableCell> {t("PRODUCTNAME")} </TableCell>
+                                            <TableCell align="center"> {t("ADDITIONALINFO")} </TableCell>
+                                            <TableCell align="center"> {t("HSNCODE")} </TableCell>
+                                            <TableCell align="center"> {t("PRICE")} </TableCell>
+                                            <TableCell align="center"> {t("QUANTITY")} </TableCell>
+                                            <TableCell align="center"> {t("TAX")} </TableCell>
+                                            <TableCell align="center"> {t("SUBTOTAL")} </TableCell>
                                         </TableRow>
                                     </TableHead>
 
@@ -186,7 +188,7 @@ function ViewPurchaseInvoice() {
                                 <div className="grid md:grid-cols-2 mt-32 gap-20">
                                     <div>
                                         <Typography className="font-medium">
-                                            Payment Info.
+                                            {t("PaymentInfo")}
                                         </Typography>
                                         <Typography className="font-normal mt-5">
                                             {data?.payment_method}
@@ -200,7 +202,7 @@ function ViewPurchaseInvoice() {
                                                     <Typography
                                                         className="font-normal"
                                                     >
-                                                        TOTAL AMOUNT
+                                                        {t("TOTALAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
@@ -216,7 +218,7 @@ function ViewPurchaseInvoice() {
                                                     <Typography
                                                         className="font-normal"
                                                     >
-                                                        RECEIVED AMOUNT
+                                                        {t("RECEIVEDAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
@@ -232,7 +234,7 @@ function ViewPurchaseInvoice() {
                                                     <Typography
                                                         className="font-normal"
                                                     >
-                                                        DUE AMOUNT
+                                                        {t("DUEAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
@@ -251,7 +253,7 @@ function ViewPurchaseInvoice() {
                                     <div className="mt-28">
                                         <div className="flex items-center gap-20">
                                             <Typography className="text-lg font-medium">
-                                                RETURN ITEMS
+                                                {t("RETURNITEMS")}
                                             </Typography>
                                             <Button
                                                 size="small"
@@ -259,20 +261,20 @@ function ViewPurchaseInvoice() {
                                                 variant="contained"
                                                 onClick={downloadReturnInvoice}
                                             >
-                                                Donwload Invoice
+                                                {t("DONWLOADINVOICE")}
                                             </Button>
                                         </div>
 
                                         <Table className="simple mt-10">
                                             <TableHead>
                                                 <TableRow>
-                                                    <TableCell>PRODUCT NAME</TableCell>
-                                                    <TableCell align="center">ADDITIONAL INFO</TableCell>
-                                                    <TableCell align="center">HSN CODE</TableCell>
-                                                    <TableCell align="center">PRICE</TableCell>
-                                                    <TableCell align="center">QUANTITY</TableCell>
-                                                    <TableCell align="center">TAX (%)</TableCell>
-                                                    <TableCell align="center">SUB TOTAL</TableCell>
+                                                    <TableCell> {t("PRODUCTNAME")} </TableCell>
+                                                    <TableCell align="center"> {t("ADDITIONALINFO")} </TableCell>
+                                                    <TableCell align="center"> {t("HSNCODE")} </TableCell>
+                                                    <TableCell align="center"> {t("PRICE")} </TableCell>
+                                                    <TableCell align="center"> {t("QUANTITY")} </TableCell>
+                                                    <TableCell align="center"> {t("TAX")} </TableCell>
+                                                    <TableCell align="center"> {t("SUBTOTAL")} </TableCell>
                                                 </TableRow>
                                             </TableHead>
                                             <TableBody>

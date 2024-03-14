@@ -9,6 +9,7 @@ import dayjs from "dayjs";
 import { calculateExclusivePrice } from "src/utils/calculateGSTPrice";
 import FuseLoading from "@fuse/core/FuseLoading";
 import { navbarToggle } from "app/store/fuse/navbarSlice";
+import { useTranslation } from "react-i18next";
 
 const Root = styled(FusePageSimple)(() => ({
     "& .FusePageSimple-header": {
@@ -20,6 +21,7 @@ const Root = styled(FusePageSimple)(() => ({
 }));
 
 function ThermalInvoice() {
+    const { t } = useTranslation("invoice")
     const navigate = useNavigate()
     const location = useLocation()
     const { user } = store.getState()
@@ -29,14 +31,17 @@ function ThermalInvoice() {
     const [dueAmount, setDueAmount] = useState(0)
     const [totalAmount, setTotalAmount] = useState(0)
     const [netPayableAmount, setNetPayableAmount] = useState(0)
-    const [taxAmounts, setTaxAmounts] = useState({ igst: 0, cgst: 0 })
-    const currency = user?.data?.selected_store?.currency_data?.symbol
-    const isSameState = data?.supply_state == user?.data?.selected_store?.state
+    const [taxAmounts, setTaxAmounts] = useState({ igst: 0, sgst: 0, cgst: 0 })
+    const selectedStore = user?.data?.selected_store
+    const currency = selectedStore?.currency_data?.symbol
+    const isSameState = data?.supply_state == selectedStore?.state
+    const address = localStorage.getItem("store_address") ? JSON.parse(localStorage.getItem("store_address")) : null
 
     useEffect(() => {
         if (products?.length) {
             let total = 0
             let igst = 0
+            let sgst, cgst
             const paidAmount = invoice_type == "purchase" ? data?.purchase_paid : data?.sale_paid
 
             products?.forEach(product => {
@@ -44,6 +49,14 @@ function ThermalInvoice() {
                 const priceKey = invoice_type == "purchase" ? product?.purchase_price : invoice_type == "quick-sell" ? product?.price : product?.per_product_price
 
                 igst += parseFloat(product?.tax_value || 0)
+
+                if (igst % 2 != 0) {
+                    sgst = Math.ceil(igst / 2 * 100) / 100
+                    cgst = Math.floor(igst / 2 * 100) / 100
+                } else {
+                    sgst = cgst = igst / 2
+                }
+
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
                     const price = parseFloat(priceKey) + parseFloat(product?.tax_value || 0)
@@ -56,8 +69,7 @@ function ThermalInvoice() {
                 }
             })
 
-            const cgst = igst / 2
-            setTaxAmounts({ igst: igst || 0, cgst: cgst || 0 })
+            setTaxAmounts({ igst: igst || 0, sgst: sgst, cgst: cgst || 0 })
             const due = parseFloat(total) - parseFloat(paidAmount)
             setNetPayableAmount(paidAmount)
             setDueAmount(due)
@@ -89,7 +101,7 @@ function ThermalInvoice() {
                             <Icon className="text-20">
                                 arrow_back
                             </Icon>
-                            <span className="mx-4">Go Back</span>
+                            <span className="mx-4"> {t("GOBACK")} </span>
                         </Typography>
                     </FuseAnimate>
                 </div>
@@ -100,8 +112,8 @@ function ThermalInvoice() {
                         <FuseLoading />
                     ) : (
                         <div id="print-invoice" className="w-[300px] h-[600px] shadow-md bg-white px-10 py-20">
-                            <Typography className="font-semibold text-center">
-                                ** BUSINESS CLASSO **
+                            <Typography className="font-semibold uppercase text-center">
+                                ** {selectedStore?.business_name} **
                             </Typography>
 
                             <Divider className="my-10" />
@@ -111,12 +123,12 @@ function ThermalInvoice() {
                             </Typography>
 
                             <Typography className="mt-5 text-sm font-medium">
-                                Invoice No: #{data?.invoice_no}
+                                {t("InvoiceNo")}: #{data?.invoice_no}
                             </Typography>
 
                             {data?.payment_method && (
                                 <Typography className="mt-5 text-sm font-medium">
-                                    Payment Info: {data?.payment_method}
+                                    {t("PaymentInfo")}: {data?.payment_method}
                                 </Typography>
                             )}
 
@@ -125,11 +137,11 @@ function ThermalInvoice() {
                                     <Typography className="font-medium mt-5 text-sm">Bill To:</Typography>
                                     {invoice_type == "quick-sell" ? (
                                         <Typography className="font-medium capitalize text-sm">
-                                            Name: {data?.customer?.name}
+                                            {t("Name")}: {data?.customer?.name}
                                         </Typography>
                                     ) : (
                                         <Typography className="font-medium capitalize text-sm">
-                                            Name: {data?.buyer?.name}
+                                            {t("Name")}: {data?.buyer?.name}
                                         </Typography>
                                     )}
                                 </React.Fragment>
@@ -142,22 +154,22 @@ function ThermalInvoice() {
                                     <tr>
                                         <td>
                                             <Typography className="text-sm font-medium">
-                                                Item
+                                                {t("Item")}
                                             </Typography>
                                         </td>
                                         <td align="center">
                                             <Typography className="text-sm font-medium">
-                                                Qty
+                                                {t("Qty")}
                                             </Typography>
                                         </td>
                                         <td align="center">
                                             <Typography className="text-sm font-medium">
-                                                Price
+                                                {t("Price")}
                                             </Typography>
                                         </td>
                                         <td align="center">
                                             <Typography className="text-sm font-medium">
-                                                Amt
+                                                {t("Amt")}
                                             </Typography>
                                         </td>
                                     </tr>
@@ -215,7 +227,7 @@ function ThermalInvoice() {
                                     <div className="grid gap-5">
                                         <div className="grid grid-cols-2 gap-10">
                                             <Typography className="text-sm font-medium">
-                                                Amount:
+                                                {t("Amount")}:
                                             </Typography>
                                             <Typography className="text-sm font-medium">
                                                 {currency} {(parseFloat(totalAmount))?.toFixed(2)}
@@ -228,15 +240,15 @@ function ThermalInvoice() {
                                                     <React.Fragment>
                                                         <div className="grid grid-cols-2 gap-10">
                                                             <Typography className="text-sm font-medium">
-                                                                CGST:
+                                                                {t("CGST")}:
                                                             </Typography>
                                                             <Typography className="text-sm font-medium">
-                                                                {currency} {(parseFloat(taxAmounts?.cgst || 0))?.toFixed(2)}
+                                                                {currency} {(parseFloat(taxAmounts?.sgst || 0))?.toFixed(2)}
                                                             </Typography>
                                                         </div>
                                                         <div className="grid grid-cols-2 gap-10">
                                                             <Typography className="text-sm font-medium">
-                                                                SGST:
+                                                                {t("SGST")}:
                                                             </Typography>
                                                             <Typography className="text-sm font-medium">
                                                                 {currency} {(parseFloat(taxAmounts?.cgst || 0))?.toFixed(2)}
@@ -246,7 +258,7 @@ function ThermalInvoice() {
                                                 ) : (
                                                     <div className="grid grid-cols-2 gap-10">
                                                         <Typography className="text-sm font-medium">
-                                                            IGST:
+                                                            {t("IGST")}:
                                                         </Typography>
                                                         <Typography className="text-sm font-medium">
                                                             {currency} {(parseFloat(taxAmounts?.igst || 0))?.toFixed(2)}
@@ -259,7 +271,7 @@ function ThermalInvoice() {
                                         {dueAmount > 0 && (
                                             <div className="grid grid-cols-2 gap-10">
                                                 <Typography className="text-sm font-medium">
-                                                    Due Amount:
+                                                    {t("DUEAMOUNT")}:
                                                 </Typography>
                                                 <Typography className="text-sm font-medium">
                                                     {currency} {(parseFloat(dueAmount))?.toFixed(2) || 0}
@@ -268,7 +280,7 @@ function ThermalInvoice() {
                                         )}
                                         <div className="grid grid-cols-2 gap-10">
                                             <Typography className="text-sm font-medium">
-                                                Net Payable:
+                                                {t("NetPayable")}:
                                             </Typography>
                                             <Typography className="text-sm font-medium">
                                                 {currency} {(parseFloat(netPayableAmount))?.toFixed(2) || 0}
@@ -284,10 +296,10 @@ function ThermalInvoice() {
                                         <Divider className="mt-20 mb-10" />
                                         <div className="text-center">
                                             <Typography className="text-sm font-medium">
-                                                Thank you for your order
+                                                {t("THANKYOUFORYOURORDER")}
                                             </Typography>
                                             <Typography className="text-sm font-medium">
-                                                Please Visit Again
+                                                {t("PleaseVisitAgain")}
                                             </Typography>
                                         </div>
                                         <Divider className="mt-10 mb-20" />
@@ -295,20 +307,25 @@ function ThermalInvoice() {
                                 )}
 
                                 <div className="text-center">
-                                    <Typography className="text-sm font-medium">
-                                        Shastri Circle, Udaipur, Rajasthan,
+                                    {(address?.ward_no || address?.tehsil || address?.area || address?.city || address?.state) && (
+                                        <Typography className="text-sm font-medium">
+                                            {address?.ward_no && <span> {address?.ward_no} </span>}
+                                            {address?.tehsil && <span> {address?.tehsil} </span>}
+                                            {address?.area && <span> {address?.area} </span>}
+                                            {address?.city && <span className="ml-2"> {address?.city} </span>}
+                                            {address?.state && <span className="ml-2"> {address?.state} </span>}
+                                        </Typography>
+                                    )}
+                                    {address?.pincode && (
+                                        <Typography className="mt-5 text-sm font-medium">
+                                            {address?.pincode}
+                                        </Typography>
+                                    )}
+                                    <Typography className="mt-5 text-sm font-medium">
+                                        {t("Phone")}: +91 {selectedStore?.is_default == 1 ? selectedStore?.business_mobile : selectedStore?.user?.mobile}
                                     </Typography>
                                     <Typography className="mt-5 text-sm font-medium">
-                                        313001
-                                    </Typography>
-                                    <Typography className="mt-5 text-sm font-medium">
-                                        Phone: 3485903534
-                                    </Typography>
-                                    <Typography className="mt-5 text-sm font-medium">
-                                        Email: businessclasso@gmail.com
-                                    </Typography>
-                                    <Typography className="mt-5 text-sm font-medium">
-                                        Website: www.businessclasso.com
+                                        {t("Email")}: {selectedStore?.user?.email}
                                     </Typography>
                                 </div>
                             </div>

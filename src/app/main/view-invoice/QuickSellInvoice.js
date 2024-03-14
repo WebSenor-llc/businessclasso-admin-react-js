@@ -8,8 +8,10 @@ import { calculateExclusivePrice } from "src/utils/calculateGSTPrice"
 import { Card, CardContent, Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
 import AppConfig from "src/utils/appConfig"
 import FuseLoading from "@fuse/core/FuseLoading"
+import { useTranslation } from "react-i18next"
 
 function ViewQuickSellInvoice() {
+    const { t } = useTranslation("invoice")
     const navigate = useNavigate()
     const location = useLocation()
     const { user } = store.getState()
@@ -59,7 +61,7 @@ function ViewQuickSellInvoice() {
             }}
             header={
                 <CommonListHeader
-                    title={"Sell Invoice"}
+                    title={t("SellInvoice")}
                     navigateBack={() => {
                         navigate(-1)
                         setloading(true)
@@ -67,7 +69,7 @@ function ViewQuickSellInvoice() {
                     hideActionIcon
                     popupAction={downloadInvoice}
                     printInvoice={handlePrintInvoice}
-                    popupActionTitle={"Download Invoice"}
+                    popupActionTitle={t("DownloadInvoice")}
                 />
             }
             content={
@@ -77,7 +79,7 @@ function ViewQuickSellInvoice() {
                     ) : (
                         <CardContent className="p-20 print:p-0">
                             <Typography className="text-[18px] font-medium">
-                                Invoice No: #{data?.invoice_no}
+                                {t("InvoiceNo")}: #{data?.invoice_no}
                             </Typography>
                             <Typography className="mt-5" color="text.secondary">
                                 {dayjs(data?.created_at).format('DD-MM-YYYY HH:mm A')}
@@ -87,25 +89,25 @@ function ViewQuickSellInvoice() {
                                 <Table className="simple">
                                     <TableHead>
                                         <TableRow>
-                                            <TableCell>PRODUCT NAME</TableCell>
-                                            <TableCell align="center">PRICE</TableCell>
-                                            <TableCell align="center">QUANTITY</TableCell>
-                                            <TableCell align="center">TAX (%)</TableCell>
+                                            <TableCell> {t("PRODUCTNAME")} </TableCell>
+                                            <TableCell align="center"> {t("PRICE")} </TableCell>
+                                            <TableCell align="center"> {t("QUANTITY")} </TableCell>
+                                            <TableCell align="center"> {t("TAX")} </TableCell>
                                             {isSameState ? (
                                                 <React.Fragment>
                                                     <TableCell align="center">
-                                                        CGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                        {t("CGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                                     </TableCell>
                                                     <TableCell align="center">
-                                                        SGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                        {t("SGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                                     </TableCell>
                                                 </React.Fragment>
                                             ) : (
                                                 <TableCell align="center">
-                                                    IGST {user?.data?.selected_store?.currency_data?.symbol}
+                                                    {t("IGST")} {user?.data?.selected_store?.currency_data?.symbol}
                                                 </TableCell>
                                             )}
-                                            <TableCell align="center">SUB TOTAL</TableCell>
+                                            <TableCell align="center"> {t("SUBTOTAL")} </TableCell>
                                         </TableRow>
                                     </TableHead>
 
@@ -113,15 +115,13 @@ function ViewQuickSellInvoice() {
                                         {products?.map((product, index) => {
                                             const taxAmount = (product?.tax_value || 0) * product?.qty
                                             const igst = (product?.tax_value || 0)
-                                            let sgst, cgst
-
-                                            if (igst?.toFixed(2) % 2 != 0) {
+                                            let sgst, cgst;
+                                            if (igst % 2 != 0) {
                                                 sgst = Math.ceil(igst / 2 * 100) / 100
                                                 cgst = Math.floor(igst / 2 * 100) / 100
                                             } else {
-                                                sgst = cgst = igst / 2
+                                                sgst = cgst = igst / 2;
                                             }
-
                                             let subTotal = 0
                                             if (product?.tax_type == 'exclusive') {
                                                 const price = calculateExclusivePrice(parseFloat(product?.price), product?.tax)
@@ -178,7 +178,7 @@ function ViewQuickSellInvoice() {
                                 <div className="grid md:grid-cols-2 mt-32 gap-20">
                                     <div>
                                         <Typography className="font-medium" color="text.secondary">
-                                            Payment Info.
+                                            {t("PaymentInfo")}
                                         </Typography>
                                         <Typography className="font-normal mt-5" color="text.secondary">
                                             {data?.payment_method}
@@ -193,7 +193,7 @@ function ViewQuickSellInvoice() {
                                                         className="font-normal"
                                                         color="text.secondary"
                                                     >
-                                                        TOTAL AMOUNT
+                                                        {t("TOTALAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
@@ -211,7 +211,7 @@ function ViewQuickSellInvoice() {
                                                         className="font-normal"
                                                         color="text.secondary"
                                                     >
-                                                        RECEIVED AMOUNT
+                                                        {t("RECEIVEDAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
@@ -229,7 +229,7 @@ function ViewQuickSellInvoice() {
                                                         className="font-normal"
                                                         color="text.secondary"
                                                     >
-                                                        DUE AMOUNT
+                                                        {t("DUEAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
