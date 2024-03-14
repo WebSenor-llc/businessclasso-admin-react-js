@@ -3,6 +3,7 @@ import FusePageCarded from '@fuse/core/FusePageCarded'
 import { Create } from '@mui/icons-material'
 import ListTable from 'app/shared-components/table/ListTable'
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader'
 
@@ -42,12 +43,13 @@ const cols = [
 ];
 
 function RatingReviewList() {
+    const { t } = useTranslation("report-review")
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [openStatusModal, setOpenStatusModal] = useState(false);
     const [loading, setLoading] = useState(false);
     const [modalData, setModalData] = useState(null);
-    const navigate=useNavigate();
+    const navigate = useNavigate();
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -63,43 +65,39 @@ function RatingReviewList() {
     };
 
     return (
-        <React.Fragment>
-            <FusePageCarded
-                classes={{
-                    content: "flex",
-                    contentCard: "overflow-hidden",
-                    header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
-                }}
-                header={
-                    <React.Fragment>
-                        <CommonListHeader title={"Review Report"}  navigateBack={() => { navigate(-1) }}/>
-                    </React.Fragment>
-                }
-                content={
-                    loading ? (
-                        <FuseLoading />
-                    ) : (
-                        <div className="px-6">
-                            <ListTable
-                                propsFilter={true}
-                                isCheckbox={false}
-                                cols={cols}
-                                onGetTableData={onGetTableData}
-                                resource={"hide-review-request"}
-                                editRoleAction={
-                                    <Create
-                                        id="edit"
-                                        className="cursor-pointer text-gray-800"
-                                        onGetProps={pageEditProps}
-                                    />
-                                }
-                                actionLength={2}
-                            />
-                        </div>
-                    )
-                }
-            />
-        </React.Fragment>
+        <FusePageCarded
+            classes={{
+                content: "flex",
+                contentCard: "overflow-hidden",
+                header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+            }}
+            header={
+                <CommonListHeader title={t("ReviewReport")} navigateBack={() => { navigate(-1) }} />
+            }
+            content={
+                loading ? (
+                    <FuseLoading />
+                ) : (
+                    <div className="px-6">
+                        <ListTable
+                            propsFilter={true}
+                            isCheckbox={false}
+                            cols={cols}
+                            onGetTableData={onGetTableData}
+                            resource={"hide-review-request"}
+                            editRoleAction={
+                                <Create
+                                    id="edit"
+                                    className="cursor-pointer text-gray-800"
+                                    onGetProps={pageEditProps}
+                                />
+                            }
+                            actionLength={2}
+                        />
+                    </div>
+                )
+            }
+        />
     )
 }
 

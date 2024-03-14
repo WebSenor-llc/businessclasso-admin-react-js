@@ -34,6 +34,9 @@ const TabTranslation = {
         KYCDETAILS: 'KYC Details',
         COMPLETED: "Completed",
         SUBMITTED: "Submitted",
+        REQUESTEDADSDESIGN: "Request Ad Design",
+        PRINTINGREQUEST: "Printing Request",
+        SUPPORT: "Support",
     },
 
     hi: {
@@ -70,6 +73,9 @@ const TabTranslation = {
         KYCDETAILS: "KYC विवरण",
         COMPLETED: "पूर्ण",
         SUBMITTED: "प्रस्तुत",
+        REQUESTEDADSDESIGN: "विज्ञापन डिज़ाइन का अनुरोध",
+        PRINTINGREQUEST: "प्रिंटिंग अनुरोध",
+        SUPPORT: "समर्थन",
     }
 }
 
