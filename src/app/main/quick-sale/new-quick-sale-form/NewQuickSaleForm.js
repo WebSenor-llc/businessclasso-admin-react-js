@@ -264,9 +264,9 @@ function NewQuickSaleForm() {
         if (data?.state?.label) {
             _payload.append("state", data?.state?.label)
         }
-        if (data?.payable_amount == data?.sale_total) {
+        if (Number(data?.payable_amount) == Number(data?.sale_total)) {
             _payload.append("payment_status", "Paid")
-        } else if (!data?.payable_amount) {
+        } else if (!Number(data?.payable_amount)) {
             _payload.append("payment_status", "Unpaid")
         } else {
             _payload.append("payment_status", "Partially")

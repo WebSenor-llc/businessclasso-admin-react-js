@@ -203,9 +203,9 @@ function PurchaseForm() {
         if (data?.invoice_no) {
             _payload.append('invoice_no', data?.invoice_no)
         }
-        if (data?.purchase_paid == data?.total) {
+        if (Number(data?.purchase_paid) == Number(data?.total)) {
             _payload.append('payment_status', "Paid")
-        } else if (!data?.purchase_paid) {
+        } else if (!Number(data?.purchase_paid)) {
             _payload.append('payment_status', "Unpaid")
         } else {
             _payload.append('payment_status', "Partially")

@@ -244,9 +244,9 @@ function AccountingSell() {
         if (selectedPayment == 'Credit') {
             _payload.append('cheque_date', dayjs(data?.due_date).format('YYYY-MM-DD'))
         }
-        if (data?.payable_amount == total) {
+        if (Number(data?.payable_amount) == Number(total)) {
             _payload.append('payment_status', "Paid")
-        } else if (!data?.payable_amount) {
+        } else if (!Number(data?.payable_amount)) {
             _payload.append('payment_status', "Unpaid")
         } else {
             _payload.append('payment_status', "Partially")
@@ -311,9 +311,9 @@ function AccountingSell() {
                 _payload.append(`product[${index}][quotation_product_id]`, item?.quotation_product_id)
             }
         })
-        if (data?.payable_amount == data?.total) {
+        if (Number(data?.payable_amount) == Number(data?.total)) {
             _payload.append('payment_status', "Paid")
-        } else if (!data?.payable_amount) {
+        } else if (!Number(data?.payable_amount)) {
             _payload.append('payment_status', "Unpaid")
         } else {
             _payload.append('payment_status', "Partially")

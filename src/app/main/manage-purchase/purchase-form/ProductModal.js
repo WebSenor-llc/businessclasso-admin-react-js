@@ -114,7 +114,9 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 }
             })
             setPrevValue("total", total)
-            setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
+            if (!purchase_id) {
+                setPrevValue("purchase_paid", (parseFloat(total)?.toFixed(2)) || 0)
+            }
             setPrevValue("products", updatedProducts)
             setProducts(updatedProducts)
             clearPrevErrors("products")
@@ -130,7 +132,9 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 }
             })
             setPrevValue("total", total)
-            setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
+            if (!purchase_id) {
+                setPrevValue("purchase_paid", (parseFloat(total)?.toFixed(2)) || 0)
+            }
             setPrevValue("products", temp)
             setProducts(temp)
             clearPrevErrors("products")
