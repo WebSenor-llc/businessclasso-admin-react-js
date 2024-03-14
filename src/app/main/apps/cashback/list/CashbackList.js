@@ -94,7 +94,7 @@ function CashbackList() {
       header={
         <>
           <CommonListHeader
-            title={t("CASHBACK")}
+            title={t("CASHBACKREPORT")}
             navigateBack={() => { navigate(-1) }}
             downloadExcel={true}
             cols={["user.name", "sale.store.business_name", "remark", "amount", "status", "created_at"]}

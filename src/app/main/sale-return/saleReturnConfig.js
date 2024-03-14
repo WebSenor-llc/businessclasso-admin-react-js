@@ -6,7 +6,7 @@ import en from "../vendor-to-vendor-sale/i18n/en"
 import hi from "../vendor-to-vendor-sale/i18n/hi"
 
 i18n.addResourceBundle("en", "manage-sale", en)
-i18n.addResourceBundle("hi", "manage-sale", hi)
+i18n.addResourceBundle("tr", "manage-sale", hi)
 
 const SaleReturnConfig = {
     settings: {

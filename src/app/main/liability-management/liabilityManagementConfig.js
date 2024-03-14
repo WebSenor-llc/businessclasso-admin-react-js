@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "liability", en)
-i18n.addResourceBundle("hi", "liability", hi)
+i18n.addResourceBundle("tr", "liability", hi)
 
 const LiabilityManagementConfig = {
     settings: {

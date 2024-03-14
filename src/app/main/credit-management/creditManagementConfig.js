@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "credit-management", en)
-i18n.addResourceBundle("hi", "credit-management", hi)
+i18n.addResourceBundle("tr", "credit-management", hi)
 
 const CreditManagementConfig = {
     settings: {

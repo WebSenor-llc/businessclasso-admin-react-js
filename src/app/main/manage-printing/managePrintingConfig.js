@@ -18,7 +18,7 @@ import i18next from 'i18next';
 import { authRoles } from "src/app/auth"
 
 i18next.addResourceBundle('en', 'manage-printing', en);
-i18next.addResourceBundle('hi', 'manage-printing', hi);
+i18next.addResourceBundle('tr', 'manage-printing', hi);
 
 const ManagePrintingConfig = {
     settings: {

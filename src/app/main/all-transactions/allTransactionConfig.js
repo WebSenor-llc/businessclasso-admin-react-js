@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "all-transaction", en)
-i18n.addResourceBundle("hi", "all-transaction", hi)
+i18n.addResourceBundle("tr", "all-transaction", hi)
 
 const AllTransactionConfig = {
     settings: {

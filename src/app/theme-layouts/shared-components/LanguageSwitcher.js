@@ -39,7 +39,7 @@ function LanguageSwitcher(props) {
         />
 
         <Typography className="mx-4 font-semibold uppercase" color="text.secondary">
-          {currentLanguage.id === 'tr' ? 'Hin' : currentLanguage.id}
+          {currentLanguage.id === 'tr' ? 'hi' : currentLanguage.id}
         </Typography>
       </div>
 

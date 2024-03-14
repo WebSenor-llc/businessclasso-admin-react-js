@@ -7,7 +7,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "invoice", en)
-i18n.addResourceBundle("hi", "invoice", hi)
+i18n.addResourceBundle("tr", "invoice", hi)
 
 const ViewInvoiceConfig = {
     settings: {

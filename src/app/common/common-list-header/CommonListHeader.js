@@ -18,7 +18,7 @@ import en from "../i18n/en"
 import hi from "../i18n/hi"
 
 i18n.addResourceBundle("en", "common", en)
-i18n.addResourceBundle("hi", "common", hi)
+i18n.addResourceBundle("tr", "common", hi)
 
 function CommonListHeader(props) {
   const { t } = useTranslation("common")

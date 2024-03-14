@@ -4,7 +4,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "manage-expense", en)
-i18n.addResourceBundle("hi", "manage-expense", hi)
+i18n.addResourceBundle("tr", "manage-expense", hi)
 
 const ManageExpensesConfig = {
   settings: {

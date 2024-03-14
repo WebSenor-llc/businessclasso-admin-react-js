@@ -7,7 +7,7 @@ import CMSList from './CMSList';
 import CMSForm from './CMSForm';
 
 i18next.addResourceBundle('en', 'cms', en);
-i18next.addResourceBundle('hi', 'cms', hi);
+i18next.addResourceBundle('tr', 'cms', hi);
 
 const CMSConfig = {
   settings: {

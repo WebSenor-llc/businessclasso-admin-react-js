@@ -5,7 +5,7 @@ import hi from "./i18n/hi"
 import i18next from "i18next"
 
 i18next.addResourceBundle("en", "wallet", en)
-i18next.addResourceBundle("hi", "wallet", hi)
+i18next.addResourceBundle("tr", "wallet", hi)
 
 const WalletConfig = {
     settings: {

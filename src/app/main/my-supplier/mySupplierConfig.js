@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "supplier", en)
-i18n.addResourceBundle("hi", "supplier", hi)
+i18n.addResourceBundle("tr", "supplier", hi)
 
 const MySupplierConfig = {
   setting: {

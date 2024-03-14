@@ -11,7 +11,7 @@ import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
 
 i18next.addResourceBundle('en', 'meta-category', en);
-i18next.addResourceBundle('hi', 'meta-category', hi);
+i18next.addResourceBundle('tr', 'meta-category', hi);
 
 const MetaCategoryConfig = {
     settings: {

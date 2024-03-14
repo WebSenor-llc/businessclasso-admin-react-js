@@ -7,7 +7,7 @@ import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
 
 i18next.addResourceBundle('en', 'manage-commission', en);
-i18next.addResourceBundle('hi', 'manage-commission', hi);
+i18next.addResourceBundle('tr', 'manage-commission', hi);
 
 const ManageCommissionConfig = {
   settings: {

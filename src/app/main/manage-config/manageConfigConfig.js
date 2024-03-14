@@ -5,7 +5,7 @@ import hi from "./i18n/hi"
 import { authRoles } from "src/app/auth"
 
 i18next.addResourceBundle('en', 'manageconfig', en)
-i18next.addResourceBundle('hi', 'manageconfig', hi)
+i18next.addResourceBundle('tr', 'manageconfig', hi)
 
 const ManageConfigConfig = {
     settings: {

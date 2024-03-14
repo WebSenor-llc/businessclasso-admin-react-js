@@ -6,7 +6,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "financial", en)
-i18n.addResourceBundle("hi", "financial", hi)
+i18n.addResourceBundle("tr", "financial", hi)
 
 const FinancialStatementConfig = {
     settings: {

@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "my-assets", en)
-i18n.addResourceBundle("hi", "my-assets", hi)
+i18n.addResourceBundle("tr", "my-assets", hi)
 
 const MyAssetsConfig = {
   settings: {

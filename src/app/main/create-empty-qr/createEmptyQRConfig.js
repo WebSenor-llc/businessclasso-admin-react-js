@@ -7,7 +7,7 @@ import { authRoles } from "src/app/auth";
 import AssignedQRList from "./list/AssignedQRList";
 
 i18next.addResourceBundle('en', 'empty-qr', en);
-i18next.addResourceBundle('hi', 'empty-qr', hi);
+i18next.addResourceBundle('tr', 'empty-qr', hi);
 
 const CreateEmptyQRConfig = {
     settings: {

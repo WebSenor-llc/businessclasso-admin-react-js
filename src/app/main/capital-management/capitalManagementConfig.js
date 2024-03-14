@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "capital", en)
-i18n.addResourceBundle("hi", "capital", hi)
+i18n.addResourceBundle("tr", "capital", hi)
 
 const CapitalManagementConfig = {
     settings: {

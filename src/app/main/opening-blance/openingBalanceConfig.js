@@ -5,7 +5,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "opening-balance", en)
-i18n.addResourceBundle("hi", "opening-balance", hi)
+i18n.addResourceBundle("tr", "opening-balance", hi)
 
 const OpeningBalanceConfing = {
     settings: {

@@ -6,7 +6,7 @@ import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
 
 i18next.addResourceBundle('en', 'requested-ad-design', en);
-i18next.addResourceBundle('hi', 'requested-ad-design', hi);
+i18next.addResourceBundle('tr', 'requested-ad-design', hi);
 
 const RequestedAdDesignConfig = {
     settings: {

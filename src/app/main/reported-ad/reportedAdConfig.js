@@ -5,7 +5,7 @@ import en from "../create-ad/i18n/en"
 import hi from "../create-ad/i18n/hi"
 
 i18next.addResourceBundle('en', 'created-adv', en);
-i18next.addResourceBundle('hi', 'created-adv', hi);
+i18next.addResourceBundle('tr', 'created-adv', hi);
 
 const ReportedAdConfig = {
   settings: {

@@ -16,7 +16,7 @@ import hi from "./i18n/hi"
 import { useTranslation } from "react-i18next";
 
 i18n.addResourceBundle("en", "accounting-dashboard", en)
-i18n.addResourceBundle("hi", "accounting-dashboard", hi)
+i18n.addResourceBundle("tr", "accounting-dashboard", hi)
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
   "& .FusePageSimple-header": {

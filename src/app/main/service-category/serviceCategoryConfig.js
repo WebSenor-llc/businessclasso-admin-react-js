@@ -5,7 +5,7 @@ import en from "../services/i18n/en"
 import hi from "../services/i18n/hi"
 
 i18n.addResourceBundle("en", "manage-services", en)
-i18n.addResourceBundle("hi", "manage-services", hi)
+i18n.addResourceBundle("tr", "manage-services", hi)
 
 const ServiceCategoryConfig = {
     settings: {

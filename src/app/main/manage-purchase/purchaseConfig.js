@@ -6,7 +6,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "purchase", en)
-i18n.addResourceBundle("hi", "purchase", hi)
+i18n.addResourceBundle("tr", "purchase", hi)
 
 const PurchaseConfig = {
   settings: {

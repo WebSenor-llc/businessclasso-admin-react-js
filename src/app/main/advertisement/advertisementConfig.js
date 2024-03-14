@@ -1,13 +1,13 @@
 import AdvertisementAnalytics from "./analytics/AdvAnalytics";
 import AdvertisementDashboard from "./dashboard/AdvertisementDashboard";
 import AdvertisementList from "./list/AdvertisementList";
+import i18n from "src/i18n";
 import en from '../create-ad/i18n/en';
 import hi from "../create-ad/i18n/hi"
-import i18next from 'i18next';
 import { authRoles } from "src/app/auth";
 
-i18next.addResourceBundle('en', 'create-adv', en);
-i18next.addResourceBundle('hi', 'create-adv', hi);
+i18n.addResourceBundle('en', 'create-adv', en);
+i18n.addResourceBundle('tr', 'create-adv', hi);
 
 const AdvertisementConfig = {
   settings: {

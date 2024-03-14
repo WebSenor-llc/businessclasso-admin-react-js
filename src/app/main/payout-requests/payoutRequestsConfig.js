@@ -4,7 +4,7 @@ import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18next.addResourceBundle("en", "payout", en)
-i18next.addResourceBundle("hi", "payout", hi)
+i18next.addResourceBundle("tr", "payout", hi)
 
 const PayoutRequestsConfig = {
     settings: {

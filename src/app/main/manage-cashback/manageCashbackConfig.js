@@ -7,7 +7,7 @@ import hi from './i18n/hi';
 import i18next from 'i18next';
 
 i18next.addResourceBundle('en', 'manage-cashback', en);
-i18next.addResourceBundle('hi', 'manage-cashback', hi);
+i18next.addResourceBundle('tr', 'manage-cashback', hi);
 
 const ManageCashbackConfig = {
     settings: {

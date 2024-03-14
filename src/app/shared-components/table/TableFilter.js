@@ -11,7 +11,7 @@ import hi from "../../common/i18n/hi"
 import { useTranslation } from 'react-i18next';
 
 i18n.addResourceBundle("en", "common", en)
-i18n.addResourceBundle("hi", "common", hi)
+i18n.addResourceBundle("tr", "common", hi)
 
 function TableFilter(props) {
   const { t } = useTranslation("common")
