@@ -38,12 +38,14 @@ function BalanceSheet() {
         }
         apiService.getBalanceSheet(user?.data?.selected_store?.id, query).then(res => {
             if (res?.code == 200) {
-                const net_loss = res?.data?.[0]?.sub?.find(item => item?.title == 'Net Loss')
-                const net_profit = res?.data?.[1]?.sub?.find(item => item?.title == 'Net Profit')
-                setRupeesInWords(net_loss?.amount || net_profit?.amount)
+                const assetsArr = res?.data?.find(item => item?.title == "ASSETS")
+                const liabArr = res?.data?.find(item => item?.title == "EQUITY AND LIABILITIES")
+                const net_loss = assetsArr?.sub?.find(item => item?.title == "Net Loss")?.amount
+                const net_profit = liabArr?.sub?.find(item => item?.title == "Net Profit")?.amount
+                setRupeesInWords(net_loss ?? net_profit)
                 setBalanceSheet(res?.data)
-                setLiabilityTotal(res?.data?.[0]?.amount)
-                setAssetsTotal(res?.data?.[1]?.amount)
+                setLiabilityTotal(liabArr?.amount)
+                setAssetsTotal(assetsArr?.amount)
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }

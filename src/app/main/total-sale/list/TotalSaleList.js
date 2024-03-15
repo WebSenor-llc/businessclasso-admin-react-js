@@ -162,7 +162,7 @@ function TotalSaleList() {
                     cols={cols}
                     onGetTableData={onGetTableData}
                     resource={"sale?status=Complete&store_id=" + user?.data?.selected_store?.id}
-                    editRoleAction={
+                    saleReturn={
                         hasActionPermission("accounting_sell_return", allPermissions) ? (
                             <Button
                                 size="small"

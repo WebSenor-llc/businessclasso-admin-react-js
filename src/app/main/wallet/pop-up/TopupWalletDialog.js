@@ -18,7 +18,10 @@ const schema = yup.object().shape({
     isOTPSent: yup.boolean(),
     amount: yup.string().when("isOTPSent", {
         is: false,
-        then: () => yup.string().required("Please enter amount.")
+        then: () => yup.number()
+            .required("Please enter amount.")
+            .typeError("Please enter amount.")
+            .min(1, "Minimum amount should be 1.")
     }),
     otp: yup.string().when("isOTPSent", {
         is: true,

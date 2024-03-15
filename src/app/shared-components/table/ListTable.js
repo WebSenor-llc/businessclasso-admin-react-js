@@ -919,6 +919,8 @@ function ListTable(props) {
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type == "sale-return") {
+      props.saleReturn.props.onGetProps(rowData);
     } else if (type === "view-product-details") {
       props.viewProductDetails.props.onGetProps(rowData);
     } else if (type === "create-purchase") {
@@ -1399,37 +1401,32 @@ function ListTable(props) {
   }
 
   const editRole = (data) => {
-    // if (data?.length > 0) {
     if (props?.isMetaCategory || data?.is_default !== 1) {
       return (
         <React.Fragment>
           {props.editRoleAction && (
             <React.Fragment>
-              {/* {hasActionPermission('admin_users_update', props.permissions) && ( */}
               <slot onClick={() => onProps(data, 'edit-role')}>{props.editRoleAction}</slot>
-              {/* )} */}
             </React.Fragment>
           )}
         </React.Fragment>
       );
     }
-    // }
-    // else {
-    // 	if (data?.is_default !== 1) {
-    // 		return (
-    // 			<React.Fragment>
-    // 				{props.editRoleAction && (
-    // 					<React.Fragment>
-    // 						{hasActionPermission('admin_roles_update', props.permissions) && (
-    // 							<slot onClick={() => onProps(data, 'edit-role')}>{props.editRoleAction}</slot>
-    // 						)}
-    // 					</React.Fragment>
-    // 				)}
-    // 			</React.Fragment>
-    // 		);
-    // 	}
-    // }
   };
+
+  const saleReturn = (data) => {
+    return (
+      <React.Fragment>
+        {props.saleReturn && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "sale-return")}>
+              {props.saleReturn}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
 
   const viewProductDetails = (data) => {
     return (
@@ -2723,6 +2720,8 @@ function ListTable(props) {
                                         value = paidAmount? (parseFloat(paidAmount))?.toFixed(2) : 0
                                      }
 
+                                     const isService = n?.saleitem?.every(item => item?.item_type == "Service")
+
                                       return (
                                         <React.Fragment key={key}>
                                           {col.showInTable && (
@@ -2904,6 +2903,8 @@ function ListTable(props) {
 
 
                                                     {!props?.isPringingRequest && editRole(n)}
+
+                                                    {!isService && saleReturn(n)}
 
                                                     {viewProductDetails(n)}
 

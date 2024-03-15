@@ -42,7 +42,7 @@ function SaleReturnForm() {
                 const tempProducts = []
                 let total = 0
                 productsArr?.map(item => {
-                    if (item?.qty > 0) {
+                    if (item?.qty > 0 && item?.item_type != "Service") {
                         const obj = {
                             product_id: { id: item?.product?.id || "", label: item?.product?.name || "" },
                             price: item?.per_product_price,
