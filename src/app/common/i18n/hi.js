@@ -1,6 +1,5 @@
 
 const locale = {
-    // COMMON FORM AND LIST HEADER
     GOBACK: "वापस जाएं",
     ADD: "जोड़ें",
     UPDATE: "अपडेट",
@@ -11,15 +10,11 @@ const locale = {
     EXPORTCSV: "सीएसवी निर्यात करें",
     GENERATE: "उत्पन्न करें",
     Information: "जानकारी",
-
-    // PAYMENT MESSAGE MODAL
     OK: "ठीक है",
     THANKYOU: "धन्यवाद",
     PAYMENTSUCCESS: "बधाई हो! आपका भुगतान सफलतापूर्वक प्रोसेस हो गया है।",
     OOPS: "ओह",
     PAYMENTFAILD: "भुगतान सफलतापूर्वक प्रोसेस नहीं हो सका।",
-
-    // TABLE FILTERS
     SEARCHIN: "में खोजें",
     LIKEIN: "में पसंद करें",
     QUERY: "क्वेरी",
@@ -31,8 +26,6 @@ const locale = {
     STATUS: "स्थिति",
     FROM: "से",
     TO: "तक",
-
-    // LIST TABLE
     SHOWFILTERS: "फ़िल्टर दिखाएं",
     HIDEFILTERS: "फ़िल्टर छुपाएं",
     PLEASEWAIT: "कृपया प्रतीक्षा करें...",
@@ -56,6 +49,14 @@ const locale = {
     TOID: "तक आईडी",
     CANCEL: "रद्द करें",
     DOWNLOADQR: "क्यूआर डाउनलोड करें",
+    SEARCHFORPAGE: "ऐप या पृष्ठ के लिए खोजें",
+    FONTSIZE: "फ़ॉन्ट आकार",
+    MYPROFILE: "मेरी प्रोफ़ाइल",
+    SECURITYSETTINGS: "सुरक्षा सेटिंग्स",
+    SIGNOUT: "साइन आउट",
+    NOTIFICATIONS: "सूचनाएँ",
+    MARKASREAD: "पढ़ा गया चिह्नित करें",
+    NONOTIFICATIONS: "अभी कोई सूचनाएं नहीं हैं।",
 };
 
 export default locale;

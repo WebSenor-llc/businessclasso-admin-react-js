@@ -16,8 +16,16 @@ import { showMessage } from 'app/store/fuse/messageSlice';
 import SignOutPage from 'src/app/main/sign-out/SignOutPage';
 import AppConfig from 'src/utils/appConfig';
 import OneSignal from "react-onesignal"
+import i18n from 'src/i18n';
+import en from "../../common/i18n/en"
+import hi from "../../common/i18n/hi"
+import { useTranslation } from 'react-i18next';
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("tr", "common", hi)
 
 function UserMenu(props) {
+  const { t } = useTranslation("common")
   const user = useSelector(selectUser);
   const [signOut, setSignOut] = useState(false);
   const [userMenu, setUserMenu] = useState(null);
@@ -88,17 +96,10 @@ function UserMenu(props) {
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:user-circle</FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="My Profile" />
+              <ListItemText primary={t("MYPROFILE")} />
             </MenuItem>
-            {/* <MenuItem component={Link} to="/apps/mailbox" onClick={userMenuClose} role="button">
-              <ListItemIcon className="min-w-40">
-                <FuseSvgIcon>heroicons-outline:mail-open</FuseSvgIcon>
-              </ListItemIcon>
-              <ListItemText primary="Inbox" />
-            </MenuItem> */}
             <MenuItem
               component={NavLink}
-              // to="/sign-out"
               onClick={() => {
                 setSignOut(true);
                 setTimeout(() => {
@@ -106,13 +107,12 @@ function UserMenu(props) {
                   JwtService.logout();
                   userMenuClose();
                 }, 2000);
-                /*   */
               }}
             >
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:logout</FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Sign out" />
+              <ListItemText primary={t("SIGNOUT")} />
             </MenuItem>
           </>
         )}

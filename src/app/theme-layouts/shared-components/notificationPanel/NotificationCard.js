@@ -15,7 +15,7 @@ import { toggleNotificationPanel } from './store/stateSlice';
 function NotificationCard(props) {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { item, className, notifications, setNotifications } = props;
+  const { t, item, className, notifications, setNotifications } = props;
   const variant = item?.variant || '';
   const [unreading, setUnreading] = useState(false)
 
@@ -109,7 +109,7 @@ function NotificationCard(props) {
               handleUnreadNotification(item?.id)
             }}
           >
-            Mark as read
+            {t("MARKASREAD")}
           </Button>
         )}
       </div>

@@ -5,6 +5,13 @@ import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
 import clsx from 'clsx';
 import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
+import { useTranslation } from 'react-i18next';
+import i18n from 'src/i18n';
+import en from "../../common/i18n/en"
+import hi from "../../common/i18n/hi"
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("tr", "common", hi)
 
 const marks = [
   { value: 0.7, label: '70%' },
@@ -17,6 +24,7 @@ const marks = [
 ];
 
 function AdjustFontSize(props) {
+  const { t } = useTranslation("common")
   const [anchorEl, setAnchorEl] = useState(null);
   const [fontSize, setFontSize] = useState(1);
 
@@ -72,7 +80,7 @@ function AdjustFontSize(props) {
             <FuseSvgIcon color="action" className="mr-4">
               material-outline:format_size
             </FuseSvgIcon>
-            Font Size
+            {t("FONTSIZE")}
           </Typography>
           <Slider
             classes={{ markLabel: 'text-12 font-semibold' }}

@@ -1,5 +1,7 @@
 
 export const defaultValues = {
+    min_age: 0,
+    max_age: 100,
     isVote: false,
     ads_multi_view_time: [{ primary_key: "", time: null }],
     question: '',

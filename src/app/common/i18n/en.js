@@ -1,6 +1,5 @@
 
 const locale = {
-    // COMMON FORM AND LIST HEADER
     GOBACK: "Go Back",
     ADD: "Add",
     UPDATE: "Update ",
@@ -11,15 +10,11 @@ const locale = {
     EXPORTCSV: "Export CSV",
     GENERATE: "Generate",
     Information: "Information",
-
-    // PAYMENT MESSAGE MODAL
     OK: "OK",
     THANKYOU: "Thank You",
     PAYMENTSUCCESS: "Congratulations! Your payment has been successfully processed.",
     OOPS: "Oops",
     PAYMENTFAILD: "Payment could not be processed successfully.",
-
-    // TABLE FILTERS
     SEARCHIN: "Search In",
     LIKEIN: "Like In",
     QUERY: "Query",
@@ -31,8 +26,6 @@ const locale = {
     STATUS: "Status",
     FROM: "From",
     TO: "To",
-
-    // LIST TABLE
     SHOWFILTERS: "Show Filters",
     HIDEFILTERS: "Hide Filters",
     PLEASEWAIT: "Please wait...",
@@ -56,6 +49,14 @@ const locale = {
     TOID: "To ID",
     CANCEL: "Cancel",
     DOWNLOADQR: "Download QR",
+    SEARCHFORPAGE: "Search for an app or page",
+    FONTSIZE: "Font Size",
+    MYPROFILE:"My Profile",
+    SECURITYSETTINGS: "Security Settings",
+    SIGNOUT: "Sign out",
+    NOTIFICATIONS: "Notifications",
+    MARKASREAD: "Mark as Read",
+    NONOTIFICATIONS: "There are no notifications for now.",
 }
 
 export default locale

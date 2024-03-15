@@ -107,11 +107,8 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             })
             let total = 0
             updatedProducts?.map(item => {
-                if (item?.tax_type == 'inclusive') {
-                    total += item?.amount * item?.qty
-                } else {
-                    total += calculateExclusivePrice(item?.amount * item?.qty, (parseFloat(item?.tax?.id) || 0))
-                }
+                const price = Number(item?.per_unit_purchase_price) + Number(item?.tax_value || 0)
+                total += price * item?.qty
             })
             setPrevValue("total", total)
             if (!purchase_id) {
@@ -125,11 +122,8 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             temp.push(data)
             let total = 0
             temp.map(item => {
-                if (item?.tax_type == 'inclusive') {
-                    total += item?.amount * item?.qty
-                } else {
-                    total += calculateExclusivePrice(item?.amount * item?.qty, (parseFloat(item?.tax?.id) || 0))
-                }
+                const price = Number(item?.per_unit_purchase_price) + Number(item?.tax_value || 0)
+                total += price * item?.qty
             })
             setPrevValue("total", total)
             if (!purchase_id) {

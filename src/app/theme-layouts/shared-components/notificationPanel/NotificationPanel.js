@@ -12,6 +12,13 @@ import reducer from './store';
 import { closeNotificationPanel, selectNotificationPanelState, toggleNotificationPanel } from './store/stateSlice';
 import apiService from 'src/app/services/apiService/apiService';
 import FuseLoading from '@fuse/core/FuseLoading';
+import i18n from 'src/i18n';
+import en from "../../../common/i18n/en"
+import hi from "../../../common/i18n/hi"
+import { useTranslation } from 'react-i18next';
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("tr", "common", hi)
 
 const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
   '& .MuiDrawer-paper': {
@@ -21,6 +28,7 @@ const StyledSwipeableDrawer = styled(SwipeableDrawer)(({ theme }) => ({
 }));
 
 function NotificationPanel() {
+  const { t } = useTranslation("common")
   const dispatch = useDispatch();
   const state = useSelector(selectNotificationPanelState);
   const [loading, setloading] = useState(false)
@@ -75,10 +83,13 @@ function NotificationPanel() {
             <FuseScrollbars className="p-16">
               <div className="flex flex-col">
                 <div className="flex justify-between items-end mb-36">
-                  <Typography className="text-28 font-semibold leading-none">Notifications</Typography>
+                  <Typography className="text-28 font-semibold leading-none">
+                    {t("NOTIFICATIONS")}
+                  </Typography>
                 </div>
                 {notifications?.map((item) => (
                   <NotificationCard
+                    t={t}
                     key={item?.id}
                     className="mb-16"
                     item={item}
@@ -97,7 +108,7 @@ function NotificationPanel() {
           ) : (
             <div className="flex flex-1 items-center justify-center p-16">
               <Typography className="text-24 text-center" color="text.secondary">
-                There are no notifications for now.
+                {t("NONOTIFICATIONS")}
               </Typography>
             </div>
           )}

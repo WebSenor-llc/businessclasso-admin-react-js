@@ -476,10 +476,12 @@ function AdvertisementFilters({ t, control,errors,setValue,watch,selectedGender,
                     defaultValue=""
                     render={({field})=>(
                       <TextField 
+                        {...field}
                         type="number"
                         label={t("MINIMUMAGE")}
                         onChange={(e) => {
-                          handleRangeChange("min", e.target.value)
+                          field.onChange(e)
+                          handleRangeChange("min", e.target.value < 0 ? 0 : e.target.value)
                         }}
                       />
                     )}
@@ -490,10 +492,12 @@ function AdvertisementFilters({ t, control,errors,setValue,watch,selectedGender,
                     defaultValue=""
                     render={({field})=>(
                       <TextField 
+                        {...field}
                         type="number"
                         label={t("MAXIMUMAGE")}
                         onChange={(e) => {
-                          handleRangeChange("max", e.target.value)
+                          field.onChange(e)
+                          handleRangeChange("max", e.target.value > 100 ? 100 : e.target.value)
                         }}
                       />
                     )}

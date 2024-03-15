@@ -20,6 +20,13 @@ import FuseSvgIcon from '../FuseSvgIcon';
 import { useSelector } from 'react-redux';
 import permissionUtils from 'src/utils/permissionUtils';
 import FuseUtils from '@fuse/utils/FuseUtils';
+import i18n from 'src/i18n';
+import en from "../../../app/common/i18n/en"
+import hi from "../../../app/common/i18n/hi"
+import { useTranslation } from 'react-i18next';
+
+i18n.addResourceBundle("en", "common", en)
+i18n.addResourceBundle("tr", "common", hi)
 
 const Root = styled('div')(({ theme }) => ({
   '& .FuseSearch-container': {
@@ -56,6 +63,7 @@ const Root = styled('div')(({ theme }) => ({
 }));
 
 function renderInputComponent(inputProps) {
+  const { t } = useTranslation("common")
   const { variant, inputRef = () => { }, ref, ...other } = inputProps;
   return (
     <div className="w-full relative">
@@ -327,7 +335,7 @@ function FuseSearch(props) {
             {...autosuggestProps}
             inputProps={{
               variant: props.variant,
-              placeholder: props.placeholder,
+              placeholder: t(props.placeholder),
               value: state.searchText,
               onChange: handleChange,
               onFocus: showSearch,
@@ -388,7 +396,7 @@ function FuseSearch(props) {
                   <Autosuggest
                     {...autosuggestProps}
                     inputProps={{
-                      placeholder: props.placeholder,
+                      placeholder: t(props.placeholder),
                       value: state.searchText,
                       onChange: handleChange,
                       style: {
@@ -455,7 +463,7 @@ FuseSearch.defaultProps = {
     </IconButton>
   ),
   variant: 'full',
-  placeholder: 'Search for an app or page',
+  placeholder: "SEARCHFORPAGE",
   noResults: 'No results..',
 };
 
