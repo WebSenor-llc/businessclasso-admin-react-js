@@ -63,14 +63,8 @@ function Products({ t, user, isSameState, products, setProducts, form }) {
                     {products?.map((product, index) => {
                         const taxAmount = (product?.tax_value || 0) * product?.quantity
                         const igst = (product?.tax_value || 0)
-                        let sgst, cgst
-
-                        if (igst?.toFixed(2) % 2 != 0) {
-                            sgst = Math.ceil(igst / 2 * 100) / 100
-                            cgst = Math.floor(igst / 2 * 100) / 100
-                        } else {
-                            sgst = cgst = igst / 2
-                        }
+                        const sgst = (parseFloat(igst))?.toFixed(2) / 2
+                            const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 
                         const price = parseFloat(product?.price) + parseFloat(product?.tax_value)
                         const subtotal = price * product?.quantity
@@ -96,12 +90,12 @@ function Products({ t, user, isSameState, products, setProducts, form }) {
                                     <React.Fragment>
                                         <td className="border" align="center">
                                             <Typography>
-                                                {(parseFloat(sgst))?.toFixed(2) || 0}
+                                                {(parseFloat(cgst))?.toFixed(2) || 0}
                                             </Typography>
                                         </td>
                                         <td className="border" align="center">
                                             <Typography>
-                                                {(parseFloat(cgst))?.toFixed(2) || 0}
+                                                {(parseFloat(sgst))?.toFixed(2) || 0}
                                             </Typography>
                                         </td>
                                     </React.Fragment>

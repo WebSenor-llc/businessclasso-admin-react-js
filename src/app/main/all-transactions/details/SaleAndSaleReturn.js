@@ -66,13 +66,8 @@ function SaleAndSaleReturn({ t, user, data }) {
                         {data?.saleitem?.map((product, index) => {
                             const taxAmount = (product?.tax_value || 0) * product?.qty
                             const igst = (product?.tax_value || 0)
-                            let sgst, cgst
-                            if (igst?.toFixed(2) % 2 != 0) {
-                                sgst = Math.ceil(igst / 2 * 100) / 100
-                                cgst = Math.floor(igst / 2 * 100) / 100
-                            } else {
-                                sgst = cgst = igst / 2
-                            }
+                            const sgst = (parseFloat(igst))?.toFixed(2) / 2
+                            const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 
                             let subTotal = 0
                             if (!product?.tax_type || product?.tax_type == "inclusive") {
@@ -107,10 +102,10 @@ function SaleAndSaleReturn({ t, user, data }) {
                                     {isSameState ? (
                                         <React.Fragment>
                                             <TableCell align="center">
-                                                {(parseFloat(sgst))?.toFixed(2) || 0}
+                                                {(parseFloat(cgst))?.toFixed(2) || 0}
                                             </TableCell>
                                             <TableCell align="center">
-                                                {(parseFloat(cgst))?.toFixed(2) || 0}
+                                                {(parseFloat(sgst))?.toFixed(2) || 0}
                                             </TableCell>
                                         </React.Fragment>
                                     ) : (

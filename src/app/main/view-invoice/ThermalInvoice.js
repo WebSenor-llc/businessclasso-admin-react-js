@@ -49,13 +49,8 @@ function ThermalInvoice() {
                 const priceKey = invoice_type == "purchase" ? product?.purchase_price : invoice_type == "quick-sell" ? product?.price : product?.per_product_price
 
                 igst += parseFloat(product?.tax_value || 0)
-
-                if (igst % 2 != 0) {
-                    sgst = Math.ceil(igst / 2 * 100) / 100
-                    cgst = Math.floor(igst / 2 * 100) / 100
-                } else {
-                    sgst = cgst = igst / 2
-                }
+                const sgst = (parseFloat(igst))?.toFixed(2) / 2
+                const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
@@ -243,7 +238,7 @@ function ThermalInvoice() {
                                                                 {t("CGST")}:
                                                             </Typography>
                                                             <Typography className="text-sm font-medium">
-                                                                {currency} {(parseFloat(taxAmounts?.sgst || 0))?.toFixed(2)}
+                                                                {currency} {(parseFloat(taxAmounts?.cgst || 0))?.toFixed(2)}
                                                             </Typography>
                                                         </div>
                                                         <div className="grid grid-cols-2 gap-10">
@@ -251,7 +246,7 @@ function ThermalInvoice() {
                                                                 {t("SGST")}:
                                                             </Typography>
                                                             <Typography className="text-sm font-medium">
-                                                                {currency} {(parseFloat(taxAmounts?.cgst || 0))?.toFixed(2)}
+                                                                {currency} {(parseFloat(taxAmounts?.sgst || 0))?.toFixed(2)}
                                                             </Typography>
                                                         </div>
                                                     </React.Fragment>

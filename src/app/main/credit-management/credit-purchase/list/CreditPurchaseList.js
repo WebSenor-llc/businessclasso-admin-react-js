@@ -20,6 +20,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "supplier.name",
+        align: "left",
+        disablePadding: false,
+        label: "Supplier Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "payment_status",
         align: "left",
         disablePadding: false,

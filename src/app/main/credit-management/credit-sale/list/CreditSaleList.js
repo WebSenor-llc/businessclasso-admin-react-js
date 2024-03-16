@@ -20,6 +20,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "buyer.name",
+        align: "left",
+        disablePadding: false,
+        label: "Customer Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "payment_status",
         align: "left",
         disablePadding: false,
