@@ -62,9 +62,9 @@ function Products({ t, user, isSameState, products, setProducts, form }) {
                 <tbody>
                     {products?.map((product, index) => {
                         const taxAmount = (product?.tax_value || 0) * product?.quantity
-                        const igst = (product?.tax_value || 0)
+                        let igst = taxAmount
                         const sgst = (parseFloat(igst))?.toFixed(2) / 2
-                            const cgst = igst - (parseFloat(sgst))?.toFixed(2)
+                        const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 
                         const price = parseFloat(product?.price) + parseFloat(product?.tax_value)
                         const subtotal = price * product?.quantity

@@ -65,7 +65,7 @@ function SaleAndSaleReturn({ t, user, data }) {
                     <TableBody>
                         {data?.saleitem?.map((product, index) => {
                             const taxAmount = (product?.tax_value || 0) * product?.qty
-                            const igst = (product?.tax_value || 0)
+                            let igst = taxAmount
                             const sgst = (parseFloat(igst))?.toFixed(2) / 2
                             const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 

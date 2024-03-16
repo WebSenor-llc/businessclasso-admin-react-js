@@ -48,7 +48,7 @@ function ThermalInvoice() {
                 const quantity = invoice_type == "purchase" ? product?.qty_stock : invoice_type == "quick-sell" ? product?.qty : product?.total_qty
                 const priceKey = invoice_type == "purchase" ? product?.purchase_price : invoice_type == "quick-sell" ? product?.price : product?.per_product_price
 
-                igst += parseFloat(product?.tax_value || 0)
+                igst += parseFloat(product?.tax_value || 0) * quantity
                 const sgst = (parseFloat(igst))?.toFixed(2) / 2
                 const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 

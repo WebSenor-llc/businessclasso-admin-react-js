@@ -233,13 +233,8 @@ function Products({ t, user, setProducts, products, setValue, isSameState, isTax
                     </thead>
                     <tbody>
                         {products?.map((product, index) => {
-                            let igst = 0
-                            if (product?.tax_type == 'inclusive') {
-                                const price = reverseCalculate(parseFloat(product?.price), product?.tax)
-                                igst = Number(product?.qty) * parseFloat(price) * parseFloat(product?.tax) / 100
-                            } else {
-                                igst = Number(product?.qty) * parseFloat(product?.price) * (parseFloat(product?.tax) || 0) / 100
-                            }
+                            const taxAmount = Number(product?.tax_value) * product?.qty
+                            let igst = taxAmount
                             const sgst = (parseFloat(igst))?.toFixed(2) / 2
                             const cgst = igst - (parseFloat(sgst))?.toFixed(2)
 
