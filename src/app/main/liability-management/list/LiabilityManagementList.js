@@ -1,12 +1,14 @@
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import ListTable from "app/shared-components/table/ListTable"
 import store from "app/store/index"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 import { Button } from "@mui/material"
 import LiabilitySettleModal from "./LiabilitySettleModal"
 import { useTranslation } from "react-i18next"
+import { useSelector } from "react-redux"
+import hasActionPermission from "src/utils/hasActionPermission"
 
 const cols = [
     {
@@ -61,6 +63,7 @@ function LiabilityManagementList() {
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
     const [isRefresh, setIsRefresh] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -104,14 +107,16 @@ function LiabilityManagementList() {
                         isRefresh={isRefresh}
                         resetRefresh={setIsRefresh}
                         settleLiability={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={pageEditProps}
-                            >
-                                {t("SETTLELIABILITY")}
-                            </Button>
+                            hasActionPermission("accounting_liability_settle", allPermissions) ? (
+                                <Button
+                                    size="small"
+                                    color="secondary"
+                                    variant="contained"
+                                    onGetProps={pageEditProps}
+                                >
+                                    {t("SETTLELIABILITY")}
+                                </Button>
+                            ) : ""
                         }
                     />
 

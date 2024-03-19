@@ -101,6 +101,7 @@ function UnitsList() {
                         onGetTableData={onGetTableData}
                         resource={"unit?store_id=" + user?.data?.selected_store?.id}
                         editRoleAction={
+                            hasActionPermission("accounting_units_update", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
@@ -109,6 +110,7 @@ function UnitsList() {
                                 >
                                     Edit
                                 </Button>
+                            ) : ""
                         }
                         actionLength={2}
                     />

@@ -774,7 +774,7 @@ const navigationConfig = [
                 translate: "UNITS",
                 sub_title: "",
                 url: "/apps/units/list",
-                permission: ["All"],
+                permission: ["accounting_units_read"],
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
               },
               {
@@ -784,7 +784,7 @@ const navigationConfig = [
                 type: "item",
                 translate: "TAX",
                 url: "/apps/tax/list",
-                permission: ["All"],
+                permission: ["accounting_tax_read"],
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
               },
             ]
