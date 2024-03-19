@@ -1503,6 +1503,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  getAssetsAnalytics = (store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get('get-asset-statical?store_id=' + store_id).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    })
+  }
+
   createExpensesHead = (form) => {
     return new Promise((resolve, reject) => {
       http.post("expenses", form).then((response) => {
