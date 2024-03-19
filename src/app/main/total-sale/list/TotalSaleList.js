@@ -163,7 +163,6 @@ function TotalSaleList() {
                     onGetTableData={onGetTableData}
                     resource={"sale?status=Complete&store_id=" + user?.data?.selected_store?.id}
                     saleReturn={
-                        hasActionPermission("accounting_sell_return", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -172,10 +171,8 @@ function TotalSaleList() {
                             >
                                 {t("RETURN")}
                             </Button>
-                        ) : ""
                     }
                     downloadInvoice={
-                        hasActionPermission("accounting_sell_download_invoice", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -185,7 +182,6 @@ function TotalSaleList() {
                             >
                                 {t("DOWNLOADINVOICE")}
                             </Button>
-                        ) : ""
                     }
                     viewInvoice={
                         <Button
@@ -198,7 +194,6 @@ function TotalSaleList() {
                         </Button>
                     }
                     generateEWayBill={
-                        hasActionPermission("accounting_sell_generate_e_waybill", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -207,10 +202,8 @@ function TotalSaleList() {
                             >
                                 {t("GENERATEEWAYBILL")}
                             </Button>
-                        ) : ""
                     }
                     generateEInvoice={
-                        hasActionPermission("accounting_sell_generate_e_invoice", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -219,7 +212,6 @@ function TotalSaleList() {
                             >
                                 {t("GENERATEEINVOICE")}
                             </Button>
-                        ) : ""
                     }
                 />
             }

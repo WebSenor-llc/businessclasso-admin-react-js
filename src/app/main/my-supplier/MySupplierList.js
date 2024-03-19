@@ -140,7 +140,6 @@ function MySupplierList() {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
-              hasActionPermission("accounting_supplier_update", allPermissions) ? (
                 <Button
                   color="secondary"
                   variant="contained"
@@ -149,7 +148,6 @@ function MySupplierList() {
                 >
                   {t("EDIT")}
                 </Button>
-              ) : ""
             }
             actionLength={2}
           />

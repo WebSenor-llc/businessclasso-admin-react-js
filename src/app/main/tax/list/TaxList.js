@@ -101,7 +101,6 @@ function TaxList() {
                         onGetTableData={onGetTableData}
                         resource={"tax?store_id=" + user?.data?.selected_store?.id}
                         editRoleAction={
-                            hasActionPermission("accounting_tax_update", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
@@ -110,7 +109,6 @@ function TaxList() {
                                 >
                                     Edit
                                 </Button>
-                            ) : ""
                         }
                         actionLength={2}
                     />

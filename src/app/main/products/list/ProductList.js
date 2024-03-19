@@ -151,7 +151,6 @@ function ProductList() {
                         resetRefresh={setRefreshTable}
                         barcodePrint
                         editRoleAction={
-                            hasActionPermission("accounting_products_update", allPermissions) ? (
                                 <Button
                                     color="secondary"
                                     variant="contained"
@@ -160,7 +159,6 @@ function ProductList() {
                                 >
                                     {t("EDIT")}
                                 </Button>
-                            ) : ""
                         }
                         viewProductDetails={
                             <Button

@@ -9,7 +9,6 @@ import AssetsAnalytics from "./AssetsAnalytics";
 import { Button } from "@mui/material";
 import SettleAssetsModal from "./SettleAssetsModal";
 import { useSelector } from "react-redux";
-import hasActionPermission from "src/utils/hasActionPermission";
 import { useTranslation } from "react-i18next";
 
 const cols = [

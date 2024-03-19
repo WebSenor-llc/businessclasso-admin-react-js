@@ -123,16 +123,14 @@ function ProductCategoryList() {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
-              hasActionPermission("accounting_products_category_update", allPermissions) ? (
-                <Button
-                  color="secondary"
-                  variant="contained"
-                  size="small"
-                  onGetProps={pageEditProps}
-                >
-                  {t("EDIT")}
-                </Button>
-              ) : ""
+              <Button
+                color="secondary"
+                variant="contained"
+                size="small"
+                onGetProps={pageEditProps}
+              >
+                {t("EDIT")}
+              </Button>
             }
           />
         </div>

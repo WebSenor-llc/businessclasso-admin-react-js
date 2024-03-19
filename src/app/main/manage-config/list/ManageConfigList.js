@@ -8,7 +8,6 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import UpdateConfig from "../form/UpdateConfig";
 import { useSelector } from "react-redux";
-import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
@@ -91,10 +90,6 @@ function ManageConfigList() {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
-              hasActionPermission(
-                "admin_manage_config_update",
-                allPermissions
-              ) ? (
                 <Button
                   size="small"
                   color="secondary"
@@ -103,9 +98,6 @@ function ManageConfigList() {
                 >
                   {t("EDIT")}
                 </Button>
-              ) : (
-                ""
-              )
             }
           />
         }

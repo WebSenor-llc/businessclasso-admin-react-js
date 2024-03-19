@@ -1,13 +1,9 @@
 import FusePageCarded from '@fuse/core/FusePageCarded/FusePageCarded';
-import { Create } from '@mui/icons-material';
-import { Tooltip } from '@mui/material';
-import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined';
 import ListTable from 'app/shared-components/table/ListTable';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CommonListHeader from 'src/app/common/common-list-header/CommonListHeader';
 import { useSelector } from 'react-redux';
-import hasActionPermission from 'src/utils/hasActionPermission';
 
 const cols = [
   {

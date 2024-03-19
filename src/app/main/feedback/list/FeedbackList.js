@@ -68,10 +68,10 @@ function FeedbackList() {
                 <CommonListHeader
                     title={t("FEEDBACK")}
                     navigateBack={() => navigate(-1)}
-                    download={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
+                    download={true}
                     downloadData={tableData?.data?.data}
                     columns={["user.name", "user.mobile","feedback", "created_at"]}
-                    downloadPdf={hasActionPermission("admin_feedback_report_download", allPermissions) ? true : false}
+                    downloadPdf={true}
                 />
             }
             content={
