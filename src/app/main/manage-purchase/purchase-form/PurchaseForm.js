@@ -232,7 +232,7 @@ function PurchaseForm() {
             _payload.append(`${key}[${index}][alert_stock]`, item?.alert_stock || 0)
             _payload.append(`${key}[${index}][fix_cashback_amount]`, item?.fix_cashback_amount || 0)
             _payload.append(`${key}[${index}][tax]`, item?.tax?.id || 0)
-            _payload.append(`${key}[${index}][hsn_code]`, item?.hsn_code?.id || '')
+            _payload.append(`${key}[${index}][hsn_code]`, item?.hsn_code?.label || item?.hsn_code || "")
             _payload.append(`${key}[${index}][batch_no]`, item?.batch_no || '')
             _payload.append(`${key}[${index}][rack_no]`, item?.rack_no || '')
             _payload.append(`${key}[${index}][tax_type]`, item?.tax_type || '')

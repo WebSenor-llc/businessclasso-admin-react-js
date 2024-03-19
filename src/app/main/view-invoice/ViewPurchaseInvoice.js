@@ -300,7 +300,7 @@ function ViewPurchaseInvoice() {
                                                                 {product?.short_name || "--"}
                                                             </TableCell>
                                                             <TableCell align="center">
-                                                                {product?.hsn_cone || "--"}
+                                                                {product?.hsn_code || "--"}
                                                             </TableCell>
                                                             <TableCell align="center">
                                                                 {currency} {(parseFloat(product?.price))?.toFixed(2)}

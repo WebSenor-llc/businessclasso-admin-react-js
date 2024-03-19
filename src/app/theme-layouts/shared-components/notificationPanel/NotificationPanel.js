@@ -16,6 +16,7 @@ import i18n from 'src/i18n';
 import en from "../../../common/i18n/en"
 import hi from "../../../common/i18n/hi"
 import { useTranslation } from 'react-i18next';
+import AppConfig from 'src/utils/appConfig';
 
 i18n.addResourceBundle("en", "common", en)
 i18n.addResourceBundle("tr", "common", hi)
@@ -35,6 +36,7 @@ function NotificationPanel() {
   const [page, setPage] = useState(1)
   const [totalPage, setTotalPage] = useState(1)
   const [notifications, setNotifications] = useState([])
+  const accessToken = localStorage.getItem(AppConfig.localAppKey)
 
   function handleClose() {
     dispatch(closeNotificationPanel());
@@ -56,7 +58,9 @@ function NotificationPanel() {
   }
 
   useEffect(() => {
-    getNotifications()
+    if (accessToken) {
+      getNotifications()
+    }
   }, [page])
 
   function handleChangePage(ev, value) {
