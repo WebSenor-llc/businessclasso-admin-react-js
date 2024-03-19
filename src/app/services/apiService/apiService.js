@@ -1503,23 +1503,6 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
-  updateExpensesHead = (form) => {
-    return new Promise((resolve, reject) => {
-      http.post("update-expenses", form).then((response) => {
-        if (response) {
-          if (response.code === 200) {
-            resolve(response.data);
-          } else {
-            store.dispatch(
-              showMessage({ message: response.message, variant: "error" })
-            );
-            reject(response);
-          }
-        }
-      });
-    });
-  };
-
   createExpensesHead = (form) => {
     return new Promise((resolve, reject) => {
       http.post("expenses", form).then((response) => {

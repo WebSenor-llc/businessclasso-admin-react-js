@@ -216,6 +216,8 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
 
             setValue("per_unit_purchase_price", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
             setValue("per_unit_selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
+            const profit = parseFloat(editPro?.per_unit_selling_price) - parseFloat(editPro?.per_unit_purchase_price)
+            setValue("profit", (parseFloat(profit))?.toFixed(2) || 0)
 
             setValue("product_id", editPro?.product_id)
             setValue("hsn_code", editPro?.hsn_code)
@@ -534,23 +536,41 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                         />
 
                         <FormControl>
-                            <RadioGroup
-                                row
-                                aria-labelledby="demo-row-radio-buttons-group-label"
-                                name="row-radio-buttons-group"
-                                defaultValue="Fixed"
-                                onChange={(e) => {
-                                    setValue("fix_cashback_amount", '')
-                                    setValue("cashback_type", e.target.value)
-                                }}
-                            >
-                                <FormControlLabel value="Fixed" control={<Radio />} label={
-                                    <Typography className="text-sm"> {t("FIXED")} </Typography>
-                                } />
-                                <FormControlLabel value="Percent" control={<Radio />} label={
-                                    <Typography className="text-sm"> {t("INPERCENT")} </Typography>
-                                } />
-                            </RadioGroup>
+                            <Controller
+                                name="cashback_type"
+                                control={control}
+                                defaultValue={watch("cashback_type")}
+                                render={({ field: { onChange, value } }) => (
+                                    <RadioGroup
+                                        row
+                                        aria-labelledby="demo-row-radio-buttons-group-label"
+                                        value={value}
+                                        onChange={(e) => {
+                                            onChange(e.target.value);
+                                            setValue("fix_cashback_amount", '');
+                                        }}
+                                    >
+                                        <FormControlLabel
+                                            value="Fixed"
+                                            control={<Radio />}
+                                            label={
+                                                <Typography
+                                                    className="text-sm">
+                                                    {t("FIXED")}
+                                                </Typography>
+                                            } />
+                                        <FormControlLabel
+                                            value="Percent"
+                                            control={<Radio />}
+                                            label={
+                                                <Typography className="text-sm">
+                                                    {t("INPERCENT")}
+                                                </Typography>
+                                            }
+                                        />
+                                    </RadioGroup>
+                                )}
+                            />
                         </FormControl>
                     </div>
 
