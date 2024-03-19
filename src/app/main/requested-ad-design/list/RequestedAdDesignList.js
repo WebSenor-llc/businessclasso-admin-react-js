@@ -122,7 +122,7 @@ function RequestedAdDesignList() {
                     resource={"ad-design-request"}
                     requestAdDesignList
                     editRoleAction={
-                        hasActionPermission("admin_ads_design_request_update", allPermissions) ? (
+                        hasActionPermission("update_request_ad_design", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -134,7 +134,7 @@ function RequestedAdDesignList() {
                         ) : ""
                     }
                     isChat={
-                        hasActionPermission("admin_ads_design_request_update", allPermissions) ? (
+                        hasActionPermission("update_request_ad_design", allPermissions) ? (
                             <IconButton className="mx-4">
                                 <SmsOutlinedIcon
                                     onGetProps={handleChat}

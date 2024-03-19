@@ -81,7 +81,7 @@ function PrintingPriceList() {
                     action={`/apps/manage-printing/${category_id}/price/form`}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'admin_master_printing_create'}
+                    permission={'printing_category_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
                     columns={["feature.features", "material.material", "quality.qualitie", "size.size", "price"]}

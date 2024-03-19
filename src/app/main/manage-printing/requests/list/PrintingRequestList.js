@@ -143,7 +143,7 @@ function PrintingRequestList() {
           isPringingRequest
           editRoleAction={
             hasActionPermission(
-              "admin_printing_request_update",
+              "printing_request_update",
               allPermissions
             ) ? (
               <Button
@@ -160,7 +160,7 @@ function PrintingRequestList() {
           }
           isChat={
             hasActionPermission(
-              "admin_printing_request_update",
+              "printing_request_update",
               allPermissions
             ) ? (
               <IconButton IconButton className="mx-4">

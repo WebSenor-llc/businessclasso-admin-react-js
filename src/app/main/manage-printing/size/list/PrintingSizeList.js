@@ -78,7 +78,7 @@ function PrintingSizeList() {
                     action={`/apps/manage-printing/${category_id}/size/form`}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'admin_master_printing_create'}
+                    permission={'printing_category_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
                     columns={["id", "size", "created_at"]}
@@ -93,7 +93,7 @@ function PrintingSizeList() {
                     onGetTableData={onGetTableData}
                     resource={"printing-size?id=" + category_id}
                     editRoleAction={
-                        hasActionPermission("admin_master_printing_update", allPermissions) ? (
+                        hasActionPermission("printing_category_update", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"

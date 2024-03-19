@@ -31,7 +31,7 @@ function WalletHeader({ t, walletBalance, setRefreshTable }) {
         </div>
       </div>
 
-      {hasActionPermission("admin_wallet_top_up", allPermissions) ? (
+      {hasActionPermission("top_up_wallet_balance", allPermissions) ? (
         <div className="flex flex-col w-full sm:w-auto sm:flex-row space-y-16 sm:space-y-0 flex-1 items-center justify-end space-x-8">
           <motion.div
             initial={{ opacity: 0, x: 20 }}

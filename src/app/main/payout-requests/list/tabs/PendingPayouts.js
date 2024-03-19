@@ -82,7 +82,7 @@ function PendingPayouts({ t }) {
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
                 editRoleAction={
-                    hasActionPermission("admin_payout_requests_update", allPermissions) ? (
+                    hasActionPermission("update_payout_request", allPermissions) ? (
                         <Button
                             size="small"
                             color="secondary"
@@ -94,7 +94,7 @@ function PendingPayouts({ t }) {
                     ) : ""
                 }
                 viewRowData={
-                    hasActionPermission("admin_payout_requests_update", allPermissions) ? (
+                    hasActionPermission("update_payout_request", allPermissions) ? (
                         <React.Fragment>
                             <Button
                                 size="small"

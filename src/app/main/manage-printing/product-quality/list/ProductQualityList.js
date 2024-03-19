@@ -98,7 +98,7 @@ function ProductQualityList() {
                     action={`/apps/manage-printing/${category_id}/product-quality/form`}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'admin_master_printing_create'}
+                    permission={'printing_category_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
                     columns={["material", "image_src", "created_at"]}
@@ -115,7 +115,7 @@ function ProductQualityList() {
                         onGetTableData={onGetTableData}
                         resource={"printing-material?id=" + category_id}
                         editRoleAction={
-                            hasActionPermission("admin_master_printing_update", allPermissions) ? (
+                            hasActionPermission("printing_category_update", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
