@@ -63,7 +63,6 @@ const Root = styled('div')(({ theme }) => ({
 }));
 
 function renderInputComponent(inputProps) {
-  const { t } = useTranslation("common")
   const { variant, inputRef = () => { }, ref, ...other } = inputProps;
   return (
     <div className="w-full relative">
@@ -236,6 +235,7 @@ function reducer(state, action) {
 }
 
 function FuseSearch(props) {
+  const { t } = useTranslation("common")
   const { navigation } = props;
   const userRole = useSelector(({ auth }) => auth.user.role);
   const [state, dispatch] = useReducer(reducer, initialState);
