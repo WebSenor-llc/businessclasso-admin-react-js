@@ -32,7 +32,8 @@ export default function FuseNavItem(props) {
           return true
         }
       }
-      return false
+      // return false
+      return true
     })
     props = {
       ...props,
