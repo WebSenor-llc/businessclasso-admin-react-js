@@ -2,10 +2,7 @@ import BrowserRouter from '@fuse/core/BrowserRouter';
 import FuseLayout from '@fuse/core/FuseLayout';
 import FuseTheme from '@fuse/core/FuseTheme';
 import { SnackbarProvider } from 'notistack';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment'
-
-
 import { useSelector } from 'react-redux';
 import rtlPlugin from 'stylis-plugin-rtl';
 import createCache from '@emotion/cache';
@@ -20,7 +17,6 @@ import settingsConfig from 'app/configs/settingsConfig';
 import withAppProviders from './withAppProviders';
 import { AuthProvider } from './auth/AuthContext';
 import PaymentMessageModal from './common/payment-message-modal/PaymentMessageModal';
-
 
 // import axios from 'axios';
 /**
@@ -47,7 +43,7 @@ const App = () => {
   const user = useSelector(selectUser);
   const langDirection = useSelector(selectCurrentLanguageDirection);
   const mainTheme = useSelector(selectMainTheme);
-
+  
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>
       <LocalizationProvider dateAdapter={AdapterMoment}>

@@ -7,9 +7,9 @@ import {
   selectFuseDefaultSettings,
   setSettings,
 } from 'app/store/fuse/settingsSlice';
-import { memo, useCallback, useContext, useMemo, useRef } from 'react';
+import { memo, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { matchRoutes, useLocation } from 'react-router-dom';
+import { matchRoutes, useLocation, useNavigate } from 'react-router-dom';
 import GlobalStyles from '@mui/material/GlobalStyles';
 import { alpha } from '@mui/material/styles';
 
@@ -67,14 +67,12 @@ const inputGlobalStyles = (
       },
 
       '::-webkit-scrollbar-thumb': {
-        boxShadow: `inset 0 0 0 20px ${
-          theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.24)' : 'rgba(255, 255, 255, 0.24)'
-        }`,
+        boxShadow: `inset 0 0 0 20px ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.24)' : 'rgba(255, 255, 255, 0.24)'
+          }`,
       },
       '::-webkit-scrollbar-thumb:active': {
-        boxShadow: `inset 0 0 0 20px ${
-          theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.37)' : 'rgba(255, 255, 255, 0.37)'
-        }`,
+        boxShadow: `inset 0 0 0 20px ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.37)' : 'rgba(255, 255, 255, 0.37)'
+          }`,
       },
     })}
   />
@@ -85,17 +83,38 @@ function FuseLayout(props) {
   const dispatch = useDispatch();
   const settings = useSelector(selectFuseCurrentSettings);
   const defaultSettings = useSelector(selectFuseDefaultSettings);
-
   const appContext = useContext(AppContext);
   const { routes } = appContext;
-
   const location = useLocation();
   const { pathname } = location;
-
   const matchedRoutes = matchRoutes(routes, pathname);
   const matched = matchedRoutes ? matchedRoutes[0] : false;
-
   const newSettings = useRef(null);
+  const allPermissions = useSelector(({ auth }) => auth?.permissions)
+  const navigate = useNavigate()
+
+  function hasRoutePermission() {
+    const permissionsArr = []
+    if (allPermissions?.length > 0) {
+      allPermissions?.forEach(item => permissionsArr.push(item?.name))
+    }
+    
+    for (let i = 0; i < routes?.length; i++) {
+      const route = routes?.[i]
+      if (route?.permission) {
+        if (!permissionsArr?.includes(route?.permission)) {
+          const current_route = window.location.pathname
+          if (current_route?.includes(route?.path)) {
+            navigate("404")
+          }
+        }
+      }
+    }
+  }
+
+  useEffect(() => {
+    hasRoutePermission()
+  }, [])
 
   const shouldAwaitRender = useCallback(() => {
     let _newSettings;

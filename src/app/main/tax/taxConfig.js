@@ -11,17 +11,17 @@ const TaxConfig = {
     auth: authRoles.admin,
     routes: [
         {
-            permission: "",
+            permission: "accounting_tax_read",
             path: '/apps/tax/list',
             element: <TaxList />
         },
         {
-            permission: "",
+            permission: "accounting_tax_create",
             path: '/apps/tax/form',
             element: <TaxForm />
         },
         {
-            permission: "",
+            permission: "accounting_tax_update",
             path: '/apps/tax/form/:id',
             element: <TaxForm />
         }
