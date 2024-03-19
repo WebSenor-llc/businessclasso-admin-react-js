@@ -34,7 +34,6 @@ import ProductCategoryConfig from "../products-category/productCategoryConfig";
 import ProductsConfig from "../products/productsConfig";
 import PurchaseReturnConfig from "../purchase-return/purchaseReturnConfig";
 import QuickSaleConfig from "../quick-sale/quickSaleConfig";
-import ratingReviewConfig from "../rating-review/ratingReviewConfig";
 import ReportedAdConfig from "../reported-ad/reportedAdConfig";
 import ReportedReviewConfig from "../reported-review/ReportedReviewConfig";
 import RequestedAdDesignConfig from "../requested-ad-design/requestedAdDesignConfig";
@@ -103,7 +102,6 @@ const appsConfigs = [
   ReportedAdConfig,
   ReportedReviewConfig,
   pollsReportConfig,
-  ratingReviewConfig,
   AdvertisementConfig,
   ManageCommissionConfig,
   CustomerConfig,
