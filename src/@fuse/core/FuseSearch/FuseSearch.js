@@ -246,10 +246,9 @@ function FuseSearch(props) {
 
   useEffect(() => {
     function itemAuthAllowed(item) {
-      // if (typeof item?.permission !== 'undefined' && item?.permission?.[0] !== '' && props?.permissions?.length > 0) {
-      //   return permissionUtils.hasPermission(item?.permission?.[0], props?.permissions)
-      // }
-      return true
+      if (typeof item?.permission !== 'undefined' && item?.permission?.[0] !== '' && props?.permissions?.length > 0) {
+        return permissionUtils.hasPermission(item?.permission?.[0], props?.permissions)
+      }
     }
 
     function setNavigation() {

@@ -23,7 +23,6 @@ const defaultValues = {
 function ManageCommission() {
     const { t } = useTranslation("manage-commission")
     const allPermissions = useSelector(({ auth }) => auth.permissions)
-    const [hasPermission, setHasPermission] = useState(false)
     const [currenType, setCurrentType] = useState('');
     const [loading, setLoading] = useState(false)
     const navigate = useNavigate();
@@ -172,9 +171,6 @@ function ManageCommission() {
 
     useEffect(() => {
         getData();
-        if (hasActionPermission("admin_master_commission_update", allPermissions)) {
-            setHasPermission(true)
-        }
     }, [])
 
     return (
@@ -370,7 +366,7 @@ function ManageCommission() {
 
                                                     </div>
 
-                                                    {hasPermission && <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'view'); onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'view' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
+                                                    <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'view'); onSubmit(form[child.id] ? form[child.id]['view'] : "", 'view', child.id); setCurrentType(child.id) }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'view' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
                                                 </CardContent>
                                             </Card>
                                             <Card className="my-14">
@@ -580,7 +576,7 @@ function ManageCommission() {
                                                         />
                                                     </div>
 
-                                                    {hasPermission && <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'share'); onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'share' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
+                                                    <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id + 'share'); onSubmit(form[child.id] ? form[child.id]['share'] : "", 'share', child.id); setCurrentType('multiple_banner') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{selected === child.id + 'share' ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
                                                 </CardContent>
                                             </Card>
                                         </>
@@ -784,7 +780,7 @@ function ManageCommission() {
                                                 )}
                                             />
                                         </div>
-                                        {hasPermission && <Button type="submit" disabled={selected !== '' ? item.id !== selected ? true : loading : false} onClick={() => { setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>}
+                                        <Button type="submit" disabled={selected !== '' ? item.id !== selected ? true : loading : false} onClick={() => { setSelected(item.id); setCurrentType(item?.id); onSubmit(form?.Other_platforms ? form?.Other_platforms[item.id] : "", item?.id, 'Other_platforms') }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{item.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : "Submit" : "Submit"}</Button>
                                     </CardContent>
                                 </Card>
                             ))}

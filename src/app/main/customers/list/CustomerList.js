@@ -283,7 +283,7 @@ function CustomerList() {
                     resource={"customer"}
                     editRoleAction={
                       hasActionPermission(
-                        "admin_customer_update",
+                        "customer_user_update",
                         allPermissions
                       ) ? (
                         <Button
@@ -300,7 +300,7 @@ function CustomerList() {
                       )
                     }
                     viewRowData={
-                      hasActionPermission("admin_customer_view", allPermissions) ? (
+                      hasActionPermission("view_customer_details", allPermissions) ? (
                         <React.Fragment>
                           <Button
                             size="small"
@@ -332,7 +332,7 @@ function CustomerList() {
                     resource={"customer?status=active"}
                     editRoleAction={
                       hasActionPermission(
-                        "admin_customer_update",
+                        "customer_user_update",
                         allPermissions
                       ) ? (
                         <Button
@@ -349,7 +349,7 @@ function CustomerList() {
                       )
                     }
                     viewRowData={
-                      hasActionPermission("admin_customer_view", allPermissions) ? (
+                      hasActionPermission("view_customer_details", allPermissions) ? (
                         <React.Fragment>
                           <Button
                             size="small"
@@ -381,7 +381,7 @@ function CustomerList() {
                     resource={"customer?status=inactive"}
                     editRoleAction={
                       hasActionPermission(
-                        "admin_customer_update",
+                        "customer_user_update",
                         allPermissions
                       ) ? (
                         <Button
@@ -398,7 +398,7 @@ function CustomerList() {
                       )
                     }
                     viewRowData={
-                      hasActionPermission("admin_customer_view", allPermissions) ? (
+                      hasActionPermission("view_customer_details", allPermissions) ? (
                         <React.Fragment>
                           <Button
                             size="small"
