@@ -1,12 +1,12 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
-import store from "app/store/index";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { Button } from "@mui/material"
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -89,14 +89,16 @@ function ServicesList() {
                         onGetTableData={onGetTableData}
                         resource={"product?item_type=Service"}
                         editRoleAction={
-                            <Button
-                                color="secondary"
-                                variant="contained"
-                                size="small"
-                                onGetProps={pageEditProps}
-                            >
-                                {t("EDIT")}
-                            </Button>
+                            hasActionPermission("accounting_services_update") ? (
+                                <Button
+                                    color="secondary"
+                                    variant="contained"
+                                    size="small"
+                                    onGetProps={pageEditProps}
+                                >
+                                    {t("EDIT")}
+                                </Button>
+                            ) : ""
                         }
                     />
                 </div>

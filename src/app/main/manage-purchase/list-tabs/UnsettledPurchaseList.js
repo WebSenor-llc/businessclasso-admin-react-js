@@ -112,14 +112,16 @@ function UnsettledPurchaseList({ t, user, allPermissions }) {
             resource={"unsettled-purchase?store_id=" + user?.data?.selected_store?.id}
             isCompletedSell
             createPurchase={
-                <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    onGetProps={handleCreatePurchase}
-                >
-                    {t("SETTLEPURCHASE")}
-                </Button>
+                hasActionPermission("accounting_purchase_settle", allPermissions) ? (
+                    <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={handleCreatePurchase}
+                    >
+                        {t("SETTLEPURCHASE")}
+                    </Button>
+                ) : ""
             }
         />
     )

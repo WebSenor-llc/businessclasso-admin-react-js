@@ -1,8 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import AssetsAnalytics from "./AssetsAnalytics";
@@ -10,6 +9,7 @@ import { Button } from "@mui/material";
 import SettleAssetsModal from "./SettleAssetsModal";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
   {
@@ -118,6 +118,7 @@ function MyAssetsList() {
             resetRefresh={setIsRefresh}
             resource={"asset?store_id=" + user?.data?.selected_store?.id}
             settleLiability={
+              hasActionPermission("accounting_assets_settle", allPermissions) ? (
                 <Button
                   size="small"
                   color="secondary"
@@ -126,6 +127,7 @@ function MyAssetsList() {
                 >
                   {t("SETTLEASSETS")}
                 </Button>
+              ) : ""
             }
           />
 

@@ -1,9 +1,8 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Create } from "@mui/icons-material";
 import { Button, TextField } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
@@ -19,14 +18,6 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  // {
-  //   id: "email",
-  //   align: "left",
-  //   disablePadding: false,
-  //   label: "Email",
-  //   sort: false,
-  //   showInFilter: true,
-  // },
   {
     id: "gst_no",
     align: "left",
@@ -140,6 +131,7 @@ function MySupplierList() {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
+              hasActionPermission("accounting_supplier_update", allPermissions) ? (
                 <Button
                   color="secondary"
                   variant="contained"
@@ -148,6 +140,7 @@ function MySupplierList() {
                 >
                   {t("EDIT")}
                 </Button>
+              ) : ""
             }
             actionLength={2}
           />

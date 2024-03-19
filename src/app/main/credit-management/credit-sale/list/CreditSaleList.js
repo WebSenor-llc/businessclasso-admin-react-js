@@ -1,7 +1,7 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import CreditManagementAnalytics from "../../analytics/CreditManagementAnalytics";
 import { useNavigate } from "react-router-dom";
@@ -144,7 +144,9 @@ function CreditSaleList() {
                             cols={cols}
                             onGetTableData={onGetTableData}
                             creditList
-                            requestedAdPayButton={true}
+                            requestedAdPayButton={
+                                hasActionPermission("accounting_settle_sell_due", allPermissions) ? true : false
+                            }
                             onGetProps={handlePay}
                             isRefresh={isRefresh}
                             resetRefresh={setIsRefresh}

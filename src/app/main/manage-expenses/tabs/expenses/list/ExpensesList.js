@@ -4,6 +4,8 @@ import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import ExpensesForm from "../form/ExpensesForm";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -45,6 +47,7 @@ function ExpensesList({ t, user }) {
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [expanded, setExpanded] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions);
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -56,22 +59,24 @@ function ExpensesList({ t, user }) {
 
     return (
         <>
-            <div className="mb-10">
-                <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
-                    <AccordionSummary
-                        expandIcon={<AddCircleOutlineIcon />}
-                        aria-controls="panel1bh-content"
-                        id="panel1bh-header"
-                    >
-                        <Typography className="font-medium">
-                            {t("FILLEXPENSES")}
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
-                        <ExpensesForm t={t} user={user} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
-                    </AccordionDetails>
-                </Accordion>
-            </div>
+            {hasActionPermission("accounting_expenses_create", allPermissions) ? (
+                <div className="mb-10">
+                    <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
+                        <AccordionSummary
+                            expandIcon={<AddCircleOutlineIcon />}
+                            aria-controls="panel1bh-content"
+                            id="panel1bh-header"
+                        >
+                            <Typography className="font-medium">
+                                {t("FILLEXPENSES")}
+                            </Typography>
+                        </AccordionSummary>
+                        <AccordionDetails>
+                            <ExpensesForm t={t} user={user} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
+                        </AccordionDetails>
+                    </Accordion>
+                </div>
+            ) : ""}
 
             <FusePageCarded
                 classes={{

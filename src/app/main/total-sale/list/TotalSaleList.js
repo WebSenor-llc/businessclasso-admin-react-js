@@ -148,7 +148,7 @@ function TotalSaleList() {
                     action="/apps/vendor-to-vendor-sale/form"
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'accounting_add_accounting_sell'}
+                    permission={'accounting_sell_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
                     columns={["buyer.name", "invoice_no", "payment_method", "payment_status", "sale_total", "sale_paid", "sale_due", "created_at"]}
@@ -163,6 +163,7 @@ function TotalSaleList() {
                     onGetTableData={onGetTableData}
                     resource={"sale?status=Complete&store_id=" + user?.data?.selected_store?.id}
                     saleReturn={
+                        hasActionPermission("accounting_sell_return", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -171,8 +172,10 @@ function TotalSaleList() {
                             >
                                 {t("RETURN")}
                             </Button>
+                        ) : ""
                     }
                     downloadInvoice={
+                        hasActionPermission("accounting_sell_download_invoice", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -182,18 +185,22 @@ function TotalSaleList() {
                             >
                                 {t("DOWNLOADINVOICE")}
                             </Button>
+                        ) : ""
                     }
                     viewInvoice={
-                        <Button
-                            size="small"
-                            variant="contained"
-                            color="secondary"
-                            onGetProps={handleViewInvoice}
-                        >
-                            {t("VIEWINVOICE")}
-                        </Button>
+                        hasActionPermission("accounting_sell_view_invoice", allPermissions) ? (
+                            <Button
+                                size="small"
+                                variant="contained"
+                                color="secondary"
+                                onGetProps={handleViewInvoice}
+                            >
+                                {t("VIEWINVOICE")}
+                            </Button>
+                        ) : ""
                     }
                     generateEWayBill={
+                        hasActionPermission("accounting_generate_e_way_bill", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -202,8 +209,10 @@ function TotalSaleList() {
                             >
                                 {t("GENERATEEWAYBILL")}
                             </Button>
+                        ) : ""
                     }
                     generateEInvoice={
+                        hasActionPermission("accounting_generate_e_invoice", allPermissions) ? (
                             <Button
                                 size="small"
                                 color="secondary"
@@ -212,6 +221,7 @@ function TotalSaleList() {
                             >
                                 {t("GENERATEEINVOICE")}
                             </Button>
+                        ) : ""
                     }
                 />
             }

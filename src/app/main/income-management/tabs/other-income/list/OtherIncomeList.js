@@ -5,6 +5,8 @@ import { useState } from "react";
 import OtherIncomeForm from "../form/OtherIncomeForm";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import store from "app/store/index";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -55,6 +57,7 @@ function OtherIncomeList({ t }) {
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [expanded, setExpanded] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -66,22 +69,24 @@ function OtherIncomeList({ t }) {
 
     return (
         <>
-            <div className="mb-10">
-                <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
-                    <AccordionSummary
-                        expandIcon={<AddCircleOutlineIcon />}
-                        aria-controls="panel1bh-content"
-                        id="panel1bh-header"
-                    >
-                        <Typography className="font-medium">
-                            {t("FILLOTHERINCOME")}
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
-                        <OtherIncomeForm t={t} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
-                    </AccordionDetails>
-                </Accordion>
-            </div>
+            {hasActionPermission("accounting_income_create", allPermissions) ? (
+                <div className="mb-10">
+                    <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
+                        <AccordionSummary
+                            expandIcon={<AddCircleOutlineIcon />}
+                            aria-controls="panel1bh-content"
+                            id="panel1bh-header"
+                        >
+                            <Typography className="font-medium">
+                                {t("FILLOTHERINCOME")}
+                            </Typography>
+                        </AccordionSummary>
+                        <AccordionDetails>
+                            <OtherIncomeForm t={t} setRefreshTable={setRefreshTable} setExpanded={setExpanded} />
+                        </AccordionDetails>
+                    </Accordion>
+                </div>
+            ) : ""}
 
             <FusePageCarded
                 classes={{

@@ -12,7 +12,6 @@ import { showMessage } from "app/store/fuse/messageSlice"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
 import { Button } from "@mui/material"
 import { useSelector } from "react-redux"
-import hasActionPermission from "src/utils/hasActionPermission"
 import { useTranslation } from "react-i18next"
 
 function OpeningBalanceForm() {
@@ -23,7 +22,6 @@ function OpeningBalanceForm() {
     const [showAlert, setShowAlert] = useState(false)
     const [submittedData, setSubmittedData] = useState(null)
     const [permission, setPermission] = useState(false);
-    const allPermissions = useSelector(({ auth }) => auth.permissions);
     const { handleSubmit, control, setValue, watch, formState: { errors, isDirty } }
         = useForm({ defaultValues: { opening_balance: [] } })
 
@@ -92,7 +90,7 @@ function OpeningBalanceForm() {
                         title={t("OPENINGBALANCE")}
                         navigateBack={() => navigate(-1)}
                         hideActionIcon
-                        popupAction={permission ? handleSubmit(onSubmit) : ""}
+                        popupAction={handleSubmit(onSubmit)}
                         disabled={Boolean(loading) || !isDirty}
                         popupActionTitle={t("SUBMIT")}
                         checkPermission={checkPermission}

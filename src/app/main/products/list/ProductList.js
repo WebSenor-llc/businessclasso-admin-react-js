@@ -121,7 +121,7 @@ function ProductList() {
                     navigateBack={() => navigate(-1)}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'accounting_products_create'}
+                    permission={'accounting_product_create'}
                     download={true}
                     downloadData={tableData?.data?.data}
                     columns={["name", "master_product.barcode_no", "category.name", "total_qty"]}
@@ -151,6 +151,7 @@ function ProductList() {
                         resetRefresh={setRefreshTable}
                         barcodePrint
                         editRoleAction={
+                            hasActionPermission("accounting_product_update", allPermissions) ? (
                                 <Button
                                     color="secondary"
                                     variant="contained"
@@ -159,16 +160,19 @@ function ProductList() {
                                 >
                                     {t("EDIT")}
                                 </Button>
+                            ) : ""
                         }
                         viewProductDetails={
-                            <Button
-                                color="secondary"
-                                variant="contained"
-                                size="small"
-                                onGetProps={viewDetails}
-                            >
-                                {t("VIEWDETAILS")}
-                            </Button>
+                            hasActionPermission("view_accounting_product_details", allPermissions) ? (
+                                <Button
+                                    color="secondary"
+                                    variant="contained"
+                                    size="small"
+                                    onGetProps={viewDetails}
+                                >
+                                    {t("VIEWDETAILS")}
+                                </Button>
+                            ) : ""
                         }
                     />
                 </div>

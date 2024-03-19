@@ -8,6 +8,8 @@ import apiService from "src/app/services/apiService/apiService";
 import DeleteConfirmation from "src/app/common/delete-confirmation/DeleteConfirmation";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -62,6 +64,7 @@ function ExpensesCategoryList({ t, user }) {
     const [isDeleting, setIsDeleting] = useState(false)
     const [deleteData, setDeleteData] = useState(null)
     const [showDeleteModal, setShowDeleteModal] = useState(false)
+    const allPermissions = useSelector(({ auth }) => auth.permissions);
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -94,29 +97,31 @@ function ExpensesCategoryList({ t, user }) {
 
     return (
         <>
-            <div className="mb-10">
-                <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
-                    <AccordionSummary
-                        expandIcon={<AddCircleOutlineIcon />}
-                        aria-controls="panel1bh-content"
-                        id="panel1bh-header"
-                    >
-                        <Typography className="font-medium">
-                            {t("ADDCATEGORY")}
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
-                        <ExpensesCategoryForm
-                            t={t}
-                            user={user}
-                            setRefreshTable={setRefreshTable}
-                            setExpanded={setExpanded}
-                            editData={editData}
-                            setEditData={setEditData}
-                        />
-                    </AccordionDetails>
-                </Accordion>
-            </div>
+            {hasActionPermission("accounting_expenses_category_create", allPermissions) ? (
+                <div className="mb-10">
+                    <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
+                        <AccordionSummary
+                            expandIcon={<AddCircleOutlineIcon />}
+                            aria-controls="panel1bh-content"
+                            id="panel1bh-header"
+                        >
+                            <Typography className="font-medium">
+                                {t("ADDCATEGORY")}
+                            </Typography>
+                        </AccordionSummary>
+                        <AccordionDetails>
+                            <ExpensesCategoryForm
+                                t={t}
+                                user={user}
+                                setRefreshTable={setRefreshTable}
+                                setExpanded={setExpanded}
+                                editData={editData}
+                                setEditData={setEditData}
+                            />
+                        </AccordionDetails>
+                    </Accordion>
+                </div>
+            ) : ""}
 
             <FusePageCarded
                 classes={{
@@ -135,26 +140,30 @@ function ExpensesCategoryList({ t, user }) {
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}
                         editRoleAction={
-                            <Button
-                                size="small"
-                                color="secondary"
-                                variant="contained"
-                                onGetProps={editCategory}
-                            >
-                                {t("EDIT")}
-                            </Button>
-                        }
-                        deleteRowDataAction={
-                            <React.Fragment>
+                            hasActionPermission("accounting_expenses_category_update", allPermissions) ? (
                                 <Button
                                     size="small"
-                                    color="error"
+                                    color="secondary"
                                     variant="contained"
-                                    onGetProps={deleteModal}
+                                    onGetProps={editCategory}
                                 >
-                                    {t("DELETE")}
+                                    {t("EDIT")}
                                 </Button>
-                            </React.Fragment>
+                            ) : ""
+                        }
+                        deleteRowDataAction={
+                            hasActionPermission("accounting_expenses_category_delete", allPermissions) ? (
+                                <React.Fragment>
+                                    <Button
+                                        size="small"
+                                        color="error"
+                                        variant="contained"
+                                        onGetProps={deleteModal}
+                                    >
+                                        {t("DELETE")}
+                                    </Button>
+                                </React.Fragment>
+                            ) : ""
                         }
                     />
                 }

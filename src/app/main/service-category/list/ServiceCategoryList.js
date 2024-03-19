@@ -7,6 +7,7 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import { Button } from "@mui/material"
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -77,7 +78,7 @@ function ServiceCategoryList() {
                     action={"/apps/service-category/form"}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'accounting_products_category_create'}
+                    permission={'accounting_services_category_create'}
                     navigateBack={() => navigate(-1)}
                     download={true}
                     downloadData={tableData?.data?.data}
@@ -93,14 +94,16 @@ function ServiceCategoryList() {
                         onGetTableData={onGetTableData}
                         resource={"category?item_type=Service&store_id=" + user?.data?.selected_store?.id}
                         editRoleAction={
-                            <Button
-                                color="secondary"
-                                variant="contained"
-                                size="small"
-                                onGetProps={pageEditProps}
-                            >
-                                {t("EDIT")}
-                            </Button>
+                            hasActionPermission("accounting_services_category_update", allPermissions) ? (
+                                <Button
+                                    color="secondary"
+                                    variant="contained"
+                                    size="small"
+                                    onGetProps={pageEditProps}
+                                >
+                                    {t("EDIT")}
+                                </Button>
+                            ) : ""
                         }
                         actionLength={2}
                     />

@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import PaymentDialog from "../../payment-modal/PaymentDialog";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -126,7 +127,9 @@ function CreditPurchaseList() {
                             cols={cols}
                             onGetTableData={onGetTableData}
                             creditList
-                            requestedAdPayButton={true}
+                            requestedAdPayButton={
+                                hasActionPermission("accounting_settle_purchase_due", allPermissions) ? true : false
+                            }
                             onGetProps={handlePay}
                             isRefresh={isRefresh}
                             resetRefresh={setIsRefresh}

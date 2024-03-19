@@ -94,7 +94,7 @@ function ProductCategoryList() {
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
           visibleButton={permission}
-          permission={'accounting_products_category_create'}
+          permission={'accounting_product_category_create'}
           download={true}
           downloadData={tableData?.data?.data}
           columns={["name", "description", "created_at"]}
@@ -123,14 +123,16 @@ function ProductCategoryList() {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
-              <Button
-                color="secondary"
-                variant="contained"
-                size="small"
-                onGetProps={pageEditProps}
-              >
-                {t("EDIT")}
-              </Button>
+              hasActionPermission("accounting_product_category_update", allPermissions) ? (
+                <Button
+                  color="secondary"
+                  variant="contained"
+                  size="small"
+                  onGetProps={pageEditProps}
+                >
+                  {t("EDIT")}
+                </Button>
+              ) : ""
             }
           />
         </div>

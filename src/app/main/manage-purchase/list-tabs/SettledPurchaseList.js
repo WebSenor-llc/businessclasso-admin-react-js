@@ -146,47 +146,55 @@ function SettledPurchaseList({ t, user, allPermissions }) {
                 isRefresh={refreshTable}
                 resetRefresh={setRefreshTable}
                 editRoleAction={
-                    <Button
-                        size="small"
-                        variant="contained"
-                        color="secondary"
-                        onGetProps={pageEditProps}
-                    >
-                        {t("EDIT")}
-                    </Button>
-                }
-                downloadInvoice={
-                    <Button
-                        size="small"
-                        color="secondary"
-                        variant="contained"
-                        className="ml-3"
-                        onGetProps={handleDownloadInvoice}
-                    >
-                        {t("DOWNLOADINVOICE")}
-                    </Button>
-                }
-                purchaseReturnAction={
-                    <React.Fragment>
+                    hasActionPermission("accounting_purchase_update", allPermissions) ? (
                         <Button
                             size="small"
                             variant="contained"
                             color="secondary"
-                            onGetProps={handlePurchaseReturn}
+                            onGetProps={pageEditProps}
                         >
-                            {t("RETURN")}
+                            {t("EDIT")}
                         </Button>
-                    </React.Fragment>
+                    ) : ""
+                }
+                downloadInvoice={
+                    hasActionPermission("accounting_purchase_invoice_download", allPermissions) ? (
+                        <Button
+                            size="small"
+                            color="secondary"
+                            variant="contained"
+                            className="ml-3"
+                            onGetProps={handleDownloadInvoice}
+                        >
+                            {t("DOWNLOADINVOICE")}
+                        </Button>
+                    ) : ""
+                }
+                purchaseReturnAction={
+                    hasActionPermission("accounting_purchase_return", allPermissions) ? (
+                        <React.Fragment>
+                            <Button
+                                size="small"
+                                variant="contained"
+                                color="secondary"
+                                onGetProps={handlePurchaseReturn}
+                            >
+                                {t("RETURN")}
+                            </Button>
+                        </React.Fragment>
+                    ) : ""
                 }
                 viewInvoice={
-                    <Button
-                        size="small"
-                        variant="contained"
-                        color="secondary"
-                        onGetProps={handleViewInvoice}
-                    >
-                        {t("VIEWINVOICE")}
-                    </Button>
+                    hasActionPermission("accounting_purchase_view_invoice", allPermissions) ? (
+                        <Button
+                            size="small"
+                            variant="contained"
+                            color="secondary"
+                            onGetProps={handleViewInvoice}
+                        >
+                            {t("VIEWINVOICE")}
+                        </Button>
+                    ) : ""
                 }
             />
         </React.Fragment>
