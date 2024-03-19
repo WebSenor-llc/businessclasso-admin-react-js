@@ -917,7 +917,7 @@ const navigationConfig = [
             sub_title: "",
             translate: "VIEWMETACATEGORY",
             type: "item",
-            permission: ["All"],
+            permission: ["sidebar_meta_categories"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: '/apps/meta-category/list'
 
@@ -928,7 +928,7 @@ const navigationConfig = [
             title: "View Suggestions",
             translate: "VIEWSUGGESTIONS",
             type: "item",
-            permission: ["All"],
+            permission: ["view_meta_category_suggestions"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: '/apps/meta-category/suggestions/list'
           },

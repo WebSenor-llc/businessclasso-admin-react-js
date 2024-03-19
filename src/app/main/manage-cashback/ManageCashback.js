@@ -13,8 +13,6 @@ import hasActionPermission from "src/utils/hasActionPermission";
 
 export default function ManageCashback() {
     const { t } = useTranslation("manage-cashback")
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
-    const [hasPermission, setHasPermission] = useState(false)
     const dispatch = useDispatch()
     const navigate = useNavigate();
     const [form, setForm] = useState({
@@ -59,9 +57,6 @@ export default function ManageCashback() {
     }
     useEffect(() => {
         getData();
-        if (hasActionPermission("admin_cashback_update", allPermissions)) {
-            setHasPermission(true)
-        }
     }, [])
 
     const onSubmit = async (data, type) => {
@@ -434,13 +429,11 @@ export default function ManageCashback() {
 
                                             </div>
 
-                                            {hasPermission && (
-                                                <>
-                                                    {child?.id != 'after_review' && (
-                                                        <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : t("SUBMIT") : t("SUBMIT")}</Button>
-                                                    )}
-                                                </>
-                                            )}
+                                            <>
+                                                {child?.id != 'after_review' && (
+                                                    <Button type="submit" disabled={selected !== '' ? child.id !== selected ? true : loading : false} onClick={() => { setSelected(child.id); onSubmit(form[child.id] ? form[child.id] : "", child.id); }} variant="contained" className="text-white w-fit flex items-center float-right mb-10" color="secondary">{child.id === selected ? loading ? <CircularProgress size={18} style={{ height: 18, width: 18 }} /> : t("SUBMIT") : t("SUBMIT")}</Button>
+                                                )}
+                                            </>
                                         </CardContent>
                                     </Card>
                                 </>

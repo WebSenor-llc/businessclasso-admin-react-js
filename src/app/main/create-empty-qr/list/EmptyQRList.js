@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import { PDFViewer } from '@react-pdf/renderer';
 import NewQRTemplate from "./NewQRTemplate";
+import { useSelector } from "react-redux";
+import hasActionPermission from "src/utils/hasActionPermission";
 
 const cols = [
     {
@@ -49,6 +51,7 @@ function EmptyQRList() {
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
+    const allPermissions = useSelector(({ auth }) => auth.permissions);
 
     function pageEditProps(rowData) {
         navigate("/apps/create-empty-qr/form/" + rowData?.id);
@@ -80,7 +83,7 @@ function EmptyQRList() {
                     navigateBack={() => { navigate(-1) }}
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={'admin_empty_qr_create'}
+                    permission={'create_empty_qr'}
                     download={true}
                     downloadData={tableData?.data?.data}
                     columns={["id", "image_src", "promoter.name", "created_at"]}
@@ -95,7 +98,10 @@ function EmptyQRList() {
                     <ListTable
                         isQR={true}
                         propsFilter={true}
-                        isCheckbox={true}
+                        isCheckbox={
+                            hasActionPermission("download_and_assign_qr", allPermissions)
+                                ? true : false
+                        }
                         isQRDownload={true}
                         isAddPromoter={true}
                         cols={cols}

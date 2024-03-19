@@ -96,7 +96,7 @@ function MetaCategoryList() {
     setExcel({ link: "", file: "" })
     setOpenModal(false);
   }
-  
+
   const handleFileUpload = () => {
     const _form = new FormData();
     _form.append('file', excel?.file);
@@ -162,10 +162,10 @@ function MetaCategoryList() {
             title={t("METACATEGORY")}
             metaCategoryForm
             navigateBack={() => { navigate(-1) }}
-            download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+            download={true}
             downloadData={tableData?.data?.data}
             columns={["id", "name", "type", "status"]}
-            downloadPdf={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+            downloadPdf={true}
           />
         }
         content={
@@ -191,10 +191,10 @@ function MetaCategoryList() {
               isRefresh={refreshTable}
               deleteMethod="DELETE"
               resetRefresh={setRefreshTable}
-              isDeletable={hasActionPermission("admin_meta_category_delete", allPermissions) ? true : false}
+              isDeletable={hasActionPermission("meta_category_delete", allPermissions) ? true : false}
               isMetaCategory={true}
               editRoleAction={
-                hasActionPermission("admin_meta_category_update", allPermissions) ? (
+                hasActionPermission("meta_category_update", allPermissions) ? (
                   <Button
                     size="small"
                     color="secondary"
@@ -206,16 +206,18 @@ function MetaCategoryList() {
                 ) : ""
               }
               viewRowData={
-                <React.Fragment>
-                  <Button
-                    size="small"
-                    color="secondary"
-                    variant="contained"
-                    onGetProps={pageViewProps}
-                  >
-                    {t("VIEW")}
-                  </Button>
-                </React.Fragment>
+                hasActionPermission("view_sub_categories", allPermissions) ? (
+                  <React.Fragment>
+                    <Button
+                      size="small"
+                      color="secondary"
+                      variant="contained"
+                      onGetProps={pageViewProps}
+                    >
+                      {t("VIEW")}
+                    </Button>
+                  </React.Fragment>
+                ) : ""
               }
             />
           </div>

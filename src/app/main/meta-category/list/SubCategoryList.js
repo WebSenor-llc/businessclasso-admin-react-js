@@ -178,20 +178,20 @@ function SubCategoryList() {
                 }}
                 header={
                     <CommonListHeader
-                        isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
                         metaCategoryForm
                         setOpenModal={setOpenModal}
                         title={formattedHeading()}
                         action={`/apps/meta-category/${type}/${id}/form`}
                         redirectUrl={'/apps/meta-category/list'}
-                        download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
-                        downloadPdf={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+                        isMetaCategory={true}
+                        download={true}
+                        downloadPdf={true}
                         uploadButtonLabel="Upload Categrory"
                         columns={["name", "type", "status", "created_at"]}
                         downloadData={tableData?.data?.data}
                         checkPermission={checkPermission}
                         visibleButton={permission}
-                        permission={'admin_meta_category_create'}
+                        permission={'create_sub_categories'}
                     />
                 }
                 content={
@@ -216,10 +216,10 @@ function SubCategoryList() {
                             isRefresh={refreshTable}
                             resetRefresh={setRefreshTable}
                             deleteMethod="DELETE"
-                            isDeletable={hasActionPermission("admin_meta_category_delete", allPermissions) ? true : false}
+                            isDeletable={hasActionPermission("meta_category_delete", allPermissions) ? true : false}
                             isMetaCategory={true}
                             editRoleAction={
-                                hasActionPermission("admin_meta_category_update", allPermissions) ? (
+                                hasActionPermission("meta_category_update", allPermissions) ? (
                                     <Button
                                         size="small"
                                         color="secondary"
@@ -231,16 +231,18 @@ function SubCategoryList() {
                                 ) : ""
                             }
                             viewRowData={
-                                <React.Fragment>
-                                    <Button
-                                        size="small"
-                                        color="secondary"
-                                        variant="contained"
-                                        onGetProps={pageViewProps}
-                                    >
-                                        {t("VIEW")}
-                                    </Button>
-                                </React.Fragment>
+                                hasActionPermission("view_sub_categories", allPermissions) ? (
+                                    <React.Fragment>
+                                        <Button
+                                            size="small"
+                                            color="secondary"
+                                            variant="contained"
+                                            onGetProps={pageViewProps}
+                                        >
+                                            {t("VIEW")}
+                                        </Button>
+                                    </React.Fragment>
+                                ) : ""
                             }
                             actionLength={2}
                         />

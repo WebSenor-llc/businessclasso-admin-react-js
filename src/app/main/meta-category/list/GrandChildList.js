@@ -163,9 +163,9 @@ function GrandChildList() {
                 header={
                     <CommonListHeader
                         title={child_name}
-                        isMetaCategory={hasActionPermission("admin_meta_category_upload", allPermissions) ? true : false}
-                        download={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
-                        downloadPdf={hasActionPermission("admin_meta_category_export", allPermissions) ? true : false}
+                        isMetaCategory={true}
+                        download={true}
+                        downloadPdf={true}
                         downloadData={tableData?.data?.data}
                         uploadButtonLabel="Upload Categrory"
                         setOpenModal={setOpenModal}
@@ -174,7 +174,7 @@ function GrandChildList() {
                         columns={["name", "type", "status", "created_at"]}
                         checkPermission={checkPermission}
                         visibleButton={permission}
-                        permission={"admin_meta_category_create"}
+                        permission={"create_sub_categories"}
                     />
                 }
                 content={
@@ -202,7 +202,7 @@ function GrandChildList() {
                             isDeletable={hasActionPermission("admin_meta_category_delete", allPermissions) ? true : false}
                             isMetaCategory={true}
                             editRoleAction={
-                                hasActionPermission("admin_meta_category_update", allPermissions) ? (
+                                hasActionPermission("meta_category_update", allPermissions) ? (
                                     <Button
                                         size="small"
                                         color="secondary"
