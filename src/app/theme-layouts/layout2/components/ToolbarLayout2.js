@@ -57,16 +57,6 @@ function ToolbarLayout2(props) {
 
             <AdjustFontSize />
 
-            {/* <FullScreenToggle /> */}
-
-            {/* <NavigationSearch /> */}
-
-            {/* <Hidden lgUp>
-              <ChatPanelToggleButton />
-            </Hidden> */}
-
-            {/* <QuickPanelToggleButton /> */}
-
             <NotificationPanelToggleButton />
 
             <SettingsPanel />

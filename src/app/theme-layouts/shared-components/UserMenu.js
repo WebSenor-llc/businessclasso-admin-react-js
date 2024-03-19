@@ -42,7 +42,7 @@ function UserMenu(props) {
     <>
       <SignOutPage signOut={signOut} />
       <div
-        className="min-h-40 min-w-40 px-0 md:px-16 py-0 md:py-6 flex cursor-pointer"
+        className="min-h-40 min-w-40 px-10 md:px-16 py-0 md:py-6 flex cursor-pointer"
         onClick={userMenuClick}
         color="inherit"
       >

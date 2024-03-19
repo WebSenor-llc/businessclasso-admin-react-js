@@ -66,17 +66,9 @@ function ToolbarLayout3(props) {
               )}
             </Hidden>
 
-            {/* <Hidden lgUp>
-              <ChatPanelToggleButton />
-            </Hidden> */}
-
             <LanguageSwitcher />
 
             <AdjustFontSize />
-
-            {/* <FullScreenToggle /> */}
-
-            {/* <QuickPanelToggleButton /> */}
 
             <NotificationPanelToggleButton />
 

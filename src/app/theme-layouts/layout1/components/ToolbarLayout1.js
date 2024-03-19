@@ -46,7 +46,7 @@ function ToolbarLayout1(props) {
         }}
         position="static"
       >
-        <Toolbar className="p-0 min-h-48 md:min-h-64">
+        <Toolbar className="p-0 min-h-48 md:min-h-64 justify-between">
           <div className="flex px-16">
             {config.navbar.display && config.navbar.position === 'left' && (
               <>
@@ -74,11 +74,13 @@ function ToolbarLayout1(props) {
             </Hidden>
           </div>
 
-          <div className="flex-1">
-            {permissions.length > 0 && (
-              <NavigationSearch permissions={permissions} />
-            )}
-          </div>
+          <Hidden lgDown>
+            <div className="flex-1">
+              {permissions.length > 0 && (
+                <NavigationSearch permissions={permissions} />
+              )}
+            </div>
+          </Hidden>
 
           <div className="flex items-center px-8 h-full overflow-x-auto">
             <LanguageSwitcher />
@@ -87,21 +89,7 @@ function ToolbarLayout1(props) {
               <AdjustFontSize />
             </div>
 
-            {/* <div className='hidden md:block'>
-              <FullScreenToggle />
-            </div> */}
-
-            {/* <NavigationSearch /> */}
-
-            {/* <Hidden lgUp>
-              <ChatPanelToggleButton />
-            </Hidden> */}
-
-            {/* <QuickPanelToggleButton /> */}
-
             <NotificationPanelToggleButton />
-
-            {/*  <SettingsPanel /> */}
 
             <UserMenu />
           </div>
