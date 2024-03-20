@@ -118,19 +118,17 @@ function SaleReturnForm() {
             _form.append("overallreturn", 0)
         }
         if (form?.remark) {
-            _form.append('remark', data?.remark)
+            _form.append('remark', form?.remark)
         }
-        if (form?.return_type?.id != "Overall") {
-            products?.forEach((product, index) => {
-                _form.append(`product[${index}][product_id]`, product?.product_id?.id)
-                _form.append(`product[${index}][per_product_price]`, product?.price)
-                _form.append(`product[${index}][qty]`, product?.return_qty)
-                _form.append(`product[${index}][purchase_item_id]`, product?.purchase_item_id)
-                _form.append(`product[${index}][sale_item_id]`, product?.sale_item_id)
-                _form.append(`product[${index}][store_id]`, product?.store_id)
-                _form.append(`product[${index}][selling_price]`, product?.selling_price)
-            })
-        }
+        products?.forEach((product, index) => {
+            _form.append(`product[${index}][product_id]`, product?.product_id?.id)
+            _form.append(`product[${index}][per_product_price]`, product?.price)
+            _form.append(`product[${index}][qty]`, product?.return_qty)
+            _form.append(`product[${index}][purchase_item_id]`, product?.purchase_item_id)
+            _form.append(`product[${index}][sale_item_id]`, product?.sale_item_id)
+            _form.append(`product[${index}][store_id]`, product?.store_id)
+            _form.append(`product[${index}][selling_price]`, product?.selling_price)
+        })
         apiService.saleReturn(_form).then(res => {
             if (res?.code == 200) {
                 setConfirmModal(false)
