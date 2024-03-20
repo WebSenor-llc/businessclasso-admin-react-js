@@ -14,7 +14,7 @@ const ManageExpensesConfig = {
   },
   routes: [
     {
-      permission: '',
+      permission: 'accounting_manage_expenses',
       path: "/apps/manage-expenses",
       element: <ManageExpenses />,
     },

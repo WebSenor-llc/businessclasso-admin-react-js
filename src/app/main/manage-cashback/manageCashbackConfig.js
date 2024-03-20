@@ -35,7 +35,7 @@ const ManageCashbackConfig = {
         {
             path: '/apps/manage-cashback',
             element: <ManageCashback />,
-            permission: ''
+            permission: 'sidebar_cashback_management'
         }
     ],
 };

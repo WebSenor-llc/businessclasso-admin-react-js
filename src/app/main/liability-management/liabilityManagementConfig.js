@@ -15,13 +15,13 @@ const LiabilityManagementConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_liability_management',
             path: '/apps/liability-management/list',
             kyc_need: true,
             element: <LiabilityManagementList />
         },
         {
-            permission: '',
+            permission: 'accounting_liability_create',
             path: '/apps/liability-management/form',
             kyc_need: true,
             element: <LiabilityManagementForm />

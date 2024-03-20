@@ -17,7 +17,7 @@ const PurchaseReturnConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_purchase_return',
             path: '/apps/purchase-return/form/:id',
             kyc_need: true,
             element: <PurchaseReturnForm />
@@ -29,7 +29,7 @@ const PurchaseReturnConfig = {
             element: <PurchaseReturnItemList />
         },
         {
-            permission: '',
+            permission: 'accounting_purchase_return_read',
             path: '/apps/purchase-return/list',
             kyc_need: true,
             element: <PurchaseReturnList />

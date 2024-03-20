@@ -16,19 +16,19 @@ const FinancialStatementConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_balance_sheet_read',
             path: '/apps/financial-statements/balance-sheet',
             kyc_need: true,
             element: <BalanceSheet />
         },
         {
-            permission: '',
+            permission: 'accounting_profit_and_loss_read',
             path: '/apps/financial-statements/profit-and-loss',
             kyc_need: true,
             element: <ProfitAndLoss />
         },
         {
-            permission: '',
+            permission: 'accounting_profit_and_loss_read',
             path: '/apps/financial-statements/profit-and-loss/:ledger_type',
             kyc_need: true,
             element: <ProfitAndLossDetails />

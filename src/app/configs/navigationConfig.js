@@ -127,7 +127,7 @@ const navigationConfig = [
             title: "Partners",
             sub_title: "",
             type: "item",
-            permission: ["All"],
+            permission: ["partner_user_read"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             translate: "PARTNERS",
             url: "/apps/partner/list",
@@ -160,7 +160,7 @@ const navigationConfig = [
             title: "Customers",
             sub_title: "",
             type: "item",
-            permission: ["All"],
+            permission: ["sidebar_customers"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/customer/list",
           }

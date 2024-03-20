@@ -18,7 +18,7 @@ const MyEarningsConfig = {
         {
             path: '/apps/my-earnings/list',
             element: <MyEarningsList />,
-            permission: ''
+            permission: 'sidebar_my_earnings'
         }
     ]
 }

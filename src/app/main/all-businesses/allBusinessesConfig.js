@@ -14,7 +14,7 @@ const AllBusinessesConfig = {
     },
     routes: [
         {
-            permission: "",
+            permission: "sidebar_all_businesses",
             path: '/apps/all-businesses/list',
             element: <AllBusinessesList />
         },

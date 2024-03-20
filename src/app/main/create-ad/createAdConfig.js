@@ -21,47 +21,47 @@ const CreateAdConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'admin_advertisement_create',
       path: "/apps/create-ad-for-admin/form",
       element: <CreateAdForAdminForm />,
     },
     {
-      permission: '',
+      permission: 'view_admin_advertisement',
       path: "/apps/advertisement/admin/list",
       element: <AdminAdList />
     },
     {
-      permission: '',
+      permission: 'admin_advertisement_update',
       path: "/apps/create-ad-for-admin/form/:admin_ad_id",
       element: <CreateAdForAdminForm />,
     },
     {
-      permission: '',
+      permission: 'partner_advertisement_create',
       path: "/apps/create-ad-for-partner/form",
       element: <CreateAdForVendorForm />,
     },
     {
-      permission: '',
+      permission: 'view_partner_advertisement',
       path: "/apps/advertisement/partner/list",
       element: <VendorAdList />,
     },
     {
-      permission: '',
+      permission: 'partner_advertisement_update',
       path: "/apps/create-ad-for-partner/form/:vendor_ad_id",
       element: <CreateAdForVendorForm />,
     },
     {
-      permission: '',
+      permission: 'flash_advertisement_create',
       path: "/apps/create-flash-ad/form",
       element: <FlashAdForm />
     },
     {
-      permission: '',
+      permission: 'flash_advertisement_update',
       path: "/apps/create-flash-ad/form/:flash_ad_id",
       element: <FlashAdForm />
     },
     {
-      permission: '',
+      permission: 'view_flash_advertisement',
       path: "/apps/advertisement/flash/list",
       element: <FlashAdList />
     }

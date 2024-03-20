@@ -23,7 +23,7 @@ const AdvertisementConfig = {
       element: <AdvertisementList />,
     },
     {
-      permission: '',
+      permission: 'advertisement_dashboard_read',
       path: "/apps/advertisement/dashboard",
       element: <AdvertisementDashboard />
     },

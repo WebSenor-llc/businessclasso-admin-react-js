@@ -15,17 +15,17 @@ const ServicesConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_services_read',
             path: '/apps/services/list',
             element: <ServicesList />
         },
         {
-            permission: '',
+            permission: 'accounting_services_create',
             path: '/apps/services/form',
             element: <ServicesForm />
         },
         {
-            permission: '',
+            permission: 'accounting_services_update',
             path: '/apps/services/form/:service_id',
             element: <ServicesForm />
         }

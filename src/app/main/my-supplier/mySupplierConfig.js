@@ -15,17 +15,17 @@ const MySupplierConfig = {
   },
   routes: [
     {
-      permission: '',
+      permission: 'accounting_my_supplier_read',
       path: "/apps/my-supplier/list",
       element: <MySupplierList />,
     },
     {
-      permission: '',
+      permission: 'accounting_supplier_create',
       path: "/apps/my-supplier/form",
       element: <MySupplierForm />,
     },
     {
-      permission: '',
+      permission: 'accounting_supplier_update',
       path: "/apps/my-supplier/form/:supplier_id",
       element: <MySupplierForm />,
     },

@@ -15,7 +15,7 @@ const IncomeManagementConfig = {
     
       routes: [
         {
-          permission: '',
+          permission: 'accounting_manage_income',
           path: "/apps/manage-income",
           kyc_need: true,
           element: <IncomeManagement />,

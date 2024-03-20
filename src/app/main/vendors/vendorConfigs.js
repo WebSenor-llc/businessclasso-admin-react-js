@@ -27,17 +27,17 @@ const VendorConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'partner_user_read',
       path: "/apps/partner/list",
       element: <VendorList />,
     },
     {
-      permission: '',
+      permission: 'partner_user_create',
       path: "/apps/partner/form",
       element: <VendorForm />,
     },
     {
-      permission: '',
+      permission: 'partner_user_update',
       path: "/apps/update-partner/:vendor_id",
       element: <VendorForm />,
     },
@@ -47,7 +47,7 @@ const VendorConfig = {
       element: <VendorStoreList />,
     },
     {
-      permission: '',
+      permission: 'partner_user_view',
       path: "/apps/partner-view/:vendor_id",
       element: <VendorView />,
     },

@@ -15,17 +15,17 @@ const AllTransactionConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_all_transactions_read',
             path: '/apps/all-transactions/list',
             element: <AllTransactionsList />
         },
         {
-            permission: '',
+            permission: 'accounting_all_transactions_read',
             path: '/apps/all-transactions/list/:key_type',
             element: <AllTransactionsList />
         },
         {
-            permission: '',
+            permission: 'accounting_all_transactions_read',
             path: '/apps/all-transactions/details/:transaction_id/:transaction_type',
             element: <AllTransactionDetails />
         }

@@ -17,7 +17,7 @@ const CashbackConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_cashback_report',
       path: '/apps/cashback/list',
       element: <CashbackList />,
     },

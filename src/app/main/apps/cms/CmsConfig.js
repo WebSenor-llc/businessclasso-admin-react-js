@@ -18,7 +18,7 @@ const CMSConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_cms',
       path: '/apps/cms',
       element: <CMSList />,
     },

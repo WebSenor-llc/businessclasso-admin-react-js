@@ -16,7 +16,7 @@ const WalletConfig = {
     auth: authRoles.admin,
     routes: [
         {
-            permission: "",
+            permission: "sidebar_wallet_management",
             path: '/apps/wallet-history',
             element: <WalletView />
         }

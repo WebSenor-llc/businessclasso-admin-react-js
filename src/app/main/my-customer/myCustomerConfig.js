@@ -14,7 +14,7 @@ const MyCustomerConfigs = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_my_customers_read',
             path: '/apps/my-customers/list',
             element: <MyCustomerList />
         }

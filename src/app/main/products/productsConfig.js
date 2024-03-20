@@ -20,17 +20,17 @@ const ProductsConfig = {
     auth: authRoles.admin,
     routes: [
         {
-            permission: '',
+            permission: 'accounting_products_read',
             path: "/apps/products/list",
             element: <ProductList />,
         },
         {
-            permission: '',
+            permission: 'accounting_product_update',
             path: "/apps/product/form/:product_id",
             element: <ProductForm />,
         },
         {
-            permission: '',
+            permission: 'accounting_product_create',
             path: "/apps/product/form",
             element: <ProductForm />,
         },
@@ -40,12 +40,12 @@ const ProductsConfig = {
             element: <TrendingProductsList />
         },
         {
-            permission: '',
+            permission: 'accounting_out_of_stock_products_read',
             path: '/apps/out-of-stock-products/list',
             element: <OutOfStockProductList />
         },
         {
-            permission: '',
+            permission: 'view_accounting_product_details',
             path: '/apps/product/details/:product_id',
             element: <ViewProductsPurchase />
         }

@@ -15,17 +15,17 @@ const ServiceCategoryConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_service_categories_read',
             path: "/apps/service-category/list",
             element: <ServiceCategoryList />,
         },
         {
-            permission: '',
+            permission: 'accounting_services_category_create',
             path: "/apps/service-category/form",
             element: <ServiceCategoryForm />,
         },
         {
-            permission: '',
+            permission: 'accounting_services_category_update',
             path: "/apps/service-category/form/:category_id",
             element: <ServiceCategoryForm />,
         },

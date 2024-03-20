@@ -15,13 +15,13 @@ const CreditManagementConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_purchase_credit_read',
             path: '/apps/credit-management/purchase/list',
             kyc_need: true,
             element: <CreditPurchaseList />,
         },
         {
-            permission: '',
+            permission: 'accounting_sell_credit_read',
             path: '/apps/credit-management/sale/list',
             kyc_need: true,
             element: <CreditSaleList />,

@@ -14,13 +14,13 @@ const VendorToVendorSaleConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_accounting_sell_create',
             path: '/apps/vendor-to-vendor-sale/form',
             kyc_need: true,
             element: <AccountingSell />
         },
         {
-            permission: '',
+            permission: 'accounting_accounting_sell_create',
             path: '/apps/vendor-to-vendor-sale/form/:requested_sell_id',
             kyc_need: true,
             element: <AccountingSell />

@@ -10,7 +10,7 @@ const AccountingDashboardConfig = {
     auth: authRoles.admin,
     routes: [
         {
-            permission: '',
+            permission: 'accounting_dashboard_read',
             path: '/apps/accountings-inventory/dashboard',
             element: <AccountingDashboard />
         }

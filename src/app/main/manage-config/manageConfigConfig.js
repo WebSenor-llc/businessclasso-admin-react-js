@@ -18,7 +18,7 @@ const ManageConfigConfig = {
         {
             path: '/apps/settings/config',
             element: <ManageConfigList />,
-            permission: ''
+            permission: 'sidebar_manage_config'
         }
     ]
 }

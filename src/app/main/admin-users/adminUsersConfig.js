@@ -18,17 +18,17 @@ const AdminUsersConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_admin_users',
       path: "/apps/admin-role/list",
       element: <AdminUsersList />,
     },
     {
-      permission: '',
+      permission: 'admin_user_create',
       path: "/apps/admin-role/form",
       element: <AdminUserForm />,
     },
     {
-      permission: '',
+      permission: 'admin_user_create',
       path: "/apps/update-admin-role/:user_id",
       element: <AdminUserForm />,
     },

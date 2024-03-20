@@ -18,12 +18,12 @@ const CommissionConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_commission_report',
       path: '/apps/commission/list',
       element: <CommissionList />,
     },
     {
-      permission: '',
+      permission: 'sidebar_commission_dashboard',
         path: '/apps/commission/dashboard',
         element: <CommissionDashboard />,
       },

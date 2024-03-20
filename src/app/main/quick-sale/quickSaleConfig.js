@@ -16,13 +16,13 @@ const QuickSaleConfig = {
 
     routes: [
         {
-            permission: '',
+            permission: 'accounting_quick_sell_read',
             path: '/apps/quick-sale/list',
             kyc_need: true,
             element: <QuickSaleList />
         },
         {
-            permission: '',
+            permission: 'accounting_quick_sell_create',
             path: '/apps/quick-sale/form',
             kyc_need: true,
             element: <NewQuickSaleForm />

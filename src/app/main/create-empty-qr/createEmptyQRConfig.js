@@ -20,17 +20,17 @@ const CreateEmptyQRConfig = {
         {
             path: '/apps/create-empty-qr/list',
             element: <EmptyQRList />,
-            permission: ''
+            permission: 'sidebar_empty_qr'
         },
         {
             path: '/apps/create-empty-qr/form',
             element: <EmptyQRForm />,
-            permission: ''
+            permission: 'create_empty_qr'
         },
         {
             path: '/apps/assigned-qr/list',
             element: <AssignedQRList />,
-            permission: ''
+            permission: 'sidebar_assigned_qr'
         }
     ]
 }

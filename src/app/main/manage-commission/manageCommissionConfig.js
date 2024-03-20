@@ -33,7 +33,7 @@ const ManageCommissionConfig = {
       element: <ManageCommissionForm />,
     },
     {
-      permission: '',
+      permission: 'sidebar_commission_management',
       path: "/apps/manage-commission",
       element: <ManageCommission />,
     }

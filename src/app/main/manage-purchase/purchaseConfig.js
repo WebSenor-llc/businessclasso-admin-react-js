@@ -22,17 +22,17 @@ const PurchaseConfig = {
       element: <PurchaseManagementDashboard />
     },
     {
-      permission: '',
+      permission: 'accounting_purchase_read',
       path: "/apps/manage-purchase/list",
       element: <PurchaseList />,
     },
     {
-      permission: '',
+      permission: 'accounting_purchase_create',
       path: "/apps/manage-purchase/form",
       element: <PurchaseForm />
     },
     {
-      permission: '',
+      permission: 'accounting_purchase_update',
       path: "/apps/manage-purchase/form/:purchase_id",
       element: <PurchaseForm />
     }

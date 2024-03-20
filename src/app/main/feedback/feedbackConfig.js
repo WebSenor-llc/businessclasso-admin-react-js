@@ -14,7 +14,7 @@ const FeedbackConfig = {
     },
     routes: [
         {
-            permission: "",
+            permission: "sidebar_feedback",
             path: '/apps/view-feedback/list',
             element: <FeedbackList />
         },

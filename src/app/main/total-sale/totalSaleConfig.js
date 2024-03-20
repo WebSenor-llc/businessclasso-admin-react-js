@@ -8,7 +8,7 @@ const TotalSaleConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_accounting_sell_read',
             path: "/apps/total-sale/list",
             element: <TotalSaleList />
         }

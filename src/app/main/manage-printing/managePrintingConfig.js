@@ -31,97 +31,97 @@ const ManagePrintingConfig = {
         {
             path: '/apps/manage-printing/category/list',
             element: <PrintingCategoryList />,
-            permission: ''
+            permission: 'view_printing_masters'
         },
         {
             path: '/apps/manage-printing/category/form',
             element: <PrintingCategoryForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/category/form/:category_id',
             element: <PrintingCategoryForm />,
-            permission: ''
+            permission: 'printing_category_update'
         },
         {
             path: '/apps/manage-printing/:category_id/size/list',
             element: <PrintingSizeList />,
-            permission: ''
+            permission: 'view_printing_masters'
         },
         {
             path: '/apps/manage-printing/:category_id/size/form',
             element: <PrintingSizeForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/size/form/:size_id',
             element: <PrintingSizeForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/feature/list',
             element: <PrintingFeatureList />,
-            permission: ''
+            permission: 'view_printing_masters'
         },
         {
             path: '/apps/manage-printing/:category_id/feature/form',
             element: <PrintingFeatureForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/feature/form/:feature_id',
             element: <PrintingFeatureForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/product-quality/list',
             element: <ProductQualityList />,
-            permission: ''
+            permission: 'view_printing_masters'
         },
         {
             path: '/apps/manage-printing/:category_id/product-quality/form',
             element: <ProductQualityForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/product-quality/form/:product_id',
             element: <ProductQualityForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/:product_id/material-quality/list',
             element: <MaterialQualityList />,
-            permission: ''
+            permission: 'view_printing_masters'
         },
         {
             path: '/apps/manage-printing/:category_id/:product_id/material-quality/form',
             element: <MaterialQualityForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/:product_id/material-quality/form/:material_id',
             element: <MaterialQualityForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/:category_id/price/list',
             element: <PrintingPriceList />,
-            permission: ''
+            permission: 'view_printing_masters'
         },
         {
             path: '/apps/manage-printing/:category_id/price/form',
             element: <PrintingPriceForm />,
-            permission: ''
+            permission: 'printing_category_create'
         },
         {
             path: '/apps/manage-printing/requests/list',
             element: <PrintingRequestList />,
-            permission: ''
+            permission: 'view_printing_requests'
         },
         {
             path: '/apps/manage-printing/requests/form/:request_id',
             element: <PrintingRequestForm />,
-            permission: ''
+            permission: 'printing_request_update'
         }
     ]
 }

@@ -18,12 +18,12 @@ const pollsReportConfig = {
     auth: authRoles.admin,
     routes: [
         {
-            permission: '',
+            permission: 'view_poll_reports',
             path: "/apps/polls-report/list",
             element: <PollsReportList />
         },
         {
-            permission: '',
+            permission: 'view_poll_reports',
             path: '/apps/polls-report/detials/:poll_id',
             element: <PollDetailsList />
         }

@@ -22,27 +22,27 @@ const CustomerConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_customers',
       path: '/apps/customer/list',
       element: <CustomerList />,
     },
     {
-      permission: '',
+      permission: 'customer_user_create',
       path: '/apps/customer/form',
       element: <CustomerForm />,
     },
     {
-      permission: '',
+      permission: 'customer_user_update',
       path: '/apps/update-customer/:customer_id',
       element: <CustomerForm />,
     },
     {
-      permission: '',
+      permission: 'view_customer_details',
       path: '/apps/customer-view/:customer_id',
       element: <CustomerView />,
     },
     {
-      permission: '',
+      permission: 'customer_dashboard_read',
       path: '/apps/customer/dashboard',
       element: <CustomerDashboard />,
     },

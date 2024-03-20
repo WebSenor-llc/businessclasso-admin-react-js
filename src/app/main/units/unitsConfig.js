@@ -11,17 +11,17 @@ const UnitsConfig = {
     auth: authRoles.admin,
     routes: [
         {
-            permission: '',
+            permission: 'accounting_units_read',
             path: "/apps/units/list",
             element: <UnitsList />
         },
         {
-            permission: '',
+            permission: 'accounting_units_create',
             path: "/apps/units/form",
             element: <UnitsForm />
         },
         {
-            permission: '',
+            permission: 'accounting_units_update',
             path: "/apps/units/form/:unit_id",
             element: <UnitsForm />
         }

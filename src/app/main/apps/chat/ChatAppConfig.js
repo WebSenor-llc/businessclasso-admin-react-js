@@ -20,7 +20,7 @@ const ChatAppConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_my_chats',
       path: 'apps/chat',
       element: <ChatApp />,
       children: [

@@ -16,19 +16,19 @@ const MyAssetsConfig = {
 
   routes: [
     {
-      permission: '',
+      permission: 'accounting_manage_assets',
       path: "/apps/my-assets/list",
       kyc_need: true,
       element: <MyAssetsList />,
     },
     {
-      permission: '',
+      permission: 'accounting_assets_create',
       path: "/apps/my-assets/form",
       kyc_need: true,
       element: <MyAssetsForm />,
     },
     {
-      permission: '',
+      permission: 'accounting_assets_settle',
       path: "/apps/my-assets/form/:assets_id",
       kyc_need: true,
       element: <MyAssetsForm />,

@@ -14,7 +14,7 @@ const PayoutRequestsConfig = {
     },
     routes: [
         {
-            permission: "",
+            permission: "sidebar_payout_requests",
             path: "/apps/payout-requests/list",
             element: <PayoutRequestsList />
         }

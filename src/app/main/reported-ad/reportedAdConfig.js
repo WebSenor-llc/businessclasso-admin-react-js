@@ -16,7 +16,7 @@ const ReportedAdConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'view_reported_advertisement',
       path: "/apps/reported-ad/list",
       element: <ReportedAdList />,
     },

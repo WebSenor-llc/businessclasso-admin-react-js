@@ -19,12 +19,12 @@ const AgentConfig = {
         {
             path: "/apps/promoters/list",
             element: <AgentList />,
-            permission: ''
+            permission: 'sidebar_promoters'
         },
         {
             path: "/apps/promoters/overview/:promter_id",
             element: <AgentOverview />,
-            permission: ''
+            permission: 'promoter_commission_read'
         }
     ]
 }

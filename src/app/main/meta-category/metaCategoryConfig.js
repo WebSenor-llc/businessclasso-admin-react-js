@@ -29,47 +29,47 @@ const MetaCategoryConfig = {
         {
             path: '/apps/meta-category/form/:id',
             element: <MetaCategoryForm />,
-            permission: ''
+            permission: 'meta_category_update'
         },
         {
             path: '/apps/meta-category/list',
             element: <MetaCategoryList />,
-            permission: ''
+            permission: 'sidebar_meta_categories'
         },
         {
             path: '/apps/meta-category/:type/:id/list',
             element: <SubCategoryList />,
-            permission: ''
+            permission: 'view_sub_categories'
         },
         {
             path: '/apps/meta-category/:type/:parent_id/form',
             element: <SubCategoryForm />,
-            permission: ''
+            permission: 'create_sub_categories'
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_id/form',
             element: <SubCategoryForm />,
-            permission: ''
+            permission: 'create_sub_categories'
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_name/:child_id/list',
             element: <GrandChildList />,
-            permission: ''
+            permission: 'view_sub_categories'
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_name/:child_id/form',
             element: <GrandChildForm />,
-            permission: ''
+            permission: 'create_sub_categories'
         },
         {
             path: '/apps/meta-category/:type/:parent_id/:child_name/:child_id/form/:subchild_id',
             element: <GrandChildForm />,
-            permission: ''
+            permission: 'create_sub_categories'
         },
         {
             path: '/apps/meta-category/suggestions/list',
             element: <MetaSuggestionList />,
-            permission: ''
+            permission: 'view_meta_category_suggestions'
         }
     ],
 };

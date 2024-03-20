@@ -15,13 +15,13 @@ const CapitalManagementConfig = {
     },
     routes: [
         {
-            permission: '',
+            permission: 'accounting_capital_management',
             path: '/apps/capital-management/list',
             kyc_need: true,
             element: <CapitalList />
         },
         {
-            permission: '',
+            permission: 'accounting_capitals_create',
             path: '/apps/capital-management/form',
             kyc_need: true,
             element: <CapitalForm />

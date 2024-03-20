@@ -19,12 +19,12 @@ const RequestedAdDesignConfig = {
         {
             path: '/apps/requested-ad-design/list',
             element: <RequestedAdDesignList />,
-            permission: ''
+            permission: 'view_request_ad_design'
         },
         {
             path: '/apps/requested-ad-design/form/:id',
             element: <RequestedAdDesignForm />,
-            permission: ''
+            permission: 'update_request_ad_design'
         }
     ]
 }

@@ -20,7 +20,7 @@ const OpeningBalanceConfing = {
             element: <AccountingDashboard />
         },
         {
-            permission: '',
+            permission: 'accounting_opening_balance',
             path: '/apps/opening-balance/form',
             element: <OpeningBalanceForm />
         }

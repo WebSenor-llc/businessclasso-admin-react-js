@@ -19,15 +19,15 @@ const ProductCategoryConfig = {
         {
             path: "/apps/product-category/list",
             element: <ProductCategoryList />,
-            permission: ''
+            permission: 'accounting_product_categories_read'
         },
         {
-            permission: '',
+            permission: 'accounting_product_category_create',
             path: "/apps/product-category/form",
             element: <ProductCategoryForm />,
         },
         {
-            permission: '',
+            permission: 'accounting_product_category_update',
             path: "/apps/product-category/form/:category_id",
             element: <ProductCategoryForm />,
         },

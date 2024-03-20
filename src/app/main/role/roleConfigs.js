@@ -18,18 +18,18 @@ const RoleConfig = {
   auth: authRoles.admin,
   routes: [
     {
-      permission: '',
+      permission: 'sidebar_roles',
       path: "/apps/role/list",
       element: <Role />,
     },
 
     {
-      permission: '',
+      permission: 'admin_role_create',
       path: "/apps/role/form",
       element: <RoleForm />,
     },
     {
-      permission: '',
+      permission: 'admin_role_update',
       path: "/apps/update-role/:role_id",
       element: <RoleForm />,
     },
