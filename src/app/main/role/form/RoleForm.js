@@ -1,5 +1,4 @@
 import { TextFieldFormsy } from "@fuse/core/formsy";
-import FuseCheckBoxGroup from "@fuse/core/formsy/FuseCheckBoxGroup";
 import FuseAnimate from "@fuse/core/FuseAnimate";
 import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
@@ -10,28 +9,26 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import apiService from "src/app/services/apiService/apiService";
+import Checkboxes from "./Checkboxes";
 
 export default function RoleForm() {
   const { t } = useTranslation("role")
-  const [loading, setLoading] = useState(false);
-  const [givenPermissions, setGivenPermission] = useState([]);
   const theme = useTheme();
+  const navigate = useNavigate();
   const { role_id } = useParams();
+  const [loading, setLoading] = useState(false);
   const { form, handleChange, setForm } = useForm({
     name: "",
     title: "",
     permission: [],
   });
   const [errors, setErrors] = useState();
-  const navigate = useNavigate();
-  const [idArray, setIdArray] = useState([]);
   const [element, setElement] = useState([]);
 
   const getRoleData = (id) => {
     setLoading(true);
     let tags = [];
     let tempArray = [];
-
     apiService.getRoleByID(id).then((res) => {
       if (res.status === 200) {
         setLoading(false);
@@ -41,7 +38,6 @@ export default function RoleForm() {
             tempArray.push(element.name);
           });
         }
-        setGivenPermission(tags);
         getPermission(tags);
         setForm({
           name: res.data[0]?.name,
@@ -51,24 +47,19 @@ export default function RoleForm() {
       }
     });
   };
-  
+
   const getPermission = (data) => {
     setLoading(true);
     apiService.getAllPermission().then((res) => {
       if (res.code === 200) {
         setLoading(false);
         let pages = [];
-        let temp = [];
         if (res.data.length > 0) {
           if (role_id) {
             res.data.map((element, key) => {
               let isCheckedArray = data.filter(
                 (item) => item.permission_group_id === element.id
               );
-
-              isCheckedArray.forEach((element) => {
-                temp.push(element.name);
-              });
 
               pages.push({
                 ...element,
@@ -78,7 +69,6 @@ export default function RoleForm() {
                     : isCheckedArray.length === element.permissions.length,
               });
             });
-            setIdArray(temp);
             setElement(pages);
           } else {
             setElement(res.data);
@@ -130,34 +120,8 @@ export default function RoleForm() {
     }
   }
 
-  const onhandleChange = (name) => {
-    let permissionArray = [...form.permission];
-    let _copidArray = [...permissionArray];
-    if (name.length <= 1) {
-      if (name[0] !== "") {
-        if (_copidArray.includes(name[0]?.name)) {
-          _copidArray.splice(_copidArray.indexOf(name[0]?.name), 1);
-        } else {
-          _copidArray.push(name[0]?.name);
-        }
-        permissionArray = _copidArray;
-      } else {
-        permissionArray = [];
-      }
-    } else {
-      name.map((element) => {
-        if (permissionArray.includes(element)) {
-        } else {
-          permissionArray.push(element);
-        }
-      });
-    }
-    setForm({ ...form, ["permission"]: permissionArray });
-  };
-
   useEffect(() => {
     if (role_id) {
-      // getPermission();
       getRoleData(role_id);
     } else {
       getPermission();
@@ -243,21 +207,20 @@ export default function RoleForm() {
               />
             </div>
             <div className="grid grid-cols-1 ">
-              {element.length > 0 &&
-                element.map((element, key) => {
+              {element?.length > 0 && (
+                element?.map((element, key) => {
                   return (
-                    <FuseCheckBoxGroup
+                    <Checkboxes
                       key={key}
-                      title={element.name}
-                      title_id={element.id}
-                      subTitle={element.permissions}
-                      isCheckedArray={element.isChecked}
-                      givenPermissions={idArray}
-                      caption={"(Select All )"}
-                      onCheckBoxCheck={onhandleChange}
+                      title={element?.name}
+                      title_id={element?.id}
+                      permissions={element?.permissions}
+                      form={form}
+                      setForm={setForm}
                     />
                   )
-                })}
+                })
+              )}
             </div>
           </Formsy>
         </div>
