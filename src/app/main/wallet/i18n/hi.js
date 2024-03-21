@@ -1,7 +1,8 @@
 
 const locale = {
     WALLETHISTORY: "वॉलेट इतिहास",
-    CURRENTBALANCE: "वर्तमान शेष",
+    WALLETBALANCE: "वर्तमान शेष",
+    CUSTOMERLIABILITY: "ग्राहक दायित्व शेष",
     WALLETTOPUP: "वॉलेट टॉपअप",
     PAYMENTSUCCESS: "भुगतान सफलतापूर्वक",
     SOMETHINGWENTWRONG: "कुछ गलत हो गया",

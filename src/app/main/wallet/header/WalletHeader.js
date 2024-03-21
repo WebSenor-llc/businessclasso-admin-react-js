@@ -6,9 +6,10 @@ import { Button } from "@mui/material"
 import hasActionPermission from "src/utils/hasActionPermission";
 import TopupWalletDialog from "../pop-up/TopupWalletDialog";
 
-function WalletHeader({ t, walletBalance, setRefreshTable }) {
+function WalletHeader({ t, user, walletBalance, setRefreshTable }) {
   const [showTopup, setShowTopup] = useState(false)
   const allPermissions = useSelector(({ auth }) => auth.permissions);
+  const currency = user?.data?.selected_store?.currency_data?.symbol
 
   return (
     <div className="flex flex-col sm:flex-row space-y-16 sm:space-y-0 flex-1 w-full items-center justify-between py-32 px-24 md:px-32">
@@ -23,11 +24,19 @@ function WalletHeader({ t, walletBalance, setRefreshTable }) {
           {t("WALLETHISTORY")}
         </Typography>
 
-        <div className="flex items-center gap-10 mt-5">
-          <Typography className="font-semibold">
-            {t("CURRENTBALANCE")}:
-            <span className="ml-2"> ₹ {walletBalance || 0}</span>
-          </Typography>
+        <div className="flex items-center gap-20 mt-10">
+          <div className="bg-white p-20 rounded-md text-center shadow-md">
+            <Typography className="font-medium">{t("WALLETBALANCE")}</Typography>
+            <Typography className="font-semibold mt-5">
+              {currency} {walletBalance?.main_wallet ? (parseFloat(walletBalance?.main_wallet))?.toFixed(2) : 0}
+            </Typography>
+          </div>
+          <div className="bg-white p-20 rounded-md text-center shadow-md">
+            <Typography className="font-medium">{t("CUSTOMERLIABILITY")}</Typography>
+            <Typography className="font-semibold mt-5">
+              {currency} {walletBalance?.customer_liability_wallet ? (parseFloat(walletBalance?.customer_liability_wallet))?.toFixed(2) : 0}
+            </Typography>
+          </div>
         </div>
       </div>
 

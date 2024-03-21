@@ -1,7 +1,8 @@
 
 const locale = {
     WALLETHISTORY: "Wallet History",
-    CURRENTBALANCE: "Current Balance",
+    WALLETBALANCE: "Wallet Balance",
+    CUSTOMERLIABILITY: "Customer Liability Balance",
     WALLETTOPUP: "Wallet Topup",
     PAYMENTSUCCESS: "Payment successfully!",
     SOMETHINGWENTWRONG: "Something went wrong!",

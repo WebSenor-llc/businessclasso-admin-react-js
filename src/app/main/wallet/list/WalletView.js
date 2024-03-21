@@ -52,12 +52,12 @@ const cols = [
 ]
 
 function WalletHistory() {
+    const { user } = store.getState();
     const { t } = useTranslation("wallet")
     const [tableData, setTableData] = useState(null)
     const [permission, setPermission] = useState(false)
     const [refreshTable, setRefreshTable] = useState(false)
     const [loading, setLoading] = useState(false)
-    const { user } = store.getState();
     const [analytics, setAnalytics] = useState([])
     const [wallet_Balance, setWallet_Balance] = useState(0);
 
@@ -65,21 +65,15 @@ function WalletHistory() {
         setLoading(true);
         apiService.getWalletStaticalData(user?.data?.selected_store?.id).then((res) => {
             setAnalytics(res?.data);
-        })
-            .catch((err) => {
-                console.log(err);
-            })
-            .finally(() => {
-                setLoading(false);
-            })
+        }).catch((err) => console.log(err)).finally(() => setLoading(false))
     }
 
     const walletBalance = () => {
         apiService.getWalletBalance(user?.data?.selected_store?.id).then((res) => {
-            setWallet_Balance(res?.data);
-        }).catch((err) => {
-            console.log(err);
-        })
+            if (res?.code == 200) {
+                setWallet_Balance(res?.data);
+            }
+        }).catch((err) => console.log(err))
     }
 
     useEffect(() => {
@@ -110,7 +104,14 @@ function WalletHistory() {
                 contentCard: "overflow-hidden",
                 header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
             }}
-            header={<WalletHeader t={t} walletBalance={wallet_Balance} setRefreshTable={setRefreshTable} />}
+            header={
+                <WalletHeader
+                    t={t}
+                    user={user}
+                    walletBalance={wallet_Balance}
+                    setRefreshTable={setRefreshTable}
+                />
+            }
             content={
                 <div>
                     <WalletDashboard

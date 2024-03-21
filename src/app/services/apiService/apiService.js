@@ -2883,7 +2883,7 @@ class ApiService extends FuseUtils.EventEmitter {
 
   getWalletBalance = (storeId) => {
     return new Promise((resolve, reject) => {
-      http.get(`wallet-balance?store_id=${storeId}`).then((response) => {
+      http.get("admin-wallets").then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
