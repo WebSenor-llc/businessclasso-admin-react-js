@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import 'firebase/auth';
 
 export const setRolesData = roles => async (dispatch, getState) => {
 	dispatch(setRoles(roles));

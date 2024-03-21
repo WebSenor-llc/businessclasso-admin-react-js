@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import 'firebase/auth';
 
 export const setCitiesData = states => async (dispatch, getState) => {
 	// dispatch(setDefaultSettings(getState().fuse.settings));

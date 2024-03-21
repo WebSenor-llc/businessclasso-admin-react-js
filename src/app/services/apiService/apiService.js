@@ -3,7 +3,6 @@ import store from 'app/store';
 import { showMessage } from 'app/store/fuse/messageSlice';
 import axios from 'axios';
 import { withRouter } from 'react-router';
-import firebaseHttp from 'src/utils/firebaseHttp';
 import AppConfig from '../../../utils/appConfig';
 import http from '../../../utils/http';
 /* eslint-disable camelcase */
@@ -3163,23 +3162,6 @@ class ApiService extends FuseUtils.EventEmitter {
           reject(response);
         }
       });
-    });
-  };
-
-  sendFirebasePushNotification = (form) => {
-    return new Promise((resolve, reject) => {
-      firebaseHttp.post('send', { data: form }).then((response) => {
-        if (response) {
-        } else {
-          reject(response);
-        }
-      });
-    });
-  };
-
-  unsubscribeFirebaseUser = (form) => {
-    return new Promise((resolve, reject) => {
-      http.post('unsubscribe', form).then((response) => { });
     });
   };
 

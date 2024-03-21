@@ -17,7 +17,8 @@ const AppConfig = {
   pusherKey: '2c0c5f0117102ac018b2',
   pusherAppUrl: 'api.businessclasso.com',
   e_waybill_url: 'https://ewaybillgst.gov.in/login.aspx',
-  e_invoice_url: 'https://einvoice1.gst.gov.in/'
+  e_invoice_url: 'https://einvoice1.gst.gov.in/',
+  firebasePublicKey: "BI-d5sJrReKat7c4q0xuy2AxZquWSFWJGcma-QkgCm5KhbetbxUumaofF-7k-PprIUKFQJ_QB7jPbQ_-Jb70yXI",
 };
 
 export default AppConfig;

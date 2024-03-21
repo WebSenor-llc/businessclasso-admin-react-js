@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-// import 'firebase/auth';
 
 export const setPermissionsData = permissions => async (dispatch, getState) => {
 	dispatch(setPermissions(permissions));

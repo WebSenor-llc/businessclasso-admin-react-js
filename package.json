@@ -42,7 +42,7 @@
         "draft-js": "0.11.7",
         "draftjs-to-html": "0.9.1",
         "file-saver": "^2.0.5",
-        "firebase": "^8.9.0",
+        "firebase": "^10.9.0",
         "formsy-react": "^2.3.0",
         "framer-motion": "10.10.0",
         "google-map-react": "2.2.0",
