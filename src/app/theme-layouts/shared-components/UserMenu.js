@@ -15,7 +15,6 @@ import store from 'app/store/index';
 import { showMessage } from 'app/store/fuse/messageSlice';
 import SignOutPage from 'src/app/main/sign-out/SignOutPage';
 import AppConfig from 'src/utils/appConfig';
-import OneSignal from "react-onesignal"
 import i18n from 'src/i18n';
 import en from "../../common/i18n/en"
 import hi from "../../common/i18n/hi"
@@ -103,7 +102,6 @@ function UserMenu(props) {
               onClick={() => {
                 setSignOut(true);
                 setTimeout(() => {
-                  OneSignal.logout();
                   JwtService.logout();
                   userMenuClose();
                 }, 2000);

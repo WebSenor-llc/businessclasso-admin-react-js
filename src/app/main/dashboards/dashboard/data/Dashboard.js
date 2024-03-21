@@ -3,7 +3,6 @@ import { styled } from '@mui/material/styles';
 import FuseLoading from '@fuse/core/FuseLoading';
 import store from 'app/store/index';
 import { useEffect, useState } from 'react';
-import OneSignal from 'react-onesignal';
 import apiService from 'src/app/services/apiService/apiService';
 import AppConfig from 'src/utils/appConfig';
 import generateRandomColor from 'src/utils/generateRandomColor';
@@ -45,21 +44,7 @@ function DashboardApp() {
     }).catch(error => console.log(error)).finally(() => setLoading(false));
   }
 
-  const runOneSignal = async () => {
-    await OneSignal.init({
-      appId: userConfig?.data?.ONESIGNAL_ADMIN_APPID || AppConfig.oneSignalAppId,
-      allowLocalhostAsSecureOrigin: true
-    });
-    OneSignal.Notifications.requestPermission(true)
-    OneSignal.login(localStorage.getItem(AppConfig.userUuid))
-    OneSignal.Slidedown.promptPush()
-    OneSignal.Notifications.addEventListener('foregroundWillDisplay', (event) => {
-      console.log('notiifcation -> ', event)
-    })
-  }
-
   useEffect(() => {
-    runOneSignal()
     getDashboardData()
   }, [])
 
