@@ -77,7 +77,7 @@ const App = () => {
       onMessage(messaging, function (payload) {
         const notification = {
           title: payload?.notification?.title,
-          body: payload?.notification?.body,
+          message: payload?.notification?.body,
           action: payload?.data?.action1
         }
         store.dispatch(setNotificationData(notification))

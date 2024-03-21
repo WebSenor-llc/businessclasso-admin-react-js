@@ -1,32 +1,8 @@
 import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
-import store from "app/store/index";
-import apiService from "src/app/services/apiService/apiService";
-import { useEffect } from "react";
 
 function SignOutPage({ signOut }) {
-  const { user, userConfig } = store.getState()
-
-  function handleUnsubscribeTopic() {
-    const topic1 = `${userConfig?.data?.mode}_user_id_${user?.data?.id}`
-    const topic2 = `${userConfig?.data?.mode}_businessclasso`
-    const token = localStorage.getItem("FcmToken")
-
-    const _payload = new FormData()
-    _payload.append("topic[0]", topic1)
-    _payload.append("topic[1]", topic2)
-    _payload.append("token", token)
-
-    if (token) {
-      apiService.notificationUnsubscribe(_payload).then(res => {
-      }).catch(error => console.log(error))
-    }
-  }
-
-  useEffect(() => {
-    handleUnsubscribeTopic()
-  }, []);
 
   return (
     <CommonActionModal

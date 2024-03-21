@@ -1,5 +1,4 @@
 import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
@@ -14,18 +13,19 @@ import JwtService from 'src/app/services/jwtService';
 import store from 'app/store/index';
 import { showMessage } from 'app/store/fuse/messageSlice';
 import SignOutPage from 'src/app/main/sign-out/SignOutPage';
-import AppConfig from 'src/utils/appConfig';
 import i18n from 'src/i18n';
 import en from "../../common/i18n/en"
 import hi from "../../common/i18n/hi"
 import { useTranslation } from 'react-i18next';
+import apiService from 'src/app/services/apiService/apiService';
 
 i18n.addResourceBundle("en", "common", en)
 i18n.addResourceBundle("tr", "common", hi)
 
-function UserMenu(props) {
+function UserMenu() {
   const { t } = useTranslation("common")
   const user = useSelector(selectUser);
+  const { userConfig } = store.getState()
   const [signOut, setSignOut] = useState(false);
   const [userMenu, setUserMenu] = useState(null);
 
@@ -36,6 +36,31 @@ function UserMenu(props) {
   const userMenuClose = () => {
     setUserMenu(null);
   };
+
+  function handleUnsubscribeTopic() {
+    const topic1 = `${userConfig?.data?.mode}_user_id_${user?.data?.id}`
+    const topic2 = `${userConfig?.data?.mode}_businessclasso`
+    const token = localStorage.getItem("FcmToken")
+
+    const _payload = new FormData()
+    _payload.append("topic[0]", topic1)
+    _payload.append("topic[1]", topic2)
+    _payload.append("token", token)
+
+    if (token) {
+      apiService.notificationUnsubscribe(_payload).then(res => {
+      }).catch(error => console.log(error))
+    }
+  }
+
+  function handleLogout() {
+    handleUnsubscribeTopic()
+    setSignOut(true);
+    setTimeout(() => {
+      JwtService.logout();
+      userMenuClose();
+    }, 2000);
+  }
 
   return (
     <>
@@ -99,13 +124,7 @@ function UserMenu(props) {
             </MenuItem>
             <MenuItem
               component={NavLink}
-              onClick={() => {
-                setSignOut(true);
-                setTimeout(() => {
-                  JwtService.logout();
-                  userMenuClose();
-                }, 2000);
-              }}
+              onClick={handleLogout}
             >
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:logout</FuseSvgIcon>
