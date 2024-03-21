@@ -2829,6 +2829,36 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  notificationSubscribe = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("subscribe", form).then((response) => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+      });
+    }); 
+  }
+
+  notificationUnsubscribe = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("unsubscribe", form).then((response) => {
+          if (response.code === 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+      });
+    });
+  }
+
   saleReturn = (form) => {
     return new Promise((resolve, reject) => {
       http.post("sale-return", form).then((response) => {

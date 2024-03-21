@@ -5,6 +5,7 @@ import user from './userSlice';
 import auth from "../auth/store/index"
 import userConfig from './userConfigSlice';
 import paymentMessage from "./paymentMessageSlice"
+import notification from "./notificationSlice"
 
 const createReducer = (asyncReducers) => (state, action) => {
   const combinedReducer = combineReducers({
@@ -14,6 +15,7 @@ const createReducer = (asyncReducers) => (state, action) => {
     user,
     userConfig,
     paymentMessage,
+    notification,
     ...asyncReducers,
   });
 

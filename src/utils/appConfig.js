@@ -6,7 +6,6 @@ const AppConfig = {
   // apiUrl : 'https://api.businessclasso.com/api/admin',
 
   appName: 'Business Classo',
-  firebaseUrl: "https://fcm.googleapis.com/fcm/",
   localAppKey: "access_token",
   localRoleKey: "role",
   localDomainName: "domain",
