@@ -74,13 +74,11 @@ function ToolbarLayout1(props) {
             </Hidden>
           </div>
 
-          <Hidden lgDown>
-            <div className="flex-1">
-              {permissions.length > 0 && (
-                <NavigationSearch permissions={permissions} />
-              )}
-            </div>
-          </Hidden>
+          <div className="hidden md:block flex-1">
+            {permissions.length > 0 && (
+              <NavigationSearch permissions={permissions} />
+            )}
+          </div>
 
           <div className="flex items-center px-8 h-full overflow-x-auto">
             <LanguageSwitcher />

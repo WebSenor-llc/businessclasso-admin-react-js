@@ -41,7 +41,7 @@ function NotificationCard(props) {
     }).catch(error => console.log(error)).finally(() => setUnreading(false))
   }
 
-  function handleNavigate() {
+  function handleClickOnNotification() {
     handleUnreadNotification(item?.id)
     const route = notificationNavigate(item?.data?.action)
     if (route != "not-available") {
@@ -63,7 +63,7 @@ function NotificationCard(props) {
         className
       )}
       elevation={0}
-      onClick={() => handleNavigate()}
+      onClick={() => handleClickOnNotification()}
     >
       {item?.icon && !item?.image && (
         <Box

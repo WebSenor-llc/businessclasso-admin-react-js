@@ -50,7 +50,7 @@ function NotificationPanel() {
         res?.data?.data?.forEach(item => {
           temp.push({ ...item, data: item?.data ? JSON.parse(item?.data) : null })
         })
-        setTotalPage(res?.data?.last_page)
+        setTotalPage(res?.notifications?.last_page)
         setNotifications(temp)
         localStorage.setItem("notificationCount", res?.notification_count || 0)
       }
