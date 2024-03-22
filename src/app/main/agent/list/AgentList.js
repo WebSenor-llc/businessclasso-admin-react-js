@@ -13,7 +13,7 @@ const cols = [
     id: "name",
     align: "left",
     disablePadding: false,
-    label: "User Name",
+    label: "Name",
     sort: false,
     showInFilter: true,
   },
