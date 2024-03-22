@@ -1,11 +1,10 @@
 import { useForm, Controller } from "react-hook-form";
-import { Dialog, DialogContent, Autocomplete, AppBar, Toolbar, FormControl, FormControlLabel, Typography, Radio, RadioGroup, DialogActions, TextField, Button, Slide } from "@mui/material"
+import { Dialog, DialogContent, Autocomplete, AppBar, Toolbar, FormControl, Checkbox, FormGroup, FormControlLabel, Typography, Radio, RadioGroup, DialogActions, TextField, Button, Slide } from "@mui/material"
 import React, { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { yupResolver } from "@hookform/resolvers/yup";
 import FuseCreateButton from "src/app/common/common-create-button/FuseCreateButton";
 import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagination";
-import AppConfig from "src/utils/appConfig";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
@@ -15,6 +14,8 @@ import store from "app/store/index";
 import apiService from "src/app/services/apiService/apiService";
 import dayjs from "dayjs";
 import { calculateExclusivePrice, reverseCalculate } from "src/utils/calculateGSTPrice";
+import ProductPlacing from "./ProductPlacing";
+import IMEINumbers from "./IMEINumbers";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -93,6 +94,13 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
         setValue("profit", (parseFloat(profit))?.toFixed(2))
     }
 
+    function handleQuantityChange() {
+        setValue("imei_no", [])
+        const quantity = getValues("qty")
+        const updatedIMEINumbers = Array.from({ length: quantity }, () => ({ no: '' }));
+        setValue('imei_no', updatedIMEINumbers);
+    }
+
     function onSubmit(data) {
         const temp = [...products]
         if (editProduct?.product) {
@@ -123,7 +131,17 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             clearPrevErrors("products")
             setEditProduct({ product: null, show: false })
         } else {
-            temp.push(data)
+            if (data?.is_imei) {
+                for (let i = 0; i < data?.qty; i++) {
+                    temp.push({
+                        ...data,
+                        qty: 1,
+                        imei: data?.imei_no?.[i]?.no
+                    })
+                }
+            } else {
+                temp.push(data)
+            }
             let total = 0
             temp.map(item => {
                 const taxValue = item?.tax_value ? item?.tax_value : 0
@@ -386,6 +404,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                         <FormControl disabled={(sell_id || purchase_id) ? true : false}>
                             <RadioGroup
                                 row
+                                className="flex-nowrap"
                                 aria-labelledby="demo-row-radio-buttons-group-label"
                                 name="row-radio-buttons-group"
                                 defaultValue="inclusive"
@@ -441,6 +460,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                                 onChange={(e) => {
                                     field.onChange(e);
                                     calculatePerProductPrice();
+                                    handleQuantityChange()
                                 }}
                                 InputProps={{
                                     readOnly: purchase_id ? true : false
@@ -543,6 +563,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                                 render={({ field: { onChange, value } }) => (
                                     <RadioGroup
                                         row
+                                        className="flex-nowrap"
                                         aria-labelledby="demo-row-radio-buttons-group-label"
                                         value={value}
                                         onChange={(e) => {
@@ -699,90 +720,48 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                         )}
                     />
                 </div>
-                <Typography className="my-10 font-medium">
-                    {t("PRODUCTPLACINGPOSITION")}
-                </Typography>
-                <div className="grid md:grid-cols-3 gap-10 py-10">
-                    <Controller
-                        name={"batch_no"}
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label={t("BATCHNUMBER")}
-                                type="text"
-                                variant="outlined"
-                                error={Boolean(errors?.batch_no)}
-                                helperText={errors?.batch_no?.message}
-                            />
-                        )}
-                    />
 
+                {(!purchase_id && !sell_id) && (
                     <Controller
-                        name={`floor_no`}
+                        name="is_imei"
                         defaultValue=""
                         control={control}
                         render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label={t("FLOORNUMBER")}
-                                type="text"
-                                variant="outlined"
-                                error={Boolean(errors?.floor_no)}
-                                helperText={errors?.floor_no?.message}
-                            />
+                            <FormGroup {...field}>
+                                <FormControlLabel
+                                    control={
+                                        <Checkbox
+                                            size="small"
+                                            onChange={(e) => {
+                                                field.onChange(e)
+                                                if (e.target.checked) {
+                                                    handleQuantityChange()
+                                                } else {
+                                                    setValue("imei_no", [])
+                                                }
+                                            }}
+                                        />
+                                    }
+                                    label={t("ENTERIMEI")}
+                                />
+                            </FormGroup>
                         )}
                     />
+                )}
+                {watch("is_imei") && (
+                    <IMEINumbers
+                        t={t}
+                        watch={watch}
+                        errors={errors}
+                        control={control}
+                    />
+                )}
 
-                    <Controller
-                        name={`rack_no`}
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label={t("RACKNUMBER")}
-                                type="text"
-                                variant="outlined"
-                                error={Boolean(errors?.rack_no)}
-                                helperText={errors?.rack_no?.message}
-                            />
-                        )}
-                    />
-
-                    <Controller
-                        name={`row_no`}
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label={t("ROWNUMBER")}
-                                type="text"
-                                variant="outlined"
-                                error={Boolean(errors?.row_no)}
-                                helperText={errors?.row_no?.message}
-                            />
-                        )}
-                    />
-
-                    <Controller
-                        name={`box_no`}
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                            <TextField
-                                {...field}
-                                label={t("BOXNUMBER")}
-                                type="text"
-                                variant="outlined"
-                                error={Boolean(errors?.box_no)}
-                                helperText={errors?.box_no?.message}
-                            />
-                        )}
-                    />
-                </div>
+                <ProductPlacing
+                    t={t}
+                    errors={errors}
+                    control={control}
+                />
 
                 {isUnsettledPurchase && (
                     <Typography className="mt-5 text-red-600">

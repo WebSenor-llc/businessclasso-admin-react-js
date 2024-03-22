@@ -45,6 +45,9 @@ const locale = {
     PURCHASEDITEMS: "खरीद आइटम",
     PURCHASEDQTY: "खरीदी गई मात्रा",
     RETURNQUANTITY: "वापसी की मात्रा",
+    ENABLEIMEI: "IMEI/सीरियल नंबर सक्षम करें",
+    ENTERIMEI: "IMEI / सीरियल नंबर दर्ज करें",
+    IMEINO: "IMEI/सीरियल नंबर",
 
     ...FormFieldTranslation.hi,
     ...OptionsTranslation.hi,

@@ -59,7 +59,7 @@ const locale = {
     PARTNERADVERTISEMENTS: "Partner Advertisements",
     DOWNLOADINVOICE: "Download Invoice",
     SENDPAYREQUEST: "Send Pay Request",
-    FLASHADVERTISEMENTS: "Flas Advertisements",
+    FLASHADVERTISEMENTS: "Flash Advertisements",
     ADMINFEE: "Admin Fee",
     TEMPORARILYPAUSE: "Temporarily Pause",
     CONTINUE: "Continue",

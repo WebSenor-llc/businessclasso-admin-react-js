@@ -94,7 +94,9 @@ function PurchaseForm() {
                         barcode_no: item?.barcode_no,
                         row_no: item?.row_no,
                         box_no: item?.box_no,
-                        floor_no: item?.floor_no
+                        floor_no: item?.floor_no,
+                        imei: item?.common_identifier,
+                        is_imei: item?.common_identifier ? true : false,
                     });
                     total += parseInt(item?.per_product_price) * parseInt(item?.qty)
                 });
@@ -250,6 +252,9 @@ function PurchaseForm() {
             }
             if (item?.sell_item_id) {
                 _payload.append(`${key}[${index}][sale_item_id]`, item?.sell_item_id || '')
+            }
+            if (item?.is_imei) {
+                _payload.append(`${key}[${index}][common_identifier]`, item?.imei || '')
             }
         })
         if (!purchase_id) {

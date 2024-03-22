@@ -45,6 +45,7 @@ export const productSchema = yup.object().shape({
     settleQTY: yup.number(),
     settlePrice: yup.number(),
     cashback_type: yup.string(),
+    is_imei: yup.boolean(),
     product_id: yup.object({
         id: yup.string().required("Product is required"),
         label: yup.string(),
@@ -102,6 +103,16 @@ export const productSchema = yup.object().shape({
             }
             return schema
         }),
+    imei_no: yup.array().when("is_imei", {
+        is: true,
+        then: () => yup.array().of(
+            yup.object().shape({
+                no: yup.number()
+                    .typeError("IMEI/Serial number is required.")
+                    .required("IMEI/Serial number is required.")
+            })
+        )
+    }),
     selling_price: yup.number()
         .typeError("Selling Price is required.")
         .required("Selling Price is required.")
@@ -166,4 +177,6 @@ export const ProductDefaultValues = {
     isSettle: false,
     settleQTY: 0,
     settlePrice: 0,
+    is_imei: false,
+    imei_no: []
 }

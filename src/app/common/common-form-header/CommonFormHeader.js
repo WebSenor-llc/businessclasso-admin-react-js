@@ -41,7 +41,7 @@ function CommonFormHeader(props) {
           <div className="flex flex-col min-w-0 mx-8 sm:mc-16">
             <FuseAnimate animation="transition.slideLeftIn" delay={300}>
               <Typography className="truncate font-medium text-16 sm:text-20">
-                <span>{props?.id ? t("UPDATE") : t("ADD")}</span>
+                <span className="mr-2">{props?.id ? t("UPDATE") : t("ADD")}</span>
                 <span className="ml-2">{props?.title}</span>
               </Typography>
             </FuseAnimate>

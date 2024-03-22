@@ -77,9 +77,16 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
                             return (
                                 <tr key={index}>
                                     <td className="border" align="center">
-                                        <Typography className="font-semibold">
-                                            #{index + 1} {product?.product_id?.label}
-                                        </Typography>
+                                        <div className="py-3">
+                                            <Typography className="font-semibold">
+                                                #{index + 1} {product?.product_id?.label}
+                                            </Typography>
+                                            {product?.is_imei && (
+                                                <Typography className="italic mt-3">
+                                                    IMEI No. {product?.imei}
+                                                </Typography>
+                                            )}
+                                        </div>
                                         {!product?.unit_id?.id && (
                                             <Typography className="text-sm text-red-600 mt-2">
                                                 Please select Unit
@@ -87,7 +94,7 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
                                         )}
                                     </td>
                                     <td className="border p-[10px]" align="center">
-                                        {(purchase_id || sell_id) ? (
+                                        {(purchase_id || sell_id || product?.is_imei) ? (
                                             <Typography> {product?.qty} </Typography>
                                         ) : (
                                             <div className="flex justify-center items-center gap-5">

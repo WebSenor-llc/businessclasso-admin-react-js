@@ -47,6 +47,9 @@ const locale = {
     PURCHASEDITEMS: "Purchase Items",
     PURCHASEDQTY: "Purchased Quantity",
     RETURNQUANTITY: "Return Quantity",
+    ENABLEIMEI: "Enable IMEI/Serial number",
+    ENTERIMEI: "Enter IMEI / Serial number",
+    IMEINO: "IMEI/Serial No.",
 
     ...FormFieldTranslation.en,
     ...OptionsTranslation.en,
