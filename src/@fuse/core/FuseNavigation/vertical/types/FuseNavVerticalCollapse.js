@@ -68,11 +68,12 @@ function FuseNavVerticalCollapse(props) {
   const itempadding = nestedLevel > 0 ? 38 + nestedLevel * 16 : 16;
   const userRole = useSelector(({ auth }) => auth.user.role);
   const hasPermission = useMemo(() => FuseUtils.hasPermission(item?.auth, userRole), [item?.auth, userRole]);
+  const allPermissions = useSelector(({ auth }) => auth?.permissions)
 
-	if (!hasPermission) {
-		return null;
-	}
-  
+  if (!hasPermission) {
+    return null;
+  }
+
   const location = useLocation();
 
   useEffect(() => {
@@ -82,7 +83,7 @@ function FuseNavVerticalCollapse(props) {
       }
     }
     // eslint-disable-next-line
-	}, [location, props.item]);
+  }, [location, props.item]);
 
   return useMemo(
     () => (
@@ -133,15 +134,16 @@ function FuseNavVerticalCollapse(props) {
 
         {item.children && (
           <Collapse in={open} className="collapse-children">
-            {item.children.map((_item) => (
-              <FuseNavItem
-                key={_item.id}
-                type={`vertical-${_item.type}`}
-                item={_item}
-                nestedLevel={nestedLevel + 1}
-                onItemClick={onItemClick}
-              />
-            ))}
+            {item?.children?.filter(_item => allPermissions?.
+              some(p => _item?.permission?.includes(p?.name)))?.map((_item) => (
+                <FuseNavItem
+                  key={_item.id}
+                  type={`vertical-${_item.type}`}
+                  item={_item}
+                  nestedLevel={nestedLevel + 1}
+                  onItemClick={onItemClick}
+                />
+              ))}
           </Collapse>
         )}
       </Root>
