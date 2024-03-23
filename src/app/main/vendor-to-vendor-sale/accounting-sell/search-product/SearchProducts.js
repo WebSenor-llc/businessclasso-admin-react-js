@@ -328,6 +328,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
             <div className="grid gap-20">
                 <div className="flex gap-20">
                     <Autocomplete
+                        className="w-full"
                         options={productOptions}
                         loading={productLoading}
                         onChange={(event, item) => {
@@ -340,7 +341,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                                 searchProducts(newInputValue)
                             }
                         }}
-                        className="w-full"
+                        filterOptions={(option) => option}
                         value={selectedProduct}
                         renderInput={(params) => (
                             <TextField
