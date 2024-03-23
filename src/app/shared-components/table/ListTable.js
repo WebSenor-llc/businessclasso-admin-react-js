@@ -1094,6 +1094,8 @@ function ListTable(props) {
       props?.generateEWayBill.props.onGetProps(rowData)
     } else if (type == 'e-invoice') {
       props?.generateEInvoice.props.onGetProps(rowData)
+    } else if (type == 'pay-button') {
+      props?.requestedAdPayButton?.props?.onGetProps(rowData)
     } else if (type === 'purchase-return') {
       props?.purchaseReturnAction?.props?.children?.props?.onGetProps(rowData)
     } else if (type === 'success-pay-term') {
@@ -1646,6 +1648,20 @@ function ListTable(props) {
         )}
       </React.Fragment>
     )
+  }
+
+  const requestedAdPayButton = (data) => {
+    return (
+      <React.Fragment>
+        {props.requestedAdPayButton && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "pay-button")}>
+              {props.requestedAdPayButton}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
   }
 
   const purchaseReturnAction = (data) => {
@@ -2719,7 +2735,7 @@ function ListTable(props) {
                                         const paidAmount = (parseFloat(n?.["final_cost"]) || 0) - (parseFloat(n?.["remaining_amount"]) || 0)
                                         value = paidAmount? (parseFloat(paidAmount))?.toFixed(2) : 0
                                      }
-
+                                     
                                      const isService = n?.saleitem?.every(item => item?.item_type == "Service")
 
                                       return (
@@ -2957,6 +2973,18 @@ function ListTable(props) {
                                                     {generateEWayBill(n)}
 
                                                     {generateEInvoice(n)}
+
+                                                    {props?.creditList && props?.requestedAdPayButton && (
+                                                      <Button
+                                                        variant="contained"
+                                                        color="secondary"
+                                                        className="ml-2"
+                                                        size="small"
+                                                        onClick={() => props?.onGetProps(n)}
+                                                      >
+                                                        Record Manually
+                                                      </Button>
+                                                    )}
 
                                                     <span className="ml-3">
                                                       {purchaseReturnAction(n)}
