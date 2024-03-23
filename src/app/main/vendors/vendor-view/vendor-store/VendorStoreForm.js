@@ -77,6 +77,7 @@ function VendorStoreForm() {
   const [isUpload, setIsUpload] = useState(false);
   const current_vendor_id = localStorage.getItem("current_vendor_id");
   const [area, setArea] = useState([])
+  const [data, setData] = useState(null)
   const [options, setOptions] = useState({
     monthly_turnover: [],
     type_of_ownership: [],
@@ -151,6 +152,7 @@ function VendorStoreForm() {
           if (!res?.data) {
             setNoDataFound(true)
           }
+          setData(res?.data)
           if (res.data?.address?.pincode) {
             getPincodes(res.data?.address?.pincode)
           }
@@ -495,7 +497,7 @@ function VendorStoreForm() {
                   </div>
 
                   <div className={tabValue !== 1 ? "hidden" : ""}>
-                    <KYCInformation areaOptions={areaOptions} handleSelectArea={handleSelectArea} handleSearchLocation={handleSearchLocation} setValue={setValue} errors={errors} control={control} />
+                    <KYCInformation data={data} areaOptions={areaOptions} handleSelectArea={handleSelectArea} handleSearchLocation={handleSearchLocation} setValue={setValue} errors={errors} control={control} />
                   </div>
 
 

@@ -148,9 +148,14 @@ function ViewPurchaseInvoice() {
                                             return (
                                                 <TableRow key={index}>
                                                     <TableCell>
-                                                        <Typography variant="subtitle1">
+                                                        <Typography className="font-medium">
                                                             {product?.product?.name}
                                                         </Typography>
+                                                        {product?.common_identifier && (
+                                                            <Typography className="text-sm mt-3">
+                                                                IMEI No. {product?.common_identifier}
+                                                            </Typography>
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
                                                         <Typography align="center">
@@ -292,9 +297,14 @@ function ViewPurchaseInvoice() {
                                                     return (
                                                         <TableRow key={index}>
                                                             <TableCell>
-                                                                <Typography variant="subtitle1">
+                                                                <Typography className="font-medium">
                                                                     {product?.name}
                                                                 </Typography>
+                                                                {product?.common_identifier && (
+                                                                    <Typography className="text-sm mt-3">
+                                                                        IMEI No. {product?.common_identifier}
+                                                                    </Typography>
+                                                                )}
                                                             </TableCell>
                                                             <TableCell align="center">
                                                                 {product?.short_name || "--"}

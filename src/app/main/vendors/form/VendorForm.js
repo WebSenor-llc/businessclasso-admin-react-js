@@ -39,6 +39,7 @@ function VendorForm() {
   const [imageFile, setImageFile] = useState();
   const [areaOptions, setAreaOptions] = useState([])
   const [isUpload, setIsUpload] = useState(false);
+  const [data, setData] = useState(null)
   const [debounceTimeout, setDebounceTimeout] = useState(null);
   const {
     control, handleSubmit, setValue,
@@ -61,6 +62,7 @@ function VendorForm() {
         if (res?.address?.pincode !== "") {
           fetchLocations(res?.address?.pincode)
         }
+        setData(res)
         setValue("name", res?.name)
         setValue("email", res?.email)
         setValue("mobile", res?.mobile)
@@ -245,7 +247,7 @@ function VendorForm() {
                   className="flex flex-col justify-center w-full"
                 >
                   <div className={tabValue !== 0 ? "hidden" : ""}>
-                    <BasicInformation t={t} metaData={metaData} control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
+                    <BasicInformation t={t} data={data} metaData={metaData} control={control} errors={errors} setValue={setValue} vendor_id={vendor_id} />
                   </div>
                 </Formsy>
               </div>

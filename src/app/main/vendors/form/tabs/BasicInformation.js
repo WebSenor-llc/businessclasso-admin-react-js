@@ -6,7 +6,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-function BasicInformation({ t, control, errors, setValue, vendor_id, metaData }) {
+function BasicInformation({ t, data, control, errors, setValue, vendor_id, metaData }) {
     const [showPassword, setShowPassword] = useState(false);
     const [cshowPassword, setCShowPassword] = useState(false);
     const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -234,6 +234,9 @@ function BasicInformation({ t, control, errors, setValue, vendor_id, metaData })
                         className="mx-4 mt-8 mb-16"
                         type="text"
                         label={t("AADHARCARDNO")}
+                        InputProps={{
+                            readOnly: data?.aadhar_verification_status == 1
+                        }}
                         error={errors?.aadhar_no?.message || ""}
                         helperText={errors?.aadhar_no?.message || ""}
                     />

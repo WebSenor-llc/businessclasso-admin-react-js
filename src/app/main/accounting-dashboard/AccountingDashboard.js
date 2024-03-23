@@ -102,11 +102,7 @@ function AccountingDashboard() {
                           <Typography
                             className="text-4xl mt-20 font-medium text-icon-primary"
                           >
-                            {item?.value?.toString().includes(".")
-                              ? Number(item?.value).toFixed(2)
-                              : item?.value === null
-                                ? "N/A"
-                                : item?.value}
+                            {item?.value == null ? "N/A" : item?.value}
                           </Typography>
                         </div>
                         <Typography className="flex flex-col font-600 items-baseline  text-primary-new  justify-center w-full mt-20 mb-20">
