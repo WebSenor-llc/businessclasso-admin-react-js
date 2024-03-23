@@ -288,12 +288,30 @@ function AccountingSell() {
         const _payload = new FormData()
         _payload.append("title", "Vendor Sale")
         _payload.append("description", data?.remark)
-        // _payload.append("quotation_request_id", quotation_request_id)
         _payload.append("store_id", user?.data?.selected_store?.id)
         _payload.append('payment_method[0]', selectedPayment)
         _payload.append("payable_amount", (parseFloat(data?.payable_amount))?.toFixed(2) || 0)
         _payload.append("total", (parseFloat(data?.total))?.toFixed(2) || 0)
-        products?.map((item, index) => {
+        
+        const updatedProducts = []
+        products?.forEach(product => {
+            let remainingQty = product?.qty
+            if (remainingQty > 0 && product?.item_type == "Product") {
+                product?.purchase_item?.forEach(purchase => {
+                    const qtyToAllocate = Math.min(purchase?.qty, remainingQty);
+                    updatedProducts.push({
+                        ...product,
+                        qty: product?.item_type == "Product" ? qtyToAllocate : product?.qty,
+                        purchase_item_id: product?.item_type == "Product" ? purchase?.id : ""
+                    })
+                    remainingQty -= qtyToAllocate;
+                })
+            } else {
+                updatedProducts.push({ ...product })
+            }
+        })
+
+        updatedProducts?.map((item, index) => {
             _payload.append(`product[${index}][id]`, item?.product?.id)
             _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
             _payload.append(`product[${index}][qty]`, item?.qty)
@@ -311,6 +329,7 @@ function AccountingSell() {
                 _payload.append(`product[${index}][quotation_product_id]`, item?.quotation_product_id)
             }
         })
+
         if (Number(data?.payable_amount) == Number(data?.total)) {
             _payload.append('payment_status', "Paid")
         } else if (!Number(data?.payable_amount)) {
@@ -321,6 +340,7 @@ function AccountingSell() {
         if (selectedPayment == 'Cheque') {
             _payload.append("cheque", cheque)
         }
+
         if (!requested_sell_id || data?.payment_method != 'Online') {
             apiService.createQuotation(_payload).then(res => {
                 if (res?.code == 200) {

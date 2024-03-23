@@ -106,160 +106,65 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
 
     function handleSelectProduct(data) {
         const temp = [...products]
+
         if (data?.purchase_item?.length) {
-            const selectedProduct = products?.find(item => item?.product?.id == data?.id)
-            if (selectedProduct) {
-                let totalAddedQuantity = 0
-                temp.forEach(p => {
-                    if (p?.product?.id == data?.id) {
-                        totalAddedQuantity += parseInt(p?.qty)
-                    }
-                })
-                const remainingStock = selectedProduct?.stock - totalAddedQuantity
-                let remainingQuantity = data?.qty;
-                if (data?.qty > remainingStock) {
-                    alert("Available Quantity is : " + remainingStock)
-                    setSelectedProduct({ id: '', label: '' })
-                } else {
-                    if (remainingQuantity > remainingStock) {
-                        alert("Available Quantity is : " + remainingStock)
-                        setSelectedProduct({ id: '', label: '' })
-                    } else {
-                        selectedProduct?.purchase_item?.forEach(item => {
-                            if (parseInt(item?.qty, 10) > 0) {
-                                const existingProductIndex = temp?.findIndex(p => p?.product?.id == data?.id && p?.purchase_id == item?.id)
-                                if (existingProductIndex !== -1) {
-                                    const availableQty = parseInt(item?.qty, 10) - temp?.[existingProductIndex]?.qty
-                                    if (availableQty > 0) {
-                                        const addToCart = Math.min(remainingQuantity, availableQty)
+            const existingProductIndex = products?.findIndex(item => item?.product?.id == data?.id)
 
-                                        // const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
-                                        const tax_value = item?.sell_tax_value || 0
-                                        let selling_price = item?.selling_price
-                                        if (item?.tax_type == "inclusive") {
-                                            selling_price = parseFloat(item?.selling_price) + parseFloat(tax_value)
-                                        }
+            const last_purchase = data?.purchase_item?.[data?.purchase_item?.length - 1]
+            const taxPrice = last_purchase?.sell_tax_value || 0
+            const totalAmountWithTax = (parseFloat(last_purchase?.selling_price)) + (parseFloat(taxPrice))
+            const purchase_price = parseFloat(last_purchase?.per_product_price || 0) + parseFloat(last_purchase?.tax_value || 0)
 
-                                        temp[existingProductIndex].qty += addToCart
-                                        temp[existingProductIndex].price = selling_price
-                                        if (temp[existingProductIndex]?.tax_type == 'inclusive') {
-                                            temp[existingProductIndex].amount = temp[existingProductIndex].qty * selling_price
-                                        } else {
-                                            const taxAmount = selling_price * item?.tax / 100
-                                            temp[existingProductIndex].amount += parseFloat(temp?.[existingProductIndex]?.price) + parseFloat(taxAmount)
-                                        }
-                                        temp[existingProductIndex]['tax'] = { id: item?.tax || 0, label: item?.tax || 0 }
-                                        temp[existingProductIndex].purchase_item_id = item?.id
-                                        temp[existingProductIndex].available_qty = item?.qty,
-                                            remainingQuantity -= addToCart;
-                                    }
-                                } else if (remainingQuantity > 0) {
-                                    const addToCart = Math.min(remainingQuantity, parseInt(item?.qty, 10))
-                                    const amountWithTax = addToCart * item?.selling_price;
-                                    const tax = item?.tax || 0;
-                                    const taxPrice = (amountWithTax * tax) / 100;
-                                    const totalAmountWithTax = amountWithTax + taxPrice;
+            let selling_price = last_purchase?.selling_price
+            if (last_purchase?.tax_type == "inclusive") {
+                selling_price = parseFloat(last_purchase?.selling_price) + parseFloat(taxPrice)
+            }
 
-                                    const tax_value = item?.sell_tax_value || 0
-                                    const purchase_price = calculateTotalSellPrice(parseFloat(item?.per_product_price), item?.tax, item?.tax_type)
-                                    // const selling_price = calculateTotalSellPrice(item?.selling_price, item?.tax, item?.tax_type)
-                                    let selling_price = item?.selling_price
-                                    if (item?.tax_type == "inclusive") {
-                                        selling_price = parseFloat(item?.selling_price) + parseFloat(tax_value)
-                                    }
-
-                                    temp.push({
-                                        product: { id: data?.id, label: data?.label },
-                                        barcode_no: data?.barcode_no,
-                                        purchase_id: item?.id,
-                                        // purchase_price: item?.per_product_price,
-                                        purchase_price: purchase_price?.toFixed(2),
-                                        per_unit_purchase_price: item?.per_product_price,
-                                        profit: item?.selling_price - item?.per_product_price,
-                                        qty: addToCart,
-                                        // amount: totalAmountWithTax,
-                                        amount: item?.tax_type == 'inclusive' ? selling_price?.toFixed(2) : totalAmountWithTax,
-                                        purchase_item_id: item?.id,
-                                        // price: item?.selling_price,
-                                        price: selling_price?.toFixed(2),
-                                        per_unit_selling_price: item?.selling_price,
-                                        stock: data?.stock,
-                                        purchase_item: data?.purchase_item,
-                                        available_qty: item?.qty,
-                                        cashback: item?.fix_cashback_amount != 0 ? item?.fix_cashback_amount : '',
-                                        cashback_type: item?.cashback_type,
-                                        item_type: data?.item_type,
-                                        tax: { id: item?.tax || 0, label: item?.tax || 0 },
-                                        tax_type: item?.tax_type,
-                                        tax_value,
-                                        unit: { id: item?.unit_data?.id || '', label: item?.unit_data?.name || '' },
-                                    })
-                                    remainingQuantity -= addToCart
-                                }
-                            }
-                        })
-                        let total = 0
-                        temp.map(item => total += parseFloat(item?.amount))
-                        setProducts(temp)
-                        setPrevValue("total", (parseFloat(total))?.toFixed(2))
-                        setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
-                        setPrevValue("products", temp)
-                        setSelectedProduct({ id: '', label: '' })
-                        setIsService(false)
-                    }
-                }
-            } else {
-                const firstPurchaseItem = data?.purchase_item?.[0];
-                if (firstPurchaseItem && parseInt(firstPurchaseItem.qty) > 0) {
-                    const tax = firstPurchaseItem?.tax || 0;
-                    const taxPrice = (firstPurchaseItem?.selling_price * tax) / 100;
-                    const totalAmountWithTax = firstPurchaseItem?.selling_price + taxPrice
-
-                    const tax_value = firstPurchaseItem?.sell_tax_value || 0
-                    const purchase_price = calculateTotalSellPrice(parseFloat(firstPurchaseItem?.per_product_price), firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
-                    // const selling_price = calculateTotalSellPrice(firstPurchaseItem?.selling_price, firstPurchaseItem?.tax, firstPurchaseItem?.tax_type)
-                    let selling_price = firstPurchaseItem?.selling_price
-                    if (firstPurchaseItem?.tax_type == "inclusive") {
-                        selling_price = parseFloat(firstPurchaseItem?.selling_price) + parseFloat(tax_value)
-                    }
-
-                    temp.push({
-                        product: { id: data?.id, label: data?.label },
-                        barcode_no: data?.barcode_no,
-                        purchase_id: firstPurchaseItem.id,
-                        // purchase_price: firstPurchaseItem?.per_product_price,
-                        purchase_price: purchase_price?.toFixed(2),
-                        per_unit_purchase_price: firstPurchaseItem?.per_product_price,
-                        profit: firstPurchaseItem?.selling_price - firstPurchaseItem?.per_product_price,
-                        qty: 1,
-                        purchase_item_id: firstPurchaseItem.id,
-                        stock: data?.stock,
-                        // price: firstPurchaseItem?.selling_price,
-                        price: selling_price?.toFixed(2),
-                        per_unit_selling_price: firstPurchaseItem?.selling_price,
-                        purchase_item: data?.purchase_item,
-                        available_qty: firstPurchaseItem?.qty,
-                        cashback: firstPurchaseItem?.fix_cashback_amount != 0 ? firstPurchaseItem?.fix_cashback_amount : "",
-                        cashback_type: firstPurchaseItem?.cashback_type,
-                        item_type: data?.item_type,
-                        // amount: totalAmountWithTax,
-                        amount: firstPurchaseItem?.tax_type == "inclusive" ? selling_price?.toFixed(2) : totalAmountWithTax,
-                        tax: { id: firstPurchaseItem?.tax || 0, label: firstPurchaseItem?.tax || 0 },
-                        tax_type: firstPurchaseItem?.tax_type,
-                        tax_value,
-                        unit: { id: firstPurchaseItem?.unit_data?.id || '', label: firstPurchaseItem?.unit_data?.name || '' },
-                    })
+            if (existingProductIndex != -1) {
+                const updatedProducts = [...products]
+                const productToUpdate = updatedProducts[existingProductIndex]
+                if (productToUpdate?.qty < productToUpdate?.available_qty) {
+                    productToUpdate.qty += 1;
                     let total = 0
                     temp.map(item => total += parseFloat(item?.amount))
                     setProducts(temp)
                     setPrevValue("total", (parseFloat(total))?.toFixed(2))
                     setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
                     setPrevValue("products", temp)
-                    setSelectedProduct({ id: '', label: '' })
-                    setProductOptions([])
-                    setIsService(false)
+                } else {
+                    alert("Quantity is not available!");
                 }
+            } else {
+                temp.push({
+                    product: { id: data?.id, label: data?.label },
+                    barcode_no: data?.barcode_no,
+                    qty: 1,
+                    purchase_price: purchase_price?.toFixed(2),
+                    per_unit_purchase_price: last_purchase?.per_product_price,
+                    profit: last_purchase?.selling_price - last_purchase?.per_product_price,
+                    price: selling_price?.toFixed(2),
+                    per_unit_selling_price: last_purchase?.selling_price,
+                    purchase_item: data?.purchase_item,
+                    available_qty: data?.stock,
+                    cashback: last_purchase?.fix_cashback_amount != 0 ? last_purchase?.fix_cashback_amount : "",
+                    cashback_type: last_purchase?.cashback_type,
+                    item_type: data?.item_type,
+                    amount: last_purchase?.tax_type == "inclusive" ? selling_price?.toFixed(2) : totalAmountWithTax,
+                    tax: { id: last_purchase?.tax || 0, label: last_purchase?.tax || 0 },
+                    tax_type: last_purchase?.tax_type,
+                    tax_value: taxPrice,
+                    unit: { id: last_purchase?.unit_data?.id || '', label: last_purchase?.unit_data?.name || '' },
+                })
+                let total = 0
+                temp.map(item => total += parseFloat(item?.amount))
+                setProducts(temp)
+                setPrevValue("total", (parseFloat(total))?.toFixed(2))
+                setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
+                setPrevValue("products", temp)
             }
+            setSelectedProduct({ id: '', label: '' })
+            setProductOptions([])
+            setIsService(false)
         } else {
             setSelectedProduct(data)
             setIsService(true)
