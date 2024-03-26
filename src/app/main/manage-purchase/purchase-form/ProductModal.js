@@ -32,6 +32,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
     const [totalPage, setTotalPage] = useState(0)
     const [productSearchedText, setProductSearchedText] = useState('')
     const [isUnsettledPurchase, setIsUnsettledPurchase] = useState(false)
+    const [isDuplicateSerail, setIsDuplicateSerial] = useState(false)
     const { handleSubmit, control, setValue, getValues, watch, formState: { errors } }
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
 
@@ -754,6 +755,8 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                         watch={watch}
                         errors={errors}
                         control={control}
+                        isDuplicateSerail={isDuplicateSerail}
+                        setIsDuplicateSerial={setIsDuplicateSerial}
                     />
                 )}
 
@@ -788,8 +791,8 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 <Button
                     variant="contained"
                     color="secondary"
-                    disabled={Boolean(isUnsettledPurchase)}
                     onClick={handleSubmit(onSubmit)}
+                    disabled={Boolean(isUnsettledPurchase) || Boolean(isDuplicateSerail)}
                 >
                     {t("ADD")}
                 </Button>

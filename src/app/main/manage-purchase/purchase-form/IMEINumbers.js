@@ -1,7 +1,13 @@
 import { Controller } from "react-hook-form"
 import { TextField } from "@mui/material"
 
-function IMEINumbers({ t, control, errors, watch }) {
+function IMEINumbers({ t, control, errors, watch, isDuplicateSerail, setIsDuplicateSerial }) {
+
+    function checkIsUniqueSerail() {
+        const temp = watch("imei_no")?.map(item => item?.no)
+        const isUnique = temp?.every((item, i) => temp?.indexOf(item) == i)
+        setIsDuplicateSerial(!isUnique)
+    }
 
     return (
         <div className="my-10">
@@ -19,6 +25,10 @@ function IMEINumbers({ t, control, errors, watch }) {
                                     label={`${t("IMEINO")} ${index + 1}`}
                                     type="number"
                                     variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        checkIsUniqueSerail()
+                                    }}
                                     error={Boolean(errors?.imei_no?.[index]?.no)}
                                     helperText={errors?.imei_no?.[index]?.no?.message}
                                 />
@@ -27,6 +37,11 @@ function IMEINumbers({ t, control, errors, watch }) {
                     )
                 })}
             </div>
+            {isDuplicateSerail && (
+                <Typography className="mt-5 text-red-600 text-sm">
+                    {t("SEARIALSHOULDUNIQUE")}
+                </Typography>
+            )}
         </div>
     )
 }

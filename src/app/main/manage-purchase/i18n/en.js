@@ -50,7 +50,8 @@ const locale = {
     ENABLEIMEI: "Enable IMEI/Serial number",
     ENTERIMEI: "Enter IMEI / Serial number",
     IMEINO: "IMEI/Serial No.",
-
+    SEARIALSHOULDUNIQUE: "All IMEI / Searial number should be unique",
+    
     ...FormFieldTranslation.en,
     ...OptionsTranslation.en,
 }

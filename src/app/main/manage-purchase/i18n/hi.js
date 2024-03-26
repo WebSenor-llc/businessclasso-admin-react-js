@@ -48,6 +48,7 @@ const locale = {
     ENABLEIMEI: "IMEI/सीरियल नंबर सक्षम करें",
     ENTERIMEI: "IMEI / सीरियल नंबर दर्ज करें",
     IMEINO: "IMEI/सीरियल नंबर",
+    SEARIALSHOULDUNIQUE: "सभी IMEI / सीरियल नंबर अद्वितीय होना चाहिए",
 
     ...FormFieldTranslation.hi,
     ...OptionsTranslation.hi,
