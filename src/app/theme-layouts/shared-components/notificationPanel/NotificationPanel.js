@@ -17,6 +17,7 @@ import en from "../../../common/i18n/en"
 import hi from "../../../common/i18n/hi"
 import { useTranslation } from 'react-i18next';
 import AppConfig from 'src/utils/appConfig';
+import { echo } from 'src/app/services/pusher/pusher';
 
 i18n.addResourceBundle("en", "common", en)
 i18n.addResourceBundle("tr", "common", hi)
@@ -42,6 +43,16 @@ function NotificationPanel() {
     dispatch(closeNotificationPanel());
   }
 
+  function notificationListner() {
+    const channel = echo.channel(`notificationCount`)
+    channel.listen("notificationCountEvent", (ev) => {
+      if (ev) {
+        getNotifications()
+        console.log("Notification listner -->", ev)
+      }
+    })
+  }
+
   function getNotifications() {
     setloading(true)
     apiService.getNotificationList(page).then(res => {
@@ -60,6 +71,7 @@ function NotificationPanel() {
   useEffect(() => {
     if (accessToken) {
       getNotifications()
+      notificationListner()
     }
   }, [page])
 
