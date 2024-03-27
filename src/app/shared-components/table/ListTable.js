@@ -2184,7 +2184,7 @@ function ListTable(props) {
               )}
 
               {data?.data?.length > 0 && (
-               <TableContainer sx={{ maxHeight: 500 }}>
+               <TableContainer sx={{ height: 500 }}>
                 <Table
                   ref={myTabelRef}
                   id='table1'

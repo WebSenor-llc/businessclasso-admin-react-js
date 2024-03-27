@@ -6,6 +6,7 @@ import apiService from "src/app/services/apiService/apiService"
 import WalletDashboard from "../dashboard/WalletDashboard"
 import WalletHeader from "../header/WalletHeader"
 import { useTranslation } from "react-i18next"
+import formattedTitle from "src/utils/formattedTitle"
 
 const cols = [
     {
@@ -59,7 +60,7 @@ function WalletHistory() {
     const [refreshTable, setRefreshTable] = useState(false)
     const [loading, setLoading] = useState(false)
     const [analytics, setAnalytics] = useState([])
-    const [wallet_Balance, setWallet_Balance] = useState(0);
+    const [wallet_Balance, setWallet_Balance] = useState([]);
 
     const getAnalyticsData = () => {
         setLoading(true);
@@ -71,7 +72,13 @@ function WalletHistory() {
     const walletBalance = () => {
         apiService.getWalletBalance(user?.data?.selected_store?.id).then((res) => {
             if (res?.code == 200) {
-                setWallet_Balance(res?.data);
+                const temp = []
+                if (res?.data) {
+                    for (const key in res?.data) {
+                        temp.push({ title: formattedTitle(key), value: res?.data?.[key] })
+                    }
+                }
+                setWallet_Balance(temp);
             }
         }).catch((err) => console.log(err))
     }

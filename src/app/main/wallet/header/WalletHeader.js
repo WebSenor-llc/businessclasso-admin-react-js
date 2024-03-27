@@ -24,20 +24,21 @@ function WalletHeader({ t, user, walletBalance, setRefreshTable }) {
           {t("WALLETHISTORY")}
         </Typography>
 
-        <div className="flex items-center gap-20 mt-10">
-          <div className="bg-white p-20 rounded-md text-center shadow-md">
-            <Typography className="font-medium">{t("WALLETBALANCE")}</Typography>
-            <Typography className="font-semibold mt-5">
-              {currency} {walletBalance?.main_wallet ? (parseFloat(walletBalance?.main_wallet))?.toFixed(2) : 0}
-            </Typography>
+        {walletBalance?.length > 0 && (
+          <div className="flex items-center gap-20 mt-10">
+            {walletBalance?.map((item, key) => (
+              <div
+                key={key}
+                className="bg-white p-20 rounded-md text-center shadow-md"
+              >
+                <Typography className="font-medium">{item?.title}</Typography>
+                <Typography className="font-semibold mt-5">
+                  {currency} {item?.value ? (parseFloat(item?.value))?.toFixed(2) : 0}
+                </Typography>
+              </div>
+            ))}
           </div>
-          <div className="bg-white p-20 rounded-md text-center shadow-md">
-            <Typography className="font-medium">{t("CUSTOMERLIABILITY")}</Typography>
-            <Typography className="font-semibold mt-5">
-              {currency} {walletBalance?.customer_liability_wallet ? (parseFloat(walletBalance?.customer_liability_wallet))?.toFixed(2) : 0}
-            </Typography>
-          </div>
-        </div>
+        )}
       </div>
 
       {hasActionPermission("top_up_wallet_balance", allPermissions) ? (
