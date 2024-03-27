@@ -83,7 +83,7 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
                                             </Typography>
                                             {product?.is_imei && (
                                                 <Typography className="font-medium text-sm mt-3">
-                                                    IMEI No. {product?.imei}
+                                                    IMEI / Serial No. {product?.imei}
                                                 </Typography>
                                             )}
                                         </div>

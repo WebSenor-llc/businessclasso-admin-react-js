@@ -13,6 +13,7 @@ const locale = {
     PaymentInfo: "भुगतान जानकारी",
     TOTALAMOUNT: "कुल रकम",
     RECEIVEDAMOUNT: "रसीदी राशि",
+    PAIDAMOUNT: "भुगतान राशि",
     DUEAMOUNT: "बकाया राशि",
     RETURNITEMS: "वस्तुएँ वापस करें",
     DonwloadInvoice: "चालान डाउनलोड करें",

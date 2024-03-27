@@ -153,7 +153,7 @@ function ViewPurchaseInvoice() {
                                                         </Typography>
                                                         {product?.common_identifier && (
                                                             <Typography className="text-sm mt-3">
-                                                                IMEI No. {product?.common_identifier}
+                                                                IMEI / Serial No. {product?.common_identifier}
                                                             </Typography>
                                                         )}
                                                     </TableCell>
@@ -223,7 +223,7 @@ function ViewPurchaseInvoice() {
                                                     <Typography
                                                         className="font-normal"
                                                     >
-                                                        {t("RECEIVEDAMOUNT")}
+                                                        {t("PAIDAMOUNT")}
                                                     </Typography>
                                                 </TableCell>
                                                 <TableCell align="right">
@@ -302,7 +302,7 @@ function ViewPurchaseInvoice() {
                                                                 </Typography>
                                                                 {product?.common_identifier && (
                                                                     <Typography className="text-sm mt-3">
-                                                                        IMEI No. {product?.common_identifier}
+                                                                        IMEI / Serial No. {product?.common_identifier}
                                                                     </Typography>
                                                                 )}
                                                             </TableCell>

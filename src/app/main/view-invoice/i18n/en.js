@@ -13,6 +13,7 @@ const locale = {
     PaymentInfo: "Payment Info.",
     TOTALAMOUNT: "TOTAL AMOUNT",
     RECEIVEDAMOUNT: "RECEIVED AMOUNT",
+    PAIDAMOUNT: "PAID AMOUNT",
     DUEAMOUNT: "DUE AMOUNT",
     RETURNITEMS: "RETURN ITEMS",
     DONWLOADINVOICE: "Donwload Invoice",
