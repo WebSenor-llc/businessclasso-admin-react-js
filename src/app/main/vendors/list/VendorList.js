@@ -223,7 +223,7 @@ function VendorList() {
         })
         setData(temp);
       }
-    })
+    }).catch(er => console.log(er))
   }, [])
 
   return (

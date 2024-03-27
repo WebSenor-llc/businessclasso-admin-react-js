@@ -93,7 +93,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-occupation"
-                                    options={data?.occupation}
+                                    options={data?.occupation || []}
                                     onClose={(e) => { console.log(e) }}
                                     name={'occupation'}
                                     value={selectedFilter['occupation'] ?? []}
@@ -139,7 +139,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-religion"
-                                    options={data?.religion}
+                                    options={data?.religion || []}
                                     name={'religion'}
                                     value={selectedFilter['religion'] ?? []}
                                     disableCloseOnSelect
@@ -182,7 +182,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-income_group"
-                                    options={data?.income_group}
+                                    options={data?.income_group || []}
                                     name={'income_group'}
                                     value={selectedFilter['income_group'] ?? []}
                                     disableCloseOnSelect
@@ -226,7 +226,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-type_of_ownership"
-                                    options={data?.type_of_ownership}
+                                    options={data?.type_of_ownership || []}
                                     name={'type_of_ownership'}
                                     value={selectedFilter['type_of_ownership'] ?? []}
                                     disableCloseOnSelect
@@ -268,7 +268,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-type_of_registered_ownership"
-                                    options={data?.type_of_registered_ownership}
+                                    options={data?.type_of_registered_ownership || []}
                                     name={'type_of_registered_ownership'}
                                     value={selectedFilter['type_of_registered_ownership'] ?? []}
                                     disableCloseOnSelect
@@ -310,7 +310,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-qualification"
-                                    options={data?.qualification}
+                                    options={data?.qualification || []}
                                     name={'qualification'}
                                     value={selectedFilter['qualification'] ?? []}
                                     disableCloseOnSelect
@@ -353,7 +353,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-monthly_turnover"
-                                    options={data?.monthly_turnover}
+                                    options={data?.monthly_turnover || []}
                                     name={'monthly_turnover'}
                                     value={selectedFilter['monthly_turnover'] ?? []}
                                     disableCloseOnSelect
@@ -395,7 +395,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-interests"
-                                    options={data?.interests}
+                                    options={data?.interests || []}
                                     name={'interests'}
                                     value={selectedFilter['interests'] ?? []}
                                     disableCloseOnSelect
@@ -438,7 +438,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-gender"
-                                    options={data?.gender}
+                                    options={data?.gender || []}
                                     name={'gender'}
                                     value={selectedFilter['gender'] ?? []}
                                     disableCloseOnSelect
@@ -480,7 +480,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-business_work_category"
-                                    options={data?.business_work_category}
+                                    options={data?.business_work_category || []}
                                     name={'business_work_category'}
                                     value={selectedFilter['business_work_category'] ?? []}
                                     disableCloseOnSelect
@@ -524,7 +524,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-business_nature"
-                                    options={data?.business_nature}
+                                    options={data?.business_nature || []}
                                     name={'business_nature'}
                                     value={selectedFilter['business_nature'] ?? []}
                                     disableCloseOnSelect
@@ -566,7 +566,7 @@ export default function AdvanceFilter({ data, isBusinessName, view, setFinalFilt
                                 <Autocomplete
                                     multiple
                                     id="checkboxes-business_category"
-                                    options={data?.business_category}
+                                    options={data?.business_category || []}
                                     name={'business_category'}
                                     value={selectedFilter['business_category'] ?? []}
                                     disableCloseOnSelect
