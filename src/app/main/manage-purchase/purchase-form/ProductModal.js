@@ -117,10 +117,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             let total = 0
             updatedProducts?.map(item => {
                 const taxValue = item?.tax_value ? item?.tax_value : 0
-                let price = parseFloat(item?.per_unit_purchase_price)
-                if (item?.tax_type == "inclusive") {
-                    price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                }
+                const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
                 total += (parseFloat(price))?.toFixed(2) * item?.qty
             })
             setPrevValue("total", total)
@@ -146,10 +143,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             let total = 0
             temp.map(item => {
                 const taxValue = item?.tax_value ? item?.tax_value : 0
-                let price = parseFloat(item?.per_unit_purchase_price)
-                if (item?.tax_type == "inclusive") {
-                    price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                }
+                const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
                 total += (parseFloat(price))?.toFixed(2) * item?.qty
             })
             setPrevValue("total", total)
@@ -210,16 +204,12 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
     }
 
     useEffect(() => {
-        const selectedStore = user?.data?.selected_store
         setValue("isGstRequired", true)
         if (editProduct?.product) {
             const editPro = editProduct?.product
             if (editPro?.tax_type == "inclusive") {
                 const purchaseprice = parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value)
                 setValue("amount", (parseFloat(purchaseprice))?.toFixed(2))
-                const purchasebilling = editPro?.per_unit_purchase_price * editPro?.qty
-                setValue("per_product_price", purchasebilling)
-
                 const sellingprice = parseFloat(editPro?.per_unit_selling_price) + parseFloat(editPro?.sell_tax_value)
                 setValue("selling_price", (parseFloat(sellingprice))?.toFixed(2))
                 if (sell_id) {
@@ -232,6 +222,9 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                     setValue("settlePrice", editPro?.per_unit_purchase_price)
                 }
             }
+
+            const purchasebilling = (parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value || 0)) * editPro?.qty
+            setValue("per_product_price", purchasebilling)
 
             setValue("per_unit_purchase_price", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
             setValue("per_unit_selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
