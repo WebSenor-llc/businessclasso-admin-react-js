@@ -107,14 +107,7 @@ export const productSchema = yup.object().shape({
         is: true,
         then: () => yup.array().of(
             yup.object().shape({
-                no: yup.number()
-                    .typeError("IMEI/Serial number is required.")
-                    .required("IMEI/Serial number is required.")
-                    .test('is-fifteen-digits', 'IMEI/Serial number must be 15 digits.',
-                        function (value) {
-                            return String(value).length === 15;
-                        }
-                    )
+                no: yup.string().required("IMEI/Serial number is required.")
             })
         )
     }),

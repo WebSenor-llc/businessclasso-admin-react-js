@@ -10,6 +10,7 @@ import apiService from "src/app/services/apiService/apiService";
 import { useSelector } from "react-redux";
 import hasActionPermission from "src/utils/hasActionPermission";
 import { useTranslation } from "react-i18next"
+import formateURLName from "./formateURLName"
 
 const cols = [
     {
@@ -77,7 +78,8 @@ function SubCategoryList() {
     }
 
     function pageViewProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${id}/${rowData?.name}/${rowData?.id}/list`)
+        const name = rowData?.name?.includes("/") ? formateURLName(rowData?.name) : rowData?.name
+        navigate(`/apps/meta-category/${type}/${id}/${name}/${rowData?.id}/list`)
     }
 
     const checkPermission = (childData) => {

@@ -23,7 +23,7 @@ function IMEINumbers({ t, control, errors, watch, isDuplicateSerail, setIsDuplic
                                 <TextField
                                     {...field}
                                     label={`${t("IMEINO")} ${index + 1}`}
-                                    type="number"
+                                    type="text"
                                     variant="outlined"
                                     onChange={(e) => {
                                         field.onChange(e)

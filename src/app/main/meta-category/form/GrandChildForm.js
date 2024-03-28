@@ -9,6 +9,7 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import FuseLoading from "@fuse/core/FuseLoading";
 import MetaCategoryFields from "./MetaCategoryFields";
 import apiService from "src/app/services/apiService/apiService";
+import formateURLName from "../list/formateURLName";
 
 const defaultValues = {
     dynamicFields: [
@@ -21,6 +22,7 @@ function GrandChildForm() {
     const { type, parent_id, child_name, child_id, subchild_id } = useParams()
     const [loading, setLoading] = useState(false);
     const [noDataFound, setNoDataFound] = useState(false)
+    const formattedChildName = child_name?.includes("/") ? formateURLName(child_name) : child_name
     const { handleSubmit, setValue, control, formState: { errors } }
         = useForm({
             mode: 'onChange',
@@ -66,14 +68,14 @@ function GrandChildForm() {
         if (!subchild_id) {
             apiService.addMetaCategory(_form).then(res => {
                 if (res?.code == 200) {
-                    navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/list`)
+                    navigate(`/apps/meta-category/${type}/${parent_id}/${formattedChildName}/${child_id}/list`)
                 }
             }).catch(error => console.log(error)).finally(() => setLoading(false))
         } else {
             _form.append('_method', "PUT")
             apiService.updateMetaCategory(subchild_id, _form).then(res => {
                 if (res?.code == 200) {
-                    navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/list`)
+                    navigate(`/apps/meta-category/${type}/${parent_id}/${formattedChildName}/${child_id}/list`)
                 }
             }).catch(error => console.log(error)).finally(() => setLoading(false))
         }
@@ -91,9 +93,9 @@ function GrandChildForm() {
                 }}
                 header={
                     <CommonFormHeader
-                        redirectUrl={`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/list`}
+                        redirectUrl={`/apps/meta-category/${type}/${parent_id}/${formattedChildName}/${child_id}/list`}
                         title={"Sub Category"}
-                        subTitle={"Under the " + child_name}
+                        subTitle={"Under the " + formattedChildName}
                         loading={loading}
                         id={subchild_id}
                     />

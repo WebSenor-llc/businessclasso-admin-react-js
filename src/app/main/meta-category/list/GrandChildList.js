@@ -10,6 +10,7 @@ import hasActionPermission from "src/utils/hasActionPermission";
 import FuseUpload from "@fuse/core/formsy/FuseUpload";
 import Formsy from "formsy-react";
 import { useTranslation } from "react-i18next";
+import formateURLName from "./formateURLName";
 
 const cols = [
     {
@@ -73,7 +74,8 @@ function GrandChildList() {
     const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     function pageEditProps(rowData) {
-        navigate(`/apps/meta-category/${type}/${parent_id}/${child_name}/${child_id}/form/${rowData?.id}`);
+        const name = child_name?.includes("/") ? formateURLName(child_name) : child_name
+        navigate(`/apps/meta-category/${type}/${parent_id}/${name}/${child_id}/form/${rowData?.id}`);
     }
 
     const checkPermission = (childData) => {
