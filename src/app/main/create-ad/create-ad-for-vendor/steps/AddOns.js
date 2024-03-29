@@ -31,8 +31,7 @@ function AddOns({ t, control, errors, setValue, watch }) {
           setValue("action_one.admin_fee", Number(data?.admin_fee))
           setValue("action_one.type", type);
         }
-      })
-      .catch((error) => console.log(error));
+      }).catch((error) => console.log(error));
   };
 
   const getActionTwoRate = async (type) => {
@@ -49,8 +48,7 @@ function AddOns({ t, control, errors, setValue, watch }) {
           setValue("action_two.admin_fee", Number(data?.admin_fee))
           setValue("action_two.type", type);
         }
-      })
-      .catch((error) => console.log(error));
+      }).catch((error) => console.log(error));
   };
 
   const getActionThreeRate = async (type) => {
@@ -67,8 +65,7 @@ function AddOns({ t, control, errors, setValue, watch }) {
           setValue("action_three.admin_fee", Number(data?.admin_fee))
           setValue("action_three.type", type);
         }
-      })
-      .catch((error) => console.log(error));
+      }).catch((error) => console.log(error));
   };
 
   const handleDeleteFilters = () => {
@@ -133,13 +130,13 @@ function AddOns({ t, control, errors, setValue, watch }) {
 
 
   useEffect(() => {
-    if (watch("action_one.type")) {
+    if (watch("action_one.type") && !watch("action_one.rate")) {
       getActionOneRate(watch("action_one.type"));
     }
-    if (watch("action_two.type")) {
+    if (watch("action_two.type") && !watch("action_two.rate")) {
       getActionTwoRate(watch("action_two.type"));
     }
-    if (watch("action_three.type")) {
+    if (watch("action_three.type") && !watch("action_three.rate")) {
       getActionThreeRate(watch("action_three.type"));
     }
   }, [
