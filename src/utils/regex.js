@@ -26,5 +26,5 @@ export const bc_instagram_reg = "https://www.instagram.com/businessclasso"
 export const facebook_link_reg = "https://www.facebook.com/"
 export const bc_facebook_reg = "https://www.facebook.com/people/Business-Classo/61554423405576"
 
-export const valid_link = 'https://www.'
+export const valid_link = 'https://'
 export const bc_website = 'https://www.businessclasso.com'

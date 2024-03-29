@@ -129,64 +129,43 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             clearPrevErrors("products")
             setEditProduct({ product: null, show: false })
         } else {
-            if (data?.is_imei) {
-                for (let i = 0; i < data?.qty; i++) {
+            let productFound = false;
+
+            if (!data?.is_imei) {
+                temp.forEach(item => {
+                    if (item?.product_id?.id == data?.product_id?.id && item?.imei == '') {
+                        item.qty += data?.qty;
+                        productFound = true;
+                    }
+                });
+
+                if (!productFound) {
+                    temp.push({ ...data, imei: '' })
+                }
+            } else {
+                data?.imei_no?.forEach(item => {
                     temp.push({
                         ...data,
                         qty: 1,
-                        imei: data?.imei_no?.[i]?.no
+                        imei: item?.no,
                     })
-                }
-                let total = 0
-                temp.map(item => {
-                    const taxValue = item?.tax_value ? item?.tax_value : 0
-                    const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                    total += (parseFloat(price))?.toFixed(2) * item?.qty
                 })
-                setPrevValue("total", total)
-                if (!purchase_id) {
-                    setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
-                }
-                setPrevValue("products", temp)
-                setProducts(temp)
-            } else {
-                const existingIndex = products?.findIndex(el => el?.product_id?.id == data?.product_id?.id)
-                if (existingIndex != -1) {
-                    const updatedProducts = [...products]
-                    updatedProducts[existingIndex] = {
-                        ...updatedProducts[existingIndex],
-                        qty: Number(updatedProducts[existingIndex].qty) + Number(data.qty)
-                    }
-                    let total = 0
-                    updatedProducts.map(item => {
-                        const taxValue = item?.tax_value ? item?.tax_value : 0
-                        const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                        total += (parseFloat(price))?.toFixed(2) * item?.qty
-                    })
-                    setPrevValue("total", total)
-                    if (!purchase_id) {
-                        setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
-                    }
-                    setPrevValue("products", updatedProducts)
-                    setProducts(updatedProducts)
-                } else {
-                    temp.push(data)
-                    let total = 0
-                    temp.map(item => {
-                        const taxValue = item?.tax_value ? item?.tax_value : 0
-                        const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                        total += (parseFloat(price))?.toFixed(2) * item?.qty
-                    })
-                    setPrevValue("total", total)
-                    if (!purchase_id) {
-                        setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
-                    }
-                    setPrevValue("products", temp)
-                    setProducts(temp)
-                }
             }
-            clearPrevErrors("products")
+
+            let total = 0
+            temp?.forEach(item => {
+                const taxValue = item?.tax_value ? item?.tax_value : 0
+                const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
+                total += (parseFloat(price))?.toFixed(2) * item?.qty
+            })
+            setPrevValue("total", total)
+            if (!purchase_id) {
+                setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
+            }
+            setPrevValue("products", temp)
+            setProducts(temp)
             setShow(false)
+            reset()
         }
     }
 
