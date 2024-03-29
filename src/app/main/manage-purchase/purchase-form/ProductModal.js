@@ -33,7 +33,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
     const [productSearchedText, setProductSearchedText] = useState('')
     const [isUnsettledPurchase, setIsUnsettledPurchase] = useState(false)
     const [isDuplicateSerail, setIsDuplicateSerial] = useState(false)
-    const { handleSubmit, control, setValue, getValues, watch, formState: { errors } }
+    const { handleSubmit, reset, control, setValue, getValues, watch, formState: { errors } }
         = useForm({ mode: 'onChange', defaultValues: ProductDefaultValues, resolver: yupResolver(productSchema) })
 
     function handleUpdateBarcode() {
