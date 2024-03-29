@@ -292,38 +292,25 @@ function AccountingSell() {
         _payload.append('payment_method[0]', selectedPayment)
         _payload.append("payable_amount", (parseFloat(data?.payable_amount))?.toFixed(2) || 0)
         _payload.append("total", (parseFloat(data?.total))?.toFixed(2) || 0)
-        
-        const updatedProducts = []
-        products?.forEach(product => {
-            let remainingQty = product?.qty
-            if (remainingQty > 0 && product?.item_type == "Product") {
-                product?.purchase_item?.forEach(purchase => {
-                    const qtyToAllocate = Math.min(purchase?.qty, remainingQty);
-                    updatedProducts.push({
-                        ...product,
-                        qty: product?.item_type == "Product" ? qtyToAllocate : product?.qty,
-                        purchase_item_id: product?.item_type == "Product" ? purchase?.id : ""
-                    })
-                    remainingQty -= qtyToAllocate;
-                })
-            } else {
-                updatedProducts.push({ ...product })
-            }
-        })
+
+        const updatedProducts = formateProductsArr()
 
         updatedProducts?.map((item, index) => {
-            _payload.append(`product[${index}][id]`, item?.product?.id)
-            _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
+            _payload.append(`product[${index}][id]`, item?.id)
+            _payload.append(`product[${index}][price]`, (parseFloat(item?.price))?.toFixed(2))
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
-            _payload.append(`product[${index}][tax]`, item?.tax?.id || 0)
+            _payload.append(`product[${index}][tax]`, item?.tax || 0)
             _payload.append(`product[${index}][barcode_no]`, item?.barcode_no || '')
             _payload.append(`product[${index}][cashback]`, item?.cashback || 0)
             _payload.append(`product[${index}][cashback_type]`, item?.cashback_type || '')
             _payload.append(`product[${index}][item_type]`, item?.item_type)
             _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
+            if (item?.imei) {
+                _payload.append(`product[${index}][common_identifier]`, item?.imei)
+            }
             if (item?.unit?.label) {
-                _payload.append(`product[${index}][unit]`, item?.unit?.id || item?.unit?.label)
+                _payload.append(`product[${index}][unit]`, item?.unit)
             }
             if (item?.quotation_product_id) {
                 _payload.append(`product[${index}][quotation_product_id]`, item?.quotation_product_id)
@@ -363,6 +350,69 @@ function AccountingSell() {
                 }
             }).catch((error) => console.log(error))
         }
+    }
+
+    function formateProductsArr() {
+        const tempProducts = [...products]
+        const updatedProducts = []
+
+        for (const product of tempProducts) {
+            for (const item of product?.purchase_item) {
+                const productIndex = tempProducts?.findIndex(prod => prod?.imei == item?.common_identifier)
+
+                if (productIndex != - 1) {
+                    const prod = { ...tempProducts?.[productIndex] }
+                    updatedProducts.push({
+                        id: prod?.product?.id,
+                        price: prod?.per_unit_selling_price,
+                        qty: Math.min(item?.qty, prod?.qty),
+                        purchase_item_id: item?.id,
+                        tax: prod?.tax?.id,
+                        barcode_no: prod?.barcode_no,
+                        imei: prod?.imei,
+                        cashback: prod?.cashback,
+                        cashback_type: prod?.cashback_type,
+                        item_type: prod?.item_type,
+                        tax_value: prod?.tax_value,
+                        unit: prod?.unit?.id || prod?.unit?.label,
+                        quotation_product_id: prod?.quotation_product_id,
+                    })
+
+                    prod.qty -= item?.qty;
+                    if (prod?.qty == 0) {
+                        tempProducts?.splice(productIndex, 1)
+                    }
+                } else {
+                    const nonImeiProduct = tempProducts?.find(prod => prod?.imei == "")
+
+                    if (nonImeiProduct) {
+                        const copyNonImeiProduct = { ...nonImeiProduct };
+                        updatedProducts.push({
+                            id: copyNonImeiProduct?.product?.id,
+                            price: copyNonImeiProduct?.per_unit_selling_price,
+                            qty: Math.min(item?.qty, copyNonImeiProduct?.qty),
+                            purchase_item_id: item?.id,
+                            tax: copyNonImeiProduct?.tax?.id,
+                            barcode_no: copyNonImeiProduct?.barcode_no,
+                            imei: copyNonImeiProduct?.imei,
+                            cashback: copyNonImeiProduct?.cashback,
+                            cashback_type: copyNonImeiProduct?.cashback_type,
+                            item_type: copyNonImeiProduct?.item_type,
+                            tax_value: copyNonImeiProduct?.tax_value,
+                            unit: copyNonImeiProduct?.unit?.id || copyNonImeiProduct?.unit?.label,
+                            quotation_product_id: copyNonImeiProduct?.quotation_product_id,
+                        })
+
+                        copyNonImeiProduct.qty -= item?.qty;
+                        if (copyNonImeiProduct.qty === 0) {
+                            tempProducts?.splice(tempProducts?.indexOf(nonImeiProduct), 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        return updatedProducts
     }
 
     function onSubmit(data, event) {
