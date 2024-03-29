@@ -22,8 +22,8 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
         setValue("action_two.amount", "")
         setValue("action_two.link", "")
         setValue("action_two.customer_commission", "")
-        setLinkTwoError(null)
-        setValue("link_two_error", false)
+        setLinkTwoError("Please enter link.")
+        setValue("link_two_error", true)
     }
 
     function handleActionThreeChange(value) {
@@ -32,8 +32,8 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
         setValue("action_three.amount", "")
         setValue("action_three.link", "")
         setValue("action_three.customer_commission", "")
-        setLinkThreeError(null)
-        setValue("link_three_error", false)
+        setLinkThreeError("Please enter link.")
+        setValue("link_three_error", true)
     }
 
     function handleReset(type) {
@@ -47,14 +47,15 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
 
     function handleLinkTwoChange(value) {
         const type = watch("action_two.type")
+
         if (!value) {
-            setLinkTwoError(null)
-            setValue("link_two_error", false)
-        } else if (type == 'follow_twitter') {
-            if (!value?.startsWith(twitter_link_reg)) {
-                setLinkTwoError(`Input should always start with ${twitter_link_reg}`)
+            setLinkTwoError("Please enter link.")
+            setValue("link_two_error", true)
+        } else if (type == "follow_twitter") {
+            if (value?.substring(0, twitter_link_reg?.length) != twitter_link_reg) {
+                setLinkTwoError("Invalid link.")
                 setValue("link_two_error", true)
-            } else if (value?.toLowerCase() == bc_twitter_reg?.toLowerCase() && userRole != 'super-admin') {
+            } else if (userRole != "super-admin" && value?.toLowerCase()?.includes(bc_twitter_reg?.toLowerCase())) {
                 setLinkTwoError("This is a registered title. You can't use it.")
                 setValue("link_two_error", true)
             } else {
@@ -62,46 +63,53 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
                 setValue("link_two_error", false)
             }
         } else if (type == "linkedin") {
-            if (!value?.startsWith(linkedin_link_reg)) {
-                setLinkTwoError(`Input should always start with ${linkedin_link_reg}`)
+            if (value?.substring(0, linkedin_link_reg?.length) != linkedin_link_reg) {
+                setLinkTwoError("Invalid link.")
                 setValue("link_two_error", true)
-            } else if (value?.toLowerCase() == bc_linkedin_reg?.toLowerCase() && userRole != 'super-admin') {
+            } else if (userRole != "super-admin" && value?.toLowerCase()?.includes(bc_linkedin_reg?.toLowerCase())) {
                 setLinkTwoError("This is a registered title. You can't use it.")
                 setValue("link_two_error", true)
             } else {
                 setLinkTwoError(null)
                 setValue("link_two_error", false)
             }
+        } else {
+            setLinkTwoError(null)
+            setValue("link_two_error", false)
         }
     }
 
     function handleLinkThreeChange(value) {
         const type = watch("action_three.type")
+
         if (!value) {
+            setLinkThreeError("Please enter link.")
+            setValue("link_three_error", true)
+        } else if (type == 'follow_insta') {
+            if (value?.substring(0, instagram_link_reg?.length) != instagram_link_reg) {
+                setLinkThreeError("Invalid link.")
+                setValue("link_three_error", true)
+            } else if (userRole != 'super-admin' && value?.toLowerCase()?.includes(bc_instagram_reg?.toLowerCase())) {
+                setLinkThreeError("This is a registered title. You can't use it.")
+                setValue("link_three_error", true)
+            } else {
+                setLinkThreeError(null)
+                setValue("link_three_error", false)
+            }
+        } else if (type == 'follow_fb') {
+            if (value?.substring(0, facebook_link_reg?.length) != facebook_link_reg) {
+                setLinkThreeError("Invalid link.")
+                setValue("link_three_error", true)
+            } else if (userRole != 'super-admin' && value?.toLowerCase()?.includes(bc_facebook_reg?.toLowerCase())) {
+                setLinkThreeError("This is a registered title. You can't use it.")
+                setValue("link_three_error", true)
+            } else {
+                setLinkThreeError(null)
+                setValue("link_three_error", false)
+            }
+        } else {
             setLinkThreeError(null)
             setValue("link_three_error", false)
-        } else if (type == 'follow_insta') {
-            if (!value?.startsWith(instagram_link_reg)) {
-                setLinkThreeError(`Input should always start with ${instagram_link_reg}`)
-                setValue("link_three_error", true)
-            } else if (value?.toLowerCase() == bc_instagram_reg?.toLowerCase() && userRole != 'super-admin') {
-                setLinkThreeError("This is a registered title. You can't use it.")
-                setValue("link_three_error", true)
-            } else {
-                setLinkThreeError(null)
-                setValue("link_three_error", false)
-            }
-        } else if (type == "follow_fb") {
-            if (!value?.startsWith(facebook_link_reg)) {
-                setLinkThreeError(`Input should always start with ${facebook_link_reg}`)
-                setValue("link_three_error", true)
-            } else if (value?.toLowerCase() == bc_facebook_reg?.toLowerCase() && userRole != 'super-admin') {
-                setLinkThreeError("This is a registered title. You can't use it.")
-                setValue("link_three_error", true)
-            } else {
-                setLinkThreeError(null)
-                setValue("link_three_error", false)
-            }
         }
     }
 
@@ -342,7 +350,7 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
                     </div>
                 </div>
             )}
-            
+
             {/* action three --> */}
             {watch("action_three.type") && (
                 <div className="mt-10">
