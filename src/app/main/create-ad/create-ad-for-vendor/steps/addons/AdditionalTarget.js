@@ -1,12 +1,12 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip } from "@mui/material";
-import dayjs from 'dayjs';
 import { Controller } from "react-hook-form";
 import { useState } from 'react';
-import { android_link_reg, valid_link, youtube_link_reg } from 'src/utils/regex';
+import { android_link_reg, bc_website, bc_youtube_reg, ios_link_reg, valid_link, youtube_link_reg } from 'src/utils/regex';
 
 function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionOneRate, }) {
     const [linkError, setLinkError] = useState(null)
+    const [linkTwoError, setLinkTwoError] = useState(null)
 
     const handleKeyPress = (event) => {
         if (event.key === '-' || event.key === 'e' || event.key === 'E') {
@@ -21,8 +21,11 @@ function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue
         setValue("action_one.link", "")
         setValue("action_one.link_two", "")
         setValue("action_one.customer_commission", "")
-        setLinkError(null)
-        setValue("link_one_error", false)
+        setLinkError("Please enter link.")
+        if (value == "install_app") {
+            setLinkTwoError("Please enter link.")
+        }
+        setValue("link_one_error", true)
     }
 
     function handleReset() {
@@ -33,33 +36,56 @@ function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue
         setValue("action_one.link_two", "")
         setValue("action_one.customer_commission", "")
         setLinkError(null)
+        setLinkTwoError(null)
         setValue("link_one_error", false)
     }
 
     function handleLinkChange(value) {
         const type = watch("action_one.type")
+
         if (!value) {
-            setLinkError(null)
-            setValue("link_one_error", false)
-        } else if (type == 'install_app' && !android_link_reg.test(value)) {
+            setLinkError("Please enter link.")
+            setValue("link_one_error", true)
+        } else if (type == 'install_app' && value?.substring(0, android_link_reg.length) != android_link_reg) {
             setLinkError("Invalid link.")
             setValue("link_one_error", true)
-        } else if (type == "visit_website" || type == "buy_now") {
-            if (!valid_link.test(value)) {
-                setLinkError("Please enter valid link.")
+        } else if (type == 'visit_website' || type == 'buy_now') {
+            if (value?.substring(0, valid_link?.length) != valid_link) {
+                setLinkError("Invalid link.")
                 setValue("link_one_error", true)
-            } else if (value?.toLowerCase()?.includes("www.businessclasso.com")) {
+            } else if (value?.toLowerCase().includes(bc_website?.toLowerCase())) {
                 setLinkError("This is a registered title. You can't use it.")
                 setValue("link_one_error", true)
             } else {
                 setLinkError(null)
                 setValue("link_one_error", false)
             }
-        } else if (type == 'subscribe' && !youtube_link_reg.test(value)) {
-            setLinkError("Invalid link.")
-            setValue("link_one_error", true)
+        } else if (type == 'subscribe') {
+            if (value?.substring(0, youtube_link_reg?.length) != youtube_link_reg) {
+                setLinkError("Invalid link.")
+                setValue("link_one_error", true)
+            } else if (value?.toLowerCase().includes(bc_youtube_reg?.toLowerCase())) {
+                setLinkError("This is a registered title. You can't use it.")
+                setValue("link_one_error", true)
+            } else {
+                setLinkError(null)
+                setValue("link_one_error", false)
+            }
         } else {
             setLinkError(null)
+            setValue("link_one_error", false)
+        }
+    }
+
+    function handleIOSLinkChange(value) {
+        if (!value) {
+            setLinkTwoError("Please enter link.")
+            setValue("link_one_error", true)
+        } else if (value?.substring(0, ios_link_reg?.length) != ios_link_reg) {
+            setLinkTwoError("Invalid link.")
+            setValue("link_one_error", true)
+        } else {
+            setLinkTwoError(null)
             setValue("link_one_error", false)
         }
     }
@@ -112,7 +138,7 @@ function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue
                 <div className="mt-5">
                     <div className="flex items-center justify-between">
                         <div className="font-medium mb-4">
-                        {t("SHARERATE")} : ₹ {watch("action_one.rate") || 0}
+                            {t("SHARERATE")} : ₹ {watch("action_one.rate") || 0}
                         </div>
                         {watch("action_one.primary_key") && (
                             <div>
@@ -292,22 +318,27 @@ function AdditionalTarget({ t, watch, setModalData, setShowDeleteModal, setValue
                                 />
                             )}
                         />
-                        {watch("action_one.type") && watch("action_one.type") === "install_app" && <Controller
-                            name="action_one.link_two"
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    className="mx-4 mt-8 mb-16"
-                                    label={t("ADDIOSLINK")}
-                                    type="text"
-                                    variant="outlined"
-                                    error={errors?.action_one?.link_two || ""}
-                                    helperText={errors?.action_one?.link_two?.message || ""}
-                                />
-                            )}
-                        />}
+                        {watch("action_one.type") && watch("action_one.type") === "install_app" &&
+                            <Controller
+                                name="action_one.link_two"
+                                defaultValue=""
+                                control={control}
+                                render={({ field }) => (
+                                    <TextField
+                                        {...field}
+                                        onChange={(e) => {
+                                            field.onChange(e)
+                                            handleIOSLinkChange(e.target.value)
+                                        }}
+                                        className="mx-4 mt-8 mb-16"
+                                        label={t("ADDIOSLINK")}
+                                        type="text"
+                                        variant="outlined"
+                                        error={Boolean(linkTwoError)}
+                                        helperText={linkTwoError || ""}
+                                    />
+                                )}
+                            />}
                     </div>
                 </div>
             )}
