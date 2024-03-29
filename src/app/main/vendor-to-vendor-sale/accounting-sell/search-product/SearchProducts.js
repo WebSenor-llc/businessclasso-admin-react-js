@@ -67,7 +67,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                 const purchaseItemsWithoutSerial = element?.purchase_item?.filter(item => !item?.common_identifier)
 
                 if (purchaseItemsWithSerial?.length > 0) {
-                    if (purchaseItemsWithSerial?.length == 1 && productArr?.length == 1) {
+                    if (element?.purchase_item?.length == 1 && productArr?.length == 1) {
                         handleSelectProduct({
                             id: element?.id,
                             label: `${element?.label} - IMEI/Serial: ${purchaseItemsWithSerial?.[0]?.common_identifier}`,
@@ -109,7 +109,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                         is_group: true,
                         purchase_item_id: last_purchase?.id
                     }
-                    if (purchaseItemsWithoutSerial?.length == 1 && productArr?.length == 1) {
+                    if (element?.purchase_item?.length == 1 && productArr?.length == 1) {
                         handleSelectProduct(productToAdd)
                     } else {
                         tempOptions.push(productToAdd)
