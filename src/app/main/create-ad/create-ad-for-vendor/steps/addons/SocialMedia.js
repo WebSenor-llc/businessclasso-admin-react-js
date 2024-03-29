@@ -1,7 +1,7 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Button, FormControl, FormControlLabel, Radio, RadioGroup, TextField, Tooltip, Typography } from "@mui/material";
 import { Controller } from "react-hook-form";
-import { bc_facebook_reg, bc_instagram_reg, bc_linkedin_reg, bc_twitter_reg, facebook_link_reg, instagram_link_reg, linkedin_link_reg, twitter_link_reg } from 'src/utils/regex';
+import { bc_facebook_reg, bc_instagram_reg, bc_linkedin_reg, bc_twitter_reg, bc_x_reg, facebook_link_reg, instagram_link_reg, linkedin_link_reg, twitter_link_reg, x_link_reg } from 'src/utils/regex';
 import { useState } from 'react';
 
 function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, errors, control, getActionTwoRate, getActionThreeRate, }) {
@@ -50,10 +50,18 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
             setLinkTwoError("Please enter link.")
             setValue("link_two_error", true)
         } else if (type == "follow_twitter") {
-            if (value?.substring(0, twitter_link_reg?.length) != twitter_link_reg) {
+            if (
+                (value?.substring(0, twitter_link_reg?.length) != twitter_link_reg)
+                &&
+                value?.substring(0, x_link_reg?.length) != x_link_reg
+            ) {
                 setLinkTwoError("Invalid link.")
                 setValue("link_two_error", true)
-            } else if (value?.toLowerCase()?.includes(bc_twitter_reg?.toLowerCase())) {
+            } else if (
+                (value?.toLowerCase()?.includes(bc_twitter_reg?.toLowerCase()))
+                && 
+                (value?.toLowerCase()?.includes(bc_x_reg?.toLowerCase()))
+            ) {
                 setLinkTwoError("This is a registered title. You can't use it.")
                 setValue("link_two_error", true)
             } else {

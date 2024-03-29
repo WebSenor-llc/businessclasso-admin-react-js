@@ -14,6 +14,9 @@ export const bc_youtube_reg = 'https://www.youtube.com/@BusinessClasso'
 export const twitter_link_reg = "https://twitter.com/"
 export const bc_twitter_reg = "https://twitter.com/business_Classo"
 
+export const x_link_reg = 'https://x.com/'
+export const bc_x_reg = 'https://x.com/business_Classo'
+
 export const linkedin_link_reg = "https://in.linkedin.com/"
 export const bc_linkedin_reg = "https://in.linkedin.com/company/business-classo"
 
