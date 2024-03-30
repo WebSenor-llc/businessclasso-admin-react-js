@@ -155,7 +155,10 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             let total = 0
             temp?.forEach(item => {
                 const taxValue = item?.tax_value ? item?.tax_value : 0
-                const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
+                let price = parseFloat(item?.per_unit_purchase_price)
+                if (item?.tax_type == "inclusive") {
+                    price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
+                }
                 total += (parseFloat(price))?.toFixed(2) * item?.qty
             })
             setPrevValue("total", total)

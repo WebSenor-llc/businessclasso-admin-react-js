@@ -190,6 +190,11 @@ function ThermalInvoice() {
                                                         <Typography className="text-sm">
                                                             {productName}
                                                         </Typography>
+                                                        {product?.common_identifier && (
+                                                            <Typography className="text-[8px] mt-2">
+                                                                IMEI/Serial no: {product?.common_identifier}
+                                                            </Typography>
+                                                        )}
                                                     </td>
                                                     <td align="center">
                                                         <Typography className="text-sm">
