@@ -41,7 +41,7 @@ function ThermalInvoice() {
         if (products?.length) {
             let total = 0
             let igst = 0
-            let sgst, cgst
+            let sgst = 0, cgst = 0
             const paidAmount = invoice_type == "purchase" ? data?.purchase_paid : data?.sale_paid
 
             products?.forEach(product => {
@@ -49,8 +49,8 @@ function ThermalInvoice() {
                 const priceKey = invoice_type == "purchase" ? product?.purchase_price : invoice_type == "quick-sell" ? product?.price : product?.per_product_price
 
                 igst += parseFloat(product?.tax_value || 0) * quantity
-                const sgst = (parseFloat(igst))?.toFixed(2) / 2
-                const cgst = igst - (parseFloat(sgst))?.toFixed(2)
+                sgst = (parseFloat(igst))?.toFixed(2) / 2
+                cgst = igst - (parseFloat(sgst))?.toFixed(2)
 
                 let subTotal = 0
                 if (product?.tax_type == 'inclusive') {
