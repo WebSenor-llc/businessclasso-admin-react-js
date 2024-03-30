@@ -244,6 +244,11 @@ function Products({ t, user, setProducts, products, setValue, isSameState, isTax
                                         <Typography className="font-semibold">
                                             #{index + 1} {product?.product?.label}
                                         </Typography>
+                                        {product?.imei && (
+                                            <Typography className="font-medium text-sm mt-4">
+                                                IMEI/Serial No: {product?.imei}
+                                            </Typography>
+                                        )}
                                     </td>
                                     <td className="border" align="center">
                                         <Typography className="font-semibold">
@@ -251,31 +256,37 @@ function Products({ t, user, setProducts, products, setValue, isSameState, isTax
                                         </Typography>
                                     </td>
                                     <td className="border p-[10px]" align="center">
-                                        <div className="flex justify-center gap-5 items-center">
-                                            <button
-                                                type="button"
-                                                className="disabled:opacity-30"
-                                                disabled={product?.qty == 1}
-                                                onClick={() => handleChangeQty("decrement", index)}
-                                            >
-                                                -
-                                            </button>
-                                            <input
-                                                type="number"
-                                                id="number-input"
-                                                aria-describedby="helper-text-explanation"
-                                                className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                placeholder="Quantity"
-                                                disabled
-                                                value={product?.qty}
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={() => handleChangeQty("increment", index)}
-                                            >
-                                                +
-                                            </button>
-                                        </div>
+                                        {!product?.imei ? (
+                                            <div className="flex justify-center gap-5 items-center">
+                                                <button
+                                                    type="button"
+                                                    className="disabled:opacity-30"
+                                                    disabled={product?.qty == 1}
+                                                    onClick={() => handleChangeQty("decrement", index)}
+                                                >
+                                                    -
+                                                </button>
+                                                <input
+                                                    type="number"
+                                                    id="number-input"
+                                                    aria-describedby="helper-text-explanation"
+                                                    className="bg-gray-50 w-[100px] text-center border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-[10px] dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                    placeholder="Quantity"
+                                                    disabled
+                                                    value={product?.qty}
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleChangeQty("increment", index)}
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <Typography className="font-medium text-sm">
+                                                {product?.qty}
+                                            </Typography>
+                                        )}
                                     </td>
                                     <td className="border p-10" align="center">
                                         <input

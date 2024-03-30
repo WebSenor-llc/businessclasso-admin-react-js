@@ -67,6 +67,91 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
         setValue("isTaxRequired", isTaxRequired)
     }, [isTaxRequired])
 
+    function bifurcateOptionsWithSerial(productArr) {
+        const tempOptions = []
+
+        productArr?.forEach(element => {
+            if (element?.item_type == "Product") {
+                const purchaseItemsWithSerial = element?.purchase_item?.filter(item => item?.common_identifier)
+                const purchaseItemsWithoutSerial = element?.purchase_item?.filter(item => !item?.common_identifier)
+
+                if (purchaseItemsWithSerial?.length > 0) {
+                    if (element?.purchase_item?.length == 1 && productArr?.length == 1 && item?.qty > 0) {
+                        handleSelectProduct({
+                            id: element?.id,
+                            label: `${element?.label} - IMEI/Serial: ${item?.common_identifier}`,
+                            purchase_item: element?.purchase_item,
+                            barcode_no: element?.barcode_no,
+                            name: element?.label,
+                            stock: item?.qty,
+                            imei: item?.common_identifier,
+                            item_type: element?.item_type,
+                            isTaxEditable: element?.isTaxEditable,
+                            unit: element?.unit,
+                            purchase_item_id: item?.id
+                        })
+                    } else {
+                        purchaseItemsWithSerial?.forEach(item => {
+                            if (item?.qty > 0) {
+                                tempOptions.push({
+                                    id: element?.id,
+                                    label: `${element?.label} - IMEI/Serial: ${item?.common_identifier}`,
+                                    purchase_item: element?.purchase_item,
+                                    barcode_no: element?.barcode_no,
+                                    name: element?.label,
+                                    stock: item?.qty,
+                                    imei: item?.common_identifier,
+                                    item_type: element?.item_type,
+                                    isTaxEditable: element?.isTaxEditable,
+                                    unit: element?.unit,
+                                    purchase_item_id: item?.id
+                                })
+                            }
+                        })
+                    }
+                }
+
+                if (purchaseItemsWithoutSerial?.length > 0) {
+                    const totalQtyWithoutSerial = purchaseItemsWithoutSerial.reduce((acc, item) => acc + Number(item.qty), 0);
+                    const last_purchase = purchaseItemsWithoutSerial?.[purchaseItemsWithoutSerial?.length - 1]
+                    const productToAdd = {
+                        id: element?.id,
+                        label: `${element?.label} - ${t("INSTOCK")}: ${totalQtyWithoutSerial}`,
+                        name: element?.label,
+                        purchase_item: element?.purchase_item,
+                        barcode_no: element?.barcode_no,
+                        stock: totalQtyWithoutSerial,
+                        imei: '',
+                        item_type: element?.item_type,
+                        is_group: true,
+                        purchase_item_id: last_purchase?.id,
+                        isTaxEditable: element?.isTaxEditable,
+                        unit: element?.unit
+                    }
+
+                    if (element?.purchase_item?.length == 1 && productArr?.length == 1) {
+                        handleSelectProduct(productToAdd)
+                    } else {
+                        tempOptions.push(productToAdd)
+                    }
+                }
+            } else {
+                const productToAdd = {
+                    id: element?.id,
+                    label: element?.label,
+                    name: element?.label,
+                    barcode_no: element?.master_product?.barcode_no,
+                    qty: 1,
+                    purchase_item: element?.purchase_item,
+                    item_type: element?.item_type
+                }
+                tempOptions.push(productToAdd)
+            }
+        })
+
+        setProductOptions(tempOptions)
+    }
+
     function searchProducts(searchText) {
         if (debounceTimer) {
             clearTimeout(debounceTimer)
@@ -78,12 +163,14 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                 return
             }
             apiService.searchMasterProduct(user?.data?.selected_store?.id, searchText, itemType).then(res => {
-                if (res?.code == 200) {
+                 if (res?.code == 200) {
                     if (res?.data?.length > 0) {
                         const tempProducts = []
+
                         res?.data?.map(product => {
                             const purchase_item_length = product?.store_product?.[0]?.purchase_item_all?.length
                             const last_purchase = product?.store_product?.[0]?.purchase_item_all?.[purchase_item_length - 1]
+
                             tempProducts.push({
                                 id: product?.type == "Product" ? last_purchase?.product_id : product?.id,
                                 label: product?.name,
@@ -101,34 +188,8 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                                 tax_type: last_purchase?.tax_type
                             })
                         })
-                        setProductOptions(tempProducts)
 
-                        if (res?.data?.length == 1) {
-                            const store_product = res?.data?.[0]?.store_product?.[0]
-                            const purchase_item_length = store_product.purchase_item_all?.length
-                            const last_purchase = store_product.purchase_item_all?.[purchase_item_length - 1]
-                            if (last_purchase?.product_id) {
-                                const product = {
-                                    id: res?.data?.[0]?.type == "Product" ? last_purchase?.product_id : res?.data?.[0]?.id,
-                                    label: res?.data?.[0]?.name,
-                                    barcode_no: res?.data?.[0]?.barcode_no,
-                                    qty: 1,
-                                    tax: last_purchase?.tax || 0,
-                                    isTaxEditable: last_purchase?.tax ? false : true,
-                                    purchase_item: store_product?.purchase_item_all,
-                                    purchase_item_id: last_purchase?.id,
-                                    cashback: last_purchase?.fix_cashback_amount,
-                                    cashback_type: last_purchase?.cashback_type,
-                                    stock: Number(store_product?.total_qty),
-                                    unit: { id: last_purchase?.unit_data?.id || '', label: last_purchase?.unit_data?.name || '' },
-                                    item_type: res?.data?.[0]?.type,
-                                    tax_type: last_purchase?.tax_type
-                                }
-                                handleSelectProduct(product)
-                            } else if (res?.data?.[0]?.store_product?.length && !last_purchase?.length) {
-                                setValue("product", { id: store_product?.id, label: store_product?.name })
-                            }
-                        }
+                        bifurcateOptionsWithSerial(tempProducts)
                     } else {
                         setValue("product", { id: '', label: searchText })
                     }
@@ -140,66 +201,69 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
 
     function handleSelectProduct(data) {
         const temp = [...products]
+
         if (data?.purchase_item?.length) {
-            const isProductExistIndex = products?.findIndex(p => p?.product?.id == data?.id)
-            if (isProductExistIndex != -1) {
-                const tax = temp?.[isProductExistIndex]?.tax || 0
-                const selling_price = temp?.[isProductExistIndex]?.price
-                const taxAmount = selling_price * tax / 100
+            const existingProductIndex = products?.findIndex(item => item?.purchase_item_id == data?.purchase_item_id)
+            const last_purchase = data?.purchase_item?.[data?.purchase_item?.length - 1]
+            const taxValue = last_purchase?.sell_tax_value || 0
+            const totalAmountWithTax = (parseFloat(last_purchase?.selling_price)) + (parseFloat(taxValue))
+            const purchase_price = calculateTotalSellPrice(parseFloat(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
 
-                temp[isProductExistIndex].qty += 1
-                if (temp[isProductExistIndex]?.tax_type == 'inclusive') {
-                    temp[isProductExistIndex].amount = temp[isProductExistIndex].qty * selling_price
-                } else {
-                    temp[isProductExistIndex].amount += parseFloat(temp?.[isProductExistIndex]?.price) + parseFloat(taxAmount)
-                }
-            } else {
-                const last_purchase = data?.purchase_item?.[data?.purchase_item?.length - 1]
-                const tax = last_purchase?.tax || 0
-                const taxPrice = (last_purchase?.selling_price * tax) / 100;
-                const totalAmountWithTax = last_purchase?.selling_price + taxPrice
-
-                const tax_value = last_purchase?.sell_tax_value || 0
-                const purchase_price = calculateTotalSellPrice(parseFloat(last_purchase?.per_product_price), last_purchase?.tax, last_purchase?.tax_type)
-                // const selling_price = calculateTotalSellPrice(last_purchase?.selling_price, last_purchase?.tax, last_purchase?.tax_type)
-                let selling_price = last_purchase?.selling_price
-                if (last_purchase?.tax_type == "inclusive") {
-                    selling_price = parseFloat(last_purchase?.selling_price) + parseFloat(tax_value)
-                }
-
-                temp.push({
-                    product: { id: data?.id, label: data?.label },
-                    barcode_no: data?.barcode_no,
-                    // price: last_purchase?.selling_price,
-                    price: selling_price?.toFixed(2),
-                    per_unit_selling_price: last_purchase?.selling_price,
-                    // purchase_price: last_purchase?.per_product_price,
-                    purchase_price: purchase_price?.toFixed(2),
-                    purchase_item_id: last_purchase?.id,
-                    per_unit_purchase_price: last_purchase?.per_product_price,
-                    profit: last_purchase?.selling_price - last_purchase?.per_product_price,
-                    qty: 1,
-                    tax: 0,
-                    // amount: totalAmountWithTax,
-                    amount: last_purchase?.tax_type == 'inclusive' ? selling_price?.toFixed(2) : totalAmountWithTax,
-                    cashback_type: last_purchase?.cashback_type,
-                    cashback: last_purchase?.fix_cashback_amount != 0 ? last_purchase?.fix_cashback_amount : '',
-                    tax: last_purchase?.tax || 0,
-                    tax_type: last_purchase?.tax_type,
-                    tax_value,
-                    isTaxEditable: last_purchase?.tax ? false : true,
-                    unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
-                    item_type: data?.item_type
-                })
+            let selling_price = last_purchase?.selling_price
+            if (last_purchase?.tax_type == "inclusive") {
+                selling_price = parseFloat(last_purchase?.selling_price) + parseFloat(taxValue)
             }
-            let total = 0
-            temp.map(item => total += parseFloat(item?.amount))
-            setProducts(temp)
-            setPrevValue("products", temp)
-            setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
-            setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
-            setProductOptions([])
-            reset()
+
+            if (existingProductIndex != -1 && data?.is_group) {
+                const updatedProducts = [...products]
+                const productToUpdate = updatedProducts[existingProductIndex]
+                productToUpdate.qty += 1
+                productToUpdate.amount = selling_price * productToUpdate.qty
+
+                let total = 0
+                temp?.map(item => total += parseFloat(item?.amount))
+                setProducts(temp)
+                setPrevValue("products", temp)
+                setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
+                setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
+                setProductOptions([])
+                reset()
+            } else {
+                const isSerialExist = products?.find(el => el?.imei == data?.imei)
+                if (isSerialExist?.imei && isSerialExist?.imei == data?.imei) {
+                    alert("Product is already added with this IMEI/Serial number.")
+                } else {
+                    temp.push({
+                        product: { id: data?.id, label: data?.name },
+                        barcode_no: data?.barcode_no,
+                        price: selling_price?.toFixed(2),
+                        per_unit_selling_price: last_purchase?.selling_price,
+                        purchase_price: purchase_price?.toFixed(2),
+                        per_unit_purchase_price: last_purchase?.per_product_price,
+                        profit: last_purchase?.selling_price - last_purchase?.per_product_price,
+                        qty: 1,
+                        amount: last_purchase?.tax_type == 'inclusive' ? selling_price?.toFixed(2) : totalAmountWithTax,
+                        cashback_type: last_purchase?.cashback_type,
+                        cashback: last_purchase?.fix_cashback_amount != 0 ? last_purchase?.fix_cashback_amount : '',
+                        tax: last_purchase?.tax || 0,
+                        tax_type: last_purchase?.tax_type,
+                        tax_value: taxValue,
+                        isTaxEditable: last_purchase?.tax ? false : true,
+                        unit: { id: data?.unit?.id || '', label: data?.unit?.label || '' },
+                        item_type: data?.item_type,
+                        imei: data?.imei || "",
+                        purchase_item_id: data?.purchase_item_id
+                    })
+                    let total = 0
+                    temp?.map(item => total += parseFloat(item?.amount))
+                    setProducts(temp)
+                    setPrevValue("products", temp)
+                    setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
+                    setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
+                    setProductOptions([])
+                }
+                reset()
+            }
         } else {
             return
         }
@@ -317,15 +381,25 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                 setIsProductAdding(false)
             })
         } else {
-            const temp = []
-            temp.push({ ...data, item_type: "Service", per_unit_selling_price: data?.price })
+            const existingProductIndex = products?.findIndex(item => item?.product?.id == data?.product?.id)
+
+            const temp = [...products]
             let total = 0
-            temp?.map(product => {
-                total += parseFloat(product?.amount)
-            })
+
+            if (existingProductIndex !== -1) {
+                temp[existingProductIndex].qty = Number(temp[existingProductIndex].qty) + Number(data?.qty)
+                temp[existingProductIndex].price = data?.price
+                temp[existingProductIndex].per_unit_selling_price = data?.price
+                temp[existingProductIndex].amount = temp[existingProductIndex].qty * data?.price
+            } else {
+                temp.push({ ...data, item_type: "Service", per_unit_selling_price: data?.price })
+            }
+
+            temp.forEach(product => total += parseFloat(product?.amount))
+
             setProducts(temp)
-            setPrevValue("sale_total", (parseFloat(total))?.toFixed(2))
-            setPrevValue("payable_amount", (parseFloat(total))?.toFixed(2))
+            setPrevValue("sale_total", parseFloat(total)?.toFixed(2))
+            setPrevValue("payable_amount", parseFloat(total)?.toFixed(2))
             setPrevValue("products", temp)
             reset()
         }

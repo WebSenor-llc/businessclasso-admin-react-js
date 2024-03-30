@@ -276,12 +276,20 @@ function NewQuickSaleForm() {
             _payload.append("cheque_no", data?.cheque_no)
             _payload.append("cheque_date", dayjs(data?.cheque_date).format("YYYY-MM-DD"))
         }
+
         products?.map((item, index) => {
             _payload.append(`product[${index}][id]`, item?.product?.id)
             _payload.append(`product[${index}][product_name]`, item?.product?.label)
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][price]`, (parseFloat(item?.per_unit_selling_price))?.toFixed(2))
             _payload.append(`product[${index}][tax_value]`, (parseFloat(item?.tax_value))?.toFixed(2) || 0)
+            _payload.append(`product[${index}][tax_type]`, item?.tax_type || 0)
+            _payload.append(`product[${index}][cashback]`, item?.cashback || 0)
+            _payload.append(`product[${index}][cashback_type]`, item?.cashback_type || '')
+            _payload.append(`product[${index}][item_type]`, item?.item_type)
+            if (item?.imei) {
+                _payload.append(`product[${index}][common_identifier]`, item?.imei)
+            }
             if (item?.purchase_item_id) {
                 _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
             }
@@ -290,14 +298,11 @@ function NewQuickSaleForm() {
             } else {
                 _payload.append(`product[${index}][tax]`, item?.tax || 0)
             }
-            _payload.append(`product[${index}][tax_type]`, item?.tax_type || 0)
-            _payload.append(`product[${index}][cashback]`, item?.cashback || 0)
-            _payload.append(`product[${index}][cashback_type]`, item?.cashback_type || '')
-            _payload.append(`product[${index}][item_type]`, item?.item_type)
             if (item?.unit?.label) {
                 _payload.append(`product[${index}][unit]`, item?.unit?.id || item?.unit?.label)
             }
         })
+        
         if (isRecorded || data?.gst_category?.id == 'GST' || !products?.[0]?.isTaxEditable) {
             if (!selectedCustomer?.id) {
                 createCustomer(data, _payload)
