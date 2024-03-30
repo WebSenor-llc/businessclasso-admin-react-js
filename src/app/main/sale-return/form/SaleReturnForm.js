@@ -55,7 +55,8 @@ function SaleReturnForm() {
                             tax: item?.tax || 0,
                             tax_type: item?.tax_type,
                             tax_value: item?.tax_value || 0,
-                            selling_price: item?.product?.selling_price
+                            selling_price: item?.product?.selling_price,
+                            common_identifier: item?.common_identifier
                         }
                         tempProducts.push(obj)
                         total += parseFloat(item?.per_product_price) * parseFloat(item?.qty)

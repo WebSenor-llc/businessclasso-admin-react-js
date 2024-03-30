@@ -75,6 +75,11 @@ function Products({ t, user, isSameState, products, setProducts, form }) {
                                     <Typography className="font-semibold">
                                         #{index + 1} {product?.product_id?.label}
                                     </Typography>
+                                    {product?.common_identifier && (
+                                        <Typography className="font-medium mt-3 text-sm">
+                                            IMEI / Serial No.{product?.common_identifier}
+                                        </Typography>
+                                    )}
                                 </td>
                                 <td className="border" align="center">
                                     <Typography>
