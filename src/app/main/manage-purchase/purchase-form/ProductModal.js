@@ -238,6 +238,10 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 }
             }
 
+            if (editPro?.imei) {
+                setValue("imei", editPro?.imei)
+            }
+
             const purchasebilling = (parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value || 0)) * editPro?.qty
             setValue("per_product_price", purchasebilling)
 

@@ -253,7 +253,7 @@ function PurchaseForm() {
             if (item?.sell_item_id) {
                 _payload.append(`${key}[${index}][sale_item_id]`, item?.sell_item_id || '')
             }
-            if (item?.is_imei) {
+            if (item?.imei) {
                 _payload.append(`${key}[${index}][common_identifier]`, item?.imei || '')
             }
         })

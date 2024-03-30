@@ -81,8 +81,8 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
                                             <Typography className="font-semibold">
                                                 #{index + 1} {product?.product_id?.label}
                                             </Typography>
-                                            {product?.is_imei && (
-                                                <Typography className="font-medium text-sm mt-3">
+                                            {product?.imei && (
+                                                <Typography className="text-sm font-medium mt-3">
                                                     IMEI / Serial No. {product?.imei}
                                                 </Typography>
                                             )}
