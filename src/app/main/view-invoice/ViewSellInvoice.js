@@ -23,6 +23,7 @@ function ViewSellInvoice() {
     const [returnItems, setReturnItems] = useState([])
     const currency = user?.data?.selected_store?.currency_data?.symbol
     const isSameState = data?.supply_state == user?.data?.selected_store?.state
+    const [updatedProducts, setUpdatedProducts] = useState([])
 
     function calculateAmounts() {
         if (products?.length) {
@@ -68,9 +69,31 @@ function ViewSellInvoice() {
         }).catch(error => console.log(error)).finally(() => setloading(false))
     }
 
+    function groupProductsWithSerail() {
+        const tempProducts = [];
+        products?.forEach(item => {
+            if (item?.common_identifier) {
+                tempProducts.push(item);
+            } else {
+                const existingProductIndex = tempProducts.findIndex(
+                    (product) => product?.product?.id === item?.product?.id && product?.common_identifier === null
+                );
+
+                if (existingProductIndex != -1) {
+                    tempProducts[existingProductIndex].total_qty = parseInt(tempProducts?.[existingProductIndex]?.total_qty) + parseInt(item?.total_qty);
+                } else {
+                    tempProducts.push(item);
+                }
+            }
+        });
+
+        setUpdatedProducts(tempProducts);
+    }
+
     useEffect(() => {
         getReturnItems()
         calculateAmounts()
+        groupProductsWithSerail()
     }, [])
 
     function downloadInvoice() {
@@ -83,7 +106,7 @@ function ViewSellInvoice() {
 
     function handlePrintInvoice() {
         navigate("/apps/sell/print-invoice", {
-            state: { data, products }
+            state: { data, products: updatedProducts }
         })
     }
 
@@ -149,7 +172,7 @@ function ViewSellInvoice() {
                                     </TableHead>
 
                                     <TableBody>
-                                        {products?.map((product, index) => {
+                                        {updatedProducts?.map((product, index) => {
                                             const taxAmount = (product?.tax_value || 0) * product?.total_qty
                                             const igst = taxAmount
                                             const sgst = (parseFloat(igst))?.toFixed(2) / 2
@@ -170,6 +193,11 @@ function ViewSellInvoice() {
                                                         <Typography variant="subtitle1">
                                                             {product?.product?.name}
                                                         </Typography>
+                                                        {product?.common_identifier && (
+                                                            <Typography className="text-sm mt-3">
+                                                                IMEI / Serial No. {product?.common_identifier}
+                                                            </Typography>
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
                                                         <Typography align="center">
