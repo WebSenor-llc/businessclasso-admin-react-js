@@ -107,10 +107,19 @@ function ThermalInvoice() {
                         <FuseLoading />
                     ) : (
                         <div id="print-invoice" className="w-[300px] min-h-[600px] shadow-md bg-white px-10 py-20">
-                            <Typography className="font-semibold uppercase text-center">
-                                ** {selectedStore?.business_name} **
+                            <Typography className="font-medium text-center">
+                                Powered By
                             </Typography>
 
+                            <img
+                                src="assets/images/logo/Logo.png"
+                                className="w-[115px] my-10 mx-auto"
+                            />
+
+                            <Typography className="font-semibold uppercase text-center mt-10">
+                                ** {selectedStore?.business_name} **
+                            </Typography>
+                            
                             <Divider className="my-10" />
 
                             <Typography className="text-sm font-medium mt-10">
