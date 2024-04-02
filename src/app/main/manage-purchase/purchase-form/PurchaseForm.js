@@ -122,16 +122,19 @@ function PurchaseForm() {
                 let total = 0
                 product_array?.map(item => {
                     if (item?.item_type == 'Product') {
+                        const exclusivePurchasePrice = parseFloat(item?.per_product_price) + parseFloat(item?.tax_value || 0)
+                        const exclusiveSellPrice = parseFloat(item?.selling_price) + parseFloat(item?.sell_tax_value || 0)
                         const qty = Math.abs(Number(item?.product?.qty))
+                        
                         temp.push({
                             sell_item_id: item?.id,
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
                             qty,
                             amount: item?.per_product_price * qty,
                             per_product_price: parseFloat(item?.per_product_price) || 0,
-                            per_unit_purchase_price: item?.per_product_price || 0,
+                            per_unit_purchase_price: item?.tax_type == "inclusive" ? parseFloat(item?.per_product_price) : parseFloat(exclusivePurchasePrice),
+                            per_unit_selling_price: item?.tax_type == "inclusive" ? parseFloat(item?.selling_price) : parseFloat(exclusiveSellPrice),
                             selling_price: parseFloat(item?.per_product_price) || 0,
-                            per_unit_selling_price: parseFloat(item?.per_product_price) || 0,
                             cashback_type: item?.cashback_type || 'Fixed',
                             fix_cashback_amount: item?.fix_cashback_amount,
                             tax: { id: item?.tax || item?.product?.tax || 0, label: item?.tax || item?.product?.tax || 0 },

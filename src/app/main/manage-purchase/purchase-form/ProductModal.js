@@ -109,7 +109,6 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 if (pro?.product_id?.id == Number(data?.product_id?.id)) {
                     return {
                         ...pro,
-                        ...data,
                         is_edited: true,
                     }
                 }

@@ -46,10 +46,10 @@ function NotificationCard(props) {
     const route = notificationNavigate(item?.data?.action)
     if (route != "not-available") {
       navigate(`/apps/${route}`)
-      dispatch(toggleNotificationPanel())
     } else {
       console.log(item?.data?.action)
     }
+    dispatch(toggleNotificationPanel())
   }
 
   return (
