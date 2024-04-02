@@ -767,6 +767,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                         watch={watch}
                         errors={errors}
                         control={control}
+                        products={products}
                         isDuplicateSerail={isDuplicateSerail}
                         setIsDuplicateSerial={setIsDuplicateSerial}
                     />

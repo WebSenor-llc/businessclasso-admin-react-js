@@ -1,12 +1,13 @@
 import { Controller } from "react-hook-form"
 import { TextField } from "@mui/material"
 
-function IMEINumbers({ t, control, errors, watch, isDuplicateSerail, setIsDuplicateSerial }) {
+function IMEINumbers({ t, products, control, errors, watch, isDuplicateSerail, setIsDuplicateSerial }) {
 
     function checkIsUniqueSerail() {
         const temp = watch("imei_no")?.map(item => item?.no)
         const isUnique = temp?.every((item, i) => temp?.indexOf(item) == i)
-        setIsDuplicateSerial(!isUnique)
+        const isExist = products?.some(item => item?.imei == imei)
+        setIsDuplicateSerial(!isUnique || isExist)
     }
 
     return (

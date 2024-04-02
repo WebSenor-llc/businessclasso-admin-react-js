@@ -28,7 +28,7 @@ const locale = {
     Price: "Price",
     Amt: "Amt",
     Amount: "Amount",
-    NetPayable: "Net Payable",
+    NetPaid: "Net Paid",
     THANKYOUFORYOURORDER: "Thank you for your order",
     PleaseVisitAgain: "Please Visit Again",
     Phone: "Phone",

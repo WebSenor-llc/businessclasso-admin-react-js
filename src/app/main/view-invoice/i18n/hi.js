@@ -28,7 +28,7 @@ const locale = {
     Price: "मूल्य",
     Amt: "राशि",
     Amount: "राशि",
-    NetPayable: "कुल भुगतान",
+    NetPaid: "कुल भुगतान",
     THANKYOUFORYOURORDER: "आपके आदेश के लिए धन्यवाद",
     PleaseVisitAgain: "कृपया पुनः आएं",
     Phone: "फोन",

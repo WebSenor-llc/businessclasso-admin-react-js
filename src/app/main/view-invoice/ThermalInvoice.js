@@ -280,7 +280,7 @@ function ThermalInvoice() {
                                         )}
                                         <div className="grid grid-cols-2 gap-10">
                                             <Typography className="text-sm font-medium">
-                                                {t("NetPayable")}:
+                                                {t("NetPaid")}:
                                             </Typography>
                                             <Typography className="text-sm font-medium">
                                                 {currency} {(parseFloat(netPayableAmount))?.toFixed(2) || 0}
