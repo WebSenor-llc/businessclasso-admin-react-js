@@ -43,7 +43,12 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
     }
 
     function handleEditProduct(product) {
-        setEditProduct({ product, show: true })
+        const tempProduct = { ...product }
+        if (product?.tax_type == "exclusive") {
+            tempProduct.per_unit_purchase_price = parseFloat(product?.amount) + parseFloat(product?.tax_value)
+            tempProduct.per_unit_selling_price = parseFloat(product?.selling_price) + parseFloat(product?.sell_tax_value)
+        }
+        setEditProduct({ product: tempProduct, show: true })
     }
 
     return (
@@ -67,12 +72,13 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
                     <tbody>
                         {products?.map((product, index) => {
                             const taxAmount = product?.tax_value * product?.qty
-                            let subtotal = 0
-                            let price = product?.per_unit_purchase_price
-                            if (product?.tax_type == "inclusive") {
-                                price = parseFloat(product?.per_unit_purchase_price) + parseFloat(product?.tax_value)
+                            let price = 0
+                            if (product?.tax_type == "exclusive") {
+                                price = parseFloat(product?.per_unit_purchase_price)
+                            } else {
+                                price = parseFloat(product?.per_unit_purchase_price) + parseFloat(product?.tax_value || 0)
                             }
-                            subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
+                            const subtotal = (parseFloat(price))?.toFixed(2) * product?.qty
 
                             return (
                                 <tr key={index}>

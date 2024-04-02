@@ -110,20 +110,23 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                     return {
                         ...pro,
                         ...data,
+                        is_edited: true,
                     }
                 }
                 return pro
             })
-            let total = 0
-            updatedProducts?.map(item => {
-                const taxValue = item?.tax_value ? item?.tax_value : 0
-                const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                total += (parseFloat(price))?.toFixed(2) * item?.qty
-            })
-            setPrevValue("total", total)
+
             if (!purchase_id) {
+                let total = 0
+                updatedProducts?.map(item => {
+                    const taxValue = item?.tax_value ? item?.tax_value : 0
+                    const price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
+                    total += (parseFloat(price))?.toFixed(2) * item?.qty
+                })
+                setPrevValue("total", total)
                 setPrevValue("purchase_paid", (parseFloat(total)?.toFixed(2)) || 0)
             }
+
             setPrevValue("products", updatedProducts)
             setProducts(updatedProducts)
             clearPrevErrors("products")
@@ -152,19 +155,20 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 })
             }
 
-            let total = 0
-            temp?.forEach(item => {
-                const taxValue = item?.tax_value ? item?.tax_value : 0
-                let price = parseFloat(item?.per_unit_purchase_price)
-                if (item?.tax_type == "inclusive") {
-                    price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
-                }
-                total += (parseFloat(price))?.toFixed(2) * item?.qty
-            })
-            setPrevValue("total", total)
             if (!purchase_id) {
+                let total = 0
+                temp?.forEach(item => {
+                    const taxValue = item?.tax_value ? item?.tax_value : 0
+                    let price = parseFloat(item?.per_unit_purchase_price)
+                    if (item?.tax_type == "inclusive") {
+                        price = parseFloat(item?.per_unit_purchase_price) + parseFloat(taxValue)
+                    }
+                    total += (parseFloat(price))?.toFixed(2) * item?.qty
+                })
+                setPrevValue("total", total)
                 setPrevValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
             }
+
             setPrevValue("products", temp)
             setProducts(temp)
             setShow(false)
@@ -231,22 +235,24 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                     setValue("settlePrice", purchaseprice)
                 }
             } else {
-                setValue("amount", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
-                setValue("selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
+                setValue("amount", (parseFloat(editPro?.amount))?.toFixed(2))
+                setValue("selling_price", (parseFloat(editPro?.selling_price))?.toFixed(2))
                 if (sell_id) {
-                    setValue("settlePrice", editPro?.per_unit_purchase_price)
+                    setValue("settlePrice", editPro?.amount)
                 }
             }
 
-            if (editPro?.imei) {
-                setValue("imei", editPro?.imei)
+            if (editPro?.tax_type == "inclusive") {
+                const purchasebilling = (parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value || 0)) * editPro?.qty
+                setValue("per_product_price", purchasebilling)
+            } else {
+                const purchasebilling = parseFloat(editPro?.per_unit_purchase_price) * editPro?.qty
+                setValue("per_product_price", purchasebilling)
             }
-
-            const purchasebilling = (parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value || 0)) * editPro?.qty
-            setValue("per_product_price", purchasebilling)
 
             setValue("per_unit_purchase_price", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
             setValue("per_unit_selling_price", (parseFloat(editPro?.per_unit_selling_price))?.toFixed(2))
+
             const profit = parseFloat(editPro?.per_unit_selling_price) - parseFloat(editPro?.per_unit_purchase_price)
             setValue("profit", (parseFloat(profit))?.toFixed(2) || 0)
 
@@ -271,6 +277,9 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             if (sell_id) {
                 setValue("isSettle", true)
                 setValue("settleQTY", Number(editPro?.qty))
+            }
+            if (editPro?.imei) {
+                setValue("imei", editPro?.imei)
             }
         }
     }, [])

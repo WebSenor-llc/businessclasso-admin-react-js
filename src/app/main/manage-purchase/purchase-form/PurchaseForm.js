@@ -69,6 +69,9 @@ function PurchaseForm() {
                 const tempDynamicFields = [];
                 let total = 0
                 res?.data?.purchaseitem?.map((item) => {
+                    const exclusivePurchasePrice = parseFloat(item?.per_product_price) + parseFloat(item?.tax_value || 0)
+                    const exclusiveSellPrice = parseFloat(item?.selling_price) + parseFloat(item?.sell_tax_value || 0)
+
                     tempDynamicFields.push({
                         purchase_item_id: item?.id,
                         unit_id: { id: item?.units?.id || '', label: item?.units?.name || '' },
@@ -77,8 +80,8 @@ function PurchaseForm() {
                         qty: item?.qty,
                         amount: parseFloat(item?.per_product_price),
                         per_product_price: parseFloat(item?.per_product_price),
-                        per_unit_purchase_price: parseFloat(item?.per_product_price),
-                        per_unit_selling_price: parseFloat(item?.selling_price),
+                        per_unit_purchase_price: item?.tax_type == "inclusive" ? parseFloat(item?.per_product_price) : parseFloat(exclusivePurchasePrice),
+                        per_unit_selling_price: item?.tax_type == "inclusive" ? parseFloat(item?.selling_price) : parseFloat(exclusiveSellPrice),
                         alert_stock: item?.alert_stock,
                         selling_price: item?.selling_price,
                         mfg_date: dayjs(item?.mfg_date),
@@ -89,7 +92,7 @@ function PurchaseForm() {
                         sell_tax_value: item?.sell_tax_value || 0,
                         rack_no: item?.rack_no,
                         hsn_code: { id: item?.hsn_code || '', label: item?.hsn_code || '' },
-                        cashback_type: item?.cashback_type,
+                        cashback_type: item?.cashback_type || "Fixed",
                         batch_no: item?.batch_no,
                         barcode_no: item?.barcode_no,
                         row_no: item?.row_no,
