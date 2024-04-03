@@ -123,9 +123,8 @@ function PurchaseForm() {
                 product_array?.map(item => {
                     if (item?.item_type == 'Product') {
                         const exclusivePurchasePrice = parseFloat(item?.per_product_price) + parseFloat(item?.tax_value || 0)
-                        const exclusiveSellPrice = parseFloat(item?.selling_price) + parseFloat(item?.sell_tax_value || 0)
                         const qty = Math.abs(Number(item?.product?.qty))
-                        
+
                         temp.push({
                             sell_item_id: item?.id,
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
@@ -133,7 +132,7 @@ function PurchaseForm() {
                             amount: item?.per_product_price * qty,
                             per_product_price: parseFloat(item?.per_product_price) || 0,
                             per_unit_purchase_price: item?.tax_type == "inclusive" ? parseFloat(item?.per_product_price) : parseFloat(exclusivePurchasePrice),
-                            per_unit_selling_price: item?.tax_type == "inclusive" ? parseFloat(item?.selling_price) : parseFloat(exclusiveSellPrice),
+                            per_unit_selling_price: item?.tax_type == "inclusive" ? parseFloat(item?.per_product_price) : parseFloat(exclusivePurchasePrice),
                             selling_price: parseFloat(item?.per_product_price) || 0,
                             cashback_type: item?.cashback_type || 'Fixed',
                             fix_cashback_amount: item?.fix_cashback_amount,
@@ -144,7 +143,9 @@ function PurchaseForm() {
                             sell_tax_value: item?.tax_value || 0,
                             hsn_code: { id: item?.product?.hsn_code || '', label: item?.product?.hsn_code || '' },
                             barcode_no: item?.product?.barcode_no,
-                            orignal_qty: qty
+                            orignal_qty: qty,
+                            imei: item?.common_identifier,
+                            is_imei: item?.common_identifier ? true : false,
                         })
                         let price = 0
                         if (item?.tax_type == "exclusive") {
@@ -407,6 +408,7 @@ function PurchaseForm() {
                                     <Products
                                         t={t}
                                         user={user}
+                                        clearErrors={clearErrors}
                                         purchase_id={purchase_id}
                                         products={products}
                                         errors={errors}

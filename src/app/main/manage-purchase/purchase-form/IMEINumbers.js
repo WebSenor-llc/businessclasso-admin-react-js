@@ -5,9 +5,9 @@ function IMEINumbers({ t, products, control, errors, watch, isDuplicateSerail, s
 
     function checkIsUniqueSerail() {
         const temp = watch("imei_no")?.map(item => item?.no)
+        products?.forEach(elem => temp.push(elem?.imei))
         const isUnique = temp?.every((item, i) => temp?.indexOf(item) == i)
-        const isExist = products?.some(item => item?.imei == imei)
-        setIsDuplicateSerial(!isUnique || isExist)
+        setIsDuplicateSerial(!isUnique)
     }
 
     return (

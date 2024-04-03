@@ -109,6 +109,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 if (pro?.product_id?.id == Number(data?.product_id?.id)) {
                     return {
                         ...pro,
+                        qty: data?.imei ? 1 : data?.qty,
                         selling_price: data?.selling_price,
                         per_unit_selling_price: data?.per_unit_selling_price,
                         sell_tax_value: data?.sell_tax_value,

@@ -5,7 +5,7 @@ import AppConfig from "src/utils/appConfig";
 import React from "react";
 import { calculateExclusivePrice } from "src/utils/calculateGSTPrice";
 
-function Products({ t, user, setProducts, products, setValue, purchase_id, sell_id, setEditProduct }) {
+function Products({ t, clearErrors, user, setProducts, products, setValue, purchase_id, sell_id, setEditProduct }) {
     function removeProduct(index) {
         const updated = products?.filter((item, key) => key != index)
         let total = 0
@@ -16,6 +16,7 @@ function Products({ t, user, setProducts, products, setValue, purchase_id, sell_
         setValue("purchase_paid", (parseFloat(total))?.toFixed(2) || 0)
         setValue("products", updated)
         setProducts(updated)
+        clearErrors("purchase_paid")
     }
 
     function handleChangeQty(type, index) {
