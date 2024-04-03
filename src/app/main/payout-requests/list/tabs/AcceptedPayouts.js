@@ -11,6 +11,22 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "user.role_name",
+        align: "left",
+        disablePadding: false,
+        label: "User Role",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "user.mobile",
+        align: "left",
+        disablePadding: false,
+        label: "Mobile",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "user.wallet_balance",
         align: "left",
         disablePadding: false,

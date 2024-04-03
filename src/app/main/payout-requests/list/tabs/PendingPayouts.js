@@ -4,6 +4,7 @@ import hasActionPermission from "src/utils/hasActionPermission"
 import { Button } from "@mui/material";
 import UpdatePayoutRequest from "../UpdatePayoutRequest";
 import ListTable from "app/shared-components/table/ListTable";
+import ViewBankDetails from "../ViewBankDetails";
 
 const cols = [
     {
@@ -11,6 +12,22 @@ const cols = [
         align: "left",
         disablePadding: false,
         label: "User Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "user.role_name",
+        align: "left",
+        disablePadding: false,
+        label: "User Role",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "user.mobile",
+        align: "left",
+        disablePadding: false,
+        label: "Mobile",
         sort: false,
         showInFilter: true,
     },
@@ -55,6 +72,7 @@ function PendingPayouts({ t }) {
     const [modalData, setModalData] = useState(null)
     const [showModal, setShowModal] = useState(false)
     const [refreshTable, setRefreshTable] = useState(false)
+    const [showBankModal, setShowBankModal] = useState(false)
     const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const onGetTableData = (childData) => {
@@ -69,6 +87,12 @@ function PendingPayouts({ t }) {
     function handleReject(rowData) {
         setModalData({ ...rowData, modalType: "Reject" })
         setShowModal(true)
+    }
+
+    function viewBankDetails(rowData) {
+        const bankDetails = rowData?.user?.bank_detail
+        setModalData(bankDetails)
+        setShowBankModal(true)
     }
 
     return (
@@ -105,15 +129,34 @@ function PendingPayouts({ t }) {
                         </React.Fragment>
                     ) : ""
                 }
+                viewBankDetails={
+                    <Button
+                        size="small"
+                        color="secondary"
+                        variant="contained"
+                        onGetProps={viewBankDetails}
+                    >
+                        {t("VIEWBANKDETAILS")}
+                    </Button>
+                }
             />
 
             <UpdatePayoutRequest
                 t={t}
                 show={showModal}
-                setShow={setShowModal}
                 modalData={modalData}
+                setShow={setShowModal}
                 setRefresh={setRefreshTable}
             />
+
+            {showBankModal && (
+                <ViewBankDetails
+                    t={t}
+                    show={showBankModal}
+                    modalData={modalData}
+                    setShow={setShowBankModal}
+                />
+            )}
         </div>
     )
 }

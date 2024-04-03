@@ -919,6 +919,8 @@ function ListTable(props) {
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type == "view-bank-details") {
+      props.viewBankDetails.props.onGetProps(rowData);
     } else if (type == "sale-return") {
       props.saleReturn.props.onGetProps(rowData);
     } else if (type === "view-product-details") {
@@ -1414,6 +1416,18 @@ function ListTable(props) {
         </React.Fragment>
       );
     }
+  };
+
+  const viewBankDetails = (data) => {
+      return (
+        <React.Fragment>
+          {props.viewBankDetails && (
+            <React.Fragment>
+              <slot onClick={() => onProps(data, 'view-bank-details')}>{props.viewBankDetails}</slot>
+            </React.Fragment>
+          )}
+        </React.Fragment>
+      );
   };
 
   const saleReturn = (data) => {
@@ -2995,6 +3009,8 @@ function ListTable(props) {
                                                         <span>
                                                           {viewRowData(n)}
                                                         </span>
+
+                                                        {viewBankDetails(n)}
 
                                                         {deleteRowDataAction(n)}
                                                         

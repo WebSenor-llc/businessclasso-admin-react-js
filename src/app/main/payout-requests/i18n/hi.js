@@ -1,3 +1,4 @@
+import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation"
 import TabTranslation from "src/app/common/common-transaltion/tabs/TabTranslation"
 
 const locale = {
@@ -10,8 +11,12 @@ const locale = {
     CANCEL: "रद्द करें",
     PLEASEWAIT: "कृपया प्रतीक्षा करें",
     YES: "हाँ",
+    VIEWBANKDETAILS: "बैंक विवरण देखें",
+    BANKDETAILS: "बैंक विवरण",
+    CLOSE: "बंद करें",
 
     ...TabTranslation.hi,
+    ...FormFieldTranslation.hi,
 }
 
 export default locale
