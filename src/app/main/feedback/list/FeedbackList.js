@@ -3,8 +3,6 @@ import FusePageCarded from "@fuse/core/FusePageCarded";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import { useSelector } from "react-redux";
-import hasActionPermission from "src/utils/hasActionPermission";
 import { useTranslation } from "react-i18next";
 
 const cols = [
@@ -13,6 +11,23 @@ const cols = [
         align: "left",
         disablePadding: false,
         label: "Feedback By",
+        sort: false,
+        showInFilter: true,
+        feedback_list: true,
+    },
+    {
+        id: "user.role_name",
+        align: "left",
+        disablePadding: false,
+        label: "User Role",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "user.address.area",
+        align: "left",
+        disablePadding: false,
+        label: "Area",
         sort: false,
         showInFilter: true,
     },
@@ -47,7 +62,6 @@ function FeedbackList() {
     const navigate = useNavigate();
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
 
     const onGetTableData = (childData) => {
         setTableData(childData);
@@ -70,7 +84,7 @@ function FeedbackList() {
                     navigateBack={() => navigate(-1)}
                     download={true}
                     downloadData={tableData?.data?.data}
-                    columns={["user.name", "user.mobile","feedback", "created_at"]}
+                    columns={["user.name", "user.mobile", "feedback", "created_at"]}
                     downloadPdf={true}
                 />
             }

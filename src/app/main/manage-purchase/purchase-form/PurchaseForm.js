@@ -77,7 +77,7 @@ function PurchaseForm() {
                         unit_id: { id: item?.units?.id || '', label: item?.units?.name || '' },
                         tax: { id: item?.tax || '', label: item?.tax || '' },
                         product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
-                        qty: item?.qty,
+                        qty: item?.qty_stock,
                         amount: parseFloat(item?.per_product_price),
                         per_product_price: parseFloat(item?.per_product_price),
                         per_unit_purchase_price: item?.tax_type == "inclusive" ? parseFloat(item?.per_product_price) : parseFloat(exclusivePurchasePrice),
@@ -101,7 +101,7 @@ function PurchaseForm() {
                         imei: item?.common_identifier,
                         is_imei: item?.common_identifier ? true : false,
                     });
-                    total += parseInt(item?.per_product_price) * parseInt(item?.qty)
+                    total += parseInt(item?.per_product_price) * parseInt(item?.qty_stock)
                 });
                 setValue('total', res?.data?.purchase_total)
                 setProducts(tempDynamicFields);

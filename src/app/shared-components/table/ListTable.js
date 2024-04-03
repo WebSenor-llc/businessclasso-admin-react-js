@@ -2749,6 +2749,10 @@ function ListTable(props) {
                                         const paidAmount = (parseFloat(n?.["final_cost"]) || 0) - (parseFloat(n?.["remaining_amount"]) || 0)
                                         value = paidAmount? (parseFloat(paidAmount))?.toFixed(2) : 0
                                      }
+
+                                     if (col?.feedback_list) {
+                                       value = n?.user?.role_name == "vendor" ? n?.user?.selected_store?.business_name : n?.user?.name
+                                     }
                                      
                                      const isService = n?.saleitem?.every(item => item?.item_type == "Service")
 
