@@ -105,26 +105,12 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
     function onSubmit(data) {
         const temp = [...products]
         if (editProduct?.product) {
-            const updatedProducts = temp?.map(pro => {
-                if (pro?.product_id?.id == Number(data?.product_id?.id)) {
+            const updatedProducts = temp?.map((pro, index) => {
+                if (pro?.product_id?.id == Number(data?.product_id?.id) && data?.proIndex == index) {
                     return {
                         ...pro,
-                        qty: data?.imei ? 1 : data?.qty,
-                        selling_price: data?.selling_price,
-                        per_unit_selling_price: data?.per_unit_selling_price,
-                        sell_tax_value: data?.sell_tax_value,
-                        cashback_type: data?.cashback_type,
-                        fix_cashback_amount: data?.fix_cashback_amount,
-                        alert_stock: data?.alert_stock,
-                        barcode_no: data?.barcode_no,
-                        hsn_code: data?.hsn_code,
-                        expiry_date: data?.expiry_date,
-                        batch_no: data?.batch_no,
-                        floor_no: data?.floor_no,
-                        rack_no: data?.rack_no,
-                        row_no: data?.row_no,
-                        box_no: data?.box_no,
-                        is_edited: true,
+                        ...data,
+                        is_edited: true
                     }
                 }
                 return pro
@@ -258,10 +244,10 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
 
             if (editPro?.tax_type == "inclusive") {
                 const purchasebilling = (parseFloat(editPro?.per_unit_purchase_price) + parseFloat(editPro?.tax_value || 0)) * editPro?.qty
-                setValue("per_product_price", purchasebilling)
+                setValue("per_product_price", parseFloat(purchasebilling || 0)?.toFixed(2))
             } else {
                 const purchasebilling = parseFloat(editPro?.per_unit_purchase_price) * editPro?.qty
-                setValue("per_product_price", purchasebilling)
+                setValue("per_product_price", parseFloat(purchasebilling || 0)?.toFixed(2))
             }
 
             setValue("per_unit_purchase_price", (parseFloat(editPro?.per_unit_purchase_price))?.toFixed(2))
@@ -295,6 +281,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             if (editPro?.imei) {
                 setValue("imei", editPro?.imei)
             }
+            setValue("proIndex", editPro?.proIndex)
         }
     }, [])
 

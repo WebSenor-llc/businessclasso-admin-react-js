@@ -68,11 +68,12 @@ function PurchaseForm() {
                 setSelectedPayment(res?.data?.payment_method)
                 const tempDynamicFields = [];
                 let total = 0
-                res?.data?.purchaseitem?.map((item) => {
+                res?.data?.purchaseitem?.map((item, proIndex) => {
                     const exclusivePurchasePrice = parseFloat(item?.per_product_price) + parseFloat(item?.tax_value || 0)
                     const exclusiveSellPrice = parseFloat(item?.selling_price) + parseFloat(item?.sell_tax_value || 0)
 
                     tempDynamicFields.push({
+                        proIndex,
                         purchase_item_id: item?.id,
                         unit_id: { id: item?.units?.id || '', label: item?.units?.name || '' },
                         tax: { id: item?.tax || '', label: item?.tax || '' },
@@ -120,12 +121,13 @@ function PurchaseForm() {
                 const product_array = res?.data?.saleitem
                 const temp = []
                 let total = 0
-                product_array?.map(item => {
+                product_array?.map((item, proIndex) => {
                     if (item?.item_type == 'Product') {
                         const exclusivePurchasePrice = parseFloat(item?.per_product_price) + parseFloat(item?.tax_value || 0)
                         const qty = Math.abs(Number(item?.product?.qty))
 
                         temp.push({
+                            proIndex,
                             sell_item_id: item?.id,
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
                             qty,
@@ -457,7 +459,7 @@ function PurchaseForm() {
                                                             value={item?.id}
                                                             control={<Radio />}
                                                             label={item?.id}
-                                                            disabled={!watch("purchase_paid") || watch("purchase_paid") == 0}
+                                                            disabled={purchase_id || !watch("purchase_paid") || watch("purchase_paid") == 0}
                                                         />
                                                     )
                                                 })}
