@@ -109,6 +109,20 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                 if (pro?.product_id?.id == Number(data?.product_id?.id)) {
                     return {
                         ...pro,
+                        selling_price: data?.selling_price,
+                        per_unit_selling_price: data?.per_unit_selling_price,
+                        sell_tax_value: data?.sell_tax_value,
+                        cashback_type: data?.cashback_type,
+                        fix_cashback_amount: data?.fix_cashback_amount,
+                        alert_stock: data?.alert_stock,
+                        barcode_no: data?.barcode_no,
+                        hsn_code: data?.hsn_code,
+                        expiry_date: data?.expiry_date,
+                        batch_no: data?.batch_no,
+                        floor_no: data?.floor_no,
+                        rack_no: data?.rack_no,
+                        row_no: data?.row_no,
+                        box_no: data?.box_no,
                         is_edited: true,
                     }
                 }
