@@ -77,7 +77,7 @@ function NotificationCard(props) {
       )}
 
       <img
-        className="shrink-0 w-32 h-32 mr-12 rounded-full overflow-hidden object-cover object-center"
+        className="shrink-0 w-32 h-32 mr-12 rounded-full overflow-hidden object-contain object-center"
         src={"assets/images/logo/Logo.png"}
         alt="Notification"
       />

@@ -428,6 +428,7 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                                     }
                                 }}
                                 className="w-full"
+                                filterOptions={(option) => option}
                                 renderInput={(params) => (
                                     <TextField
                                         {...params}
