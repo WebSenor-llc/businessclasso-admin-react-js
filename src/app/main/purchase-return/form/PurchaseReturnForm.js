@@ -117,7 +117,10 @@ function PurchaseReturnForm() {
         _form.append('return_date', dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
         _form.append('store_id', user?.data?.selected_store?.id)
-        _form.append('ledger_type', form?.ledger_type)
+        
+        if (purchaseData?.purchase_paid > 0) {
+            _form.append('ledger_type', form?.ledger_type)
+        }
 
         const is_overall = products.every(item => item?.quantity == item?.return_qty)
 
@@ -237,31 +240,33 @@ function PurchaseReturnForm() {
                                 />
                             </div>
 
-                            <div className="mt-20">
-                                <FormControl>
-                                    <FormLabel component="legend">
-                                        {t("SELECTLEDGERTYPE")}
-                                    </FormLabel>
-                                    <RadioGroup
-                                        row
-                                        aria-labelledby="demo-row-radio-buttons-group-label"
-                                        name="row-radio-buttons-group"
-                                        value={form?.ledger_type}
-                                        onChange={(e) => setForm({ ...form, ledger_type: e.target.value })}
-                                    >
-                                        <FormControlLabel
-                                            value={"Cash"}
-                                            label={"Cash"}
-                                            control={<Radio />}
-                                        />
-                                        <FormControlLabel
-                                            value={"Bank"}
-                                            label={"Bank"}
-                                            control={<Radio />}
-                                        />
-                                    </RadioGroup>
-                                </FormControl>
-                            </div>
+                            {purchaseData?.purchase_paid > 0 && (
+                                <div className="mt-20">
+                                    <FormControl>
+                                        <FormLabel component="legend">
+                                            {t("SELECTLEDGERTYPE")}
+                                        </FormLabel>
+                                        <RadioGroup
+                                            row
+                                            aria-labelledby="demo-row-radio-buttons-group-label"
+                                            name="row-radio-buttons-group"
+                                            value={form?.ledger_type}
+                                            onChange={(e) => setForm({ ...form, ledger_type: e.target.value })}
+                                        >
+                                            <FormControlLabel
+                                                value={"Cash"}
+                                                label={"Cash"}
+                                                control={<Radio />}
+                                            />
+                                            <FormControlLabel
+                                                value={"Bank"}
+                                                label={"Bank"}
+                                                control={<Radio />}
+                                            />
+                                        </RadioGroup>
+                                    </FormControl>
+                                </div>
+                            )}
 
                             <Typography className="mx-4 mt-10 font-medium text-xl">
                                 {t("PURCHASEDITEMS")}
