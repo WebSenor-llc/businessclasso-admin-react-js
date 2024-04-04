@@ -61,7 +61,8 @@ function ViewSellInvoice() {
                         price: item?.per_product_price,
                         tax: 0,
                         tax_type: item?.tax_value || "inclusive",
-                        tax_value: item?.tax_value || 0
+                        tax_value: item?.tax_value || 0,
+                        common_identifier: item?.common_identifier
                     })
                 })
                 setReturnItems(tempItems)
@@ -137,6 +138,9 @@ function ViewSellInvoice() {
                     ) : (
                         <CardContent className="p-20 print:p-0">
                             <Typography className="text-[18px] font-medium">
+                                {t("Customer")}: {data?.buyer?.name}
+                            </Typography>
+                            <Typography className="mt-5 text-[18px] font-medium">
                                 {t("InvoiceNo")}: #{data?.invoice_no}
                             </Typography>
                             <Typography className="mt-5" color="text.secondary">
@@ -356,6 +360,11 @@ function ViewSellInvoice() {
                                                                 <Typography variant="subtitle1">
                                                                     {product?.name}
                                                                 </Typography>
+                                                                {product?.common_identifier && (
+                                                                    <Typography className="text-sm mt-3">
+                                                                        IMEI / Serial No. {product?.common_identifier}
+                                                                    </Typography>
+                                                                )}
                                                             </TableCell>
                                                             <TableCell align="center">
                                                                 {product?.short_name || "--"}

@@ -69,9 +69,8 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
 
     function bifurcateOptionsWithSerial(productArr) {
         const tempOptions = []
-
         productArr?.forEach(element => {
-            if (element?.item_type == "Product") {
+            if (element?.item_type == "Product" && element?.purchase_item?.length > 0) {
                 const purchaseItemsWithSerial = element?.purchase_item?.filter(item => item?.common_identifier)
                 const purchaseItemsWithoutSerial = element?.purchase_item?.filter(item => !item?.common_identifier)
 
@@ -148,7 +147,6 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                 tempOptions.push(productToAdd)
             }
         })
-
         setProductOptions(tempOptions)
     }
 

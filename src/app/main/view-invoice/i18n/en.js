@@ -37,7 +37,9 @@ const locale = {
     Date: "Date",
     QUOTATIONID: "QUOTATION ID",
     INVOICETO: "INVOICE TO",
-    Paynow: "Pay Now"
+    Paynow: "Pay Now",
+    Supplier: "Supplier",
+    Customer: "Customer",
 }
 
 export default locale

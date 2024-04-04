@@ -37,7 +37,9 @@ const locale = {
     Date: "तारीख",
     QUOTATIONID: "कोटेशन आईडी",
     INVOICETO: "चालान किसके नाम",
-    Paynow: "अब भुगतान करें"
+    Paynow: "अब भुगतान करें",
+    Supplier: "आपूर्तिकर्ता",
+    Customer: "ग्राहक",
 }
 
 export default locale

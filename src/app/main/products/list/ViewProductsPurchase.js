@@ -1,7 +1,7 @@
 import { useState } from "react"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import ListTable from "app/shared-components/table/ListTable"
-import { useParams, useNavigate, useLocation } from "react-router-dom"
+import { useParams, useNavigate } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader"
 
 const cols = [
@@ -25,7 +25,15 @@ const cols = [
         id: "per_product_price",
         align: "left",
         disablePadding: false,
-        label: "Price",
+        label: "Purchase Price",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "selling_price",
+        align: "left",
+        disablePadding: false,
+        label: "Selling Price",
         sort: false,
         showInFilter: true,
     },
@@ -81,7 +89,6 @@ const cols = [
 
 function ViewProductsPurchase() {
     const navigate = useNavigate()
-    const location = useLocation()
     const { product_id } = useParams()
     const [tableData, setTableData] = useState(null);
     const [permission, setPermission] = useState(false);

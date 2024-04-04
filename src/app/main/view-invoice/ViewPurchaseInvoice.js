@@ -59,7 +59,8 @@ function ViewPurchaseInvoice() {
                         price: item?.per_product_price,
                         tax: pro?.tax || 0,
                         tax_type: item?.tax_type || "inclusive",
-                        tax_value: item?.tax_value || 0
+                        tax_value: item?.tax_value || 0,
+                        common_identifier: item?.common_identifier
                     })
                 })
                 setReturnItems(tempItems)
@@ -113,6 +114,9 @@ function ViewPurchaseInvoice() {
                     ) : (
                         <CardContent className="p-20 print:p-0">
                             <Typography className="text-[18px] font-medium">
+                                {t("Supplier")}: {data?.supplier?.name}
+                            </Typography>
+                            <Typography className="mt-5 text-[18px] font-medium">
                                 {t("InvoiceNo")}: #{data?.invoice_no}
                             </Typography>
                             <Typography className="mt-5" color="text.secondary">
