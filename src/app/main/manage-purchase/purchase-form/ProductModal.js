@@ -55,7 +55,10 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
         setValue("hsn_code", item?.hsn_code || '')
         setValue("barcode_no", item?.product_master?.barcode_no)
         setValue("unit_id", { id: item?.unit?.id || '', label: item?.unit?.name || '' })
+        setValue("tax", { id: item?.tax, label: item?.tax })
+        setValue("tax_type", item?.tax_type || "inclusive")
         setIsUnsettledPurchase(item?.purchase_status ? false : true)
+        calculatePerProductPrice()
     }
 
     function calculatePerProductPrice() {
@@ -212,7 +215,36 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                     if (res?.code == 200) {
                         const temp = []
                         res?.data?.data?.forEach(elem => {
-                            temp.push({ id: elem?.id, label: elem?.name, price: elem?.price, selling_price: elem?.selling_price, tax: elem?.tax, stock: elem?.product_stock?.total_qty || 0, purchase_item_id: elem?.purchase_item_id, hsn_code: elem?.hsn_code || '', barcode_no: elem?.master_product?.barcode_no, product_master: elem?.master_product, unit: elem?.unit, purchase_status: elem?.purchase_status })
+                            const last_purchase = elem?.purchase_item?.[elem?.purchase_item?.length - 1]
+                            const tax_type = last_purchase?.tax_type
+                            const tax_value = last_purchase?.tax_value || 0
+                            const sell_tax_value = last_purchase?.sell_tax_value || 0
+
+                            let purchase_price = 0
+                            let selling_price = 0
+                            if (tax_type == "inclusive") {
+                                purchase_price = parseFloat(last_purchase?.per_product_price) + parseFloat(tax_value)
+                                selling_price = parseFloat(last_purchase?.selling_price) + parseFloat(sell_tax_value)
+                            } else {
+                                purchase_price = last_purchase?.per_product_price
+                                selling_price = last_purchase?.selling_price
+                            }
+
+                            temp.push({
+                                id: elem?.id,
+                                label: elem?.name,
+                                price: purchase_price,
+                                selling_price: selling_price,
+                                tax: last_purchase?.tax || 0,
+                                tax_type: last_purchase?.tax_type,
+                                stock: elem?.product_stock?.total_qty || 0,
+                                purchase_item_id: elem?.purchase_item_id,
+                                hsn_code: last_purchase?.hsn_code || '',
+                                barcode_no: last_purchase?.master_product?.barcode_no,
+                                product_master: last_purchase?.master_product,
+                                unit: elem?.unit,
+                                purchase_status: elem?.purchase_status,
+                            })
                         })
                         setProductOptions(temp)
                         setTotalPage(res?.data?.last_page)
@@ -461,7 +493,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                                     }}
                                     value={value}
                                     readOnly={purchase_id ? true : false}
-                                    resource={"tax"}
+                                    resource={`tax?store_id=${user?.data?.selected_store?.id}`}
                                     errors={Boolean(errors?.tax?.id)}
                                     helperText={errors?.tax?.id?.message}
                                 />

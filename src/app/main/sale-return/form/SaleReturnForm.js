@@ -5,7 +5,7 @@ import React, { useState, useEffect } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import apiService from "src/app/services/apiService/apiService"
-import { Autocomplete, Button, TextField, Typography } from "@mui/material"
+import { Autocomplete, Button, TextField, Typography, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from "@mui/material"
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers"
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo"
@@ -28,8 +28,12 @@ function SaleReturnForm() {
     const [saleData, setSaleData] = useState(null)
     const [errors, setErrors] = useState(null)
     const [confirmModal, setConfirmModal] = useState(false)
-    const [form, setForm] = useState({ return_type: { id: '', label: '' }, return_date: '' })
     const [isSameState, setIsSameState] = useState(false)
+    const [form, setForm] = useState({
+        return_date: '',
+        ledger_type: 'Cash',
+        return_type: { id: '', label: '' },
+    })
 
     const getSaleDetails = () => {
         setLoading(true)
@@ -112,7 +116,10 @@ function SaleReturnForm() {
         _form.append("payment_status", saleData?.payment_status)
         _form.append("invoice_no", saleData?.invoice_no)
         _form.append('store_id', user?.data?.selected_store?.id)
+        _form.append('ledger_type', form?.ledger_type)
+
         const is_overall = products?.every(item => item?.quantity == item?.return_qty)
+        
         if (saleData?.saleitem?.length == products?.length && is_overall) {
             _form.append("overallreturn", 1)
         } else {
@@ -121,6 +128,7 @@ function SaleReturnForm() {
         if (form?.remark) {
             _form.append('remark', form?.remark)
         }
+        
         products?.forEach((product, index) => {
             _form.append(`product[${index}][product_id]`, product?.product_id?.id)
             _form.append(`product[${index}][per_product_price]`, product?.price)
@@ -228,7 +236,33 @@ function SaleReturnForm() {
                                 />
                             </div>
 
-                            <Typography className="mx-4 mt-20 font-medium text-xl">
+                            <div className="mt-20">
+                                <FormControl>
+                                    <FormLabel component="legend">
+                                        {t("SELECTLEDGERTYPE")}
+                                    </FormLabel>
+                                    <RadioGroup
+                                        row
+                                        aria-labelledby="demo-row-radio-buttons-group-label"
+                                        name="row-radio-buttons-group"
+                                        value={form?.ledger_type}
+                                        onChange={(e) => setForm({ ...form, ledger_type: e.target.value })}
+                                    >
+                                        <FormControlLabel
+                                            value={"Cash"}
+                                            label={"Cash"}
+                                            control={<Radio />}
+                                        />
+                                        <FormControlLabel
+                                            value={"Bank"}
+                                            label={"Bank"}
+                                            control={<Radio />}
+                                        />
+                                    </RadioGroup>
+                                </FormControl>
+                            </div>
+
+                            <Typography className="mx-4 mt-10 font-medium text-xl">
                                 {t("SOLDITEMS")}
                             </Typography>
 

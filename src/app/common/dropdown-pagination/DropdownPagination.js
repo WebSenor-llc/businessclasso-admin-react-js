@@ -38,7 +38,8 @@ function DropdownPagination(props) {
                         } else if (props?.resource == 'get-all-expenses') {
                             temp.push({ id: item?.id, label: item?.expense_name })
                         } else if (props?.resource?.includes('tax')) {
-                            temp.push({ id: item?.slab, label: item?.slab })
+                            const label = `${item?.title} (${item?.slab}%)`
+                            temp.push({ id: item?.slab, label })
                         } else {
                             temp.push({ id: item?.id, label: item?.name })
                         }

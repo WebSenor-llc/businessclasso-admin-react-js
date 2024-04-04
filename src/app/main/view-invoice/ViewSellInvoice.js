@@ -138,7 +138,7 @@ function ViewSellInvoice() {
                     ) : (
                         <CardContent className="p-20 print:p-0">
                             <Typography className="text-[18px] font-medium">
-                                {t("Customer")}: {data?.buyer?.name}
+                                {t("Customer")}: {data?.customer_name}
                             </Typography>
                             <Typography className="mt-5 text-[18px] font-medium">
                                 {t("InvoiceNo")}: #{data?.invoice_no}

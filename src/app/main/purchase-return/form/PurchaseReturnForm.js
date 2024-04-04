@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal"
-import { Autocomplete, Button, TextField, Typography } from "@mui/material"
+import { Autocomplete, Button, TextField, Typography, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from "@mui/material"
 import FusePageCarded from "@fuse/core/FusePageCarded"
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader"
 import FuseLoading from "@fuse/core/FuseLoading"
@@ -32,7 +32,11 @@ function PurchaseReturnForm() {
     const [noDataFound, setNoDataFound] = useState(false)
     const [purchaseData, setPurchaseData] = useState(null)
     const [confirmModal, setConfirmModal] = useState(false)
-    const [form, setForm] = useState({ return_type: { id: '', label: '' }, return_date: '' })
+    const [form, setForm] = useState({
+        return_date: '',
+        ledger_type: 'Cash',
+        return_type: { id: '', label: '' },
+    })
 
     const getPurchaseDetails = () => {
         setLoading(true)
@@ -113,7 +117,10 @@ function PurchaseReturnForm() {
         _form.append('return_date', dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
         _form.append('store_id', user?.data?.selected_store?.id)
+        _form.append('ledger_type', form?.ledger_type)
+
         const is_overall = products.every(item => item?.quantity == item?.return_qty)
+
         if (purchaseData?.purchaseitem?.length == products?.length && is_overall) {
             _form.append("overallreturn", 1)
         } else {
@@ -122,6 +129,7 @@ function PurchaseReturnForm() {
         if (form?.remark) {
             _form.append('remark', form?.remark)
         }
+
         products?.map((product, index) => {
             _form.append(`product[${index}][product_id]`, product?.product_id?.id)
             _form.append(`product[${index}][per_product_price]`, product?.price)
@@ -229,7 +237,33 @@ function PurchaseReturnForm() {
                                 />
                             </div>
 
-                            <Typography className="mx-4 mt-20 font-medium text-xl">
+                            <div className="mt-20">
+                                <FormControl>
+                                    <FormLabel component="legend">
+                                        {t("SELECTLEDGERTYPE")}
+                                    </FormLabel>
+                                    <RadioGroup
+                                        row
+                                        aria-labelledby="demo-row-radio-buttons-group-label"
+                                        name="row-radio-buttons-group"
+                                        value={form?.ledger_type}
+                                        onChange={(e) => setForm({ ...form, ledger_type: e.target.value })}
+                                    >
+                                        <FormControlLabel
+                                            value={"Cash"}
+                                            label={"Cash"}
+                                            control={<Radio />}
+                                        />
+                                        <FormControlLabel
+                                            value={"Bank"}
+                                            label={"Bank"}
+                                            control={<Radio />}
+                                        />
+                                    </RadioGroup>
+                                </FormControl>
+                            </div>
+
+                            <Typography className="mx-4 mt-10 font-medium text-xl">
                                 {t("PURCHASEDITEMS")}
                             </Typography>
 
