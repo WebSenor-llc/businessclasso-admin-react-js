@@ -333,7 +333,7 @@ function ViewSellInvoice() {
                                                 variant="contained"
                                                 onClick={downloadReturnInvoice}
                                             >
-                                                {t("DonwloadInvoice")}
+                                                {t("DONWLOADINVOICE")}
                                             </Button>
                                         </div>
 

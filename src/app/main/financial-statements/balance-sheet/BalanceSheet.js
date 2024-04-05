@@ -41,7 +41,7 @@ function BalanceSheet() {
                 const assetsArr = res?.data?.find(item => item?.title == "ASSETS")
                 const liabArr = res?.data?.find(item => item?.title == "EQUITY AND LIABILITIES")
                 const net_loss = assetsArr?.sub?.find(item => item?.title == "Net Loss")?.amount
-                const net_profit = liabArr?.sub?.find(item => item?.title == "Net Profit")?.amount
+                const net_profit = liabArr?.sub?.find(item => item?.title == "Reserves and Surplus (Net Profit)")?.amount
                 setRupeesInWords(net_loss ?? net_profit)
                 setBalanceSheet(res?.data)
                 setLiabilityTotal(liabArr?.amount)

@@ -189,6 +189,7 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
 
                         bifurcateOptionsWithSerial(tempProducts)
                     } else {
+                        setProductOptions([])
                         setValue("product", { id: '', label: searchText })
                     }
                 }
