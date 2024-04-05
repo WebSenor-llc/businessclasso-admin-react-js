@@ -60,7 +60,8 @@ function ViewPurchaseInvoice() {
                         tax: pro?.tax || 0,
                         tax_type: item?.tax_type || "inclusive",
                         tax_value: item?.tax_value || 0,
-                        common_identifier: item?.common_identifier
+                        common_identifier: item?.common_identifier,
+                        unit: pro?.unit,
                     })
                 })
                 setReturnItems(tempItems)
@@ -285,6 +286,7 @@ function ViewPurchaseInvoice() {
                                                 <TableRow>
                                                     <TableCell> {t("PRODUCTNAME")} </TableCell>
                                                     <TableCell align="center"> {t("ADDITIONALINFO")} </TableCell>
+                                                    <TableCell align="center"> {t("Unit")} </TableCell>
                                                     <TableCell align="center"> {t("HSNCODE")} </TableCell>
                                                     <TableCell align="center"> {t("PRICE")} </TableCell>
                                                     <TableCell align="center"> {t("QUANTITY")} </TableCell>
@@ -318,6 +320,9 @@ function ViewPurchaseInvoice() {
                                                             </TableCell>
                                                             <TableCell align="center">
                                                                 {product?.short_name || "--"}
+                                                            </TableCell>
+                                                            <TableCell align="center">
+                                                                {product?.unit?.name || "--"}
                                                             </TableCell>
                                                             <TableCell align="center">
                                                                 {product?.hsn_code || "--"}
