@@ -40,6 +40,9 @@ const locale = {
     Paynow: "Pay Now",
     Supplier: "Supplier",
     Customer: "Customer",
+    Unit: "Unit",
+    GSTNumber: "GST Number",
+    PANNumber: "PAN Number",
 }
 
 export default locale

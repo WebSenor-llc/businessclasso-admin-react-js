@@ -40,6 +40,9 @@ const locale = {
     Paynow: "अब भुगतान करें",
     Supplier: "आपूर्तिकर्ता",
     Customer: "ग्राहक",
+    Unit: "इकाई",
+    GSTNumber: "जीएसटी नंबर",
+    PANNumber: "पैन नंबर",
 }
 
 export default locale

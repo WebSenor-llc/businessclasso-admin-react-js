@@ -119,7 +119,7 @@ function ThermalInvoice() {
                             <Typography className="font-semibold uppercase text-center mt-10">
                                 ** {selectedStore?.business_name} **
                             </Typography>
-                            
+
                             <Divider className="my-10" />
 
                             <Typography className="text-sm font-medium mt-10">
@@ -325,17 +325,31 @@ function ThermalInvoice() {
                                             {address?.state && <span className="ml-2"> {address?.state} </span>}
                                         </Typography>
                                     )}
+
                                     {address?.pincode && (
                                         <Typography className="mt-5 text-sm font-medium">
                                             {address?.pincode}
                                         </Typography>
                                     )}
+
                                     <Typography className="mt-5 text-sm font-medium">
                                         {t("Phone")}: +91 {selectedStore?.is_default == 1 ? selectedStore?.business_mobile : selectedStore?.user?.mobile}
                                     </Typography>
                                     <Typography className="mt-5 text-sm font-medium">
                                         {t("Email")}: {selectedStore?.user?.email}
                                     </Typography>
+
+                                    {selectedStore?.gst_no && (
+                                        <Typography className="mt-5 text-sm font-medium">
+                                            {t("GSTNumber")}: {selectedStore?.gst_no}
+                                        </Typography>
+                                    )}
+
+                                    {(selectedStore?.user?.pancard_no || selectedStore?.vendor?.pancard_no) && (
+                                        <Typography className="mt-5 text-sm font-medium">
+                                            {t("PANNumber")}: {selectedStore?.is_default == 1 ? selectedStore?.vendor?.pancard_no : selectedStore?.user?.pancard_no}
+                                        </Typography>
+                                    )}
                                 </div>
                             </div>
                         </div>

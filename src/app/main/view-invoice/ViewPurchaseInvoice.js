@@ -129,6 +129,7 @@ function ViewPurchaseInvoice() {
                                         <TableRow>
                                             <TableCell> {t("PRODUCTNAME")} </TableCell>
                                             <TableCell align="center"> {t("ADDITIONALINFO")} </TableCell>
+                                            <TableCell align="center"> {t("Unit")} </TableCell>
                                             <TableCell align="center"> {t("HSNCODE")} </TableCell>
                                             <TableCell align="center"> {t("PRICE")} </TableCell>
                                             <TableCell align="center"> {t("QUANTITY")} </TableCell>
@@ -164,6 +165,11 @@ function ViewPurchaseInvoice() {
                                                     <TableCell>
                                                         <Typography align="center">
                                                             {product?.product?.short_name || "--"}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Typography align="center">
+                                                            {product?.product?.unit?.name || "--"}
                                                         </Typography>
                                                     </TableCell>
                                                     <TableCell>

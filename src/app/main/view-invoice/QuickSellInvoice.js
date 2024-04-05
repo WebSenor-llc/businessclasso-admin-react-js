@@ -93,6 +93,7 @@ function ViewQuickSellInvoice() {
                                     <TableHead>
                                         <TableRow>
                                             <TableCell> {t("PRODUCTNAME")} </TableCell>
+                                            <TableCell> {t("Unit")} </TableCell>
                                             <TableCell align="center"> {t("PRICE")} </TableCell>
                                             <TableCell align="center"> {t("QUANTITY")} </TableCell>
                                             <TableCell align="center"> {t("TAX")} </TableCell>
@@ -135,6 +136,11 @@ function ViewQuickSellInvoice() {
                                                     <TableCell>
                                                         <Typography variant="subtitle1">
                                                             {product?.product_name}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Typography variant="subtitle1">
+                                                            {product?.unit?.name || "--"}
                                                         </Typography>
                                                     </TableCell>
                                                     <TableCell align="center">
