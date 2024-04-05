@@ -1,5 +1,4 @@
 import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation"
-import InvoiceTranslation from "src/app/common/common-transaltion/InvoiceTranslation"
 
 const locale = {
     ALLTRANSACTIONS: "सभी लेन-देन",
@@ -7,8 +6,11 @@ const locale = {
     DETAILS: "विवरण",
     ITEMS: "आइटम",
     NOTES: "टिप्पणियाँ",
+    SELLPAID: "बिक्री की भुगतान हुई",
+    PAYMENTMETHOD: "भुगतान का तरीका",
+    PAYMENTSTATUS: "भुगतान की स्थिति",
+    PURCHASEPAID: "खरीद की भुगतान हुई",
 
-    ...InvoiceTranslation.hi,
     ...FormFieldTranslation.hi,
 }
 

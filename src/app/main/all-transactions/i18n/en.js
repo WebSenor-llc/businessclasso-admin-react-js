@@ -1,14 +1,16 @@
 import FormFieldTranslation from "src/app/common/common-transaltion/FormFieldTranslation"
-import InvoiceTranslation from "src/app/common/common-transaltion/InvoiceTranslation"
 
 const locale = {
     ALLTRANSACTIONS: "All Transactions",
     VIEWDETAILS: "View Details",
     DETAILS: "Details",
-    ITEMS: "ITEMS",
+    ITEMS: "Items",
     NOTES: "NOTES",
+    SELLPAID: "Sell Paid",
+    PAYMENTMETHOD: "Payment Method",
+    PAYMENTSTATUS: "Payment Status",
+    PURCHASEPAID: "Purchase Paid",
 
-    ...InvoiceTranslation.en,
     ...FormFieldTranslation.en,
 }
 

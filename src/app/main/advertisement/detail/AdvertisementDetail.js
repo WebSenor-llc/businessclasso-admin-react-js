@@ -11,6 +11,7 @@ import AccessAlarmIcon from '@mui/icons-material/AccessAlarm';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import { useTranslation } from "react-i18next"
+import Carousel from "react-material-ui-carousel";
 
 function AdvertisementDetail() {
     const { t } = useTranslation("create-adv")
@@ -47,17 +48,34 @@ function AdvertisementDetail() {
                 />
                 <CardContent>
                     <div className="lg:flex block gap-20">
-                        <div className="w-full md:max-w-[50%] flex gap-10">
-                            {(adData?.ad_type == "Banner" || adData?.ad_type == "Banners") && (
-                                adData?.images?.map((banner, index) => {
-                                    return (
-                                        <img
-                                            key={index}
-                                            src={banner?.image_src}
-                                            className="w-full h-[350px] rounded-md object-cover"
-                                        />
-                                    )
-                                })
+                        <div className="w-full lg:max-w-[50%] flex gap-10">
+                            {adData?.ad_type == "Banner" && (
+                                <img
+                                    src={adData?.images?.[0]?.image_src}
+                                    className="w-full h-[350px] rounded-md object-fill"
+                                />
+                            )}
+
+                            {adData?.ad_type == "Banners" && (
+                                <div className="w-full">
+                                    <Carousel
+                                        autoPlay
+                                        duration={900}
+                                        cycleNavigation
+                                        indicators={true}
+                                        navButtonsAlwaysVisible={true}
+                                    >
+                                        {adData?.images?.map((banner, index) => {
+                                            return (
+                                                <img
+                                                    key={index}
+                                                    src={banner?.image_src}
+                                                    className="w-full h-[350px] rounded-md object-fill"
+                                                />
+                                            )
+                                        })}
+                                    </Carousel>
+                                </div>
                             )}
 
                             {adData?.ad_type == "Video" && (
