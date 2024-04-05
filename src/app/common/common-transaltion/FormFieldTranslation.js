@@ -99,7 +99,7 @@ const FormFieldTranslation = {
         SELLINGPRICE: "Selling Price",
         CASHBACK: "Cashback",
         CASHBACKTYPE: "Cashback Type",
-        FIXCASHBACKINFLAT: "Fix Cashback in Flat",
+        FIXCASHBACKINFLAT: "Fix Cashback in Amount",
         FIXCASHBACKINPERCENT: "Fix Cashback in Percent",
         FIXED: "Fixed",
         INPERCENT: "In Percent",
