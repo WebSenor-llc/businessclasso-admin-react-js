@@ -5,10 +5,12 @@ import apiService from "src/app/services/apiService/apiService"
 import formattedTitle from "src/utils/formattedTitle"
 import { Typography } from "@mui/material"
 import dayjs from "dayjs"
+import FuseNoDataFound from "@fuse/core/FuseNoDataFound/FuseNoDataFound"
 
-function OtherLedgerType({ t, user, params, show, setShow }) {
+function OtherLedgerType({ user, params, show, setShow }) {
     const [data, setData] = useState([])
     const [loading, setloading] = useState(false)
+    const [noDataFound, setNoDataFound] = useState(false)
 
     function getAllTransactionDetails() {
         setloading(true)
@@ -27,7 +29,7 @@ function OtherLedgerType({ t, user, params, show, setShow }) {
                 }
                 setData(temp)
             }
-        }).catch(error => console.log(error)).finally(() => setloading(false))
+        }).catch(error => setNoDataFound(true)).finally(() => setloading(false))
     }
 
     useEffect(() => {
@@ -41,31 +43,35 @@ function OtherLedgerType({ t, user, params, show, setShow }) {
             handleClose={() => setShow(false)}
             title={formattedTitle(params?.transaction_type) || ""}
             content={
-                loading ? (
-                    <FuseLoading />
+                noDataFound ? (
+                    <FuseNoDataFound />
                 ) : (
-                    <div className="grid grid-cols-2 gap-20">
-                        {data?.map((item, index) => {
-                            const date = item?.title == "Date" && dayjs(item?.value)
-
-                            return (
-                                <div key={index}>
-                                    <Typography className="font-semibold">
-                                        {item?.title}
-                                    </Typography>
-                                    <Typography className="font-medium text-gray-800 mt-5">
-                                        {item?.key?.includes("amount") && (
-                                            <span> {user?.data?.selected_store?.currency_data?.symbol} </span>
-                                        )}
-                                        {item?.title == "Date" ? dayjs(date).format("DD-MM-YYYY") : item?.value}
-                                        {item?.key?.includes("depreciation") && (
-                                            <span> % </span>
-                                        )}
-                                    </Typography>
-                                </div>
-                            )
-                        })}
-                    </div>
+                    loading ? (
+                        <FuseLoading />
+                    ) : (
+                        <div className="grid grid-cols-2 gap-20">
+                            {data?.map((item, index) => {
+                                const date = item?.title == "Date" && dayjs(item?.value)
+    
+                                return (
+                                    <div key={index}>
+                                        <Typography className="font-semibold">
+                                            {item?.title}
+                                        </Typography>
+                                        <Typography className="font-medium text-gray-800 mt-5">
+                                            {item?.key?.includes("amount") && (
+                                                <span> {user?.data?.selected_store?.currency_data?.symbol} </span>
+                                            )}
+                                            {item?.title == "Date" ? dayjs(date).format("DD-MM-YYYY") : item?.value}
+                                            {item?.key?.includes("depreciation") && (
+                                                <span> % </span>
+                                            )}
+                                        </Typography>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    )
                 )
             }
         />

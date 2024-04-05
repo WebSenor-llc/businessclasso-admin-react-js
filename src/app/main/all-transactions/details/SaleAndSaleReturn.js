@@ -1,4 +1,5 @@
 import dayjs from "dayjs"
+import React from "react"
 import { Typography, Table, TableHead, TableCell, TableRow, TableBody } from "@mui/material"
 
 function SaleAndSaleReturn({ t, user, data }) {
