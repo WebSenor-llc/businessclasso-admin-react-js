@@ -44,8 +44,8 @@ function BalanceSheet() {
                 const net_profit = liabArr?.sub?.find(item => item?.title == "Reserves and Surplus (Net Profit)")?.amount
                 setRupeesInWords(net_loss ?? net_profit)
                 setBalanceSheet(res?.data)
-                setLiabilityTotal(liabArr?.amount)
-                setAssetsTotal(assetsArr?.amount)
+                setLiabilityTotal(liabArr)
+                setAssetsTotal(assetsArr)
             }
         }).catch(error => console.log(error)).finally(() => setLoading(false))
     }
@@ -319,7 +319,7 @@ function BalanceSheet() {
                                                         <Typography
                                                             className="font-semibold text-lg"
                                                         >
-                                                            ₹0
+                                                            ₹{item?.title == "ASSETS" ? parseFloat(assetsTotal?.prev_amount || 0)?.toFixed(2) : parseFloat(liabilityTotal?.prev_amount || 0).toFixed(2)}
                                                         </Typography>
                                                     </td>
                                                     <td align="right" className="p-20 font-medium pl-5"
@@ -327,7 +327,7 @@ function BalanceSheet() {
                                                         <Typography
                                                             className="font-semibold text-lg"
                                                         >
-                                                            ₹{item?.title == "ASSETS" ? ((parseFloat(assetsTotal))?.toFixed(2) || 0) : ((parseFloat(liabilityTotal)).toFixed(2) || 0)}
+                                                            ₹{item?.title == "ASSETS" ? parseFloat(assetsTotal?.amount || 0)?.toFixed(2) : parseFloat(liabilityTotal?.amount || 0).toFixed(2)}
                                                         </Typography>
                                                     </td>
                                                 </tr>

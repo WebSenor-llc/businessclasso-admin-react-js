@@ -293,7 +293,7 @@ function AccountingSell() {
         _payload.append("payable_amount", (parseFloat(data?.payable_amount))?.toFixed(2) || 0)
         _payload.append("total", (parseFloat(data?.total))?.toFixed(2) || 0)
 
-        const updatedProducts = formateProductsArr()
+        const updatedProducts = formatProductsArray()
 
         updatedProducts?.map((item, index) => {
             _payload.append(`product[${index}][id]`, item?.id)
@@ -352,69 +352,42 @@ function AccountingSell() {
         }
     }
 
-    function formateProductsArr() {
-        const tempProducts = [...products]
+    function formatProductsArray() {
         const updatedProducts = []
 
-        for (const product of tempProducts) {
-            if (product?.item_type === "Product" && product?.purchase_item) {
-                for (const item of product?.purchase_item) {
-                    const productIndex = tempProducts?.findIndex(prod => prod?.imei == item?.common_identifier)
+        products?.forEach(product => {
+            let remainingQty = parseInt(product?.qty)
 
-                    if (productIndex != - 1) {
-                        const prod = { ...tempProducts?.[productIndex] }
-                        updatedProducts.push({
-                            id: prod?.product?.id,
-                            price: prod?.per_unit_selling_price,
-                            qty: Math.min(item?.qty, prod?.qty),
-                            purchase_item_id: item?.id,
-                            tax: prod?.tax?.id,
-                            barcode_no: prod?.barcode_no,
-                            imei: prod?.imei,
-                            cashback: prod?.cashback,
-                            cashback_type: prod?.cashback_type,
-                            item_type: prod?.item_type,
-                            tax_value: prod?.tax_value,
-                            unit: prod?.unit?.id || prod?.unit?.label,
-                            quotation_product_id: prod?.quotation_product_id,
-                        })
+            const productSerial = !product?.imei ? null : product?.imei
 
-                        prod.qty -= item?.qty;
-                        if (prod?.qty == 0) {
-                            tempProducts?.splice(productIndex, 1)
-                        }
-                    } else {
-                        const nonImeiProduct = tempProducts?.find(prod => prod?.imei == "")
+            const filteredPurchaseItems = product?.purchase_item?.filter(item => {
+                if (!productSerial) {
+                    return !item?.common_identifier && parseInt(item?.qty)
+                } else {
+                    return item?.common_identifier == product?.imei && parseInt(item?.qty)
+                }
+            })
 
-                        if (nonImeiProduct) {
-                            const copyNonImeiProduct = { ...nonImeiProduct };
-                            updatedProducts.push({
-                                id: copyNonImeiProduct?.product?.id,
-                                price: copyNonImeiProduct?.per_unit_selling_price,
-                                qty: Math.min(item?.qty, copyNonImeiProduct?.qty),
-                                purchase_item_id: item?.id,
-                                tax: copyNonImeiProduct?.tax?.id,
-                                barcode_no: copyNonImeiProduct?.barcode_no,
-                                imei: copyNonImeiProduct?.imei,
-                                cashback: copyNonImeiProduct?.cashback,
-                                cashback_type: copyNonImeiProduct?.cashback_type,
-                                item_type: copyNonImeiProduct?.item_type,
-                                tax_value: copyNonImeiProduct?.tax_value,
-                                unit: copyNonImeiProduct?.unit?.id || copyNonImeiProduct?.unit?.label,
-                                quotation_product_id: copyNonImeiProduct?.quotation_product_id,
-                            })
+            for (const item of filteredPurchaseItems) {
+                if (remainingQty > 0) {
+                    const quantityToConsume = Math.min(remainingQty, parseInt(item?.qty));
+                    item.qty = parseInt(item?.qty) - quantityToConsume;
+                    remainingQty -= quantityToConsume;
 
-                            copyNonImeiProduct.qty -= item?.qty;
-                            if (copyNonImeiProduct.qty === 0) {
-                                tempProducts?.splice(tempProducts?.indexOf(nonImeiProduct), 1);
-                            }
-                        }
+                    const updatedProduct = {
+                        ...product,
+                        qty: quantityToConsume,
+                        purchase_item_id: item?.id
+                    };
+
+                    updatedProducts.push(updatedProduct);
+
+                    if (remainingQty <= 0) {
+                        break;
                     }
                 }
-            } else if (product?.item_type === "Service" && !updatedProducts?.some(p => p?.id == product?.id)) {
-                updatedProducts.push(product);
             }
-        }
+        })
 
         return updatedProducts
     }
