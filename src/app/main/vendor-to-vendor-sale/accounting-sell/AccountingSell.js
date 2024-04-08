@@ -296,11 +296,11 @@ function AccountingSell() {
         const updatedProducts = formatProductsArray()
 
         updatedProducts?.map((item, index) => {
-            _payload.append(`product[${index}][id]`, item?.id)
+            _payload.append(`product[${index}][id]`, item?.product?.id)
             _payload.append(`product[${index}][price]`, (parseFloat(item?.price))?.toFixed(2))
             _payload.append(`product[${index}][qty]`, item?.qty)
             _payload.append(`product[${index}][purchase_item_id]`, item?.purchase_item_id)
-            _payload.append(`product[${index}][tax]`, item?.tax || 0)
+            _payload.append(`product[${index}][tax]`, item?.tax?.id || 0)
             _payload.append(`product[${index}][barcode_no]`, item?.barcode_no || '')
             _payload.append(`product[${index}][cashback]`, item?.cashback || 0)
             _payload.append(`product[${index}][cashback_type]`, item?.cashback_type || '')
@@ -310,7 +310,7 @@ function AccountingSell() {
                 _payload.append(`product[${index}][common_identifier]`, item?.imei)
             }
             if (item?.unit?.label) {
-                _payload.append(`product[${index}][unit]`, item?.unit)
+                _payload.append(`product[${index}][unit]`, item?.unit?.label)
             }
             if (item?.quotation_product_id) {
                 _payload.append(`product[${index}][quotation_product_id]`, item?.quotation_product_id)
@@ -355,39 +355,39 @@ function AccountingSell() {
     function formatProductsArray() {
         const updatedProducts = []
 
-        products?.forEach(product => {
-            let remainingQty = parseInt(product?.qty)
+        for (const product of products) {
+            if (product?.item_type == "Product") {
+                const { qty, imei, purchase_item } = product;
+                let remainingQty = parseInt(qty)
 
-            const productSerial = !product?.imei ? null : product?.imei
-
-            const filteredPurchaseItems = product?.purchase_item?.filter(item => {
-                if (!productSerial) {
-                    return !item?.common_identifier && parseInt(item?.qty)
-                } else {
-                    return item?.common_identifier == product?.imei && parseInt(item?.qty)
-                }
-            })
-
-            for (const item of filteredPurchaseItems) {
-                if (remainingQty > 0) {
-                    const quantityToConsume = Math.min(remainingQty, parseInt(item?.qty));
-                    item.qty = parseInt(item?.qty) - quantityToConsume;
-                    remainingQty -= quantityToConsume;
-
-                    const updatedProduct = {
-                        ...product,
-                        qty: quantityToConsume,
-                        purchase_item_id: item?.id
-                    };
-
-                    updatedProducts.push(updatedProduct);
-
+                for (const item of purchase_item) {
                     if (remainingQty <= 0) {
                         break;
                     }
+
+                    if (imei && item?.common_identifier == imei) {
+                        const qtyToConsume = Math.min(remainingQty, parseInt(item?.qty));
+                        updatedProducts.push({
+                            ...product,
+                            qty: qtyToConsume,
+                            purchase_item_id: item?.id
+                        });
+                        remainingQty -= qtyToConsume;
+                    } else if (!imei && item?.common_identifier == null) {
+                        const qtyToConsume = Math.min(remainingQty, parseInt(item?.qty));
+                        updatedProducts.push({
+                            ...product,
+                            qty: qtyToConsume,
+                            imei: '',
+                            purchase_item_id: item?.id
+                        });
+                        remainingQty -= qtyToConsume;
+                    }
                 }
+            } else {
+                updatedProducts.push(product)
             }
-        })
+        }
 
         return updatedProducts
     }

@@ -46,7 +46,9 @@ function ProductForm() {
   const [isBarcode, setIsBarcode] = useState(false)
   const { handleSubmit, control, setValue, formState: { errors },
   } = useForm({
-    mode: "onChange", resolver: yupResolver(productSchema), defaultValues,
+    mode: "onChange",
+    defaultValues,
+    resolver: yupResolver(productSchema),
   });
 
   const getProductDetail = () => {
@@ -179,7 +181,7 @@ function ProductForm() {
             setProductsLoading(false)
             setProductOptionsLoad(false)
           })
-        }, 1000)
+        }, 1500)
       )
     } else {
       setIsProductSearched(false)
@@ -319,6 +321,7 @@ function ProductForm() {
                       onInputChange={(event, newInputValue) => {
                         if (newInputValue?.length > 0 && event?.target?.value === newInputValue) {
                           handleSearchProduct(newInputValue, "product")
+                          setValue("name", { id: "", label: newInputValue })
                         } else {
                           setValue("name", { id: "", label: "" })
                         }
