@@ -1,9 +1,10 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import ListTable from "app/shared-components/table/ListTable";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom"
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import PollAnalytics from "./PollAnalytics";
 
 const cols = [
     {
@@ -69,13 +70,17 @@ function PollDetailsList() {
                 />
             }
             content={
-                <ListTable
-                    propsFilter={true}
-                    isCheckbox={false}
-                    cols={cols}
-                    onGetTableData={onGetTableData}
-                    resource={"polls-report?advertisement_id=" + poll_id}
-                />
+                <React.Fragment>
+                    <PollAnalytics id={poll_id} t={t} />
+                    
+                    <ListTable
+                        propsFilter={true}
+                        isCheckbox={false}
+                        cols={cols}
+                        onGetTableData={onGetTableData}
+                        resource={"polls-report?advertisement_id=" + poll_id}
+                    />
+                </React.Fragment>
             }
         />
     )
