@@ -12,18 +12,9 @@ import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader
 import apiService from "src/app/services/apiService/apiService";
 import * as yup from "yup"
 
-const status_options = [
-    { id: "Active", label: "Active" },
-    { id: "Inactive", label: "Inactive" }
-]
-
 const schema = yup.object().shape({
     title: yup.string().required("Title is required."),
     slab: yup.string().required("Slab is required."),
-    status: yup.object().shape({
-        id: yup.string().required("Status is required."),
-        label: yup.string().required("Status is required.")
-    })
 })
 
 function TaxForm() {
@@ -35,9 +26,6 @@ function TaxForm() {
     const { handleSubmit, control, setValue, formState: { errors } } = useForm({
         mode: 'onChange',
         resolver: yupResolver(schema),
-        defaultValues: {
-            status: { id: "Active", label: "Active" }
-        }
     })
 
     const getTaxDetails = () => {
@@ -64,7 +52,7 @@ function TaxForm() {
         setLoading(true)
         const _form = new FormData()
         _form.append('slab', data?.slab)
-        _form.append("status", data?.status?.id)
+        _form.append("status", "Active")
         _form.append("store_id", user?.data?.selected_store?.id)
         _form.append("title", data?.title)
 
@@ -137,32 +125,11 @@ function TaxForm() {
                                             label="Slab in %"
                                             type="number"
                                             variant="outlined"
+                                            InputProps={{
+                                                readOnly: id ? true : false
+                                            }}
                                             error={errors?.slab || ""}
                                             helperText={errors?.slab?.message || ""}
-                                        />
-                                    )}
-                                />
-
-                                <Controller
-                                    name="status"
-                                    defaultValue=""
-                                    control={control}
-                                    render={({ field: { onChange, value } }) => (
-                                        <Autocomplete
-                                            className="mx-4 mt-8 mb-16"
-                                            onChange={(event, item) => {
-                                                onChange(item);
-                                            }}
-                                            value={value}
-                                            options={status_options}
-                                            renderInput={(params) => (
-                                                <TextField
-                                                    {...params}
-                                                    label="Status"
-                                                    error={errors?.status?.id || ""}
-                                                    helperText={errors?.status?.id?.message || ""}
-                                                />
-                                            )}
                                         />
                                     )}
                                 />

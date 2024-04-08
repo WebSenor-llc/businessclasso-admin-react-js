@@ -25,6 +25,7 @@ const cols = [
     label: "Reported By",
     sort: false,
     showInFilter: true,
+    showBusinessName: true
   },
   {
     id: "type",

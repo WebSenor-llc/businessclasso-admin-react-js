@@ -15,9 +15,10 @@ const cols = [
     id: "user.name",
     align: "left",
     disablePadding: false,
-    label: "Seller",
+    label: "Business Name",
     sort: false,
     showInFilter: true,
+    showBusinessName: true
   },
   {
     id: "feature",

@@ -2753,6 +2753,10 @@ function ListTable(props) {
                                      if (col?.feedback_list) {
                                        value = n?.user?.role_name == "vendor" ? n?.user?.selected_store?.business_name : n?.user?.name
                                      }
+
+                                     if (col?.showBusinessName && n?.user?.role_name == "vendor") {
+                                        value = n?.user?.business_name
+                                     }
                                      
                                      const isService = n?.saleitem?.every(item => item?.item_type == "Service")
 

@@ -9,6 +9,7 @@ const cols = [
         label: "User Name",
         sort: false,
         showInFilter: true,
+        showBusinessName: true
     },
     {
         id: "user.role_name",

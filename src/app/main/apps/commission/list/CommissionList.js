@@ -15,8 +15,8 @@ const cols = [
     label: 'Customer Name',
     sort: false,
     showInFilter: true,
-    showInExcel: true
-
+    showInExcel: true,
+    showBusinessName: true
   },
   {
     id: 'amount',
