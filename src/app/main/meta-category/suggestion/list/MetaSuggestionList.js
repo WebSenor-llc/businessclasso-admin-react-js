@@ -13,6 +13,7 @@ const cols = [
         label: "Name",
         sort: false,
         showInFilter: true,
+        showBusinessName: true,
     },
     {
         id: "type",

@@ -22,6 +22,7 @@ const cols = [
         label: "User Name",
         sort: false,
         showInFilter: true,
+        showBusinessName: true,
     },
     {
         id: "polling_title",
@@ -72,7 +73,7 @@ function PollDetailsList() {
             content={
                 <React.Fragment>
                     <PollAnalytics id={poll_id} t={t} />
-                    
+
                     <ListTable
                         propsFilter={true}
                         isCheckbox={false}
