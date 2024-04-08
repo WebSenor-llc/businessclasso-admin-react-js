@@ -51,10 +51,15 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
     const [selectedProduct, setSelectedProduct] = useState({ id: '', label: '' })
     const [isService, setIsService] = useState(false)
     const [debounceTime, setDebounceTime] = useState(null)
+    const [searchType, setSearchType] = useState("name")
     const { handleSubmit, control, reset, setValue, getValues, watch, formState: { errors, isValid } } =
         useForm({
             mode: 'onChange',
-            defaultValues: { cashback_type: 'Fixed', unit: { id: '', label: '' }, isGstRequired: isGstRequired },
+            defaultValues: {
+                cashback_type: 'Fixed',
+                unit: { id: '', label: '' },
+                isGstRequired: isGstRequired
+            },
             resolver: yupResolver(schema)
         })
 
@@ -142,7 +147,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                 setIsService(false)
                 return
             }
-            apiService.getProductsByStore(user?.data?.selected_store?.id, searchText).then(res => {
+            apiService.getProductsByStore(user?.data?.selected_store?.id, searchText, searchType).then(res => {
                 if (res?.code == 200) {
                     const mergedData = [...res?.data?.products, ...res?.data?.services]
                     const temp = []
@@ -261,7 +266,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
         const foundIndex = temp?.findIndex(product => product?.product?.id == selectedProduct?.id)
         const tax = data?.tax?.id || 0;
         const tax_value = data?.price * tax / 100
-        
+
         if (foundIndex !== -1) {
             temp[foundIndex].qty += Number(data?.qty)
             temp[foundIndex].price = data?.price
@@ -299,7 +304,36 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
 
     return (
         <div className="mt-20">
-            <div className="grid gap-20">
+            <FormControl>
+                <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name="row-radio-buttons-group"
+                    defaultValue="name"
+                    onChange={(e) => setSearchType(e.target.value)}
+                >
+                    <FormControlLabel
+                        value="name"
+                        control={<Radio />}
+                        label={
+                            <Typography className="text-sm">
+                                {t("SEARCHBYNAMEBARCODE")}
+                            </Typography>
+                        }
+                    />
+                    <FormControlLabel
+                        value="imei"
+                        control={<Radio />}
+                        label={
+                            <Typography className="text-sm">
+                                {t("SEARCHBYSERIAL")}
+                            </Typography>
+                        }
+                    />
+                </RadioGroup>
+            </FormControl>
+
+            <div className="grid gap-20 mt-10">
                 <div className="flex gap-20">
                     <Autocomplete
                         className="w-full"

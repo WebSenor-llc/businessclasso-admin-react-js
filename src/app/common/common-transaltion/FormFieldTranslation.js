@@ -117,6 +117,8 @@ const FormFieldTranslation = {
         LEDGERTYPE: "Ledger Type",
         CUSTOMERNAME: "Customer Name",
         DELIVERYADDRESS: "Delivery Address",
+        SEARCHBYNAMEBARCODE: "Search by Name / Barcode",
+        SEARCHBYSERIAL: "Search by IMEI / Serial Number",
     },
 
     hi: {
@@ -236,6 +238,8 @@ const FormFieldTranslation = {
         LEDGERTYPE: "लेजर प्रकार",
         CUSTOMERNAME: "ग्राहक का नाम",
         DELIVERYADDRESS: "वितरण का पता",
+        SEARCHBYNAMEBARCODE: "नाम / बारकोड से खोजें",
+        SEARCHBYSERIAL: "IMEI / सीरियल नंबर से खोजें",
     }
 }
 

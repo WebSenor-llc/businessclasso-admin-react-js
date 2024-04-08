@@ -83,10 +83,14 @@ function NotificationCard(props) {
       />
 
       <div className="flex flex-col flex-auto">
-        {item?.data?.title && <Typography className="font-semibold line-clamp-1">{item?.data?.title}</Typography>}
+        {item?.data?.title && (
+          <Typography className="font-semibold">
+            {item?.data?.title}
+          </Typography>
+        )}
 
         {item?.data?.message && (
-          <div className="line-clamp-2 mt-5">
+          <div className="mt-5">
             {item?.data?.message}
           </div>
         )}

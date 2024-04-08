@@ -2959,9 +2959,13 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getProductsByStore = (store_id, search) => {
+  getProductsByStore = (store_id, search, searchType) => {
+    let url = `vendor/vendor-product-service?store_id=${store_id}&search=${search}`
+      if (searchType == "imei") {
+        url += "&type=imei"
+    }
     return new Promise((resolve, reject) => {
-      http.get(`vendor-product-service?store_id=${store_id}&search=${search}`).then(response => {
+      http.get(url).then(response => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);

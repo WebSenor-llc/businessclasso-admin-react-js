@@ -48,10 +48,14 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
     const [debounceTimer, setDebounceTimer] = useState(null)
     const { handleSubmit, control, watch, reset, getValues, setValue, formState: { errors } } =
         useForm({
-            mode: 'onChange', defaultValues: {
-                product: { id: '', label: '' }, unit: { id: '', label: '' },
-                tax_type: "inclusive", cashback_type: 'Fixed'
-            }, resolver: yupResolver(schema)
+            mode: 'onChange',
+            defaultValues: {
+                product: { id: '', label: '' },
+                unit: { id: '', label: '' },
+                tax_type: "inclusive",
+                cashback_type: 'Fixed'
+            },
+            resolver: yupResolver(schema)
         })
 
     useEffect(() => {
@@ -161,7 +165,7 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
                 return
             }
             apiService.searchMasterProduct(user?.data?.selected_store?.id, searchText, itemType).then(res => {
-                 if (res?.code == 200) {
+                if (res?.code == 200) {
                     if (res?.data?.length > 0) {
                         const tempProducts = []
 
@@ -288,7 +292,7 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
             tax_value = price * tax / 100
             total = exclusivePrice * qty
         }
-        
+
         setValue("amount", parseFloat(total)?.toFixed(2))
         setValue("tax_value", parseFloat(tax_value)?.toFixed(2) || 0)
     }
@@ -405,231 +409,229 @@ function SearchProducts({ t, itemType, products, setProducts, setPrevValue, prev
     }
 
     return (
-        <div className="mt-20">
-            <div className="grid gap-20">
-                <div className="flex gap-20">
+        <div className="grid gap-20 mt-10">
+            <div className="flex gap-20">
+                <Controller
+                    name="product"
+                    defaultValue=""
+                    control={control}
+                    render={({ field: { onChange, value } }) => (
+                        <Autocomplete
+                            freeSolo
+                            loading={productLoading}
+                            options={productOptions}
+                            onChange={(event, item) => {
+                                onChange(item)
+                                handleSelectProduct(item)
+                            }}
+                            value={value}
+                            onInputChange={(event, newInputValue) => {
+                                if (event?.target.value === newInputValue) {
+                                    setProductLoading(true)
+                                    searchProducts(newInputValue)
+                                }
+                            }}
+                            className="w-full"
+                            filterOptions={(option) => option}
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    label={itemType == "Service" ? t("SEARCHSERVICE") : t("PRODUCTSCANBARCODE")}
+                                    fullWidth
+                                    error={!!errors?.product?.label}
+                                    helperText={errors?.product?.label ? errors?.product?.label?.message : null}
+                                    autoFocus
+                                />
+                            )}
+                        />
+                    )}
+                />
+                <div>
+                    <Button
+                        variant={(products?.length == 0 && prevErrors?.products) ? "outlined" : "contained"}
+                        color={(products?.length == 0 && prevErrors?.products) ? "error" : "secondary"}
+                        onClick={handleSubmit(onSubmit)}
+                        disabled={Boolean(isProductAdding)}
+                        startIcon={!isProductAdding && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
+                    >
+                        {isProductAdding ? <CircularProgress color="inherit" size={20} /> : t('ADD')}
+                    </Button>
+                    {prevErrors?.products?.message && <Typography className="mt-2 text-sm text-red-600"> {prevErrors?.products?.message} </Typography>}
+                </div>
+            </div>
+
+            {watch("product")?.label && (
+                <div className="grid md:grid-cols-6 gap-20">
                     <Controller
-                        name="product"
+                        name="price"
                         defaultValue=""
                         control={control}
-                        render={({ field: { onChange, value } }) => (
-                            <Autocomplete
-                                freeSolo
-                                loading={productLoading}
-                                options={productOptions}
-                                onChange={(event, item) => {
-                                    onChange(item)
-                                    handleSelectProduct(item)
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label={t("SELLINGPRICE")}
+                                type="number"
+                                variant="outlined"
+                                onChange={(e) => {
+                                    field.onChange(e)
+                                    handleAmountCalculate()
                                 }}
-                                value={value}
-                                onInputChange={(event, newInputValue) => {
-                                    if (event?.target.value === newInputValue) {
-                                        setProductLoading(true)
-                                        searchProducts(newInputValue)
-                                    }
+                                error={errors?.price?.message || ""}
+                                helperText={errors?.price?.message || ""}
+                            />
+                        )}
+                    />
+                    <Controller
+                        name="qty"
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                            <TextField
+                                {...field}
+                                label={t("QUANTITY")}
+                                type="number"
+                                variant="outlined"
+                                onChange={(e) => {
+                                    field.onChange(e)
+                                    handleAmountCalculate()
                                 }}
-                                className="w-full"
-                                filterOptions={(option) => option}
-                                renderInput={(params) => (
-                                    <TextField
-                                        {...params}
-                                        label={itemType == "Service" ? t("SEARCHSERVICE") : t("PRODUCTSCANBARCODE")}
-                                        fullWidth
-                                        error={!!errors?.product?.label}
-                                        helperText={errors?.product?.label ? errors?.product?.label?.message : null}
-                                        autoFocus
-                                    />
-                                )}
+                                error={errors?.qty?.message || ""}
+                                helperText={errors?.qty?.message || ""}
                             />
                         )}
                     />
                     <div>
-                        <Button
-                            variant={(products?.length == 0 && prevErrors?.products) ? "outlined" : "contained"}
-                            color={(products?.length == 0 && prevErrors?.products) ? "error" : "secondary"}
-                            onClick={handleSubmit(onSubmit)}
-                            disabled={Boolean(isProductAdding)}
-                            startIcon={!isProductAdding && <FuseSvgIcon>heroicons-outline:plus</FuseSvgIcon>}
-                        >
-                            {isProductAdding ? <CircularProgress color="inherit" size={20} /> : t('ADD')}
-                        </Button>
-                        {prevErrors?.products?.message && <Typography className="mt-2 text-sm text-red-600"> {prevErrors?.products?.message} </Typography>}
+                        <Controller
+                            name="tax"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label={t("TAXPERCENT")}
+                                    type="number"
+                                    variant="outlined"
+                                    onChange={(e) => {
+                                        field.onChange(e)
+                                        handleAmountCalculate()
+                                    }}
+                                    error={errors?.tax?.message || ""}
+                                    helperText={errors?.tax?.message || ""}
+                                />
+                            )}
+                        />
+                        <FormControl>
+                            <RadioGroup
+                                row
+                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                name="row-radio-buttons-group"
+                                defaultValue="inclusive"
+                                onChange={(e) => {
+                                    setValue("tax_type", e.target.value)
+                                    handleAmountCalculate()
+                                }}
+                            >
+                                <FormControlLabel value="inclusive" control={<Radio />} label={
+                                    <Typography className="text-sm"> {t("INCLUSIVE")} </Typography>
+                                } />
+                                <FormControlLabel value="exclusive" control={<Radio />} label={
+                                    <Typography className="text-sm"> {t("EXCLUSIVE")} </Typography>
+                                } />
+                            </RadioGroup>
+                        </FormControl>
                     </div>
-                </div>
-
-                {watch("product")?.label && (
-                    <div className="grid md:grid-cols-6 gap-20">
+                    {itemType == "Product" && (
                         <Controller
-                            name="price"
+                            name={"unit"}
+                            defaultValue=""
+                            control={control}
+                            render={({ field: { onChange, value } }) => (
+                                <DropdownPagination
+                                    label={t("UNIT")}
+                                    onChange={(event, item) => {
+                                        onChange(item)
+                                    }}
+                                    value={value}
+                                    onInputChange={(inputValue) => setValue("unit", { id: '', label: inputValue })}
+                                    freeSolo
+                                    resource="unit"
+                                    errors={Boolean(errors?.unit)}
+                                    helperText={errors?.unit?.label?.message}
+                                />
+                            )}
+                        />
+                    )}
+                    <div>
+                        <Controller
+                            name="cashback"
                             defaultValue=""
                             control={control}
                             render={({ field }) => (
                                 <TextField
                                     {...field}
-                                    label={t("SELLINGPRICE")}
+                                    label={watch("cashback_type") == 'Fixed' ? t("FIXCASHBACKINFLAT") : t("FIXCASHBACKINPERCENT")}
                                     type="number"
                                     variant="outlined"
-                                    onChange={(e) => {
-                                        field.onChange(e)
-                                        handleAmountCalculate()
-                                    }}
-                                    error={errors?.price?.message || ""}
-                                    helperText={errors?.price?.message || ""}
+                                    className="w-full"
+                                    disabled={user?.data?.selected_store?.able_to_cashback}
+                                    error={errors?.cashback?.message || ""}
+                                    helperText={errors?.cashback?.message || ""}
                                 />
                             )}
                         />
-                        <Controller
-                            name="qty"
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    label={t("QUANTITY")}
-                                    type="number"
-                                    variant="outlined"
-                                    onChange={(e) => {
-                                        field.onChange(e)
-                                        handleAmountCalculate()
-                                    }}
-                                    error={errors?.qty?.message || ""}
-                                    helperText={errors?.qty?.message || ""}
-                                />
-                            )}
-                        />
-                        <div>
-                            <Controller
-                                name="tax"
-                                defaultValue=""
-                                control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        label={t("TAXPERCENT")}
-                                        type="number"
-                                        variant="outlined"
-                                        onChange={(e) => {
-                                            field.onChange(e)
-                                            handleAmountCalculate()
-                                        }}
-                                        error={errors?.tax?.message || ""}
-                                        helperText={errors?.tax?.message || ""}
-                                    />
-                                )}
-                            />
+                        {!user?.data?.selected_store?.able_to_cashback && (
                             <FormControl>
                                 <RadioGroup
                                     row
                                     aria-labelledby="demo-row-radio-buttons-group-label"
                                     name="row-radio-buttons-group"
-                                    defaultValue="inclusive"
+                                    defaultValue="Fixed"
                                     onChange={(e) => {
-                                        setValue("tax_type", e.target.value)
-                                        handleAmountCalculate()
+                                        setValue("cashback", '')
+                                        setValue("cashback_type", e.target.value)
                                     }}
                                 >
-                                    <FormControlLabel value="inclusive" control={<Radio />} label={
-                                        <Typography className="text-sm"> {t("INCLUSIVE")} </Typography>
+                                    <FormControlLabel value="Fixed" control={<Radio />} label={
+                                        <Typography className="text-sm"> {t("FIXED")} </Typography>
                                     } />
-                                    <FormControlLabel value="exclusive" control={<Radio />} label={
-                                        <Typography className="text-sm"> {t("EXCLUSIVE")} </Typography>
+                                    <FormControlLabel value="Percent" control={<Radio />} label={
+                                        <Typography className="text-sm"> {t("INPERCENT")} </Typography>
                                     } />
                                 </RadioGroup>
                             </FormControl>
-                        </div>
-                        {itemType == "Product" && (
-                            <Controller
-                                name={"unit"}
-                                defaultValue=""
-                                control={control}
-                                render={({ field: { onChange, value } }) => (
-                                    <DropdownPagination
-                                        label={t("UNIT")}
-                                        onChange={(event, item) => {
-                                            onChange(item)
-                                        }}
-                                        value={value}
-                                        onInputChange={(inputValue) => setValue("unit", { id: '', label: inputValue })}
-                                        freeSolo
-                                        resource="unit"
-                                        errors={Boolean(errors?.unit)}
-                                        helperText={errors?.unit?.label?.message}
-                                    />
-                                )}
-                            />
                         )}
-                        <div>
-                            <Controller
-                                name="cashback"
-                                defaultValue=""
-                                control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        label={watch("cashback_type") == 'Fixed' ? t("FIXCASHBACKINFLAT") : t("FIXCASHBACKINPERCENT")}
-                                        type="number"
-                                        variant="outlined"
-                                        className="w-full"
-                                        disabled={user?.data?.selected_store?.able_to_cashback}
-                                        error={errors?.cashback?.message || ""}
-                                        helperText={errors?.cashback?.message || ""}
-                                    />
-                                )}
-                            />
-                            {!user?.data?.selected_store?.able_to_cashback && (
-                                <FormControl>
-                                    <RadioGroup
-                                        row
-                                        aria-labelledby="demo-row-radio-buttons-group-label"
-                                        name="row-radio-buttons-group"
-                                        defaultValue="Fixed"
-                                        onChange={(e) => {
-                                            setValue("cashback", '')
-                                            setValue("cashback_type", e.target.value)
-                                        }}
-                                    >
-                                        <FormControlLabel value="Fixed" control={<Radio />} label={
-                                            <Typography className="text-sm"> {t("FIXED")} </Typography>
-                                        } />
-                                        <FormControlLabel value="Percent" control={<Radio />} label={
-                                            <Typography className="text-sm"> {t("INPERCENT")} </Typography>
-                                        } />
-                                    </RadioGroup>
-                                </FormControl>
-                            )}
-                        </div>
-                        <div>
-                            <Controller
-                                name="amount"
-                                defaultValue=""
-                                control={control}
-                                render={({ field }) => (
-                                    <TextField
-                                        {...field}
-                                        label={t("SUBTOTAL")}
-                                        type="number"
-                                        variant="outlined"
-                                        InputProps={{ readOnly: true }}
-                                        error={errors?.amount?.message || ""}
-                                        helperText={errors?.amount?.message || ""}
-                                    />
-                                )}
-                            />
-                        </div>
                     </div>
-                )}
-
-                {watch("product")?.label && user?.data?.selected_store?.able_to_cashback && (
                     <div>
-                        <Typography className="text-red-600 text-sm">
-                            * {t("GENERATECASHBACKMSG1")}
-                        </Typography>
-                        <Typography className="mt-5 text-red-600 text-sm">
-                            * {t("GENERATECASHBACKMSG2")}
-                        </Typography>
+                        <Controller
+                            name="amount"
+                            defaultValue=""
+                            control={control}
+                            render={({ field }) => (
+                                <TextField
+                                    {...field}
+                                    label={t("SUBTOTAL")}
+                                    type="number"
+                                    variant="outlined"
+                                    InputProps={{ readOnly: true }}
+                                    error={errors?.amount?.message || ""}
+                                    helperText={errors?.amount?.message || ""}
+                                />
+                            )}
+                        />
                     </div>
-                )}
-            </div>
+                </div>
+            )}
+
+            {watch("product")?.label && user?.data?.selected_store?.able_to_cashback && (
+                <div>
+                    <Typography className="text-red-600 text-sm">
+                        * {t("GENERATECASHBACKMSG1")}
+                    </Typography>
+                    <Typography className="mt-5 text-red-600 text-sm">
+                        * {t("GENERATECASHBACKMSG2")}
+                    </Typography>
+                </div>
+            )}
         </div>
     )
 }

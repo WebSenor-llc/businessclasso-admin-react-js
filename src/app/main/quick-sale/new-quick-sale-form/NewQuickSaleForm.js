@@ -473,7 +473,7 @@ function NewQuickSaleForm() {
                                 />
                             </div>
 
-                            <FormControl className="mt-10">
+                            <FormControl className="mt-20">
                                 <FormLabel component="legend"> {t("CHOOSEITEMTYPE")} </FormLabel>
                                 <RadioGroup
                                     row
