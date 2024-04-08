@@ -43,6 +43,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "reason",
+        align: "left",
+        disablePadding: false,
+        label: "Rejected Reason",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "created_at",
         align: "left",
         disablePadding: false,

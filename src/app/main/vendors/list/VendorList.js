@@ -15,7 +15,23 @@ const cols = [
     id: "name",
     align: "left",
     disablePadding: false,
-    label: "Name",
+    label: "First Name",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "middle_name",
+    align: "left",
+    disablePadding: false,
+    label: "Middle Name",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "last_name",
+    align: "left",
+    disablePadding: false,
+    label: "Last Name",
     sort: false,
     showInFilter: true,
   },
@@ -32,6 +48,14 @@ const cols = [
     align: "left",
     disablePadding: false,
     label: "Mobile",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "wallet_balance",
+    align: "left",
+    disablePadding: false,
+    label: "Wallet Balance",
     sort: false,
     showInFilter: true,
   },
@@ -249,7 +273,7 @@ function VendorList() {
                   permission={"partner_user_create"}
                   download={true}
                   downloadData={tableData?.data?.data}
-                  columns={["username", "mobile", "created_at", "status"]}
+                  columns={["username", "name", "middle_name", "last_name", "business_name", "mobile", "wallet_balance", "created_at", "status"]}
                   downloadPdf={true}
                 />
               </React.Fragment>
