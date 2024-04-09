@@ -55,7 +55,9 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
         setValue("hsn_code", item?.hsn_code || '')
         setValue("barcode_no", item?.product_master?.barcode_no)
         setValue("unit_id", { id: item?.unit?.id || '', label: item?.unit?.name || '' })
-        setValue("tax", { id: item?.tax, label: item?.tax })
+        if (item?.tax) {
+            setValue("tax", { id: item?.tax, label: item?.tax })
+        }
         setValue("tax_type", item?.tax_type || "inclusive")
         setIsUnsettledPurchase(item?.purchase_status ? false : true)
         calculatePerProductPrice()

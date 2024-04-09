@@ -38,6 +38,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "common_identifier",
+        align: "left",
+        disablePadding: false,
+        label: "IMEI/Serial number",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "expiry_date",
         align: "left",
         disablePadding: false,
