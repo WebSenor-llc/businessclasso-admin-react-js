@@ -2756,6 +2756,13 @@ function ListTable(props) {
 
                                      if (col?.showBusinessName && n?.user?.role_name == "vendor") {
                                         value = n?.user?.business_name
+                                     } 
+                                     
+                                     if (col?.showBusinessName && (n?.user?.role_name == "customer" || n?.user?.role_name == "agent")) {
+                                        const parts = [n?.user?.name, n?.user?.middle_name, n?.user?.last_name];
+                                        const filteredParts = parts?.filter(part => part != undefined && part != null && part != '');
+                                        const full = filteredParts?.join(' ').trim();
+                                        value = full
                                      }
                                      
                                      const isService = n?.saleitem?.every(item => item?.item_type == "Service")
