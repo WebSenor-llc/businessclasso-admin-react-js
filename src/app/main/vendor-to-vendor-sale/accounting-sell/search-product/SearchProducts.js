@@ -63,7 +63,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
             resolver: yupResolver(schema)
         })
 
-    function bifurcateOptionsWithSerial(productArr, searchedText) {
+    function bifurcateOptionsWithSerial(productArr) {
         const tempOptions = []
 
         productArr?.forEach(element => {
@@ -84,34 +84,18 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                             item_type: element?.item_type
                         })
                     } else {
-                        if (searchType == "imei") {
-                            const findedSerial = purchaseItemsWithSerial?.find(item => item?.common_identifier == searchedText)
-                            if (findedSerial?.common_identifier) {
-                                handleSelectProduct({
-                                    id: element?.id,
-                                    label: `${element?.label} - IMEI/Serial: ${purchaseItemsWithSerial?.[0]?.common_identifier}`,
-                                    purchase_item: element?.purchase_item,
-                                    barcode_no: element?.barcode_no,
-                                    name: element?.label,
-                                    stock: purchaseItemsWithSerial?.[0]?.qty,
-                                    imei: purchaseItemsWithSerial?.[0]?.common_identifier,
-                                    item_type: element?.item_type
-                                })
-                            }
-                        } else {
-                            purchaseItemsWithSerial?.forEach(item => {
-                                tempOptions.push({
-                                    id: element?.id,
-                                    label: `${element?.label} - IMEI/Serial: ${item?.common_identifier}`,
-                                    purchase_item: element?.purchase_item,
-                                    barcode_no: element?.barcode_no,
-                                    name: element?.label,
-                                    stock: item?.qty,
-                                    imei: item?.common_identifier,
-                                    item_type: element?.item_type
-                                })
+                        purchaseItemsWithSerial?.forEach(item => {
+                            tempOptions.push({
+                                id: element?.id,
+                                label: `${element?.label} - IMEI/Serial: ${item?.common_identifier}`,
+                                purchase_item: element?.purchase_item,
+                                barcode_no: element?.barcode_no,
+                                name: element?.label,
+                                stock: item?.qty,
+                                imei: item?.common_identifier,
+                                item_type: element?.item_type
                             })
-                        }
+                        })
                     }
                 }
 
@@ -179,7 +163,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                         })
                     })
 
-                    bifurcateOptionsWithSerial(temp, searchText)
+                    bifurcateOptionsWithSerial(temp)
                 }
             }).catch(error => console.log(error)).finally(() => setProductLoading(false))
         }, 1000)
@@ -370,7 +354,7 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
                         renderInput={(params) => (
                             <TextField
                                 {...params}
-                                label={t("PRODUCTSCANBARCODESERVICE")}
+                                label={searchType == "imei" ? t("PRODUCTSEARCHBYSERIAL") : t("PRODUCTSCANBARCODESERVICE")}
                                 fullWidth
                                 autoFocus
                                 error={!!prevErrors?.products?.message}

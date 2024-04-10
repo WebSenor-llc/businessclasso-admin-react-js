@@ -20,10 +20,18 @@ export const schema = yup.object().shape({
         label: yup.string().required('Please select GST category.'),
     }),
     customer: yup.object({
-        label: yup.string().required("Please select customer")
+        label: yup.string().required("Please select customer.")
+    }).test("is-null", "Please select customer", function (value) {
+        if (value == null) {
+            return false
+        }
+        return true
     }),
-    phone: yup.string("Phone is required.").typeError("Phone is required.")
-        .min(10, "Phone must be 10 digits.").max(10, "Phone must be 10 digits"),
+    phone: yup.number()
+        .required("Phone is required.")
+        .typeError("Phone is required.")
+        .min(10, "Phone must be 10 digits.")
+        .max(10, "Phone must be 10 digits"),
     state: yup.object().when("isTaxRequired", {
         is: true,
         then: () => yup.object({

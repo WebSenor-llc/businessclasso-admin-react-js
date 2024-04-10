@@ -74,6 +74,7 @@ function PurchaseForm() {
 
                     tempDynamicFields.push({
                         proIndex,
+                        master_product_id: item?.product?.master_product_id,
                         purchase_item_id: item?.id,
                         unit_id: { id: item?.units?.id || '', label: item?.units?.name || '' },
                         tax: { id: item?.tax || '', label: item?.tax || '' },
@@ -95,7 +96,7 @@ function PurchaseForm() {
                         hsn_code: { id: item?.hsn_code || '', label: item?.hsn_code || '' },
                         cashback_type: item?.cashback_type || "Fixed",
                         batch_no: item?.batch_no,
-                        barcode_no: item?.barcode_no,
+                        barcode_no: item?.product?.master_product?.barcode_no,
                         row_no: item?.row_no,
                         box_no: item?.box_no,
                         floor_no: item?.floor_no,
@@ -127,10 +128,11 @@ function PurchaseForm() {
                         const qty = Math.abs(Number(item?.product?.qty))
 
                         temp.push({
+                            qty,
                             proIndex,
+                            master_product_id: item?.product?.master_product_id,
                             sell_item_id: item?.id,
                             product_id: { id: item?.product?.id || '', label: item?.product?.name || '' },
-                            qty,
                             amount: item?.per_product_price * qty,
                             per_product_price: parseFloat(item?.per_product_price) || 0,
                             per_unit_purchase_price: item?.tax_type == "inclusive" ? parseFloat(item?.per_product_price) : parseFloat(exclusivePurchasePrice),

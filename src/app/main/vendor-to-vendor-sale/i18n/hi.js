@@ -32,6 +32,7 @@ const locale = {
     SEARCHSERVICE: "सेवा खोजें",
     PRODUCTSCANBARCODE: "उत्पाद/स्कैन बारकोड",
     PRODUCTSCANBARCODESERVICE: "उत्पाद/स्कैन बारकोड/सेवा",
+    PRODUCTSEARCHBYSERIAL: "आईएमईआई / सीरियल द्वारा उत्पादों की खोज करें",
     ADD: "जोड़ें",
     GENERATECASHBACKMSG1: "पहले से ही पंजीकृत कैशबैक हैं।",
     GENERATECASHBACKMSG2: "अपने ग्राहकों को कैशबैक देने के लिए पहले अपने वॉलेट को टॉप-अप करें।",

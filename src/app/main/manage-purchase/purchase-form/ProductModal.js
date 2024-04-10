@@ -39,7 +39,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
     function handleUpdateBarcode() {
         setBarcodeUpdating(true)
         const payload = new FormData()
-        payload.append("master_product_id", watch("product_id.product_master.id"))
+        payload.append("master_product_id", watch("master_product_id"))
         payload.append("barcode_no", watch("new_barcode_no"))
         apiService.updateBarcode(payload).then(res => {
             if (res?.code == 200) {
@@ -50,10 +50,11 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
     }
 
     function handleProductSelect(item) {
+        setValue("barcode_no", item?.barcode_no || "")
+        setValue("master_product_id", item?.master_product_id)
         setValue("amount", item?.price)
         setValue("selling_price", item?.selling_price)
         setValue("hsn_code", item?.hsn_code || '')
-        setValue("barcode_no", item?.product_master?.barcode_no)
         setValue("unit_id", { id: item?.unit?.id || '', label: item?.unit?.name || '' })
         if (item?.tax) {
             setValue("tax", { id: item?.tax, label: item?.tax })
@@ -241,8 +242,9 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
                                 tax_type: last_purchase?.tax_type,
                                 stock: elem?.product_stock?.total_qty || 0,
                                 purchase_item_id: elem?.purchase_item_id,
-                                hsn_code: last_purchase?.hsn_code || '',
-                                barcode_no: last_purchase?.master_product?.barcode_no,
+                                hsn_code: elem?.hsn_code || '',
+                                master_product_id: elem?.master_product?.id,
+                                barcode_no: elem?.master_product?.barcode_no,
                                 product_master: last_purchase?.master_product,
                                 unit: elem?.unit,
                                 purchase_status: elem?.purchase_status,
@@ -290,6 +292,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             const profit = parseFloat(editPro?.per_unit_selling_price) - parseFloat(editPro?.per_unit_purchase_price)
             setValue("profit", (parseFloat(profit))?.toFixed(2) || 0)
 
+            setValue("master_product_id", editPro?.master_product_id)
             setValue("product_id", editPro?.product_id)
             setValue("hsn_code", editPro?.hsn_code)
             setValue("tax", editPro?.tax)
@@ -298,6 +301,7 @@ function ProductModal({ t, user, show, setShow, products, setProducts, setPrevVa
             setValue("fix_cashback_amount", editPro?.fix_cashback_amount)
             setValue("qty", editPro?.qty)
             setValue("tax_type", editPro?.tax_type)
+            
             setValue("barcode_no", editPro?.barcode_no)
             setValue("batch_no", editPro?.batch_no || '')
             setValue("rack_no", editPro?.rack_no || '')

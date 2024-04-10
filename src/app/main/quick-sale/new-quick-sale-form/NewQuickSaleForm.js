@@ -380,8 +380,8 @@ function NewQuickSaleForm() {
                                                 <TextField
                                                     {...params}
                                                     label={t("CUSTOMER")}
-                                                    error={errors?.customer?.label?.message || ""}
-                                                    helperText={errors?.customer?.label?.message || ""}
+                                                    error={errors?.customer?.message || errors?.customer?.label?.message || ""}
+                                                    helperText={errors?.customer?.message || errors?.customer?.label?.message || ""}
                                                 />
                                             )}
                                         />

@@ -32,6 +32,7 @@ const locale = {
     SEARCHSERVICE: "Search Service",
     PRODUCTSCANBARCODE: "Product/Scan Barcode",
     PRODUCTSCANBARCODESERVICE: "Product/Scan Barcode/Service",
+    PRODUCTSEARCHBYSERIAL: "Search Products by IMEI/Serial",
     ADD: "Add",
     GENERATECASHBACKMSG1: "You cannot generate new cashback as there are previously pending cashback not given yet.",
     GENERATECASHBACKMSG2: "Top-up your wallet first to continue giving cashback to your customers.",

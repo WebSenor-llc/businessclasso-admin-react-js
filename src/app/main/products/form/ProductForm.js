@@ -72,7 +72,7 @@ function ProductForm() {
             id: res?.data?.category?.id || "",
             label: res?.data?.category?.name || "",
           });
-          setValue("name", res?.data?.name);
+          setValue("name", {id: res?.data?.name || "", label: res?.data?.name || "",});
           if (res?.data?.master_product?.barcode_no) {
             setValue("barcode_no", res?.data?.master_product?.barcode_no)
           }
