@@ -6,7 +6,7 @@ export const schema = yup.object().shape({
         id: yup.string().required("Category is required."),
         label: yup.string().required("Category is required."),
     }),
-    images: yup.array().min(1, "Service images is required."),
+    // images: yup.array().min(1, "Service images is required."),
 })
 
 export const defaultValues = {
