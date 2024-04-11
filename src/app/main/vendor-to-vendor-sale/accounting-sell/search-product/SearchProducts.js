@@ -270,7 +270,9 @@ function SearchProducts({ t, products, setProducts, setPrevValue, prevErrors, is
         if (foundIndex !== -1) {
             temp[foundIndex].qty += Number(data?.qty)
             temp[foundIndex].price = data?.price
-            temp[foundIndex].amount = Number(temp?.[foundIndex]?.qty) * (parseFloat(data?.price) + parseFloat(tax_value))
+            temp[foundIndex].tax_value = parseFloat(tax_value)
+            temp[foundIndex].tax = { id: parseFloat(data?.tax?.id), label: parseFloat(data?.tax?.id) },
+            temp[foundIndex].amount = Number(temp?.[foundIndex]?.qty) * (parseFloat(temp?.[foundIndex]?.price) + parseFloat(tax_value))
         } else {
             temp.push({
                 product: { id: selectedProduct?.id, label: selectedProduct?.label },

@@ -145,7 +145,7 @@ function ThermalInvoice() {
                                         </Typography>
                                     ) : (
                                         <Typography className="font-medium capitalize text-sm">
-                                            {t("Name")}: {data?.buyer?.name}
+                                            {t("Name")}: {data?.customer_name}
                                         </Typography>
                                     )}
                                 </React.Fragment>

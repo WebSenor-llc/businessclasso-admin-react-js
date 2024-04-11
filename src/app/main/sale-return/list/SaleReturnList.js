@@ -17,6 +17,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "sell.customer_name",
+        align: "left",
+        disablePadding: false,
+        label: "Customer Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "product.name",
         align: "left",
         disablePadding: false,
