@@ -23,6 +23,8 @@ const locale = {
     MANAGEINCOME: "Manage Income",
     MANAGECAPITAL: "Manage Capital",
     MANAGELIABILITY: "Manage Liability",
+    SERVICES: "Services",
+    SERVICECATEGORIES: "Service Categories",
 }
 
 export default locale

@@ -23,6 +23,8 @@ const locale = {
     MANAGEINCOME: "आय प्रबंधित करें",
     MANAGECAPITAL: "पूंजी प्रबंधित करें",
     MANAGELIABILITY: "दायित्व प्रबंधित करें",
+    SERVICES: "सेवाएं",
+    SERVICECATEGORIES: "सेवा श्रेणियाँ",
 }
 
 export default locale

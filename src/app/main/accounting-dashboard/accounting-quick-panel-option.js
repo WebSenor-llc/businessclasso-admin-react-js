@@ -17,6 +17,7 @@ import CrisisAlertOutlinedIcon from '@mui/icons-material/CrisisAlertOutlined';
 import MonetizationOnOutlinedIcon from '@mui/icons-material/MonetizationOnOutlined';
 import SouthAmericaOutlinedIcon from '@mui/icons-material/SouthAmericaOutlined';
 import InventoryOutlinedIcon from '@mui/icons-material/InventoryOutlined';
+import MiscellaneousServicesOutlinedIcon from '@mui/icons-material/MiscellaneousServicesOutlined';
 
 export const accounting_quickpanel_options = [
     {
@@ -36,6 +37,18 @@ export const accounting_quickpanel_options = [
         title: "PRODUCTS",
         path: '/apps/products/list',
         icon: <ShoppingBasketOutlinedIcon sx={{ fontSize: 30 }} />
+    },
+    {
+        permission: '',
+        title: "SERVICECATEGORIES",
+        path: '/apps/service-category/list',
+        icon: <CategoryOutlinedIcon sx={{ fontSize: 30 }} />
+    },
+    {
+        permission: '',
+        title: "SERVICES",
+        path: '/apps/services/list',
+        icon: <MiscellaneousServicesOutlinedIcon sx={{ fontSize: 30 }} />
     },
     {
         permission: '',

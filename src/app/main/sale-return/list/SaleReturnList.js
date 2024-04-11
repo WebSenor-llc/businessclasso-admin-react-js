@@ -1,6 +1,5 @@
-import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button, TextField, } from "@mui/material";
+import { TextField, } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import store from "app/store/index";
 import React, { useState } from "react"
@@ -26,6 +25,46 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "qty",
+        align: "left",
+        disablePadding: false,
+        label: "Return Quantity",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "per_product_price",
+        align: "left",
+        disablePadding: false,
+        label: "Price",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "tax_type",
+        align: "left",
+        disablePadding: false,
+        label: "Tax Type",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "product.tax",
+        align: "left",
+        disablePadding: false,
+        label: "Tax (%)",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "tax_value",
+        align: "left",
+        disablePadding: false,
+        label: "Tax Value",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "total_amount",
         align: "left",
         disablePadding: false,
@@ -42,10 +81,10 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "created_at",
+        id: "return_date",
         align: "left",
         disablePadding: false,
-        label: "Created At",
+        label: "Return Date",
         sort: false,
         showInFilter: true,
     },
