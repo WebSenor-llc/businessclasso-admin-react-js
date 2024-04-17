@@ -144,7 +144,7 @@ function TopupWalletDialog(props) {
             if (res?.code == 200) {
                 if (selectedPaymentMethod == "ccavenue") {
                     const url = AppConfig.apiUrl?.split("api/")
-                    window.open(url?.[0] + "payment/" + paymentable_id)
+                    window.open(url?.[0] + "payment/" + paymentable_id + "?type=web")
                     handlePaymentListner(paymentable_id)
                     setLoading(false)
                 } else {

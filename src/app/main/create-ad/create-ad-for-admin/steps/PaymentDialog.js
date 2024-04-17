@@ -100,7 +100,7 @@ function PaymentDialog({ t, adv_id, show, setShow, data, watch }) {
               handleOrderComplete(pay_res?.data?.paymentable_id, amount)
             } else if (paymentMethod == "ccavenue") {
               const url = AppConfig.apiUrl?.split("api/")
-              window.open(url?.[0] + "payment/" + res?.data?.id)
+              window.open(url?.[0] + "payment/" + res?.data?.id + "?type=web")
               handlePaymentListner(res?.data?.id)
               setLoading(false)
             } else {
