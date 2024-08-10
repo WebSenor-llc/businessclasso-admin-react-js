@@ -2974,8 +2974,38 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
+  getExpensesGraphs = (type, store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`expenses-graphs?type=${type}&store_id=${store_id}`).then((response) => {
+        if (response.code == 200) {
+          resolve(response);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
+  getExpensesCategoryGraph = (month, store_id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`fill-expenses-list?month=${month}&type=categories&item_type=expenses&store_id=${store_id}`).then((response) => {
+        if (response.code == 200) {
+          resolve(response);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
   getProductsByStore = (store_id, search, searchType) => {
-    let url = `vendor/vendor-product-service?store_id=${store_id}&search=${search}`
+    let url = `vendor-product-service?store_id=${store_id}&search=${search}`
       if (searchType == "imei") {
         url += "&type=imei"
     }

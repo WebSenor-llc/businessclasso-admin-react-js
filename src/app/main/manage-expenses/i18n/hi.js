@@ -21,6 +21,11 @@ const locale = {
     EXPENSES: "व्यय",
     ENTER: "दर्ज करें",
     EXPENSEAMOUNT: "व्यय राशि",
+    transactions: "लेन-देन",
+    category: "श्रेणी सूची",
+    categories: "श्रेणियाँ",
+    report: "रिपोर्ट",
+    top5expenses: "शीर्ष 5 खर्चे",
 }
 
 export default locale

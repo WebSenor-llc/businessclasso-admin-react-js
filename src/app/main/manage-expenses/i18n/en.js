@@ -21,6 +21,11 @@ const locale = {
     EXPENSES: "Expenses",
     ENTER: "Enter",
     EXPENSEAMOUNT: "Expense Amount",
+    transactions: "Transactions",
+    category: "Category List",
+    categories: "Categories",
+    report: "Report",
+    top5expenses: "Top 5 Expenses"
 }
 
 export default locale
