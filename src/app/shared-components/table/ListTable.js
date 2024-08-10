@@ -2791,7 +2791,7 @@ function ListTable(props) {
                                                                           scope="row"
                                                                         >
 
-                                                                          <div>
+                                                                          <div style={{color: col?.color ? col?.color : ""}}>
                                                                             {value}
                                                                           </div>
                                                                           {col?.product_field && productsLength > 1 && (

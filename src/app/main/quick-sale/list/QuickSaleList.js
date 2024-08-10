@@ -60,6 +60,7 @@ const cols = [
         label: "Sell Total",
         sort: false,
         showInFilter: true,
+        color: "green"
     },
     {
         id: "sale_paid",
@@ -68,6 +69,7 @@ const cols = [
         label: "Sell Paid",
         sort: false,
         showInFilter: true,
+        color: "red"
     },
     {
         id: "sale_due",
@@ -84,7 +86,7 @@ const cols = [
         label: "Date",
         sort: false,
         showInFilter: true,
-        showTime: true,
+        showTime: true
     },
     {
         id: "action",

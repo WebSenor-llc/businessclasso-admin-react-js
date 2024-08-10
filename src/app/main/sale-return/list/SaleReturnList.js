@@ -33,6 +33,14 @@ const cols = [
         showInFilter: true,
     },
     {
+        id: "common_identifier",
+        align: "left",
+        disablePadding: false,
+        label: "IMEI/Serial Number",
+        sort: false,
+        showInFilter: true,
+    },
+    {
         id: "qty",
         align: "left",
         disablePadding: false,

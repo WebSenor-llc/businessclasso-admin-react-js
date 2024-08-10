@@ -13,6 +13,8 @@ const locale = {
     SEARCHSACCODE: "SAC कोड खोजें (वैकल्पिक)",
     SERVICECATEGORY: "सेवा श्रेणी",
     SERVICECATEGORYNAME: "सेवा श्रेणी का नाम",
+    CREATECATEGORY: "श्रेणी बनाएं",
+    PERUNITPRICE: "प्रति इकाई मूल्य",
 
     ...FormFieldTranslation.hi,
 }

@@ -13,6 +13,8 @@ const locale = {
     SEARCHSACCODE: "Search SAC Code (Optional)",
     SERVICECATEGORY: "Service Category",
     SERVICECATEGORYNAME: "Service Category Name",
+    CREATECATEGORY: "Create Category",
+    PERUNITPRICE: "Per Unit Price",
 
     ...FormFieldTranslation.en,
 }

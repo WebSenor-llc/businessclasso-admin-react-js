@@ -16,7 +16,7 @@ import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagin
 import FuseInformation from "src/app/common/information/FuseInformation";
 import ProductImages from "./ProductImages";
 import { useTranslation } from "react-i18next";
-import { productSchema } from "../../manage-purchase/purchase-form/options";
+import { ProductSchema } from "../../schema";
 
 const defaultValues = {
   product_id: "",
@@ -48,7 +48,7 @@ function ProductForm() {
   } = useForm({
     mode: "onChange",
     defaultValues,
-    resolver: yupResolver(productSchema),
+    resolver: yupResolver(ProductSchema),
   });
 
   const getProductDetail = () => {

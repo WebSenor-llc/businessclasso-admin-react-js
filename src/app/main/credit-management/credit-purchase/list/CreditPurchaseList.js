@@ -66,6 +66,7 @@ const cols = [
         label: "Date",
         sort: false,
         showInFilter: true,
+        showTime: true,
     },
     {
         id: "action",

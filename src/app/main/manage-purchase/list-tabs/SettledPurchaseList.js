@@ -13,16 +13,16 @@ const cols = [
         label: "Supplier Name",
         sort: false,
         showInFilter: true,
-    },
-    {
+      },
+      {
         id: "invoice_no",
         align: "left",
         disablePadding: false,
         label: "Invoice Number",
         sort: false,
         showInFilter: true,
-    },
-    {
+      },
+      {
         id: "purchaseitem[0]product.name",
         align: "left",
         disablePadding: false,
@@ -30,41 +30,59 @@ const cols = [
         sort: false,
         showInFilter: true,
         vendorStore: true,
-        product_field: true
-    },
-    {
+        product_field: true,
+      },
+      {
         id: "purchase_total",
         align: "left",
         disablePadding: false,
         label: "Purchase Total",
         sort: false,
         showInFilter: true,
-    },
-    {
+      },
+      {
         id: "purchase_paid",
         align: "left",
         disablePadding: false,
         label: "Paid Total",
         sort: false,
         showInFilter: true,
-    },
-    {
+        color: "green"
+      },
+      {
+        id: "purchase_due",
+        align: "left",
+        disablePadding: false,
+        label: "Due Amount",
+        sort: false,
+        showInFilter: true,
+        color: "red"
+      },
+      {
         id: "payment_status",
         align: "left",
         disablePadding: false,
         label: "Payment Status",
         sort: false,
         showInFilter: true,
-    },
-    {
+      },
+      {
+        id: "delivery_status",
+        align: "left",
+        disablePadding: false,
+        label: "Delivery Status",
+        sort: false,
+        showInFilter: true,
+      },
+      {
         id: "date",
         align: "left",
         disablePadding: false,
-        label: "Purchse Date",
+        label: "Purchase Date",
         sort: false,
         showInFilter: true,
-    },
-    {
+      },
+      {
         id: "action",
         align: "center",
         disablePadding: false,
@@ -72,7 +90,7 @@ const cols = [
         sort: false,
         isAction: true,
         showInFilter: false,
-    },
+      },
 ];
 
 function SettledPurchaseList({ t, user, allPermissions }) {

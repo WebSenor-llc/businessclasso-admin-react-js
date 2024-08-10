@@ -27,7 +27,7 @@ export const schema = yup.object().shape({
         }
         return true
     }),
-    phone: yup.number()
+    phone: yup.string()
         .required("Phone is required.")
         .typeError("Phone is required.")
         .min(10, "Phone must be 10 digits.")
