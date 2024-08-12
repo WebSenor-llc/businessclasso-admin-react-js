@@ -88,7 +88,7 @@ const locale = {
   PURCHASECREDIT: 'खरीद क्रेडिट',
   SELLCREDIT: 'बिक्री क्रेडिट',
   MANAGEEXPENSES: "व्यय प्रबंधन",
-  "PRODUCTSCATEGORY": 'उत्पाद श्रेणी',
+  PRODUCTSCATEGORY: "उत्पाद / सेवा श्रेणी",
   SERVICECATEGORY: "सेवा श्रेणी",
   SERVICES: 'सेवाएँ',
   LIABILITYMANAGEMENT: 'दायित्व प्रबंधन',

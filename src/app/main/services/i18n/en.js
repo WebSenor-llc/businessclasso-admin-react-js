@@ -15,7 +15,11 @@ const locale = {
     SERVICECATEGORYNAME: "Service Category Name",
     CREATECATEGORY: "Create Category",
     PERUNITPRICE: "Per Unit Price",
-
+    DELETE: "Delete",
+    CANCEL: "Cancel",
+    PLEASEWAIT: "Please wait...",
+    deletemsg: "Are you sure you want to delete this?",
+    
     ...FormFieldTranslation.en,
 }
 

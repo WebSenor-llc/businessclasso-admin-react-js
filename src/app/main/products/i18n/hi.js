@@ -24,7 +24,13 @@ const locale = {
     SEARCHPRODUCTCATEGORY: "उत्पाद श्रेणी खोजें",
     PRODUCTCATEGORY: "उत्पाद श्रेणी",
     PRODUCTCATEGORYNAME: "उत्पाद श्रेणी का नाम",
-
+    productservicecat: "उत्पाद / सेवा श्रेणी",
+    searchproductservicecat: "उत्पाद / सेवा श्रेणी खोजें",
+    DELETE: "हटाएँ",
+    CANCEL: "रद्द करें",
+    PLEASEWAIT: "कृपया प्रतीक्षा करें...",
+    deletemsg: "क्या आप वाकई इसे हटाना चाहते हैं?",
+    
     ...FormFieldTranslation.hi,
 }
 

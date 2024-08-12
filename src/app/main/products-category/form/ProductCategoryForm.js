@@ -123,7 +123,7 @@ function ProductCategoryForm() {
         header={
           <CommonFormHeader
             navigateBack={() => navigate(-1)}
-            title={t("PRODUCTCATEGORY")}
+            title={t("productservicecat")}
             loading={loading}
             id={category_id}
           />

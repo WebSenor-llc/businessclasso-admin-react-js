@@ -88,7 +88,7 @@ const locale = {
   PURCHASECREDIT: 'Purchase Credit',
   SELLCREDIT: 'Sell Credit',
   MANAGEEXPENSES: "Manage Expenses",
-  "PRODUCTSCATEGORY": 'Products Category',
+  PRODUCTSCATEGORY: "Products / Service Category",
   SERVICECATEGORY: "Service Category",
   SERVICES: 'Services',
   LIABILITYMANAGEMENT: 'Liability Management',

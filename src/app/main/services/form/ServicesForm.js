@@ -374,7 +374,6 @@ function ServicesForm() {
                       }}
                       value={value}
                       resource="category"
-                      serviceCategory
                       errors={errors?.category_id?.id?.message || ""}
                       helperText={errors?.category_id?.id?.message || ""}
                     />

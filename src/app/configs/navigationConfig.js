@@ -512,16 +512,16 @@ const navigationConfig = [
                 translate: "PRODUCTSCATEGORY",
                 url: "/apps/product-category/list",
               },
-              {
-                id: "accounts.service-category",
-                title: "Service Category",
-                type: "item",
-                sub_title: "",
-                permission: ["accounting_service_categories_read"],
-                role: [localStorage.getItem(AppConfig.localRoleKey)],
-                translate: "SERVICECATEGORY",
-                url: "/apps/service-category/list",
-              },
+              // {
+              //   id: "accounts.service-category",
+              //   title: "Service Category",
+              //   type: "item",
+              //   sub_title: "",
+              //   permission: ["accounting_service_categories_read"],
+              //   role: [localStorage.getItem(AppConfig.localRoleKey)],
+              //   translate: "SERVICECATEGORY",
+              //   url: "/apps/service-category/list",
+              // },
             ]
           },
           {

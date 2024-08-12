@@ -89,7 +89,7 @@ function ProductCategoryList() {
       }}
       header={
         <CommonListHeader
-          title={t("PRODUCTSCATEGORY")}
+          title={t("productservicecat")}
           action={"/apps/product-category/form"}
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
@@ -105,7 +105,7 @@ function ProductCategoryList() {
         <div className="px-6">
           <div className="flex items-center gap-10 p-10 justify-center">
             <TextField
-              label="Search Product Category"
+              label={t("searchproductservicecat")}
               type="text"
               variant="outlined"
               className="w-full"

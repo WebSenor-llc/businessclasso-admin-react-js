@@ -24,7 +24,13 @@ const locale = {
     SEARCHPRODUCTCATEGORY: "Search Product Category",
     PRODUCTCATEGORY: "Product Category",
     PRODUCTCATEGORYNAME: "Product Category Name",
-
+    productservicecat: "Products / Service Category",
+    searchproductservicecat: "Search Products / Service Category",
+    DELETE: "Delete",
+    CANCEL: "Cancel",
+    PLEASEWAIT: "Please wait...",
+    deletemsg: "Are you sure you want to delete this?",
+    
     ...FormFieldTranslation.en,
 }
 

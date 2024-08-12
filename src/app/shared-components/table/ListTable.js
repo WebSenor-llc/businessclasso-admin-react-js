@@ -919,6 +919,8 @@ function ListTable(props) {
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === 'edit-role') {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type === "delete-product") {
+      props.deleteProduct.props.onGetProps(rowData)
     } else if (type == "view-bank-details") {
       props.viewBankDetails.props.onGetProps(rowData);
     } else if (type == "sale-return") {
@@ -1417,6 +1419,20 @@ function ListTable(props) {
       );
     }
   };
+
+  const deleteProduct = (data) => {
+    return (
+      <React.Fragment>
+        {props.deleteProduct && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "delete-product")}>
+              {props.deleteProduct}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  }
 
   const viewBankDetails = (data) => {
       return (
@@ -2948,6 +2964,8 @@ function ListTable(props) {
 
 
                                                     {!props?.isPringingRequest && editRole(n)}
+
+                                                    {!n?.total_sold && deleteProduct(n)}
 
                                                     {!isService && saleReturn(n)}
 

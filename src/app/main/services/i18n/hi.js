@@ -15,6 +15,10 @@ const locale = {
     SERVICECATEGORYNAME: "सेवा श्रेणी का नाम",
     CREATECATEGORY: "श्रेणी बनाएं",
     PERUNITPRICE: "प्रति इकाई मूल्य",
+    DELETE: "हटाएँ",
+    CANCEL: "रद्द करें",
+    PLEASEWAIT: "कृपया प्रतीक्षा करें...",
+    deletemsg: "क्या आप वाकई इसे हटाना चाहते हैं?",
 
     ...FormFieldTranslation.hi,
 }
