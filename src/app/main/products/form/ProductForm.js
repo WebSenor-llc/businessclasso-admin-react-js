@@ -65,7 +65,7 @@ function ProductForm() {
           })
           setValue("unit_id", { id: res?.data?.unit?.id || "", label: res?.data?.unit?.name || "" })
           setProductImages(temp)
-          setValue("short_name", res?.data?.short_name)
+          setValue("short_name", res?.data?.short_name || "")
           setValue("hsn_code", { id: res?.data?.hsn_code || '', label: res?.data?.hsn_code || '' })
           setValue("productImages", temp)
           setValue("category_id", {
@@ -101,7 +101,7 @@ function ProductForm() {
     _form.append("unit_id", data?.unit_id?.id)
     _form.append("hsn_code", data?.hsn_code?.id)
     _form.append("name", data?.name?.label)
-    _form.append("short_name", data?.short_name)
+    _form.append("short_name", data?.short_name || "")
     if (data?.master_product_id) {
       _form.append("master_product_id", data?.master_product_id)
     }

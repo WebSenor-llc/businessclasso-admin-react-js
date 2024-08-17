@@ -90,8 +90,8 @@ function ServicesForm() {
             });
             setValue("price", res?.data?.price);
             setValue("tax", {
-              id: res?.data?.tax_value,
-              label: res?.data?.tax_value,
+              id: res?.data?.tax_value || "",
+              label: res?.data?.tax_value || "",
             });
             setValue("tax_type", res?.data?.tax_type);
             setValue("cashback_type", res?.data?.cashback_type);
