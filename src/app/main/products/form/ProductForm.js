@@ -322,9 +322,10 @@ function ProductForm() {
                         if (newInputValue?.length > 0 && event?.target?.value === newInputValue) {
                           handleSearchProduct(newInputValue, "product")
                           setValue("name", { id: "", label: newInputValue })
-                        } else {
-                          setValue("name", { id: "", label: "" })
                         }
+                        //  else {
+                        //   setValue("name", { id: "", label: "" })
+                        // }
                       }}
                       renderInput={(params) => (
                         <TextField
