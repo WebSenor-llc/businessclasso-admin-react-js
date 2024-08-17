@@ -340,10 +340,13 @@ function SearchProducts({
       setProductOptions([]);
       setIsService(false);
     } else {
+      const taxAmnt = Number(data?.price) * Number(data?.tax || 0) / 100
+      const total = taxAmnt + Number(data?.price)
+
       setValue("qty", 1);
       setValue("tax", { id: data?.tax, label: data?.tax });
       setValue("tax_type", data?.tax_type);
-      setValue("amount", parseFloat(data?.price || 0).toFixed(2));
+      setValue("amount", parseFloat(total || 0).toFixed(2));
       setValue("price", parseFloat(data?.price || 0).toFixed(2));
       setValue("cashback_type", data?.cashback_type);
       setValue(

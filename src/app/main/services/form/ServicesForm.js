@@ -473,7 +473,7 @@ function ServicesForm() {
                   />
                 </div>
 
-                <FormControl>
+                {/* <FormControl>
                   <RadioGroup
                     row
                     className="flex-nowrap"
@@ -501,7 +501,7 @@ function ServicesForm() {
                       }
                     />
                   </RadioGroup>
-                </FormControl>
+                </FormControl> */}
               </div>
 
               <div className="mx-4 mt-8 mb-16">

@@ -394,10 +394,14 @@ function SearchProducts({
         reset();
       }
     } else {
+      const taxAmnt = Number(data?.price) * Number(data?.tax || 0) / 100
+      const total = taxAmnt + Number(data?.price)
+
       setValue("qty", 1);
       setValue("tax", data?.tax);
-      setValue("tax_type", data?.tax_type);
-      setValue("amount", parseFloat(data?.price || 0).toFixed(2));
+      // setValue("tax_type", data?.tax_type);
+      setValue("tax_type", "exclusive");
+      setValue("amount", parseFloat(total || 0).toFixed(2));
       setValue("price", parseFloat(data?.price || 0).toFixed(2));
       setValue("cashback_type", data?.cashback_type);
       setValue(
@@ -712,7 +716,7 @@ function SearchProducts({
                 />
               )}
             />
-            <FormControl>
+            {/* <FormControl>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -744,7 +748,7 @@ function SearchProducts({
                   }
                 />
               </RadioGroup>
-            </FormControl>
+            </FormControl> */}
           </div>
           {itemType == "Product" && (
             <Controller

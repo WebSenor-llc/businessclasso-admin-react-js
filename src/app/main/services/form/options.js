@@ -49,7 +49,7 @@ export const defaultValues = {
   hsn_code: { id: "", label: "" },
   price: "",
   tax: { id: "", label: "" },
-  tax_type: "inclusive",
+  tax_type: "exclusive",
   cashback_value: "",
   cashback_type: "Fixed",
 };
