@@ -2965,7 +2965,7 @@ function ListTable(props) {
 
                                                     {!props?.isPringingRequest && editRole(n)}
 
-                                                    {!n?.total_sold && deleteProduct(n)}
+                                                    {(!n?.total_sold || (n?.total_sold && n?.type == "Service")) && deleteProduct(n)}
 
                                                     {!isService && saleReturn(n)}
 
