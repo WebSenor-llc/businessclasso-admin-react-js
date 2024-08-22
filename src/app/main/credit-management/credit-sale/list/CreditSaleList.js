@@ -20,7 +20,7 @@ const cols = [
         showInFilter: true,
     },
     {
-        id: "buyer.name",
+        id: "customer_name",
         align: "left",
         disablePadding: false,
         label: "Customer Name",

@@ -22,7 +22,7 @@ function DropdownPagination(props) {
             query += `item_type=${props?.item_type}&store_id=${user?.data?.selected_store?.id}`
         } else if (props?.resource == 'product') {
             query += `store_id=${user?.data?.selected_store?.id}&item_type=${props?.item_type}`
-        } else if (props?.resource == "tax" || props?.resource == 'supplier' || props?.resource == "unit") {
+        } else if (props?.resource == "tax" || props?.resource == 'supplier' || props?.resource == "unit" || props?.resource == "category") {
             query += `store_id=${user?.data?.selected_store?.id}`
         }
         apiService.getDropdownDataWithPagination(props?.resource + query, searchQuery)
