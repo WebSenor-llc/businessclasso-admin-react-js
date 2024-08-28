@@ -59,6 +59,7 @@ const locale = {
     INCLUSIVE: "समावेशी",
     EXCLUSIVE: "विशेष",
     PERUNITPRICE: "प्रति इकाई मूल्य",
+    purchasepriceqty: "खरीद मूल्य / मात्रा",
 
     ...TabTranslation.hi,
     ...FormFieldTranslation.hi,

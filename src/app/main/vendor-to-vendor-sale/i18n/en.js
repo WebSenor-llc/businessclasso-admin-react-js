@@ -59,6 +59,7 @@ const locale = {
     INCLUSIVE: "Inclusive",
     EXCLUSIVE: "Exclusive",
     PERUNITPRICE: "Per Unit Price",
+    purchasepriceqty: "Purchase Price / Quantity",
 
     ...TabTranslation.en,
     ...FormFieldTranslation.en,
