@@ -370,6 +370,7 @@ function NewQuickSaleForm() {
                                             onInputChange={(event, newInputValue) => {
                                                 setCustomerLoading(true)
                                                 if (event?.target.value === newInputValue) {
+                                                    setValue("customer", {id: "", label: newInputValue})
                                                     fetCustomers(newInputValue)
                                                 }
                                             }}

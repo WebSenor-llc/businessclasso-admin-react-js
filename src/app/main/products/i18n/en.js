@@ -30,6 +30,12 @@ const locale = {
     CANCEL: "Cancel",
     PLEASEWAIT: "Please wait...",
     deletemsg: "Are you sure you want to delete this?",
+    addproduct: "Add Product",
+    addservice: "Add Service",
+    product: "Product",
+    service: "Service",
+    selecttype: "Select Type",
+    PERUNITPRICE: "Per Unit Price",
     
     ...FormFieldTranslation.en,
 }

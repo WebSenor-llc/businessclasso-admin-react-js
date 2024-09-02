@@ -3,7 +3,17 @@ import { Controller, useForm } from "react-hook-form";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import React, { useEffect, useState } from "react";
 import FuseLoading from "@fuse/core/FuseLoading";
-import { Autocomplete, CircularProgress, Checkbox, FormControlLabel, TextField, } from "@mui/material";
+import {
+  Autocomplete,
+  CircularProgress,
+  Checkbox,
+  FormControlLabel,
+  TextField,
+  FormControl,
+  RadioGroup,
+  Radio,
+  Typography,
+} from "@mui/material";
 import apiService from "src/app/services/apiService/apiService";
 import { useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -17,34 +27,49 @@ import FuseInformation from "src/app/common/information/FuseInformation";
 import ProductImages from "./ProductImages";
 import { useTranslation } from "react-i18next";
 import { ProductSchema } from "../../schema";
+import AppConfig from "src/utils/appConfig";
+import {
+  calculateExclusivePrice,
+  reverseCalculate,
+} from "src/utils/calculateGSTPrice";
 
 const defaultValues = {
   product_id: "",
   productImages: [],
-  name: { id: '', label: '' },
-  unit_id: { id: '', label: '' },
+  name: { id: "", label: "" },
+  unit_id: { id: "", label: "" },
   category_id: { id: "", label: "" },
   hsn_code: { id: "", label: "" },
+  price: "",
+  tax: { id: "", label: "" },
+  tax_type: "exclusive",
+  cashback_value: "",
+  cashback_type: "Fixed",
 };
 
 function ProductForm() {
-  const { t } = useTranslation("manage-products")
+  const { t } = useTranslation("manage-products");
   const navigate = useNavigate();
-  const { user } = store.getState()
+  const { user } = store.getState();
   const { product_id } = useParams();
   const [loading, setLoading] = useState(false);
-  const [productData, setProductData] = useState(null)
+  const [productData, setProductData] = useState(null);
   const [noDataFound, setNoDataFound] = useState(false);
   const [productImages, setProductImages] = useState([]);
-  const [productsLoading, setProductsLoading] = useState(false)
-  const [productOptionsLoad, setProductOptionsLoad] = useState(false)
-  const [productOptions, setProductOptions] = useState([])
-  const [debounceTime, setDebounceTime] = useState(null)
-  const [isProductSearched, setIsProductSearched] = useState(false)
-  const [hsnCodeOptions, setHsnCodeOptions] = useState([])
-  const [hsnCodeLoading, setHsnCodeLoading] = useState(false)
-  const [isBarcode, setIsBarcode] = useState(false)
-  const { handleSubmit, control, setValue, formState: { errors },
+  const [productsLoading, setProductsLoading] = useState(false);
+  const [productOptionsLoad, setProductOptionsLoad] = useState(false);
+  const [productOptions, setProductOptions] = useState([]);
+  const [debounceTime, setDebounceTime] = useState(null);
+  const [isProductSearched, setIsProductSearched] = useState(false);
+  const [hsnCodeOptions, setHsnCodeOptions] = useState([]);
+  const [hsnCodeLoading, setHsnCodeLoading] = useState(false);
+  const [isBarcode, setIsBarcode] = useState(false);
+  const {
+    handleSubmit,
+    control,
+    setValue,
+    getValues,
+    formState: { errors },
   } = useForm({
     mode: "onChange",
     defaultValues,
@@ -53,34 +78,62 @@ function ProductForm() {
 
   const getProductDetail = () => {
     setLoading(true);
-    apiService.getProductById(product_id).then((res) => {
-      if (res?.code == 200) {
-        if (!res?.data) {
-          setNoDataFound(true);
-        } else {
-          setProductData(res?.data)
-          const temp = []
-          res?.data?.images?.map(item => {
-            temp.push({ url: item?.image_src, primary_key: item?.id })
-          })
-          setValue("unit_id", { id: res?.data?.unit?.id || "", label: res?.data?.unit?.name || "" })
-          setProductImages(temp)
-          setValue("short_name", res?.data?.short_name || "")
-          setValue("hsn_code", { id: res?.data?.hsn_code || '', label: res?.data?.hsn_code || '' })
-          setValue("productImages", temp)
-          setValue("category_id", {
-            id: res?.data?.category?.id || "",
-            label: res?.data?.category?.name || "",
-          });
-          setValue("name", {id: res?.data?.name || "", label: res?.data?.name || "",});
-          if (res?.data?.master_product?.barcode_no) {
-            setValue("barcode_no", res?.data?.master_product?.barcode_no)
+    apiService
+      .getProductById(product_id)
+      .then((res) => {
+        if (res?.code == 200) {
+          if (!res?.data) {
+            setNoDataFound(true);
+          } else {
+            setProductData(res?.data);
+            const temp = [];
+            res?.data?.images?.map((item) => {
+              temp.push({ url: item?.image_src, primary_key: item?.id });
+            });
+            setValue("type", res?.data?.type);
+            setValue("unit_id", {
+              id: res?.data?.unit?.id || "",
+              label: res?.data?.unit?.name || "",
+            });
+            setProductImages(temp);
+
+            setValue("short_name", res?.data?.short_name || "");
+            setValue("hsn_code", {
+              id: res?.data?.hsn_code || "",
+              label: res?.data?.hsn_code || "",
+            });
+            setValue("productImages", temp);
+            setValue("category_id", {
+              id: res?.data?.category?.id || "",
+              label: res?.data?.category?.name || "",
+            });
+            setValue("name", {
+              id: res?.data?.name || "",
+              label: res?.data?.name || "",
+            });
+            if (res?.data?.master_product?.barcode_no) {
+              setValue("barcode_no", res?.data?.master_product?.barcode_no);
+            }
+
+            if (res?.data?.type == "Service") {
+              setValue("price", res?.data?.price || "");
+              setValue("tax_type", "exclusive");
+              setValue("tax", {
+                id: res?.data?.tax_value,
+                label: res?.data?.tax_value,
+              });
+              setValue("cashback_value", res?.data?.cashback_value || "");
+              setValue("cashback_type", res?.data?.cashback_type);
+
+              calculateServicePrice();
+            }
           }
         }
-      }
-    }).catch((error) => {
-      console.log(error);
-    }).finally(() => setLoading(false));
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {
@@ -93,135 +146,197 @@ function ProductForm() {
   const onSubmit = (data) => {
     setLoading(true);
     const _form = new FormData();
-    _form.append('store_id', user?.data?.selected_store?.id)
-    _form.append("type", "Product")
-    _form.append("status", "Active")
-    _form.append('is_barcode', (data?.barcode_no || isBarcode) ? 1 : 0)
-    _form.append("category_id", data?.category_id?.id)
-    _form.append("unit_id", data?.unit_id?.id)
-    _form.append("hsn_code", data?.hsn_code?.id)
-    _form.append("name", data?.name?.label)
-    _form.append("short_name", data?.short_name || "")
+    _form.append("store_id", user?.data?.selected_store?.id);
+    _form.append("type", "Product");
+    _form.append("status", "Active");
+    _form.append("is_barcode", data?.barcode_no || isBarcode ? 1 : 0);
+    _form.append("category_id", data?.category_id?.id);
+    _form.append("unit_id", data?.unit_id?.id);
+    _form.append("hsn_code", data?.hsn_code?.id);
+    _form.append("name", data?.name?.label);
+    _form.append("short_name", data?.short_name || "");
+    _form.append("type", data?.type);
+
     if (data?.master_product_id) {
-      _form.append("master_product_id", data?.master_product_id)
+      _form.append("master_product_id", data?.master_product_id);
     }
     if (data?.barcode_no && !product_id) {
-      _form.append("barcode_no", data?.barcode_no)
+      _form.append("barcode_no", data?.barcode_no);
     }
     productImages?.map((item, index) => {
       if (!item?.primary_key) {
-        _form.append(`image[${index}]`, item?.url)
+        _form.append(`image[${index}]`, item?.url);
       }
-    })
+    });
+
+    if (data?.type == "Service") {
+      _form.append("price", data?.price);
+      _form.append("tax_type", "exclusive");
+      _form.append("tax_value", data?.tax?.id);
+      _form.append("cashback_value", data?.cashback_value);
+      _form.append("cashback_type", data?.cashback_type);
+    }
 
     if (!product_id) {
-      apiService.createProduct(_form).then((res) => {
-        if (res?.code === 200) {
-          store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
-          );
-          navigate(-1);
-        }
-      }).catch((error) => console.log(error)).finally(() => setLoading(false));
+      apiService
+        .createProduct(_form)
+        .then((res) => {
+          if (res?.code === 200) {
+            store.dispatch(
+              showMessage({ message: res?.message, variant: "success" })
+            );
+            navigate(-1);
+          }
+        })
+        .catch((error) => console.log(error))
+        .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT");
-      apiService.updateProduct(productData?.id, _form).then((res) => {
-        if (res?.code === 200) {
-          store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
-          );
-          navigate(-1);
-        }
-      }).catch((error) => console.log(error)).finally(() => setLoading(false));
+      apiService
+        .updateProduct(productData?.id, _form)
+        .then((res) => {
+          if (res?.code === 200) {
+            store.dispatch(
+              showMessage({ message: res?.message, variant: "success" })
+            );
+            navigate(-1);
+          }
+        })
+        .catch((error) => console.log(error))
+        .finally(() => setLoading(false));
     }
   };
 
   function handleSearchProduct(searchedText, type) {
     if (debounceTime) {
-      clearTimeout(debounceTime)
+      clearTimeout(debounceTime);
     }
     if (type == "product" || searchedText?.length > 5) {
       if (type == "barcode") {
-        setProductsLoading(true)
+        setProductsLoading(true);
       } else {
-        setProductOptionsLoad(true)
+        setProductOptionsLoad(true);
       }
       setDebounceTime(
         setTimeout(() => {
-          apiService.searchMasterProduct(user?.data?.selected_store?.id, searchedText, "Product").then(res => {
-            if (res?.code == 200) {
-              if (type == "barcode") {
-                if (res?.data?.length > 0) {
-                  setIsProductSearched(true)
-                  handleSelectProduct(res?.data?.[0])
+          apiService
+            .searchMasterProduct(
+              user?.data?.selected_store?.id,
+              searchedText,
+              "Product"
+            )
+            .then((res) => {
+              if (res?.code == 200) {
+                if (type == "barcode") {
+                  if (res?.data?.length > 0) {
+                    setIsProductSearched(true);
+                    handleSelectProduct(res?.data?.[0]);
+                  } else {
+                    setValue("master_product_id", "");
+                    store.dispatch(
+                      showMessage({
+                        message: t("NOPRODUCTFOUND"),
+                        variant: "error",
+                      })
+                    );
+                  }
                 } else {
-                  setValue("master_product_id", "")
-                  store.dispatch(showMessage({ message: t("NOPRODUCTFOUND"), variant: 'error' }))
-                }
-              } else {
-                if (res?.data?.length > 0) {
-                  setIsProductSearched(true)
-                  const tempProducts = []
-                  res?.data?.forEach(item => {
-                    tempProducts.push({
-                      id: item?.id,
-                      label: item?.name,
-                      value: item,
-                    })
-                  })
-                  setProductOptions(tempProducts)
-                } else {
-                  setValue("master_product_id", "")
-                  setValue("name", { id: "", label: searchedText })
-                  setProductOptions([])
+                  if (res?.data?.length > 0) {
+                    setIsProductSearched(true);
+                    const tempProducts = [];
+                    res?.data?.forEach((item) => {
+                      tempProducts.push({
+                        id: item?.id,
+                        label: item?.name,
+                        value: item,
+                      });
+                    });
+                    setProductOptions(tempProducts);
+                  } else {
+                    setValue("master_product_id", "");
+                    setValue("name", { id: "", label: searchedText });
+                    setProductOptions([]);
+                  }
                 }
               }
-            }
-          }).catch(error => console.log(error)).finally(() => {
-            setProductsLoading(false)
-            setProductOptionsLoad(false)
-          })
+            })
+            .catch((error) => console.log(error))
+            .finally(() => {
+              setProductsLoading(false);
+              setProductOptionsLoad(false);
+            });
         }, 1500)
-      )
+      );
     } else {
-      setIsProductSearched(false)
+      setIsProductSearched(false);
     }
   }
 
   function searchHsnCode(searchedText) {
     if (debounceTime) {
-      clearTimeout(debounceTime)
+      clearTimeout(debounceTime);
     }
     setDebounceTime(
       setTimeout(() => {
         if (!searchedText) {
-          setHsnCodeLoading(false)
-          setHsnCodeOptions([])
-          return
+          setHsnCodeLoading(false);
+          setHsnCodeOptions([]);
+          return;
         } else if (searchedText?.length >= 3) {
-          apiService.searchHSNCode(searchedText).then(res => {
-            if (res?.code == 200) {
-              const temp = []
-              res?.data?.forEach(item => {
-                temp.push({ id: item?.code, label: item?.code })
-              })
-              setHsnCodeOptions(temp)
-            }
-          }).catch(error => console.log(error)).finally(() => setHsnCodeLoading(false))
+          apiService
+            .searchHSNCode(searchedText)
+            .then((res) => {
+              if (res?.code == 200) {
+                const temp = [];
+                res?.data?.forEach((item) => {
+                  temp.push({ id: item?.code, label: item?.code });
+                });
+                setHsnCodeOptions(temp);
+              }
+            })
+            .catch((error) => console.log(error))
+            .finally(() => setHsnCodeLoading(false));
         }
       }, 1000)
-    )
+    );
   }
 
   function handleSelectProduct(product) {
-    setValue("name", { id: "", label: product?.name })
-    setValue("short_name", product?.short_name || '')
-    setValue("hsn_code", { id: product?.hsn_code || '', label: product?.hsn_code || '' })
-    const unit = product?.store_product?.[0]?.purchase_item_all?.[0]?.unit_data
-    setValue("unit_id", { id: unit?.id || '', label: unit?.name || '' })
-    setValue("master_product_id", product?.id)
-    setValue("barcode_no", product?.barcode_no || '')
+    setValue("name", { id: "", label: product?.name });
+    setValue("short_name", product?.short_name || "");
+    setValue("hsn_code", {
+      id: product?.hsn_code || "",
+      label: product?.hsn_code || "",
+    });
+    const unit = product?.store_product?.[0]?.purchase_item_all?.[0]?.unit_data;
+    setValue("unit_id", { id: unit?.id || "", label: unit?.name || "" });
+    setValue("master_product_id", product?.id);
+    setValue("barcode_no", product?.barcode_no || "");
   }
+
+  const calculateServicePrice = () => {
+    const parsedAmount = parseFloat(getValues("price"));
+    const parsedTax = parseFloat(getValues("tax.id")) || 0;
+    const taxType = getValues("tax_type");
+
+    let per_unit_price = 0;
+    let tax_value = 0;
+
+    if (taxType == "exclusive") {
+      per_unit_price = isNaN(parsedAmount)
+        ? 0
+        : calculateExclusivePrice(parsedAmount, parsedTax);
+      tax_value = (parsedAmount * parsedTax) / 100;
+    } else {
+      per_unit_price = isNaN(parsedAmount)
+        ? 0
+        : reverseCalculate(parsedAmount, parsedTax);
+      tax_value = (per_unit_price * parsedTax) / 100;
+    }
+
+    setValue("tax_value", tax_value || 0);
+    setValue("per_unit_price", parseFloat(per_unit_price)?.toFixed(2));
+  };
 
   return noDataFound ? (
     <FuseNoDataFound title={"Data"} />
@@ -249,6 +364,29 @@ function ProductForm() {
                 setProductImages={setProductImages}
               />
 
+              <div className="mt-10 flex gap-10 items-center">
+                <div className="font-medium">{t("selecttype")} : </div>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    value={watch("type")}
+                    defaultValue="Product"
+                    onChange={(ev) => setValue("type", ev.target.value)}
+                  >
+                    <FormControlLabel
+                      value="Product"
+                      label={t("product")}
+                      control={<Radio />}
+                    />
+                    <FormControlLabel
+                      value="Service"
+                      label={t("service")}
+                      control={<Radio />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </div>
+
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
                 {product_id && productData?.master_product?.barcode_no && (
                   <Controller
@@ -263,7 +401,7 @@ function ProductForm() {
                         type="text"
                         variant="outlined"
                         InputProps={{
-                          readOnly: true
+                          readOnly: true,
                         }}
                       />
                     )}
@@ -279,8 +417,8 @@ function ProductForm() {
                       <TextField
                         {...field}
                         onChange={(e) => {
-                          field.onChange(e)
-                          handleSearchProduct(e.target.value, "barcode")
+                          field.onChange(e);
+                          handleSearchProduct(e.target.value, "barcode");
                         }}
                         className="mx-4 mt-8 mb-16"
                         label={t("SEARCHPRODUCTBYBARCODE")}
@@ -296,7 +434,7 @@ function ProductForm() {
                                 <CircularProgress color="inherit" size={20} />
                               ) : null}
                             </React.Fragment>
-                          )
+                          ),
                         }}
                       />
                     )}
@@ -315,13 +453,16 @@ function ProductForm() {
                       options={productOptions}
                       filterOptions={(option) => option}
                       onChange={(event, item) => {
-                        onChange(item)
-                        handleSelectProduct(item?.value)
+                        onChange(item);
+                        handleSelectProduct(item?.value);
                       }}
                       onInputChange={(event, newInputValue) => {
-                        if (newInputValue?.length > 0 && event?.target?.value === newInputValue) {
-                          handleSearchProduct(newInputValue, "product")
-                          setValue("name", { id: "", label: newInputValue })
+                        if (
+                          newInputValue?.length > 0 &&
+                          event?.target?.value === newInputValue
+                        ) {
+                          handleSearchProduct(newInputValue, "product");
+                          setValue("name", { id: "", label: newInputValue });
                         }
                         //  else {
                         //   setValue("name", { id: "", label: "" })
@@ -359,7 +500,10 @@ function ProductForm() {
                       />
                     )}
                   />
-                  <FuseCreateButton title={"Create Category"} url={"/apps/product-category/form"} />
+                  <FuseCreateButton
+                    title={"Create Category"}
+                    url={"/apps/product-category/form"}
+                  />
                 </div>
 
                 <Controller
@@ -398,7 +542,10 @@ function ProductForm() {
                     )}
                   />
 
-                  <FuseCreateButton title={t("CREATEUNIT")} url={"/apps/units/form"} />
+                  <FuseCreateButton
+                    title={t("CREATEUNIT")}
+                    url={"/apps/units/form"}
+                  />
                 </div>
 
                 <Controller
@@ -410,12 +557,12 @@ function ProductForm() {
                       loading={hsnCodeLoading}
                       options={hsnCodeOptions}
                       onChange={(event, item) => {
-                        onChange(item)
+                        onChange(item);
                       }}
                       value={value}
                       onInputChange={(event, newInputValue) => {
-                        setHsnCodeLoading(true)
-                        searchHsnCode(newInputValue)
+                        setHsnCodeLoading(true);
+                        searchHsnCode(newInputValue);
                       }}
                       className="w-full mx-4 mt-8 mb-16"
                       renderInput={(params) => (
@@ -424,7 +571,11 @@ function ProductForm() {
                           label={t("SEARCHHSNCODEOPTIONAL")}
                           fullWidth
                           error={!!errors?.hsn_code?.id}
-                          helperText={errors?.hsn_code?.id ? errors?.hsn_code?.id?.message : null}
+                          helperText={
+                            errors?.hsn_code?.id
+                              ? errors?.hsn_code?.id?.message
+                              : null
+                          }
                         />
                       )}
                     />
@@ -432,17 +583,141 @@ function ProductForm() {
                 />
               </div>
 
+              {watch("type") == "Service" && (
+                <div className="grid gap-10 lg:grid-cols-3 mt-10">
+                  <div className="mx-4 mt-8 mb-16 w-full">
+                    <Controller
+                      name="price"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={t("PRICE")}
+                          onChange={(e) => {
+                            field.onChange(e);
+                            calculateServicePrice();
+                          }}
+                          fullWidth
+                          type="number"
+                          variant="outlined"
+                          error={Boolean(errors?.price)}
+                          helperText={errors?.price?.message}
+                        />
+                      )}
+                    />
+                    {watch("price") && (
+                      <Typography className="text-sm font-medium mt-4">
+                        {t("PERUNITPRICE")} = {watch("per_unit_price") || 0}
+                      </Typography>
+                    )}
+                  </div>
+
+                  <div className="mx-4 mt-8 mb-16">
+                    <div>
+                      <Controller
+                        name={"tax"}
+                        defaultValue=""
+                        control={control}
+                        render={({ field: { onChange, value } }) => (
+                          <DropdownPagination
+                            label={t("TAX")}
+                            onChange={(event, item) => {
+                              onChange(item);
+                              calculateServicePrice();
+                            }}
+                            value={value}
+                            resource={`tax?store_id=${user?.data?.selected_store?.id}`}
+                            errors={Boolean(errors?.tax?.id)}
+                            helperText={errors?.tax?.id?.message}
+                          />
+                        )}
+                      />
+                      <FuseCreateButton
+                        title={t("CREATETAX")}
+                        url={"/apps/tax/form"}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mx-4 mt-8 mb-16">
+                    <Controller
+                      name={"cashback_value"}
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={
+                            watch("cashback_type") == "Fixed"
+                              ? t("FIXCASHBACKINFLAT")
+                              : t("FIXCASHBACKINPERCENT")
+                          }
+                          type="number"
+                          variant="outlined"
+                          className="w-full"
+                          error={Boolean(errors?.cashback_value)}
+                          helperText={errors?.cashback_value?.message}
+                        />
+                      )}
+                    />
+
+                    <FormControl>
+                      <Controller
+                        name="cashback_type"
+                        control={control}
+                        defaultValue={watch("cashback_type")}
+                        render={({ field: { onChange, value } }) => (
+                          <RadioGroup
+                            row
+                            className="flex-nowrap"
+                            aria-labelledby="demo-row-radio-buttons-group-label"
+                            value={value}
+                            onChange={(e) => {
+                              onChange(e.target.value);
+                              setValue("cashback_value", "");
+                            }}
+                          >
+                            <FormControlLabel
+                              value="Fixed"
+                              control={<Radio />}
+                              label={
+                                <Typography className="text-sm">
+                                  {t("FIXED")}
+                                </Typography>
+                              }
+                            />
+                            <FormControlLabel
+                              value="Percent"
+                              control={<Radio />}
+                              label={
+                                <Typography className="text-sm">
+                                  {t("INPERCENT")}
+                                </Typography>
+                              }
+                            />
+                          </RadioGroup>
+                        )}
+                      />
+                    </FormControl>
+                  </div>
+                </div>
+              )}
+
               {!isProductSearched && !product_id && (
                 <FormControlLabel
-                  control={<Checkbox value={isBarcode} onChange={(e) => setIsBarcode(e.target.checked)} />}
+                  control={
+                    <Checkbox
+                      value={isBarcode}
+                      onChange={(e) => setIsBarcode(e.target.checked)}
+                    />
+                  }
                   label={t("GENERATEBARCODE")}
                 />
               )}
 
               {!product_id && (
-                <FuseInformation
-                  content={t("GENERATEBARCODEMSG")}
-                />
+                <FuseInformation content={t("GENERATEBARCODEMSG")} />
               )}
             </div>
           )

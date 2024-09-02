@@ -30,6 +30,12 @@ const locale = {
     CANCEL: "रद्द करें",
     PLEASEWAIT: "कृपया प्रतीक्षा करें...",
     deletemsg: "क्या आप वाकई इसे हटाना चाहते हैं?",
+    addproduct: "उत्पाद जोड़ें",
+    addservice: "श्रेणी जोड़ें",
+    product: "उत्पाद",
+    service: "श्रेणी",
+    selecttype: "प्रकार चुनें",
+    PERUNITPRICE: "प्रति इकाई मूल्य",
     
     ...FormFieldTranslation.hi,
 }
