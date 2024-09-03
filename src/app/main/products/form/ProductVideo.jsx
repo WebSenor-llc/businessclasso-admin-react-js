@@ -65,7 +65,7 @@ const ProductVideo = ({ t, setValue, productVideos, setProductVideos }) => {
           className="flex-col productImageUpload flex items-center justify-center relative min-w-[170px] w-[170px] h-[150px] rounded-16 mx-12 overflow-hidden cursor-pointer shadow hover:shadow-lg"
         >
           <input
-            accept="video/*"
+            accept="video/mp4"
             className="hidden"
             id="button-file-2"
             type="file"
