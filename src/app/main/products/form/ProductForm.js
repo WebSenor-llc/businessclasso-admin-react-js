@@ -90,11 +90,21 @@ function ProductForm() {
           } else {
             setProductData(res?.data);
             const tempImgs = [];
+            const tempVids = [];
+
             res?.data?.images?.forEach((item) => {
-              tempImgs.push({ url: item?.image_src, primary_key: item?.id });
+              if (item?.type == "image") {
+                tempImgs.push({ url: item?.image_src, primary_key: item?.id });
+              }
+              if (item?.type == "video") {
+                tempVids.push({ url: item?.image_src, primary_key: item?.id });
+              }
             });
             setProductImages(tempImgs);
             setValue("productImages", tempImgs);
+
+            setProductVideos(tempVids);
+            setValue("productVideos", tempVids);
 
             setValue("type", res?.data?.type);
             setValue("unit_id", {
@@ -107,7 +117,6 @@ function ProductForm() {
               id: res?.data?.hsn_code || "",
               label: res?.data?.hsn_code || "",
             });
-            setValue("productImages", temp);
             setValue("category_id", {
               id: res?.data?.category?.id || "",
               label: res?.data?.category?.name || "",

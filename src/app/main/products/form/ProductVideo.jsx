@@ -33,7 +33,7 @@ const ProductVideo = ({ t, setValue, productVideos, setProductVideos }) => {
       try {
         const response = await apiService.deleteProductImage(item?.primary_key);
         if (response?.code == 200) {
-          const updated = productImages.filter(
+          const updated = productVideos.filter(
             (element, key) => index != key && element
           );
           setProductVideos(updated);
