@@ -32,10 +32,12 @@ import {
   calculateExclusivePrice,
   reverseCalculate,
 } from "src/utils/calculateGSTPrice";
+import ProductVideo from "./ProductVideo";
 
 const defaultValues = {
   product_id: "",
   productImages: [],
+  productVideos: [],
   name: { id: "", label: "" },
   unit_id: { id: "", label: "" },
   category_id: { id: "", label: "" },
@@ -56,6 +58,7 @@ function ProductForm() {
   const [productData, setProductData] = useState(null);
   const [noDataFound, setNoDataFound] = useState(false);
   const [productImages, setProductImages] = useState([]);
+  const [productVideos, setProductVideos] = useState([]);
   const [productsLoading, setProductsLoading] = useState(false);
   const [productOptionsLoad, setProductOptionsLoad] = useState(false);
   const [productOptions, setProductOptions] = useState([]);
@@ -86,16 +89,18 @@ function ProductForm() {
             setNoDataFound(true);
           } else {
             setProductData(res?.data);
-            const temp = [];
-            res?.data?.images?.map((item) => {
-              temp.push({ url: item?.image_src, primary_key: item?.id });
+            const tempImgs = [];
+            res?.data?.images?.forEach((item) => {
+              tempImgs.push({ url: item?.image_src, primary_key: item?.id });
             });
+            setProductImages(tempImgs);
+            setValue("productImages", tempImgs)
+
             setValue("type", res?.data?.type);
             setValue("unit_id", {
               id: res?.data?.unit?.id || "",
               label: res?.data?.unit?.name || "",
             });
-            setProductImages(temp);
 
             setValue("short_name", res?.data?.short_name || "");
             setValue("hsn_code", {
@@ -163,9 +168,16 @@ function ProductForm() {
     if (data?.barcode_no && !product_id) {
       _form.append("barcode_no", data?.barcode_no);
     }
-    productImages?.map((item, index) => {
+    
+    productImages?.forEach((item, index) => {
       if (!item?.primary_key) {
         _form.append(`image[${index}]`, item?.url);
+      }
+    });
+
+    productVideos?.forEach((item, index) => {
+      if (!item?.primary_key) {
+        _form.append(`video[${index}]`, item?.url);
       }
     });
 
@@ -362,6 +374,13 @@ function ProductForm() {
                 setValue={setValue}
                 productImages={productImages}
                 setProductImages={setProductImages}
+              />
+
+              <ProductVideo
+                t={t}
+                setValue={setValue}
+                productVideos={productVideos}
+                setProductVideos={setProductVideos}
               />
 
               <div className="mt-10 flex gap-10 items-center">
