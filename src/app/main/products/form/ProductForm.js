@@ -94,7 +94,7 @@ function ProductForm() {
               tempImgs.push({ url: item?.image_src, primary_key: item?.id });
             });
             setProductImages(tempImgs);
-            setValue("productImages", tempImgs)
+            setValue("productImages", tempImgs);
 
             setValue("type", res?.data?.type);
             setValue("unit_id", {
@@ -154,7 +154,9 @@ function ProductForm() {
     _form.append("store_id", user?.data?.selected_store?.id);
     _form.append("type", "Product");
     _form.append("status", "Active");
-    _form.append("is_barcode", data?.barcode_no || isBarcode ? 1 : 0);
+    if (data?.type == "Product") {
+      _form.append("is_barcode", data?.barcode_no || isBarcode ? 1 : 0);
+    }
     _form.append("category_id", data?.category_id?.id);
     _form.append("unit_id", data?.unit_id?.id);
     _form.append("hsn_code", data?.hsn_code?.id);
@@ -165,10 +167,10 @@ function ProductForm() {
     if (data?.master_product_id) {
       _form.append("master_product_id", data?.master_product_id);
     }
-    if (data?.barcode_no && !product_id) {
+    if (data?.barcode_no && !product_id && data?.type == "Product") {
       _form.append("barcode_no", data?.barcode_no);
     }
-    
+
     productImages?.forEach((item, index) => {
       if (!item?.primary_key) {
         _form.append(`image[${index}]`, item?.url);
@@ -407,58 +409,65 @@ function ProductForm() {
               </div>
 
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
-                {product_id && productData?.master_product?.barcode_no && (
-                  <Controller
-                    name="barcode_no"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        className="mx-4 mt-8 mb-16"
-                        label={t("BARCODENUMBER")}
-                        type="text"
-                        variant="outlined"
-                        InputProps={{
-                          readOnly: true,
-                        }}
-                      />
-                    )}
-                  />
-                )}
+                {product_id &&
+                  productData?.master_product?.barcode_no &&
+                  watch("type") == "Product" && (
+                    <Controller
+                      name="barcode_no"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          className="mx-4 mt-8 mb-16"
+                          label={t("BARCODENUMBER")}
+                          type="text"
+                          variant="outlined"
+                          InputProps={{
+                            readOnly: true,
+                          }}
+                        />
+                      )}
+                    />
+                  )}
 
-                {!product_id && (
-                  <Controller
-                    name="barcode_no"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        onChange={(e) => {
-                          field.onChange(e);
-                          handleSearchProduct(e.target.value, "barcode");
-                        }}
-                        className="mx-4 mt-8 mb-16"
-                        label={t("SEARCHPRODUCTBYBARCODE")}
-                        type="text"
-                        variant="outlined"
-                        autoFocus
-                        error={errors?.barcode_no || ""}
-                        helperText={errors?.barcode_no?.message || ""}
-                        InputProps={{
-                          endAdornment: (
-                            <React.Fragment>
-                              {productsLoading ? (
-                                <CircularProgress color="inherit" size={20} />
-                              ) : null}
-                            </React.Fragment>
-                          ),
-                        }}
+                {!product_id &&
+                  watch("type") ==
+                    "Product"(
+                      <Controller
+                        name="barcode_no"
+                        defaultValue=""
+                        control={control}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            onChange={(e) => {
+                              field.onChange(e);
+                              handleSearchProduct(e.target.value, "barcode");
+                            }}
+                            className="mx-4 mt-8 mb-16"
+                            label={t("SEARCHPRODUCTBYBARCODE")}
+                            type="text"
+                            variant="outlined"
+                            autoFocus
+                            error={errors?.barcode_no || ""}
+                            helperText={errors?.barcode_no?.message || ""}
+                            InputProps={{
+                              endAdornment: (
+                                <React.Fragment>
+                                  {productsLoading ? (
+                                    <CircularProgress
+                                      color="inherit"
+                                      size={20}
+                                    />
+                                  ) : null}
+                                </React.Fragment>
+                              ),
+                            }}
+                          />
+                        )}
                       />
                     )}
-                  />
-                )}
 
                 <Controller
                   name="name"
@@ -723,20 +732,24 @@ function ProductForm() {
                 </div>
               )}
 
-              {!isProductSearched && !product_id && (
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      value={isBarcode}
-                      onChange={(e) => setIsBarcode(e.target.checked)}
+              {watch("type") == "Product" && (
+                <React.Fragment>
+                  {!isProductSearched && !product_id && (
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          value={isBarcode}
+                          onChange={(e) => setIsBarcode(e.target.checked)}
+                        />
+                      }
+                      label={t("GENERATEBARCODE")}
                     />
-                  }
-                  label={t("GENERATEBARCODE")}
-                />
-              )}
+                  )}
 
-              {!product_id && (
-                <FuseInformation content={t("GENERATEBARCODEMSG")} />
+                  {!product_id && (
+                    <FuseInformation content={t("GENERATEBARCODEMSG")} />
+                  )}
+                </React.Fragment>
               )}
             </div>
           )
