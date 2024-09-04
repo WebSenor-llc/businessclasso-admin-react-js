@@ -107,6 +107,7 @@ const GlobalProductService = () => {
       const payload = new FormData();
       payload.append("id", modalData?.id);
       payload.append("status", "Approved");
+      payload.append("type", "product");
       payload.append("_method", "PUT");
       const response = await apiService.updateGlobalData(
         modalData?.id,
@@ -147,7 +148,7 @@ const GlobalProductService = () => {
             cols={cols}
             isCategories={true}
             onGetTableData={onGetTableData}
-            resource={"master-product"}
+            resource={"master-product?list_type=product"}
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={

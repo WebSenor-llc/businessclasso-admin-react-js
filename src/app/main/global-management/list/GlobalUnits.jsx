@@ -1,13 +1,32 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import ConfirmationModal from "src/app/common/common-action-modal/ConfirmationModal";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
+  {
+    id: "name",
+    align: "left",
+    disablePadding: false,
+    label: "Name",
+    sort: false,
+    showInFilter: false,
+  },
+  {
+    id: "status",
+    align: "left",
+    disablePadding: false,
+    label: "Status",
+    sort: false,
+    showInFilter: false,
+  },
   {
     id: "created_at",
     align: "left",
@@ -50,7 +69,31 @@ const GlobalUnits = () => {
     setShowModal(true);
   };
 
-  const changeStatus = () => {};
+  const changeStatus = async () => {
+    setloading(true);
+    try {
+      const payload = new FormData();
+      payload.append("id", modalData?.id);
+      payload.append("status", "Approved");
+      payload.append("type", "unit");
+      payload.append("_method", "PUT");
+      const response = await apiService.updateGlobalData(
+        modalData?.id,
+        payload
+      );
+      if (response?.code == 200) {
+        setRefreshTable(true);
+        setShowModal(false);
+        store.dispatch(
+          showMessage({ message: response?.message, variant: "success" })
+        );
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setloading(false);
+    }
+  };
 
   return (
     <React.Fragment>
@@ -73,7 +116,7 @@ const GlobalUnits = () => {
             cols={cols}
             isCategories={true}
             onGetTableData={onGetTableData}
-            resource={"master-product"}
+            resource={"master-product?list_type=unit"}
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             editRoleAction={
@@ -84,16 +127,6 @@ const GlobalUnits = () => {
                 onGetProps={(v) => clickOnAcceptReject(v, "accept")}
               >
                 {t("accept")}
-              </Button>
-            }
-            viewBankDetails={
-              <Button
-                size="small"
-                onGetProps={(v) => clickOnAcceptReject(v, "reject")}
-                style={{ background: "#134697" }}
-                className="text-white rounded-md"
-              >
-                {t("reject")}
               </Button>
             }
           />
