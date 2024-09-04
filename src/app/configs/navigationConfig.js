@@ -3,8 +3,8 @@ import i18next from "i18next";
 import AppConfig from "src/utils/appConfig";
 import en from "./navigation-i18n/en";
 import tr from "./navigation-i18n/tr";
-i18next.addResourceBundle('en', 'navigation', en);
-i18next.addResourceBundle('tr', 'navigation', tr);
+i18next.addResourceBundle("en", "navigation", en);
+i18next.addResourceBundle("tr", "navigation", tr);
 /* i18next.addResourceBundle('ar', 'navigation', ar); */
 
 const navigationConfig = [
@@ -18,15 +18,15 @@ const navigationConfig = [
     subtitle_translate: "DASHBOARDDETAILS",
     type: "group",
     permission: ["sidebar_dashboard"],
-    role: ['All'],
+    role: ["All"],
     icon: "heroicons-outline:home",
-    translate: 'DASHBOARDS',
+    translate: "DASHBOARDS",
     children: [
       {
         id: "dashboards.dashboard",
         title: "Dashboard",
         sub_title: "Dashboard",
-        translate: 'DASHBOARDS',
+        translate: "DASHBOARDS",
         type: "item",
         permission: ["sidebar_dashboard"],
         role: [localStorage.getItem(AppConfig.localRoleKey)],
@@ -132,7 +132,7 @@ const navigationConfig = [
             translate: "PARTNERS",
             url: "/apps/partner/list",
           },
-        ]
+        ],
       },
       {
         id: "users.customers",
@@ -163,8 +163,8 @@ const navigationConfig = [
             permission: ["sidebar_customers"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/customer/list",
-          }
-        ]
+          },
+        ],
       },
       {
         id: "users.all_stores",
@@ -217,7 +217,7 @@ const navigationConfig = [
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/cashback/list",
       },
-    ]
+    ],
   },
   {
     id: "divider-2",
@@ -257,7 +257,7 @@ const navigationConfig = [
         icon: "heroicons-outline:currency-bangladeshi",
         url: "/apps/commission/list",
       },
-    ]
+    ],
   },
   {
     id: "divider-2",
@@ -288,8 +288,7 @@ const navigationConfig = [
         role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "MANAGECOMMISSION",
         icon: "heroicons-outline:currency-rupee",
-        url: '/apps/manage-commission'
-
+        url: "/apps/manage-commission",
       },
       {
         id: "advertisement.earning",
@@ -330,7 +329,7 @@ const navigationConfig = [
             type: "item",
             permission: ["view_admin_advertisement"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
-            url: "/apps/advertisement/admin/list"
+            url: "/apps/advertisement/admin/list",
           },
           {
             id: "create-ad.vendor",
@@ -340,7 +339,7 @@ const navigationConfig = [
             type: "item",
             permission: ["view_partner_advertisement"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
-            url: "/apps/advertisement/partner/list"
+            url: "/apps/advertisement/partner/list",
           },
           {
             id: "create-ad.flash",
@@ -406,7 +405,7 @@ const navigationConfig = [
         translate: "WALLET",
         permission: ["sidebar_wallet_management"],
         role: [localStorage.getItem(AppConfig.localRoleKey)],
-        url: "/apps/wallet-history"
+        url: "/apps/wallet-history",
       },
       {
         id: "wallet.payout",
@@ -417,9 +416,9 @@ const navigationConfig = [
         translate: "PAYOUTREQUESTS",
         permission: ["sidebar_payout_requests"],
         role: [localStorage.getItem(AppConfig.localRoleKey)],
-        url: "/apps/payout-requests/list"
+        url: "/apps/payout-requests/list",
       },
-    ]
+    ],
   },
   {
     id: "accounts",
@@ -479,18 +478,8 @@ const navigationConfig = [
                 sub_title: "",
                 permission: ["accounting_products_read"],
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
-                translate: "PRODUCTS",
+                translate: "PRODUCTSSERVICE",
                 url: "/apps/products/list",
-              },
-              {
-                id: "accounts.services",
-                title: "Services",
-                type: "item",
-                sub_title: "",
-                permission: ["accounting_services_read"],
-                role: [localStorage.getItem(AppConfig.localRoleKey)],
-                translate: "SERVICES",
-                url: "/apps/services/list",
               },
               {
                 id: "products.out-of-stock",
@@ -512,17 +501,7 @@ const navigationConfig = [
                 translate: "PRODUCTSCATEGORY",
                 url: "/apps/product-category/list",
               },
-              // {
-              //   id: "accounts.service-category",
-              //   title: "Service Category",
-              //   type: "item",
-              //   sub_title: "",
-              //   permission: ["accounting_service_categories_read"],
-              //   role: [localStorage.getItem(AppConfig.localRoleKey)],
-              //   translate: "SERVICECATEGORY",
-              //   url: "/apps/service-category/list",
-              // },
-            ]
+            ],
           },
           {
             id: "accounts.supplier",
@@ -573,7 +552,7 @@ const navigationConfig = [
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
                 url: "/apps/purchase-return/list",
               },
-            ]
+            ],
           },
           {
             id: "accounts.sales",
@@ -631,10 +610,10 @@ const navigationConfig = [
                 sub_title: "",
                 permission: ["accounting_sell_return"],
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
-                translate: 'SELLRETURN',
+                translate: "SELLRETURN",
                 url: "/apps/sale-return/list",
               },
-            ]
+            ],
           },
           {
             id: "accounts.expenses",
@@ -726,7 +705,7 @@ const navigationConfig = [
                 translate: "PROFITANDLOSS",
                 url: "/apps/financial-statements/profit-and-loss",
               },
-            ]
+            ],
           },
           {
             id: "accounts.transactions",
@@ -762,7 +741,7 @@ const navigationConfig = [
             id: "acoounting.account-setting",
             title: "Accounting Settings",
             type: "collapse",
-            translate: 'ACCOUNTINGSETTINGS',
+            translate: "ACCOUNTINGSETTINGS",
             sub_title: "",
             permission: ["accounting_settings"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
@@ -787,11 +766,11 @@ const navigationConfig = [
                 permission: ["accounting_tax_read"],
                 role: [localStorage.getItem(AppConfig.localRoleKey)],
               },
-            ]
+            ],
           },
-        ]
-      }
-    ]
+        ],
+      },
+    ],
   },
   {
     id: "divider-4",
@@ -848,8 +827,8 @@ const navigationConfig = [
             permission: ["view_printing_requests"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
             url: "/apps/manage-printing/requests/list",
-          }
-        ]
+          },
+        ],
       },
       {
         id: "other_services.create_empty",
@@ -909,8 +888,7 @@ const navigationConfig = [
             type: "item",
             permission: ["sidebar_meta_categories"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
-            url: '/apps/meta-category/list'
-
+            url: "/apps/meta-category/list",
           },
           {
             id: "meta-category.admin",
@@ -920,9 +898,61 @@ const navigationConfig = [
             type: "item",
             permission: ["view_meta_category_suggestions"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
-            url: '/apps/meta-category/suggestions/list'
+            url: "/apps/meta-category/suggestions/list",
           },
-        ]
+        ],
+      },
+      {
+        id: "global-management.admin",
+        title: "Global Management",
+        icon: "heroicons-outline:global",
+        type: "collapse",
+        sub_title: "",
+        permission: ["All"],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        translate: "globalmanagement",
+        children: [
+          {
+            id: "global-management.product",
+            title: "Product / Service",
+            sub_title: "",
+            translate: "PRODUCTSSERVICE",
+            type: "item",
+            permission: ["sidebar_meta_categories"],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/global-management/productsservice/list",
+          },
+          {
+            id: "global-management.productservicecategory",
+            title: "Product / Service Category",
+            sub_title: "",
+            translate: "productservicecategory",
+            type: "item",
+            permission: ["sidebar_meta_categories"],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/global-management/productservicecategory/list",
+          },
+          {
+            id: "global-management.unit",
+            title: "Units",
+            sub_title: "",
+            translate: "unit",
+            type: "item",
+            permission: ["sidebar_meta_categories"],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/global-management/unit/list",
+          },
+          {
+            id: "global-management.hsn",
+            title: "HSN / SAC",
+            sub_title: "",
+            translate: "hsn",
+            type: "item",
+            permission: ["sidebar_meta_categories"],
+            role: [localStorage.getItem(AppConfig.localRoleKey)],
+            url: "/apps/global-management/hsn/list",
+          },
+        ],
       },
       {
         id: "app-settings.cashback",
