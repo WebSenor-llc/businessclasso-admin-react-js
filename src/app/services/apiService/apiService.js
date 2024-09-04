@@ -672,6 +672,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  updateGlobalData = (id, data) => {
+    return new Promise((resolve, reject) => {
+      http.post("master-product/" + id, data).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
   addVendor = (form) => {
     return new Promise((resolve, reject) => {
       http.post('vendor', form).then((response) => {

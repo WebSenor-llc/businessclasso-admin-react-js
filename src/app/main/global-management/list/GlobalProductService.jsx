@@ -1,11 +1,14 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import ConfirmationModal from "src/app/common/common-action-modal/ConfirmationModal";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
   {
@@ -98,7 +101,30 @@ const GlobalProductService = () => {
     setShowModal(true);
   };
 
-  const changeStatus = () => {};
+  const changeStatus = async () => {
+    setloading(true);
+    try {
+      const payload = new FormData();
+      payload.append("id", modalData?.id);
+      payload.append("status", "Approved");
+      payload.append("_method", "PUT");
+      const response = await apiService.updateGlobalData(
+        modalData?.id,
+        payload
+      );
+      if (response?.code == 200) {
+        setRefreshTable(true);
+        setShowModal(false);
+        store.dispatch(
+          showMessage({ message: response?.message, variant: "success" })
+        );
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setloading(false);
+    }
+  };
 
   return (
     <React.Fragment>
