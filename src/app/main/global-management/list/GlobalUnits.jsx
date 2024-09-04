@@ -106,9 +106,9 @@ const GlobalUnits = () => {
           show={showModal}
           setShow={setShowModal}
           onSubmit={changeStatus}
-          title={t("METACATEGORYSUGGESTIONS")}
+          title={`${t("global")} ${t("unit")} ${t("management")}`}
           message={
-            modalData?.type == "reject" ? t("rejectmsg") : t("acceptmsg")
+            modalData?.type == "reject" ? t("rejectmsg") : t("acceptunitmsg")
           }
         />
       )}

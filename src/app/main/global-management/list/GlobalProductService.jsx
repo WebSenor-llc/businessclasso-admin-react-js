@@ -9,6 +9,54 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 
 const cols = [
   {
+    id: "name",
+    align: "left",
+    disablePadding: false,
+    label: "Name",
+    sort: false,
+    showInFilter: false,
+  },
+  {
+    id: "category.name",
+    align: "left",
+    disablePadding: false,
+    label: "Category",
+    sort: false,
+    showInFilter: false,
+  },
+  {
+    id: "short_name",
+    align: "left",
+    disablePadding: false,
+    label: "Additional Info",
+    sort: false,
+    showInFilter: false,
+  },
+  {
+    id: "barcode_no",
+    align: "left",
+    disablePadding: false,
+    label: "Barcode No.",
+    sort: false,
+    showInFilter: false,
+  },
+  {
+    id: "hsn_code",
+    align: "left",
+    disablePadding: false,
+    label: "HSN / SAC code",
+    sort: false,
+    showInFilter: false,
+  },
+  {
+    id: "status",
+    align: "left",
+    disablePadding: false,
+    label: "Status",
+    sort: false,
+    showInFilter: false,
+  },
+  {
     id: "created_at",
     align: "left",
     disablePadding: false,
@@ -86,16 +134,6 @@ const GlobalProductService = () => {
                 {t("accept")}
               </Button>
             }
-            viewBankDetails={
-              <Button
-                size="small"
-                onGetProps={(v) => clickOnAcceptReject(v, "reject")}
-                style={{ background: "#134697" }}
-                className="text-white rounded-md"
-              >
-                {t("reject")}
-              </Button>
-            }
           />
         }
       />
@@ -106,9 +144,9 @@ const GlobalProductService = () => {
           show={showModal}
           setShow={setShowModal}
           onSubmit={changeStatus}
-          title={t("METACATEGORYSUGGESTIONS")}
+          title={`${t("global")} ${t("productservice")} ${t("management")}`}
           message={
-            modalData?.type == "reject" ? t("rejectmsg") : t("acceptmsg")
+            modalData?.type == "reject" ? t("rejectmsg") : t("acceptproductmsg")
           }
         />
       )}
