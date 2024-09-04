@@ -9,6 +9,8 @@ const locale = {
   VIEW: "View",
   accept: "Accept",
   reject: "Reject",
+  rejectmsg: "Are you sure, You want to reject this suggestion?",
+  acceptmsg: "Are you sure, You want to accept this suggestion?",
 };
 
 export default locale;

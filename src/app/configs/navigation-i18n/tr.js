@@ -42,7 +42,7 @@ const locale = {
   ASSIGNEDQRLIST: 'निर्धारित QR सूची',
   METACATEGORY: "मेटा श्रेणी",
   VIEWMETACATEGORY: 'मेटा श्रेणी देखें',
-  VIEWSUGGESTIONS: "सुझाव देखें",
+  VIEWSUGGESTIONS: "मेटा सुझाव देखें",
   MANAGECASHBACK: "कैशबैक प्रबंधित करें",
   MANAGECONFIG: "कॉन्फ़िग प्रबंधित करें",
   SIGNIN: "साइन इन करें",

@@ -42,7 +42,7 @@ const locale = {
   ASSIGNEDQRLIST: 'Assigned QR List',
   METACATEGORY: "Meta Category",
   VIEWMETACATEGORY: 'View Meta Category',
-  VIEWSUGGESTIONS: "View Suggestions",
+  VIEWSUGGESTIONS: "View Meta Suggestions",
   MANAGECASHBACK: "Manage Cashback",
   MANAGECONFIG: "Manage Config",
   SIGNIN: "Sign in",
