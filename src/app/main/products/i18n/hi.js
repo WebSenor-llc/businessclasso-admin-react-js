@@ -42,6 +42,7 @@ const locale = {
   PERUNITPRICE: "प्रति इकाई मूल्य",
   chooseimage: "चित्र चुनें",
   choosevideo: "वीडियो चुनें",
+  expirydate: "समाप्ति तिथि",
 
   ...FormFieldTranslation.hi,
 };

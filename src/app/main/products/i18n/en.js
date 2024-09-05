@@ -42,6 +42,7 @@ const locale = {
   PERUNITPRICE: "Per Unit Price",
   chooseimage: "Choose Image",
   choosevideo: "Choose Video",
+  expirydate: "Expiry Date",
 
   ...FormFieldTranslation.en,
 };

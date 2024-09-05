@@ -33,6 +33,10 @@ import {
   reverseCalculate,
 } from "src/utils/calculateGSTPrice";
 import ProductVideo from "./ProductVideo";
+import dayjs from "dayjs";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 const defaultValues = {
   product_id: "",
@@ -47,6 +51,7 @@ const defaultValues = {
   tax_type: "exclusive",
   cashback_value: "",
   cashback_type: "Fixed",
+  expiry_date: null,
 };
 
 function ProductForm() {
@@ -138,7 +143,9 @@ function ProductForm() {
               });
               setValue("cashback_value", res?.data?.cashback_value || "");
               setValue("cashback_type", res?.data?.cashback_type);
-
+              if (res?.data?.expiry_date) {
+                setValue("expiry_date", dayjs(res?.data?.expiry_date));
+              }
               calculateServicePrice();
             }
           }
@@ -198,6 +205,12 @@ function ProductForm() {
       _form.append("tax_value", data?.tax?.id);
       _form.append("cashback_value", data?.cashback_value);
       _form.append("cashback_type", data?.cashback_type);
+      if (data?.expiry_date) {
+        _form.append(
+          "expiry_date",
+          dayjs(data?.expiry_date).format("YYYY-MM-DD")
+        );
+      }
     }
 
     if (!product_id) {
@@ -234,64 +247,71 @@ function ProductForm() {
     if (debounceTime) {
       clearTimeout(debounceTime);
     }
-    if (type == "product" || searchedText?.length > 5) {
-      if (type == "barcode") {
-        setProductsLoading(true);
-      } else {
-        setProductOptionsLoad(true);
-      }
-      setDebounceTime(
-        setTimeout(() => {
-          apiService
-            .searchMasterProduct(
-              user?.data?.selected_store?.id,
-              searchedText,
-              "Product"
-            )
-            .then((res) => {
-              if (res?.code == 200) {
-                if (type == "barcode") {
-                  if (res?.data?.length > 0) {
-                    setIsProductSearched(true);
-                    handleSelectProduct(res?.data?.[0]);
+
+    if (searchedText?.length) {
+      if (type == "product" || searchedText?.length > 5) {
+        if (type == "barcode") {
+          setProductsLoading(true);
+        } else {
+          setProductOptionsLoad(true);
+        }
+        setDebounceTime(
+          setTimeout(() => {
+            apiService
+              .searchMasterProduct(
+                user?.data?.selected_store?.id,
+                searchedText,
+                "Product"
+              )
+              .then((res) => {
+                if (res?.code == 200) {
+                  if (type == "barcode") {
+                    if (res?.data?.length > 0) {
+                      setIsProductSearched(true);
+                      handleSelectProduct(res?.data?.[0]);
+                    } else {
+                      setValue("master_product_id", "");
+                      store.dispatch(
+                        showMessage({
+                          message: t("NOPRODUCTFOUND"),
+                          variant: "error",
+                        })
+                      );
+                    }
                   } else {
-                    setValue("master_product_id", "");
-                    store.dispatch(
-                      showMessage({
-                        message: t("NOPRODUCTFOUND"),
-                        variant: "error",
-                      })
-                    );
-                  }
-                } else {
-                  if (res?.data?.length > 0) {
-                    setIsProductSearched(true);
-                    const tempProducts = [];
-                    res?.data?.forEach((item) => {
-                      tempProducts.push({
-                        id: item?.id,
-                        label: item?.name,
-                        value: item,
+                    if (res?.data?.length > 0) {
+                      setIsProductSearched(true);
+                      const tempProducts = [];
+                      res?.data?.forEach((item) => {
+                        tempProducts.push({
+                          id: item?.id,
+                          label: item?.name,
+                          value: item,
+                        });
                       });
-                    });
-                    setProductOptions(tempProducts);
-                  } else {
-                    setValue("master_product_id", "");
-                    setValue("name", { id: "", label: searchedText });
-                    setProductOptions([]);
+                      setProductOptions(tempProducts);
+                    } else {
+                      setValue("master_product_id", "");
+                      setValue("name", { id: "", label: searchedText });
+                      setProductOptions([]);
+                    }
                   }
                 }
-              }
-            })
-            .catch((error) => console.log(error))
-            .finally(() => {
-              setProductsLoading(false);
-              setProductOptionsLoad(false);
-            });
-        }, 1500)
-      );
+              })
+              .catch((error) => console.log(error))
+              .finally(() => {
+                setProductsLoading(false);
+                setProductOptionsLoad(false);
+              });
+          }, 1500)
+        );
+      } else {
+        setIsProductSearched(false);
+      }
     } else {
-      setIsProductSearched(false);
+      setProductsLoading(false);
+      setProductOptionsLoad(false);
+      setProductOptions([]);
     }
   }
 
@@ -325,7 +345,7 @@ function ProductForm() {
   }
 
   function handleSelectProduct(product) {
-    setValue("name", { id: "", label: product?.name });
+    setValue("name", { id: "", label: product?.name || "" });
     setValue("short_name", product?.short_name || "");
     setValue("hsn_code", {
       id: product?.hsn_code || "",
@@ -490,8 +510,10 @@ function ProductForm() {
                       options={productOptions}
                       filterOptions={(option) => option}
                       onChange={(event, item) => {
-                        onChange(item);
-                        handleSelectProduct(item?.value);
+                        if (item) {
+                          onChange(item);
+                          handleSelectProduct(item?.value)
+                        };
                       }}
                       onInputChange={(event, newInputValue) => {
                         if (
@@ -501,9 +523,6 @@ function ProductForm() {
                           handleSearchProduct(newInputValue, "product");
                           setValue("name", { id: "", label: newInputValue });
                         }
-                        //  else {
-                        //   setValue("name", { id: "", label: "" })
-                        // }
                       }}
                       renderInput={(params) => (
                         <TextField
@@ -677,7 +696,7 @@ function ProductForm() {
                     </div>
                   </div>
 
-                  <div className="mx-4 mt-8 mb-16">
+                  <div className="mx-4 mt-8">
                     <Controller
                       name={"cashback_value"}
                       defaultValue=""
@@ -738,6 +757,27 @@ function ProductForm() {
                       />
                     </FormControl>
                   </div>
+
+                  <Controller
+                    name="expiry_date"
+                    defaultValue={null}
+                    control={control}
+                    render={({ field }) => (
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DemoContainer
+                          components={["DatePicker", "DatePicker"]}
+                        >
+                          <DatePicker
+                            {...field}
+                            className="w-full"
+                            format="DD-MM-YYYY"
+                            label={t("expirydate")}
+                            minDate={null || dayjs()}
+                          />
+                        </DemoContainer>
+                      </LocalizationProvider>
+                    )}
+                  />
                 </div>
               )}
 

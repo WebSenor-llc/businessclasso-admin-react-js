@@ -36,6 +36,14 @@ const cols = [
     showInFilter: false,
   },
   {
+    id: "type",
+    align: "left",
+    disablePadding: false,
+    label: "Type",
+    sort: false,
+    showInFilter: false,
+  },
+  {
     id: "barcode_no",
     align: "left",
     disablePadding: false,
