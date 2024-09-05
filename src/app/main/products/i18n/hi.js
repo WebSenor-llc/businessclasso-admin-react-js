@@ -43,6 +43,8 @@ const locale = {
   chooseimage: "चित्र चुनें",
   choosevideo: "वीडियो चुनें",
   expirydate: "समाप्ति तिथि",
+  hideonline: "ऑनलाइन छुपाएं",
+  choosecatelogue: "Catelogue चुनें",
 
   ...FormFieldTranslation.hi,
 };

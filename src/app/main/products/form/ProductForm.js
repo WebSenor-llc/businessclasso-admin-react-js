@@ -37,6 +37,7 @@ import dayjs from "dayjs";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import ProductCatelogue from "./ProductCatelogue";
 
 const defaultValues = {
   product_id: "",
@@ -52,6 +53,8 @@ const defaultValues = {
   cashback_value: "",
   cashback_type: "Fixed",
   expiry_date: null,
+  catalog: null,
+  is_online: false,
 };
 
 function ProductForm() {
@@ -72,6 +75,7 @@ function ProductForm() {
   const [hsnCodeOptions, setHsnCodeOptions] = useState([]);
   const [hsnCodeLoading, setHsnCodeLoading] = useState(false);
   const [isBarcode, setIsBarcode] = useState(false);
+  const [catelogue, setCatelogue] = useState(null);
   const {
     handleSubmit,
     control,
@@ -96,6 +100,7 @@ function ProductForm() {
             setProductData(res?.data);
             const tempImgs = [];
             const tempVids = [];
+            let catlg = null;
 
             res?.data?.images?.forEach((item) => {
               if (item?.type == "image") {
@@ -104,9 +109,16 @@ function ProductForm() {
               if (item?.type == "video") {
                 tempVids.push({ url: item?.image_src, primary_key: item?.id });
               }
+              if (item?.type == "catalog") {
+                catlg = { id: item?.id, url: item?.image_src };
+              }
             });
             setProductImages(tempImgs);
             setValue("productImages", tempImgs);
+            if (catlg) {
+              setValue("catelog", catlg);
+              setCatelogue(catlg);
+            }
 
             setProductVideos(tempVids);
             setValue("productVideos", tempVids);
@@ -133,6 +145,8 @@ function ProductForm() {
             if (res?.data?.master_product?.barcode_no) {
               setValue("barcode_no", res?.data?.master_product?.barcode_no);
             }
+
+            setValue("is_online", res?.data?.is_online == 0 ? true : false);
 
             if (res?.data?.type == "Service") {
               setValue("price", res?.data?.price || "");
@@ -168,7 +182,6 @@ function ProductForm() {
     setLoading(true);
     const _form = new FormData();
     _form.append("store_id", user?.data?.selected_store?.id);
-    _form.append("type", "Product");
     _form.append("status", "Active");
     if (data?.type == "Product") {
       _form.append("is_barcode", data?.barcode_no || isBarcode ? 1 : 0);
@@ -179,6 +192,11 @@ function ProductForm() {
     _form.append("name", data?.name?.label);
     _form.append("short_name", data?.short_name || "");
     _form.append("type", data?.type);
+    _form.append("is_online", data?.is_online ? 0 : 1);
+
+    if (catelogue && !catelogue?.id) {
+      _form.append("catalog", data?.catalog);
+    }
 
     if (data?.master_product_id) {
       _form.append("master_product_id", data?.master_product_id);
@@ -414,27 +432,57 @@ function ProductForm() {
                 setProductVideos={setProductVideos}
               />
 
-              <div className="mt-10 flex gap-10 items-center">
-                <div className="font-medium">{t("selecttype")} : </div>
-                <FormControl>
-                  <RadioGroup
-                    row
-                    value={watch("type")}
-                    defaultValue="Product"
-                    onChange={(ev) => setValue("type", ev.target.value)}
-                  >
-                    <FormControlLabel
-                      value="Product"
-                      label={t("product")}
-                      control={<Radio />}
-                    />
-                    <FormControlLabel
-                      value="Service"
-                      label={t("service")}
-                      control={<Radio />}
-                    />
-                  </RadioGroup>
-                </FormControl>
+              <ProductCatelogue
+                t={t}
+                setValue={setValue}
+                catelogue={catelogue}
+                setCatelogue={setCatelogue}
+              />
+
+              <div className="mt-10 flex gap-5">
+                <div className="flex gap-10 items-center">
+                  <div className="font-medium text-lg">
+                    {t("selecttype")} :{" "}
+                  </div>
+                  <FormControl>
+                    <RadioGroup
+                      row
+                      value={watch("type")}
+                      defaultValue="Product"
+                      onChange={(ev) => setValue("type", ev.target.value)}
+                    >
+                      <FormControlLabel
+                        value="Product"
+                        label={t("product")}
+                        control={<Radio />}
+                      />
+                      <FormControlLabel
+                        value="Service"
+                        label={t("service")}
+                        control={<Radio />}
+                      />
+                    </RadioGroup>
+                  </FormControl>
+                </div>
+
+                <div>
+                  <Controller
+                    name="is_online"
+                    defaultValue=""
+                    control={control}
+                    render={({ field: { onChange, value } }) => (
+                      <FormControlLabel
+                        label={t("hideonline")}
+                        control={
+                          <Checkbox
+                            checked={value}
+                            onChange={(ev) => onChange(ev.target.checked)}
+                          />
+                        }
+                      />
+                    )}
+                  />
+                </div>
               </div>
 
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
@@ -512,8 +560,8 @@ function ProductForm() {
                       onChange={(event, item) => {
                         if (item) {
                           onChange(item);
-                          handleSelectProduct(item?.value)
-                        };
+                          handleSelectProduct(item?.value);
+                        }
                       }}
                       onInputChange={(event, newInputValue) => {
                         if (

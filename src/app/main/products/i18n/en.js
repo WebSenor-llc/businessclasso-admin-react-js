@@ -20,7 +20,7 @@ const locale = {
   imagesofproduct: "images of product",
   videosofproduct: "videos of product",
   REMOVE: "Remove",
-  ADD: "Add more",
+  ADD: "Add",
   DONE: "Done",
   CANCEL: "Cancel",
   PRODUCTSCATEGORY: "Products Category",
@@ -43,6 +43,8 @@ const locale = {
   chooseimage: "Choose Image",
   choosevideo: "Choose Video",
   expirydate: "Expiry Date",
+  hideonline: "Hide Online",
+  choosecatelogue: "Choose Catelogue",
 
   ...FormFieldTranslation.en,
 };
