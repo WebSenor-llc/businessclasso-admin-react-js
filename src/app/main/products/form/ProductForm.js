@@ -13,6 +13,7 @@ import {
   RadioGroup,
   Radio,
   Typography,
+  Button,
 } from "@mui/material";
 import apiService from "src/app/services/apiService/apiService";
 import { useNavigate } from "react-router-dom";
@@ -37,7 +38,8 @@ import dayjs from "dayjs";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import ProductCatelogue from "./ProductCatelogue";
+import ProductCatelogue from "./ProductCatelogue"
+import CreateHSNCode from "./CreateHSNCode";;
 
 const defaultValues = {
   product_id: "",
@@ -75,6 +77,13 @@ function ProductForm() {
   const [hsnCodeOptions, setHsnCodeOptions] = useState([]);
   const [hsnCodeLoading, setHsnCodeLoading] = useState(false);
   const [isBarcode, setIsBarcode] = useState(false);
+  const [units, setUnits] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [isRefresh, setIsRefresh] = useState(false);
+  const [unitSuggestion, setUnitSuggestion] = useState(true);
+  const [unitCreating, setUnitCreating] = useState(false);
+  const [categorySuggestion, setCategorySuggestion] = useState("");
+  const [showHsnModal, setShowHsnModal] = useState(false);
   const [catelogue, setCatelogue] = useState(null);
   const {
     handleSubmit,
@@ -171,12 +180,100 @@ function ProductForm() {
       .finally(() => setLoading(false));
   };
 
+  const getUnits = async () => {
+    try {
+      const response = await apiService.getUnitsStoreId();
+      if (response?.code == 200) {
+        const temp =
+          response?.data?.map((el) => ({
+            id: el?.id,
+            label: el?.name,
+          })) || [];
+        setUnits(temp);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getCategories = async () => {
+    try {
+      const response = await apiService.getCategoriesStoreId();
+      if (response?.code == 200) {
+        const temp =
+          response?.data?.map((el) => ({
+            id: el?.id,
+            label: el?.name,
+          })) || [];
+        setCategories(temp);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleCreateUnit = async () => {
+    setUnitCreating(true);
+    try {
+      const payload = new FormData();
+      payload.append(`unit[0][name]`, unitSuggestion);
+      payload.append("store_id", user?.data?.selected_store?.id);
+      const response = await apiService.createUnits(payload);
+      if (response?.data?.code == 200) {
+        setIsRefresh(true);
+        setUnitSuggestion("");
+        setValue("unit_id", {
+          id: response?.data?.data?.id,
+          label: unitSuggestion,
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setUnitCreating(false);
+    }
+  };
+
+  const handleCreateCategory = async () => {
+    setUnitCreating(true);
+    try {
+      const payload = new FormData();
+      payload.append(`category[0][name]`, categorySuggestion);
+      payload.append(`category[0][type]`, "Product");
+      payload.append(`category[0][store_id]`, user?.data?.selected_store?.id);
+      const response = await apiService.createProductCategory(payload);
+      if (response?.code == 200) {
+        setIsRefresh(true);
+        setCategorySuggestion("");
+        setValue("category_id", {
+          id: response?.data?.id,
+          label: categorySuggestion,
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setUnitCreating(false);
+    }
+  };
+
   useEffect(() => {
     if (product_id) {
       getProductDetail();
       setValue("product_id", product_id);
     }
+
+    getUnits();
+    getCategories();
   }, []);
+
+  useEffect(() => {
+    if (isRefresh) {
+      getUnits();
+      getCategories();
+      setIsRefresh(false);
+    }
+  }, [isRefresh]);
 
   const onSubmit = (data) => {
     setLoading(true);
@@ -588,25 +685,40 @@ function ProductForm() {
                 <div className="mx-4 mt-8 mb-16">
                   <Controller
                     name="category_id"
-                    defaultValue={""}
+                    defaultValue=""
                     control={control}
                     render={({ field: { onChange, value } }) => (
-                      <DropdownPagination
-                        label={t("CATEGORY")}
-                        onChange={(event, newValue) => {
-                          onChange(newValue);
-                        }}
+                      <Autocomplete
+                        disablePortal
                         value={value}
-                        resource="category"
-                        productCategory
-                        errors={errors?.category_id?.id?.message || ""}
-                        helperText={errors?.category_id?.id?.message || ""}
+                        options={categories}
+                        inputValue={categorySuggestion}
+                        onChange={(ev, val) => onChange(val)}
+                        onInputChange={(ev, value) =>
+                          setCategorySuggestion(value)
+                        }
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label={t("CATEGORY")}
+                            errors={errors?.category_id?.id?.message || ""}
+                            helperText={errors?.category_id?.id?.message || ""}
+                          />
+                        )}
+                        noOptionsText={
+                          <Button
+                            size="small"
+                            color="secondary"
+                            disabled={unitCreating}
+                            onClick={() =>
+                              categorySuggestion ? handleCreateCategory() : ""
+                            }
+                          >
+                            {unitCreating ? "Please wait" : "Create"}
+                          </Button>
+                        }
                       />
                     )}
-                  />
-                  <FuseCreateButton
-                    title={"Create Category"}
-                    url={"/apps/product-category/form"}
                   />
                 </div>
 
@@ -630,25 +742,38 @@ function ProductForm() {
                 <div className="mx-4 mt-8 mb-16">
                   <Controller
                     name="unit_id"
-                    defaultValue={""}
+                    defaultValue=""
                     control={control}
                     render={({ field: { onChange, value } }) => (
-                      <DropdownPagination
-                        label={t("UNIT")}
-                        onChange={(event, newValue) => {
-                          onChange(newValue);
-                        }}
+                      <Autocomplete
+                        disablePortal
+                        options={units}
                         value={value}
-                        resource="unit"
-                        errors={errors?.unit_id?.id?.message || ""}
-                        helperText={errors?.unit_id?.id?.message || ""}
+                        inputValue={unitSuggestion}
+                        onChange={(ev, val) => onChange(val)}
+                        onInputChange={(ev, value) => setUnitSuggestion(value)}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label={t("UNIT")}
+                            errors={errors?.unit_id?.id?.message || ""}
+                            helperText={errors?.unit_id?.id?.message || ""}
+                          />
+                        )}
+                        noOptionsText={
+                          <Button
+                            size="small"
+                            color="secondary"
+                            disabled={unitCreating}
+                            onClick={() =>
+                              unitSuggestion ? handleCreateUnit() : ""
+                            }
+                          >
+                            {unitCreating ? "Please wait" : "Create"}
+                          </Button>
+                        }
                       />
                     )}
-                  />
-
-                  <FuseCreateButton
-                    title={t("CREATEUNIT")}
-                    url={"/apps/units/form"}
                   />
                 </div>
 
@@ -682,6 +807,15 @@ function ProductForm() {
                           }
                         />
                       )}
+                      noOptionsText={
+                        <Button
+                          size="small"
+                          color="secondary"
+                          onClick={() => setShowHsnModal(true)}
+                        >
+                          Create
+                        </Button>
+                      }
                     />
                   )}
                 />
@@ -852,6 +986,15 @@ function ProductForm() {
           )
         }
       />
+
+      {showHsnModal && (
+        <CreateHSNCode
+          show={showHsnModal}
+          setShow={setShowHsnModal}
+          setValue={setValue}
+          type={watch("type")}
+        />
+      )}
     </form>
   );
 }
