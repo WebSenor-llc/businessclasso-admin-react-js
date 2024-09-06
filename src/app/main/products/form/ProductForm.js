@@ -28,7 +28,6 @@ import FuseInformation from "src/app/common/information/FuseInformation";
 import ProductImages from "./ProductImages";
 import { useTranslation } from "react-i18next";
 import { ProductSchema } from "../../schema";
-import AppConfig from "src/utils/appConfig";
 import {
   calculateExclusivePrice,
   reverseCalculate,
@@ -39,7 +38,7 @@ import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import ProductCatelogue from "./ProductCatelogue"
-import CreateHSNCode from "./CreateHSNCode";;
+import CreateHSNCode from "../CreateHSNCode"
 
 const defaultValues = {
   product_id: "",

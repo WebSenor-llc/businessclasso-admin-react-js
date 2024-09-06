@@ -672,6 +672,51 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  createCMS = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("cms", data).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
+  getCMSById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("cms/" + id).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
+  updateCMS = (id, data) => {
+    return new Promise((resolve, reject) => {
+      http.post("cms/" + id, data).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
   updateGlobalData = (id, data) => {
     return new Promise((resolve, reject) => {
       http.post("master-product/" + id, data).then((response) => {

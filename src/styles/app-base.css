@@ -308,3 +308,11 @@ input:-webkit-autofill:active {
     background-color:  #134697 !important;
     color: white !important;
 }
+
+.ck-editor__editable {
+    height: 300px;
+}
+
+.ck-powered-by {
+    display: none;
+}

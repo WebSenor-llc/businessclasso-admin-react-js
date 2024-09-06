@@ -985,7 +985,7 @@ const navigationConfig = [
         role: [localStorage.getItem(AppConfig.localRoleKey)],
         translate: "CMS",
         icon: "heroicons-outline:cog",
-        url: "/apps/cms",
+        url: "/apps/cms/list",
       },
       {
         id: "feedback",
