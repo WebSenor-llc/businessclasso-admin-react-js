@@ -15,6 +15,7 @@ import CustomerConfig from "../customers/customerConfig";
 import FeedbackConfig from "../feedback/feedbackConfig";
 import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
 import GlobalManagementConfig from "../global-management/globalManagementConfig";
+import HelpVideosConfig from "../help-videos/helpVideosConfig";
 import IncomeManagementConfig from "../income-management/incomeManagementConfig";
 import LiabilityManagementConfig from "../liability-management/liabilityManagementConfig";
 import ManageCashbackConfig from "../manage-cashback/manageCashbackConfig";
@@ -60,6 +61,7 @@ import PaymentConfig from "./payment/PaymentConfig";
 import SavingsConfig from "./savings/SavingsConfig";
 
 const appsConfigs = [
+  HelpVideosConfig,
   GlobalManagementConfig,
   PayoutRequestsConfig,
   FeedbackConfig,

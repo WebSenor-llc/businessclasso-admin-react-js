@@ -998,6 +998,17 @@ const navigationConfig = [
         icon: "heroicons-outline:meta-category",
         url: "/apps/view-feedback/list",
       },
+      {
+        id: "helpvideos",
+        title: "Help Videos",
+        type: "item",
+        sub_title: "",
+        permission: ["sidebar_feedback"],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        translate: "helpvideos",
+        icon: "heroicons-outline:videos",
+        url: "/apps/help-videos/list",
+      },
     ],
   },
   {

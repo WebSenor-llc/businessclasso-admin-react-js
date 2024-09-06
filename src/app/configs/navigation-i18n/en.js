@@ -101,6 +101,7 @@ const locale = {
   productservicecategory: "Product / Service Category",
   unit: "Unit",
   hsn: "HSN / SAC",
+  helpvideos: "Help Videos",
 };
 
 export default locale;

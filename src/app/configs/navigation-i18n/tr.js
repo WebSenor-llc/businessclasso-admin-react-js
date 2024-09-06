@@ -101,6 +101,7 @@ const locale = {
   productservicecategory: "उत्पाद / सेवा श्रेणी",
   unit: "इकाई",
   hsn: "HSN / SAC",
+  helpvideos: "सहायता वीडियो",
 };
 
 export default locale;
