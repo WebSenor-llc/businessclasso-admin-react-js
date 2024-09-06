@@ -702,6 +702,36 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
+  getHelpVideoById = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get("help-videos/" + id).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+  
+  updateHelpVideoById = (id, data) => {
+    return new Promise((resolve, reject) => {
+      http.post("help-videos/" + id, data).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  }
+
   getCMSById = (id) => {
     return new Promise((resolve, reject) => {
       http.get("cms/" + id).then((response) => {

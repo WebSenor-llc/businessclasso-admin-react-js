@@ -61,7 +61,9 @@ const CMSForm = () => {
   };
 
   useEffect(() => {
-    getCMSDetails();
+    if (id) {
+      getCMSDetails()
+    };
   }, []);
 
   const onSubmit = async (data) => {

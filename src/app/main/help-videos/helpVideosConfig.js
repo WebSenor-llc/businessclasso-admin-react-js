@@ -26,6 +26,11 @@ const HelpVideosConfig = {
       path: "/apps/help-videos/form",
       element: <HelpVideosForm />,
     },
+    {
+      permission: "",
+      path: "/apps/help-videos/form/:id",
+      element: <HelpVideosForm />,
+    },
   ],
 };
 

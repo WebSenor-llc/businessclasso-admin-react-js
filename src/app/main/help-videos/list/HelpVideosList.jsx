@@ -66,7 +66,9 @@ const HelpVideosList = () => {
     setTableData(childData);
   };
 
-  const pageEditProps = (rowData) => {};
+  const pageEditProps = (rowData) => {
+    navigate(`/apps/help-videos/form/${rowData?.id}`)
+  };
 
   return (
     <FusePageCarded

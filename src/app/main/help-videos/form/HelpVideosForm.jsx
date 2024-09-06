@@ -2,10 +2,10 @@ import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Autocomplete, TextField } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
 import {
   defaultValues,
@@ -16,8 +16,10 @@ import {
 import apiService from "src/app/services/apiService/apiService";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
+import formattedTitle from "src/utils/formattedTitle";
 
 const HelpVideosForm = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
   const { t } = useTranslation("help-videos");
   const [loading, setloading] = useState(false);
@@ -32,16 +34,53 @@ const HelpVideosForm = () => {
     resolver: yupResolver(schema),
   });
 
+  const getHelpVideosDetails = async () => {
+    setloading(true);
+    try {
+      const response = await apiService.getHelpVideosById(id);
+      if (response?.code == 200) {
+        const data = response?.data;
+        setValue("module_name", {
+          id: data?.module_name,
+          label: formattedTitle(data?.module_name),
+        });
+        setValue("description", data?.description);
+        setValue("status", { id: data?.status, label: data?.status });
+        setValue("video_link", data?.video_link);
+      }
+      console.log(response);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setloading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (id) {
+      getHelpVideosDetails();
+    }
+  }, []);
+
   const onSubmit = async (data) => {
     setloading(true);
     try {
       const payload = new FormData();
+      if (id) {
+        payload.append("_method", "PUT");
+      }
       payload.append("status", data?.status?.id);
       payload.append("description", data?.description);
       payload.append("video_link", data?.video_link);
       payload.append("module_name", data?.module_name?.id);
 
-      const response = await apiService.createHelpVideos(payload);
+      let response = null;
+      if (id) {
+        response = await apiService.updateHelpVideos(id, payload);
+      } else {
+        response = await apiService.createHelpVideos(payload);
+      }
+
       if (response?.code == 200) {
         navigate(-1);
         store.dispatch(
