@@ -1,67 +1,94 @@
-import { Typography, TextField, Box, InputAdornment } from "@mui/material"
-import { Controller } from "react-hook-form"
+import { Typography, TextField, Box, InputAdornment } from "@mui/material";
+import { Controller } from "react-hook-form";
 
-function Summary({ t, watch, user, errors, control, setValue, setSelectedPayment, clearErrors }) {
-    return (
-        <div className="mt-10 w-full">
-            <div className="flex justify-end">
-                <Box className="p-[30px] w-[50%] rounded-md bg-[aliceblue]">
-                    <div className="flex items-center justify-between gap-10">
-                        <Typography className="font-semibold">
-                            {t("TOTALAMOUNT")}
-                        </Typography>
-                        <Typography className="font-medium">
-                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("sale_total")))?.toFixed(2)}
-                        </Typography>
-                    </div>
-                    <div className="flex items-center justify-between gap-10 mt-10">
-                        <Typography className="font-semibold">
-                            {t("RECEIVEDAMOUNT")} (editable)
-                        </Typography>
-                        <Controller
-                            name="payable_amount"
-                            defaultValue=""
-                            control={control}
-                            render={({ field }) => (
-                                <TextField
-                                    {...field}
-                                    type="number"
-                                    label=""
-                                    variant="standard"
-                                    onChange={(e) => {
-                                        field.onChange(e)
-                                        if (!e.target.value || e.target.value == 0) {
-                                            setValue("payment_method", "Credit")
-                                            setSelectedPayment("Credit")
-                                        } else {
-                                            setValue("payment_method", "Cash")
-                                            setSelectedPayment("Cash")
-                                            clearErrors("due_date")
-                                        }
-                                    }}
-                                    InputProps={{
-                                        startAdornment: <InputAdornment position="start">
-                                            {user?.data?.selected_store?.currency_data?.symbol}
-                                        </InputAdornment>,
-                                    }}
-                                    error={errors?.payable_amount?.message || ""}
-                                    helperText={errors?.payable_amount?.message || ""}
-                                />
-                            )}
-                        />
-                    </div>
-                    <div className="flex items-center justify-between gap-10 mt-10">
-                        <Typography className="font-semibold">
-                            {t("DUEAMOUNT")}
-                        </Typography>
-                        <Typography className="font-medium text-green-400">
-                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(watch("sale_total")) - parseFloat(watch("payable_amount") || 0))?.toFixed(2)}
-                        </Typography>
-                    </div>
-                </Box>
-            </div>
-        </div>
-    )
+function Summary({
+  t,
+  watch,
+  user,
+  errors,
+  control,
+  setValue,
+  setSelectedPayment,
+  selectedPayment,
+  clearErrors,
+}) {
+  const currency = user?.data?.selected_store?.currency_data?.symbol;
+
+  return (
+    <div className="mt-10 w-full">
+      <div className="flex justify-end">
+        <Box className="p-[30px] w-[50%] rounded-md bg-[aliceblue]">
+          <div className="flex items-center justify-between gap-10">
+            <Typography className="font-semibold">
+              {t("TOTALAMOUNT")}
+            </Typography>
+            <Typography className="font-medium">
+              {user?.data?.selected_store?.currency_data?.symbol}{" "}
+              {parseFloat(watch("sale_total"))?.toFixed(2)}
+            </Typography>
+          </div>
+          <div className="flex items-center justify-between gap-10 mt-10">
+            <Typography className="font-semibold">
+              {t("RECEIVEDAMOUNT")} (editable)
+            </Typography>
+            {selectedPayment == "Online" ? (
+              <Typography className="font-semibold"> {currency} 0</Typography>
+            ) : (
+              <Controller
+                name="payable_amount"
+                defaultValue=""
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    {...field}
+                    type="number"
+                    label=""
+                    variant="standard"
+                    onChange={(e) => {
+                      field.onChange(e);
+                      if (!e.target.value || e.target.value == 0) {
+                        setValue("payment_method", "Credit");
+                        setSelectedPayment("Credit");
+                      } else {
+                        setValue("payment_method", "Cash");
+                        setSelectedPayment("Cash");
+                        clearErrors("due_date");
+                      }
+                    }}
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          {currency}
+                        </InputAdornment>
+                      ),
+                    }}
+                    error={errors?.payable_amount?.message || ""}
+                    helperText={errors?.payable_amount?.message || ""}
+                  />
+                )}
+              />
+            )}
+          </div>
+          <div className="flex items-center justify-between gap-10 mt-10">
+            <Typography className="font-semibold">{t("DUEAMOUNT")}</Typography>
+            {selectedPayment == "Online" ? (
+              <Typography className="font-medium text-green-400">
+                {currency} {parseFloat(watch("sale_total"))?.toFixed(2)}
+              </Typography>
+            ) : (
+              <Typography className="font-medium text-green-400">
+                {currency}{" "}
+                {(
+                  parseFloat(watch("sale_total")) -
+                  parseFloat(watch("payable_amount") || 0)
+                )?.toFixed(2)}
+              </Typography>
+            )}
+          </div>
+        </Box>
+      </div>
+    </div>
+  );
 }
 
-export default Summary
+export default Summary;

@@ -110,6 +110,7 @@ function SearchProducts({
       unit: { id: "", label: "" },
       tax_type: "inclusive",
       cashback_type: "Fixed",
+      isUnitRequired: true,
     },
     resolver: yupResolver(schema),
   });
@@ -394,8 +395,8 @@ function SearchProducts({
         reset();
       }
     } else {
-      const taxAmnt = Number(data?.price) * Number(data?.tax || 0) / 100
-      const total = taxAmnt + Number(data?.price)
+      const taxAmnt = (Number(data?.price) * Number(data?.tax || 0)) / 100;
+      const total = taxAmnt + Number(data?.price);
 
       setValue("qty", 1);
       setValue("tax", data?.tax);
@@ -767,7 +768,7 @@ function SearchProducts({
                   }
                   freeSolo
                   resource="unit"
-                  errors={Boolean(errors?.unit)}
+                  errors={Boolean(errors?.unit?.label?.message)}
                   helperText={errors?.unit?.label?.message}
                 />
               )}
