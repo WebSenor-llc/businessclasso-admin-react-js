@@ -93,7 +93,7 @@ function ProductCategoryList() {
           action={"/apps/product-category/form"}
           navigateBack={() => navigate(-1)}
           checkPermission={checkPermission}
-          visibleButton={permission}
+          // visibleButton={permission}
           permission={'accounting_product_category_create'}
           download={true}
           downloadData={tableData?.data?.data}

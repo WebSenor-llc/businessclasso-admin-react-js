@@ -37,7 +37,7 @@ const HelpVideosForm = () => {
   const getHelpVideosDetails = async () => {
     setloading(true);
     try {
-      const response = await apiService.getHelpVideosById(id);
+      const response = await apiService.getHelpVideoById(id);
       if (response?.code == 200) {
         const data = response?.data;
         setValue("module_name", {
@@ -48,7 +48,6 @@ const HelpVideosForm = () => {
         setValue("status", { id: data?.status, label: data?.status });
         setValue("video_link", data?.video_link);
       }
-      console.log(response);
     } catch (err) {
       console.log(err);
     } finally {
@@ -76,7 +75,7 @@ const HelpVideosForm = () => {
 
       let response = null;
       if (id) {
-        response = await apiService.updateHelpVideos(id, payload);
+        response = await apiService.updateHelpVideoById(id, payload);
       } else {
         response = await apiService.createHelpVideos(payload);
       }
