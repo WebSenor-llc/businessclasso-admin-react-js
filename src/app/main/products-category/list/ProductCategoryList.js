@@ -34,15 +34,15 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "action",
-    align: "left",
-    disablePadding: false,
-    label: "Action",
-    sort: false,
-    isAction: true,
-    showInFilter: false,
-  },
+  // {
+  //   id: "action",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Action",
+  //   sort: false,
+  //   isAction: true,
+  //   showInFilter: false,
+  // },
 ];
 
 function ProductCategoryList() {
