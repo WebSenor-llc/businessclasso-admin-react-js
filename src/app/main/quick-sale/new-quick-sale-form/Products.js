@@ -421,7 +421,9 @@ function Products({
                   {isTaxRequired && (
                     <td className="border" align="center">
                       <Typography className="capitalize">
-                        {product?.tax_type}
+                        {product?.tax_type == "exclusive"
+                          ? t("EXCLUSIVE")
+                          : t("INCLUSIVE")}
                       </Typography>
                     </td>
                   )}

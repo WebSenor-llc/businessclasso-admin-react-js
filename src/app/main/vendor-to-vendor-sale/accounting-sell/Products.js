@@ -419,7 +419,7 @@ function Products({
                       product?.purchase_item?.map((el, key) => {
                         return (
                           <Typography key={el?.id} className="text-sm">
-                           {key + 1}. ₹{" "}
+                            {key + 1}. ₹{" "}
                             {parseFloat(el?.per_product_price || 0).toFixed(2)}{" "}
                             with {el?.qty} qty
                           </Typography>
@@ -454,7 +454,9 @@ function Products({
                     <React.Fragment>
                       <td className="border" align="center">
                         <Typography className="capitalize">
-                          {product?.tax_type}
+                          {product?.tax_type == "exclusive"
+                            ? t("EXCLUSIVE")
+                            : t("INCLUSIVE")}
                         </Typography>
                       </td>
                       <td className="border" align="center">
