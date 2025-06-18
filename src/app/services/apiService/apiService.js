@@ -2934,6 +2934,22 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
+
+    createHSNCode = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("/create-hsn-code", data).then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
   getStoresProducts = (query) => {
     return new Promise((resolve, reject) => {
       http.get('products' + query).then(response => {
@@ -3158,6 +3174,41 @@ class ApiService extends FuseUtils.EventEmitter {
         }
       })
     })
+  }
+
+
+    getCategoriesStoreId = () => {
+    return new Promise((resolve, reject) => {
+      http.get("/category?type=Product").then(response => {
+        if (response.code == 200) {
+          resolve(response.data)
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          )
+          reject(response)
+        }
+      })
+    })
+  }
+
+  getUnitsStoreId = () => {
+    return new Promise((resolve, reject) => {
+      http.get("/unit" ).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
   }
 
   createQuickSale = (form) => {
