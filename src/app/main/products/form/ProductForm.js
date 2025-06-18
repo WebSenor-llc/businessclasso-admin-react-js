@@ -56,6 +56,7 @@ const defaultValues = {
   expiry_date: null,
   catalog: null,
   is_online: false,
+  type: "Product",
 };
 
 function ProductForm() {
@@ -87,6 +88,7 @@ function ProductForm() {
   const {
     handleSubmit,
     control,
+    watch,
     setValue,
     getValues,
     formState: { errors },
@@ -95,6 +97,11 @@ function ProductForm() {
     defaultValues,
     resolver: yupResolver(ProductSchema),
   });
+
+
+  console.log(categories, "categories")
+
+
 
   const getProductDetail = () => {
     setLoading(true);
@@ -200,7 +207,7 @@ function ProductForm() {
       const response = await apiService.getCategoriesStoreId();
       if (response?.code == 200) {
         const temp =
-          response?.data?.map((el) => ({
+          response?.data?.data?.map((el) => ({
             id: el?.id,
             label: el?.name,
           })) || [];
@@ -234,6 +241,7 @@ function ProductForm() {
   };
 
   const handleCreateCategory = async () => {
+
     setUnitCreating(true);
     try {
       const payload = new FormData();
@@ -458,6 +466,9 @@ function ProductForm() {
     );
   }
 
+
+
+
   function handleSelectProduct(product) {
     setValue("name", { id: "", label: product?.name || "" });
     setValue("short_name", product?.short_name || "");
@@ -581,10 +592,10 @@ function ProductForm() {
                 </div>
               </div>
 
-              <div className="grid gap-10 lg:grid-cols-3 mt-10">
+          <div className="grid gap-10 lg:grid-cols-3 mt-10">
                 {product_id &&
                   productData?.master_product?.barcode_no &&
-                  watch("type") == "Product" && (
+                  (watch("type") === "Product") && (
                     <Controller
                       name="barcode_no"
                       defaultValue=""
@@ -604,43 +615,44 @@ function ProductForm() {
                     />
                   )}
 
+
                 {!product_id &&
-                  watch("type") ==
-                    "Product"(
-                      <Controller
-                        name="barcode_no"
-                        defaultValue=""
-                        control={control}
-                        render={({ field }) => (
-                          <TextField
-                            {...field}
-                            onChange={(e) => {
-                              field.onChange(e);
-                              handleSearchProduct(e.target.value, "barcode");
-                            }}
-                            className="mx-4 mt-8 mb-16"
-                            label={t("SEARCHPRODUCTBYBARCODE")}
-                            type="text"
-                            variant="outlined"
-                            autoFocus
-                            error={errors?.barcode_no || ""}
-                            helperText={errors?.barcode_no?.message || ""}
-                            InputProps={{
-                              endAdornment: (
-                                <React.Fragment>
-                                  {productsLoading ? (
-                                    <CircularProgress
-                                      color="inherit"
-                                      size={20}
-                                    />
-                                  ) : null}
-                                </React.Fragment>
-                              ),
-                            }}
-                          />
-                        )}
-                      />
-                    )}
+                 ( watch("type") ===
+                  "Product") &&(
+                    <Controller
+                      name="barcode_no"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          onChange={(e) => {
+                            field.onChange(e);
+                            handleSearchProduct(e.target.value, "barcode");
+                          }}
+                          className="mx-4 mt-8 mb-16"
+                          label={t("SEARCHPRODUCTBYBARCODE")}
+                          type="text"
+                          variant="outlined"
+                          autoFocus
+                          error={errors?.barcode_no || ""}
+                          helperText={errors?.barcode_no?.message || ""}
+                          InputProps={{
+                            endAdornment: (
+                              <React.Fragment>
+                                {productsLoading ? (
+                                  <CircularProgress
+                                    color="inherit"
+                                    size={20}
+                                  />
+                                ) : null}
+                              </React.Fragment>
+                            ),
+                          }}
+                        />
+                      )}
+                    />
+                  )}
 
                 <Controller
                   name="name"
@@ -710,7 +722,7 @@ function ProductForm() {
                             color="secondary"
                             disabled={unitCreating}
                             onClick={() =>
-                              categorySuggestion ? handleCreateCategory() : ""
+                              categorySuggestion ? handleCreateCategory() :  ""
                             }
                           >
                             {unitCreating ? "Please wait" : "Create"}
