@@ -99,7 +99,6 @@ function ProductForm() {
   });
 
 
-  console.log(categories, "categories")
 
 
 

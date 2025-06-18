@@ -201,7 +201,7 @@ function ProductList() {
               isCheckbox={false}
               cols={cols}
               onGetTableData={onGetTableData}
-              resource={`products?item_type=Product&store_id=${user?.data?.selected_store?.id}`}
+              resource={`products`}
               advanceSearch={searchedValue}
               isRefresh={refreshTable}
               resetRefresh={setRefreshTable}
