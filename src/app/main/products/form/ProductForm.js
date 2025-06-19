@@ -164,6 +164,10 @@ function ProductForm() {
 
             setValue("is_online", res?.data?.is_online == 0 ? true : false);
 
+            if (isGlobal) {
+              setValue("status", res?.data?.status);
+            }
+
             if (res?.data?.type == "Service") {
               setValue("price", res?.data?.price || "");
               setValue("tax_type", "exclusive");
@@ -336,8 +340,12 @@ function ProductForm() {
     }
 
     if (!product_id) {
+      if (isGlobal) {
+        _form.append("status", "Approved");
+      }
+
       apiService
-        .createProduct(_form)
+        .createProduct(_form, isGlobal)
         .then((res) => {
           if (res?.code === 200) {
             store.dispatch(
@@ -350,10 +358,12 @@ function ProductForm() {
         .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT");
+
       if (isGlobal) {
         _form.append("update_type", "product_update");
-        _form.append("status", "Approved");
+        _form.append("status", data?.status?.id);
       }
+
       apiService
         .updateProduct(productData?.id, _form, isGlobal)
         .then((res) => {
@@ -835,6 +845,35 @@ function ProductForm() {
                     />
                   )}
                 />
+
+                {isGlobal && product_id && (
+                  <Controller
+                    name="status"
+                    control={control}
+                    render={({ field: { onChange, value } }) => (
+                      <Autocomplete
+                        disablePortal
+                        value={value}
+                        options={[
+                          { id: "Approved", label: "Approved" },
+                          { id: "Unapproved", label: "Unapproved" },
+                        ]}
+                        onChange={(event, item) => {
+                          onChange(item);
+                        }}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            className="mx-4 mt-8 mb-16"
+                            label={"Status"}
+                            error={errors?.name?.label || ""}
+                            helperText={errors?.status?.message || ""}
+                          />
+                        )}
+                      />
+                    )}
+                  />
+                )}
               </div>
 
               {watch("type") == "Service" && (

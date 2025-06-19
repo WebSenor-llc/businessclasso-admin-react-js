@@ -154,7 +154,9 @@ const GlobalProductService = () => {
         }}
         header={
           <CommonListHeader
+            visibleButton={true}
             navigateBack={() => navigate(-1)}
+            action={"/apps/product/form#isGlobal"}
             title={`${t("global")} ${t("productservice")} ${t("management")}`}
           />
         }

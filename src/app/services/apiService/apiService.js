@@ -1405,9 +1405,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  createProduct = (form) => {
+  createProduct = (form, isGlobal) => {
     return new Promise((resolve, reject) => {
-      http.post("products", form).then((response) => {
+      http.post(isGlobal ? "master-product" : "products", form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
