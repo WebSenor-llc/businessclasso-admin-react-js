@@ -165,7 +165,7 @@ function ProductForm() {
             setValue("is_online", res?.data?.is_online == 0 ? true : false);
 
             if (isGlobal) {
-              setValue("status", res?.data?.status);
+              setValue("status",{id:  res?.data?.status, label:  res?.data?.status});
             }
 
             if (res?.data?.type == "Service") {
