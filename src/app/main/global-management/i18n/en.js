@@ -11,6 +11,9 @@ const locale = {
     "Are you sure, You want to approve this product / service category?",
   acceptunitmsg: "Are you sure, You want to approve this unit?",
   accepthsnmsg: "Are you sure, You want to approve this HSN / SAC?",
+  approved: "Approved",
+  unapproved: "Unapproved",
+  edit: "Edit"
 };
 
 export default locale;

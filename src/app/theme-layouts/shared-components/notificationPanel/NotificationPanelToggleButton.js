@@ -13,7 +13,7 @@ function NotificationPanelToggleButton(props) {
 
   useEffect(() => {
     const handleStorageChange = () => {
-      setNotificationCount((prev) => prev - 1)
+      setNotificationCount((prev) => prev > 0 ? prev - 1 : 0)
     };
 
     window.addEventListener("localStorageUpdated", handleStorageChange)

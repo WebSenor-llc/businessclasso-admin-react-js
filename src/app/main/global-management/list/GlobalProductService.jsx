@@ -1,5 +1,5 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Button } from "@mui/material";
+import { Button, Tab, Tabs } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
@@ -95,6 +95,11 @@ const GlobalProductService = () => {
   const [showModal, setShowModal] = useState(false);
   const [modalData, setModalData] = useState(null);
   const [refreshTable, setRefreshTable] = useState(false);
+  const [tabValue, setTabValue] = useState(0);
+
+  function handleChangeTab(event, value) {
+    setTabValue(value);
+  }
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -115,7 +120,7 @@ const GlobalProductService = () => {
       const payload = new FormData();
       payload.append("id", modalData?.id);
       payload.append("status", "Approved");
-      payload.append("type", "product");
+      payload.append("type", "Product");
       payload.append("_method", "PUT");
       const response = await apiService.updateGlobalData(
         modalData?.id,
@@ -135,6 +140,10 @@ const GlobalProductService = () => {
     }
   };
 
+  const handleEdit = (rowData) => {
+    navigate(`/apps/product/form/${rowData?.id}#isGlobal`);
+  };
+
   return (
     <React.Fragment>
       <FusePageCarded
@@ -150,26 +159,57 @@ const GlobalProductService = () => {
           />
         }
         content={
-          <ListTable
-            propsFilter={true}
-            isCheckbox={false}
-            cols={cols}
-            isCategories={true}
-            onGetTableData={onGetTableData}
-            resource={"master-product?list_type=product"}
-            isRefresh={refreshTable}
-            resetRefresh={setRefreshTable}
-            editRoleAction={
-              <Button
-                size="small"
-                color="secondary"
-                variant="contained"
-                onGetProps={(v) => clickOnAcceptReject(v, "accept")}
-              >
-                {t("accept")}
-              </Button>
-            }
-          />
+          <>
+            <Tabs
+              value={tabValue}
+              onChange={handleChangeTab}
+              indicatorColor="secondary"
+              textColor="secondary"
+              variant="scrollable"
+              scrollButtons="auto"
+              classes={{ root: "w-full h-64 border-b-1" }}
+            >
+              <Tab className="h-64" label={t("approved")} />
+              <Tab className="h-64" label={t("unapproved")} />
+            </Tabs>
+
+            <ListTable
+              propsFilter={true}
+              isCheckbox={false}
+              cols={cols}
+              isCategories={true}
+              onGetTableData={onGetTableData}
+              resource={`master-product?list_type=product&status=${
+                tabValue === 0 ? "Approved" : "Unapproved"
+              }`}
+              isRefresh={refreshTable}
+              resetRefresh={setRefreshTable}
+              deleteRowDataAction={
+                tabValue === 0 ? (
+                  <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
+                    onGetProps={handleEdit}
+                  >
+                    {t("edit")}
+                  </Button>
+                ) : null
+              }
+              editRoleAction={
+                tabValue === 1 ? (
+                  <Button
+                    size="small"
+                    color="success"
+                    variant="contained"
+                    onGetProps={(v) => clickOnAcceptReject(v, "accept")}
+                  >
+                    {t("accept")}
+                  </Button>
+                ) : null
+              }
+            />
+          </>
         }
       />
 

@@ -16,7 +16,7 @@ import {
   Button,
 } from "@mui/material";
 import apiService from "src/app/services/apiService/apiService";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -37,8 +37,8 @@ import dayjs from "dayjs";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import ProductCatelogue from "./ProductCatelogue"
-import CreateHSNCode from "../CreateHSNCode"
+import ProductCatelogue from "./ProductCatelogue";
+import CreateHSNCode from "../CreateHSNCode";
 
 const defaultValues = {
   product_id: "",
@@ -61,6 +61,7 @@ const defaultValues = {
 
 function ProductForm() {
   const { t } = useTranslation("manage-products");
+  const { hash } = useLocation();
   const navigate = useNavigate();
   const { user } = store.getState();
   const { product_id } = useParams();
@@ -85,6 +86,8 @@ function ProductForm() {
   const [categorySuggestion, setCategorySuggestion] = useState("");
   const [showHsnModal, setShowHsnModal] = useState(false);
   const [catelogue, setCatelogue] = useState(null);
+  const isGlobal = hash?.includes("#isGlobal");
+
   const {
     handleSubmit,
     control,
@@ -94,18 +97,17 @@ function ProductForm() {
     formState: { errors },
   } = useForm({
     mode: "onChange",
-    defaultValues,
+    defaultValues: {
+      ...defaultValues,
+      isGlobal,
+    },
     resolver: yupResolver(ProductSchema),
   });
-
-
-
-
 
   const getProductDetail = () => {
     setLoading(true);
     apiService
-      .getProductById(product_id)
+      .getProductById(product_id, isGlobal)
       .then((res) => {
         if (res?.code == 200) {
           if (!res?.data) {
@@ -240,7 +242,6 @@ function ProductForm() {
   };
 
   const handleCreateCategory = async () => {
-
     setUnitCreating(true);
     try {
       const payload = new FormData();
@@ -349,8 +350,12 @@ function ProductForm() {
         .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT");
+      if (isGlobal) {
+        _form.append("update_type", "product_update");
+        _form.append("status", "Approved");
+      }
       apiService
-        .updateProduct(productData?.id, _form)
+        .updateProduct(productData?.id, _form, isGlobal)
         .then((res) => {
           if (res?.code === 200) {
             store.dispatch(
@@ -465,9 +470,6 @@ function ProductForm() {
     );
   }
 
-
-
-
   function handleSelectProduct(product) {
     setValue("name", { id: "", label: product?.name || "" });
     setValue("short_name", product?.short_name || "");
@@ -523,78 +525,84 @@ function ProductForm() {
             <FuseLoading />
           ) : (
             <div className="p-16 sm:p-24 min-h-[80vh]">
-              <ProductImages
-                t={t}
-                errors={errors}
-                setValue={setValue}
-                productImages={productImages}
-                setProductImages={setProductImages}
-              />
-
-              <ProductVideo
-                t={t}
-                setValue={setValue}
-                productVideos={productVideos}
-                setProductVideos={setProductVideos}
-              />
-
-              <ProductCatelogue
-                t={t}
-                setValue={setValue}
-                catelogue={catelogue}
-                setCatelogue={setCatelogue}
-              />
-
-              <div className="mt-10 flex gap-5">
-                <div className="flex gap-10 items-center">
-                  <div className="font-medium text-lg">
-                    {t("selecttype")} :{" "}
-                  </div>
-                  <FormControl>
-                    <RadioGroup
-                      row
-                      value={watch("type")}
-                      defaultValue="Product"
-                      onChange={(ev) => setValue("type", ev.target.value)}
-                    >
-                      <FormControlLabel
-                        value="Product"
-                        label={t("product")}
-                        control={<Radio />}
-                      />
-                      <FormControlLabel
-                        value="Service"
-                        label={t("service")}
-                        control={<Radio />}
-                      />
-                    </RadioGroup>
-                  </FormControl>
-                </div>
-
-                <div>
-                  <Controller
-                    name="is_online"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                      <FormControlLabel
-                        label={t("hideonline")}
-                        control={
-                          <Checkbox
-                            checked={value}
-                            onChange={(ev) => onChange(ev.target.checked)}
-                          />
-                        }
-                      />
-                    )}
+              {!isGlobal && (
+                <>
+                  <ProductImages
+                    t={t}
+                    errors={errors}
+                    setValue={setValue}
+                    productImages={productImages}
+                    setProductImages={setProductImages}
                   />
-                </div>
-              </div>
 
-          <div className="grid gap-10 lg:grid-cols-3 mt-10">
+                  <ProductVideo
+                    t={t}
+                    setValue={setValue}
+                    productVideos={productVideos}
+                    setProductVideos={setProductVideos}
+                  />
+
+                  <ProductCatelogue
+                    t={t}
+                    setValue={setValue}
+                    catelogue={catelogue}
+                    setCatelogue={setCatelogue}
+                  />
+                </>
+              )}
+
+              {!isGlobal && (
+                <div className="mt-10 flex gap-5">
+                  <div className="flex gap-10 items-center">
+                    <div className="font-medium text-lg">
+                      {t("selecttype")} :{" "}
+                    </div>
+                    <FormControl>
+                      <RadioGroup
+                        row
+                        value={watch("type")}
+                        defaultValue="Product"
+                        onChange={(ev) => setValue("type", ev.target.value)}
+                      >
+                        <FormControlLabel
+                          value="Product"
+                          label={t("product")}
+                          control={<Radio />}
+                        />
+                        <FormControlLabel
+                          value="Service"
+                          label={t("service")}
+                          control={<Radio />}
+                        />
+                      </RadioGroup>
+                    </FormControl>
+                  </div>
+
+                  <div>
+                    <Controller
+                      name="is_online"
+                      defaultValue=""
+                      control={control}
+                      render={({ field: { onChange, value } }) => (
+                        <FormControlLabel
+                          label={t("hideonline")}
+                          control={
+                            <Checkbox
+                              checked={value}
+                              onChange={(ev) => onChange(ev.target.checked)}
+                            />
+                          }
+                        />
+                      )}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="grid gap-10 lg:grid-cols-3 mt-10">
                 {product_id &&
                   productData?.master_product?.barcode_no &&
-                  (watch("type") === "Product") && (
+                  watch("type") === "Product" && (
                     <Controller
                       name="barcode_no"
                       defaultValue=""
@@ -614,44 +622,38 @@ function ProductForm() {
                     />
                   )}
 
-
-                {!product_id &&
-                 ( watch("type") ===
-                  "Product") &&(
-                    <Controller
-                      name="barcode_no"
-                      defaultValue=""
-                      control={control}
-                      render={({ field }) => (
-                        <TextField
-                          {...field}
-                          onChange={(e) => {
-                            field.onChange(e);
-                            handleSearchProduct(e.target.value, "barcode");
-                          }}
-                          className="mx-4 mt-8 mb-16"
-                          label={t("SEARCHPRODUCTBYBARCODE")}
-                          type="text"
-                          variant="outlined"
-                          autoFocus
-                          error={errors?.barcode_no || ""}
-                          helperText={errors?.barcode_no?.message || ""}
-                          InputProps={{
-                            endAdornment: (
-                              <React.Fragment>
-                                {productsLoading ? (
-                                  <CircularProgress
-                                    color="inherit"
-                                    size={20}
-                                  />
-                                ) : null}
-                              </React.Fragment>
-                            ),
-                          }}
-                        />
-                      )}
-                    />
-                  )}
+                {!product_id && watch("type") === "Product" && (
+                  <Controller
+                    name="barcode_no"
+                    defaultValue=""
+                    control={control}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        onChange={(e) => {
+                          field.onChange(e);
+                          handleSearchProduct(e.target.value, "barcode");
+                        }}
+                        className="mx-4 mt-8 mb-16"
+                        label={t("SEARCHPRODUCTBYBARCODE")}
+                        type="text"
+                        variant="outlined"
+                        autoFocus
+                        error={errors?.barcode_no || ""}
+                        helperText={errors?.barcode_no?.message || ""}
+                        InputProps={{
+                          endAdornment: (
+                            <React.Fragment>
+                              {productsLoading ? (
+                                <CircularProgress color="inherit" size={20} />
+                              ) : null}
+                            </React.Fragment>
+                          ),
+                        }}
+                      />
+                    )}
+                  />
+                )}
 
                 <Controller
                   name="name"
@@ -721,7 +723,7 @@ function ProductForm() {
                             color="secondary"
                             disabled={unitCreating}
                             onClick={() =>
-                              categorySuggestion ? handleCreateCategory() :  ""
+                              categorySuggestion ? handleCreateCategory() : ""
                             }
                           >
                             {unitCreating ? "Please wait" : "Create"}
@@ -749,43 +751,47 @@ function ProductForm() {
                   )}
                 />
 
-                <div className="mx-4 mt-8 mb-16">
-                  <Controller
-                    name="unit_id"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                      <Autocomplete
-                        disablePortal
-                        options={units}
-                        value={value}
-                        inputValue={unitSuggestion}
-                        onChange={(ev, val) => onChange(val)}
-                        onInputChange={(ev, value) => setUnitSuggestion(value)}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            label={t("UNIT")}
-                            errors={errors?.unit_id?.id?.message || ""}
-                            helperText={errors?.unit_id?.id?.message || ""}
-                          />
-                        )}
-                        noOptionsText={
-                          <Button
-                            size="small"
-                            color="secondary"
-                            disabled={unitCreating}
-                            onClick={() =>
-                              unitSuggestion ? handleCreateUnit() : ""
-                            }
-                          >
-                            {unitCreating ? "Please wait" : "Create"}
-                          </Button>
-                        }
-                      />
-                    )}
-                  />
-                </div>
+                {!isGlobal && (
+                  <div className="mx-4 mt-8 mb-16">
+                    <Controller
+                      name="unit_id"
+                      defaultValue=""
+                      control={control}
+                      render={({ field: { onChange, value } }) => (
+                        <Autocomplete
+                          disablePortal
+                          options={units}
+                          value={value}
+                          inputValue={unitSuggestion}
+                          onChange={(ev, val) => onChange(val)}
+                          onInputChange={(ev, value) =>
+                            setUnitSuggestion(value)
+                          }
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label={t("UNIT")}
+                              errors={errors?.unit_id?.id?.message || ""}
+                              helperText={errors?.unit_id?.id?.message || ""}
+                            />
+                          )}
+                          noOptionsText={
+                            <Button
+                              size="small"
+                              color="secondary"
+                              disabled={unitCreating}
+                              onClick={() =>
+                                unitSuggestion ? handleCreateUnit() : ""
+                              }
+                            >
+                              {unitCreating ? "Please wait" : "Create"}
+                            </Button>
+                          }
+                        />
+                      )}
+                    />
+                  </div>
+                )}
 
                 <Controller
                   name="hsn_code"

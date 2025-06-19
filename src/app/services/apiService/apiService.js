@@ -1388,9 +1388,9 @@ class ApiService extends FuseUtils.EventEmitter {
     })
   }
 
-  getProductById = (id) => {
+  getProductById = (id, isGlobal) => {
     return new Promise((resolve, reject) => {
-      http.get("products/" + id).then((response) => {
+      http.get(isGlobal ? `master-product/${id}` : `products/${id}`).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);
@@ -1437,9 +1437,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   }
 
-  updateProduct = (id, form) => {
+  updateProduct = (id, form, isGlobal) => {
     return new Promise((resolve, reject) => {
-      http.post("products/" + id, form).then((response) => {
+      http.post(isGlobal ? `master-product/${id}` : `products/${id}`, form).then((response) => {
         if (response) {
           if (response.code === 200) {
             resolve(response.data);

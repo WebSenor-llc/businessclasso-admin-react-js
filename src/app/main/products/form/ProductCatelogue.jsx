@@ -38,8 +38,6 @@ const ProductCatelogue = ({ t, setValue, catelogue, setCatelogue }) => {
     }
   };
 
-  console.log(catelogue);
-
   return (
     <div className="mt-20">
       {catelogue ? (

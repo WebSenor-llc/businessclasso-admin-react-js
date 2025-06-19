@@ -81,6 +81,7 @@ function Role() {
           propsFilter={true}
           cols={cols}
           isCheckbox={false}
+          hideFilters
           onGetTableData={onGetTableData}
           resource={"role"}
           editRoleAction={
