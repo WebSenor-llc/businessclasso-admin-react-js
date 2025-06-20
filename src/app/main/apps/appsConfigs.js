@@ -52,6 +52,7 @@ import VendorConfig from "../vendors/vendorConfigs";
 import ViewInvoiceConfig from "../view-invoice/viewInvoiceConfig";
 import WalletConfig from "../wallet/walletConfig";
 import ActiveUserConfig from "./active-users/ActiveUserConfig";
+import AdminDevicesConfig from "./admin-devices/adminDevicesConfig";
 import CashbackConfig from "./cashback/CashbackConfig";
 import ChatAppConfig from "./chat/ChatAppConfig";
 import CMSConfig from "./cms/CmsConfig";
@@ -121,7 +122,8 @@ const appsConfigs = [
   ActiveUserConfig,
   CMSConfig,
   SignOutConfig,
-  WalletConfig
+  WalletConfig,
+  AdminDevicesConfig
 ];
 
 export default appsConfigs;

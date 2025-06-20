@@ -7,6 +7,8 @@ i18next.addResourceBundle("en", "navigation", en);
 i18next.addResourceBundle("tr", "navigation", tr);
 /* i18next.addResourceBundle('ar', 'navigation', ar); */
 
+const role = localStorage.getItem(AppConfig.localRoleKey)
+
 const navigationConfig = [
   {
     id: "dashboards",
@@ -859,6 +861,33 @@ const navigationConfig = [
     type: "divider",
   },
   {
+    id: "my-chats",
+    title: "My Chats",
+    sub_title: "",
+    type: "group",
+    permission: ["All"],
+    role: [localStorage.getItem(AppConfig.localRoleKey)],
+    icon: "heroicons-outline:chat",
+    translate: "MYCHATS",
+    children: [
+      {
+        id: "my-chats.chats",
+        title: "My Chats",
+        sub_title: "",
+        type: "item",
+        permission: ["sidebar_my_chats"],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        translate: "MYCHATS",
+        icon: "heroicons-outline:chat",
+        url: "/apps/chat",
+      },
+    ],
+  },
+  {
+    id: "divider-6",
+    type: "divider",
+  },
+  {
     id: "app-settings",
     title: "App Settings",
     subtitle: "Manage App Settings",
@@ -1009,38 +1038,18 @@ const navigationConfig = [
         icon: "heroicons-outline:videos",
         url: "/apps/help-videos/list",
       },
-    ],
-  },
-  {
-    id: "divider-5",
-    type: "divider",
-  },
-  {
-    id: "my-chats",
-    title: "My Chats",
-    sub_title: "",
-    type: "group",
-    permission: ["All"],
-    role: [localStorage.getItem(AppConfig.localRoleKey)],
-    icon: "heroicons-outline:chat",
-    translate: "MYCHATS",
-    children: [
       {
-        id: "my-chats.chats",
-        title: "My Chats",
-        sub_title: "",
+        id: "admindevices",
+        title: "Admin Device",
         type: "item",
-        permission: ["sidebar_my_chats"],
-        role: [localStorage.getItem(AppConfig.localRoleKey)],
-        translate: "MYCHATS",
-        icon: "heroicons-outline:chat",
-        url: "/apps/chat",
+        sub_title: "",
+        permission: ["All"],
+        role: ["super-admin"],
+        translate: "admin_devices",
+        icon: "heroicons-outline:cog",
+        url: "/apps/admin-devices/list",
       },
     ],
-  },
-  {
-    id: "divider-6",
-    type: "divider",
   },
 ];
 

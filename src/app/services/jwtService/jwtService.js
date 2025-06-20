@@ -4,7 +4,7 @@ import jwtDecode from "jwt-decode";
 import jwtServiceConfig from "./jwtServiceConfig";
 import http from "src/utils/http";
 import AppConfig from "src/utils/appConfig";
-import { setPermissionsData } from "src/app/auth/store/permissionSlice"
+import { setPermissionsData } from "src/app/auth/store/permissionSlice";
 // import store from "app/store";
 
 /* eslint-disable camelcase */
@@ -84,14 +84,19 @@ class JwtService extends FuseUtils.EventEmitter {
     });
   };
 
-  signInWithEmailAndPassword = (username, email, password) => {
+  signInWithEmailAndPassword = (username, email, password, device_code) => {
     this.setInterseptorRequest();
     return new Promise((resolve, reject) => {
+      const isSuperAdmin = location.pathname.includes("super-admin");
+
       let formData = new FormData();
       formData.append("username", username);
       formData.append("email", email);
       formData.append("password", password);
-      formData.append("login_type", location.pathname.includes('super-admin') ?"super-admin":'admin')
+      if (isSuperAdmin) {
+        formData.append("device_code", device_code);
+      }
+      formData.append("login_type", isSuperAdmin ? "super-admin" : "admin");
       http.post("login", formData).then((response) => {
         if (response.data?.status === 200) {
           // this.setSession(response.data.token);
@@ -129,6 +134,7 @@ class JwtService extends FuseUtils.EventEmitter {
         ) {
           reject(response?.data);
         } else {
+          reject(response)
           // store.dispatch(
           //   showMessage({ message: response.message, variant: "error" })
           // );
@@ -157,11 +163,11 @@ class JwtService extends FuseUtils.EventEmitter {
                 email: response.data.user.email,
                 id: response.data.user.id,
                 mobile: response.data?.user?.mobile ?? "",
-                selected_store: response.data?.user?.selected_store
+                selected_store: response.data?.user?.selected_store,
               },
               theme_setting: response.data?.user?.theme_setting,
               wallet_balance: response?.data.user?.wallet_balance,
-              permissions: response?.data?.user?.role?.permissions
+              permissions: response?.data?.user?.role?.permissions,
             };
             localStorage.setItem(
               AppConfig.localRoleKey,
@@ -222,7 +228,7 @@ class JwtService extends FuseUtils.EventEmitter {
   logout = () => {
     this.setSession(null);
     this.emit("onLogout", "Logged out");
-    localStorage.clear()
+    localStorage.clear();
   };
 
   isAuthTokenValid = (access_token) => {
