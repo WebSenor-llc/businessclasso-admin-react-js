@@ -3151,6 +3151,16 @@ function ListTable(props) {
                                           (item) => item?.item_type == "Service"
                                         );
 
+                                        if (
+                                          props?.isAdminDeviceList &&
+                                          col?.id === "approved"
+                                        ) {
+                                          value =
+                                            n?.[col?.id] === 1
+                                              ? "Approved"
+                                              : "Unapproved";
+                                        }
+
                                         return (
                                           <React.Fragment key={key}>
                                             {col.showInTable && (
@@ -3331,7 +3341,7 @@ function ListTable(props) {
                                                       component="th"
                                                       scope="row"
                                                     >
-                                                      <div className="flex items-center gap-10 w-max">
+                                                      <div className="flex items-center justify-start gap-10 w-max">
                                                         {props.editAction && (
                                                           <slot
                                                             onClick={() =>
@@ -3386,8 +3396,11 @@ function ListTable(props) {
                                                           </React.Fragment>
                                                         )}
 
-                                                        {!props?.isPringingRequest &&
-                                                          editRole(n)}
+                                                        {props?.isAdminDeviceList &&
+                                                        n?.approved === 0
+                                                          ? null
+                                                          : !props?.isPringingRequest &&
+                                                            editRole(n)}
 
                                                         {(!n?.total_sold ||
                                                           (n?.total_sold &&
