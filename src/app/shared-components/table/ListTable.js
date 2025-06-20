@@ -3397,7 +3397,7 @@ function ListTable(props) {
                                                         )}
 
                                                         {props?.isAdminDeviceList &&
-                                                        n?.approved === 0
+                                                        n?.approved === 1
                                                           ? null
                                                           : !props?.isPringingRequest &&
                                                             editRole(n)}
@@ -3506,35 +3506,30 @@ function ListTable(props) {
                                                             </Button>
                                                           )}
 
-                                                        <span className="ml-3">
                                                           {purchaseReturnAction(
                                                             n
                                                           )}
-                                                        </span>
 
                                                         {moreOptions(n)}
 
-                                                        <span>
                                                           {viewRowData(n)}
-                                                        </span>
 
                                                         {viewBankDetails(n)}
 
-                                                        {deleteRowDataAction(n)}
+                                                        {props?.isAdminDeviceList &&
+                                                        n?.approved === 0
+                                                          ? null
+                                                          : deleteRowDataAction(
+                                                              n
+                                                            )}
 
-                                                        <span>
                                                           {businessRowData(n)}
-                                                        </span>
-                                                        <span>
                                                           {editBusinessAction(
                                                             n
                                                           )}
-                                                        </span>
-                                                        <span>
                                                           {downloadBusinessAction(
                                                             n
                                                           )}
-                                                        </span>
 
                                                         {n?.is_default != 1 &&
                                                           props?.isDeletable && (
