@@ -4,7 +4,6 @@ import * as yup from "yup";
 const gstNumberPattern = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z][Z][0-9A-Z]$/;
 
 export const ProductSchema = yup.object().shape({
-  isGlobal: yup.boolean(),
   barcode_no: yup.lazy((value) => {
     if (value !== null && value !== undefined && value !== "") {
       return yup.string().min(6, "Enter minimum 6 digits for barcode.");
@@ -16,13 +15,9 @@ export const ProductSchema = yup.object().shape({
     id: yup.string().required("Category is required."),
     label: yup.string().required("Category is required."),
   }),
-  unit_id: yup.object().when("isGlobal", {
-    is: false,
-    then: () =>
-      yup.object({
-        id: yup.string().required("Unit is required."),
-        label: yup.string().required("Unit is required."),
-      }),
+  unit_id: yup.object({
+    id: yup.string().required("Unit is required."),
+    label: yup.string().required("Unit is required."),
   }),
   productImages: yup.array().min(1, "Product images is required."),
   name: yup.object({

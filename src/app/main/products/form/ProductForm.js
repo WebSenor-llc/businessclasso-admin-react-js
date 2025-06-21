@@ -96,11 +96,8 @@ function ProductForm() {
     getValues,
     formState: { errors },
   } = useForm({
+    defaultValues,
     mode: "onChange",
-    defaultValues: {
-      ...defaultValues,
-      isGlobal,
-    },
     resolver: yupResolver(ProductSchema),
   });
 
@@ -760,47 +757,43 @@ function ProductForm() {
                   )}
                 />
 
-                {!isGlobal && (
-                  <div className="mx-4 mt-8 mb-16">
-                    <Controller
-                      name="unit_id"
-                      defaultValue=""
-                      control={control}
-                      render={({ field: { onChange, value } }) => (
-                        <Autocomplete
-                          disablePortal
-                          options={units}
-                          value={value}
-                          inputValue={unitSuggestion}
-                          onChange={(ev, val) => onChange(val)}
-                          onInputChange={(ev, value) =>
-                            setUnitSuggestion(value)
-                          }
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label={t("UNIT")}
-                              errors={errors?.unit_id?.id?.message || ""}
-                              helperText={errors?.unit_id?.id?.message || ""}
-                            />
-                          )}
-                          noOptionsText={
-                            <Button
-                              size="small"
-                              color="secondary"
-                              disabled={unitCreating}
-                              onClick={() =>
-                                unitSuggestion ? handleCreateUnit() : ""
-                              }
-                            >
-                              {unitCreating ? "Please wait" : "Create"}
-                            </Button>
-                          }
-                        />
-                      )}
-                    />
-                  </div>
-                )}
+                <div className="mx-4 mt-8 mb-16">
+                  <Controller
+                    name="unit_id"
+                    defaultValue=""
+                    control={control}
+                    render={({ field: { onChange, value } }) => (
+                      <Autocomplete
+                        disablePortal
+                        options={units}
+                        value={value}
+                        inputValue={unitSuggestion}
+                        onChange={(ev, val) => onChange(val)}
+                        onInputChange={(ev, value) => setUnitSuggestion(value)}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label={t("UNIT")}
+                            errors={errors?.unit_id?.id?.message || ""}
+                            helperText={errors?.unit_id?.id?.message || ""}
+                          />
+                        )}
+                        noOptionsText={
+                          <Button
+                            size="small"
+                            color="secondary"
+                            disabled={unitCreating}
+                            onClick={() =>
+                              unitSuggestion ? handleCreateUnit() : ""
+                            }
+                          >
+                            {unitCreating ? "Please wait" : "Create"}
+                          </Button>
+                        }
+                      />
+                    )}
+                  />
+                </div>
 
                 <Controller
                   name="hsn_code"
