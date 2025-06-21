@@ -24,10 +24,7 @@ export const ProductSchema = yup.object().shape({
         label: yup.string().required("Unit is required."),
       }),
   }),
-  productImages: yup.array().when("isGlobal", {
-    is: false,
-    then: () => yup.array().min(1, "Product images is required."),
-  }),
+  productImages: yup.array().min(1, "Product images is required."),
   name: yup.object({
     label: yup.string().required("Product name is required."),
   }),

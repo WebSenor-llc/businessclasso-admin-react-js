@@ -165,7 +165,10 @@ function ProductForm() {
             setValue("is_online", res?.data?.is_online == 0 ? true : false);
 
             if (isGlobal) {
-              setValue("status",{id:  res?.data?.status, label:  res?.data?.status});
+              setValue("status", {
+                id: res?.data?.status,
+                label: res?.data?.status,
+              });
             }
 
             if (res?.data?.type == "Service") {
@@ -535,31 +538,27 @@ function ProductForm() {
             <FuseLoading />
           ) : (
             <div className="p-16 sm:p-24 min-h-[80vh]">
-              {!isGlobal && (
-                <>
-                  <ProductImages
-                    t={t}
-                    errors={errors}
-                    setValue={setValue}
-                    productImages={productImages}
-                    setProductImages={setProductImages}
-                  />
+              <ProductImages
+                t={t}
+                errors={errors}
+                setValue={setValue}
+                productImages={productImages}
+                setProductImages={setProductImages}
+              />
 
-                  <ProductVideo
-                    t={t}
-                    setValue={setValue}
-                    productVideos={productVideos}
-                    setProductVideos={setProductVideos}
-                  />
+              <ProductVideo
+                t={t}
+                setValue={setValue}
+                productVideos={productVideos}
+                setProductVideos={setProductVideos}
+              />
 
-                  <ProductCatelogue
-                    t={t}
-                    setValue={setValue}
-                    catelogue={catelogue}
-                    setCatelogue={setCatelogue}
-                  />
-                </>
-              )}
+              <ProductCatelogue
+                t={t}
+                setValue={setValue}
+                catelogue={catelogue}
+                setCatelogue={setCatelogue}
+              />
 
               {!isGlobal && (
                 <div className="mt-10 flex gap-5">

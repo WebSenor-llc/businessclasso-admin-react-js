@@ -57,6 +57,7 @@ const locale = {
     NOTIFICATIONS: "Notifications",
     MARKASREAD: "Mark as Read",
     NONOTIFICATIONS: "There are no notifications for now.",
+    INFORMATION: "Information"
 }
 
 export default locale
