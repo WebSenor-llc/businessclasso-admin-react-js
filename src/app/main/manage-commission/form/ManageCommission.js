@@ -23,6 +23,7 @@ import { useSelector } from "react-redux";
 import { showMessage } from "app/store/fuse/messageSlice";
 import { useTranslation } from "react-i18next";
 import DigitalScreenBannerCommission from "./DigitalScreenBannerCommission";
+import DigitalScreenVideoCommission from "./DigitalScreenVideoCommission";
 
 const defaultValues = {
   type: { id: "", label: "" },
@@ -42,6 +43,7 @@ function ManageCommission() {
     banner: true,
     video: false,
     digital_banner: false,
+    digital_video: false
   });
   const [selected, setSelected] = useState("");
   const [form, setForm] = useState({
@@ -71,6 +73,7 @@ function ManageCommission() {
   });
 
   const [digitalBannerForm, setDigitalFormBanner] = useState([]);
+  const [digitalVideoForm, setDigitalFormVideo] = useState([]);
 
   const { handleSubmit, setValue, control } = useForm({
     mode: "onChange",
@@ -269,6 +272,26 @@ function ManageCommission() {
             };
           });
           setDigitalFormBanner(formattedDigitalBannerForm);
+
+          const digitalVideoForm = res?.data?.filter(
+            (e) => e?.type === "Digital_Video"
+          );
+
+          const formattedDigitalVideoForm = digitalVideoForm?.map((item) => {
+            const label = item?.action_type
+              ?.replace(/^view_/, "")
+              ?.replace(/_/g, " ")
+              ?.replace(/\b\w/g, (c) => c?.toUpperCase());
+
+            return {
+              ...item,
+              label,
+              admin_fee: (Number(item?.admin_fee) * 100) / Number(item?.amount),
+              customer_fee:
+                (Number(item?.customer_fee) * 100) / Number(item?.amount),
+            };
+          });
+          setDigitalFormVideo(formattedDigitalVideoForm);
         }
       }
     });
@@ -1529,6 +1552,15 @@ function ManageCommission() {
               form={digitalBannerForm}
               setActionType={setActionType}
               setForm={setDigitalFormBanner}
+            />
+
+            <DigitalScreenVideoCommission
+              loading={loading}
+              onSubmit={onSubmit}
+              actionType={actionType}
+              form={digitalVideoForm}
+              setActionType={setActionType}
+              setForm={setDigitalFormVideo}
             />
           </div>
         }
