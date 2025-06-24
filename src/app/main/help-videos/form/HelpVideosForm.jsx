@@ -121,6 +121,7 @@ const HelpVideosForm = () => {
                   control={control}
                   render={({ field: { onChange, value } }) => (
                     <Autocomplete
+                      autoFocus
                       value={value}
                       options={module_options}
                       onChange={(event, item) => onChange(item)}
