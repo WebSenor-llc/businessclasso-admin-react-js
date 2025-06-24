@@ -66,6 +66,7 @@ import i18n from "src/i18n";
 import en from "../../common/i18n/en";
 import hi from "../../common/i18n/hi";
 import { useTranslation } from "react-i18next";
+import commonUtils from "src/utils/commonUtils";
 
 i18n.addResourceBundle("en", "common", en);
 i18n.addResourceBundle("tr", "common", hi);
@@ -3159,6 +3160,10 @@ function ListTable(props) {
                                             n?.[col?.id] === 1
                                               ? "Approved"
                                               : "Unapproved";
+                                        }
+
+                                        if (col?.keyIntoLabel) {
+                                          value = commonUtils.convertKeyIntoLabel(n?.[col?.id])
                                         }
 
                                         return (

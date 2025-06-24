@@ -180,6 +180,14 @@ const commonUtils = {
     }
     return deviceCode;
   },
+
+  convertKeyIntoLabel: (key) => {
+    return key
+      ?.toLowerCase()
+      ?.split(/[_\-]+/)
+      ?.map((word) => word?.charAt(0)?.toUpperCase() + word?.slice(1))
+      ?.join(" ");
+  },
 };
 
 export default commonUtils;

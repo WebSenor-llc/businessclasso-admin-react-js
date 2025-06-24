@@ -24,20 +24,92 @@ export const schema = yup.object().shape({
 
 export const module_options = [
   {
-    id: "product_service_creation",
-    label: "Product / Service Creation",
+    id: "signup_up_partner",
+    label: "Sign up Partner",
+  },
+  {
+    id: "product_service",
+    label: "Product/ Service",
+  },
+  {
+    id: "opening_balance",
+    label: "Opening Balance",
   },
   {
     id: "purchase",
     label: "Purchase",
   },
   {
-    id: "accounting_sell",
-    label: "Accounting Sell",
+    id: "sale",
+    label: "Sale",
   },
   {
-    id: "quick_sell",
-    label: "Quick Sell",
+    id: "ad_publish",
+    label: "Ad Publish",
+  },
+  {
+    id: "view_ad",
+    label: "View Ad",
+  },
+  {
+    id: "today_meeting",
+    label: "Today Meeting",
+  },
+  {
+    id: "expense_income_management",
+    label: "Expense and Income Management",
+  },
+  {
+    id: "my_orders_invoices",
+    label: "My Orders & Invoices",
+  },
+  {
+    id: "my_supplier",
+    label: "My Supplier",
+  },
+  {
+    id: "my_customer",
+    label: "My Customer",
+  },
+  {
+    id: "ad_design",
+    label: "Ad design",
+  },
+  {
+    id: "business_profile_kyc",
+    label: "Business profile and KYC",
+  },
+  {
+    id: "chats",
+    label: "Chats",
+  },
+  {
+    id: "purchase_sell_credit",
+    label: "Purchase and Sell credit",
+  },
+  {
+    id: "stock_transfer",
+    label: "Stock Transfer",
+  },
+  {
+    id: "assets_liabilities_capital",
+    label: "Assets, Liabilities and Capital Management",
+  },
+  {
+    id: "profit_loss_balance_sheet",
+    label: "Profit & Loss and Balance Sheet",
+  },
+  {
+    id: "wallet_management",
+    label: "Wallet Management",
+  },
+  {
+    id: "security_settings",
+    label: "Security settings",
+  },
+  {
+    id: "sign_up_customer",
+    label: "Sign up Customer",
   },
 ];
 

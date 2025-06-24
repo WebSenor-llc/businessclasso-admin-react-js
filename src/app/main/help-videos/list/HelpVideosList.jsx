@@ -15,6 +15,7 @@ const cols = [
     label: "Module Name",
     sort: false,
     showInFilter: true,
+    keyIntoLabel: true,
   },
   {
     id: "video_link",
@@ -67,7 +68,7 @@ const HelpVideosList = () => {
   };
 
   const pageEditProps = (rowData) => {
-    navigate(`/apps/help-videos/form/${rowData?.id}`)
+    navigate(`/apps/help-videos/form/${rowData?.id}`);
   };
 
   return (
