@@ -102,7 +102,8 @@ const locale = {
   unit: "Unit",
   hsn: "HSN / SAC",
   helpvideos: "Help Videos",
-  admin_devices: "Admin Devices"
+  admin_devices: "Admin Devices",
+  digitalScreens: "Digital Screens"
 };
 
 export default locale;

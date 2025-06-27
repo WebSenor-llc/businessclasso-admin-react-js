@@ -7,7 +7,7 @@ i18next.addResourceBundle("en", "navigation", en);
 i18next.addResourceBundle("tr", "navigation", tr);
 /* i18next.addResourceBundle('ar', 'navigation', ar); */
 
-const role = localStorage.getItem(AppConfig.localRoleKey)
+const role = localStorage.getItem(AppConfig.localRoleKey);
 
 const navigationConfig = [
   {
@@ -384,6 +384,17 @@ const navigationConfig = [
             url: "/apps/polls-report/list",
           },
         ],
+      },
+      {
+        id: "advertisement.digital",
+        title: "Dashboard",
+        type: "item",
+        sub_title: "Digital Screens",
+        permission: ["All"],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        icon: "heroicons-outline:advertisement",
+        translate: "digitalScreens",
+        url: "/apps/digital-screen/list",
       },
     ],
   },

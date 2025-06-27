@@ -975,6 +975,10 @@ function ListTable(props) {
       props.deleteRowDataAction.props.onGetProps(rowData);
     } else if (type === "edit-role") {
       props.editRoleAction.props.onGetProps(rowData);
+    } else if (type === "approveAction") {
+      props.approveAction.props.onGetProps(rowData);
+    } else if (type === "unApproveAction") {
+      props.unApproveAction.props.onGetProps(rowData);
     } else if (type === "delete-product") {
       props.deleteProduct.props.onGetProps(rowData);
     } else if (type == "view-bank-details") {
@@ -1554,6 +1558,34 @@ function ListTable(props) {
         </React.Fragment>
       );
     }
+  };
+
+  const approveAction = (data) => {
+    return (
+      <React.Fragment>
+        {props.approveAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "approveAction")}>
+              {props.approveAction}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  };
+
+  const unApproveAction = (data) => {
+    return (
+      <React.Fragment>
+        {props.unApproveAction && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "unApproveAction")}>
+              {props.unApproveAction}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
   };
 
   const deleteProduct = (data) => {
@@ -3163,7 +3195,15 @@ function ListTable(props) {
                                         }
 
                                         if (col?.keyIntoLabel) {
-                                          value = commonUtils.convertKeyIntoLabel(n?.[col?.id])
+                                          value =
+                                            commonUtils.convertKeyIntoLabel(
+                                              n?.[col?.id]
+                                            );
+                                        }
+
+                                        if (col?.getFullAddress) {
+                                          value =
+                                            commonUtils.getFullAddress(value);
                                         }
 
                                         return (
@@ -3407,6 +3447,14 @@ function ListTable(props) {
                                                           : !props?.isPringingRequest &&
                                                             editRole(n)}
 
+                                                        {n?.status ===
+                                                          "Pending" &&
+                                                          approveAction(n)}
+
+                                                        {n?.status ===
+                                                          "Pending" &&
+                                                          unApproveAction(n)}
+
                                                         {(!n?.total_sold ||
                                                           (n?.total_sold &&
                                                             n?.type ==
@@ -3511,13 +3559,13 @@ function ListTable(props) {
                                                             </Button>
                                                           )}
 
-                                                          {purchaseReturnAction(
-                                                            n
-                                                          )}
+                                                        {purchaseReturnAction(
+                                                          n
+                                                        )}
 
                                                         {moreOptions(n)}
 
-                                                          {viewRowData(n)}
+                                                        {viewRowData(n)}
 
                                                         {viewBankDetails(n)}
 
@@ -3528,13 +3576,11 @@ function ListTable(props) {
                                                               n
                                                             )}
 
-                                                          {businessRowData(n)}
-                                                          {editBusinessAction(
-                                                            n
-                                                          )}
-                                                          {downloadBusinessAction(
-                                                            n
-                                                          )}
+                                                        {businessRowData(n)}
+                                                        {editBusinessAction(n)}
+                                                        {downloadBusinessAction(
+                                                          n
+                                                        )}
 
                                                         {n?.is_default != 1 &&
                                                           props?.isDeletable && (

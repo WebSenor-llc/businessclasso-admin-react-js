@@ -1,0 +1,171 @@
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import { Button } from "@mui/material";
+import ListTable from "app/shared-components/table/ListTable";
+import { showMessage } from "app/store/fuse/messageSlice";
+import store from "app/store/index";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import ConfirmationModal from "src/app/common/common-action-modal/ConfirmationModal";
+import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
+import apiService from "src/app/services/apiService/apiService";
+
+const cols = [
+  {
+    id: "digital_partner.id",
+    align: "left",
+    disablePadding: false,
+    label: "Screen Id",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "category.name",
+    align: "left",
+    disablePadding: false,
+    label: "Category",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "address",
+    align: "left",
+    disablePadding: false,
+    label: "Address",
+    sort: false,
+    showInFilter: true,
+    getFullAddress: true,
+  },
+  {
+    id: "status",
+    align: "left",
+    disablePadding: false,
+    label: "Status",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "created_at",
+    align: "left",
+    disablePadding: false,
+    label: "Created At",
+    sort: false,
+    showInFilter: true,
+  },
+  {
+    id: "action",
+    align: "left",
+    disablePadding: false,
+    label: "Action",
+    sort: false,
+    isAction: true,
+    showInFilter: false,
+  },
+];
+
+const DigitalScreenList = () => {
+  const [loading, setloading] = useState(false);
+  const { t } = useTranslation("digital-screen");
+  const [tableData, setTableData] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+  const [permission, setPermission] = useState(false);
+  const [refreshTable, setRefreshTable] = useState(false);
+  const [modalData, setModalData] = useState({ data: null, type: "" });
+
+  const checkPermission = (childData) => {
+    setPermission(childData);
+  };
+
+  const onGetTableData = (childData) => {
+    setTableData(childData);
+  };
+
+  const handleApproveUnApprove = (rowData, type) => {
+    setModalData({ data: rowData, type });
+    setShowModal(true);
+  };
+
+  const changeStatus = async () => {
+    setloading(true);
+    try {
+      const payload = new FormData();
+      payload.append("id", modalData?.data?.id);
+      payload.append("status", modalData?.type);
+      const response = await apiService.updateDigitalScreenStatus(
+        modalData?.data?.id,
+        payload
+      );
+      if (response?.code == 200) {
+        setRefreshTable(true);
+        setShowModal(false);
+        store.dispatch(
+          showMessage({ message: response?.message, variant: "success" })
+        );
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setloading(false);
+    }
+  };
+
+  return (
+    <FusePageCarded
+      classes={{
+        content: "flex",
+        contentCard: "overflow-hidden",
+        header: "min-h-45 h-45 sm:h-72 sm:min-h-72",
+      }}
+      header={<CommonListHeader title={t("digitalScreens")} />}
+      content={
+        <>
+          <ListTable
+            cols={cols}
+            actionLength={2}
+            isCheckbox={false}
+            propsFilter={false}
+            isRefresh={refreshTable}
+            sendNotification={false}
+            resetRefresh={setRefreshTable}
+            onGetTableData={onGetTableData}
+            resource={"digital-screen-list"}
+            approveAction={
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={(d) => handleApproveUnApprove(d, "Approved")}
+              >
+                {t("approve")}
+              </Button>
+            }
+            unApproveAction={
+              <Button
+                size="small"
+                onGetProps={(d) => handleApproveUnApprove(d, "Rejected")}
+              >
+                {t("unApprove")}
+              </Button>
+            }
+          />
+
+          {showModal && (
+            <ConfirmationModal
+              disable={loading}
+              show={showModal}
+              setShow={setShowModal}
+              onSubmit={changeStatus}
+              title={t("digitalScreens")}
+              message={
+                modalData?.type == "Rejectedq"
+                  ? t("rejectMsg")
+                  : t("approveMsg")
+              }
+            />
+          )}
+        </>
+      }
+    />
+  );
+};
+
+export default DigitalScreenList;

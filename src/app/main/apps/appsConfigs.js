@@ -12,6 +12,7 @@ import CreateAdConfig from "../create-ad/createAdConfig";
 import CreateEmptyQRConfig from "../create-empty-qr/createEmptyQRConfig";
 import CreditManagementConfig from "../credit-management/creditManagementConfig";
 import CustomerConfig from "../customers/customerConfig";
+import DigitalScreenConfig from "../digital-screen/digitalScreenConfig";
 import FeedbackConfig from "../feedback/feedbackConfig";
 import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
 import GlobalManagementConfig from "../global-management/globalManagementConfig";
@@ -123,7 +124,8 @@ const appsConfigs = [
   CMSConfig,
   SignOutConfig,
   WalletConfig,
-  AdminDevicesConfig
+  AdminDevicesConfig,
+  DigitalScreenConfig
 ];
 
 export default appsConfigs;

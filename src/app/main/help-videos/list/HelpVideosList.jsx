@@ -3,7 +3,6 @@ import { Button } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 
@@ -57,7 +56,6 @@ const HelpVideosList = () => {
   const navigate = useNavigate();
   const [permission, setPermission] = useState(false);
   const [tableData, setTableData] = useState(null);
-  const allPermissions = useSelector(({ auth }) => auth.permissions);
 
   const checkPermission = (childData) => {
     setPermission(childData);

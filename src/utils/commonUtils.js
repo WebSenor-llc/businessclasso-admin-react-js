@@ -188,6 +188,37 @@ const commonUtils = {
       ?.map((word) => word?.charAt(0)?.toUpperCase() + word?.slice(1))
       ?.join(" ");
   },
+
+  getFullAddress(addressObj) {
+    const {
+      shop_no,
+      street_name,
+      street_no,
+      area,
+      ward_no,
+      city,
+      pincode,
+      tehsil,
+      district,
+      state,
+      country,
+    } = addressObj;
+
+    return [
+      shop_no,
+      street_no ? `${street_no} ${street_name}` : street_name,
+      area,
+      ward_no,
+      city,
+      pincode,
+      tehsil,
+      district,
+      state,
+      country,
+    ]
+      .filter(Boolean)
+      .join(", ");
+  },
 };
 
 export default commonUtils;
