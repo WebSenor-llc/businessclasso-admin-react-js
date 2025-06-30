@@ -5,6 +5,7 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import ConfirmationModal from "src/app/common/common-action-modal/ConfirmationModal";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import apiService from "src/app/services/apiService/apiService";
@@ -63,6 +64,7 @@ const cols = [
 ];
 
 const DigitalScreenList = () => {
+  const navigate = useNavigate();
   const [loading, setloading] = useState(false);
   const { t } = useTranslation("digital-screen");
   const [tableData, setTableData] = useState(null);
@@ -77,6 +79,10 @@ const DigitalScreenList = () => {
 
   const onGetTableData = (childData) => {
     setTableData(childData);
+  };
+
+  const handleViewDetails = (rowData) => {
+    navigate(`/apps/recorded-duration/${rowData?.id}`);
   };
 
   const handleApproveUnApprove = (rowData, type) => {
@@ -128,6 +134,16 @@ const DigitalScreenList = () => {
             resetRefresh={setRefreshTable}
             onGetTableData={onGetTableData}
             resource={"digital-screen-list"}
+            editRoleAction={
+              <Button
+                size="small"
+                color="secondary"
+                variant="contained"
+                onGetProps={handleViewDetails}
+              >
+                {t("viewRecordedDurations")}
+              </Button>
+            }
             approveAction={
               <Button
                 size="small"
