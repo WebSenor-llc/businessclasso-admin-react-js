@@ -14,6 +14,15 @@ const cols = [
     id: "attr_key",
     align: "left",
     disablePadding: false,
+    label: "Attribute",
+    sort: false,
+    showInFilter: true,
+    keyIntoLabel: true
+  },
+  {
+    id: "attr_key",
+    align: "left",
+    disablePadding: false,
     label: "Attribute Key",
     sort: false,
     showInFilter: true,
