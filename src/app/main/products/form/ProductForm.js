@@ -628,7 +628,7 @@ function ProductForm() {
                     />
                   )}
 
-                {!product_id && watch("type") === "Product" && (
+                {!isBarcode && !product_id && watch("type") === "Product" && (
                   <Controller
                     name="barcode_no"
                     defaultValue=""
@@ -1010,7 +1010,7 @@ function ProductForm() {
                 </div>
               )}
 
-              {watch("type") == "Product" && (
+              {!watch("barcode_no") && watch("type") == "Product" && (
                 <React.Fragment>
                   {!isProductSearched && !product_id && (
                     <FormControlLabel

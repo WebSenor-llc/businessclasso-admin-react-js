@@ -12,6 +12,16 @@ import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
   {
+    id: "images[0]image_src",
+    align: "left",
+    disablePadding: false,
+    label: "Image",
+    sort: false,
+    showInFilter: false,
+    vendorStore: true,
+    isImageSrc: true,
+  },
+  {
     id: "name",
     align: "left",
     disablePadding: false,
@@ -187,7 +197,6 @@ const GlobalProductService = () => {
               isRefresh={refreshTable}
               resetRefresh={setRefreshTable}
               deleteRowDataAction={
-                tabValue === 0 ? (
                   <Button
                     size="small"
                     color="secondary"
@@ -196,7 +205,6 @@ const GlobalProductService = () => {
                   >
                     {t("edit")}
                   </Button>
-                ) : null
               }
               editRoleAction={
                 tabValue === 1 ? (
