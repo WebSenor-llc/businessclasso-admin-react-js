@@ -164,7 +164,7 @@ const DigitalScreenBannerCommission = ({
                           )
                         }
                         value={item?.customer_fee}
-                        label={t("USERCOMMISSION")}
+                        label={t("DIGITALPARTNERCOMMISSION")}
                       />
                       <Typography className="text-sm mt-2">
                         {(

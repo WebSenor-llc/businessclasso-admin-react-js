@@ -2672,8 +2672,7 @@ function ListTable(props) {
                                 return (
                                   <React.Fragment key={key}>
                                     <TableRow
-                                      // className="h-64 cursor-pointer"
-                                      className="h-64"
+                                      className={`h-64 ${key % 2 === 0 ? 'bg-gray-50' : 'bg-gray-200'}`}
                                       hover
                                       role="checkbox"
                                       aria-checked={isSelected}

@@ -22,7 +22,8 @@ const locale = {
   VIDEOADS: "Video Ads",
   OTHERADSACTIONS: "Other Ads Actions",
   digitalScreenBanner: "Digital Screen Banner",
-  digitalScreenVideo: "Digital Screen Video"
+  digitalScreenVideo: "Digital Screen Video",
+  DIGITALPARTNERCOMMISSION: "Digital Partner Commission (In %)",
 };
 
 export default locale;
