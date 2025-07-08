@@ -570,7 +570,7 @@ const navigationConfig = [
           {
             id: "accounts.sales",
             sub_title: "",
-            title: "Sell Management",
+            title: "Sale Management",
             type: "collapse",
             permission: ["accounting_sell_management"],
             role: [localStorage.getItem(AppConfig.localRoleKey)],
@@ -578,7 +578,7 @@ const navigationConfig = [
             children: [
               {
                 id: "accounts.quick",
-                title: "Add Quick Sell",
+                title: "Add Quick Sale",
                 sub_title: "",
                 type: "item",
                 permission: ["accounting_quick_sell_create"],
@@ -588,7 +588,7 @@ const navigationConfig = [
               },
               {
                 id: "accounts.quick-list",
-                title: "Quick Sell List",
+                title: "Quick Sale List",
                 sub_title: "",
                 type: "item",
                 permission: ["accounting_quick_sell_read"],
@@ -598,7 +598,7 @@ const navigationConfig = [
               },
               {
                 id: "accounts.venodr-quick",
-                title: "Add Accounting Sell",
+                title: "Add Accounting Sale",
                 type: "item",
                 sub_title: "",
                 permission: ["accounting_accounting_sell_create"],
@@ -608,7 +608,7 @@ const navigationConfig = [
               },
               {
                 id: "accounts.total-sale",
-                title: "Accounting Sell List",
+                title: "Accounting Sale List",
                 type: "item",
                 sub_title: "",
                 permission: ["accounting_accounting_sell_read"],
@@ -618,7 +618,7 @@ const navigationConfig = [
               },
               {
                 id: "accounts.sale-return-list",
-                title: "Sell Return",
+                title: "Sale Return",
                 type: "item",
                 sub_title: "",
                 permission: ["accounting_sell_return"],
@@ -679,7 +679,7 @@ const navigationConfig = [
               },
               {
                 id: "accounts.sale",
-                title: "Sell Credit",
+                title: "Sale Credit",
                 sub_title: "",
                 type: "item",
                 permission: ["accounting_sell_credit_read"],

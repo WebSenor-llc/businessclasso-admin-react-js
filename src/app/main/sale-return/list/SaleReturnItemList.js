@@ -73,7 +73,7 @@ function SaleReturnItemList() {
             header={
                 <CommonListHeader
                     navigateBack={() => navigate(-1)}
-                    title={"Sell Return Items"}
+                    title={"Sale Return Items"}
                 />
             }
             content={

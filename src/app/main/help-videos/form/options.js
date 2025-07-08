@@ -85,7 +85,7 @@ export const module_options = [
   },
   {
     id: "purchase_sell_credit",
-    label: "Purchase and Sell credit",
+    label: "Purchase and Sale credit",
   },
   {
     id: "stock_transfer",

@@ -17,7 +17,7 @@ const locale = {
     DUEAMOUNT: "DUE AMOUNT",
     RETURNITEMS: "RETURN ITEMS",
     DONWLOADINVOICE: "Donwload Invoice",
-    SellInvoice: "Sell Invoice",
+    SellInvoice: "Sale Invoice",
     CGST: "CGST",
     SGST: "SGST",
     IGST: "IGST",

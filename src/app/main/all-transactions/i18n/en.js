@@ -6,7 +6,7 @@ const locale = {
     DETAILS: "Details",
     ITEMS: "Items",
     NOTES: "NOTES",
-    SELLPAID: "Sell Paid",
+    SELLPAID: "Sale Paid",
     PAYMENTMETHOD: "Payment Method",
     PAYMENTSTATUS: "Payment Status",
     PURCHASEPAID: "Purchase Paid",

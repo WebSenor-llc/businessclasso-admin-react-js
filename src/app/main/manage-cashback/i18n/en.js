@@ -1,11 +1,11 @@
 
 const locale = {
     CASHBACKMANAGEMENT: "Cashback Management",
-    MANAGESELLCASHBACK: "Manage Sell Cashback",
+    MANAGESELLCASHBACK: "Manage Sale Cashback",
     MANAGEREVIEWCASHBACK: "Manage Review Cashback",
     ADSCASHBACK: "Ads Cashback",
     MANAGETODAYLISTCASHBACK: "Manage Today List Cashback",
-    MANAGEB2BSELLCASHBACK: "Manage B2B Sell Cashback",
+    MANAGEB2BSELLCASHBACK: "Manage B2B Sale Cashback",
     ADMINCASHBACK: "Admin Cashback (In %)",
     CUSTOMERCASHBACK: "Customer Cashback (In %)",
     PROMOTERCASHBACK: "Promoter Cashback (In %)",

@@ -128,8 +128,8 @@ const DigitalScreenVideoCommission = ({
                         )?.toFixed(2)}
                         &nbsp;
                         {t("RS")}
-                        {Number(item?.admin_fee).toFixed(2)} % of {item?.amount}{" "}
-                        {t("RS")}
+                        ({Number(item?.admin_fee).toFixed(2)} % of {item?.amount}{" "}
+                        {t("RS")})
                       </Typography>
                     </div>
 
@@ -165,8 +165,8 @@ const DigitalScreenVideoCommission = ({
                           100
                         ).toFixed(2)}
                         &nbsp;
-                        {Number(item?.customer_fee)?.toFixed(2)}% of{" "}
-                        {item?.amount} {t("RS")}
+                        ({Number(item?.customer_fee)?.toFixed(2)}% of{" "}
+                        {item?.amount} {t("RS")})
                       </Typography>
                     </div>
                   </div>

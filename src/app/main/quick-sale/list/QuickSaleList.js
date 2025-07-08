@@ -57,7 +57,7 @@ const cols = [
         id: "sale_total",
         align: "left",
         disablePadding: false,
-        label: "Sell Total",
+        label: "Sale Total",
         sort: false,
         showInFilter: true,
         color: "green"
@@ -66,7 +66,7 @@ const cols = [
         id: "sale_paid",
         align: "left",
         disablePadding: false,
-        label: "Sell Paid",
+        label: "Sale Paid",
         sort: false,
         showInFilter: true,
         color: "red"
@@ -75,7 +75,7 @@ const cols = [
         id: "sale_due",
         align: "left",
         disablePadding: false,
-        label: "Sell Due",
+        label: "Sale Due",
         sort: false,
         showInFilter: true,
     },
