@@ -557,7 +557,7 @@ function ProductForm() {
                 setCatelogue={setCatelogue}
               />
 
-              {!isGlobal && (
+              {/* {!isGlobal && ( */}
                 <div className="mt-10 flex gap-5">
                   <div className="flex gap-10 items-center">
                     <div className="font-medium text-lg">
@@ -603,11 +603,10 @@ function ProductForm() {
                     />
                   </div>
                 </div>
-              )}
+              {/* )} */}
 
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
-                {product_id &&
-                  productData?.master_product?.barcode_no &&
+                {productData?.master_product?.barcode_no &&
                   watch("type") === "Product" && (
                     <Controller
                       name="barcode_no"
@@ -691,7 +690,11 @@ function ProductForm() {
                         <TextField
                           {...params}
                           className="mx-4 mt-8 mb-16"
-                          label={t("PRODUCTNAME")}
+                          label={
+                            watch("type") === "Service"
+                              ? t("SERVICENAME")
+                              : t("PRODUCTNAME")
+                          }
                           error={errors?.name?.label || ""}
                           helperText={errors?.name?.label?.message || ""}
                         />
@@ -748,7 +751,11 @@ function ProductForm() {
                     <TextField
                       {...field}
                       className="mx-4 mt-8 mb-16"
-                      label={t("ADDITIONALPRODUCTINFORMATION")}
+                      label={
+                        watch("type") === "Service"
+                          ? t("ADDITIONALSERVICEINFORMATION")
+                          : t("ADDITIONALPRODUCTINFORMATION")
+                      }
                       type="text"
                       variant="outlined"
                       error={errors?.short_name || ""}
@@ -815,7 +822,11 @@ function ProductForm() {
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label={t("SEARCHHSNCODEOPTIONAL")}
+                          label={
+                            watch("type") === "Service"
+                              ? t("HACCODE")
+                              : t("SEARCHHSNCODEOPTIONAL")
+                          }
                           fullWidth
                           error={!!errors?.hsn_code?.id}
                           helperText={
@@ -968,7 +979,7 @@ function ProductForm() {
                               control={<Radio />}
                               label={
                                 <Typography className="text-sm">
-                                  {t("FIXED")}
+                                  {t("AMOUNT")}
                                 </Typography>
                               }
                             />

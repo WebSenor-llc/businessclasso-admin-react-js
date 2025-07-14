@@ -45,6 +45,10 @@ const locale = {
   expirydate: "Expiry Date",
   hideonline: "Hide Online",
   choosecatelogue: "Choose Catelogue",
+  SERVICENAME: "Service Name",
+  ADDITIONALSERVICEINFORMATION: "Additional Service Information (Optional)",
+  AMOUNT: "Amount",
+  HACCODE: "HAC Code (Optional)",
 
   ...FormFieldTranslation.en,
 };
