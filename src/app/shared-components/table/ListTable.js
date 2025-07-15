@@ -2362,6 +2362,7 @@ function ListTable(props) {
                   )}
                 </React.Fragment>
               )}
+              {props?.extraFilter && props?.extraFilter}
               {isChargesOverview && (
                 <React.Fragment>
                   {!isShowCharges && (

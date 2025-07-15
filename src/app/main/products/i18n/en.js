@@ -48,7 +48,7 @@ const locale = {
   SERVICENAME: "Service Name",
   ADDITIONALSERVICEINFORMATION: "Additional Service Information (Optional)",
   AMOUNT: "Amount",
-  HACCODE: "HAC Code (Optional)",
+  HACCODE: "SAC Code (Optional)",
 
   ...FormFieldTranslation.en,
 };
