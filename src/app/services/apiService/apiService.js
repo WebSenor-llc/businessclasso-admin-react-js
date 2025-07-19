@@ -892,6 +892,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  updateQuickStatus = (data) => {
+    return new Promise((resolve, reject) => {
+      http.post("quick-update", data).then((response) => {
+        if (response.code == 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" })
+          );
+          reject(response);
+        }
+      });
+    });
+  };
+
   addVendor = (form) => {
     return new Promise((resolve, reject) => {
       http.post("vendor", form).then((response) => {

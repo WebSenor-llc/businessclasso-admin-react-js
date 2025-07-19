@@ -1,6 +1,6 @@
 const locale = {
   APPLICATIONS: "Applications",
-  DASHBOARDS: "DASHBOARDS",
+  DASHBOARDS: "Dashboard",
   ROLESANDPERMISSIONS: "ROLES AND PERMISSIONS",
   USERS: "USERS",
   CASHBACK: "CASHBACK",
@@ -103,7 +103,8 @@ const locale = {
   hsn: "HSN / SAC",
   helpvideos: "Help Videos",
   admin_devices: "Admin Devices",
-  digitalScreens: "Digital Screens"
+  digitalScreens: "Digital Screens",
+  manageQuicks: "Manage Quicks",
 };
 
 export default locale;

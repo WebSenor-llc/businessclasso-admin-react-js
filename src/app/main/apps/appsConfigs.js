@@ -25,6 +25,7 @@ import ManageConfigConfig from "../manage-config/manageConfigConfig";
 import ManageExpensesConfig from "../manage-expenses/manageExpensesConfig";
 import ManagePrintingConfig from "../manage-printing/managePrintingConfig";
 import PurchaseConfig from "../manage-purchase/purchaseConfig";
+import QuicksConfig from "../manage-quicks/quicksConfig";
 import MetaCategoryConfig from "../meta-category/metaCategoryConfig";
 import MyAssetsConfig from "../my-assets/myAssetsConfig";
 import MyCustomerConfigs from "../my-customer/myCustomerConfig";
@@ -125,7 +126,8 @@ const appsConfigs = [
   SignOutConfig,
   WalletConfig,
   AdminDevicesConfig,
-  DigitalScreenConfig
+  DigitalScreenConfig,
+  QuicksConfig
 ];
 
 export default appsConfigs;

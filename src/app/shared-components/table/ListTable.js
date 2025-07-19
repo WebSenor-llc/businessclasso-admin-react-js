@@ -3447,12 +3447,12 @@ function ListTable(props) {
                                                           : !props?.isPringingRequest &&
                                                             editRole(n)}
 
-                                                        {n?.status ===
-                                                          "Pending" &&
+                                                        {(n?.status ===
+                                                          "Pending" || n?.is_public == 0) &&
                                                           approveAction(n)}
 
-                                                        {n?.status ===
-                                                          "Pending" &&
+                                                        {(n?.status ===
+                                                          "Pending" || n?.is_public == 1) &&
                                                           unApproveAction(n)}
 
                                                         {(!n?.total_sold ||

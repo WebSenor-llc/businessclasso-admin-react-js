@@ -34,9 +34,7 @@ const ConfirmationModal = ({
     >
       <DialogTitle>{title}</DialogTitle>
       <DialogContent>
-        <div className="p-5">
-          <Alert severity="info">{message}</Alert>
-        </div>
+        <Alert severity="info">{message}</Alert>
       </DialogContent>
       <DialogActions>
         <Button size="small" onClick={handleClose}>
