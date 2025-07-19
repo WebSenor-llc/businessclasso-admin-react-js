@@ -5,7 +5,7 @@ function FuseSplashScreen() {
   return (
     <div id="fuse-splash-screen" className='bg-white'>
       <div className="logo">
-        <img  src="assets/images/logo/Logo.png" alt="logo" />
+        <img  src="assets/images/logo/splash-logo.jpg" className="w-[50%] m-auto" />
       </div>
     </div>
   );
