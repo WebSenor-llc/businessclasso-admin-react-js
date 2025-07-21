@@ -24,52 +24,6 @@ export const ProductSchema = yup.object().shape({
     label: yup.string().required("Product name is required."),
   }),
   type: yup.string(),
-  price: yup
-    .number()
-    .nullable()
-    .transform((val, orignalVal) => (orignalVal == "" ? null : val))
-    .when("type", {
-      is: "Service",
-      then: () =>
-        yup
-          .number()
-          .typeError("Price is required.")
-          .required("Price is required.")
-          .min(1, "Price should not less than 1."),
-    }),
-  cashback_value: yup
-    .number()
-    .nullable()
-    .transform((value, originalValue) => (originalValue === "" ? null : value))
-    .when("type", {
-      is: "Service",
-      then: (schema) =>
-        schema
-          .when("cashback_type", {
-            is: "Percent",
-            then: () =>
-              yup
-                .number()
-                .nullable()
-                .transform((value, originalValue) =>
-                  originalValue === "" ? null : value
-                )
-                .max(100, "Cashback must not be greater than 100."),
-          })
-          .test(
-            "fixCashbackAmount",
-            "Cashback amount must not be greater than price",
-            function (value) {
-              const price = this.parent.price;
-              if (value !== null && price !== null && value > price) {
-                return this.createError({
-                  message: "Cashback amount cannot be greater than price",
-                });
-              }
-              return true;
-            }
-          ),
-    }),
 });
 
 export const MySupplierSchema = yup.object().shape({

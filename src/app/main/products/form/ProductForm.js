@@ -325,19 +325,19 @@ function ProductForm() {
       }
     });
 
-    if (data?.type == "Service") {
-      _form.append("price", data?.price);
-      _form.append("tax_type", "exclusive");
-      _form.append("tax_value", data?.tax?.id);
-      _form.append("cashback_value", data?.cashback_value);
-      _form.append("cashback_type", data?.cashback_type);
-      if (data?.expiry_date) {
-        _form.append(
-          "expiry_date",
-          dayjs(data?.expiry_date).format("YYYY-MM-DD")
-        );
-      }
-    }
+    // if (data?.type == "Service") {
+    //   _form.append("price", data?.price);
+    //   _form.append("tax_type", "exclusive");
+    //   _form.append("tax_value", data?.tax?.id);
+    //   _form.append("cashback_value", data?.cashback_value);
+    //   _form.append("cashback_type", data?.cashback_type);
+    //   if (data?.expiry_date) {
+    //     _form.append(
+    //       "expiry_date",
+    //       dayjs(data?.expiry_date).format("YYYY-MM-DD")
+    //     );
+    //   }
+    // }
 
     if (!product_id) {
       if (isGlobal) {
@@ -878,148 +878,6 @@ function ProductForm() {
                   />
                 )}
               </div>
-
-              {watch("type") == "Service" && (
-                <div className="grid gap-10 lg:grid-cols-3 mt-10">
-                  <div className="mx-4 mt-8 mb-16 w-full">
-                    <Controller
-                      name="price"
-                      defaultValue=""
-                      control={control}
-                      render={({ field }) => (
-                        <TextField
-                          {...field}
-                          label={t("PRICE")}
-                          onChange={(e) => {
-                            field.onChange(e);
-                            calculateServicePrice();
-                          }}
-                          fullWidth
-                          type="number"
-                          variant="outlined"
-                          error={Boolean(errors?.price)}
-                          helperText={errors?.price?.message}
-                        />
-                      )}
-                    />
-                    {watch("price") && (
-                      <Typography className="text-sm font-medium mt-4">
-                        {t("PERUNITPRICE")} = {watch("per_unit_price") || 0}
-                      </Typography>
-                    )}
-                  </div>
-
-                  <div className="mx-4 mt-8 mb-16">
-                    <div>
-                      <Controller
-                        name={"tax"}
-                        defaultValue=""
-                        control={control}
-                        render={({ field: { onChange, value } }) => (
-                          <DropdownPagination
-                            label={t("TAX")}
-                            onChange={(event, item) => {
-                              onChange(item);
-                              calculateServicePrice();
-                            }}
-                            value={value}
-                            resource={`tax?store_id=${user?.data?.selected_store?.id}`}
-                            errors={Boolean(errors?.tax?.id)}
-                            helperText={errors?.tax?.id?.message}
-                          />
-                        )}
-                      />
-                      <FuseCreateButton
-                        title={t("CREATETAX")}
-                        url={"/apps/tax/form"}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mx-4 mt-8">
-                    <Controller
-                      name={"cashback_value"}
-                      defaultValue=""
-                      control={control}
-                      render={({ field }) => (
-                        <TextField
-                          {...field}
-                          label={
-                            watch("cashback_type") == "Fixed"
-                              ? t("FIXCASHBACKINFLAT")
-                              : t("FIXCASHBACKINPERCENT")
-                          }
-                          type="number"
-                          variant="outlined"
-                          className="w-full"
-                          error={Boolean(errors?.cashback_value)}
-                          helperText={errors?.cashback_value?.message}
-                        />
-                      )}
-                    />
-
-                    <FormControl>
-                      <Controller
-                        name="cashback_type"
-                        control={control}
-                        defaultValue={watch("cashback_type")}
-                        render={({ field: { onChange, value } }) => (
-                          <RadioGroup
-                            row
-                            className="flex-nowrap"
-                            aria-labelledby="demo-row-radio-buttons-group-label"
-                            value={value}
-                            onChange={(e) => {
-                              onChange(e.target.value);
-                              setValue("cashback_value", "");
-                            }}
-                          >
-                            <FormControlLabel
-                              value="Fixed"
-                              control={<Radio />}
-                              label={
-                                <Typography className="text-sm">
-                                  {t("AMOUNT")}
-                                </Typography>
-                              }
-                            />
-                            <FormControlLabel
-                              value="Percent"
-                              control={<Radio />}
-                              label={
-                                <Typography className="text-sm">
-                                  {t("INPERCENT")}
-                                </Typography>
-                              }
-                            />
-                          </RadioGroup>
-                        )}
-                      />
-                    </FormControl>
-                  </div>
-
-                  <Controller
-                    name="expiry_date"
-                    defaultValue={null}
-                    control={control}
-                    render={({ field }) => (
-                      <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <DemoContainer
-                          components={["DatePicker", "DatePicker"]}
-                        >
-                          <DatePicker
-                            {...field}
-                            className="w-full"
-                            format="DD-MM-YYYY"
-                            label={t("expirydate")}
-                            minDate={null || dayjs()}
-                          />
-                        </DemoContainer>
-                      </LocalizationProvider>
-                    )}
-                  />
-                </div>
-              )}
 
               {!watch("barcode_no") && watch("type") == "Product" && (
                 <React.Fragment>
