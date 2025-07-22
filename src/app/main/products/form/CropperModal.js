@@ -13,7 +13,7 @@ function CropperModal({ t, show, setShow, cropperImg, setValue, setProductImages
         let newImg = "";
         newImg = cropper?.getCroppedCanvas()?.toDataURL();
         fetch(newImg).then((res) => res.blob()).then((blob) => {
-            newImg = new File([blob], "File name", {
+            newImg = new File([blob], cropperImg?.url?.name, {
                 type: "image/png",
             });
             setProductImages([...productImages, { url: newImg, primary_key: '' }]);

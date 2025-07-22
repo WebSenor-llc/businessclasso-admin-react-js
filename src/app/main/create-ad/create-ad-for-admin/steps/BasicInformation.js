@@ -526,7 +526,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                               fetch(thumbnail)
                                 .then((res) => res.blob())
                                 .then((blob) => {
-                                  const file = new File([blob], "File name", {
+                                  const file = new File([blob], banners?.[0]?.url?.name, {
                                     type: "image/png",
                                   });
                                   const data = { ...watch('ads_img_details') }
