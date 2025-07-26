@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import ConfirmationModal from "src/app/common/common-action-modal/ConfirmationModal";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import apiService from "src/app/services/apiService/apiService";
+import DigitalScreenAnalytics from "./DigitalScreenAnalytics";
 
 const digitalScreenCols = [
   {
@@ -156,6 +157,8 @@ const DigitalScreenList = () => {
       header={<CommonListHeader title={t("digitalScreens")} />}
       content={
         <>
+          <DigitalScreenAnalytics />
+
           <Tabs
             value={tabValue}
             onChange={handleChangeTab}

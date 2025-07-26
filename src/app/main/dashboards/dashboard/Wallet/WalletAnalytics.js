@@ -1,5 +1,4 @@
-import { Paper, Typography, Card, CardContent, Tooltip } from '@mui/material';
-import { minHeight } from '@mui/system';
+import { Typography, Card, CardContent, Tooltip } from '@mui/material';
 import { motion } from 'framer-motion';
 
 const container = {
