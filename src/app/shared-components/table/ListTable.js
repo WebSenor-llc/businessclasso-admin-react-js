@@ -262,12 +262,20 @@ function ListTable(props) {
   }
 
   const applyFilter = (childData) => {
+    const updatedChildData = {
+      ...childData,
+      field: childData?.field?.replace("[0]", "."),
+      query: childData?.query?.map((item) => ({
+        ...item,
+        field: item?.field?.replace("[0]", "."),
+      })),
+    };
     getTableData(
       1,
       query.rowsPerPage ? query.rowsPerPage : 25,
       query.sortBy ? query.sortBy : "",
       query.descending ? query.descending : "",
-      childData
+      updatedChildData
     );
   };
 
