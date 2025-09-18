@@ -105,6 +105,10 @@ const locale = {
   admin_devices: "Admin Devices",
   digitalScreens: "Digital Screens",
   manageQuicks: "Manage Quicks",
+  globalproductservicecategory: "Global Product / Service Category",
+  globalproductservice: "Global Product / Service",
+  globalunits: "Global Units",
+  globalhsn: "Global HSN",
 };
 
 export default locale;
