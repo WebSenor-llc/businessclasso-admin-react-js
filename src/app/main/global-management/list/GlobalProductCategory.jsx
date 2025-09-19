@@ -20,6 +20,14 @@ const cols = [
     showInFilter: false,
   },
   {
+    id: "type",
+    align: "left",
+    disablePadding: false,
+    label: "Item Type",
+    sort: false,
+    showInFilter: false,
+  },
+  {
     id: "status",
     align: "left",
     disablePadding: false,

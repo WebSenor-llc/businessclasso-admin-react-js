@@ -33,6 +33,14 @@ const cols = [
     showInFilter: true,
   },
   {
+    id: "type",
+    align: "left",
+    disablePadding: false,
+    label: "Item Type",
+    sort: false,
+    showInFilter: true,
+  },
+  {
     id: "master_product.barcode_no",
     align: "left",
     disablePadding: false,
