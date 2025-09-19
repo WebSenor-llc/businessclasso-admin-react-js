@@ -12,10 +12,10 @@ import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
   {
-    id: "name",
+    id: "user.name",
     align: "left",
     disablePadding: false,
-    label: "Name",
+    label: "Suggestion From",
     sort: false,
     showInFilter: true,
     showBusinessName: true,
