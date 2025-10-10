@@ -15,15 +15,21 @@ import AppConfig from "src/utils/appConfig";
 import { useTranslation } from "react-i18next";
 
 function MySupplierForm() {
-  const { t } = useTranslation("supplier")
+  const { t } = useTranslation("supplier");
   const navigate = useNavigate();
-  const { user } = store.getState()
+  const { user } = store.getState();
   const { supplier_id } = useParams();
   const [loading, setLoading] = useState(false);
   const [noDataFound, setNoDataFound] = useState(false);
   const [areasOptions, setAreasOptions] = useState([]);
   const [addressData, setAddressData] = useState([]);
-  const { handleSubmit, control, setValue, watch, formState: { errors } } = useForm({
+  const {
+    handleSubmit,
+    setValue,
+    control,
+    watch,
+    formState: { errors },
+  } = useForm({
     mode: "onChange",
     resolver: yupResolver(MySupplierSchema),
   });
@@ -42,7 +48,8 @@ function MySupplierForm() {
             setAreasOptions(temp);
             setAddressData(res?.data[0]?.PostOffice);
           }
-        }).catch((error) => console.log(error));
+        })
+        .catch((error) => console.log(error));
     }
   };
 
@@ -71,21 +78,39 @@ function MySupplierForm() {
           if (!res?.data) {
             setNoDataFound(true);
           } else {
-            setValue("name", res?.data?.name);
-            setValue("email", res?.data?.email);
-            setValue("phone", res?.data?.phone);
-            setValue("country", res?.data?.country)
-            setValue("city", res?.data?.city);
-            setValue("state", res?.data?.state);
-            setValue("pincode", res?.data?.pincode);
-            setValue("gst_no", res?.data?.gst_no);
+            setValue("area", {
+              id: res?.data?.area ?? "",
+              label: res?.data?.area ?? "",
+            });
+            setValue("name", res?.data?.name ?? "");
+            setValue("city", res?.data?.city ?? "");
+            setValue("email", res?.data?.email ?? "");
+            setValue("phone", res?.data?.phone ?? "");
+            setValue("state", res?.data?.state ?? "");
+            setValue("gst_no", res?.data?.gst_no ?? "");
+            setValue("tehsil", res?.data?.tehsil ?? "");
+            setValue("country", res?.data?.country ?? "");
+            setValue("pincode", res?.data?.pincode ?? "");
+            setValue("ward_no", res?.data?.ward_no ?? "");
+            setValue("shop_no", res?.data?.shop_no ?? "");
+            setValue("sector_no", res?.data?.sector_no ?? "");
+            setValue("street_no", res?.data?.street_no ?? "");
+            setValue("street_name", res?.data?.street_name ?? "");
           }
         }
-      }).catch((error) => console.log(error)).finally(() => setLoading(false));
+      })
+      .catch((error) => console.log(error))
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {
-    setValue("is_gst_required", true)
+    if (
+      user?.data?.selected_store?.is_exempted != 1 &&
+      user?.data?.selected_store?.type_of_ownership ==
+        AppConfig.store_register_id
+    ) {
+      setValue("is_gst_required", true);
+    }
     if (supplier_id) {
       getSupplierDetails();
     }
@@ -94,13 +119,17 @@ function MySupplierForm() {
   const onSubmit = (data) => {
     setLoading(true);
     const _form = new FormData();
-    _form.append("store_id", user?.data?.selected_store?.id)
-    _form.append('address', 'address')
+
+    _form.append("address", data?.area);
+    _form.append("store_id", user?.data?.selected_store?.id);
+
     for (const key of Object.keys(data)) {
-      if (key == 'area') {
-        _form.append(key, data[key]?.id);
-      } else {
-        _form.append(key, data[key]);
+      if (data?.[key] && key !== "address") {
+        if (key == "area") {
+          _form.append(key, data[key]?.id);
+        } else {
+          _form.append(key, data[key]);
+        }
       }
     }
 
@@ -114,7 +143,9 @@ function MySupplierForm() {
             );
             navigate(-1);
           }
-        }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        })
+        .catch((error) => console.log(error))
+        .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT");
       _form.append("supplier_id", supplier_id);
@@ -127,7 +158,9 @@ function MySupplierForm() {
             );
             navigate(-1);
           }
-        }).catch((error) => console.log(error)).finally(() => setLoading(false));
+        })
+        .catch((error) => console.log(error))
+        .finally(() => setLoading(false));
     }
   };
 
@@ -201,28 +234,32 @@ function MySupplierForm() {
                   )}
                 />
 
-                  <Controller
-                    name="gst_no"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        className="mx-4 mt-8 mb-16"
-                        label={t("GSTNUMBEROPTIONAL")}
-                        type="text"
-                        variant="outlined"
-                        onChange={(e) => {
-                          field.onChange(e)
-                          if (e.target.value) {
-                            setValue("gst_no", e.target.value?.toUpperCase())
-                          }
-                        }}
-                        error={errors?.gst_no || ""}
-                        helperText={errors?.gst_no?.message || ""}
-                      />
-                    )}
-                  />
+                {user?.data?.selected_store?.is_exempted != 1 &&
+                  user?.data?.selected_store?.type_of_ownership ==
+                    AppConfig.store_register_id && (
+                    <Controller
+                      name="gst_no"
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          type="text"
+                          variant="outlined"
+                          className="mx-4 mt-8 mb-16"
+                          error={errors?.gst_no || ""}
+                          label={t("GSTNUMBEROPTIONAL")}
+                          onChange={(e) => {
+                            field.onChange(e);
+                            if (e.target.value) {
+                              setValue("gst_no", e.target.value?.toUpperCase());
+                            }
+                          }}
+                          helperText={errors?.gst_no?.message || ""}
+                        />
+                      )}
+                    />
+                  )}
 
                 <Controller
                   name="pincode"
@@ -315,6 +352,97 @@ function MySupplierForm() {
                       variant="outlined"
                       disabled
                       fullWidth
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="tehsil"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      fullWidth
+                      {...field}
+                      type="text"
+                      label="Tehsil"
+                      variant="outlined"
+                      className="mx-4 mt-8 mb-16"
+                      error={errors?.tehsil?.message}
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="ward_no"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      fullWidth
+                      {...field}
+                      type="number"
+                      variant="outlined"
+                      label="Ward No. (Optional)"
+                      className="mx-4 mt-8 mb-16"
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="sector_no"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      fullWidth
+                      {...field}
+                      type="number"
+                      variant="outlined"
+                      className="mx-4 mt-8 mb-16"
+                      label="Sector No. (Optional)"
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="shop_no"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      fullWidth
+                      {...field}
+                      type="number"
+                      variant="outlined"
+                      label="Shop No. (Optional)"
+                      className="mx-4 mt-8 mb-16"
+                    />
+                  )}
+                />
+
+                <Controller
+                  control={control}
+                  name="street_name"
+                  render={({ field }) => (
+                    <TextField
+                      fullWidth
+                      {...field}
+                      type="text"
+                      variant="outlined"
+                      className="mx-4 mt-8 mb-16"
+                      label="Street Name (Optional)"
+                    />
+                  )}
+                />
+
+                <Controller
+                  name="street_no"
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      fullWidth
+                      {...field}
+                      type="number"
+                      variant="outlined"
+                      className="mx-4 mt-8 mb-16"
+                      label="Street No. (Optional)"
                     />
                   )}
                 />
