@@ -1,11 +1,10 @@
-import AccountingDashboard from "../accounting-dashboard/AccountingDashboard"
 import OpeningBalanceForm from "./form/OpeningBalanceForm"
 import i18n from "src/i18n"
 import en from "./i18n/en"
 import hi from "./i18n/hi"
 
 i18n.addResourceBundle("en", "opening-balance", en)
-i18n.addResourceBundle("tr", "opening-balance", hi)
+i18n.addResourceBundle("hi", "opening-balance", hi)
 
 const OpeningBalanceConfing = {
     settings: {
@@ -15,12 +14,7 @@ const OpeningBalanceConfing = {
     },
     routes: [
         {
-            permission: '',
-            path: '/apps/accounts-inventory/dashboard',
-            element: <AccountingDashboard />
-        },
-        {
-            permission: 'accounting_opening_balance',
+            permission: 'bcp_opening_balance',
             path: '/apps/opening-balance/form',
             element: <OpeningBalanceForm />
         }

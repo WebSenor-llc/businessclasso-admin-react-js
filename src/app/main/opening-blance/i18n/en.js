@@ -15,6 +15,7 @@ const locale = {
     LESS: "Less",
     BALANCEAFTERUPDATE: "Balance after update",
     CANCEL: "Cancel",
+    AFFECTEDLEDGER: "Affected Ledger",
 }
 
 export default locale
