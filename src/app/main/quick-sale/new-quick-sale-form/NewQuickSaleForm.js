@@ -34,6 +34,7 @@ import Summary from "./Summary";
 import AppConfig from "src/utils/appConfig";
 import FuseInformation from "src/app/common/information/FuseInformation";
 import { useTranslation } from "react-i18next";
+import SearchCustomer from "./SearchCustomer";
 
 const deliver_status = [
   { id: "Pending", label: "PENDING" },
@@ -65,6 +66,8 @@ const defaultValues = {
   priceErrors: [],
   isTaxRequired: false,
   isSameState: false,
+  customerName: "",
+  mobileNumber: { id: "", label: "" },
 };
 
 function NewQuickSaleForm() {
@@ -79,13 +82,15 @@ function NewQuickSaleForm() {
   const [debounceTimer, setDebounceTimer] = useState(null);
   const [paymentMethods, setPaymentMethods] = useState([]);
   const [cheque, setCheque] = useState(null);
-  const [states, setStates] = useState([]);
   const [itemType, setItemType] = useState("Product");
+  const [subType, setSubType] = useState("Product");
   const [isRecorded, setIsRecorded] = useState(false);
   const [selectedPayment, setSelectedPayment] = useState("Cash");
   const [selectedDelivery, setSelectedDelivery] = useState("Delivered");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [requestedCustomer, setRequestedCustomer] = useState(null);
+  const [supplyState, setSupplyState] = useState(null);
+
   const {
     handleSubmit,
     control,
@@ -99,118 +104,7 @@ function NewQuickSaleForm() {
     resolver: yupResolver(schema),
   });
 
-  function fetCustomers(searchedText) {
-    if (debounceTimer) {
-      clearTimeout(debounceTimer);
-    }
-    const timer = setTimeout(() => {
-      if (!searchedText) {
-        setCustomers([]);
-        setCustomerLoading(false);
-        return;
-      }
-      apiService
-        .getDropdownDataWithPagination(
-          `customer-list?store_id=${user?.data?.selected_store?.id}&`,
-          searchedText
-        )
-        .then((res) => {
-          if (res?.code == 200) {
-            const non_registered = [];
-            res?.data?.customers?.map((item) => {
-              let label = item?.name;
-              if (item?.phone) {
-                label += `| ${item?.phone}`;
-              }
-              non_registered.push({
-                id: item?.id,
-                label,
-                name: item?.name,
-                phone: item?.phone,
-                state: item?.state,
-                isRegistered: false,
-              });
-            });
-            const registered = [];
-            res?.data?.users?.map((item) => {
-              const label = item?.name + " | " + item?.mobile;
-              registered.push({
-                id: item?.id,
-                label,
-                name: item?.name,
-                phone: item?.mobile,
-                state: item?.address?.state,
-                store_id: item?.store_id,
-                address: item?.address,
-                isRegistered: true,
-              });
-            });
-            const totalCustomers = [...non_registered, ...registered];
-
-            if (totalCustomers.length) {
-              setCustomers(totalCustomers);
-            } else {
-              setValue("customer", { id: "", label: searchedText });
-              setSelectedCustomer({
-                id: "",
-                label: searchedText,
-                name: searchedText,
-                isRegistered: false,
-              });
-            }
-          }
-        })
-        .catch((error) => console.log(error))
-        .finally(() => setCustomerLoading(false));
-    }, 1000);
-    setDebounceTimer(timer);
-  }
-
-  function handleSelectCutomer(customer) {
-    setValue("phone", customer?.phone || "");
-    setValue("state", { id: "", label: customer?.state || "" });
-    setSelectedCustomer(customer);
-    const area = customer?.address?.area ? customer?.address?.area + ", " : "";
-    const city = customer?.address?.city ? customer?.address?.city + ", " : "";
-    const state = customer?.address?.state
-      ? customer?.address?.state + ", "
-      : "";
-    const country = customer?.address?.country
-      ? customer?.address?.country + ", "
-      : "";
-    const pincode = customer?.address?.pincode
-      ? customer?.address?.pincode
-      : "";
-    const fullAddress = area + city + state + country + pincode;
-    if (customer?.address?.state) {
-      setValue("full_address", fullAddress || "");
-    } else {
-      setValue("full_address", "");
-    }
-    if (customer?.state == user?.data?.selected_store?.state) {
-      setValue("isSameState", true);
-    } else {
-      setValue("isSameState", false);
-    }
-  }
-
-  function getStates() {
-    apiService
-      .getStates(101)
-      .then((res) => {
-        if (res?.status == 200) {
-          const tempStates = [];
-          res?.data?.map((item) => {
-            tempStates.push({ id: item?.id, label: item?.name });
-          });
-          setStates(tempStates);
-        }
-      })
-      .catch((error) => console.log(error));
-  }
-
   useEffect(() => {
-    getStates();
     if (location?.state?.requested_customer) {
       const request_customer = location?.state?.requested_customer;
       setValue("customer", {
@@ -279,7 +173,7 @@ function NewQuickSaleForm() {
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
           );
-          navigate("/apps/total-sale/list?default_tab=3");
+          navigate("/apps/total-sale/list");
         }
       })
       .catch((error) => console.log(error))
@@ -304,13 +198,13 @@ function NewQuickSaleForm() {
 
   function createCustomer(data, _payload) {
     const _form = new FormData();
-    _form.append("name", selectedCustomer?.name);
     _form.append("type", "Customer");
-    _form.append("phone", data?.phone);
-    _form.append("state", data?.state?.label);
+    _form.append("state", supplyState?.label);
+    _form.append("name", selectedCustomer?.name);
+    _form.append("mobile", selectedCustomer?.mobile);
     _form.append("store_id", user?.data?.selected_store?.id);
     apiService
-      .createSupplier(_form)
+      .createQuickSaleCustomer(_form)
       .then((res) => {
         if (res?.code === 200) {
           createQuotation(_payload, data, res?.data);
@@ -321,122 +215,146 @@ function NewQuickSaleForm() {
   }
 
   function onSubmit(data) {
-    setLoading(true);
-    const _payload = new FormData();
-    _payload.append("store_id", user?.data?.selected_store?.id);
-    _payload.append("sale_total", data?.sale_total);
-    _payload.append(
-      "payable_amount",
-      selectedPayment == "Online"
-        ? 0
-        : parseFloat(data?.payable_amount)?.toFixed(2) || 0
-    );
-    _payload.append("payment_method", selectedPayment);
-    _payload.append("delivery_status", selectedDelivery);
-    _payload.append("delivery_address", data?.full_address);
-    if (data?.remark) {
-      _payload.append("remark", data?.remark);
-    }
-    if (data?.customer?.id) {
-      _payload.append("customer_id", selectedCustomer?.id);
-    }
-    _payload.append("customer_name", selectedCustomer?.name);
-    _payload.append(
-      "is_user_registered",
-      selectedCustomer?.isRegistered ? 1 : 0
-    );
-    if (data?.phone) {
-      _payload.append("phone", data?.phone);
-    }
-    if (data?.state?.label) {
-      _payload.append("state", data?.state?.label);
-    }
-    if (selectedPayment == "Online") {
-      _payload.append("payment_status", "Unpaid");
-    } else {
-      if (Number(data?.payable_amount) == Number(data?.sale_total)) {
-        _payload.append("payment_status", "Paid");
-      } else if (!Number(data?.payable_amount)) {
+    if (checkCustomerValidation()) {
+      setLoading(true);
+      const _payload = new FormData();
+      _payload.append("store_id", user?.data?.selected_store?.id);
+      _payload.append("sale_total", data?.sale_total);
+      _payload.append(
+        "payable_amount",
+        selectedPayment == "Online"
+          ? 0
+          : parseFloat(data?.payable_amount)?.toFixed(2) || 0
+      );
+      _payload.append("payment_method", selectedPayment);
+      _payload.append("delivery_status", selectedDelivery);
+      _payload.append("delivery_address", data?.full_address);
+      if (data?.remark) {
+        _payload.append("remark", data?.remark);
+      }
+      if (selectedCustomer?.id) {
+        _payload.append("customer_id", selectedCustomer?.id);
+      }
+      _payload.append(
+        "customer_name",
+        selectedCustomer?.name || data?.customer?.label
+      );
+      if (selectedCustomer?.mobile) {
+        _payload.append("phone", selectedCustomer?.mobile);
+      }
+      if (supplyState?.label) {
+        _payload.append("state", supplyState?.label);
+      }
+      if (selectedPayment == "Online") {
         _payload.append("payment_status", "Unpaid");
       } else {
-        _payload.append("payment_status", "Partially");
+        if (Number(data?.payable_amount) == Number(data?.sale_total)) {
+          _payload.append("payment_status", "Paid");
+        } else if (!Number(data?.payable_amount)) {
+          _payload.append("payment_status", "Unpaid");
+        } else {
+          _payload.append("payment_status", "Partially");
+        }
       }
-    }
-    if (data?.payment_method == "Cheque") {
-      _payload.append("cheque", cheque);
-      _payload.append("cheque_no", data?.cheque_no);
-      _payload.append(
-        "cheque_date",
-        dayjs(data?.cheque_date).format("YYYY-MM-DD")
-      );
-    }
-
-    products?.map((item, index) => {
-      _payload.append(`product[${index}][id]`, item?.product?.id);
-      _payload.append(`product[${index}][product_name]`, item?.product?.label);
-      _payload.append(`product[${index}][qty]`, item?.qty);
-      _payload.append(
-        `product[${index}][price]`,
-        parseFloat(item?.per_unit_selling_price)?.toFixed(2)
-      );
-      _payload.append(
-        `product[${index}][tax_value]`,
-        parseFloat(item?.tax_value)?.toFixed(2) || 0
-      );
-      _payload.append(`product[${index}][tax_type]`, item?.tax_type || 0);
-      _payload.append(`product[${index}][cashback]`, item?.cashback || 0);
-      _payload.append(
-        `product[${index}][cashback_type]`,
-        item?.cashback_type || ""
-      );
-      _payload.append(`product[${index}][item_type]`, item?.item_type);
-      if (item?.imei) {
-        _payload.append(`product[${index}][common_identifier]`, item?.imei);
-      }
-      if (item?.purchase_item_id) {
+      if (data?.payment_method == "Cheque") {
+        _payload.append("cheque", cheque);
+        _payload.append("cheque_no", data?.cheque_no);
         _payload.append(
-          `product[${index}][purchase_item_id]`,
-          item?.purchase_item_id
+          "cheque_date",
+          dayjs(data?.cheque_date).format("YYYY-MM-DD")
         );
       }
-      if (data?.gst_category?.id != "GST") {
-        _payload.append(`product[${index}][tax]`, 0);
-      } else {
-        _payload.append(`product[${index}][tax]`, item?.tax || 0);
-      }
-      if (item?.unit?.label) {
-        _payload.append(
-          `product[${index}][unit]`,
-          item?.unit?.id || item?.unit?.label
-        );
-      }
-    });
 
-    if (
-      isRecorded ||
-      data?.gst_category?.id == "GST" ||
-      !products?.[0]?.isTaxEditable
-    ) {
-      if (!selectedCustomer?.id) {
-        createCustomer(data, _payload);
+      products?.map((item, index) => {
+        _payload.append(`product[${index}][id]`, item?.product?.id);
+        _payload.append(
+          `product[${index}][product_name]`,
+          item?.product?.label
+        );
+        _payload.append(`product[${index}][qty]`, item?.qty);
+        _payload.append(
+          `product[${index}][price]`,
+          parseFloat(item?.per_unit_selling_price)?.toFixed(2)
+        );
+        _payload.append(
+          `product[${index}][tax_value]`,
+          parseFloat(item?.tax_value)?.toFixed(2) || 0
+        );
+        _payload.append(`product[${index}][tax_type]`, item?.tax_type || 0);
+        _payload.append(`product[${index}][cashback]`, item?.cashback || 0);
+        _payload.append(
+          `product[${index}][cashback_type]`,
+          item?.cashback_type || ""
+        );
+        _payload.append(`product[${index}][item_type]`, item?.item_type);
+        if (item?.imei) {
+          _payload.append(`product[${index}][common_identifier]`, item?.imei);
+        }
+        if (item?.purchase_item_id) {
+          _payload.append(
+            `product[${index}][purchase_item_id]`,
+            item?.purchase_item_id
+          );
+        }
+        if (data?.gst_category?.id != "GST") {
+          _payload.append(`product[${index}][tax]`, 0);
+        } else {
+          _payload.append(`product[${index}][tax]`, item?.tax || 0);
+        }
+        if (item?.unit?.label) {
+          _payload.append(
+            `product[${index}][unit]`,
+            item?.unit?.id || item?.unit?.label
+          );
+        }
+        if (item?.expiry_date && item?.item_type == "Service") {
+          _payload.append(
+            `product[${index}][subscription_expiry]`,
+            dayjs(item?.expiry_date).format("YYYY-MM-DD")
+          );
+        }
+      });
+
+      if (
+        isRecorded ||
+        data?.gst_category?.id == "GST" ||
+        !products?.[0]?.isTaxEditable
+      ) {
+        if (!selectedCustomer?.id) {
+          createCustomer(data, _payload);
+        } else {
+          createQuotation(_payload, data);
+        }
       } else {
-        createQuotation(_payload, data);
+        apiService
+          .createQuickSale(_payload)
+          .then((res) => {
+            if (res?.code == 200) {
+              navigate("/apps/total-sale/list");
+              store.dispatch(
+                showMessage({ message: res?.message, variant: "success" })
+              );
+            }
+          })
+          .catch((error) => console.log(error))
+          .finally(() => setLoading(false));
       }
-    } else {
-      apiService
-        .createQuickSale(_payload)
-        .then((res) => {
-          if (res?.code == 200) {
-            navigate("/apps/quick-sale/list");
-            store.dispatch(
-              showMessage({ message: res?.message, variant: "success" })
-            );
-          }
-        })
-        .catch((error) => console.log(error))
-        .finally(() => setLoading(false));
     }
   }
+
+  const checkCustomerValidation = () => {
+    if (!selectedCustomer?.mobile) {
+      alert("Customer mobile number is required.");
+      return false;
+    } else if (selectedCustomer?.mobile?.length != 10) {
+      alert("Customer mobile number must be 10 digits.");
+      return false;
+    } else if (!selectedCustomer?.name) {
+      alert("Customer name is required.");
+      return false;
+    }
+    return true;
+  };
 
   useEffect(() => {
     if (products?.length && !products?.[0]?.isEditable) {
@@ -448,8 +366,8 @@ function NewQuickSaleForm() {
   }, [products]);
 
   useEffect(() => {
-    setIsRecorded(true);
-    setValue("isTaxRequired", true);
+      setIsRecorded(true);
+      setValue("isTaxRequired", true);
   }, [watch("gst_category")]);
 
   return (
@@ -457,7 +375,9 @@ function NewQuickSaleForm() {
       <FusePageCarded
         header={
           <CommonFormHeader
+            hideSaveButton
             title={t("QUICKSELL")}
+            helpVideoType={"sale"}
             navigateBack={() => navigate(-1)}
             disabled={
               Boolean(loading) ||
@@ -466,7 +386,6 @@ function NewQuickSaleForm() {
               Boolean(watch("cashbackErrors")?.some((el) => el != "")) ||
               Boolean(watch("taxErrors")?.some((el) => el != ""))
             }
-            hideSaveButton
           />
         }
         content={
@@ -474,158 +393,17 @@ function NewQuickSaleForm() {
             <FuseLoading />
           ) : (
             <div className="p-16 sm:p-24 min-h-[60vh]">
-              <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-20 mt-10">
-                <Controller
-                  name="customer"
-                  defaultValue=""
-                  control={control}
-                  render={({ field: { onChange, value } }) => (
-                    <Autocomplete
-                      onChange={(event, item) => {
-                        onChange(item);
-                        handleSelectCutomer(item);
-                      }}
-                      value={value}
-                      disablePortal
-                      freeSolo
-                      loading={Boolean(customerLoading)}
-                      onInputChange={(event, newInputValue) => {
-                        setCustomerLoading(true);
-                        if (event?.target.value === newInputValue) {
-                          setValue("customer", {
-                            id: "",
-                            label: newInputValue,
-                          });
-                          fetCustomers(newInputValue);
-                        }
-                      }}
-                      readOnly={Boolean(requestedCustomer?.id)}
-                      options={customers}
-                      filterOptions={(options) => options}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          label={t("CUSTOMER")}
-                          error={
-                            errors?.customer?.message ||
-                            errors?.customer?.label?.message ||
-                            ""
-                          }
-                          helperText={
-                            errors?.customer?.message ||
-                            errors?.customer?.label?.message ||
-                            ""
-                          }
-                        />
-                      )}
-                    />
-                  )}
-                />
-
-                {location?.state?.sellRequestData?.user_info == 1 ? (
-                  <Controller
-                    name="phone"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        type="number"
-                        label={t("CUSTOMERMOBILENUMBER")}
-                        InputProps={{
-                          readOnly:
-                            Boolean(
-                              location?.state?.sellRequestData?.user_info == 1
-                            ) ||
-                            Boolean(
-                              location?.state?.sellRequestData?.user_info == 0
-                            ),
-                        }}
-                        error={errors?.phone?.message || ""}
-                        helperText={errors?.phone?.message || ""}
-                      />
-                    )}
-                  />
-                ) : (
-                  <Controller
-                    name="phone"
-                    defaultValue=""
-                    control={control}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        type={
-                          location?.state?.sellRequestData?.user_info == 0
-                            ? "text"
-                            : "number"
-                        }
-                        label={t("CUSTOMERMOBILENUMBER")}
-                        InputProps={{
-                          readOnly:
-                            Boolean(
-                              location?.state?.sellRequestData?.user_info == 1
-                            ) ||
-                            Boolean(
-                              location?.state?.sellRequestData?.user_info == 0
-                            ),
-                        }}
-                        error={errors?.phone?.message || ""}
-                        helperText={errors?.phone?.message || ""}
-                      />
-                    )}
-                  />
+              <SearchCustomer
+                setValue={setValue}
+                supplyState={supplyState}
+                selected={selectedCustomer}
+                setSupplyState={setSupplyState}
+                setSelected={setSelectedCustomer}
+                isGst={watch("gst_category")?.id === "GST"}
+                disabledState={Boolean(
+                  location?.state?.sellRequestData?.user_info == 1
                 )}
-
-                {watch("gst_category")?.id == "GST" && (
-                  <Controller
-                    name="state"
-                    defaultValue=""
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                      <Autocomplete
-                        onChange={(event, item) => {
-                          onChange(item);
-                          if (
-                            item?.label == user?.data?.selected_store?.state
-                          ) {
-                            setValue("isSameState", true);
-                          } else {
-                            setValue("isSameState", false);
-                          }
-                        }}
-                        value={value}
-                        disablePortal
-                        options={states}
-                        readOnly={Boolean(
-                          location?.state?.sellRequestData?.user_info == 1
-                        )}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            label={t("SUPPLYSTATE")}
-                            error={errors?.state?.label?.message || ""}
-                            helperText={errors?.state?.label?.message || ""}
-                          />
-                        )}
-                      />
-                    )}
-                  />
-                )}
-                <Controller
-                  name="full_address"
-                  defaultValue=""
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      type="text"
-                      label={t("DELIVERYADDRESS")}
-                      error={errors?.full_address?.message || ""}
-                      helperText={errors?.full_address?.message || ""}
-                    />
-                  )}
-                />
-              </div>
+              />
 
               <FormControl className="mt-20">
                 <FormLabel component="legend">
@@ -637,7 +415,10 @@ function NewQuickSaleForm() {
                   aria-labelledby="demo-row-radio-buttons-group-label"
                   name="row-radio-buttons-group"
                   value={itemType}
-                  onChange={(e) => setItemType(e.target.value)}
+                  onChange={(e) => {
+                    setItemType(e.target.value);
+                    setSubType("Product");
+                  }}
                 >
                   <FormControlLabel
                     value="Product"
@@ -649,12 +430,39 @@ function NewQuickSaleForm() {
                     control={<Radio />}
                     label={t("SERVICE")}
                   />
+                  {/* <FormControlLabel
+                    value="IMEI"
+                    control={<Radio />}
+                    label={t("imeinumber")}
+                  /> */}
                 </RadioGroup>
               </FormControl>
+
+              {itemType === "Product" && (
+                <RadioGroup
+                  row
+                  aria-labelledby="demo-row-radio-buttons-group-label"
+                  name="row-radio-buttons-group"
+                  value={subType}
+                  onChange={(e) => setSubType(e.target.value)}
+                >
+                  <FormControlLabel
+                    value="Product"
+                    control={<Radio />}
+                    label={t("BYNAME")}
+                  />
+                  <FormControlLabel
+                    value="IMEI"
+                    control={<Radio />}
+                    label={t("imeinumber")}
+                  />
+                </RadioGroup>
+              )}
 
               <SearchProducts
                 t={t}
                 itemType={itemType}
+                subType={subType}
                 products={products}
                 setProducts={setProducts}
                 setPrevValue={setValue}
@@ -690,14 +498,14 @@ function NewQuickSaleForm() {
                   errors={errors}
                   control={control}
                   setValue={setValue}
+                  selectedPayment={selectedPayment}
                   setSelectedPayment={setSelectedPayment}
                   clearErrors={clearErrors}
-                  selectedPayment={selectedPayment}
                 />
               )}
 
               {products?.length > 0 && (
-                <div className="mt-20 grid grid-cols-4">
+                <div className="mt-20 w-[50%]">
                   <Controller
                     name="gst_category"
                     defaultValue=""

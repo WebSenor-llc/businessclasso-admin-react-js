@@ -73,8 +73,8 @@ const locale = {
   MYCUSTOMERS: "My Customers",
   PURCHASEMANAGEMENT: "Purchase Management",
   SELLMANAGEMENT: "Sale Management",
-  ADDQUICKSELL: "Add Quick Sale",
-  QUICKSELLLIST: "Quick Sale List",
+  ADDQUICKSELL: "Add Sale",
+  QUICKSELLLIST: "Sale List",
   ADDACCOUNTINGSELL: "Add Accounting Sale",
   ACCOUNTINGSELLLIST: "Accounting Sale List",
   SELLRETURN: "Sale Return",
@@ -109,6 +109,8 @@ const locale = {
   globalproductservice: "Global Product / Service",
   globalunits: "Global Units",
   globalhsn: "Global HSN",
+  SALELIST: "Sale List",
+  AddSale: "Add Sale"
 };
 
 export default locale;

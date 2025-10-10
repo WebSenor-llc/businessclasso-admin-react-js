@@ -104,13 +104,6 @@ function MySupplierForm() {
   };
 
   useEffect(() => {
-    if (
-      user?.data?.selected_store?.is_exempted != 1 &&
-      user?.data?.selected_store?.type_of_ownership ==
-        AppConfig.store_register_id
-    ) {
-      setValue("is_gst_required", true);
-    }
     if (supplier_id) {
       getSupplierDetails();
     }
@@ -234,32 +227,28 @@ function MySupplierForm() {
                   )}
                 />
 
-                {user?.data?.selected_store?.is_exempted != 1 &&
-                  user?.data?.selected_store?.type_of_ownership ==
-                    AppConfig.store_register_id && (
-                    <Controller
-                      name="gst_no"
-                      defaultValue=""
-                      control={control}
-                      render={({ field }) => (
-                        <TextField
-                          {...field}
-                          type="text"
-                          variant="outlined"
-                          className="mx-4 mt-8 mb-16"
-                          error={errors?.gst_no || ""}
-                          label={t("GSTNUMBEROPTIONAL")}
-                          onChange={(e) => {
-                            field.onChange(e);
-                            if (e.target.value) {
-                              setValue("gst_no", e.target.value?.toUpperCase());
-                            }
-                          }}
-                          helperText={errors?.gst_no?.message || ""}
-                        />
-                      )}
+                <Controller
+                  name="gst_no"
+                  defaultValue=""
+                  control={control}
+                  render={({ field }) => (
+                    <TextField
+                      {...field}
+                      type="text"
+                      variant="outlined"
+                      className="mx-4 mt-8 mb-16"
+                      error={errors?.gst_no || ""}
+                      label={t("GSTNUMBEROPTIONAL")}
+                      onChange={(e) => {
+                        field.onChange(e);
+                        if (e.target.value) {
+                          setValue("gst_no", e.target.value?.toUpperCase());
+                        }
+                      }}
+                      helperText={errors?.gst_no?.message || ""}
                     />
                   )}
+                />
 
                 <Controller
                   name="pincode"

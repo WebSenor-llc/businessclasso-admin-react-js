@@ -189,6 +189,15 @@ const commonUtils = {
       ?.join(" ");
   },
 
+  convertKeyToTitle(key) {
+    if (!key) return "";
+    return key
+      ?.toLowerCase()
+      ?.split("_")
+      ?.map((word) => word?.charAt(0)?.toUpperCase() + word?.slice(1))
+      ?.join(" ");
+  },
+
   getFullAddress(addressObj) {
     const {
       shop_no,

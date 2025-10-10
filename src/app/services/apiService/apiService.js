@@ -3598,9 +3598,9 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
-  getUnitsStoreId = () => {
+  getUnitsStoreId = (storeId) => {
     return new Promise((resolve, reject) => {
-      http.get("/unit").then((response) => {
+      http.get(`/get-unit?store_id=${storeId}`).then((response) => {
         if (response.code === 200) {
           resolve(response.data);
         } else if (response.code === 504) {

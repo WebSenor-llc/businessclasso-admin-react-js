@@ -82,16 +82,16 @@ export const accounting_quickpanel_options = [
     },
     {
         permission: '',
-        title: "QUICKSELL",
+        title: "Add Sale",
         path: '/apps/quick-sale/form',
         icon: <SellOutlinedIcon sx={{ fontSize: 30 }} />
     },
-    {
-        permission: '',
-        title: "ACCOUNTINGSELL",
-        path: '/apps/vendor-to-vendor-sale/form',
-        icon: <LoyaltyOutlinedIcon sx={{ fontSize: 30 }} />
-    },
+    // {
+    //     permission: '',
+    //     title: "ACCOUNTINGSELL",
+    //     path: '/apps/vendor-to-vendor-sale/form',
+    //     icon: <LoyaltyOutlinedIcon sx={{ fontSize: 30 }} />
+    // },
     {
         permission: '',
         title: "SELLRETURNLIST",
