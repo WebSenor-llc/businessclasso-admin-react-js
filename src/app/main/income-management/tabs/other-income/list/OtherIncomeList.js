@@ -57,7 +57,7 @@ function OtherIncomeList({ t }) {
     const [permission, setPermission] = useState(false);
     const [tableData, setTableData] = useState(null);
     const [expanded, setExpanded] = useState(false)
-    const allPermissions = useSelector(({ auth }) => auth.permissions)
+    const allPermissions = useSelector(({ auth }) => auth?.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -69,7 +69,6 @@ function OtherIncomeList({ t }) {
 
     return (
         <>
-            {hasActionPermission("accounting_income_create", allPermissions) ? (
                 <div className="mb-10">
                     <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
                         <AccordionSummary
@@ -86,7 +85,6 @@ function OtherIncomeList({ t }) {
                         </AccordionDetails>
                     </Accordion>
                 </div>
-            ) : ""}
 
             <FusePageCarded
                 classes={{

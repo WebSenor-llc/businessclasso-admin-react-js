@@ -26,7 +26,7 @@ function IncomeManagement() {
 
     return (
         <Root
-            header={<CommonListHeader title={t("INCOMEMANAGEMENT")} navigateBack={() => navigate(-1)} />}
+            header={<CommonListHeader title={t("INCOMEMANAGEMENT")} navigateBack={() => navigate(-1)} helpVideoType={"expense_income_management"} />}
             content={
                 <div className="w-full p-12 pt-16 sm:pt-24 lg:ltr:pr-0 lg:rtl:pl-0">
                     <Tabs

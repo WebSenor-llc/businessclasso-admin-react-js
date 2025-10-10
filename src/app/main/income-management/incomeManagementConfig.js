@@ -1,26 +1,25 @@
-import IncomeManagement from "./IncomeManagement"
-import i18n from "src/i18n"
-import en from "./i18n/en"
-import hi from "./i18n/hi"
+import IncomeManagement from "./IncomeManagement";
+import i18n from "src/i18n";
+import en from "./i18n/en";
+import hi from "./i18n/hi";
 
-i18n.addResourceBundle("en", "manage-income", en)
-i18n.addResourceBundle("tr", "manage-income", hi)
+i18n.addResourceBundle("en", "manage-income", en);
+i18n.addResourceBundle("hi", "manage-income", hi);
 
 const IncomeManagementConfig = {
-    settings: {
-        layout: {
-          config: {},
-        },
-      },
-    
-      routes: [
-        {
-          permission: 'accounting_manage_income',
-          path: "/apps/manage-income",
-          kyc_need: true,
-          element: <IncomeManagement />,
-        },
-      ],
-}
+  settings: {
+    layout: {
+      config: {},
+    },
+  },
 
-export default IncomeManagementConfig
+  routes: [
+    {
+      permission: "",
+      path: "/apps/manage-income",
+      element: <IncomeManagement />,
+    },
+  ],
+};
+
+export default IncomeManagementConfig;

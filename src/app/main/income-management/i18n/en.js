@@ -14,6 +14,7 @@ const locale = {
     MONTHLYINCOME: "Monthly Income",
     ANNUALLYINCOME: "Annually Income",
     CHOOSELEDGERTYPE: "Choose Ledger Type",
+    DELETE: "Delete"
 }
 
 export default locale
