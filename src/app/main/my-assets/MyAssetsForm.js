@@ -236,7 +236,7 @@ function MyAssetsForm() {
                   )}
                 />
               </div>
-              <div>
+              <div className="mt-10">
                 <FormControl>
                   <FormLabel component="legend"> {t("CHOOSELEDGERTYPE")} </FormLabel>
                   <RadioGroup
