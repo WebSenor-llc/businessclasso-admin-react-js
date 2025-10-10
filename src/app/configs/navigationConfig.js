@@ -619,7 +619,7 @@ const navigationConfig = [
               // },
               {
                 id: "accounts.total-sale",
-                title: "Accounting Sale List",
+                title: "Sale List",
                 type: "item",
                 sub_title: "",
                 permission: ["accounting_accounting_sell_read"],

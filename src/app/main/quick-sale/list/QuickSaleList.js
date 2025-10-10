@@ -166,7 +166,6 @@ function QuickSaleList() {
                     action="/apps/quick-sale/form"
                     checkPermission={checkPermission}
                     visibleButton={permission}
-                    permission={"accounting_quick_sell_create"}
                 />
             }
             content={
@@ -191,7 +190,6 @@ function QuickSaleList() {
                         isRefresh={refreshTable}
                         resetRefresh={setRefreshTable}
                         downloadInvoice={
-                            hasActionPermission("accounting_download_quick_sell_invoice", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
@@ -200,10 +198,8 @@ function QuickSaleList() {
                                 >
                                     {t("DOWNLOADINVOICE")}
                                 </Button>
-                            ) : ""
                         }
                         viewInvoice={
-                            hasActionPermission("accounting_view_quick_sell_invoice", allPermissions) ? (
                                 <Button
                                     size="small"
                                     variant="contained"
@@ -212,10 +208,8 @@ function QuickSaleList() {
                                 >
                                     {t("VIEWINVOICE")}
                                 </Button>
-                            ) : ""
                         }
                         generateEWayBill={
-                            hasActionPermission("accounting_generate_e_way_bill", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
@@ -224,10 +218,8 @@ function QuickSaleList() {
                                 >
                                     {t("GENERATEEWAYBILL")}
                                 </Button>
-                            ) : ""
                         }
                         generateEInvoice={
-                            hasActionPermission("accounting_generate_e_invoice", allPermissions) ? (
                                 <Button
                                     size="small"
                                     color="secondary"
@@ -236,7 +228,6 @@ function QuickSaleList() {
                                 >
                                     {t("GENERATEEINVOICE")}
                                 </Button>
-                            ) : ""
                         }
                     />
                 </div>

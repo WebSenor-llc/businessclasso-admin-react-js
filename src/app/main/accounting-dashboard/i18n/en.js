@@ -10,7 +10,7 @@ const locale = {
     PURCHASELIST: "Purchase List",
     PURCHASERETURNLIST: "Purchase Return List",
     QUICKSELL: "Quick Sale",
-    ACCOUNTINGSELL: "Accounting Sale",
+    ACCOUNTINGSELL: "Sale",
     SELLRETURNLIST: "Sale Return List",
     PURCHASECREDIT: 'Purchase Credit',
     SELLCREDIT: "Sale Credit",

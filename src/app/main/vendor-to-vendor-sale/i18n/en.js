@@ -8,7 +8,7 @@ const locale = {
   SHAREYOURINFO: "Do you want to share you information?",
   SUBMIT: "Submit",
   QUICKSELL: "Sale",
-  ACCOUNTINGSELL: "Accounting Sale",
+  ACCOUNTINGSELL: "Sale",
   SEARCHSELL: "Search Sale",
   DOWNLOADINVOICE: "Download Invoice",
   VIEWINVOICE: "View Invoice",
