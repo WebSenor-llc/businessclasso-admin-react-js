@@ -1,8 +1,3 @@
-import FusePageCarded from "@fuse/core/FusePageCarded";
-import { Controller, useForm } from "react-hook-form";
-import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
-import React, { useEffect, useState } from "react";
-import FuseLoading from "@fuse/core/FuseLoading";
 import {
   Autocomplete,
   CircularProgress,
@@ -14,9 +9,16 @@ import {
   Radio,
   Typography,
   Button,
+  InputAdornment,
+  Tooltip,
 } from "@mui/material";
+import FusePageCarded from "@fuse/core/FusePageCarded";
+import { Controller, useForm } from "react-hook-form";
+import CommonFormHeader from "src/app/common/common-form-header/CommonFormHeader";
+import React, { useEffect, useState } from "react";
+import FuseLoading from "@fuse/core/FuseLoading";
 import apiService from "src/app/services/apiService/apiService";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import store from "app/store/index";
 import { showMessage } from "app/store/fuse/messageSlice";
@@ -27,20 +29,23 @@ import DropdownPagination from "src/app/common/dropdown-pagination/DropdownPagin
 import FuseInformation from "src/app/common/information/FuseInformation";
 import ProductImages from "./ProductImages";
 import { useTranslation } from "react-i18next";
-import { ProductSchema } from "../../schema";
+import AppConfig from "src/utils/appConfig";
+import ProductVideo from "./ProductVideo";
 import {
   calculateExclusivePrice,
   reverseCalculate,
 } from "src/utils/calculateGSTPrice";
-import ProductVideo from "./ProductVideo";
+import CreateHSNCode from "./CreateHSNCode";
 import dayjs from "dayjs";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import ProductCatelogue from "./ProductCatelogue";
-import CreateHSNCode from "../CreateHSNCode";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import { schema } from "./schema";
 
 const defaultValues = {
+  type: "Product",
   product_id: "",
   productImages: [],
   productVideos: [],
@@ -48,20 +53,12 @@ const defaultValues = {
   unit_id: { id: "", label: "" },
   category_id: { id: "", label: "" },
   hsn_code: { id: "", label: "" },
-  price: "",
-  tax: { id: "", label: "" },
-  tax_type: "exclusive",
-  cashback_value: "",
-  cashback_type: "Fixed",
-  expiry_date: null,
   catalog: null,
   is_online: false,
-  type: "Product",
 };
 
 function ProductForm() {
   const { t } = useTranslation("manage-products");
-  const { hash } = useLocation();
   const navigate = useNavigate();
   const { user } = store.getState();
   const { product_id } = useParams();
@@ -86,25 +83,25 @@ function ProductForm() {
   const [categorySuggestion, setCategorySuggestion] = useState("");
   const [showHsnModal, setShowHsnModal] = useState(false);
   const [catelogue, setCatelogue] = useState(null);
-  const isGlobal = hash?.includes("#isGlobal");
-
   const {
     handleSubmit,
-    control,
     watch,
+    control,
     setValue,
     getValues,
     formState: { errors },
   } = useForm({
-    defaultValues,
     mode: "onChange",
-    resolver: yupResolver(ProductSchema),
+    defaultValues,
+    resolver: yupResolver(schema),
   });
+
+  const storeId = user?.data?.selected_store?.id;
 
   const getProductDetail = () => {
     setLoading(true);
     apiService
-      .getProductById(product_id, isGlobal)
+      .getProductById(product_id)
       .then((res) => {
         if (res?.code == 200) {
           if (!res?.data) {
@@ -141,7 +138,6 @@ function ProductForm() {
               id: res?.data?.unit?.id || "",
               label: res?.data?.unit?.name || "",
             });
-
             setValue("short_name", res?.data?.short_name || "");
             setValue("hsn_code", {
               id: res?.data?.hsn_code || "",
@@ -160,13 +156,6 @@ function ProductForm() {
             }
 
             setValue("is_online", res?.data?.is_online == 0 ? true : false);
-
-            if (isGlobal) {
-              setValue("status", {
-                id: res?.data?.status,
-                label: res?.data?.status,
-              });
-            }
 
             if (res?.data?.type == "Service") {
               setValue("price", res?.data?.price || "");
@@ -193,7 +182,9 @@ function ProductForm() {
 
   const getUnits = async () => {
     try {
-      const response = await apiService.getUnitsStoreId();
+      const response = await apiService.getUnitsStoreId(
+        user?.data?.selected_store?.id
+      );
       if (response?.code == 200) {
         const temp =
           response?.data?.map((el) => ({
@@ -201,22 +192,6 @@ function ProductForm() {
             label: el?.name,
           })) || [];
         setUnits(temp);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const getCategories = async () => {
-    try {
-      const response = await apiService.getCategoriesStoreId();
-      if (response?.code == 200) {
-        const temp =
-          response?.data?.data?.map((el) => ({
-            id: el?.id,
-            label: el?.name,
-          })) || [];
-        setCategories(temp);
       }
     } catch (error) {
       console.log(error);
@@ -249,8 +224,8 @@ function ProductForm() {
     setUnitCreating(true);
     try {
       const payload = new FormData();
+      payload.append(`category[0][type]`, watch("type"));
       payload.append(`category[0][name]`, categorySuggestion);
-      payload.append(`category[0][type]`, "Product");
       payload.append(`category[0][store_id]`, user?.data?.selected_store?.id);
       const response = await apiService.createProductCategory(payload);
       if (response?.code == 200) {
@@ -268,28 +243,11 @@ function ProductForm() {
     }
   };
 
-  useEffect(() => {
-    if (product_id) {
-      getProductDetail();
-      setValue("product_id", product_id);
-    }
-
-    getUnits();
-    getCategories();
-  }, []);
-
-  useEffect(() => {
-    if (isRefresh) {
-      getUnits();
-      getCategories();
-      setIsRefresh(false);
-    }
-  }, [isRefresh]);
-
   const onSubmit = (data) => {
     setLoading(true);
     const _form = new FormData();
     _form.append("store_id", user?.data?.selected_store?.id);
+    _form.append("type", data?.type);
     _form.append("status", "Active");
     if (data?.type == "Product") {
       _form.append("is_barcode", data?.barcode_no || isBarcode ? 1 : 0);
@@ -299,12 +257,27 @@ function ProductForm() {
     _form.append("hsn_code", data?.hsn_code?.id);
     _form.append("name", data?.name?.label);
     _form.append("short_name", data?.short_name || "");
-    _form.append("type", data?.type);
+
     _form.append("is_online", data?.is_online ? 0 : 1);
 
     if (catelogue && !catelogue?.id) {
       _form.append("catalog", data?.catalog);
     }
+
+    // as per the requirement 17 july 2025
+    // if (data?.type == "Service") {
+    //   _form.append("price", data?.price);
+    //   _form.append("tax_type", "exclusive");
+    //   _form.append("tax_value", data?.tax?.id);
+    //   _form.append("cashback_value", data?.cashback_value);
+    //   _form.append("cashback_type", data?.cashback_type);
+    //   if (data?.expiry_date) {
+    //     _form.append(
+    //       "expiry_date",
+    //       dayjs(data?.expiry_date).format("YYYY-MM-DD")
+    //     );
+    //   }
+    // }
 
     if (data?.master_product_id) {
       _form.append("master_product_id", data?.master_product_id);
@@ -325,27 +298,9 @@ function ProductForm() {
       }
     });
 
-    // if (data?.type == "Service") {
-    //   _form.append("price", data?.price);
-    //   _form.append("tax_type", "exclusive");
-    //   _form.append("tax_value", data?.tax?.id);
-    //   _form.append("cashback_value", data?.cashback_value);
-    //   _form.append("cashback_type", data?.cashback_type);
-    //   if (data?.expiry_date) {
-    //     _form.append(
-    //       "expiry_date",
-    //       dayjs(data?.expiry_date).format("YYYY-MM-DD")
-    //     );
-    //   }
-    // }
-
     if (!product_id) {
-      if (isGlobal) {
-        _form.append("status", "Approved");
-      }
-
       apiService
-        .createProduct(_form, isGlobal)
+        .createProduct(_form)
         .then((res) => {
           if (res?.code === 200) {
             store.dispatch(
@@ -358,14 +313,8 @@ function ProductForm() {
         .finally(() => setLoading(false));
     } else {
       _form.append("_method", "PUT");
-
-      if (isGlobal) {
-        _form.append("update_type", "product_update");
-        _form.append("status", data?.status?.id);
-      }
-
       apiService
-        .updateProduct(productData?.id, _form, isGlobal)
+        .updateProduct(productData?.id, _form)
         .then((res) => {
           if (res?.code === 200) {
             store.dispatch(
@@ -397,7 +346,7 @@ function ProductForm() {
               .searchMasterProduct(
                 user?.data?.selected_store?.id,
                 searchedText,
-                "Product"
+                watch("type")
               )
               .then((res) => {
                 if (res?.code == 200) {
@@ -487,10 +436,41 @@ function ProductForm() {
       id: product?.hsn_code || "",
       label: product?.hsn_code || "",
     });
-    const unit = product?.store_product?.[0]?.purchase_item_all?.[0]?.unit_data;
+    setValue("category_id", {
+      id: product?.category?.id || "",
+      label: product?.category?.name || "",
+    });
+    const unit =
+      product?.store_product?.[0]?.purchase_item_all?.[0]?.unit_data ||
+      product?.unit;
     setValue("unit_id", { id: unit?.id || "", label: unit?.name || "" });
     setValue("master_product_id", product?.id);
     setValue("barcode_no", product?.barcode_no || "");
+
+    const tempImgs = [];
+    const tempVids = [];
+    let catlg = null;
+
+    product?.images?.forEach((item) => {
+      if (item?.type == "image") {
+        tempImgs.push({ url: item?.image_src, primary_key: item?.id });
+      }
+      if (item?.type == "video") {
+        tempVids.push({ url: item?.image_src, primary_key: item?.id });
+      }
+      if (item?.type == "catalog") {
+        catlg = { id: item?.id, url: item?.image_src };
+      }
+    });
+
+    if (catlg) {
+      setValue("catelog", catlg);
+      setCatelogue(catlg);
+    }
+    setProductImages(tempImgs);
+    setValue("productImages", tempImgs);
+    setProductVideos(tempVids);
+    setValue("productVideos", tempVids);
   }
 
   const calculateServicePrice = () => {
@@ -517,6 +497,59 @@ function ProductForm() {
     setValue("per_unit_price", parseFloat(per_unit_price)?.toFixed(2));
   };
 
+  const handleSearchCategory = (search) => {
+    if (debounceTime) {
+      clearTimeout(debounceTime);
+    }
+
+    setDebounceTime(
+      setTimeout(async () => {
+        try {
+          const type = watch("type");
+
+          const response = await apiService.searchCategory(
+            storeId,
+            search?.trim(),
+            type
+          );
+
+          if (response?.code === 200) {
+            const temp =
+              response?.data?.map((el) => ({
+                id: el?.id,
+                label: el?.name,
+              })) || [];
+
+            if (temp?.length) {
+              setCategories(temp);
+            } else {
+              setCategorySuggestion(search?.trim());
+            }
+          }
+        } catch (error) {
+          console.log(error);
+        }
+      }, 1500)
+    );
+  };
+
+  useEffect(() => {
+    if (product_id) {
+      getProductDetail();
+      setValue("product_id", product_id);
+    }
+    getUnits();
+    handleSearchCategory("");
+  }, []);
+
+  useEffect(() => {
+    if (isRefresh) {
+      getUnits();
+      handleSearchCategory();
+      setIsRefresh(false);
+    }
+  }, [isRefresh]);
+
   return noDataFound ? (
     <FuseNoDataFound title={"Data"} />
   ) : (
@@ -528,6 +561,7 @@ function ProductForm() {
             title={"Product"}
             loading={loading}
             id={product_id}
+            helpVideoType={"product_service"}
           />
         }
         content={
@@ -557,57 +591,56 @@ function ProductForm() {
                 setCatelogue={setCatelogue}
               />
 
-              {/* {!isGlobal && ( */}
-                <div className="mt-10 flex gap-5">
-                  <div className="flex gap-10 items-center">
-                    <div className="font-medium text-lg">
-                      {t("selecttype")} :{" "}
-                    </div>
-                    <FormControl>
-                      <RadioGroup
-                        row
-                        value={watch("type")}
-                        defaultValue="Product"
-                        onChange={(ev) => setValue("type", ev.target.value)}
-                      >
-                        <FormControlLabel
-                          value="Product"
-                          label={t("product")}
-                          control={<Radio />}
-                        />
-                        <FormControlLabel
-                          value="Service"
-                          label={t("service")}
-                          control={<Radio />}
-                        />
-                      </RadioGroup>
-                    </FormControl>
+              <div className="mt-10 flex gap-5">
+                <div className="flex gap-10 items-center">
+                  <div className="font-medium text-lg">
+                    {t("selecttype")} :{" "}
                   </div>
-
-                  <div>
-                    <Controller
-                      name="is_online"
-                      defaultValue=""
-                      control={control}
-                      render={({ field: { onChange, value } }) => (
-                        <FormControlLabel
-                          label={t("hideonline")}
-                          control={
-                            <Checkbox
-                              checked={value}
-                              onChange={(ev) => onChange(ev.target.checked)}
-                            />
-                          }
-                        />
-                      )}
-                    />
-                  </div>
+                  <FormControl>
+                    <RadioGroup
+                      row
+                      value={watch("type")}
+                      defaultValue="Product"
+                      onChange={(ev) => setValue("type", ev.target.value)}
+                    >
+                      <FormControlLabel
+                        value="Product"
+                        label={t("product")}
+                        control={<Radio />}
+                      />
+                      <FormControlLabel
+                        value="Service"
+                        label={t("service")}
+                        control={<Radio />}
+                      />
+                    </RadioGroup>
+                  </FormControl>
                 </div>
-              {/* )} */}
+
+                <div>
+                  <Controller
+                    name="is_online"
+                    defaultValue=""
+                    control={control}
+                    render={({ field: { onChange, value } }) => (
+                      <FormControlLabel
+                        label={t("hideonline")}
+                        control={
+                          <Checkbox
+                            checked={value}
+                            onChange={(ev) => onChange(ev.target.checked)}
+                          />
+                        }
+                      />
+                    )}
+                  />
+                </div>
+              </div>
 
               <div className="grid gap-10 lg:grid-cols-3 mt-10">
-                {productData?.master_product?.barcode_no &&
-                  watch("type") === "Product" && (
+                {product_id &&
+                  productData?.master_product?.barcode_no &&
+                  watch("type") == "Product" && (
                     <Controller
                       name="barcode_no"
                       defaultValue=""
@@ -627,7 +660,7 @@ function ProductForm() {
                     />
                   )}
 
-                {!isBarcode && !product_id && watch("type") === "Product" && (
+                {!isBarcode && !product_id && watch("type") == "Product" && (
                   <Controller
                     name="barcode_no"
                     defaultValue=""
@@ -666,22 +699,23 @@ function ProductForm() {
                   render={({ field: { onChange, value } }) => (
                     <Autocomplete
                       freeSolo
-                      disablePortal
-                      value={value}
+                      disablePortal={false}
+                      forcePopupIcon={true}
                       loading={Boolean(productOptionsLoad)}
+                      value={value || null}
                       options={productOptions}
-                      filterOptions={(option) => option}
+                      filterOptions={(options) => options}
+                      isOptionEqualToValue={(option, value) =>
+                        option.label === value.label
+                      }
                       onChange={(event, item) => {
                         if (item) {
                           onChange(item);
                           handleSelectProduct(item?.value);
                         }
                       }}
-                      onInputChange={(event, newInputValue) => {
-                        if (
-                          newInputValue?.length > 0 &&
-                          event?.target?.value === newInputValue
-                        ) {
+                      onInputChange={(event, newInputValue, reason) => {
+                        if (reason === "input") {
                           handleSearchProduct(newInputValue, "product");
                           setValue("name", { id: "", label: newInputValue });
                         }
@@ -691,12 +725,22 @@ function ProductForm() {
                           {...params}
                           className="mx-4 mt-8 mb-16"
                           label={
-                            watch("type") === "Service"
-                              ? t("SERVICENAME")
-                              : t("PRODUCTNAME")
+                            watch("type") == "Product"
+                              ? t("PRODUCTNAME")
+                              : t("SERVICENAME")
                           }
                           error={errors?.name?.label || ""}
                           helperText={errors?.name?.label?.message || ""}
+                          InputProps={{
+                            ...params.InputProps,
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <Tooltip title="‘First it should be Brand name, then Company name and then its short features’">
+                                  <HelpOutlineIcon fontSize="small" />
+                                </Tooltip>
+                              </InputAdornment>
+                            ),
+                          }}
                         />
                       )}
                     />
@@ -705,8 +749,8 @@ function ProductForm() {
 
                 <div className="mx-4 mt-8 mb-16">
                   <Controller
-                    name="category_id"
                     defaultValue=""
+                    name="category_id"
                     control={control}
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
@@ -714,15 +758,16 @@ function ProductForm() {
                         value={value}
                         options={categories}
                         inputValue={categorySuggestion}
-                        onChange={(ev, val) => onChange(val)}
-                        onInputChange={(ev, value) =>
-                          setCategorySuggestion(value)
-                        }
+                        onChange={(_, val) => onChange(val)}
+                        onInputChange={(_, newInputValue) => {
+                          setCategorySuggestion(newInputValue);
+                          handleSearchCategory(newInputValue);
+                        }}
                         renderInput={(params) => (
                           <TextField
                             {...params}
                             label={t("CATEGORY")}
-                            errors={errors?.category_id?.id?.message || ""}
+                            error={errors?.category_id?.id?.message || ""}
                             helperText={errors?.category_id?.id?.message || ""}
                           />
                         )}
@@ -752,9 +797,9 @@ function ProductForm() {
                       {...field}
                       className="mx-4 mt-8 mb-16"
                       label={
-                        watch("type") === "Service"
-                          ? t("ADDITIONALSERVICEINFORMATION")
-                          : t("ADDITIONALPRODUCTINFORMATION")
+                        watch("type") == "Product"
+                          ? t("ADDITIONALPRODUCTINFORMATION")
+                          : t("additionalServiceInformation")
                       }
                       type="text"
                       variant="outlined"
@@ -781,7 +826,7 @@ function ProductForm() {
                           <TextField
                             {...params}
                             label={t("UNIT")}
-                            errors={errors?.unit_id?.id?.message || ""}
+                            error={errors?.unit_id?.id?.message || ""}
                             helperText={errors?.unit_id?.id?.message || ""}
                           />
                         )}
@@ -823,9 +868,9 @@ function ProductForm() {
                         <TextField
                           {...params}
                           label={
-                            watch("type") === "Service"
-                              ? t("HACCODE")
-                              : t("SEARCHHSNCODEOPTIONAL")
+                            watch("type") == "Product"
+                              ? t("SEARCHHSNCODEOPTIONAL")
+                              : t("SEARCHSACCODEOPTIONAL")
                           }
                           fullWidth
                           error={!!errors?.hsn_code?.id}
@@ -848,38 +893,9 @@ function ProductForm() {
                     />
                   )}
                 />
-
-                {isGlobal && product_id && (
-                  <Controller
-                    name="status"
-                    control={control}
-                    render={({ field: { onChange, value } }) => (
-                      <Autocomplete
-                        disablePortal
-                        value={value}
-                        options={[
-                          { id: "Approved", label: "Approved" },
-                          { id: "Unapproved", label: "Unapproved" },
-                        ]}
-                        onChange={(event, item) => {
-                          onChange(item);
-                        }}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            className="mx-4 mt-8 mb-16"
-                            label={"Status"}
-                            error={errors?.name?.label || ""}
-                            helperText={errors?.status?.message || ""}
-                          />
-                        )}
-                      />
-                    )}
-                  />
-                )}
               </div>
 
-              {!watch("barcode_no") && watch("type") == "Product" && (
+              {watch("type") == "Product" && (
                 <React.Fragment>
                   {!isProductSearched && !product_id && (
                     <FormControlLabel

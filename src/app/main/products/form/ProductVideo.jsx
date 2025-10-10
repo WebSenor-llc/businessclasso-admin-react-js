@@ -14,10 +14,17 @@ const ProductVideo = ({ t, setValue, productVideos, setProductVideos }) => {
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
       const file = e.target.files[0];
-      if (file) {
-        const tempVideos = [...productVideos, { url: file, primary_key: "" }];
+      const tempVideos = [...productVideos, { url: file, primary_key: "" }];
+      if (productVideos?.length < PRODUCT_VIDEO_LIMIT) {
         setProductVideos(tempVideos);
         setValue("productVideos", tempVideos);
+      } else {
+        store.dispatch(
+          showMessage({
+            message: `${t("PRODUCTVIDEOLIMIT")} ${PRODUCT_VIDEO_LIMIT}`,
+            variant: "error",
+          })
+        );
       }
     }
   };
@@ -89,7 +96,7 @@ const ProductVideo = ({ t, setValue, productVideos, setProductVideos }) => {
                 src={
                   item?.primary_key ? item?.url : URL.createObjectURL(item?.url)
                 }
-                className="h-[270px] w-[300px] min-w-[300px] object-cover rounded-md ml-4"
+                className="h-[270px] w-[300px] min-w-[300px] object-contain rounded-md ml-4"
               ></video>
 
               <Button
@@ -113,13 +120,13 @@ const ProductVideo = ({ t, setValue, productVideos, setProductVideos }) => {
                     : lighten(theme.palette.background.default, 0.02),
               }}
               component="label"
-              htmlFor="button-file"
+              htmlFor="button-file-2"
               className="productImageUpload flex items-center justify-center relative rounded-16 overflow-hidden cursor-pointer shadow hover:shadow-lg"
             >
               <input
                 accept="video/*"
                 className="hidden"
-                id="button-file"
+                id="button-file-2"
                 type="file"
                 onChange={handleFileChange}
               />
@@ -140,4 +147,5 @@ const ProductVideo = ({ t, setValue, productVideos, setProductVideos }) => {
   );
 };
 
-export default memo(ProductVideo);
+// export default memo(ProductVideo);
+export default ProductVideo;

@@ -877,6 +877,27 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  searchCategory = (storeId, search, type) => {
+    return new Promise((resolve, reject) => {
+      http
+        .get(
+          `category-search?store_id=${storeId}&search=${search}&category_type=${
+            type ?? "Product"
+          }`
+        )
+        .then((response) => {
+          if (response.code == 200) {
+            resolve(response.data);
+          } else {
+            store.dispatch(
+              showMessage({ message: response.message, variant: "error" })
+            );
+            reject(response);
+          }
+        });
+    });
+  };
+
   updateDigitalScreenStatus = (id, data) => {
     return new Promise((resolve, reject) => {
       http.post("digital-screen-update/" + id, data).then((response) => {
