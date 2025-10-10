@@ -64,7 +64,7 @@ function ExpensesCategoryList({ t, user }) {
     const [isDeleting, setIsDeleting] = useState(false)
     const [deleteData, setDeleteData] = useState(null)
     const [showDeleteModal, setShowDeleteModal] = useState(false)
-    const allPermissions = useSelector(({ auth }) => auth.permissions);
+    const allPermissions = useSelector(({ auth }) => auth?.permissions)
 
     const checkPermission = (childData) => {
         setPermission(childData);
@@ -97,7 +97,6 @@ function ExpensesCategoryList({ t, user }) {
 
     return (
         <>
-            {hasActionPermission("accounting_expenses_category_create", allPermissions) ? (
                 <div className="mb-10">
                     <Accordion expanded={expanded} onChange={(e) => setExpanded(!expanded)}>
                         <AccordionSummary
@@ -121,7 +120,6 @@ function ExpensesCategoryList({ t, user }) {
                         </AccordionDetails>
                     </Accordion>
                 </div>
-            ) : ""}
 
             <FusePageCarded
                 classes={{
@@ -140,31 +138,30 @@ function ExpensesCategoryList({ t, user }) {
                         resetRefresh={setRefreshTable}
                         isExpensesList={true}
                         editRoleAction={
-                            hasActionPermission("accounting_expenses_category_update", allPermissions) ? (
-                                <Button
-                                    size="small"
-                                    color="secondary"
-                                    variant="contained"
-                                    onGetProps={editCategory}
-                                >
-                                    {t("EDIT")}
-                                </Button>
-                            ) : ""
+                            <Button
+                                size="small"
+                                color="secondary"
+                                variant="contained"
+                                onGetProps={editCategory}
+                            >
+                                {t("EDIT")}
+                            </Button>
                         }
-                        deleteRowDataAction={
-                            hasActionPermission("accounting_expenses_category_delete", allPermissions) ? (
-                                <React.Fragment>
-                                    <Button
-                                        size="small"
-                                        color="error"
-                                        variant="contained"
-                                        onGetProps={deleteModal}
-                                    >
-                                        {t("DELETE")}
-                                    </Button>
-                                </React.Fragment>
-                            ) : ""
-                        }
+
+                        //   According to sunny sir category should not delete (partner App business class- bugs)
+                        
+                        // deleteRowDataAction={
+                        //     <React.Fragment>
+                        //         <Button
+                        //             size="small"
+                        //             color="error"
+                        //             variant="contained"
+                        //             onGetProps={deleteModal}
+                        //         >
+                        //             {t("DELETE")}
+                        //         </Button>
+                        //     </React.Fragment>
+                        // }
                     />
                 }
             />

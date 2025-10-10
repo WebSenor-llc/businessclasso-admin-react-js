@@ -1,7 +1,7 @@
 import FusePageSimple from "@fuse/core/FusePageSimple";
 import { Box, Tab, Tabs } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import ExpensesCategoryList from "./tabs/expenses-category/list/ExpensesCategoryList";
 import ExpensesList from "./tabs/expenses/list/ExpensesList";
@@ -71,11 +71,6 @@ function ManageExpenses() {
             <Tab
               className="text-14 font-semibold min-h-40 min-w-64 mx-4 px-12"
               disableRipple
-              label={t("categories")}
-            />
-            <Tab
-              className="text-14 font-semibold min-h-40 min-w-64 mx-4 px-12"
-              disableRipple
               label={t("report")}
             />
           </Tabs>
@@ -83,8 +78,7 @@ function ManageExpenses() {
           <div className="p-24">
             {tabValue == 0 && <ExpensesCategoryList t={t} user={user} />}
             {tabValue == 1 && <ExpensesList t={t} user={user} />}
-            {tabValue == 2 && <Categories t={t} user={user} />}
-            {tabValue == 3 && <Report user={user} />}
+            {tabValue == 2 && <Report user={user} />}
           </div>
         </div>
       }
