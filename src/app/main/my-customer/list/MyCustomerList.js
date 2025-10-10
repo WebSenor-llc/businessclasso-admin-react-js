@@ -7,32 +7,41 @@ import CommonListHeader from "src/app/common/common-list-header/CommonListHeader
 import { useTranslation } from "react-i18next"
 
 const cols = [
-  {
-    id: "profile_src",
-    align: "lef",
-    disablePadding: false,
-    label: "Profile",
-    sort: false,
-    showInFilter: false,
-    isImageSrc: true,
-  },
-  {
-    id: "name",
-    align: "left",
-    disablePadding: false,
-    label: "Customer Name",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "wallet_balance",
-    align: "left",
-    disablePadding: false,
-    label: "Wallet Balance",
-    sort: false,
-    showInFilter: true,
-  },
-];
+    {
+        id: "profile_src",
+        align: "lef",
+        disablePadding: false,
+        label: "Profile Picture",
+        sort: false,
+        showInFilter: false,
+        isImageSrc: true,
+        userImage: true
+    },
+    {
+        id: "name",
+        align: "left",
+        disablePadding: false,
+        label: "Customer Name",
+        sort: false,
+        showInFilter: true,
+    },
+    {
+        id: "mobile",
+        align: "left",
+        disablePadding: false,
+        label: "Phone",
+        sort: false,
+        showInFilter: false,
+    },
+    {
+        id: "created_at",
+        align: "left",
+        disablePadding: false,
+        label: "Created At",
+        sort: false,
+        showInFilter: false,
+    },
+]
 
 function MyCustomerList() {
   const { t } = useTranslation("my-customers")

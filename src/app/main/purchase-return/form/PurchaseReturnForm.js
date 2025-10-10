@@ -117,12 +117,12 @@ function PurchaseReturnForm() {
         _form.append('return_date', dayjs(form?.return_date).format("YYYY-MM-DD"))
         _form.append("payment_status", purchaseData?.payment_status)
         _form.append('store_id', user?.data?.selected_store?.id)
-        
+
         if (purchaseData?.purchase_paid > 0) {
             _form.append('ledger_type', form?.ledger_type)
         }
 
-        const is_overall = products.every(item => item?.quantity == item?.return_qty)
+        const is_overall = products?.every(item => item?.quantity == item?.return_qty)
 
         if (purchaseData?.purchaseitem?.length == products?.length && is_overall) {
             _form.append("overallreturn", 1)

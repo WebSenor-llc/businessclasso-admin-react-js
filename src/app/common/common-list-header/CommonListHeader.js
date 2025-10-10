@@ -255,6 +255,22 @@ function CommonListHeader(props) {
             </Button>
           </motion.div>
         )}
+
+        {props?.printInvoice && (
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
+          >
+            <Button
+              className=""
+              variant="contained"
+              color="secondary"
+              onClick={props?.printInvoice}
+            >
+              {t("THERMALPRINT")}
+            </Button>
+          </motion.div>
+        )}
       </div>
     </div>
   );
