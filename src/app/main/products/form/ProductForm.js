@@ -86,6 +86,7 @@ function ProductForm() {
   const {
     handleSubmit,
     watch,
+    reset,
     control,
     setValue,
     getValues,
@@ -601,7 +602,12 @@ function ProductForm() {
                       row
                       value={watch("type")}
                       defaultValue="Product"
-                      onChange={(ev) => setValue("type", ev.target.value)}
+                      onChange={(ev) => {
+                        reset();
+                        setValue("type", ev.target.value);
+                        setProductImages([]);
+                        setProductVideos([]);
+                      }}
                     >
                       <FormControlLabel
                         value="Product"
@@ -799,7 +805,7 @@ function ProductForm() {
                       label={
                         watch("type") == "Product"
                           ? t("ADDITIONALPRODUCTINFORMATION")
-                          : t("additionalServiceInformation")
+                          : t("ADDITIONALSERVICEINFORMATION")
                       }
                       type="text"
                       variant="outlined"

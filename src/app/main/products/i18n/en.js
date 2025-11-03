@@ -47,6 +47,7 @@ const locale = {
   choosecatelogue: "Choose Catelogue",
   SERVICENAME: "Service Name",
   ADDITIONALSERVICEINFORMATION: "Additional Service Information (Optional)",
+  SEARCHSACCODEOPTIONAL: "Search SAC Code (Optional)",
   AMOUNT: "Amount",
   HACCODE: "SAC Code (Optional)",
 
