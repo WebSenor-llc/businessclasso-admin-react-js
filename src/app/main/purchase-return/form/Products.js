@@ -40,9 +40,9 @@ function Products({ t, user, products, setProducts, form }) {
                 </thead>
                 <tbody>
                     {products?.map((product, index) => {
-                        const taxAmount = (product?.tax_value || 0) * product?.quantity
+                        const taxAmount = (product?.tax_value || 0) * product?.return_qty
                         const price = parseFloat(product?.price) + parseFloat(product?.tax_value)
-                        const subtotal = price * product?.quantity
+                        const subtotal = price * product?.return_qty
 
                         return (
                             <tr key={index}>
@@ -68,7 +68,7 @@ function Products({ t, user, products, setProducts, form }) {
                                 </td>
                                 <td className="border" align="center">
                                     <Typography>
-                                        {product?.quantity}
+                                        {product?.return_qty}
                                     </Typography>
                                 </td>
                                 {form?.return_type?.id == "Partially" && (
