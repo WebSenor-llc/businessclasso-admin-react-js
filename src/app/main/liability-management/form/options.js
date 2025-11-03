@@ -1,10 +1,6 @@
 import * as yup from "yup"
 
 export const schema = yup.object().shape({
-    type: yup.object({
-        id: yup.string().required("Please select liability name."),
-        label: yup.string().required("Please select liability name.")
-    }),
     title: yup.string().required("Please enter title."),
     liability_type: yup.object({
         id: yup.string().required("Please select liability type."),
@@ -15,6 +11,7 @@ export const schema = yup.object().shape({
         label: yup.string().required("Please select liability sub type.")
     }),
     date: yup.string().required("Date is required."),
+    note: yup.string().required("Party name is required."),
     ledger_type: yup.object({
         id: yup.string().required("Please select ledger type."),
         label: yup.string().required("Please select ledger type.")

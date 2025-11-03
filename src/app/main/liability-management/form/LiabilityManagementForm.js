@@ -67,7 +67,8 @@ function LiabilityManagementForm() {
         _payload.append("liability_sub_type", data?.liability_sub_type?.id)
         _payload.append("date", dayjs(data?.date).format("YYYY-MM-DD"))
         _payload.append("type", data?.type?.label)
-        _payload.append("note", data?.title)
+        _payload.append("note", data?.note)
+        _payload.append("type", data?.title)
         _payload.append("amount", data?.amount)
         _payload.append("ledger_types", data?.ledger_type?.id)
         apiService.createLiability(_payload).then(res => {
@@ -166,32 +167,6 @@ function LiabilityManagementForm() {
                                 />
 
                                 <Controller
-                                    name="type"
-                                    defaultValue=""
-                                    control={control}
-                                    render={({ field: { onChange, value } }) => (
-                                        <Autocomplete
-                                            className="mx-4 mt-8 mb-16"
-                                            freeSolo
-                                            value={value}
-                                            options={liabilityTypes}
-                                            onChange={(event, item) => onChange(item)}
-                                            onInputChange={(ev, newValue) => {
-                                                setValue("type", { id: newValue, label: newValue })
-                                            }}
-                                            renderInput={(params) => (
-                                                <TextField
-                                                    {...params}
-                                                    label={t("SELECTLIABILITYNAME")}
-                                                    error={errors?.type?.id?.message || ""}
-                                                    helperText={errors?.type?.id?.message || ""}
-                                                />
-                                            )}
-                                        />
-                                    )}
-                                />
-
-                                <Controller
                                     name="title"
                                     defaultValue=""
                                     control={control}
@@ -199,11 +174,28 @@ function LiabilityManagementForm() {
                                         <TextField
                                             {...field}
                                             type="text"
-                                            label={t("TITLE")}
+                                            label={t("Liability Name")}
                                             className="mx-4 mt-8 mb-16"
                                             variant="outlined"
                                             error={errors?.title?.message || ""}
                                             helperText={errors?.title?.message || ""}
+                                        />
+                                    )}
+                                />
+
+                                <Controller
+                                    name="note"
+                                    defaultValue=""
+                                    control={control}
+                                    render={({ field }) => (
+                                        <TextField
+                                            {...field}
+                                            type="text"
+                                            label={t("Party Name")}
+                                            className="mx-4 mt-8 mb-16"
+                                            variant="outlined"
+                                            error={errors?.note?.message || ""}
+                                            helperText={errors?.note?.message || ""}
                                         />
                                     )}
                                 />

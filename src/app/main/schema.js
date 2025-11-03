@@ -285,6 +285,7 @@ export const AssetsSchema = yup.object().shape({
   amount: yup
     .number()
     .required("Amount is required.")
+    .typeError("Amount is required.")
     .positive("Amount must be positive."),
   depreciation: yup
     .number()

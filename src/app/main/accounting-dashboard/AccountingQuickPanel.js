@@ -12,7 +12,7 @@ function AccountingQuickPanel({ t }) {
 
     return (
         <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-24 w-full min-w-0 p-24"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-24 w-full min-w-0 p-24 bg-white"
             variants={container}
             initial="hidden"
             animate="show"
