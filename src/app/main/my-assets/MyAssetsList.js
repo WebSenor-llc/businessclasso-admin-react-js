@@ -118,7 +118,7 @@ function MyAssetsList() {
             resetRefresh={setIsRefresh}
             resource={"asset?store_id=" + user?.data?.selected_store?.id}
             settleLiability={
-              hasActionPermission("accounting_assets_settle", allPermissions) ? (
+              // hasActionPermission("accounting_assets_settle", allPermissions) ? (
                 <Button
                   size="small"
                   color="secondary"
@@ -127,7 +127,7 @@ function MyAssetsList() {
                 >
                   {t("SETTLEASSETS")}
                 </Button>
-              ) : ""
+              // ) : ""
             }
           />
 

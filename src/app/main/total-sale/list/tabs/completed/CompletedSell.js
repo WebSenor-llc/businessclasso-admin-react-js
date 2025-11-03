@@ -116,7 +116,7 @@ function CompletedSell({ t }) {
     }
 
     function handleDownloadInvoice(rowData) {
-        window.open(AppConfig.apiUrl + 'sale-invoice/' + rowData?.id)
+        window.open(AppConfig.apiUrl + '/sale-invoice/' + rowData?.id)
     }
 
     function generateEWayBill(rowData) {

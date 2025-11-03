@@ -19,6 +19,11 @@ export const schema = yup.object().shape({
     id: yup.string().required("Please select GST category."),
     label: yup.string().required("Please select GST category."),
   }),
+  remakr: yup
+    .string()
+    .max(255, "Remark cannot exceed 255 characters.")
+    .nullable()
+    .optional(),
   products: yup.array().min(1, "Please select atleast one product."),
   payable_amount: yup
     .string()

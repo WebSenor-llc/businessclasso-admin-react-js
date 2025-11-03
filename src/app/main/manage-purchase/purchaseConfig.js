@@ -35,6 +35,11 @@ const PurchaseConfig = {
       permission: 'accounting_purchase_update',
       path: "/apps/manage-purchase/form/:purchase_id",
       element: <PurchaseForm />
+    },
+    {
+      permission: '',
+      path: '/apps/settle-purchase/form/:sell_id',
+      element: <PurchaseForm />
     }
   ],
 };

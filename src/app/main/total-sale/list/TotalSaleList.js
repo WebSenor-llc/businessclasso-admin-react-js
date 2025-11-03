@@ -49,7 +49,7 @@ function TotalSaleList() {
       }
       content={
         <div className="px-6">
-          <Tabs
+          {/* <Tabs
             value={parentTab}
             onChange={handleChangeParentTab}
             indicatorColor="secondary"
@@ -60,10 +60,10 @@ function TotalSaleList() {
           >
             <Tab className="h-64" label={"Accounting"} />
             <Tab className="h-64" label={"Quick"} />
-          </Tabs>
+          </Tabs> */}
 
           {parentTab === 0 && <CompletedSell t={t} />}
-          {parentTab === 1 && <QuickSaleList />}
+          {/* {parentTab === 1 && <QuickSaleList />} */}
         </div>
       }
     />
