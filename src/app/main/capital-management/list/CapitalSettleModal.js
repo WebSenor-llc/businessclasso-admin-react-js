@@ -89,6 +89,11 @@ function CapitalSettleModal({ t, data, showModal, setShowModal, setIsRefresh }) 
                                     control={<Radio />}
                                     label={t("BANK")}
                                 />
+                                <FormControlLabel
+                                    value={"Asset"}
+                                    control={<Radio />}
+                                    label={t("Asset")}
+                                />
                             </RadioGroup>
                         </FormControl>
                         {errors?.ledger_type?.message && <Typography className="text-red-600 text-sm mt-2"> {errors?.ledger_type?.message} </Typography>}

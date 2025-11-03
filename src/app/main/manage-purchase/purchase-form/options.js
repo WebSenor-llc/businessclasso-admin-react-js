@@ -2,6 +2,11 @@ import * as yup from "yup"
 
 export const schema = yup.object().shape({
     total: yup.string(),
+    note: yup
+        .string()
+        .max(255, "Note cannot exceed 255 characters.")
+        .nullable()
+        .optional(),
     purchase_id: yup.boolean(),
     supplier_id: yup.object({
         id: yup.string().required("Supplier is required."),

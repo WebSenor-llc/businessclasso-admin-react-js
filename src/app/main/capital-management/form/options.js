@@ -14,7 +14,12 @@ export const schema = yup.object().shape({
     ledger_types: yup.object({
         id: yup.string().required("Please select ledger type."),
         label: yup.string().required("Please select ledger type."),
-    })
+    }),
+    note: yup
+    .string()
+    .max(255, "Note cannot exceed 255 characters.")
+    .nullable()
+    .optional(),
 })
 
 export const defaultValues = {
