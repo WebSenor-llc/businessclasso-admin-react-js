@@ -10,13 +10,9 @@ import { showMessage } from "app/store/fuse/messageSlice";
 import { ledger_type_options } from "./options";
 
 const schema = yup.object().shape({
-  ledger_type: yup.object().when("type", {
-    is: "sale",
-    then: () =>
-      yup.object({
-        id: yup.string().required("Ledger type is required."),
-        label: yup.string().required("Ledger type is required."),
-      }),
+  ledger_type: yup.object({
+    id: yup.string().required("Ledger type is required."),
+    label: yup.string().required("Ledger type is required."),
   }),
   amount: yup
     .number()

@@ -133,7 +133,7 @@ function SettledPurchaseList({ t, user, allPermissions }) {
     }
 
     function handleDownloadInvoice(rowData) {
-        window.open(AppConfig.apiUrl + 'purchase-invoice/' + rowData?.id)
+        window.open(AppConfig.apiUrl + '/purchase-invoice/' + rowData?.id)
     }
 
     function handleViewInvoice(rowData) {
