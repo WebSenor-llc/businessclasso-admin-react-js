@@ -656,7 +656,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
               ))}
           </div>
 
-          {errors?.banners && (
+          {banners?.length === 0 && errors?.banners && (
             <Typography className="mt-2 text-sm text-red-600">
               {errors?.banners?.message}
             </Typography>

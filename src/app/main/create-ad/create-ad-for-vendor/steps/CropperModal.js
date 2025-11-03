@@ -50,7 +50,7 @@ function CropperModal({ t, watch, show, handleRemoveMedia, setShow, banners, set
         fetch(newImg)
             .then((res) => res.blob())
             .then((blob) => {
-                newImg = new File([blob], banners?.[0]?.url?.name, {
+                newImg = new File([blob], banners?.[banners?.length - 1]?.url?.name, {
                     type: "image/png",
                 });
                 setCroppedImg([...croppedImg, { url: newImg }]);
