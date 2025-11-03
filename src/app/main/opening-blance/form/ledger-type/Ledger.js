@@ -16,7 +16,6 @@ function Ledger({
   control,
   errors,
   getOpeningBalanceDetails,
-  hasPermissions,
   allLedgers,
 }) {
   const navigate = useNavigate();
@@ -73,6 +72,11 @@ function Ledger({
                 label={t("BALANCE")}
                 type="number"
                 variant="outlined"
+                onKeyDown={(e) => {
+                  if (["e", "E", "+"].includes(e.key)) {
+                    e.preventDefault();
+                  }
+                }}
                 InputProps={{ readOnly: !item?.isEditable }}
                 onClick={() => handleClickOnField(item?.ledger_type)}
                 error={Boolean(errors?.openeing_balance?.[index]?.balance)}
@@ -116,17 +120,15 @@ function Ledger({
         </div>
 
         <div className="min-w-[100px]">
-          {item?.balance != 0 && hasPermissions && (
-            <Button
-              className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
-              onClick={handleModalOpen}
-              variant="contained"
-              color="secondary"
-              size="small"
-            >
-              {t("EDIT")}
-            </Button>
-          )}
+          <Button
+            className="whitespace-nowrap mx-4 mt-8 mb-16 font-semibold"
+            onClick={handleModalOpen}
+            variant="contained"
+            color="secondary"
+            size="small"
+          >
+            {t("EDIT")}
+          </Button>
         </div>
       </div>
 

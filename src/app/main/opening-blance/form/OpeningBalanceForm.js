@@ -122,13 +122,10 @@ function OpeningBalanceForm() {
           <CommonListHeader
             title={t("OPENINGBALANCE")}
             navigateBack={() => navigate(-1)}
-            hideActionIcon
-            popupAction={permission ? handleSubmit(onSubmit) : ""}
+            popupAction={handleSubmit(onSubmit)}
             disabled={Boolean(loading) || !isDirty}
             popupActionTitle={t("SUBMIT")}
             checkPermission={checkPermission}
-            permission={"bcp_opening_balance"}
-            helpVideoType={"opening_balance"}
           />
         }
         content={
@@ -147,11 +144,6 @@ function OpeningBalanceForm() {
                   setValue={setValue}
                   allLedgers={allLedgers}
                   getOpeningBalanceDetails={getOpeningBalanceDetails}
-                  hasPermissions={
-                    hasActionPermission("bcp_opening_balance", allPermissions)
-                      ? true
-                      : false
-                  }
                 />
               ))}
             </div>

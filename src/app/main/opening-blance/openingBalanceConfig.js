@@ -14,7 +14,7 @@ const OpeningBalanceConfing = {
     },
     routes: [
         {
-            permission: 'bcp_opening_balance',
+            permission: '',
             path: '/apps/opening-balance/form',
             element: <OpeningBalanceForm />
         }
