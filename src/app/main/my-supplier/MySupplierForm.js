@@ -357,6 +357,7 @@ function MySupplierForm() {
                       variant="outlined"
                       className="mx-4 mt-8 mb-16"
                       error={errors?.tehsil?.message}
+                      InputLabelProps={{ shrink: true }}
                     />
                   )}
                 />

@@ -605,8 +605,6 @@ function ProductForm() {
                       onChange={(ev) => {
                         reset();
                         setValue("type", ev.target.value);
-                        setProductImages([]);
-                        setProductVideos([]);
                       }}
                     >
                       <FormControlLabel
