@@ -14,7 +14,7 @@ function PurchaseAndPurchseRerturn({ t, user, data }) {
                         {t("DATE")} : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        {t("PURCHASEPAID")} : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}</span>
+                        {t("PURCHASEPAID")} : <span className="font-semibold">{"₹"} {(parseFloat(data?.purchase_paid))?.toFixed(2) || 0}</span>
                     </Typography>
                 </div>
                 <div>
@@ -40,7 +40,7 @@ function PurchaseAndPurchseRerturn({ t, user, data }) {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {data?.purchaseitem?.map((product, index) => {
+                        {data?.purchaseitem?.length > 0 && data?.purchaseitem?.map((product, index) => {
                             const taxAmount = (product?.tax_value || 0) * product?.qty
                             let subTotal = 0
                             if (!product?.tax_type || product?.tax_type == "inclusive") {
@@ -64,12 +64,12 @@ function PurchaseAndPurchseRerturn({ t, user, data }) {
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center">
-                                            {user?.data?.selected_store?.currency_data.symbol} {(parseFloat(product?.purchase_price))?.toFixed(2)}
+                                            {"₹"} {(parseFloat(product?.purchase_price))?.toFixed(2)}
                                         </Typography>
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center">
-                                            {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
+                                            {"₹"} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                         </Typography>
                                     </TableCell>
                                     <TableCell>
@@ -79,10 +79,10 @@ function PurchaseAndPurchseRerturn({ t, user, data }) {
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center" className="capitalize">
-                                            {user?.data?.selected_store?.currency_data.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                            {"₹"} {(parseFloat(subTotal))?.toFixed(2)}
                                         </Typography>
                                         <Typography align="center" className="mt-2 italic text-sm">
-                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.purchase_price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
+                                            ({"₹"} {(parseFloat(product?.purchase_price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
                                         </Typography>
                                     </TableCell>
                                 </TableRow>
@@ -107,7 +107,7 @@ function PurchaseAndPurchseRerturn({ t, user, data }) {
                             {t("TOTAL")}
                         </Typography>
                         <Typography className="font-medium mt-5 text-[22px]">
-                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.purchase_total))?.toFixed(2)}
+                            {"₹"} {(parseFloat(data?.purchase_total))?.toFixed(2)}
                         </Typography>
                     </div>
                 </div>

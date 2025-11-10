@@ -116,7 +116,8 @@ function CompletedSell({ t }) {
     }
 
     function handleDownloadInvoice(rowData) {
-        window.open(AppConfig.apiUrl + '/sale-invoice/' + rowData?.id)
+            const splitted = AppConfig.apiUrl.split("/admin");
+            window.open(splitted[0] + '/sale-invoice/' + rowData?.id)
     }
 
     function generateEWayBill(rowData) {

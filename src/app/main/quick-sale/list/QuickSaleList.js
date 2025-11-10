@@ -134,8 +134,9 @@ function QuickSaleList() {
     );
   };
 
-  function handleDownloadInvoice(rowData) {
-    window.open(AppConfig.apiUrl + "quick-sell-invoice/" + rowData?.id);
+ function handleDownloadInvoice(rowData) {
+         const splitted = AppConfig.apiUrl.split("/admin");
+         window.open(splitted[0] + "/quick-sell-invoice/" + rowData?.id);
   }
 
   function generateEWayBill(rowData) {

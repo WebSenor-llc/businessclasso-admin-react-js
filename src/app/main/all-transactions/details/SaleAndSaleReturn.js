@@ -16,7 +16,7 @@ function SaleAndSaleReturn({ t, user, data }) {
                         {t("DATE")} : <span className="font-semibold">{dayjs(data?.created_at).format("DD-MM-YYYY HH:mm A")}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
-                        {t("SELLPAID")} : <span className="font-semibold">{user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.sale_paid))?.toFixed(2) || 0}</span>
+                        {t("SELLPAID")} : <span className="font-semibold">{"₹"} {(parseFloat(data?.sale_paid))?.toFixed(2) || 0}</span>
                     </Typography>
                     <Typography className="font-medium mt-5 text-[14px]">
                         {t("PAYMENTSTATUS")} : <span className="font-semibold">{data?.payment_status}</span>
@@ -48,15 +48,15 @@ function SaleAndSaleReturn({ t, user, data }) {
                             {isSameState ? (
                                 <React.Fragment>
                                     <TableCell align="center">
-                                        {t("CGST")} {user?.data?.selected_store?.currency_data?.symbol}
+                                        {t("CGST")} {"₹"}
                                     </TableCell>
                                     <TableCell align="center">
-                                        {t("SGST")} {user?.data?.selected_store?.currency_data?.symbol}
+                                        {t("SGST")} {"₹"}
                                     </TableCell>
                                 </React.Fragment>
                             ) : (
                                 <TableCell align="center">
-                                    {t("IGST")} {user?.data?.selected_store?.currency_data?.symbol}
+                                    {t("IGST")} {"₹"}
                                 </TableCell>
                             )}
                             <TableCell align="center"> {t("TAXTYPE")} </TableCell>
@@ -64,7 +64,7 @@ function SaleAndSaleReturn({ t, user, data }) {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {data?.saleitem?.map((product, index) => {
+                        {data?.saleitem?.length > 0 && data?.saleitem?.map((product, index) => {
                             const taxAmount = (product?.tax_value || 0) * product?.qty
                             let igst = taxAmount
                             const sgst = (parseFloat(igst))?.toFixed(2) / 2
@@ -92,12 +92,12 @@ function SaleAndSaleReturn({ t, user, data }) {
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center">
-                                            {user?.data?.selected_store?.currency_data.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)}
+                                            {"₹"} {(parseFloat(product?.per_product_price))?.toFixed(2)}
                                         </Typography>
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center">
-                                            {user?.data?.selected_store?.currency_data?.symbol} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
+                                            {"₹"} {taxAmount?.toFixed(2) || 0} @GST {(parseFloat(product?.tax || 0))?.toFixed(2) || 0}%
                                         </Typography>
                                     </TableCell>
                                     {isSameState ? (
@@ -121,10 +121,10 @@ function SaleAndSaleReturn({ t, user, data }) {
                                     </TableCell>
                                     <TableCell>
                                         <Typography align="center" className="capitalize">
-                                            {user?.data?.selected_store?.currency_data.symbol} {(parseFloat(subTotal))?.toFixed(2)}
+                                            {"₹"} {(parseFloat(subTotal))?.toFixed(2)}
                                         </Typography>
                                         <Typography align="center" className="mt-2 italic text-sm">
-                                            ({user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(product?.per_product_price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
+                                            ({"₹"} {(parseFloat(product?.per_product_price))?.toFixed(2)} x {product?.qty} + {taxAmount?.toFixed(2) || 0})
                                         </Typography>
                                     </TableCell>
                                 </TableRow>
@@ -149,7 +149,7 @@ function SaleAndSaleReturn({ t, user, data }) {
                             {t("TOTAL")}
                         </Typography>
                         <Typography className="font-medium mt-5 text-[22px]">
-                            {user?.data?.selected_store?.currency_data?.symbol} {(parseFloat(data?.sale_total))?.toFixed(2)}
+                            {"₹"} {(parseFloat(data?.sale_total))?.toFixed(2)}
                         </Typography>
                     </div>
                 </div>

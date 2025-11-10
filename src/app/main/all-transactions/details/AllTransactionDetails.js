@@ -61,10 +61,10 @@ function AllTransactionDetails() {
                         <FuseLoading />
                     ) : (
                         <div>
-                            {(transaction_type == "purchase_return" || transaction_type == "purchase") && (
+                            {(transaction_type == "purchase_return" || transaction_type == "purchase") && data?.purchaseitem?.length > 0 && (
                                 <PurchaseAndPurchseRerturn t={t} user={user} data={data} />
                             )}
-                            {(transaction_type == "sales" || transaction_type == "sales_return") && (
+                            {(transaction_type == "sales" || transaction_type == "sales_return") && data?.saleitem?.length > 0 && (
                                 <SaleAndSaleReturn t={t} user={user} data={data} />
                             )}
                         </div>
