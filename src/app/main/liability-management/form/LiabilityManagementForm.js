@@ -22,7 +22,7 @@ const liabilityTypeOptions = [
 ]
 
 const nonCurrentLiabilityOptions = [
-    { id: 'current_liabilities', label: 'Long-term borrowings' },
+    { id: 'long_term_borrowings', label: 'Long-term borrowings' },
     // { id: 'deferred_tax_liabilities_net', label: 'Deferred tax liabilities (Net)' },
     { id: 'other_long_term_liabilities', label: 'Other long term liabilities' },
 ]
