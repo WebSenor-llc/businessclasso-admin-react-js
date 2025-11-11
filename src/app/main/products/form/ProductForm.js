@@ -510,7 +510,7 @@ function ProductForm() {
 
           const response = await apiService.searchCategory(
             storeId,
-            search?.trim(),
+            search ? search?.trim() : "",
             type
           );
 
@@ -593,33 +593,36 @@ function ProductForm() {
               />
 
               <div className="mt-10 flex gap-5">
-                <div className="flex gap-10 items-center">
-                  <div className="font-medium text-lg">
-                    {t("selecttype")} :{" "}
+                {!product_id && (
+                  <div className="flex gap-10 items-center">
+                    <div className="font-medium text-lg">
+                      {t("selecttype")} :{" "}
+                    </div>
+                    <FormControl>
+                      <RadioGroup
+                        row
+                        value={watch("type")}
+                        defaultValue="Product"
+                        onChange={(ev) => {
+                          reset();
+                          setIsRefresh(true);
+                          setValue("type", ev.target.value);
+                        }}
+                      >
+                        <FormControlLabel
+                          value="Product"
+                          label={t("product")}
+                          control={<Radio />}
+                        />
+                        <FormControlLabel
+                          value="Service"
+                          label={t("service")}
+                          control={<Radio />}
+                        />
+                      </RadioGroup>
+                    </FormControl>
                   </div>
-                  <FormControl>
-                    <RadioGroup
-                      row
-                      value={watch("type")}
-                      defaultValue="Product"
-                      onChange={(ev) => {
-                        reset();
-                        setValue("type", ev.target.value);
-                      }}
-                    >
-                      <FormControlLabel
-                        value="Product"
-                        label={t("product")}
-                        control={<Radio />}
-                      />
-                      <FormControlLabel
-                        value="Service"
-                        label={t("service")}
-                        control={<Radio />}
-                      />
-                    </RadioGroup>
-                  </FormControl>
-                </div>
+                )}
 
                 <div>
                   <Controller
