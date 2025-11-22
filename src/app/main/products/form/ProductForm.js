@@ -740,13 +740,14 @@ function ProductForm() {
                           helperText={errors?.name?.label?.message || ""}
                           InputProps={{
                             ...params.InputProps,
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <Tooltip title="‘First it should be Brand name, then Company name and then its short features’">
-                                  <HelpOutlineIcon fontSize="small" />
-                                </Tooltip>
-                              </InputAdornment>
-                            ),
+                            endAdornment:
+                              watch("type") == "Product" ? (
+                                <InputAdornment position="end">
+                                  <Tooltip title="‘First it should be Brand name, then Company name and then its short features’">
+                                    <HelpOutlineIcon fontSize="small" />
+                                  </Tooltip>
+                                </InputAdornment>
+                              ) : null,
                           }}
                         />
                       )}
