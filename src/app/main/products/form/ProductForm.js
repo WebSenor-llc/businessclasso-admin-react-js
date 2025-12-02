@@ -775,8 +775,15 @@ function ProductForm() {
                           <TextField
                             {...params}
                             label={t("CATEGORY")}
-                            error={errors?.category_id?.id?.message || ""}
-                            helperText={errors?.category_id?.id?.message || ""}
+                            error={
+                              !watch("category_id")?.label &&
+                              Boolean(errors?.category_id?.id?.message)
+                            }
+                            helperText={
+                              !watch("category_id")?.label
+                                ? errors?.category_id?.id?.message
+                                : ""
+                            }
                           />
                         )}
                         noOptionsText={
