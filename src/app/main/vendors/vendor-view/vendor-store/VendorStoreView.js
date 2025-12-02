@@ -9,7 +9,7 @@ import {
   Icon,
   IconButton,
   Typography,
-  useTheme
+  useTheme,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -100,7 +100,6 @@ function VendorStoreView() {
               <div className="bg-[#f1f5f9]">
                 <div className="flex flex-col md:flex-row gap-20">
                   <div className="md:w-[60%]">
-
                     <VendorStoreStatistics />
                     <div className="grid gap-10 mx-14 mb-14 lg:grid-cols-1">
                       <Card>
@@ -129,23 +128,22 @@ function VendorStoreView() {
                                 />
                               ) : (
                                 <Typography className="text-[32px] flex items-center justify-center bg-[#949494] text-white rounded-[10px] w-[150px] h-[150px]">
-                                  {storeData?.business_name?.split(" ")?.length ==
-                                    2
+                                  {storeData?.business_name?.split(" ")
+                                    ?.length == 2
                                     ? storeData?.business_name
-                                      ?.split(" ")?.[0]
-                                      ?.slice(0, 1)
-                                      ?.toUpperCase() +
-                                    storeData?.business_name
-                                      ?.split(" ")?.[1]
-                                      ?.slice(0, 1)
-                                      ?.toUpperCase()
+                                        ?.split(" ")?.[0]
+                                        ?.slice(0, 1)
+                                        ?.toUpperCase() +
+                                      storeData?.business_name
+                                        ?.split(" ")?.[1]
+                                        ?.slice(0, 1)
+                                        ?.toUpperCase()
                                     : storeData?.business_name
-                                      ?.split(" ")?.[0]
-                                      ?.slice(0, 1)
-                                      ?.toUpperCase()}
+                                        ?.split(" ")?.[0]
+                                        ?.slice(0, 1)
+                                        ?.toUpperCase()}
                                 </Typography>
                               )}
-
                             </div>
 
                             <div className="col-span-2 grid sm:grid-cols-2 lg:grid-cols-2 px-10 gap-10 md:w-[70%]">
@@ -178,7 +176,9 @@ function VendorStoreView() {
                                   Partner User Name
                                 </Typography>
                                 <Typography>
-                                  {storeData?.is_default == 1 ? storeData?.vendor?.username : storeData?.user?.username}
+                                  {storeData?.is_default == 1
+                                    ? storeData?.vendor?.username
+                                    : storeData?.user?.username}
                                 </Typography>
                               </div>
 
@@ -186,7 +186,9 @@ function VendorStoreView() {
                                 <Typography className="font-medium">
                                   Email
                                 </Typography>
-                                <Typography className="break-words">{storeData?.user?.email}</Typography>
+                                <Typography className="break-words">
+                                  {storeData?.user?.email}
+                                </Typography>
                               </div>
 
                               <div className="mb-16">
@@ -195,7 +197,9 @@ function VendorStoreView() {
                                 </Typography>
                                 {storeData?.address && (
                                   <Typography className="break-words flex flex-col">
-                                    {storeData?.address?.area + ", " + storeData?.address?.city +
+                                    {storeData?.address?.area +
+                                      ", " +
+                                      storeData?.address?.city +
                                       ", " +
                                       storeData?.address?.state +
                                       ", " +
@@ -204,7 +208,6 @@ function VendorStoreView() {
                                   </Typography>
                                 )}
                               </div>
-
                             </div>
                           </div>
                         </CardContent>
@@ -256,7 +259,8 @@ function VendorStoreView() {
                               </Typography>
                               <Typography>
                                 {storeData?.type_of_registered_ownership
-                                  ? storeData?.type_of_registered_ownership?.name
+                                  ? storeData?.type_of_registered_ownership
+                                      ?.name
                                   : ""}
                               </Typography>
                             </div>
@@ -277,9 +281,9 @@ function VendorStoreView() {
                                 Business Category
                               </Typography>
                               <Typography>
-                                {storeData?.business_category
-                                  ? storeData?.business_category?.name
-                                  : ""}
+                                {storeData?.business_type?.name ||
+                                  storeData?.business_category?.name ||
+                                  ""}
                               </Typography>
                             </div>
 
@@ -288,9 +292,8 @@ function VendorStoreView() {
                                 Business Work Category
                               </Typography>
                               <Typography>
-                                {storeData?.business_work_category
-                                  ? storeData?.business_work_category?.name
-                                  : ""}
+                                {storeData?.business_work_category?.[0]
+                                  ?.business_work_category_meta?.name || ""}
                               </Typography>
                             </div>
 
@@ -313,21 +316,51 @@ function VendorStoreView() {
                                 {storeData?.working_day.map((el) => (
                                   <>
                                     <div>
-                                      <Typography className="font-medium">{el?.working_days}</Typography>
+                                      <Typography className="font-medium">
+                                        {el?.working_days}
+                                      </Typography>
                                     </div>
                                     <div>
                                       <Typography className="font-medium">
                                         First Shift
                                       </Typography>
-                                      <div>from: {JSON.parse(storeData?.first_shift_working_time)?.from}</div>
-                                      <div>to: {JSON.parse(storeData?.first_shift_working_time)?.to}</div>
+                                      <div>
+                                        from:{" "}
+                                        {
+                                          JSON.parse(
+                                            storeData?.first_shift_working_time
+                                          )?.from
+                                        }
+                                      </div>
+                                      <div>
+                                        to:{" "}
+                                        {
+                                          JSON.parse(
+                                            storeData?.first_shift_working_time
+                                          )?.to
+                                        }
+                                      </div>
                                     </div>
                                     <div>
                                       <Typography className="font-medium">
                                         Second Shift
                                       </Typography>
-                                      <div>from: {JSON.parse(storeData?.second_shift_working_time)?.from}</div>
-                                      <div>to: {JSON.parse(storeData?.second_shift_working_time)?.to}</div>
+                                      <div>
+                                        from:{" "}
+                                        {
+                                          JSON.parse(
+                                            storeData?.second_shift_working_time
+                                          )?.from
+                                        }
+                                      </div>
+                                      <div>
+                                        to:{" "}
+                                        {
+                                          JSON.parse(
+                                            storeData?.second_shift_working_time
+                                          )?.to
+                                        }
+                                      </div>
                                     </div>
                                   </>
                                 ))}
@@ -344,24 +377,20 @@ function VendorStoreView() {
                         <CardHeader
                           title="Business QR"
                           className="bg-primary-color font-medium"
-
                         />
-                        <CardContent className='pb-0'>
+                        <CardContent className="pb-0">
                           <div className="flex justify-center">
                             <div className="mb-16">
-
                               <img
                                 src={storeData?.quotation_qr_src}
                                 alt=""
                                 className="w-[12rem] h-[12rem] object-contain"
                               />
-
                             </div>
-
-
                           </div>
                         </CardContent>
-                      </Card>)}
+                      </Card>
+                    )}
                     <VendorStoreSensitiveInfo storeData={storeData} />
                   </div>
                 </div>
