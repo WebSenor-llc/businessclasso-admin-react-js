@@ -105,7 +105,7 @@ const navigationConfig = [
     translate: "USERS",
     children: [
       {
-        id: "users.vendors",
+        id: "users.vendors1",
         title: "Partners",
         type: "collapse",
         permission: ["sidebar_partners"],
@@ -115,7 +115,7 @@ const navigationConfig = [
         sub_title: "",
         children: [
           {
-            id: "users.vendors",
+            id: "users.vendors2",
             title: "Dashboard",
             type: "item",
             sub_title: "Partner Dashboard",
@@ -125,7 +125,7 @@ const navigationConfig = [
             url: "/apps/seller/dashboard",
           },
           {
-            id: "users.vendors",
+            id: "users.vendors3",
             title: "Partners",
             sub_title: "",
             type: "item",
@@ -147,7 +147,7 @@ const navigationConfig = [
         sub_title: "",
         children: [
           {
-            id: "users.customers",
+            id: "users.customers1",
             title: "Dashboard",
             sub_title: "Customers Dashboard",
             translate: "DASHBOARDS",
@@ -157,7 +157,7 @@ const navigationConfig = [
             url: "/apps/customer/dashboard",
           },
           {
-            id: "users.customers",
+            id: "users.customers2",
             translate: "CUSTOMERS",
             title: "Customers",
             sub_title: "",
@@ -198,7 +198,7 @@ const navigationConfig = [
     translate: "CASHBACK",
     children: [
       {
-        id: "cashback.dashboard",
+        id: "cashback.dashboard1",
         title: "Dashboard",
         type: "item",
         sub_title: "Cashback Dashboard",
@@ -238,7 +238,7 @@ const navigationConfig = [
     translate: "COMMISSION",
     children: [
       {
-        id: "commission.dashboard",
+        id: "commission.dashboard1",
         title: "Dashboard",
         sub_title: "Commission Dashboard",
         type: "item",
@@ -249,7 +249,7 @@ const navigationConfig = [
         url: "/apps/commission/dashboard",
       },
       {
-        id: "commission.dashboard",
+        id: "commission.dashboard2",
         sub_title: "",
         title: "Commission Report",
         translate: "COMMISSIONREPORT",
@@ -922,7 +922,7 @@ const navigationConfig = [
     translate: "APPSETTINGS",
     children: [
       {
-        id: "meta-category.admin",
+        id: "meta-category.admin1",
         title: "Meta Category",
         icon: "heroicons-outline:meta-category",
         type: "collapse",
@@ -932,7 +932,7 @@ const navigationConfig = [
         translate: "METACATEGORY",
         children: [
           {
-            id: "meta-category.admin",
+            id: "meta-category.admin2",
             title: "View Meta Category",
             sub_title: "",
             translate: "VIEWMETACATEGORY",
@@ -942,7 +942,7 @@ const navigationConfig = [
             url: "/apps/meta-category/list",
           },
           {
-            id: "meta-category.admin",
+            id: "meta-category.admin3",
             sub_title: "",
             title: "View Suggestions",
             translate: "VIEWSUGGESTIONS",

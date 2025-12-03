@@ -110,7 +110,8 @@ const locale = {
   globalunits: "Global Units",
   globalhsn: "Global HSN",
   SALELIST: "Sale List",
-  AddSale: "Add Sale"
+  AddSale: "Add Sale",
+  digitalAdvertisements: "Digital Advertisements",
 };
 
 export default locale;

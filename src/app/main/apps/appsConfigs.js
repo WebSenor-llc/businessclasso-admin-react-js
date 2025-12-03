@@ -12,6 +12,7 @@ import CreateAdConfig from "../create-ad/createAdConfig";
 import CreateEmptyQRConfig from "../create-empty-qr/createEmptyQRConfig";
 import CreditManagementConfig from "../credit-management/creditManagementConfig";
 import CustomerConfig from "../customers/customerConfig";
+import DigitalAdvertisementConfig from "../digital-advertisements/digitalAdvertisementConfig";
 import DigitalScreenConfig from "../digital-screen/digitalScreenConfig";
 import FeedbackConfig from "../feedback/feedbackConfig";
 import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
@@ -87,7 +88,7 @@ const appsConfigs = [
   TaxConfig,
   UnitsConfig,
   ProductCategoryConfig,
-  ProductsConfig,  
+  ProductsConfig,
   OpeningBalanceConfig,
   AccountingDashboardConfig,
   ManageConfigConfig,
@@ -127,7 +128,8 @@ const appsConfigs = [
   WalletConfig,
   AdminDevicesConfig,
   DigitalScreenConfig,
-  QuicksConfig
+  QuicksConfig,
+  DigitalAdvertisementConfig,
 ];
 
 export default appsConfigs;

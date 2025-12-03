@@ -2681,7 +2681,11 @@ function ListTable(props) {
                                 return (
                                   <React.Fragment key={key}>
                                     <TableRow
-                                      className={`h-64 ${key % 2 === 0 ? 'bg-gray-50' : 'bg-gray-200'}`}
+                                      className={`h-64 ${
+                                        key % 2 === 0
+                                          ? "bg-gray-50"
+                                          : "bg-gray-200"
+                                      }`}
                                       hover
                                       role="checkbox"
                                       aria-checked={isSelected}
@@ -3456,11 +3460,15 @@ function ListTable(props) {
                                                             editRole(n)}
 
                                                         {(n?.status ===
-                                                          "Pending" || n?.is_public == 0) &&
+                                                          "Pending" ||
+                                                          n?.is_public == 0 ||
+                                                          n?.verification_status ===
+                                                            "Unapproved") &&
                                                           approveAction(n)}
 
                                                         {(n?.status ===
-                                                          "Pending" || n?.is_public == 1) &&
+                                                          "Pending" ||
+                                                          n?.is_public == 1) &&
                                                           unApproveAction(n)}
 
                                                         {(!n?.total_sold ||
