@@ -397,6 +397,17 @@ const navigationConfig = [
         url: "/apps/digital-screen/list",
       },
       {
+        id: "advertisement.digital2",
+        title: "Digital Advertisements",
+        type: "item",
+        sub_title: "Digital Advertisements",
+        permission: ["All"],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        icon: "heroicons-outline:advertisement",
+        translate: "digitalAdvertisements",
+        url: "/apps/digital-advertisement/list",
+      },
+      {
         id: "advertisement.quicks",
         title: "Manage Quicks",
         type: "item",
