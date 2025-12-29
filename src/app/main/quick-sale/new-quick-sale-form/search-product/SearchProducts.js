@@ -410,7 +410,8 @@ function SearchProducts({
                   },
                   item_type: product?.type,
                   tax_type: lastPurchase?.tax_type,
-                  ...(product?.type === "Service" && {
+                  ...((product?.type === "Service" ||
+                    lastService?.is_purchase_required === 0) && {
                     price: lastService?.price,
                     tax: lastService?.tax_value || 0,
                     tax_type: lastService?.tax_type || 0,
@@ -869,62 +870,62 @@ function SearchProducts({
               />
             )}
           />
-              <div>
-                <Controller
-                  name="tax"
-                  defaultValue=""
-                  control={control}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      label={t("TAXPERCENT")}
-                      type="number"
-                      variant="outlined"
-                      onChange={(e) => {
-                        field.onChange(e);
-                        handleAmountCalculate();
-                      }}
-                      error={errors?.tax?.message || ""}
-                      helperText={errors?.tax?.message || ""}
-                    />
-                  )}
+          <div>
+            <Controller
+              name="tax"
+              defaultValue=""
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  label={t("TAXPERCENT")}
+                  type="number"
+                  variant="outlined"
+                  onChange={(e) => {
+                    field.onChange(e);
+                    handleAmountCalculate();
+                  }}
+                  error={errors?.tax?.message || ""}
+                  helperText={errors?.tax?.message || ""}
                 />
+              )}
+            />
 
-                <FormControl>
-                  <RadioGroup
-                    row
-                    aria-labelledby="demo-row-radio-buttons-group-label"
-                    name="row-radio-buttons-group"
-                    defaultValue="inclusive"
-                    value={watch("tax_type")}
-                    onChange={(e) => {
-                      setValue("tax_type", e.target.value);
-                      handleAmountCalculate();
-                    }}
-                  >
-                    <FormControlLabel
-                      value="inclusive"
-                      control={<Radio />}
-                      label={
-                        <Typography className="text-sm">
-                          {" "}
-                          {t("INCLUSIVE")}{" "}
-                        </Typography>
-                      }
-                    />
-                    <FormControlLabel
-                      value="exclusive"
-                      control={<Radio />}
-                      label={
-                        <Typography className="text-sm">
-                          {" "}
-                          {t("EXCLUSIVE")}{" "}
-                        </Typography>
-                      }
-                    />
-                  </RadioGroup>
-                </FormControl>
-              </div>
+            <FormControl>
+              <RadioGroup
+                row
+                aria-labelledby="demo-row-radio-buttons-group-label"
+                name="row-radio-buttons-group"
+                defaultValue="inclusive"
+                value={watch("tax_type")}
+                onChange={(e) => {
+                  setValue("tax_type", e.target.value);
+                  handleAmountCalculate();
+                }}
+              >
+                <FormControlLabel
+                  value="inclusive"
+                  control={<Radio />}
+                  label={
+                    <Typography className="text-sm">
+                      {" "}
+                      {t("INCLUSIVE")}{" "}
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="exclusive"
+                  control={<Radio />}
+                  label={
+                    <Typography className="text-sm">
+                      {" "}
+                      {t("EXCLUSIVE")}{" "}
+                    </Typography>
+                  }
+                />
+              </RadioGroup>
+            </FormControl>
+          </div>
 
           {itemType == "Product" && (
             <Controller

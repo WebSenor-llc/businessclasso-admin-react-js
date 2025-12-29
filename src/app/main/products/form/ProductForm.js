@@ -55,6 +55,13 @@ const defaultValues = {
   hsn_code: { id: "", label: "" },
   catalog: null,
   is_online: false,
+  tax: {
+    id: "",
+    label: "",
+  },
+  tax_type: "exclusive",
+  cashback_type: "Fixed",
+  is_purchase_required: 1,
 };
 
 function ProductForm() {
@@ -158,18 +165,20 @@ function ProductForm() {
 
             setValue("is_online", res?.data?.is_online == 0 ? true : false);
 
-            if (res?.data?.type == "Service") {
+            setValue("is_purchase_required", res?.data?.is_purchase_required);
+
+            if (
+              res?.data?.type == "Service" ||
+              res?.data?.is_purchase_required === 0
+            ) {
               setValue("price", res?.data?.price || "");
               setValue("tax_type", "exclusive");
               setValue("tax", {
-                id: res?.data?.tax_value,
-                label: res?.data?.tax_value,
+                id: res?.data?.tax_value || "",
+                label: res?.data?.tax_value || "",
               });
               setValue("cashback_value", res?.data?.cashback_value || "");
-              setValue("cashback_type", res?.data?.cashback_type);
-              if (res?.data?.expiry_date) {
-                setValue("expiry_date", dayjs(res?.data?.expiry_date));
-              }
+              setValue("cashback_type", res?.data?.cashback_type || "Fixed");
               calculateServicePrice();
             }
           }
@@ -265,20 +274,15 @@ function ProductForm() {
       _form.append("catalog", data?.catalog);
     }
 
-    // as per the requirement 17 july 2025
-    // if (data?.type == "Service") {
-    //   _form.append("price", data?.price);
-    //   _form.append("tax_type", "exclusive");
-    //   _form.append("tax_value", data?.tax?.id);
-    //   _form.append("cashback_value", data?.cashback_value);
-    //   _form.append("cashback_type", data?.cashback_type);
-    //   if (data?.expiry_date) {
-    //     _form.append(
-    //       "expiry_date",
-    //       dayjs(data?.expiry_date).format("YYYY-MM-DD")
-    //     );
-    //   }
-    // }
+    _form.append("is_purchase_required", data?.is_purchase_required);
+
+    if (data?.type == "Service" || data?.is_purchase_required === 0) {
+      _form.append("price", data?.price);
+      _form.append("tax_type", "exclusive");
+      _form.append("tax_value", data?.tax?.id);
+      _form.append("cashback_value", data?.cashback_value);
+      _form.append("cashback_type", data?.cashback_type);
+    }
 
     if (data?.master_product_id) {
       _form.append("master_product_id", data?.master_product_id);
@@ -604,9 +608,16 @@ function ProductForm() {
                         value={watch("type")}
                         defaultValue="Product"
                         onChange={(ev) => {
-                          reset();
+                          const newType = ev.target.value;
+
+                          setValue("type", newType);
+                          reset({
+                            type: newType,
+                            cashback_type: "Fixed",
+                            tax_type: "exclusive",
+                            tax: { id: "", label: "" },
+                          });
                           setIsRefresh(true);
-                          setValue("type", ev.target.value);
                         }}
                       >
                         <FormControlLabel
@@ -910,24 +921,165 @@ function ProductForm() {
                 />
               </div>
 
-              {watch("type") == "Product" && (
-                <React.Fragment>
-                  {!isProductSearched && !product_id && (
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          value={isBarcode}
-                          onChange={(e) => setIsBarcode(e.target.checked)}
+              {(watch("type") == "Service" ||
+                watch("is_purchase_required") === 0) && (
+                <div className="grid gap-10 sm:grid-cols-3 mt-5">
+                  <div className="w-full">
+                    <Controller
+                      name="price"
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          type="number"
+                          label="Price"
+                          onChange={(ev) => {
+                            field.onChange(ev);
+                            calculateServicePrice();
+                          }}
+                          fullWidth
+                          error={errors?.price?.message}
+                          helperText={errors?.price?.message}
                         />
-                      }
-                      label={t("GENERATEBARCODE")}
+                      )}
                     />
-                  )}
+                    {watch("price") && (
+                      <Typography className="mt-5 text-sm font-medium">
+                        {t("PERUNITPRICE")} = {watch("per_unit_price") || 0}
+                      </Typography>
+                    )}
+                  </div>
 
+                  {user?.data?.selected_store?.is_exempted != 1 &&
+                    user?.data?.selected_store?.type_of_ownership ==
+                      AppConfig.store_register_id && (
+                      <div>
+                        <Controller
+                          name={"tax"}
+                          defaultValue=""
+                          control={control}
+                          render={({ field: { onChange, value } }) => (
+                            <DropdownPagination
+                              label={t("TAX")}
+                              onChange={(event, item) => {
+                                onChange(item);
+                                calculateServicePrice();
+                              }}
+                              value={value}
+                              resource={`tax?store_id=${user?.data?.selected_store?.id}`}
+                              errors={Boolean(errors?.tax?.id)}
+                              helperText={errors?.tax?.id?.message}
+                            />
+                          )}
+                        />
+                        <FuseCreateButton
+                          title={"Create Tax"}
+                          url={"/apps/tax/form"}
+                        />
+                      </div>
+                    )}
+
+                  <div className="w-full">
+                    <Controller
+                      name={"cashback_value"}
+                      defaultValue=""
+                      control={control}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={
+                            watch("cashback_type") == "Fixed"
+                              ? t("FIXCASHBACKINFLAT")
+                              : t("FIXCASHBACKINPERCENT")
+                          }
+                          type="number"
+                          variant="outlined"
+                          className="w-full"
+                          error={Boolean(errors?.cashback_value)}
+                          helperText={errors?.cashback_value?.message}
+                        />
+                      )}
+                    />
+
+                    <FormControl>
+                      <Controller
+                        name="cashback_type"
+                        control={control}
+                        defaultValue={watch("cashback_type")}
+                        render={({ field: { onChange, value } }) => (
+                          <RadioGroup
+                            row
+                            className="flex-nowrap"
+                            aria-labelledby="demo-row-radio-buttons-group-label"
+                            value={value}
+                            onChange={(e) => {
+                              onChange(e.target.value);
+                              setValue("cashback_value", "");
+                            }}
+                          >
+                            <FormControlLabel
+                              value="Fixed"
+                              control={<Radio />}
+                              label={
+                                <Typography className="text-sm">
+                                  {t("FIXED")}
+                                </Typography>
+                              }
+                            />
+                            <FormControlLabel
+                              value="Percent"
+                              control={<Radio />}
+                              label={
+                                <Typography className="text-sm">
+                                  {t("INPERCENT")}
+                                </Typography>
+                              }
+                            />
+                          </RadioGroup>
+                        )}
+                      />
+                    </FormControl>
+                  </div>
+                </div>
+              )}
+
+              {watch("type") == "Product" && (
+                <div>
+                  <div className="flex items-center gap-10">
+                    {!product_id && (
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            value={isBarcode}
+                            onChange={(e) => setIsBarcode(e.target.checked)}
+                          />
+                        }
+                        label={t("GENERATEBARCODE")}
+                      />
+                    )}
+
+                    <Controller
+                      name="is_purchase_required"
+                      control={control}
+                      render={({ field }) => (
+                        <FormControlLabel
+                          label="Purchase Not Required"
+                          control={
+                            <Checkbox
+                              checked={Boolean(field.value === 0)}
+                              onChange={(e) =>
+                                field.onChange(e.target.checked ? 0 : 1)
+                              }
+                            />
+                          }
+                        />
+                      )}
+                    />
+                  </div>
                   {!product_id && (
                     <FuseInformation content={t("GENERATEBARCODEMSG")} />
                   )}
-                </React.Fragment>
+                </div>
               )}
             </div>
           )
