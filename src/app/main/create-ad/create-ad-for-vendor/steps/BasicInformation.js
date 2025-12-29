@@ -1,5 +1,14 @@
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
-import { Autocomplete, Box, Button, Card, CardContent, TextField, Typography, lighten } from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  TextField,
+  Typography,
+  lighten,
+} from "@mui/material";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
 import "cropperjs/dist/cropper.css";
@@ -10,43 +19,61 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService";
 import CropperModal from "./CropperModal";
 
-function BasicInformation({ t, control, errors, setValue, watch, banners, setBanners, setCroppedImg, croppedImg, getAudience, }) {
+function BasicInformation({
+  t,
+  control,
+  errors,
+  setValue,
+  watch,
+  banners,
+  setBanners,
+  setCroppedImg,
+  croppedImg,
+  getAudience,
+}) {
   const [adTypeOptions, setAdTypeOptions] = useState([]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [modalData, setModalData] = useState({ data: "", type: "" });
-  const [storeLoading, setStoreLoading] = useState(false)
-  const [debounceTime, setDebounceTime] = useState(null)
+  const [storeLoading, setStoreLoading] = useState(false);
+  const [debounceTime, setDebounceTime] = useState(null);
   const [storeOptions, setStoreOptions] = useState([]);
   const [filterLoading, setFilterLoading] = useState(false);
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState();
-  const [selectedAspectRatio, setSelectedAspectRatio] = useState({ width: "", height: "" });
-  const [showCropperModal, setShowCropperModal] = useState(false)
-  const [showDeleteAlert, setShowDeleteAlert] = useState(false)
-  const [bannerLoaded, setBannerLoaded] = useState(false)
+  const [selectedAspectRatio, setSelectedAspectRatio] = useState({
+    width: "",
+    height: "",
+  });
+  const [showCropperModal, setShowCropperModal] = useState(false);
+  const [showDeleteAlert, setShowDeleteAlert] = useState(false);
+  const [bannerLoaded, setBannerLoaded] = useState(false);
 
   const searchStores = (searchedText) => {
     if (!searchedText) {
-      setStoreLoading(false)
-      setStoreOptions([])
-      return
+      setStoreLoading(false);
+      setStoreOptions([]);
+      return;
     } else {
       if (debounceTime) {
-        clearTimeout(debounceTime)
+        clearTimeout(debounceTime);
       }
       setDebounceTime(
         setTimeout(() => {
-          apiService.searchStores(searchedText).then(res => {
-            if (res?.code == 200) {
-              const temp = []
-              res?.data?.forEach(item => {
-                temp.push({ id: item?.id, label: item?.business_name })
-              })
-              setStoreOptions(temp)
-            }
-          }).catch(error => console.log(error)).finally(() => setStoreLoading(false))
+          apiService
+            .searchStores(searchedText)
+            .then((res) => {
+              if (res?.code == 200) {
+                const temp = [];
+                res?.data?.forEach((item) => {
+                  temp.push({ id: item?.id, label: item?.business_name });
+                });
+                setStoreOptions(temp);
+              }
+            })
+            .catch((error) => console.log(error))
+            .finally(() => setStoreLoading(false));
         }, 1000)
-      )
+      );
     }
   };
 
@@ -77,10 +104,10 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
       videoElement.onloadedmetadata = () => {
         const videoDuration = Math.round(videoElement.duration);
         setValue("video_duration", videoDuration);
-      }
+      };
     }
-    if (watch('thumbnail')) {
-      setValue('ad_video_thumbnail', watch('thumbnail'))
+    if (watch("thumbnail")) {
+      setValue("ad_video_thumbnail", watch("thumbnail"));
     }
   }, []);
 
@@ -91,55 +118,62 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
   };
 
   const getAdRate = async (adType) => {
-    await apiService.getCommissionRate(adType).then((res) => {
-      if (res?.data?.status == 200) {
-        const view_ad_rate = res?.data?.data?.find(
-          (item) => item?.action_type == "view"
-        );
-        setValue("view_ad.admin_fee", view_ad_rate?.admin_fee)
-        setValue("view_ad.customer_commission", view_ad_rate?.customer_fee)
-        const view_ad_admin_percent = (view_ad_rate?.admin_fee / view_ad_rate?.amount) * 100
-        const view_ad_customer_percent = (view_ad_rate?.customer_fee / view_ad_rate?.amount) * 100
-        setValue("view_ad.admin_percent", view_ad_admin_percent)
-        setValue("view_ad.customer_percent", view_ad_customer_percent)
+    await apiService
+      .getCommissionRate(adType)
+      .then((res) => {
+        if (res?.data?.status == 200) {
+          const view_ad_rate = res?.data?.data?.find(
+            (item) => item?.action_type == "view"
+          );
+          setValue("view_ad.admin_fee", view_ad_rate?.admin_fee);
+          setValue("view_ad.customer_commission", view_ad_rate?.customer_fee);
+          const view_ad_admin_percent =
+            (view_ad_rate?.admin_fee / view_ad_rate?.amount) * 100;
+          const view_ad_customer_percent =
+            (view_ad_rate?.customer_fee / view_ad_rate?.amount) * 100;
+          setValue("view_ad.admin_percent", view_ad_admin_percent);
+          setValue("view_ad.customer_percent", view_ad_customer_percent);
 
-        if (adType == 'Video') {
-          const duration = watch("video_duration")
-          const commission = view_ad_rate?.amount * duration
-          setValue("commission", commission?.toFixed(2) || 0);
-          setValue("view_ad.rate", commission?.toFixed(2) || 0);
-          setValue("view_ad_amount", view_ad_rate?.amount)
-        } else {
-          setValue("commission", view_ad_rate?.amount);
-          setValue("view_ad.rate", view_ad_rate?.amount);
-        }
+          if (adType == "Video") {
+            const duration = watch("video_duration");
+            const commission = view_ad_rate?.amount * duration;
+            setValue("commission", commission?.toFixed(2) || 0);
+            setValue("view_ad.rate", commission?.toFixed(2) || 0);
+            setValue("view_ad_amount", view_ad_rate?.amount);
+          } else {
+            setValue("commission", view_ad_rate?.amount);
+            setValue("view_ad.rate", view_ad_rate?.amount);
+          }
 
-        const share_ad_rate = res?.data?.data?.find(
-          (item) => item?.action_type == "share"
-        );
-        setValue("share_ad.admin_fee", share_ad_rate?.admin_fee)
-        setValue("share_ad.customer_commission", share_ad_rate?.customer_fee)
-        const share_ad_admin_percent = (share_ad_rate?.admin_fee / share_ad_rate?.amount) * 100
-        const share_ad_customer_percent = (share_ad_rate?.customer_fee / share_ad_rate?.amount) * 100
-        setValue("share_ad.admin_percent", share_ad_admin_percent)
-        setValue("share_ad.customer_percent", share_ad_customer_percent)
-        if (adType == "Video") {
-          const duration = watch("video_duration")
-          const share_ad_amount = share_ad_rate?.amount * duration
-          setValue("share_ad.rate", share_ad_amount?.toFixed(2) || 0)
-        } else {
-          setValue("share_ad.rate", share_ad_rate?.amount);
+          const share_ad_rate = res?.data?.data?.find(
+            (item) => item?.action_type == "share"
+          );
+          setValue("share_ad.admin_fee", share_ad_rate?.admin_fee);
+          setValue("share_ad.customer_commission", share_ad_rate?.customer_fee);
+          const share_ad_admin_percent =
+            (share_ad_rate?.admin_fee / share_ad_rate?.amount) * 100;
+          const share_ad_customer_percent =
+            (share_ad_rate?.customer_fee / share_ad_rate?.amount) * 100;
+          setValue("share_ad.admin_percent", share_ad_admin_percent);
+          setValue("share_ad.customer_percent", share_ad_customer_percent);
+          if (adType == "Video") {
+            const duration = watch("video_duration");
+            const share_ad_amount = share_ad_rate?.amount * duration;
+            setValue("share_ad.rate", share_ad_amount?.toFixed(2) || 0);
+          } else {
+            setValue("share_ad.rate", share_ad_rate?.amount);
+          }
+          setValue("share_ad.type", adType);
+          setValue("view_ad.type", adType);
         }
-        setValue("share_ad.type", adType);
-        setValue("view_ad.type", adType);
-      }
-    }).catch((error) => console.log(error));
+      })
+      .catch((error) => console.log(error));
   };
 
   const handleChangeAdType = (item) => {
-    const is_exist = banners?.some(banner => banner?.primary_key)
+    const is_exist = banners?.some((banner) => banner?.primary_key);
     if (is_exist) {
-      setShowDeleteAlert(true)
+      setShowDeleteAlert(true);
     } else {
       setValue("minimum_amount", item?.minimum_amount);
       setValue("ad_type", item);
@@ -170,8 +204,8 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
           let temp = [{ url: file }];
           setBanners(temp);
           setValue("banners", temp);
-          setBannerLoaded(false)
-          setShowCropperModal(true)
+          setBannerLoaded(false);
+          setShowCropperModal(true);
         } else if (adType == "Banners") {
           let temp = [...banners];
           temp.push({ url: file });
@@ -179,15 +213,15 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
           setBanners(temp);
           setSingleBanner(tempData);
           setValue("banners", temp);
-          setBannerLoaded(false)
-          setShowCropperModal(true)
+          setBannerLoaded(false);
+          setShowCropperModal(true);
         } else {
           const videoElement = document.createElement("video");
           videoElement.src = URL.createObjectURL(file);
           videoElement.onloadedmetadata = () => {
             const videoDuration = Math.round(videoElement.duration);
             setValue("video_duration", videoDuration);
-            getAdRate("Video")
+            getAdRate("Video");
             if (videoDuration < 6) {
               store.dispatch(
                 showMessage({
@@ -199,7 +233,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
               let temp = [{ url: file }];
               setBanners(temp);
               setValue("banners", temp);
-              setBannerLoaded(false)
+              setBannerLoaded(false);
               let videoRes = {
                 width: Math.ceil(videoElement.videoWidth),
                 height: Math.ceil(videoElement.videoHeight),
@@ -238,10 +272,12 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
       .deleteAdvertisementData(_form)
       .then((res) => {
         if (res?.code == 200) {
-          const updated = watch("banners")?.filter((el) => el?.primary_key != modalData?.data?.primary_key)
+          const updated = watch("banners")?.filter(
+            (el) => el?.primary_key != modalData?.data?.primary_key
+          );
           setBanners(updated);
           setValue("banners", updated);
-          setCroppedImg(updated)
+          setCroppedImg(updated);
           setShowDeleteModal(false);
           store.dispatch(
             showMessage({ message: res?.message, variant: "success" })
@@ -260,13 +296,13 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
 
   function handleLoadImage(event) {
     if (!bannerLoaded) {
-      const { naturalWidth, naturalHeight } = event?.target
+      const { naturalWidth, naturalHeight } = event?.target;
       const obj = {
         width: naturalWidth,
-        height: naturalHeight
-      }
-      setValue("ads_img_details", obj)
-      setBannerLoaded(true)
+        height: naturalHeight,
+      };
+      setValue("ads_img_details", obj);
+      setBannerLoaded(true);
     }
   }
 
@@ -328,8 +364,8 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                     }}
                     onInputChange={(event, newInputValue) => {
                       if (event?.target.value === newInputValue) {
-                        setStoreLoading(true)
-                        searchStores(newInputValue)
+                        setStoreLoading(true);
+                        searchStores(newInputValue);
                       }
                     }}
                     loading={Boolean(storeLoading)}
@@ -393,10 +429,9 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                     onChange(e.target.value);
                     setValue("customer_commission", 0);
                     setValue("admin_fee", 0);
-                    const total_budget =
-                      e.target.value * watch("viewers");
+                    const total_budget = e.target.value * watch("viewers");
                     setValue("total_budget", total_budget);
-                    setValue("commission", e.target.value)
+                    setValue("commission", e.target.value);
                   }}
                   value={value}
                   error={errors?.commission || ""}
@@ -404,7 +439,6 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                 />
               )}
             />
-
 
             {watch("ad_type")?.id == "Video" && (
               <div className="text-gray-800 mx-4">
@@ -417,14 +451,15 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                 <Typography className="font-medium mt-2">
                   {t("RATE")}: ₹
                   {watch("commission")
-                    ? parseFloat(watch("video_duration") * watch("commission"))?.toFixed(2)
+                    ? parseFloat(
+                        watch("video_duration") * watch("commission")
+                      )?.toFixed(2)
                     : ""}{" "}
-                  per view @ ₹{watch("commission") ? watch("commission") : 0} per
-                  second.
+                  per view @ ₹{watch("commission") ? watch("commission") : 0}{" "}
+                  per second.
                 </Typography>
               </div>
             )}
-
 
             <Controller
               name="customer_commission"
@@ -441,10 +476,14 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                     handleCustomerCommission(e.target.value);
                     if (e.target.value <= Number(watch("commission"))) {
                       const admin_fee =
-                        parseFloat(watch("commission")) - parseFloat(e.target.value) || 0;
+                        parseFloat(watch("commission")) -
+                          parseFloat(e.target.value) || 0;
                       setValue("admin_fee", admin_fee?.toFixed(2));
                     } else {
-                      setValue("admin_fee", Number(watch("commission"))?.toFixed(2));
+                      setValue(
+                        "admin_fee",
+                        Number(watch("commission"))?.toFixed(2)
+                      );
                     }
                   }}
                   value={value}
@@ -511,30 +550,23 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                 />
               )}
             />
-
-            <Controller
-              name="captions"
-              defaultValue=""
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  className="mx-4  mb-16"
-                  label={t("ADCAPTION")}
-                  type="text"
-                  variant="outlined"
-                  error={errors?.captions || ""}
-                  helperText={errors?.captions?.message || ""}
-                />
-              )}
-            />
           </div>
 
           <div className="pb-28">
             {watch("ad_type")?.id === "Video" ? (
-              <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">{t("BANNERVIDEO")}</Typography>
+              <Typography
+                variant="caption"
+                className="text-gray-600 py-6 mb-16 ps-4"
+              >
+                {t("BANNERVIDEO")}
+              </Typography>
             ) : (
-              <Typography variant="caption" className="text-gray-600 py-6 mb-16 ps-4">{t("BANNERIMAGE")}</Typography>
+              <Typography
+                variant="caption"
+                className="text-gray-600 py-6 mb-16 ps-4"
+              >
+                {t("BANNERIMAGE")}
+              </Typography>
             )}
 
             {watch("ad_type")?.id &&
@@ -555,7 +587,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                   shadow hover:shadow-lg"
                 >
                   <input
-                    onClick={(e) => e.target.value = null}
+                    onClick={(e) => (e.target.value = null)}
                     accept={
                       watch("ad_type")?.id !== "Video"
                         ? "image/*"
@@ -600,14 +632,20 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                               className="mt-10 rounded-md"
                               videoUrl={URL.createObjectURL(banners?.[0]?.url)}
                               thumbnailHandler={(thumbnail) => {
-                                console.log(thumbnail)
+                                console.log(thumbnail);
                                 fetch(thumbnail)
                                   .then((res) => res.blob())
                                   .then((blob) => {
-                                    const file = new File([blob], banners?.[0]?.url?.name, {
-                                      type: "image/png",
-                                    });
-                                    const data = { ...watch('ads_img_details') }
+                                    const file = new File(
+                                      [blob],
+                                      banners?.[0]?.url?.name,
+                                      {
+                                        type: "image/png",
+                                      }
+                                    );
+                                    const data = {
+                                      ...watch("ads_img_details"),
+                                    };
                                     data.thumbnail = file;
                                     setValue("ad_video_thumbnail", file);
                                   });
@@ -617,7 +655,11 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                             />
 
                             <video
-                              src={banners?.[0]?.primary_key ? banners?.[0]?.url : URL.createObjectURL(banners?.[0]?.url)}
+                              src={
+                                banners?.[0]?.primary_key
+                                  ? banners?.[0]?.url
+                                  : URL.createObjectURL(banners?.[0]?.url)
+                              }
                               controls
                               className="h-auto max-h-[300px] rounded-md"
                             />
@@ -625,8 +667,12 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                             <Button
                               variant="contained"
                               className="mr-4 mt-8 primary-color"
-
-                              onClick={() => handleRemoveMedia(URL.createObjectURL(banners[0]?.url), 0)}
+                              onClick={() =>
+                                handleRemoveMedia(
+                                  URL.createObjectURL(banners[0]?.url),
+                                  0
+                                )
+                              }
                             >
                               {t("REMOVE")}
                             </Button>
@@ -656,7 +702,6 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                                 <Button
                                   variant="contained"
                                   className="mr-4 mt-8 primary-color"
-
                                   onClick={() => handleRemoveMedia(item, index)}
                                 >
                                   {t("REMOVE")}
@@ -690,7 +735,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                 ) : (
                   <>
                     <div className="grid sm:grid-cols-2 gap-10">
-                      {croppedImg?.length > 0 &&
+                      {croppedImg?.length > 0 && (
                         <div className="flex gap-16">
                           {croppedImg?.map((item, index) => {
                             return (
@@ -710,7 +755,9 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                                     variant="contained"
                                     className="mr-4 mt-8"
                                     color="secondary"
-                                    onClick={() => handleRemoveMedia(item, index)}
+                                    onClick={() =>
+                                      handleRemoveMedia(item, index)
+                                    }
                                   >
                                     {t("REMOVE")}
                                   </Button>
@@ -719,7 +766,7 @@ function BasicInformation({ t, control, errors, setValue, watch, banners, setBan
                             );
                           })}
                         </div>
-                      }
+                      )}
                     </div>
                     {singleBanner?.length > 0 && (
                       <CropperModal

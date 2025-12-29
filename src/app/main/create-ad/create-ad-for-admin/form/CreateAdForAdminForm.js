@@ -25,16 +25,33 @@ import AppConfig from "src/utils/appConfig";
 import RepeatAds from "../steps/RepeatAds";
 import { useTranslation } from "react-i18next";
 
-const steps = ["BASICINFORMATION", "ADVERTISEMENTFILTERS", "REPEATADS", "SELECTADDONS", "PREVIEW"];
+const steps = [
+  "BASICINFORMATION",
+  "ADVERTISEMENTFILTERS",
+  "REPEATADS",
+  "SELECTADDONS",
+  "PREVIEW",
+];
 
-const meta_options = ["occupation", "income_group", "religion", "gender", "interests", "business_nature", "business_category", "business_work_category", "type_of_ownership", "type_of_registered_ownership",];
+const meta_options = [
+  "occupation",
+  "income_group",
+  "religion",
+  "gender",
+  "interests",
+  "business_nature",
+  "business_category",
+  "business_work_category",
+  "type_of_ownership",
+  "type_of_registered_ownership",
+];
 
 function CreateAdForAdmin() {
-  const { t } = useTranslation("create-adv")
+  const { t } = useTranslation("create-adv");
   const navigate = useNavigate();
-  const { user } = store.getState()
+  const { user } = store.getState();
   const { admin_ad_id } = useParams();
-  const userRole = localStorage.getItem(AppConfig.localRoleKey)
+  const userRole = localStorage.getItem(AppConfig.localRoleKey);
   const [loading, setLoading] = useState(false);
   const [noDataFound, setNoDataFound] = useState(false);
   const [adStatus, setAdStatus] = useState(null);
@@ -57,7 +74,15 @@ function CreateAdForAdmin() {
     type_of_ownership: [],
     type_of_registered_ownership: [],
   });
-  const { handleSubmit, setValue, getValues, control, watch, setError, formState: { errors } } = useForm({
+  const {
+    handleSubmit,
+    setValue,
+    getValues,
+    control,
+    watch,
+    setError,
+    formState: { errors },
+  } = useForm({
     mode: "onChange",
     defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForAdminSchema),
@@ -98,19 +123,29 @@ function CreateAdForAdmin() {
         setAdData(res?.data);
         setAdStatus(res?.data?.status);
         getAdvertisementType(res?.data?.ad_type);
-        handleGetValues(res?.data, setValue, setBanners, setSelectedGender, setIsPartnerFilters);
+        handleGetValues(
+          res?.data,
+          setValue,
+          setBanners,
+          setSelectedGender,
+          setIsPartnerFilters
+        );
         const video_thumbnail = res?.data?.thumbnail_src;
         const tempImgArr = [];
         res?.data?.images?.map((item) => {
-          if (item?.image_src?.includes('.mp4')) {
-            tempImgArr.push({ url: item?.image_src, primary_key: item?.id, thumbnail: video_thumbnail })
+          if (item?.image_src?.includes(".mp4")) {
+            tempImgArr.push({
+              url: item?.image_src,
+              primary_key: item?.id,
+              thumbnail: video_thumbnail,
+            });
           } else {
-            tempImgArr.push({ url: item?.image_src, primary_key: item?.id })
+            tempImgArr.push({ url: item?.image_src, primary_key: item?.id });
           }
-        })
+        });
         setCroppedImg(tempImgArr);
         if (res?.data?.ads_style) {
-          setValue('ads_img_details', JSON.parse(res?.data?.ads_style));
+          setValue("ads_img_details", JSON.parse(res?.data?.ads_style));
         }
       })
       .catch((error) => console.log(error))
@@ -221,9 +256,9 @@ function CreateAdForAdmin() {
     if (activeStep != 4) {
       handleNext();
     } else {
-      setLoading(true);
       const _form = handleSetSubmit(data, event, banners, selectedGender, user);
 
+      setLoading(true);
       if (!admin_ad_id) {
         apiService
           .createAdvertisement(_form)
@@ -232,11 +267,17 @@ function CreateAdForAdmin() {
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
               navigate("/apps/advertisement/admin/list");
-              if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
+              if (
+                userRole != "super-admin" &&
+                event.nativeEvent.submitter.name != "draft" &&
+                (data?.action_one?.type == "visit_website" ||
+                  data?.action_one?.type == "buy_now") &&
+                data?.action_one?.link
+              ) {
                 store.dispatch(
                   showMessage({
                     message: t("ADAPPROVALMSG"),
-                    variant: "success"
+                    variant: "success",
                   })
                 );
               } else {
@@ -260,11 +301,17 @@ function CreateAdForAdmin() {
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
               navigate("/apps/advertisement/admin/list");
-              if (userRole != 'super-admin' && event.nativeEvent.submitter.name != "draft" && (data?.action_one?.type == 'visit_website' || data?.action_one?.type == 'buy_now') && data?.action_one?.link) {
+              if (
+                userRole != "super-admin" &&
+                event.nativeEvent.submitter.name != "draft" &&
+                (data?.action_one?.type == "visit_website" ||
+                  data?.action_one?.type == "buy_now") &&
+                data?.action_one?.link
+              ) {
                 store.dispatch(
                   showMessage({
                     message: t("ADAPPROVALMSG"),
-                    variant: "success"
+                    variant: "success",
                   })
                 );
               } else {
@@ -298,7 +345,13 @@ function CreateAdForAdmin() {
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={t("ADVERTISEMENT")} navigateBack={() => { navigate(-1) }} />
+            <CommonFormHeader
+              hideSaveButton={true}
+              title={t("ADVERTISEMENT")}
+              navigateBack={() => {
+                navigate(-1);
+              }}
+            />
           }
           content={
             loading ? (
@@ -409,9 +462,14 @@ function CreateAdForAdmin() {
                       />
                     )}
 
-                    {activeStep == 4 && <Preview t={t} watch={watch} setValue={setValue} />}
+                    {activeStep == 4 && (
+                      <Preview t={t} watch={watch} setValue={setValue} />
+                    )}
                   </div>
-                  <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
+                  <div
+                    className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white"
+                    style={{ zIndex: 10000 }}
+                  >
                     <SubmitButtons
                       t={t}
                       activeStep={activeStep}
