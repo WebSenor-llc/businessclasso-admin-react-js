@@ -50,15 +50,15 @@ const cols = [
     sort: false,
     showInFilter: true,
   },
-  {
-    id: "action",
-    align: "left",
-    disablePadding: false,
-    label: "Action",
-    sort: false,
-    isAction: true,
-    showInFilter: false,
-  },
+  // {
+  //   id: "action",
+  //   align: "left",
+  //   disablePadding: false,
+  //   label: "Action",
+  //   sort: false,
+  //   isAction: true,
+  //   showInFilter: false,
+  // },
 ];
 
 function OtherIncomeCategoryList({ t }) {
@@ -144,18 +144,18 @@ function OtherIncomeCategoryList({ t }) {
             isRefresh={refreshTable}
             resetRefresh={setRefreshTable}
             isExpensesList={true}
-            deleteRowDataAction={
-              <React.Fragment>
-                <Button
-                  size="small"
-                  color="error"
-                  variant="contained"
-                  onGetProps={deleteModal}
-                >
-                  {t("DELETE")}
-                </Button>
-              </React.Fragment>
-            }
+            // deleteRowDataAction={
+            //   <React.Fragment>
+            //     <Button
+            //       size="small"
+            //       color="error"
+            //       variant="contained"
+            //       onGetProps={deleteModal}
+            //     >
+            //       {t("DELETE")}
+            //     </Button>
+            //   </React.Fragment>
+            // }
           />
         }
       />
