@@ -142,8 +142,8 @@ function SignInPage() {
   return loginAuth && isSuperAdmin ? (
     <SignInAuthModal loginAuth={loginAuth} setLoginAuth={setLoginAuth} />
   ) : (
-    <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
-      <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/3 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
+    <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0 h-full">
+      <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-end w-full sm:w-auto md:h-full md:w-1/3 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1 overflow-y-auto">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
           <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
             Sign in
@@ -263,7 +263,7 @@ function SignInPage() {
                 color="secondary"
                 className=" w-full mt-16"
                 aria-label="Sign in"
-                disabled={_.isEmpty(dirtyFields) || !isValid}
+                disabled={!isValid}
                 type="submit"
                 size="large"
               >
@@ -335,12 +335,14 @@ function SignInPage() {
           />
         </Box>
 
-        <div className="z-10 bg-white rounded-md relative w-full max-w-2xl">
-          <div className="text-7xl relative font-bold leading-none  ">
-            <div className="absolute top-64 left-44">Welcome to</div>
-            <div className="">
+        <div className="z-10 bg-white rounded-md relative w-full max-w-2xl p-32">
+          <div className="flex flex-col items-start font-bold leading-none">
+            <Typography className="text-4xl md:text-5xl lg:text-7xl mb-16">
+              Welcome to
+            </Typography>
+            <div className="w-full">
               <img
-                className="w-full"
+                className="w-full h-auto"
                 src="assets/images/logo/Logo.png"
                 alt="logo"
               />
