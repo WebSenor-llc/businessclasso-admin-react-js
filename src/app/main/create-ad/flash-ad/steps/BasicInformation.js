@@ -47,7 +47,7 @@ function BasicInformation({
   const [locationLoading, setLocationLoading] = useState(false);
   const [debounceTimeout, setDebounceTimeout] = useState(null);
   const [selectedLocation, setSelectedLocations] = useState(
-    watch("selected_locations")
+    watch("selected_locations"),
   );
   const [singleBanner, setSingleBanner] = useState([]);
   const [bannerStyles, setBannerStyles] = useState([]);
@@ -138,7 +138,7 @@ function BasicInformation({
       setDebounceTimeout(
         setTimeout(() => {
           fetchLocations(searchValue);
-        }, 1000)
+        }, 1000),
       );
     }
   };
@@ -163,7 +163,7 @@ function BasicInformation({
         .then((res) => {
           if (res?.code == 200) {
             const updated = selectedLocation?.filter(
-              (item) => item?.label !== e.target.value
+              (item) => item?.label !== e.target.value,
             );
             setSelectedLocations(updated);
             setValue("selected_locations", updated);
@@ -172,7 +172,7 @@ function BasicInformation({
         .catch((error) => console.log(error));
     } else {
       const updated = selectedLocation?.filter(
-        (item) => item?.label !== e.target.value
+        (item) => item?.label !== e.target.value,
       );
       setSelectedLocations(updated);
       setValue("selected_locations", updated);
@@ -189,7 +189,7 @@ function BasicInformation({
       .then((res) => {
         if (res?.code == 200) {
           const updated = banners?.filter(
-            (item) => item?.banner_id != modalData?.data?.banner_id
+            (item) => item?.banner_id != modalData?.data?.banner_id,
           );
           setBanners(updated);
           setCroppedImg(updated);
@@ -197,7 +197,7 @@ function BasicInformation({
           setValue("banners", updated);
           setShowDeleteModal(false);
           store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
+            showMessage({ message: res?.message, variant: "success" }),
           );
         }
       })
@@ -360,7 +360,7 @@ function BasicInformation({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label={t("SEARCHLOCATION")}
+                    label={t("Search Location")}
                     InputProps={{
                       ...params.InputProps,
                       endAdornment: (
