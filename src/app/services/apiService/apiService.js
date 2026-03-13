@@ -2914,6 +2914,22 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getPartnerPromoterDetails = (partnerId) => {
+    return new Promise((resolve, reject) => {
+      http.get(`partner-promoter/${partnerId}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else if (response.code === 504) {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
+        } else {
+          reject(response);
+        }
+      });
+    });
+  };
+
   getLocations = (search, search_type) => {
     return new Promise((resolve, reject) => {
       let url = `location-search?search=${search}`;
@@ -3839,7 +3855,6 @@ class ApiService extends FuseUtils.EventEmitter {
   };
 
   getPartnerPromoter = (search) => {
-    console.log(search);
     return new Promise((resolve, reject) => {
       http.get(`promoter-partner-search?search=${search}`).then((response) => {
         if (response.code === 200) {

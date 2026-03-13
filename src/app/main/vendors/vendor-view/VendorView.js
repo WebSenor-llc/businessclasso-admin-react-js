@@ -8,7 +8,7 @@ import VendorInfo from "./vendo-info/VendorInfo";
 import VendorStoreList from "./vendor-store/VendorStoreList";
 import apiService from "src/app/services/apiService/apiService";
 import { useParams } from "react-router-dom";
-import VendorStatistics from "./VendorStatistic";
+import PartnerPromoterDetails from "./PartnerPromoterDetails";
 
 function VendorView() {
   const theme = useTheme();
@@ -81,8 +81,8 @@ function VendorView() {
 
             <div className="p-16 sm:p-24 bg-white">
               <VendorInfo vendorData={vendorData} />
-
               <VendorStoreList />
+              <PartnerPromoterDetails />
             </div>
           </div>
         )
