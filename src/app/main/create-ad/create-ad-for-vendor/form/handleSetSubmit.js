@@ -209,8 +209,8 @@ function handleSetSubmit(data, event, banners, selectedGender) {
 
   _form.append("store_id", data?.store_id?.id);
   _form.append("campaign_name", data?.campaign_name);
-  _form.append("campaign_description", data?.campaign_description);
-  _form.append("captions", data?.captions);
+  _form.append("campaign_description", data?.campaign_description ?? "");
+  _form.append("captions", data?.captions ?? "");
   _form.append("ad_type", data?.ad_type?.id);
   _form.append("postpaid_budget", data?.postpaid_budget);
   _form.append("gst_amount", parseFloat(data?.gst_amount).toFixed(2) || 0);

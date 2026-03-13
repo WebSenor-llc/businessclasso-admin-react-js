@@ -207,8 +207,8 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
   }
 
   _form.append("campaign_name", data?.campaign_name);
-  _form.append("campaign_description", data?.campaign_description);
-  _form.append("captions", data?.captions);
+  _form.append("campaign_description", data?.campaign_description ?? "");
+  _form.append("captions", data?.captions ?? "");
   _form.append("ad_type", data?.ad_type?.id);
   _form.append("postpaid_budget", data?.postpaid_budget);
   _form.append("store_id", user?.data?.selected_store?.id);
@@ -252,7 +252,7 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
       }
       _form.append(
         `ads_multi_view_time[${index}][time]`,
-        dayjs(item?.time).format("HH:mm:ss")
+        dayjs(item?.time).format("HH:mm:ss"),
       );
     });
   }
@@ -314,54 +314,54 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
     if (!data?.selected_locations[i]?.values?.advertisement_id) {
       _form.append(
         `advertising_locations[${i}][address_id]`,
-        data?.selected_locations[i]?.id
+        data?.selected_locations[i]?.id,
       );
       if (data?.selected_locations[i]?.values?.area) {
         _form.append(
           `advertising_locations[${i}][area]`,
-          data?.selected_locations[i]?.values?.area
+          data?.selected_locations[i]?.values?.area,
         );
       }
       if (data?.selected_locations[i]?.values?.pincode) {
         _form.append(
           `advertising_locations[${i}][pincode]`,
-          data?.selected_locations[i]?.values?.pincode
+          data?.selected_locations[i]?.values?.pincode,
         );
       }
       if (data?.selected_locations[i]?.values?.street_name) {
         _form.append(
           `advertising_locations[${i}][street_name]`,
-          data?.selected_locations[i]?.values?.street_name
+          data?.selected_locations[i]?.values?.street_name,
         );
       }
       if (data?.selected_locations[i]?.values?.shop_no) {
         _form.append(
           `advertising_locations[${i}][shop_no]`,
-          data?.selected_locations[i]?.values?.shop_no
+          data?.selected_locations[i]?.values?.shop_no,
         );
       }
       if (data?.selected_locations[i]?.values?.tehsil) {
         _form.append(
           `advertising_locations[${i}][tehsil]`,
-          data?.selected_locations[i]?.values?.tehsil
+          data?.selected_locations[i]?.values?.tehsil,
         );
       }
       if (data?.selected_locations[i]?.values?.city) {
         _form.append(
           `advertising_locations[${i}][city]`,
-          data?.selected_locations[i]?.values?.city
+          data?.selected_locations[i]?.values?.city,
         );
       }
       if (data?.selected_locations[i]?.values?.state) {
         _form.append(
           `advertising_locations[${i}][state]`,
-          data?.selected_locations[i]?.values?.state
+          data?.selected_locations[i]?.values?.state,
         );
       }
       if (data?.selected_locations[i]?.values?.country) {
         _form.append(
           `advertising_locations[${i}][country]`,
-          data?.selected_locations[i]?.values?.country
+          data?.selected_locations[i]?.values?.country,
         );
       }
     }
@@ -382,35 +382,35 @@ function handleSetSubmit(data, event, banners, selectedGender, user) {
       _form.append(`advertising_platforms[${index}][quantity]`, item?.quantity);
       _form.append(
         `advertising_platforms[${index}][commission]`,
-        item?.commission || 0
+        item?.commission || 0,
       );
       _form.append(
         `advertising_platforms[${index}][platform_name]`,
-        item?.platform_name
+        item?.platform_name,
       );
       _form.append(
         `advertising_platforms[${index}][commission_percentage]`,
-        item?.commission_percentage
+        item?.commission_percentage,
       );
       if (item?.action == "vote") {
         const json_polling_options = JSON.stringify(item?.polling_options);
         if (item?.polling_options) {
           _form.append(
             `advertising_platforms[${index}][polling_options]`,
-            json_polling_options
+            json_polling_options,
           );
         }
         if (item?.polling_title) {
           _form.append(
             `advertising_platforms[${index}][polling_title]`,
-            item?.polling_title
+            item?.polling_title,
           );
         }
       }
       if (item?.primary_key) {
         _form.append(
           `advertising_platforms[${index}][advertising_platforms_id]`,
-          item?.primary_key
+          item?.primary_key,
         );
       }
     }
