@@ -24,12 +24,29 @@ import setAudienceQueries from "./setAudienceQueries";
 import PaymentDialog from "../steps/PaymentDialog";
 import { useTranslation } from "react-i18next";
 
-const steps = ["BASICINFORMATION", "ADVERTISEMENTFILTERS", "REPEATADS", "SELECTADDONS", "PREVIEW"];
+const steps = [
+  "BASICINFORMATION",
+  "ADVERTISEMENTFILTERS",
+  "REPEATADS",
+  "SELECTADDONS",
+  "PREVIEW",
+];
 
-const meta_options = ["occupation", "income_group", "religion", "gender", "interests", "business_nature", "business_category", "business_work_category", "type_of_ownership", "type_of_registered_ownership",];
+const meta_options = [
+  "occupation",
+  "income_group",
+  "religion",
+  "gender",
+  "interests",
+  "business_nature",
+  "business_category",
+  "business_work_category",
+  "type_of_ownership",
+  "type_of_registered_ownership",
+];
 
 function CreateAdForVendor() {
-  const { t } = useTranslation("create-adv")
+  const { t } = useTranslation("create-adv");
   const navigate = useNavigate();
   const { vendor_ad_id } = useParams();
   const [loading, setLoading] = useState(false);
@@ -55,20 +72,41 @@ function CreateAdForVendor() {
     type_of_ownership: [],
     type_of_registered_ownership: [],
   });
-  const { handleSubmit, setValue, control, watch, setError, formState: { errors }, } = useForm({
+  const {
+    handleSubmit,
+    setValue,
+    control,
+    watch,
+    setError,
+    formState: { errors },
+  } = useForm({
     mode: "onChange",
     defaultValues: defaultValues,
     resolver: yupResolver(CreateAdForVendorSchema),
   });
 
   const handleNext = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
-    setValue("active_step", activeStep + 1);
+    const isFilterStep = activeStep === 1;
+    const isDigitalScreen =
+      watch("advertisement_screen")?.id === "DigitalScreen";
+
+    const newStep =
+      isDigitalScreen && isFilterStep ? activeStep + 3 : activeStep + 1;
+
+    setActiveStep(newStep);
+    setValue("active_step", newStep);
   };
 
   const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
-    setValue("active_step", activeStep - 1);
+    const isFinalStep = activeStep === 4;
+    const isDigitalScreen =
+      watch("advertisement_screen")?.id === "DigitalScreen";
+
+    const newStep =
+      isDigitalScreen && isFinalStep ? activeStep - 3 : activeStep - 1;
+
+    setActiveStep(newStep);
+    setValue("active_step", newStep);
   };
 
   const getAdvertisementType = (type) => {
@@ -77,7 +115,7 @@ function CreateAdForVendor() {
       .then((res) => {
         if (res?.code == 200) {
           const adTypeData = res?.data?.find(
-            (item) => item?.name == type && item?.minimum_amount
+            (item) => item?.name == type && item?.minimum_amount,
           );
           setValue("minimum_amount", parseInt(adTypeData?.minimum_amount));
         }
@@ -122,7 +160,7 @@ function CreateAdForVendor() {
           setValue,
           setBanners,
           setSelectedGender,
-          setIsPartnerFilters
+          setIsPartnerFilters,
         );
         const video_thumbnail = res?.data?.thumbnail_src;
         const tempImgArr = [];
@@ -139,7 +177,7 @@ function CreateAdForVendor() {
         });
         setCroppedImg(tempImgArr);
         if (res?.data?.ads_style) {
-          setValue('ads_img_details', JSON.parse(res?.data?.ads_style));
+          setValue("ads_img_details", JSON.parse(res?.data?.ads_style));
         }
       })
       .catch((error) => console.log(error))
@@ -193,7 +231,7 @@ function CreateAdForVendor() {
               showMessage({
                 message: t("AUDIENCENOTFOUND"),
                 variant: "warning",
-              })
+              }),
             );
           }
           setValue("viewers", res?.data?.data);
@@ -205,7 +243,7 @@ function CreateAdForVendor() {
           if (total_budget < watch("minimum_amount")) {
             setError("total_budget", {
               message: `Budget should be greater than ${watch(
-                "minimum_amount"
+                "minimum_amount",
               )}`,
             });
           }
@@ -258,14 +296,14 @@ function CreateAdForVendor() {
           .then((res) => {
             if (res?.code == 200) {
               store.dispatch(
-                showMessage({ message: res?.message, variant: "success" })
+                showMessage({ message: res?.message, variant: "success" }),
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
               if (event?.nativeEvent.submitter.name == "draft") {
                 navigate("/apps/advertisement/partner/list");
               } else {
-                setShowPaymentModal(true)
+                setShowPaymentModal(true);
               }
             }
           })
@@ -278,14 +316,14 @@ function CreateAdForVendor() {
           .then((res) => {
             if (res?.code == 200) {
               store.dispatch(
-                showMessage({ message: res?.message, variant: "success" })
+                showMessage({ message: res?.message, variant: "success" }),
               );
               setAdData(res?.data);
               setAdStatus(res?.data?.status);
               if (event?.nativeEvent.submitter.name == "draft") {
                 navigate("/apps/advertisement/partner/list");
               } else {
-                setShowPaymentModal(true)
+                setShowPaymentModal(true);
               }
             }
           })
@@ -313,7 +351,13 @@ function CreateAdForVendor() {
       <form onSubmit={handleSubmit(onSubmit)} className="">
         <FusePageCarded
           header={
-            <CommonFormHeader hideSaveButton={true} title={t("ADVERTISEMENT")} navigateBack={() => { navigate(-1) }} />
+            <CommonFormHeader
+              hideSaveButton={true}
+              title={t("ADVERTISEMENT")}
+              navigateBack={() => {
+                navigate(-1);
+              }}
+            />
           }
           content={
             loading ? (
@@ -327,7 +371,12 @@ function CreateAdForVendor() {
                       style={{ marginBottom: "20px" }}
                     >
                       {steps.map((item, index) => {
-                        return (
+                        return (watch("advertisement_screen")?.id ===
+                          "DigitalScreen" &&
+                          item === "SELECTADDONS") ||
+                          (watch("advertisement_screen")?.id ===
+                            "DigitalScreen" &&
+                            item === "REPEATADS") ? null : (
                           <Step
                             sx={{
                               "& .MuiStepLabel-root, & .MuiStepContent-root": {
@@ -387,6 +436,7 @@ function CreateAdForVendor() {
                           getAudience={getAudience}
                           croppedImg={croppedImg}
                           setCroppedImg={setCroppedImg}
+                          adv_id={vendor_ad_id}
                         />
                       )}
 
@@ -426,12 +476,17 @@ function CreateAdForVendor() {
                         />
                       )}
 
-                      {activeStep == 4 && <Preview t={t} watch={watch} setValue={setValue} />}
+                      {activeStep == 4 && (
+                        <Preview t={t} watch={watch} setValue={setValue} />
+                      )}
                     </div>
                   </div>
                 </div>
 
-                <div className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white" style={{ zIndex: 10000 }}>
+                <div
+                  className="fixed left-[28rem] right-0 p-16 bottom-0  bg-white"
+                  style={{ zIndex: 10000 }}
+                >
                   <SubmitButtons
                     t={t}
                     activeStep={activeStep}

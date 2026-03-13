@@ -19,6 +19,16 @@ import CommonActionModal from "src/app/common/common-action-modal/CommonActionMo
 import apiService from "src/app/services/apiService/apiService";
 import CropperModal from "./CropperModal";
 
+export const screenDurationOptions = [
+  { id: "daily", label: "Daily" },
+  { id: "weekly", label: "Weekly" },
+  { id: "15_days", label: "15 Days" },
+  { id: "monthly", label: "Monthly" },
+  { id: "quarterly", label: "Quarterly" },
+  { id: "half_yearly", label: "Half-Yearly" },
+  { id: "yearly", label: "Yearly" },
+];
+
 function BasicInformation({
   t,
   control,
@@ -30,6 +40,7 @@ function BasicInformation({
   setCroppedImg,
   croppedImg,
   getAudience,
+  adv_id,
 }) {
   const [adTypeOptions, setAdTypeOptions] = useState([]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -72,7 +83,7 @@ function BasicInformation({
             })
             .catch((error) => console.log(error))
             .finally(() => setStoreLoading(false));
-        }, 1000)
+        }, 1000),
       );
     }
   };
@@ -123,7 +134,7 @@ function BasicInformation({
       .then((res) => {
         if (res?.data?.status == 200) {
           const view_ad_rate = res?.data?.data?.find(
-            (item) => item?.action_type == "view"
+            (item) => item?.action_type == "view",
           );
           setValue("view_ad.admin_fee", view_ad_rate?.admin_fee);
           setValue("view_ad.customer_commission", view_ad_rate?.customer_fee);
@@ -146,7 +157,7 @@ function BasicInformation({
           }
 
           const share_ad_rate = res?.data?.data?.find(
-            (item) => item?.action_type == "share"
+            (item) => item?.action_type == "share",
           );
           setValue("share_ad.admin_fee", share_ad_rate?.admin_fee);
           setValue("share_ad.customer_commission", share_ad_rate?.customer_fee);
@@ -197,7 +208,7 @@ function BasicInformation({
           showMessage({
             message: t("BANNERVIDEOSIZE"),
             variant: "error",
-          })
+          }),
         );
       } else {
         if (adType == "Banner") {
@@ -227,7 +238,7 @@ function BasicInformation({
                 showMessage({
                   message: t("VIDOEGREATER"),
                   variant: "error",
-                })
+                }),
               );
             } else if (videoDuration >= 6) {
               let temp = [{ url: file }];
@@ -273,14 +284,14 @@ function BasicInformation({
       .then((res) => {
         if (res?.code == 200) {
           const updated = watch("banners")?.filter(
-            (el) => el?.primary_key != modalData?.data?.primary_key
+            (el) => el?.primary_key != modalData?.data?.primary_key,
           );
           setBanners(updated);
           setValue("banners", updated);
           setCroppedImg(updated);
           setShowDeleteModal(false);
           store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
+            showMessage({ message: res?.message, variant: "success" }),
           );
         }
       })
@@ -351,6 +362,64 @@ function BasicInformation({
       <Card className="py-16">
         <CardContent>
           <div className="grid sm:grid-cols-2 pt-28 gap-10">
+            <Controller
+              name="advertisement_screen"
+              defaultValue=""
+              control={control}
+              render={({ field: { onChange, value } }) => (
+                <Autocomplete
+                  onChange={(_, item) => {
+                    onChange(item);
+                    setValue("ad_type", { id: "", label: "" });
+                  }}
+                  value={value}
+                  disabled={adv_id}
+                  options={[
+                    { id: "InApp", label: "In App" },
+                    { id: "DigitalScreen", label: "Digital Screen" },
+                  ]}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label={"Advertisement Segment"}
+                      error={errors?.advertisement_screen || ""}
+                      helperText={
+                        errors?.advertisement_screen?.id?.message || ""
+                      }
+                    />
+                  )}
+                />
+              )}
+            />
+
+            {watch("advertisement_screen")?.id === "DigitalScreen" && (
+              <Box>
+                <Controller
+                  defaultValue=""
+                  control={control}
+                  name="screen_ads_duration"
+                  render={({ field: { onChange, value } }) => (
+                    <Autocomplete
+                      value={value}
+                      disableClearable
+                      options={screenDurationOptions}
+                      onChange={(_, item) => onChange(item)}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label={"Ad Duration"}
+                          error={errors?.screen_ads_duration?.id?.message}
+                          helperText={
+                            errors?.screen_ads_duration?.id?.message || ""
+                          }
+                        />
+                      )}
+                    />
+                  )}
+                />
+              </Box>
+            )}
+
             <div className="mx-4  mb-16">
               <Controller
                 name="store_id"
@@ -398,7 +467,18 @@ function BasicInformation({
                     }}
                     value={value}
                     disablePortal={true}
-                    options={adTypeOptions}
+                    options={adTypeOptions?.filter((e) => {
+                      if (
+                        watch("advertisement_screen")?.id === "DigitalScreen" &&
+                        e?.id !== "Banners"
+                      ) {
+                        return e;
+                      } else if (
+                        watch("advertisement_screen")?.id === "InApp"
+                      ) {
+                        return e;
+                      }
+                    })}
                     renderInput={(params) => (
                       <TextField
                         {...params}
@@ -452,7 +532,7 @@ function BasicInformation({
                   {t("RATE")}: ₹
                   {watch("commission")
                     ? parseFloat(
-                        watch("video_duration") * watch("commission")
+                        watch("video_duration") * watch("commission"),
                       )?.toFixed(2)
                     : ""}{" "}
                   per view @ ₹{watch("commission") ? watch("commission") : 0}{" "}
@@ -482,7 +562,7 @@ function BasicInformation({
                     } else {
                       setValue(
                         "admin_fee",
-                        Number(watch("commission"))?.toFixed(2)
+                        Number(watch("commission"))?.toFixed(2),
                       );
                     }
                   }}
@@ -641,7 +721,7 @@ function BasicInformation({
                                       banners?.[0]?.url?.name,
                                       {
                                         type: "image/png",
-                                      }
+                                      },
                                     );
                                     const data = {
                                       ...watch("ads_img_details"),
@@ -670,7 +750,7 @@ function BasicInformation({
                               onClick={() =>
                                 handleRemoveMedia(
                                   URL.createObjectURL(banners[0]?.url),
-                                  0
+                                  0,
                                 )
                               }
                             >

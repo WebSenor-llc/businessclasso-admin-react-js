@@ -19,16 +19,17 @@ import VendorReportedAd from "./tabs/VendorReportedAd";
 import { useTranslation } from "react-i18next";
 
 function VendorAdList() {
-  const { t } = useTranslation("create-adv")
+  const { t } = useTranslation("create-adv");
   const navigate = useNavigate();
-  const [tabValue, setTabValue] = useState(0);
+  const [parentTab, setParentTab] = useState(0);
   const [loading, setLoading] = useState(false);
   const [modalData, setModalData] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [permission, setPermission] = useState(false);
   const [columns, setColumns] = useState([]);
   const [tableData, setTableData] = useState([]);
-  const userRole = localStorage.getItem(AppConfig.localRoleKey)
+  const userRole = localStorage.getItem(AppConfig.localRoleKey);
+  const [tabValue, setTabValue] = useState(0);
 
   const checkPermission = (childData) => {
     setPermission(childData);
@@ -53,7 +54,7 @@ function VendorAdList() {
         if (res?.code == 200) {
           navigate(`/apps/create-ad-for-partner/form/${res?.data}`);
           store.dispatch(
-            showMessage({ message: res?.message, variant: "success" })
+            showMessage({ message: res?.message, variant: "success" }),
           );
         }
       })
@@ -107,6 +108,19 @@ function VendorAdList() {
           />
 
           <Tabs
+            value={parentTab}
+            onChange={(_, vl) => setParentTab(vl)}
+            indicatorColor="secondary"
+            textColor="secondary"
+            variant="scrollable"
+            scrollButtons="auto"
+            classes={{ root: "w-full h-64 border-b-1" }}
+          >
+            <Tab className="h-64" label={"In App"} />
+            <Tab className="h-64" label={"Digital Screen"} />
+          </Tabs>
+
+          <Tabs
             value={tabValue}
             onChange={handleChangeTab}
             indicatorColor="secondary"
@@ -120,10 +134,10 @@ function VendorAdList() {
             <Tab className="h-64" label={t("PAUSED")} />
             <Tab className="h-64" label={t("STOPPED")} />
             <Tab className="h-64" label={t("UNPUBLISHED")} />
-            {userRole == 'super-admin' && (
+            {userRole == "super-admin" && (
               <Tab className="h-64" label={t("PENDINGAPPROVAL")} />
             )}
-            {userRole == 'super-admin' && (
+            {userRole == "super-admin" && (
               <Tab className="h-64" label={t("PAUSEDBYADMIN")} />
             )}
           </Tabs>
@@ -136,6 +150,7 @@ function VendorAdList() {
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                parentTab={parentTab}
               />
             )}
 
@@ -145,6 +160,7 @@ function VendorAdList() {
                 handleDuplicateAd={handleOpenModal}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                parentTab={parentTab}
               />
             )}
 
@@ -154,6 +170,7 @@ function VendorAdList() {
                 setTabValue={setTabValue}
                 setDownloadData={setTableData}
                 setColumns={setColumns}
+                parentTab={parentTab}
               />
             )}
 
@@ -163,6 +180,7 @@ function VendorAdList() {
                 setDownloadData={setTableData}
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
+                parentTab={parentTab}
               />
             )}
 
@@ -171,11 +189,16 @@ function VendorAdList() {
                 t={t}
                 setColumns={setColumns}
                 handleDuplicateAd={handleOpenModal}
+                parentTab={parentTab}
               />
             )}
 
             {tabValue == 5 && (
-              <UnApprovedAdList t={t} setColumns={setColumns} />
+              <UnApprovedAdList
+                t={t}
+                setColumns={setColumns}
+                parentTab={parentTab}
+              />
             )}
 
             {tabValue == 6 && (
@@ -184,6 +207,7 @@ function VendorAdList() {
                 setDownloadData={setTableData}
                 setColumns={setColumns}
                 setTabValue={setTabValue}
+                parentTab={parentTab}
               />
             )}
           </div>

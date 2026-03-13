@@ -2,7 +2,7 @@ import AppConfig from "src/utils/appConfig";
 import isValidUsername from "src/utils/isValidUsername";
 import * as yup from "yup";
 
-const role = localStorage.getItem(AppConfig.localRoleKey)
+const role = localStorage.getItem(AppConfig.localRoleKey);
 
 export const CreateAdForVendorSchema = yup.object().shape({
   active_step: 0,
@@ -15,27 +15,42 @@ export const CreateAdForVendorSchema = yup.object().shape({
     id: yup.string().required("Ad Type is required."),
     label: yup.string().required("Ad Type is required."),
   }),
-  commission: yup.number().typeError("Commission is required.").min(0, "Commission is required."),
+  commission: yup
+    .number()
+    .typeError("Commission is required.")
+    .min(0, "Commission is required."),
   admin_fee: yup
     .mixed()
     .test(
-      'non-negative',
-      'Admin fee should be a non-negative number.',
-      (value) => value === null || value === '' || value >= 0
+      "non-negative",
+      "Admin fee should be a non-negative number.",
+      (value) => value === null || value === "" || value >= 0,
     ),
-  campaign_name: yup.string().required("Capmaign name is required.")
-    .test("isValid", "This is a registered title. You can't use it.", function (value) {
-      return isValidUsername(value)
-    }),
-  captions: yup.string()
-    .test("isValid", "This is a registered title. You can't use it.", function (value) {
-      return isValidUsername(value)
-    }),
-  banners: yup.array().when(['ad_type'], (ad_type, schema) => {
-    return ad_type[0]?.id === "Video" ? schema.min(1, "Please Upload Video.") :
-      ad_type[0]?.id === 'Banners'
-        ? schema.min(2, 'At least 2 Banners are required.')
-        : schema.min(1, 'At least 1 Banner is required.');
+  campaign_name: yup
+    .string()
+    .required("Capmaign name is required.")
+    .test(
+      "isValid",
+      "This is a registered title. You can't use it.",
+      function (value) {
+        return isValidUsername(value);
+      },
+    ),
+  captions: yup
+    .string()
+    .test(
+      "isValid",
+      "This is a registered title. You can't use it.",
+      function (value) {
+        return isValidUsername(value);
+      },
+    ),
+  banners: yup.array().when(["ad_type"], (ad_type, schema) => {
+    return ad_type[0]?.id === "Video"
+      ? schema.min(1, "Please Upload Video.")
+      : ad_type[0]?.id === "Banners"
+      ? schema.min(2, "At least 2 Banners are required.")
+      : schema.min(1, "At least 1 Banner is required.");
   }),
   selected_locations: yup
     .array()
@@ -48,15 +63,16 @@ export const CreateAdForVendorSchema = yup.object().shape({
     }),
   question: yup.string().when(["active_step", "isVote"], {
     is: (active_step, isVote) => active_step === 2 && isVote,
-    then: () => yup.string().required("Poll question is required.")
+    then: () => yup.string().required("Poll question is required."),
   }),
   answers: yup.array().when(["active_step", "isVote"], {
     is: (active_step, isVote) => active_step === 2 && isVote,
-    then: () => yup.array().of(
-      yup.object().shape({
-        option: yup.string().required("Option is required.")
-      })
-    )
+    then: () =>
+      yup.array().of(
+        yup.object().shape({
+          option: yup.string().required("Option is required."),
+        }),
+      ),
   }),
   action_one: yup.object().when("active_step", {
     is: 3,
@@ -65,28 +81,28 @@ export const CreateAdForVendorSchema = yup.object().shape({
         type: yup.string(),
         qty: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Quantity is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Quantity is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         rate: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Rate is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Rate is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         customer_commission: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Customer Commission is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Customer Commission is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         admin_fee: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Admin Fee is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Admin Fee is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         amount: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Amount is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Amount is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         // link: yup
         //   .string()
@@ -127,9 +143,9 @@ export const CreateAdForVendorSchema = yup.object().shape({
         admin_fee: yup
           .mixed()
           .test(
-            'non-negative',
-            'Admin fee should be a non-negative number.',
-            (value) => value === null || value === '' || value >= 0
+            "non-negative",
+            "Admin fee should be a non-negative number.",
+            (value) => value === null || value === "" || value >= 0,
           ),
       }),
   }),
@@ -140,28 +156,28 @@ export const CreateAdForVendorSchema = yup.object().shape({
         type: yup.string().nullable(),
         qty: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Quantity is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Quantity is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         rate: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Rate is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Rate is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         customer_commission: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Customer Commission is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Customer Commission is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         admin_fee: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Admin Fee is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Admin Fee is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         amount: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Amount is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Amount is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         // link: yup
         //   .string()
@@ -192,26 +208,29 @@ export const CreateAdForVendorSchema = yup.object().shape({
         admin_fee: yup
           .mixed()
           .test(
-            'non-negative',
-            'Admin fee should be a non-negative number.',
-            (value) => value === null || value === '' || value >= 0
+            "non-negative",
+            "Admin fee should be a non-negative number.",
+            (value) => value === null || value === "" || value >= 0,
           ),
       }),
   }),
 
   showEarnCommission: yup.boolean(),
   end_date: yup.string().when(["active_step", "showEarnCommission"], {
-    is: (activeStep, showEarnCommission) => activeStep === 2 && showEarnCommission,
-    then: () => yup.string().required("Please select end date.")
+    is: (activeStep, showEarnCommission) =>
+      activeStep === 2 && showEarnCommission,
+    then: () => yup.string().required("Please select end date."),
   }),
 
   ads_multi_view_time: yup.array().when(["active_step", "showEarnCommission"], {
-    is: (activeStep, showEarnCommission) => activeStep === 2 && showEarnCommission,
-    then: () => yup.array().of(
-      yup.object({
-        time: yup.string().required("Time is required.")
-      })
-    )
+    is: (activeStep, showEarnCommission) =>
+      activeStep === 2 && showEarnCommission,
+    then: () =>
+      yup.array().of(
+        yup.object({
+          time: yup.string().required("Time is required."),
+        }),
+      ),
   }),
 
   action_three: yup.object().when("active_step", {
@@ -221,28 +240,28 @@ export const CreateAdForVendorSchema = yup.object().shape({
         type: yup.string().nullable(),
         qty: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Quantity is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Quantity is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         rate: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Rate is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Rate is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         customer_commission: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Customer Commission is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Customer Commission is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         admin_fee: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Admin Fee is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Admin Fee is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         amount: yup.string().when("type", {
           is: (type) => type !== "" && type !== null && type !== undefined,
-          then: () => yup.string().required('Amount is required'),
-          otherwise: () => yup.string().nullable()
+          then: () => yup.string().required("Amount is required"),
+          otherwise: () => yup.string().nullable(),
         }),
         // link: yup
         //   .string()
@@ -274,10 +293,51 @@ export const CreateAdForVendorSchema = yup.object().shape({
         admin_fee: yup
           .mixed()
           .test(
-            'non-negative',
-            'Admin fee should be a non-negative number.',
-            (value) => value === null || value === '' || value >= 0
+            "non-negative",
+            "Admin fee should be a non-negative number.",
+            (value) => value === null || value === "" || value >= 0,
           ),
       }),
   }),
+
+  advertisement_screen: yup.object().shape({
+    id: yup.string().required("Advertisement screen ID is required."),
+  }),
+
+  selected_screens: yup
+    .array()
+    .test(
+      "digital-screens-required-when-digital",
+      "At least one digital screen is required.",
+      function (value) {
+        const activeStep = this.resolve(yup.ref("active_step"));
+        const screenId = this.resolve(yup.ref("advertisement_screen.id"));
+        if (activeStep === 1 && screenId === "DigitalScreen") {
+          return Array.isArray(value) && value.length > 0;
+        }
+        return true;
+      },
+    ),
+
+  digital_ad_duration: yup
+    .string()
+    .test(
+      "digital-screens-ad-duration",
+      "Duration is required.",
+      function (value) {
+        const activeStep = this.resolve(yup.ref("active_step"));
+        const screenId = this.resolve(yup.ref("advertisement_screen.id"));
+        const adType = this.resolve(yup.ref("ad_type.id"));
+
+        if (
+          activeStep === 1 &&
+          screenId === "DigitalScreen" &&
+          adType === "Banner"
+        ) {
+          return Number(value) >= 1;
+        }
+
+        return true;
+      },
+    ),
 });

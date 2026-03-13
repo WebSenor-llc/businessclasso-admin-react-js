@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import Cookies from "js-cookie";
 import { v4 as uuidv4 } from "uuid";
 
@@ -148,7 +149,7 @@ const commonUtils = {
                     (row) =>
                       `<tr>${cols
                         .map((col) => `<td>${row[col.id]}</td>`)
-                        .join("\n")}</tr>`
+                        .join("\n")}</tr>`,
                   )
                   .join("\n")}
 							</tbody>
@@ -236,6 +237,41 @@ const commonUtils = {
     ]
       .filter(Boolean)
       .join(", ");
+  },
+
+  getStartAndEndDateFromFrequency: function (frequency) {
+    const startDate = dayjs();
+    let endDate;
+
+    switch (frequency) {
+      case "daily":
+        endDate = startDate;
+        break;
+      case "weekly":
+        endDate = startDate.add(7, "day");
+        break;
+      case "15_days":
+        endDate = startDate.add(15, "day");
+        break;
+      case "monthly":
+        endDate = startDate.add(30, "day");
+        break;
+      case "quarterly":
+        endDate = startDate.add(3, "month");
+        break;
+      case "half_yearly":
+        endDate = startDate.add(6, "month");
+        break;
+      case "yearly":
+        endDate = startDate.add(1, "year");
+      default:
+        endDate = startDate;
+    }
+
+    return {
+      startDate,
+      endDate,
+    };
   },
 };
 
