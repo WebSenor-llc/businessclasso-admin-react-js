@@ -2,7 +2,7 @@ import FuseLoading from "@fuse/core/FuseLoading";
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useFieldArray } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Button,
@@ -23,8 +23,19 @@ import commonUtils from "src/utils/commonUtils";
 const schema = yup.object({
   label: yup.string().required("Label is required"),
   type: yup.string().required("Type is required"),
-  options: yup.array().nullable(),
-  is_required: yup.boolean().required("Is required is required"),
+  options: yup.array().when(["type"], {
+    is: (type) => ["select", "radio", "checkbox"].includes(type),
+    then: (schema) =>
+      schema
+        .of(
+          yup.object({
+            value: yup.string().required("Option value is required"),
+          }),
+        )
+        .min(2, "At least two options are required")
+        .required("Options are required"),
+    otherwise: (schema) => schema.nullable(),
+  }),
 });
 
 const defaultValues = {
@@ -49,10 +60,23 @@ const DigitalPartnerForm = () => {
     reset,
     control,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues,
     resolver: yupResolver(schema),
+  });
+
+  const watchType = watch("type");
+  const isMultiSelection = ["select", "radio", "checkbox"].includes(watchType);
+
+  const {
+    fields: optionFields,
+    append,
+    remove,
+  } = useFieldArray({
+    control,
+    name: "options",
   });
 
   const getDetails = async () => {
@@ -83,21 +107,24 @@ const DigitalPartnerForm = () => {
 
     for (const key in data) {
       const value = data[key];
-      if (value) {
+      if (key !== "options" && value) {
         payload.append(key, value);
-      }
+      } else continue;
+    }
+
+    if (data?.options?.length > 0) {
+      data?.options?.forEach((option, i) => {
+        payload.append(`options[${i}]`, option.value);
+      });
     }
 
     try {
-      setLoading(true);
       await apiService.createDigitalPartnerFormField(payload);
       reset(defaultValues);
       getDetails();
       setIsAddingField(false);
     } catch (error) {
       console.log(error);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -205,6 +232,60 @@ const DigitalPartnerForm = () => {
                   />
                 )}
               />
+
+              {isMultiSelection && (
+                <div className="col-span-full">
+                  <div className="flex items-center justify-between mb-16">
+                    <h3 className="font-medium text-16">Options</h3>
+                    <Button
+                      variant="contained"
+                      color="secondary"
+                      size="small"
+                      onClick={() => append({ value: "" })}
+                    >
+                      + Add Option
+                    </Button>
+                  </div>
+                  {errors.options &&
+                    typeof errors.options.message === "string" && (
+                      <p className="text-red-500 text-sm mb-16 text-end">
+                        {errors.options.message}
+                      </p>
+                    )}
+                  <div className="flex flex-col gap-16">
+                    {optionFields.map((item, index) => (
+                      <div key={item.id} className="flex gap-16 items-start">
+                        <Controller
+                          name={`options.${index}.value`}
+                          control={control}
+                          render={({ field }) => (
+                            <TextField
+                              {...field}
+                              label={`Option ${index + 1}`}
+                              variant="outlined"
+                              fullWidth
+                              error={!!errors.options?.[index]?.value}
+                              helperText={
+                                errors.options?.[index]?.value?.message
+                              }
+                            />
+                          )}
+                        />
+                        <Button
+                          color="error"
+                          variant="outlined"
+                          onClick={() => remove(index)}
+                          className="mt-8"
+                          size="small"
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center gap-16">
                 <Controller
                   name="is_required"
