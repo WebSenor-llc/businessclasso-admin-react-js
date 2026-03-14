@@ -112,6 +112,7 @@ const locale = {
   SALELIST: "Sale List",
   AddSale: "Add Sale",
   digitalAdvertisements: "Digital Advertisements",
+  digitalPartnerForm: "Digital Partner Form",
 };
 
 export default locale;
