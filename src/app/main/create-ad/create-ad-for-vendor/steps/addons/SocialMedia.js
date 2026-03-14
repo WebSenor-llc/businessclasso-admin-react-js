@@ -41,6 +41,7 @@ function SocialMedia({ t, watch, setModalData, setShowDeleteModal, setValue, err
         setValue(`action_${type}.link`, "")
         setValue(`action_${type}.link_two`, "")
         setValue(`action_${type}.customer_commission`, "")
+        setValue(`link_${type}_error`, false)
     }
 
     function handleLinkTwoChange(value) {
