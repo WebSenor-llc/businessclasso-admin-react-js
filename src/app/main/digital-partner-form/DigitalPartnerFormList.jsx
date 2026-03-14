@@ -1,10 +1,14 @@
 import FusePageCarded from "@fuse/core/FusePageCarded";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ListTable from "app/shared-components/table/ListTable";
 import DigitalPartnerFormDialog from "./DigitalPartnerFormDialog";
 import { Button } from "@mui/material";
+import store from "app/store/index";
+import { showMessage } from "app/store/fuse/messageSlice";
+import CommonActionModal from "src/app/common/common-action-modal/CommonActionModal";
+import apiService from "src/app/services/apiService/apiService";
 
 const cols = [
   {
@@ -53,6 +57,25 @@ const cols = [
 const DigitalPartnerFormList = () => {
   const navigate = useNavigate();
   const [showForm, setShowForm] = useState(false);
+  const [refreshTable, setRefreshTable] = useState(false);
+  const [deleteModal, setDeleteModal] = useState({ data: null, show: false });
+
+  const handleDelete = async () => {
+    setDeleteModal({ show: false, data: null });
+    try {
+      await apiService.deleteDigitalPartnerForm(deleteModal?.data?.id);
+      setDeleteModal({ data: null, show: false });
+      store.dispatch(
+        showMessage({
+          message: "Form deleted successfully",
+          variant: "success",
+        }),
+      );
+      setRefreshTable(!refreshTable);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <FusePageCarded
@@ -73,19 +96,31 @@ const DigitalPartnerFormList = () => {
       content={
         <>
           <ListTable
+            cols={cols}
             propsFilter={true}
             isCheckbox={false}
             resource={"forms"}
-            cols={cols}
+            isRefresh={refreshTable}
+            resetRefresh={setRefreshTable}
             editRoleAction={
               <Button
                 id="edit"
                 size="small"
+                color="error"
                 onGetProps={(ev) =>
                   navigate(`/apps/digital-partner-form/form/${ev.id}`)
                 }
               >
                 Update
+              </Button>
+            }
+            deleteTableRowDataAction={
+              <Button
+                variant="contained"
+                size="small"
+                onGetProps={(ev) => setDeleteModal({ data: ev, show: true })}
+              >
+                Delete
               </Button>
             }
           />
@@ -94,6 +129,33 @@ const DigitalPartnerFormList = () => {
             <DigitalPartnerFormDialog
               show={showForm}
               onClose={() => setShowForm(false)}
+            />
+          )}
+
+          {deleteModal.show && (
+            <CommonActionModal
+              open={deleteModal.show}
+              title={"Delete Confirmation"}
+              content={"Are you sure you want to delete this form?"}
+              handleClose={() => setDeleteModal({ data: null, show: false })}
+              actions={
+                <React.Fragment>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={() => setDeleteModal({ data: null, show: false })}
+                  >
+                    No
+                  </Button>
+                  <Button
+                    size="small"
+                    variant="contained"
+                    onClick={handleDelete}
+                  >
+                    Yes
+                  </Button>
+                </React.Fragment>
+              }
             />
           )}
         </>

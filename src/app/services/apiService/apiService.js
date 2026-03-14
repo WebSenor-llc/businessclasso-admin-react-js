@@ -2672,6 +2672,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  deleteDigitalPartnerForm = (id) => {
+    return new Promise((resolve, reject) => {
+      http.delete(`forms/${id}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response?.data);
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
+        }
+      });
+    });
+  };
+
   deleteDigitalPartnerFormField = (id) => {
     return new Promise((resolve, reject) => {
       http.delete(`form-fields/${id}`).then((response) => {
