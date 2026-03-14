@@ -273,6 +273,11 @@ const commonUtils = {
       endDate,
     };
   },
+
+  convertTitleIntoKey(title) {
+    if (!title) return "";
+    return title?.toLowerCase()?.split(" ")?.join("_");
+  },
 };
 
 export default commonUtils;
