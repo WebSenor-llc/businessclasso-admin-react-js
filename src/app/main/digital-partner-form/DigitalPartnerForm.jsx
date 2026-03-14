@@ -30,6 +30,7 @@ const defaultValues = {
 const DigitalPartnerForm = () => {
   const { formId } = useParams();
   const navigate = useNavigate();
+  const [fields, setFields] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const {
@@ -45,7 +46,9 @@ const DigitalPartnerForm = () => {
     try {
       setLoading(true);
       const response = await apiService.getDigitalPartnerFieldsByFormId(formId);
-      console.log(response);
+      if (response?.data) {
+        setFields(response?.data);
+      }
     } catch (error) {
       console.log(error);
     } finally {
