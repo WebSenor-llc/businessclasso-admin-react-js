@@ -2627,6 +2627,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  getDigitalPartnerFieldsByFormId = (id) => {
+    return new Promise((resolve, reject) => {
+      http.get(`form-fields/${id}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response?.data);
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
+        }
+      });
+    });
+  };
+
   getMetaCategory = (type) => {
     return new Promise((resolve, reject) => {
       http
