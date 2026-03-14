@@ -20,7 +20,7 @@ const DigitalPartnerFormConfig = {
     },
     {
       permission: "",
-      path: "/apps/digital-partner-form/list/:formId",
+      path: "/apps/digital-partner-form/form/:formId",
       element: <DigitalPartnerForm />,
     },
   ],

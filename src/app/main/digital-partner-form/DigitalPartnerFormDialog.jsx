@@ -87,7 +87,7 @@ const DigitalPartnerFormDialog = ({ show, onClose }) => {
         store.dispatch(
           showMessage({ message: response?.message, variant: "success" }),
         );
-        navigate(`/apps/digital-partner-form/${response?.data?.id}`);
+        navigate(`/apps/digital-partner-form/form/${response?.data?.id}`);
       }
     } catch (error) {
       console.log(error);

@@ -74,7 +74,7 @@ const DigitalPartnerFormList = () => {
                 id="edit"
                 size="small"
                 onGetProps={(ev) =>
-                  navigate(`/apps/digital-partner-form/${ev.id}`)
+                  navigate(`/apps/digital-partner-form/form/${ev.id}`)
                 }
               >
                 Update
