@@ -2599,7 +2599,7 @@ class ApiService extends FuseUtils.EventEmitter {
   getMetaCategoryData = (type) => {
     return new Promise((resolve, reject) => {
       http.get(`meta-category?metatype=${type}`).then((response) => {
-        if (response.code === 200) {
+        if (response) {
           resolve(response);
         } else if (response.code === 504) {
           store.dispatch(
@@ -2607,6 +2607,21 @@ class ApiService extends FuseUtils.EventEmitter {
           );
         } else {
           reject(response);
+        }
+      });
+    });
+  };
+
+  createDigitalPartnerForm = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("forms", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response?.data);
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
         }
       });
     });

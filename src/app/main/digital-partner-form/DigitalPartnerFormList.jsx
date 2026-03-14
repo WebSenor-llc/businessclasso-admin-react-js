@@ -4,10 +4,46 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ListTable from "app/shared-components/table/ListTable";
 import DigitalPartnerFormDialog from "./DigitalPartnerFormDialog";
+import { Button } from "@mui/material";
+
+const cols = [
+  {
+    id: "title",
+    align: "left",
+    disablePadding: false,
+    label: "Title",
+    sort: true,
+    showInFilter: true,
+  },
+  {
+    id: "category.name",
+    align: "left",
+    disablePadding: false,
+    label: "Category",
+    sort: true,
+    showInFilter: true,
+  },
+  {
+    id: "created_at",
+    align: "left",
+    disablePadding: false,
+    label: "Created At",
+    sort: true,
+    showInFilter: true,
+  },
+  {
+    id: "action",
+    align: "left",
+    disablePadding: false,
+    label: "Action",
+    sort: false,
+    isAction: true,
+    showInFilter: false,
+  },
+];
 
 const DigitalPartnerFormList = () => {
   const navigate = useNavigate();
-  const [parentTab, setParentTab] = useState(0);
   const [showForm, setShowForm] = useState(false);
 
   return (
@@ -32,7 +68,18 @@ const DigitalPartnerFormList = () => {
             propsFilter={true}
             isCheckbox={false}
             resource={"forms"}
-            cols={[]}
+            cols={cols}
+            editRoleAction={
+              <Button
+                id="edit"
+                size="small"
+                onGetProps={(ev) =>
+                  navigate(`/apps/digital-partner-form/${ev.id}`)
+                }
+              >
+                Update
+              </Button>
+            }
           />
 
           {showForm && (
