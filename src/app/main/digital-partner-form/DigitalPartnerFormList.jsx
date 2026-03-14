@@ -24,6 +24,14 @@ const cols = [
     showInFilter: true,
   },
   {
+    id: "fields_count",
+    align: "left",
+    disablePadding: false,
+    label: "Total Fields",
+    sort: true,
+    showInFilter: true,
+  },
+  {
     id: "created_at",
     align: "left",
     disablePadding: false,

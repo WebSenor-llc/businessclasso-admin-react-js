@@ -2657,6 +2657,37 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  updateDigitalPartnerFormField = (id, form) => {
+    return new Promise((resolve, reject) => {
+      // In local setup, this might require a _method='PUT' in FormData, but we'll try straight POST/PUT
+      http.put(`form-fields/${id}`, form).then((response) => {
+        if (response.code === 200) {
+          resolve(response?.data);
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
+        }
+      });
+    });
+  };
+
+  deleteDigitalPartnerFormField = (id) => {
+    return new Promise((resolve, reject) => {
+      http.delete(`form-fields/${id}`).then((response) => {
+        if (response.code === 200) {
+          resolve(response?.data);
+        } else {
+          reject(response);
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
+        }
+      });
+    });
+  };
+
   getMetaCategory = (type) => {
     return new Promise((resolve, reject) => {
       http

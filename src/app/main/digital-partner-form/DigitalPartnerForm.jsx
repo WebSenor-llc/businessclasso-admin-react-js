@@ -14,7 +14,18 @@ import {
   FormControlLabel,
   Switch,
   Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  IconButton,
+  Chip,
 } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
 import CommonListHeader from "src/app/common/common-list-header/CommonListHeader";
 import apiService from "src/app/services/apiService/apiService";
 import * as yup from "yup";
@@ -55,6 +66,7 @@ const DigitalPartnerForm = () => {
   const [fields, setFields] = useState([]);
   const [loading, setLoading] = useState(false);
   const [isAddingField, setIsAddingField] = useState(false);
+  const [editingFieldId, setEditingFieldId] = useState(null);
 
   const {
     reset,
@@ -119,12 +131,50 @@ const DigitalPartnerForm = () => {
     }
 
     try {
-      await apiService.createDigitalPartnerFormField(payload);
+      if (editingFieldId) {
+        await apiService.updateDigitalPartnerFormField(editingFieldId, payload);
+      } else {
+        await apiService.createDigitalPartnerFormField(payload);
+      }
       reset(defaultValues);
+      setEditingFieldId(null);
       getDetails();
       setIsAddingField(false);
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  const handleEdit = (field) => {
+    reset({
+      id: field.id,
+      label: field.label || "",
+      name: field.name || "",
+      type: field.type || "text",
+      placeholder: field.placeholder || "",
+      options:
+        Array.isArray(field.options) && field.options.length > 0
+          ? field.options.map((opt) => ({ value: opt }))
+          : null,
+      is_required: field.is_required,
+      is_visible: field.is_visible,
+      error_message: field.error_message || "",
+    });
+    setEditingFieldId(field.id);
+    setIsAddingField(true);
+  };
+
+  const handleDelete = async (id) => {
+    if (window.confirm("Are you sure you want to delete this field?")) {
+      try {
+        setLoading(true);
+        await apiService.deleteDigitalPartnerFormField(id);
+        getDetails();
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -149,7 +199,11 @@ const DigitalPartnerForm = () => {
             <Button
               variant="contained"
               color="secondary"
-              onClick={() => setIsAddingField(true)}
+              onClick={() => {
+                reset(defaultValues);
+                setEditingFieldId(null);
+                setIsAddingField(true);
+              }}
             >
               + Add Field
             </Button>
@@ -312,7 +366,11 @@ const DigitalPartnerForm = () => {
               <Box className="flex items-center justify-end mt-16 gap-16">
                 <Button
                   variant="outlined"
-                  onClick={() => setIsAddingField(false)}
+                  onClick={() => {
+                    setIsAddingField(false);
+                    setEditingFieldId(null);
+                    reset(defaultValues);
+                  }}
                 >
                   Cancel
                 </Button>
@@ -328,8 +386,78 @@ const DigitalPartnerForm = () => {
             </form>
           </div>
         ) : (
-          <div className="p-24">
-            {/* Display list of fields here if fields.length > 0 */}
+          <div className="p-24 w-full">
+            <div className="flex justify-end mb-16">
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => {
+                  reset(defaultValues);
+                  setEditingFieldId(null);
+                  setIsAddingField(true);
+                }}
+              >
+                + Add Field
+              </Button>
+            </div>
+            <TableContainer component={Paper}>
+              <Table aria-label="fields list">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Label</TableCell>
+                    <TableCell>Name</TableCell>
+                    <TableCell>Type</TableCell>
+                    <TableCell>Options</TableCell>
+                    <TableCell align="center">Required</TableCell>
+                    <TableCell align="center">Visible</TableCell>
+                    <TableCell align="right">Actions</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {fields.map((field) => (
+                    <TableRow key={field.id}>
+                      <TableCell>{field.label}</TableCell>
+                      <TableCell>{field.name}</TableCell>
+                      <TableCell className="capitalize">{field.type}</TableCell>
+                      <TableCell>
+                        {Array.isArray(field.options) &&
+                        field.options.length > 0 ? (
+                          <div className="flex flex-wrap gap-4 max-w-200">
+                            {field.options.map((opt, i) => (
+                              <Chip key={i} label={opt} size="small" />
+                            ))}
+                          </div>
+                        ) : (
+                          "-"
+                        )}
+                      </TableCell>
+                      <TableCell align="center">
+                        {!!field.is_required ? "Yes" : "No"}
+                      </TableCell>
+                      <TableCell align="center">
+                        {!!field.is_visible ? "Yes" : "No"}
+                      </TableCell>
+                      <TableCell align="right">
+                        <IconButton
+                          color="primary"
+                          onClick={() => handleEdit(field)}
+                          size="small"
+                        >
+                          <EditIcon />
+                        </IconButton>
+                        <IconButton
+                          color="error"
+                          onClick={() => handleDelete(field.id)}
+                          size="small"
+                        >
+                          <DeleteIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
           </div>
         )
       }
