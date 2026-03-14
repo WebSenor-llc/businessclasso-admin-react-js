@@ -29,6 +29,8 @@ export const CreateAdForVendorSchema = yup.object().shape({
   campaign_name: yup
     .string()
     .required("Capmaign name is required.")
+    .min(3, "Campaign name must be at least 3 characters.")
+    .max(50, "Campaign name cannot exceed 50 characters.")
     .test(
       "isValid",
       "This is a registered title. You can't use it.",
@@ -36,6 +38,13 @@ export const CreateAdForVendorSchema = yup.object().shape({
         return isValidUsername(value);
       },
     ),
+  campaign_description: yup
+    .string()
+    .nullable()
+    .notRequired()
+    .transform((value) => (value === "" ? null : value))
+    .min(10, "If providing a description, it must be at least 10 characters.")
+    .max(500, "Description cannot exceed 500 characters."),
   captions: yup
     .string()
     .test(
