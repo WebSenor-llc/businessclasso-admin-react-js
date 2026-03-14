@@ -116,6 +116,9 @@ const DigitalPartnerForm = () => {
 
     const payload = new FormData();
     payload.append("form_id", formId);
+    if (data.id) {
+      payload.append("_method", "PUT");
+    }
 
     for (const key in data) {
       const value = data[key];
