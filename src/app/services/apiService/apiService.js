@@ -2672,6 +2672,21 @@ class ApiService extends FuseUtils.EventEmitter {
     });
   };
 
+  settleIncomeAssets = (form) => {
+    return new Promise((resolve, reject) => {
+      http.post("settled-income-assets", form).then((response) => {
+        if (response.code === 200) {
+          resolve(response.data);
+        } else {
+          store.dispatch(
+            showMessage({ message: response.message, variant: "error" }),
+          );
+          reject(response);
+        }
+      });
+    });
+  };
+
   getDigitalScreenDetails = (id) => {
     return new Promise((resolve, reject) => {
       http.get(`digital-screen-details/${id}`).then((response) => {

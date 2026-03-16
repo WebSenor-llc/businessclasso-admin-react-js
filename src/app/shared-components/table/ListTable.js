@@ -246,7 +246,7 @@ function ListTable(props) {
     if (col.label.search("Customer") === 0) {
       history.push(
         "/apps/customers/customer-view/" +
-          (params.user ? params?.user?.id : params.user_id)
+          (params.user ? params?.user?.id : params.user_id),
       );
     } else if (
       col.label.search("Agent") === 0 ||
@@ -254,7 +254,7 @@ function ListTable(props) {
     ) {
       history.push(
         "/apps/ibps/ibps-view/" +
-          (params.user ? params?.user?.id : params.user_id)
+          (params.user ? params?.user?.id : params.user_id),
       );
     } else if (col.label.search("Sponser") === 0) {
       history.push("/apps/customers/customer-view/" + params?.id);
@@ -275,7 +275,7 @@ function ListTable(props) {
       query.rowsPerPage ? query.rowsPerPage : 25,
       query.sortBy ? query.sortBy : "",
       query.descending ? query.descending : "",
-      updatedChildData
+      updatedChildData,
     );
   };
 
@@ -305,7 +305,7 @@ function ListTable(props) {
     rowsPerPage,
     sortBy = "",
     descending = false,
-    filter = null
+    filter = null,
   ) => {
     setLoading(true);
     let _query = query;
@@ -337,7 +337,7 @@ function ListTable(props) {
       await ApiService.getProjects(
         props.resource,
         query,
-        props.resourceId ? props.resourceId : ""
+        props.resourceId ? props.resourceId : "",
       ).then((res) => {
         if (res) {
           console.log(res);
@@ -353,7 +353,7 @@ function ListTable(props) {
     rowsPerPage,
     sortBy = "",
     descending = false,
-    filter = null
+    filter = null,
   ) => {
     setLoading(true);
     let _sortBy = "";
@@ -389,7 +389,7 @@ function ListTable(props) {
       await ApiService.getProjects(
         props.resource,
         query,
-        props.resourceId ? props.resourceId : ""
+        props.resourceId ? props.resourceId : "",
       )
         .then((res) => {
           if (res) {
@@ -423,7 +423,7 @@ function ListTable(props) {
             } else {
               let _pages = [];
               let pageCount = Math.ceil(
-                parseInt(res.total) / parseInt(res.per_page)
+                parseInt(res.total) / parseInt(res.per_page),
               );
               for (var i = 0; i < pageCount; i++) {
                 _pages.push(i + 1);
@@ -467,7 +467,7 @@ function ListTable(props) {
       await ApiService.getProjects(
         props.resource,
         final_query,
-        props.resourceId ? props.resourceId : ""
+        props.resourceId ? props.resourceId : "",
       )
         .then((res) => {
           if (res) {
@@ -500,7 +500,7 @@ function ListTable(props) {
             } else {
               let _pages = [];
               let pageCount = Math.ceil(
-                parseInt(res.total) / parseInt(res.per_page)
+                parseInt(res.total) / parseInt(res.per_page),
               );
               for (var i = 0; i < pageCount; i++) {
                 _pages.push(i + 1);
@@ -545,7 +545,7 @@ function ListTable(props) {
     await ApiService.getProjects(
       props.resource,
       queryNew,
-      props.resourceId ? props.resourceId : ""
+      props.resourceId ? props.resourceId : "",
     )
       .then((res) => {
         if (res) {
@@ -578,7 +578,7 @@ function ListTable(props) {
           } else {
             let _pages = [];
             let pageCount = Math.ceil(
-              parseInt(res.total) / parseInt(res.per_page)
+              parseInt(res.total) / parseInt(res.per_page),
             );
             for (var i = 0; i < pageCount; i++) {
               _pages.push(i + 1);
@@ -739,7 +739,7 @@ function ListTable(props) {
       } else if (selectedIndex > 0) {
         newSelected = newSelected.concat(
           selected.slice(0, selectedIndex),
-          selected.slice(selectedIndex + 1)
+          selected.slice(selectedIndex + 1),
         );
       }
     }
@@ -826,7 +826,7 @@ function ListTable(props) {
     await ApiService.getExportableData(
       props.resource,
       _pdfQuery,
-      props.resourceId ? props.resourceId : ""
+      props.resourceId ? props.resourceId : "",
     ).then((res) => {
       if (res) {
         let _pages = [];
@@ -856,7 +856,7 @@ function ListTable(props) {
     await ApiService.getExportableData(
       props.resource,
       _pdfQuery,
-      props.resourceId ? props.resourceId : ""
+      props.resourceId ? props.resourceId : "",
     ).then((res) => {
       if (res) {
         setPdfData(res.data);
@@ -874,13 +874,13 @@ function ListTable(props) {
           setSelected([]);
           setLoading(false);
           store.dispatch(
-            showMessage({ message: res.message, variant: "success" })
+            showMessage({ message: res.message, variant: "success" }),
           );
         } else if (res.code === 422) {
           setLoading(false);
           setDeleteModal(false);
           store.dispatch(
-            showMessage({ message: res.message, variant: "error" })
+            showMessage({ message: res.message, variant: "error" }),
           );
         }
       });
@@ -893,16 +893,16 @@ function ListTable(props) {
             setDeleteModal(false);
             setLoading(false);
             store.dispatch(
-              showMessage({ message: res.message, variant: "success" })
+              showMessage({ message: res.message, variant: "success" }),
             );
           } else if (res.code === 422) {
             setLoading(false);
             setDeleteModal(false);
             store.dispatch(
-              showMessage({ message: res.message, variant: "error" })
+              showMessage({ message: res.message, variant: "error" }),
             );
           }
-        }
+        },
       );
     } else {
       await ApiService.deleteRowData(props.resource, selected).then((res) => {
@@ -911,13 +911,13 @@ function ListTable(props) {
           setDeleteModal(false);
           setLoading(false);
           store.dispatch(
-            showMessage({ message: res.data.message, variant: "success" })
+            showMessage({ message: res.data.message, variant: "success" }),
           );
         } else if (res.code === 422) {
           setLoading(false);
           setDeleteModal(false);
           store.dispatch(
-            showMessage({ message: res.message, variant: "error" })
+            showMessage({ message: res.message, variant: "error" }),
           );
         }
       });
@@ -939,7 +939,7 @@ function ListTable(props) {
       .then((response) => {
         handleNotificationModalClose();
         store.dispatch(
-          showMessage({ message: response?.data?.message, variant: "success" })
+          showMessage({ message: response?.data?.message, variant: "success" }),
         );
       })
       .catch((error) => {
@@ -1105,6 +1105,8 @@ function ListTable(props) {
       props.editProspectCustomerAction.props.children.props.onGetProps(rowData);
     } else if (type === "view-plot-commission") {
       props.plotCommissionViewAction.props.onGetProps(rowData);
+    } else if (type === "settle-income-assets") {
+      props.settleIncomeAssets.props.onGetProps(rowData);
     } else if (type === "edit-ibp") {
       props.editIBPAction.props.children.props.onGetProps(rowData);
     } else if (type === "edit-prospect-ibp") {
@@ -1264,19 +1266,19 @@ function ListTable(props) {
           temp.push(
             element["new_project_row_solds"]
               ? element["new_project_row_solds"]["down_payment"]
-              : ""
+              : "",
           );
         } else if (item === "remove_plot.payable_amount") {
           temp.push(
             element["remove_plot"]
               ? element["remove_plot"]["payable_amount"]
-              : ""
+              : "",
           );
         } else if (item === "remove_plot.deduction_amount") {
           temp.push(
             element["remove_plot"]
               ? element["remove_plot"]["deduction_amount"]
-              : ""
+              : "",
           );
         } else if (item === "project_row_solds.down_payment") {
           temp.push(element["project_row_solds"]["down_payment"]);
@@ -1284,15 +1286,15 @@ function ListTable(props) {
           temp.push(
             element["columnupdate"]
               ? element["columnupdate"]["project_name"]
-              : ""
+              : "",
           );
         } else if (item === "customer.applicant_first") {
           temp.push(
-            element["customer"] ? element["customer"]["applicant_first"] : ""
+            element["customer"] ? element["customer"]["applicant_first"] : "",
           );
         } else if (item === "customer.mobile_no") {
           temp.push(
-            element["customer"] ? element["customer"]["mobile_no"] : ""
+            element["customer"] ? element["customer"]["mobile_no"] : "",
           );
         } else if (item === "project.name") {
           temp.push(element["project"] ? element["project"]["name"] : "");
@@ -1300,17 +1302,19 @@ function ListTable(props) {
           temp.push(element["projects"] ? element["projects"]["name"] : "");
         } else if (item === "projectrow.plot_no") {
           temp.push(
-            element["projectrow"] ? element["projectrow"]["plot_no"] : ""
+            element["projectrow"] ? element["projectrow"]["plot_no"] : "",
           );
         } else if (item === "customer.name") {
           temp.push(element["customer"] ? element["customer"]["name"] : "");
         } else if (item === "expenses_types.name") {
           temp.push(
-            element["expenses_types"] ? element["expenses_types"]["name"] : ""
+            element["expenses_types"] ? element["expenses_types"]["name"] : "",
           );
         } else if (item === "expenses_types.amount") {
           temp.push(
-            element["expenses_types"] ? element["expenses_types"]["amount"] : ""
+            element["expenses_types"]
+              ? element["expenses_types"]["amount"]
+              : "",
           );
         } else if (item === "customer.mobile") {
           temp.push(element["customer"] ? element["customer"]["mobile"] : "");
@@ -1324,7 +1328,7 @@ function ListTable(props) {
           temp.push(
             element["project_row_sold"]
               ? element["project_row_sold"]["plot_sqft"]
-              : ""
+              : "",
           );
         } else if (item === "Agreementsrc") {
           temp.push(element["Agreementsrc"] ? "Uploaded" : "");
@@ -1336,25 +1340,25 @@ function ListTable(props) {
           temp.push(
             element["project_row_sold"]
               ? element["project_row_sold"]["flat_details"]
-              : ""
+              : "",
           );
         } else if (item === "project_row_sold.plot_no") {
           temp.push(
             element["project_row_sold"]
               ? element["project_row_sold"]["plot_no"]
-              : ""
+              : "",
           );
         } else if (item === "project_row_sold.per_sqft_price") {
           temp.push(
             element["project_row_sold"]
               ? element["project_row_sold"]["per_sqft_price"]
-              : ""
+              : "",
           );
         } else if (item === "project_row_sold.total_amount") {
           temp.push(
             element["project_row_sold"]
               ? element["project_row_sold"]["total_amount"]
-              : ""
+              : "",
           );
         } else if (item === "city.name") {
           temp.push(element["city"] ? element["city"]["name"] : "");
@@ -1366,49 +1370,51 @@ function ListTable(props) {
           temp.push(element["states"] ? element["states"]["name"] : "");
         } else if (item === "project_types.name") {
           temp.push(
-            element["project_types"] ? element["project_types"]["name"] : ""
+            element["project_types"] ? element["project_types"]["name"] : "",
           );
         } else if (item === "remove_plot.benefit_amount") {
           temp.push(
             element["remove_plot"]
               ? element["remove_plot"]["benefit_amount"]
-              : ""
+              : "",
           );
         } else if (item === "remove_plot.paid_amount") {
           temp.push(
-            element["remove_plot"] ? element["remove_plot"]["paid_amount"] : ""
+            element["remove_plot"] ? element["remove_plot"]["paid_amount"] : "",
           );
         } else if (item === "remove_plot.settled_amount") {
           temp.push(
             element["remove_plot"]
               ? element["remove_plot"]["settled_amount"]
-              : ""
+              : "",
           );
         } else if (item === "remove_plot.deduction_amount") {
           temp.push(
             element["remove_plot"]
               ? element["remove_plot"]["deduction_amount"]
-              : ""
+              : "",
           );
         } else if (item === "remove_plot.remove_date") {
           if (
             moment(
               element["remove_plot"]["remove_date"],
               "DD-MM-YYYY",
-              true
+              true,
             ).isValid()
           ) {
             temp.push(element["remove_plot"]["remove_date"]);
           } else {
             temp.push(
-              moment(element["remove_plot"]["remove_date"]).format("DD-MM-yyyy")
+              moment(element["remove_plot"]["remove_date"]).format(
+                "DD-MM-yyyy",
+              ),
             );
           }
         } else if (item === "admin_user.name") {
           temp.push(element["admin_user"] ? element["admin_user"]["name"] : "");
         } else if (item === "assigned_user.name") {
           temp.push(
-            element["assigned_user"] ? element["assigned_user"]["name"] : ""
+            element["assigned_user"] ? element["assigned_user"]["name"] : "",
           );
         } else if (item === "meta.description") {
           temp.push(element["meta"] ? element["meta"]["description"] : "");
@@ -1426,13 +1432,13 @@ function ListTable(props) {
             moment(
               element["user"]["created_date"],
               "DD-MM-YYYY",
-              true
+              true,
             ).isValid()
           ) {
             temp.push(element["user"]["created_date"]);
           } else {
             temp.push(
-              moment(element["user"]["created_date"]).format("DD-MM-yyyy")
+              moment(element["user"]["created_date"]).format("DD-MM-yyyy"),
             );
           }
         } else {
@@ -1452,7 +1458,7 @@ function ListTable(props) {
                 temp.push(element[date[0]][date[1]]);
               } else {
                 temp.push(
-                  moment(element[date[0]][date[1]]).format("DD-MM-yyyy")
+                  moment(element[date[0]][date[1]]).format("DD-MM-yyyy"),
                 );
               }
             } else {
@@ -1489,7 +1495,7 @@ function ListTable(props) {
           fillColor: "#ffffff",
           textColor: "#333333",
         },
-      }
+      },
     );
     doc.save(pdfName + ".pdf");
     // setProgressBar(false);
@@ -1589,6 +1595,20 @@ function ListTable(props) {
           <React.Fragment>
             <slot onClick={() => onProps(data, "unApproveAction")}>
               {props.unApproveAction}
+            </slot>
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
+  };
+
+  const settleIncomeAssets = (data) => {
+    return (
+      <React.Fragment>
+        {props.settleIncomeAssets && (
+          <React.Fragment>
+            <slot onClick={() => onProps(data, "settle-income-assets")}>
+              {props.settleIncomeAssets}
             </slot>
           </React.Fragment>
         )}
@@ -1913,11 +1933,11 @@ function ListTable(props) {
           if (res?.code == 200) {
             getTableData(1);
             store.dispatch(
-              showMessage({ message: res?.data?.message, variant: "success" })
+              showMessage({ message: res?.data?.message, variant: "success" }),
             );
           } else {
             store.dispatch(
-              showMessage({ message: res?.data?.message, variant: "error" })
+              showMessage({ message: res?.data?.message, variant: "error" }),
             );
           }
         })
@@ -1933,12 +1953,12 @@ function ListTable(props) {
             getTableData(1);
             setDeleteRowModal(false);
             store.dispatch(
-              showMessage({ message: res?.data?.message, variant: "success" })
+              showMessage({ message: res?.data?.message, variant: "success" }),
             );
           } else {
             console.log(res);
             store.dispatch(
-              showMessage({ message: res?.data?.message, variant: "error" })
+              showMessage({ message: res?.data?.message, variant: "error" }),
             );
           }
         })
@@ -2570,7 +2590,7 @@ function ListTable(props) {
                                                 <ListItemText
                                                   onClick={onDeleteRow}
                                                   primary={t(
-                                                    "ASSIGNQRTOPROMOTER"
+                                                    "ASSIGNQRTOPROMOTER",
                                                   )}
                                                 />
                                               </MenuItem>
@@ -2580,7 +2600,7 @@ function ListTable(props) {
                                                 <ListItemText
                                                   onClick={pushNotification}
                                                   primary={t(
-                                                    "SENDNOTIFICATION"
+                                                    "SENDNOTIFICATION",
                                                   )}
                                                 />
                                               </MenuItem>
@@ -2853,7 +2873,7 @@ function ListTable(props) {
                                         // }
                                         if (col.isArray) {
                                           var names = n[name].map(function (
-                                            item
+                                            item,
                                           ) {
                                             return item["title"];
                                           });
@@ -2921,7 +2941,7 @@ function ListTable(props) {
 
                                         if (
                                           props.resource.includes(
-                                            "offer-list"
+                                            "offer-list",
                                           ) &&
                                           (name === "term_condition" ||
                                             name === "description")
@@ -3042,7 +3062,7 @@ function ListTable(props) {
                                           col.isChange
                                         ) {
                                           value = links?.find(
-                                            (el) => el?.id === n?.[col?.id]
+                                            (el) => el?.id === n?.[col?.id],
                                           )?.name;
                                         }
                                         if (name === "amount") {
@@ -3073,19 +3093,19 @@ function ListTable(props) {
                                                   moment(
                                                     n[name],
                                                     "DD-MM-YYYY",
-                                                    true
+                                                    true,
                                                   ).isValid()
                                                 ) {
                                                   value = n[name];
                                                 } else if (col?.showTime) {
                                                   value = moment(
-                                                    n[name]
+                                                    n[name],
                                                   ).format(
-                                                    "DD-MM-yyyy HH:mm A"
+                                                    "DD-MM-yyyy HH:mm A",
                                                   );
                                                 } else {
                                                   value = moment(
-                                                    n[name]
+                                                    n[name],
                                                   ).format("DD-MM-YYYY");
                                                 }
                                               }
@@ -3097,7 +3117,7 @@ function ListTable(props) {
                                                 moment(
                                                   n[fields[0]][fields[1]],
                                                   "DD-MM-YYYY",
-                                                  true
+                                                  true,
                                                 ).isValid()
                                               ) {
                                                 value = n[fields[0]]
@@ -3105,7 +3125,7 @@ function ListTable(props) {
                                                   : "";
                                               } else {
                                                 value = moment(
-                                                  n[fields[0]][fields[1]]
+                                                  n[fields[0]][fields[1]],
                                                 ).format("DD-MM-YYYY");
                                               }
                                             }
@@ -3131,7 +3151,7 @@ function ListTable(props) {
                                             n[col?.id] == null
                                               ? 0
                                               : parseFloat(n[col?.id])?.toFixed(
-                                                  2
+                                                  2,
                                                 );
                                         }
 
@@ -3148,7 +3168,7 @@ function ListTable(props) {
                                             (parseFloat(n?.["final_cost"]) ||
                                               0) -
                                             (parseFloat(
-                                              n?.["remaining_amount"]
+                                              n?.["remaining_amount"],
                                             ) || 0);
                                           value = paidAmount
                                             ? parseFloat(paidAmount)?.toFixed(2)
@@ -3184,7 +3204,7 @@ function ListTable(props) {
                                             (part) =>
                                               part != undefined &&
                                               part != null &&
-                                              part != ""
+                                              part != "",
                                           );
                                           const full = filteredParts
                                             ?.join(" ")
@@ -3193,7 +3213,8 @@ function ListTable(props) {
                                         }
 
                                         const isService = n?.saleitem?.every(
-                                          (item) => item?.item_type == "Service"
+                                          (item) =>
+                                            item?.item_type == "Service",
                                         );
 
                                         if (
@@ -3209,7 +3230,7 @@ function ListTable(props) {
                                         if (col?.keyIntoLabel) {
                                           value =
                                             commonUtils.convertKeyIntoLabel(
-                                              n?.[col?.id]
+                                              n?.[col?.id],
                                             );
                                         }
 
@@ -3287,7 +3308,7 @@ function ListTable(props) {
                                                                   onClick={() =>
                                                                     onAccountRedirect(
                                                                       n,
-                                                                      col
+                                                                      col,
                                                                     )
                                                                   }
                                                                 >
@@ -3424,7 +3445,7 @@ function ListTable(props) {
                                                             onClick={() =>
                                                               onProps(
                                                                 n,
-                                                                "modal"
+                                                                "modal",
                                                               )
                                                             }
                                                           >
@@ -3435,13 +3456,13 @@ function ListTable(props) {
                                                           <React.Fragment>
                                                             {hasActionPermission(
                                                               "admin_project_level_commission_update",
-                                                              props.permissions
+                                                              props.permissions,
                                                             ) && (
                                                               <slot
                                                                 onClick={() =>
                                                                   onProps(
                                                                     n,
-                                                                    "model-project-level"
+                                                                    "model-project-level",
                                                                   )
                                                                 }
                                                               >
@@ -3458,6 +3479,9 @@ function ListTable(props) {
                                                           ? null
                                                           : !props?.isPringingRequest &&
                                                             editRole(n)}
+
+                                                        {n?.credit_amount > 0 &&
+                                                          settleIncomeAssets(n)}
 
                                                         {(n?.status ===
                                                           "Pending" ||
@@ -3542,10 +3566,10 @@ function ListTable(props) {
                                                               }) =>
                                                                 loading
                                                                   ? t(
-                                                                      "PLEASEWAIT"
+                                                                      "PLEASEWAIT",
                                                                     )
                                                                   : t(
-                                                                      "DOWNLOADQR"
+                                                                      "DOWNLOADQR",
                                                                     )
                                                               }
                                                             </PDFDownloadLink>
@@ -3567,7 +3591,7 @@ function ListTable(props) {
                                                               size="small"
                                                               onClick={() =>
                                                                 props?.onGetProps(
-                                                                  n
+                                                                  n,
                                                                 )
                                                               }
                                                             >
@@ -3576,7 +3600,7 @@ function ListTable(props) {
                                                           )}
 
                                                         {purchaseReturnAction(
-                                                          n
+                                                          n,
                                                         )}
 
                                                         {moreOptions(n)}
@@ -3589,13 +3613,13 @@ function ListTable(props) {
                                                         n?.approved === 0
                                                           ? null
                                                           : deleteRowDataAction(
-                                                              n
+                                                              n,
                                                             )}
 
                                                         {businessRowData(n)}
                                                         {editBusinessAction(n)}
                                                         {downloadBusinessAction(
-                                                          n
+                                                          n,
                                                         )}
 
                                                         {n?.is_default != 1 &&
@@ -3607,7 +3631,7 @@ function ListTable(props) {
                                                                 onClick={() => {
                                                                   setRowData(n);
                                                                   setDeleteRowModal(
-                                                                    true
+                                                                    true,
                                                                   );
                                                                 }}
                                                               >
@@ -3659,7 +3683,7 @@ function ListTable(props) {
                                                       value.value !== null
                                                     ) {
                                                       rowTotal += parseInt(
-                                                        value.value
+                                                        value.value,
                                                       );
                                                     }
                                                   }
