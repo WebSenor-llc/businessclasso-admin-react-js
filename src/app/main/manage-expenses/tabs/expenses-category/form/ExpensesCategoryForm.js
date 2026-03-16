@@ -18,11 +18,11 @@ import apiService from "src/app/services/apiService/apiService";
 
 const expenses_type_options = [
   "Daily",
-//   "Weekly",
+  //   "Weekly",
   "Monthly",
-//   "Quarterly",
-//   "Half-Year",
-//   "Annually",
+  //   "Quarterly",
+  //   "Half-Year",
+  //   "Annually",
 ];
 
 export const AddExpensesHeadSchema = yup.object().shape({
@@ -52,7 +52,7 @@ function ExpensesCategoryForm({
     formState: { errors },
   } = useForm({
     mode: "onChange",
-    defaultValues: { expense_type: "Daily" },
+    defaultValues: { expense_type: "Monthly", expense_name: "", amount: "" },
     resolver: yupResolver(AddExpensesHeadSchema),
   });
 
@@ -81,7 +81,7 @@ function ExpensesCategoryForm({
             setRefreshTable(true);
             setExpanded(false);
             store.dispatch(
-              showMessage({ message: res?.message, variant: "success" })
+              showMessage({ message: res?.message, variant: "success" }),
             );
           }
         })
@@ -98,7 +98,7 @@ function ExpensesCategoryForm({
             setExpanded(false);
             setEditData(null);
             store.dispatch(
-              showMessage({ message: res?.message, variant: "success" })
+              showMessage({ message: res?.message, variant: "success" }),
             );
           }
         })
@@ -135,9 +135,10 @@ function ExpensesCategoryForm({
             name="expense_type"
             defaultValue=""
             control={control}
-            render={({ field: { onChange } }) => (
+            render={({ field }) => (
               <RadioGroup
                 row
+                {...field}
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue="Monthly"
