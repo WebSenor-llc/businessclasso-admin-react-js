@@ -3,7 +3,7 @@ import { Button, Tab, Tabs } from "@mui/material";
 import ListTable from "app/shared-components/table/ListTable";
 import { showMessage } from "app/store/fuse/messageSlice";
 import store from "app/store/index";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import ConfirmationModal from "src/app/common/common-action-modal/ConfirmationModal";
@@ -131,13 +131,13 @@ const DigitalScreenList = () => {
       payload.append("status", modalData?.type);
       const response = await apiService.updateDigitalScreenStatus(
         modalData?.data?.id,
-        payload
+        payload,
       );
       if (response?.code == 200) {
         setRefreshTable(true);
         setShowModal(false);
         store.dispatch(
-          showMessage({ message: response?.message, variant: "success" })
+          showMessage({ message: response?.message, variant: "success" }),
         );
       }
     } catch (error) {
@@ -192,6 +192,20 @@ const DigitalScreenList = () => {
                 >
                   {t("viewRecordedDurations")}
                 </Button>
+              }
+              viewRowData={
+                <React.Fragment>
+                  <Button
+                    size="small"
+                    color="secondary"
+                    variant="contained"
+                    onGetProps={(ev) =>
+                      navigate(`/apps/digital-screen/${ev.id}`)
+                    }
+                  >
+                    View Details
+                  </Button>
+                </React.Fragment>
               }
               approveAction={
                 <Button
