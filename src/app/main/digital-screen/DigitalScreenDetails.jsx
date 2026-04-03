@@ -234,6 +234,63 @@ const DigitalScreenDetails = () => {
                   </CardContent>
                 </Card>
               </Grid>
+
+              {/* Price Distribution */}
+              <Grid item xs={12}>
+                <Card className="shadow rounded-16">
+                  <CardContent>
+                    <Typography variant="h6" className="mb-16 font-semibold">
+                      Price Distribution
+                    </Typography>
+                    <Grid container spacing={2}>
+                      <Grid item xs={6}>
+                        <Typography variant="subtitle2" color="textSecondary">
+                          Price Per Day
+                        </Typography>
+                        <Typography
+                          variant="body1"
+                          className="font-medium mt-4"
+                        >
+                          {screen.price_per_day ?? "N/A"}
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={6}>
+                        <Typography variant="subtitle2" color="textSecondary">
+                          Max Ad Duration (Sec)
+                        </Typography>
+                        <Typography
+                          variant="body1"
+                          className="font-medium mt-4"
+                        >
+                          {screen.max_ad_duration ?? "N/A"}
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={6}>
+                        <Typography variant="subtitle2" color="textSecondary">
+                          Max Number of Ads
+                        </Typography>
+                        <Typography
+                          variant="body1"
+                          className="font-medium mt-4"
+                        >
+                          {screen.max_number_of_ads ?? "N/A"}
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={6}>
+                        <Typography variant="subtitle2" color="textSecondary">
+                          Repetition
+                        </Typography>
+                        <Typography
+                          variant="body1"
+                          className="font-medium mt-4"
+                        >
+                          {screen.repetition ?? "N/A"}
+                        </Typography>
+                      </Grid>
+                    </Grid>
+                  </CardContent>
+                </Card>
+              </Grid>
             </Grid>
           </Grid>
 
