@@ -19,13 +19,22 @@ const cols = [
   },
   {
     id: "images[0]image_src",
-    align: "lef",
+    align: "left",
     disablePadding: false,
     label: "Banner",
     vendorStore: true,
     sort: false,
     showInFilter: false,
     isImageSrc: true,
+  },
+  {
+    id: "screen_ads_duration",
+    align: "left",
+    disablePadding: false,
+    label: "Screen Duration",
+    vendorStore: true,
+    sort: false,
+    showInFilter: false,
   },
   {
     id: "total_budget",
@@ -36,59 +45,10 @@ const cols = [
     showInFilter: true,
   },
   {
-    id: "remaining_budget",
-    align: "left",
-    disablePadding: false,
-    label: "Prepaid Remaining Budget",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "postpaid_budget",
-    align: "left",
-    disablePadding: false,
-    label: "Postpaid Budget",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "postpaid_remaining_budget",
-    align: "left",
-    disablePadding: false,
-    label: "Postpaid Remaining Budget",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "total_viewers",
-    align: "left",
-    disablePadding: false,
-    label: "Number Of Views",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "ads_total_view",
-    align: "left",
-    disablePadding: false,
-    label: "Total Visitors",
-    sort: false,
-    showInFilter: true,
-  },
-  {
-    id: "ad_type",
-    align: "left",
-    disablePadding: false,
-    label: "Ad Type",
-    sort: false,
-    showInFilter: true,
-    ad_type: true,
-  },
-  {
     id: "created_at",
     align: "left",
     disablePadding: false,
-    label: "Created At",
+    label: "Date",
     sort: false,
     showInFilter: true,
   },
@@ -144,7 +104,7 @@ const DigitalAdvertisementList = () => {
         setRefreshTable(true);
         setShowModal(false);
         store.dispatch(
-          showMessage({ message: response?.message, variant: "success" })
+          showMessage({ message: response?.message, variant: "success" }),
         );
       }
     } catch (error) {

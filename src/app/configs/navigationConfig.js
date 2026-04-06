@@ -397,6 +397,16 @@ const navigationConfig = [
         url: "/apps/digital-screen/list",
       },
       {
+        id: "advertisement.digital-screen-partner",
+        title: "Create Digital Screen Ads",
+        translate: "CREATEDIGITALSCREENADS",
+        icon: "heroicons-outline:advertisement",
+        type: "item",
+        permission: ["All"],
+        role: [localStorage.getItem(AppConfig.localRoleKey)],
+        url: "/apps/digital-screen-ads/form",
+      },
+      {
         id: "advertisement.digital-partner-form",
         title: "Digital Partner Form",
         type: "item",

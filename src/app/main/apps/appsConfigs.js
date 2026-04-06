@@ -14,6 +14,7 @@ import CreditManagementConfig from "../credit-management/creditManagementConfig"
 import CustomerConfig from "../customers/customerConfig";
 import DigitalAdvertisementConfig from "../digital-advertisements/digitalAdvertisementConfig";
 import DigitalPartnerFormConfig from "../digital-partner-form/digitalPartnerFormConfig";
+import DigitalScreenAdConfig from "../digital-screen-ads copy/digitalScreenAdConfig";
 import DigitalScreenConfig from "../digital-screen/digitalScreenConfig";
 import FeedbackConfig from "../feedback/feedbackConfig";
 import FinancialStatementConfig from "../financial-statements/financialStatementConfig";
@@ -132,6 +133,7 @@ const appsConfigs = [
   QuicksConfig,
   DigitalAdvertisementConfig,
   DigitalPartnerFormConfig,
+  DigitalScreenAdConfig,
 ];
 
 export default appsConfigs;

@@ -113,6 +113,7 @@ const locale = {
   AddSale: "Add Sale",
   digitalAdvertisements: "Digital Advertisements",
   digitalPartnerForm: "Digital Partner Form",
+  CREATEDIGITALSCREENADS: "Create Digital Screen Ads",
 };
 
 export default locale;
